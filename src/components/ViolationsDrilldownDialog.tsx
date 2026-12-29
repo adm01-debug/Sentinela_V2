@@ -196,8 +196,8 @@ export function ViolationsDrilldownDialog({
           </div>
         </div>
 
-        <div className="max-h-[70vh] min-h-[400px] rounded-md border">
-          <Table containerClassName="h-full">
+        <div className="min-h-[400px] rounded-md border">
+          <Table containerClassName="max-h-[70vh]">
             <TableHeader>
               <TableRow>
                 <TableHead>Data</TableHead>

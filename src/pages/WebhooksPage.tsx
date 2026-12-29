@@ -174,12 +174,13 @@ export default function WebhooksPage() {
         showBackButton={false}
         actions={
           <Button
+            size="sm"
             onClick={() => {
               closeDialog();
               setIsOpen(true);
             }}
             disabled={isWebhooksError}
-            className="h-9 gap-2"
+            className="gap-2"
           >
             <Plus className="h-4 w-4" />
             Novo Webhook
@@ -212,7 +213,7 @@ export default function WebhooksPage() {
           {webhooks.map((w) => (
             <Card key={w.id}>
               <CardContent className="p-4">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 items-center gap-3">
                     <ExternalLink className="text-muted-foreground h-5 w-5 shrink-0" />
                     <div className="min-w-0">
@@ -243,7 +244,7 @@ export default function WebhooksPage() {
                       )}
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:flex-nowrap">
                     <Badge variant={w.is_active ? "default" : "secondary"}>
                       {w.is_active ? "Ativo" : "Inativo"}
                     </Badge>
@@ -255,8 +256,8 @@ export default function WebhooksPage() {
                     />
                     <Button
                       variant="outline"
-                      size="sm"
-                      className="h-8 gap-1"
+                      size="xs"
+                      className="gap-1"
                       disabled={(w.events || []).length === 0 || testDelivery.isPending}
                       onClick={() => testDelivery.mutate(w)}
                     >
@@ -265,8 +266,8 @@ export default function WebhooksPage() {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="sm"
-                      className="h-8 gap-1"
+                      size="icon-sm"
+                      className="gap-1"
                       onClick={() => setExpandedId(expandedId === w.id ? null : w.id)}
                     >
                       {expandedId === w.id ? (
@@ -276,18 +277,13 @@ export default function WebhooksPage() {
                       )}
                       Entregas
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8"
-                      onClick={() => openEdit(w)}
-                    >
+                    <Button variant="ghost" size="icon-sm" className="" onClick={() => openEdit(w)}>
                       <Pencil className="h-4 w-4" />
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="text-destructive hover:text-destructive h-8 w-8"
+                      size="icon-sm"
+                      className="text-destructive hover:text-destructive"
                       onClick={() => setDeletingId(w.id)}
                     >
                       <Trash2 className="h-4 w-4" />

@@ -92,7 +92,7 @@ function Inner() {
 
       <section
         data-chart="by-type"
-        className="rounded-lg border border-border bg-card p-4"
+        className="rounded-md border border-border bg-card p-4"
       >
         <h2 className="mb-3 text-sm font-medium text-foreground">Violações por Tipo</h2>
         <ViolationsByTypeChart violations={violations} />
@@ -100,7 +100,7 @@ function Inner() {
 
       <section
         data-chart="by-severity"
-        className="rounded-lg border border-border bg-card p-4"
+        className="rounded-md border border-border bg-card p-4"
       >
         <h2 className="mb-3 text-sm font-medium text-foreground">Violações por Severidade</h2>
         <ViolationsBySeverityChart violations={violations} />
@@ -108,7 +108,7 @@ function Inner() {
 
       <section
         data-chart="trend"
-        className="rounded-lg border border-border bg-card p-4"
+        className="rounded-md border border-border bg-card p-4"
       >
         <h2 className="mb-3 text-sm font-medium text-foreground">Tendência de Violações</h2>
         <ViolationsTrendChart violations={violations} />

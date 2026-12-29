@@ -162,7 +162,7 @@ export default function FocusTimePage() {
         </div>
       </div>
 
-      <div className="bg-card grid grid-cols-2 gap-3 rounded-lg border p-3 md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-2">
+      <div className="bg-card grid grid-cols-2 gap-3 rounded-md border p-3 md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-2">
         <div className="flex items-baseline gap-2">
           <span className="text-muted-foreground text-xs">Tempo em foco no dia</span>
           <span className="text-2xl leading-7 font-semibold tabular-nums">

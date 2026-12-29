@@ -82,7 +82,7 @@ export function TelemetryTable({
                       {formatTime(row.created_at)}
                     </td>
                     <td className="p-3">
-                      <Badge variant="outline" className="font-mono text-[10px]">
+                      <Badge variant="outline" className="font-mono text-xs">
                         {row.operation}
                       </Badge>
                     </td>

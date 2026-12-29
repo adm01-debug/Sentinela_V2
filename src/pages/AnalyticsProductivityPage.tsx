@@ -127,13 +127,13 @@ export default function AnalyticsProductivityPage() {
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
-          <div className="bg-card flex flex-wrap items-center gap-2 rounded-lg border p-3">
+          <div className="bg-card flex flex-wrap items-center gap-2 rounded-md border p-3">
             <span className="text-muted-foreground text-xs font-medium">Períodos rápidos:</span>
             {QUICK_PRESETS.map((p) => (
               <Button
                 key={p.days}
-                size="sm"
-                className="h-9"
+                size="icon"
+                className=""
                 variant={days === p.days ? "default" : "outline"}
                 onClick={() => setDays(p.days)}
               >
@@ -174,14 +174,14 @@ export default function AnalyticsProductivityPage() {
               onApplyFilter={handleApplySavedFilter}
             />
             {hasFilters && (
-              <Button variant="ghost" size="sm" className="h-9" onClick={clearFilters}>
+              <Button variant="ghost" size="sm" className="" onClick={clearFilters}>
                 <X className="mr-1 h-3.5 w-3.5" /> Limpar
               </Button>
             )}
             <Button
               variant="outline"
               size="sm"
-              className="ml-auto h-9"
+              className="ml-auto"
               onClick={() => {
                 const produtivo = usage
                   .filter((u) => (u.app ?? "").toLowerCase().length > 0)
@@ -216,7 +216,7 @@ export default function AnalyticsProductivityPage() {
               <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             </div>
           ) : (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <WeeklyTrendCard days={Math.max(1, Number(days) || 7)} />
               <ProductivityScoreCard usage={usage} idleSeconds={idleSeconds} />
             </div>
@@ -230,7 +230,7 @@ export default function AnalyticsProductivityPage() {
 
           <WeeklyInsightsCard days={Math.max(1, Number(days) || 7)} />
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Card>
               <CardHeader>
                 <CardTitle>Top Produtivos</CardTitle>
@@ -262,7 +262,7 @@ export default function AnalyticsProductivityPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 {byDepartment.map((dept, i) => (
-                  <div key={i} className="flex items-center justify-between rounded-lg border p-4">
+                  <div key={i} className="flex items-center justify-between rounded-md border p-4">
                     <div>
                       <p className="font-medium">{dept.name || dept.label}</p>
                       <p className="text-muted-foreground text-sm">
@@ -285,9 +285,9 @@ export default function AnalyticsProductivityPage() {
             <CardHeader>
               <CardTitle>Métricas de Produtividade</CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-4 md:grid-cols-3">
+            <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {metrics.map((m, i) => (
-                <div key={i} className="rounded-lg border p-4 text-center">
+                <div key={i} className="rounded-md border p-4 text-center">
                   <p className="text-2xl font-semibold tabular-nums">{m.value}</p>
                   <p className="text-muted-foreground">{m.label}</p>
                 </div>

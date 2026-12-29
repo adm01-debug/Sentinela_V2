@@ -7,10 +7,8 @@ import { AuthDependentProviders } from "./AuthDependentProviders";
 import { ErrorBoundary } from "@/lib/error-handling";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { ScrollToTop } from "@/components/ScrollToTop";
+// Unico desenho de aviso do app: `@/hooks/use-toast` e `ui/sonner` passam por aqui.
 import { Toaster } from "@/components/ui/sonner";
-// A fila do `useToast` (`@/hooks/use-toast`) e outra, e so este componente a
-// renderiza. Sem ele montado, os avisos de 80 arquivos nunca aparecem na tela.
-import { Toaster as ToasterDaFilaUseToast } from "@/components/ui/toaster";
 import { queryClient } from "@/lib/queryClient";
 
 export const AppProviders = ({ children }: { children: ReactNode }) => {
@@ -24,10 +22,10 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
               <AuthProvider>
                 <AuthDependentProviders>{children}</AuthDependentProviders>
               </AuthProvider>
+              {/* Dentro do ThemeProvider: o Toaster le o tema escolhido pelo usuario. */}
+              <Toaster position="top-right" />
             </ThemeProvider>
           </AnalyticsProvider>
-          <Toaster position="top-right" />
-          <ToasterDaFilaUseToast />
         </BrowserRouter>
       </QueryClientProvider>
     </ErrorBoundary>

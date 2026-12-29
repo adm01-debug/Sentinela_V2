@@ -17,7 +17,7 @@ export function StatsCardSkeleton() {
               <Skeleton className="h-3 w-24" />
             </div>
           </div>
-          <Skeleton className="w-20 h-10 rounded" />
+          <Skeleton className="w-20 h-10 rounded-sm" />
         </div>
       </CardContent>
     </Card>
@@ -47,8 +47,8 @@ export function ChartCardSkeleton({ className }: { className?: string }) {
 
 export function AlertCardSkeleton() {
   return (
-    <div className="flex items-start gap-3 p-3 rounded-lg border border-border">
-      <Skeleton className="h-4 w-4 mt-0.5 rounded" />
+    <div className="flex items-start gap-3 p-3 rounded-md border border-border">
+      <Skeleton className="h-4 w-4 mt-0.5 rounded-sm" />
       <div className="flex-1 min-w-0">
         <Skeleton className="h-4 w-full mb-1.5" />
         <Skeleton className="h-3 w-32" />
@@ -72,7 +72,7 @@ export function ActivityItemSkeleton() {
 
 export function DashboardSkeleton() {
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
+    <div className="space-y-6 animate-in fade-in duration-200">
       {/* Welcome banner */}
       <Skeleton className="h-20 w-full rounded-lg" />
 

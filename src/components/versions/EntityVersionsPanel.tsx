@@ -44,10 +44,10 @@ function DiffRow({ diff }: { diff: VersionDiff }) {
         </Badge>
       </div>
       <div className="grid grid-cols-2 gap-2 text-xs">
-        <div className="bg-muted text-muted-foreground rounded p-2 line-through">
+        <div className="bg-muted text-muted-foreground rounded-sm p-2 line-through">
           {formatData(diff.oldValue)}
         </div>
-        <div className="bg-muted/60 rounded p-2">{formatData(diff.newValue)}</div>
+        <div className="bg-muted/60 rounded-sm p-2">{formatData(diff.newValue)}</div>
       </div>
     </div>
   );
@@ -111,7 +111,7 @@ export function EntityVersionsPanel({
       <CardContent className="space-y-4">
         <div>
           <div className="mb-2 text-sm font-medium">Versão atual</div>
-          <div className="bg-card rounded-lg border p-4">
+          <div className="bg-card rounded-md border p-4">
             <VersionRow
               version={versions[0]}
               isLatest
@@ -197,7 +197,7 @@ export function EntityVersionsPanel({
   }) {
     const author = version.user?.full_name ?? version.user?.email ?? "Sistema";
     return (
-      <div className="flex flex-wrap items-center gap-3 rounded-lg border p-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-md border p-3">
         <div className="flex items-center gap-2">
           <span className="font-medium">v{version.version_number}</span>
           {isLatest && (

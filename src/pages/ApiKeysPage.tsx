@@ -67,7 +67,7 @@ function BotaoAoVivo({
 
   if (motivo) {
     return (
-      <Button variant="outline" size="sm" className="h-8 gap-1" disabled title={motivo}>
+      <Button variant="outline" size="xs" className="gap-1" disabled title={motivo}>
         <Video className="h-3.5 w-3.5" />
         Ao vivo
       </Button>
@@ -75,7 +75,7 @@ function BotaoAoVivo({
   }
 
   return (
-    <Button variant="outline" size="sm" className="h-8 gap-1" asChild>
+    <Button variant="outline" size="xs" className="gap-1" asChild>
       <Link to={caminhoAoVivo(agente.id)} title="Abrir sessão ao vivo deste agente">
         <Video className="h-3.5 w-3.5" />
         Ao vivo
@@ -155,14 +155,15 @@ export default function ApiKeysPage() {
     <div className="space-y-6">
       <PageHeader
         title="Chaves de API"
-        description="Gerencie as chaves de autentica\u00e7\u00e3o do desktop agent"
+        description="Gerencie as chaves de autenticação do desktop agent"
         showBackButton={false}
         actions={
           <Button
+            size="sm"
             onClick={handleOpenCreateDialog}
             disabled={isError}
             title={isError ? "Corrija a carga das chaves antes de criar outra" : undefined}
-            className="h-9 gap-2"
+            className="gap-2"
           >
             <Plus className="h-4 w-4" />
             Nova Chave
@@ -195,7 +196,7 @@ export default function ApiKeysPage() {
             <div className="relative w-full max-w-md">
               <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
-                placeholder="Buscar por nome ou funcion\u00e1rio..."
+                placeholder="Buscar por nome ou funcionário..."
                 className="pl-9"
                 value={search}
                 onChange={(e) => handleSearchChange(e.target.value)}
@@ -225,28 +226,30 @@ export default function ApiKeysPage() {
             <div className="space-y-3">
               {keys.map((k) => (
                 <Card key={k.id}>
-                  <CardContent className="flex items-center justify-between gap-3 p-4">
+                  <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex min-w-0 items-center gap-3">
                       <KeyRound className="text-muted-foreground h-5 w-5 shrink-0" />
                       <div className="min-w-0">
-                        <p className="truncate font-medium">{k.key_name}</p>
+                        <p className="truncate font-medium" title={k.key_name}>
+                          {k.key_name}
+                        </p>
                         <p className="text-muted-foreground truncate text-sm">
-                          {k.employee_name || k.device_name || "Sem v\u00ednculo"}
+                          {k.employee_name || k.device_name || "Sem vínculo"}
                           {k.last_seen_at
-                            ? " \u00b7 \u00faltima atividade " + formatDateTime(k.last_seen_at)
+                            ? " · última atividade " + formatDateTime(k.last_seen_at)
                             : ""}
                         </p>
                       </div>
                     </div>
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:flex-nowrap">
                       <Badge variant={k.is_active ? "success" : "destructive"}>
                         {k.is_active ? "Ativa" : "Revogada"}
                       </Badge>
                       {podeVerAoVivo ? <BotaoAoVivo agente={k} /> : null}
                       <Button
                         variant="outline"
-                        size="sm"
-                        className="h-8 gap-1"
+                        size="xs"
+                        className="gap-1"
                         onClick={() => handleViewDetails(k)}
                       >
                         <Eye className="h-3.5 w-3.5" />
@@ -273,15 +276,15 @@ export default function ApiKeysPage() {
                   <Input
                     value={form.key_name}
                     onChange={(e) => updateField("key_name", e.target.value)}
-                    placeholder="Ex: Notebook Jo\u00e3o - RH"
+                    placeholder="Ex: Notebook João - RH"
                   />
                 </div>
                 <div>
-                  <Label>Funcion\u00e1rio (opcional)</Label>
+                  <Label>Funcionário (opcional)</Label>
                   <Input
                     value={form.employee_name}
                     onChange={(e) => updateField("employee_name", e.target.value)}
-                    placeholder="Nome do funcion\u00e1rio"
+                    placeholder="Nome do funcionário"
                   />
                 </div>
                 <div>
@@ -289,7 +292,7 @@ export default function ApiKeysPage() {
                   <Input
                     value={form.device_name}
                     onChange={(e) => updateField("device_name", e.target.value)}
-                    placeholder="Hostname ou identifica\u00e7\u00e3o"
+                    placeholder="Hostname ou identificação"
                   />
                 </div>
               </div>
@@ -314,11 +317,11 @@ export default function ApiKeysPage() {
               <DialogHeader>
                 <DialogTitle>Chave gerada</DialogTitle>
                 <DialogDescription>
-                  Copie agora: esta \u00e9 a \u00fanica vez que a chave completa ser\u00e1 exibida.
+                  Copie agora: esta é a única vez que a chave completa será exibida.
                 </DialogDescription>
               </DialogHeader>
               <div className="flex items-center gap-2">
-                <code className="bg-muted flex-1 rounded border p-2 text-sm break-all">
+                <code className="bg-muted flex-1 rounded-sm border p-2 text-sm break-all">
                   {newKey ?? ""}
                 </code>
                 <Button
@@ -352,8 +355,8 @@ export default function ApiKeysPage() {
                       {selectedKey.agent_key.slice(0, 8)}...{" "}
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-6 px-1"
+                        size="icon-sm"
+                        className="px-1"
                         onClick={() => handleCopyKey(selectedKey.agent_key)}
                       >
                         <Copy className="h-3 w-3" />
@@ -361,7 +364,7 @@ export default function ApiKeysPage() {
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Funcion\u00e1rio</span>
+                    <span className="text-muted-foreground">Funcionário</span>
                     <span>{selectedKey.employee_name || "—"}</span>
                   </div>
                   <div className="flex justify-between">
@@ -379,7 +382,7 @@ export default function ApiKeysPage() {
                     <span>{formatDateTime(selectedKey.created_at)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">\u00daltima atividade</span>
+                    <span className="text-muted-foreground">Última atividade</span>
                     <span>
                       {selectedKey.last_seen_at
                         ? formatDateTime(selectedKey.last_seen_at)
@@ -442,11 +445,11 @@ export default function ApiKeysPage() {
                 </AlertDialogTitle>
                 <AlertDialogDescription>
                   {confirmAction === "revoke" &&
-                    "A chave deixar\u00e1 de autenticar o desktop agent imediatamente."}
+                    "A chave deixará de autenticar o desktop agent imediatamente."}
                   {confirmAction === "reactivate" &&
-                    "A chave voltar\u00e1 a autenticar o desktop agent."}
+                    "A chave voltará a autenticar o desktop agent."}
                   {confirmAction === "delete" &&
-                    "A chave ser\u00e1 removida permanentemente. Esta a\u00e7\u00e3o n\u00e3o pode ser desfeita."}
+                    "A chave será removida permanentemente. Esta ação não pode ser desfeita."}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>

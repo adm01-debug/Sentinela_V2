@@ -57,7 +57,7 @@ export function EmployeeViolationsTab({ employeeName, onOpenViolation, violation
 
   if (error) {
     return (
-      <div className="bg-card text-destructive rounded-lg border p-4 text-sm">
+      <div className="bg-card text-destructive rounded-md border p-4 text-sm">
         Não foi possível carregar as violações de {employeeName}.{" "}
         {error instanceof Error ? error.message : String(error)}
       </div>
@@ -66,7 +66,7 @@ export function EmployeeViolationsTab({ employeeName, onOpenViolation, violation
 
   if (lista.length === 0) {
     return (
-      <div className="bg-card rounded-lg border p-6 text-center">
+      <div className="bg-card rounded-md border p-6 text-center">
         <ShieldAlert className="text-muted-foreground mx-auto mb-2 h-8 w-8" />
         <p className="text-foreground text-sm font-medium">Nenhuma violação registrada</p>
         <p className="text-muted-foreground text-xs">
@@ -80,14 +80,14 @@ export function EmployeeViolationsTab({ employeeName, onOpenViolation, violation
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {(Object.keys(SEVERIDADE_LABEL) as SeverityKey[]).map((sev) => (
-          <div key={sev} className="bg-card rounded-lg border p-4">
+          <div key={sev} className="bg-card rounded-md border p-4">
             <div className="text-muted-foreground text-xs">{SEVERIDADE_LABEL[sev]}</div>
             <div className="text-2xl font-bold">{totais[sev]}</div>
           </div>
         ))}
       </div>
 
-      <div className="bg-card rounded-lg border">
+      <div className="bg-card rounded-md border">
         <div className="flex items-center justify-between border-b p-4">
           <span className="text-sm font-semibold">Últimas violações</span>
           <span className="text-muted-foreground text-xs">{lista.length} registro(s)</span>

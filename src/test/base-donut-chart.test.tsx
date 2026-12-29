@@ -16,7 +16,7 @@ vi.mock('recharts', () => ({
 }));
 
 vi.mock('@/hooks/useChartColors', () => ({
-  useChartColors: () => ({ primary: '#000' }),
+  useChartColors: () => ({ primary: '#000', series: ['#000'] }),
 }));
 
 vi.mock('./ChartEmptyState', () => ({

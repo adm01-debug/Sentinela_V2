@@ -185,8 +185,8 @@ export function SlackUptimeHistoryCard() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={series.daily} stackOffset="sign">
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
-                    <XAxis dataKey="label" tick={{ fontSize: 11 }} stroke={colors.muted} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11 }} stroke={colors.muted} />
+                    <XAxis dataKey="label" tick={{ fontSize: 12 }} stroke={colors.muted} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 12 }} stroke={colors.muted} />
                     <Tooltip
                       contentStyle={{
                         background: colors.card,

@@ -304,7 +304,7 @@ export default function MonitoringPoliciesPage() {
               </Select>
             </div>
 
-            <div className="space-y-3 rounded-lg border p-3">
+            <div className="space-y-3 rounded-md border p-3">
               <p className="text-sm font-medium">O que coletar</p>
               {(
                 [

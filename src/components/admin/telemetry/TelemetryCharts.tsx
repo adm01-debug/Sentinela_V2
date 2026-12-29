@@ -130,8 +130,8 @@ export function TelemetryCharts({ rows, timeFilter }: Props) {
           <CardContent>
             <ResponsiveContainer width="100%" height={220}>
               <AreaChart data={timelineData}>
-                <XAxis dataKey="time" tick={{ fill: c.muted, fontSize: 10 }} stroke={c.muted} />
-                <YAxis tick={{ fill: c.muted, fontSize: 10 }} stroke={c.muted} allowDecimals={false} />
+                <XAxis dataKey="time" tick={{ fill: c.muted, fontSize: 12 }} stroke={c.muted} />
+                <YAxis tick={{ fill: c.muted, fontSize: 12 }} stroke={c.muted} allowDecimals={false} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Area type="monotone" dataKey="lentas" stackId="1" fill={c.warning} stroke={c.warning} fillOpacity={0.6} name="Lentas" />
                 <Area type="monotone" dataKey="muitoLentas" stackId="1" fill={c.destructive} stroke={c.destructive} fillOpacity={0.6} name="Muito Lentas" />
@@ -177,8 +177,8 @@ export function TelemetryCharts({ rows, timeFilter }: Props) {
           <CardContent>
             <ResponsiveContainer width="100%" height={220}>
               <AreaChart data={durationData}>
-                <XAxis dataKey="time" tick={{ fill: c.muted, fontSize: 10 }} stroke={c.muted} />
-                <YAxis tick={{ fill: c.muted, fontSize: 10 }} stroke={c.muted} />
+                <XAxis dataKey="time" tick={{ fill: c.muted, fontSize: 12 }} stroke={c.muted} />
+                <YAxis tick={{ fill: c.muted, fontSize: 12 }} stroke={c.muted} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(value) => `${value}ms`} />
                 <Area type="monotone" dataKey="maxMs" fill={c.destructive} stroke={c.destructive} fillOpacity={0.2} name="Máxima" />
                 <Area type="monotone" dataKey="mediaMs" fill={c.primary} stroke={c.primary} fillOpacity={0.4} name="Média" />
@@ -194,8 +194,8 @@ export function TelemetryCharts({ rows, timeFilter }: Props) {
           <CardContent>
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={tableAlertData} layout="vertical" margin={{ left: 60 }}>
-                <XAxis type="number" tick={{ fill: c.muted, fontSize: 10 }} stroke={c.muted} allowDecimals={false} />
-                <YAxis type="category" dataKey="name" tick={{ fill: c.muted, fontSize: 9 }} stroke={c.muted} width={55} />
+                <XAxis type="number" tick={{ fill: c.muted, fontSize: 12 }} stroke={c.muted} allowDecimals={false} />
+                <YAxis type="category" dataKey="name" tick={{ fill: c.muted, fontSize: 12 }} stroke={c.muted} width={55} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Bar dataKey="alertas" fill={c.primary} radius={[0, 4, 4, 0]} name="Alertas" />
               </BarChart>

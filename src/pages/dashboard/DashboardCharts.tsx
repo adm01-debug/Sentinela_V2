@@ -161,8 +161,8 @@ export const DepartmentPieChart = memo(({ departmentData, isLoading, isError }: 
                 showLabel={false}
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-xl font-bold">{total}</span>
-                <span className="text-[10px] text-muted-foreground uppercase">total</span>
+                <span className="text-lg font-bold">{total}</span>
+                <span className="text-xs text-muted-foreground uppercase">total</span>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-1.5 mt-2">

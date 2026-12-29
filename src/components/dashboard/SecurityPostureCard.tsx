@@ -147,7 +147,7 @@ export function SecurityPostureCard() {
                     </span>
                     {item.shadowMode && (
                       <span
-                        className="text-muted-foreground inline-flex shrink-0 items-center gap-1 text-[10px]"
+                        className="text-muted-foreground inline-flex shrink-0 items-center gap-1 text-xs"
                         title="Shadow mode: score calculado, alerta não disparado"
                       >
                         <EyeOff className="h-3 w-3" aria-hidden="true" />
@@ -196,10 +196,10 @@ export function SecurityPostureCard() {
                 {(dlp?.bySeverity ?? []).map(({ severity, count }) => (
                   <div
                     key={severity}
-                    className={`rounded-lg border p-2 text-center ${LEVEL_STYLE[severity]}`}
+                    className={`rounded-md border p-2 text-center ${LEVEL_STYLE[severity]}`}
                   >
                     <div className="text-lg leading-none font-bold">{count}</div>
-                    <div className="mt-1 text-[10px] uppercase">{LEVEL_LABEL[severity]}</div>
+                    <div className="mt-1 text-xs uppercase">{LEVEL_LABEL[severity]}</div>
                   </div>
                 ))}
               </div>
@@ -208,10 +208,8 @@ export function SecurityPostureCard() {
                 <div className="space-y-3 border-t pt-3">
                   <div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-muted-foreground text-[10px] uppercase">
-                        Tendência (7 dias)
-                      </span>
-                      <span className="text-muted-foreground text-[10px]">
+                      <span className="text-muted-foreground text-xs">Tendência (7 dias)</span>
+                      <span className="text-muted-foreground text-xs">
                         pico {Math.max(...dlp.daily.map((d) => d.count))}/dia
                       </span>
                     </div>
@@ -226,29 +224,23 @@ export function SecurityPostureCard() {
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="rounded-lg border p-2">
+                    <div className="rounded-md border p-2">
                       <div className="text-lg leading-none font-bold">{dlp.blocked}</div>
-                      <div className="text-muted-foreground mt-1 text-[10px] uppercase">
-                        Bloqueios
-                      </div>
+                      <div className="text-muted-foreground mt-1 text-xs">Bloqueios</div>
                     </div>
-                    <div className="rounded-lg border p-2">
+                    <div className="rounded-md border p-2">
                       <div className="text-lg leading-none font-bold">{dlp.redacted}</div>
-                      <div className="text-muted-foreground mt-1 text-[10px] uppercase">
-                        Reda??es
-                      </div>
+                      <div className="text-muted-foreground mt-1 text-xs">Redações</div>
                     </div>
-                    <div className="rounded-lg border p-2">
+                    <div className="rounded-md border p-2">
                       <div className="text-lg leading-none font-bold">{dlp.alertOnly}</div>
-                      <div className="text-muted-foreground mt-1 text-[10px] uppercase">
-                        S? alerta
-                      </div>
+                      <div className="text-muted-foreground mt-1 text-xs">Só alerta</div>
                     </div>
                   </div>
 
                   {dlp.topClassifiers.length > 0 && (
                     <div>
-                      <span className="text-muted-foreground text-[10px] uppercase">
+                      <span className="text-muted-foreground text-xs">
                         Classificadores mais acionados
                       </span>
                       <ul className="mt-1 space-y-1">
@@ -293,7 +285,7 @@ export function SecurityPostureCard() {
                       >
                         <Badge
                           variant="outline"
-                          className={`shrink-0 text-[10px] ${LEVEL_STYLE[item.severity]}`}
+                          className={`shrink-0 text-xs ${LEVEL_STYLE[item.severity]}`}
                         >
                           {LEVEL_LABEL[item.severity]}
                         </Badge>

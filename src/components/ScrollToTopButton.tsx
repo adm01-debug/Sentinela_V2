@@ -28,12 +28,11 @@ export const ScrollToTopButton = memo(function ScrollToTopButton() {
       size="icon"
       onClick={scrollToTop}
       aria-label="Voltar ao topo"
-      className={cn(
-        'fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-6 right-6 z-40 h-10 w-10 rounded-full shadow-lg',
+      className={cn("fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-6 right-6 z-sticky rounded-full shadow-lg",
         'bg-card/90 backdrop-blur-md border-border/60',
         'hover:bg-primary hover:text-primary-foreground hover:border-primary',
         'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        'transition-all duration-300',
+        'transition-all duration-200',
         visible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-4 pointer-events-none'

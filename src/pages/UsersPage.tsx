@@ -95,8 +95,9 @@ export default function UsersPage() {
         actions={
           <div className="flex gap-2">
             <Button
+              size="sm"
               variant="outline"
-              className="h-9 gap-2"
+              className="gap-2"
               onClick={() => exportarUsuarios(filtered)}
               disabled={filtered.length === 0}
             >
@@ -104,7 +105,7 @@ export default function UsersPage() {
               Exportar
             </Button>
             <Link to={ROUTES.ADMIN_USER_INVITE}>
-              <Button className="h-9 gap-2">
+              <Button size="sm" className="gap-2">
                 <Plus className="h-4 w-4" />
                 Convidar
               </Button>
@@ -126,21 +127,25 @@ export default function UsersPage() {
       <Card>
         <CardContent className="divide-y p-0">
           {filtered.map((user) => (
-            <div key={user.id} className="hover:bg-accent/50 flex items-center justify-between p-4">
+            <div key={user.id} className="hover:bg-muted/50 flex items-center justify-between p-4">
               <Link
                 to={generateRoute.adminUser(user.id)}
-                className="flex flex-1 items-center gap-4"
+                className="flex min-w-0 flex-1 items-center gap-4"
               >
                 <Avatar>
                   <AvatarImage src={user.avatar ?? undefined} />
                   <AvatarFallback>{user.name?.charAt(0)}</AvatarFallback>
                 </Avatar>
-                <div>
-                  <p className="font-medium">{user.name}</p>
-                  <p className="text-muted-foreground text-sm">{user.email}</p>
+                <div className="min-w-0">
+                  <p className="truncate font-medium" title={user.name}>
+                    {user.name}
+                  </p>
+                  <p className="text-muted-foreground truncate text-sm" title={user.email}>
+                    {user.email}
+                  </p>
                 </div>
               </Link>
-              <div className="flex items-center gap-4">
+              <div className="ml-4 flex shrink-0 items-center gap-4">
                 <Badge>{label(ROLE, roleNameOf(user))}</Badge>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>

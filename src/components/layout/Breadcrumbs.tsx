@@ -125,7 +125,7 @@ function BreadcrumbsBase({ className, showHome = true }: BreadcrumbsProps) {
               </BreadcrumbItem>
               {breadcrumbTrail.length > 0 && (
                 <BreadcrumbSeparator>
-                  <ChevronRight className="text-muted-foreground/50 h-3.5 w-3.5" />
+                  <ChevronRight className="text-muted-foreground h-3.5 w-3.5" />
                 </BreadcrumbSeparator>
               )}
             </>
@@ -147,7 +147,7 @@ function BreadcrumbsBase({ className, showHome = true }: BreadcrumbsProps) {
                   )}
                   {index < breadcrumbTrail.length - 1 && (
                     <BreadcrumbSeparator>
-                      <ChevronRight className="text-muted-foreground/50 h-3.5 w-3.5" />
+                      <ChevronRight className="text-muted-foreground h-3.5 w-3.5" />
                     </BreadcrumbSeparator>
                   )}
                 </>

@@ -46,7 +46,7 @@ export default function ProfileSettingsPage() {
         <CardContent className="space-y-4">
           <div className="mb-4 flex items-center gap-4">
             <Avatar className="h-16 w-16">
-              <AvatarFallback className="text-xl">
+              <AvatarFallback className="text-lg">
                 {name?.charAt(0) || user?.email?.charAt(0) || "U"}
               </AvatarFallback>
             </Avatar>

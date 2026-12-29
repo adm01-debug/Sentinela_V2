@@ -293,7 +293,7 @@ function ProjectsPage() {
   return (
     <>
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Projetos & Tarefas</h1>
             <p className="text-muted-foreground">Gerencie projetos e rastreie tempo por tarefa</p>
@@ -413,7 +413,7 @@ function ProjectsPage() {
                             <p className="text-muted-foreground text-xs">{project.client_name}</p>
                           )}
                           <div className="mt-2 flex items-center gap-2">
-                            <Badge className={`text-[10px] ${statusColors[project.status] || ""}`}>
+                            <Badge className={`text-xs ${statusColors[project.status] || ""}`}>
                               {label(PROJECT_STATUS, project.status)}
                             </Badge>
                             <span className="text-muted-foreground flex items-center gap-1 text-xs">
@@ -430,8 +430,8 @@ function ProjectsPage() {
                         >
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="h-7 w-7"
+                            size="icon-sm"
+                            className=""
                             onClick={() =>
                               setEditingProject({
                                 ...project,
@@ -443,8 +443,8 @@ function ProjectsPage() {
                           </Button>
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="text-destructive hover:text-destructive h-7 w-7"
+                            size="icon-sm"
+                            className="text-destructive hover:text-destructive"
                             onClick={() => setDeletingProjectId(project.id)}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -463,7 +463,7 @@ function ProjectsPage() {
 
           {/* Tasks */}
           <div className="space-y-4 lg:sticky lg:top-4 lg:col-span-2 lg:self-start">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="flex items-center gap-2 text-lg font-semibold">
                 <ListTodo className="h-5 w-5" />
                 Tarefas{projetoAtivo ? ` (${tasks.length})` : ""}
@@ -593,9 +593,7 @@ function ProjectsPage() {
                                 )}
                               </div>
                               <div className="flex items-center gap-2">
-                                <Badge
-                                  className={`text-[10px] ${priorityColors[task.priority] || ""}`}
-                                >
+                                <Badge className={`text-xs ${priorityColors[task.priority] || ""}`}>
                                   {label(TASK_PRIORITY, task.priority)}
                                 </Badge>
                                 {task.estimated_hours && (
@@ -605,8 +603,8 @@ function ProjectsPage() {
                                 )}
                                 <Button
                                   variant="ghost"
-                                  size="icon"
-                                  className="text-destructive hover:text-destructive h-6 w-6"
+                                  size="icon-sm"
+                                  className="text-destructive hover:text-destructive"
                                   onClick={() => setDeletingTaskId(task.id)}
                                 >
                                   <Trash2 className="h-3 w-3" />

@@ -93,11 +93,11 @@ function LinhaPessoa({ pessoa }: { pessoa: SentimentoPessoa }) {
       </TableCell>
       <TableCell>
         {pessoa.confiavel ? (
-          <span className="inline-flex items-center gap-1 text-xs text-emerald-600">
+          <span className="text-success-text inline-flex items-center gap-1 text-xs">
             <ShieldCheck className="h-3.5 w-3.5" /> Leitura confiável
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 text-xs text-amber-600">
+          <span className="text-warning-text inline-flex items-center gap-1 text-xs">
             <AlertTriangle className="h-3.5 w-3.5" /> Sinais de menos
           </span>
         )}
@@ -252,9 +252,9 @@ export default function SentimentPage() {
               </Card>
 
               {confiaveis.length === 0 && (
-                <Card className="border-amber-500/50 bg-amber-500/5">
+                <Card className="border-warning/40 bg-warning/10">
                   <CardContent className="flex items-start gap-3 py-4 text-sm">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                    <Info className="text-warning-text mt-0.5 h-4 w-4 shrink-0" />
                     <p>
                       Nenhum funcionário tem sinal em metade dos eventos do período. Os conectores
                       provavelmente publicam reação só em parte das interacoes. Nesse caso o numero
@@ -344,7 +344,7 @@ export default function SentimentPage() {
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm">
                   <p className="flex items-start gap-2">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <ShieldCheck className="text-success-text mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       <strong>Nenhum texto de conversa e lido.</strong> A entrada de eventos recusa
                       qualquer payload que traga o conteúdo da mensagem. O tom sai do que a
@@ -353,7 +353,7 @@ export default function SentimentPage() {
                     </span>
                   </p>
                   <p className="flex items-start gap-2">
-                    <TrendingDown className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                    <TrendingDown className="text-warning-text mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       <strong>Ausência não é neutralidade.</strong> Evento sem sinal não entra na
                       média. Se poucos eventos trazem sinal, a leitura aparece como não confiável em

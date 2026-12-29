@@ -57,13 +57,14 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       status,
       statusMessage,
       value,
+      defaultValue,
       onChange,
       ...props
     },
     ref
   ) => {
     const [showPassword, setShowPassword] = React.useState(false);
-    const [internalValue, setInternalValue] = React.useState(String(value ?? ""));
+    const [internalValue, setInternalValue] = React.useState(String(value ?? defaultValue ?? ""));
     const localRef = React.useRef<HTMLInputElement | null>(null);
 
     React.useEffect(() => {
@@ -133,7 +134,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               className
             )}
             ref={assignRefs}
-            value={value !== undefined ? value : internalValue}
+            value={value}
+            // Sem `value` quem manda no DOM e o usuario: o campo nao-controlado
+            // guarda o que foi digitado. internalValue apenas espelha para o
+            // botao de limpar e para o valor inicial (defaultValue).
+            defaultValue={value === undefined ? internalValue : undefined}
             onChange={handleChange}
           />
           {hasRightContent && (

@@ -125,10 +125,10 @@ export const AlertsPage = () => {
           unacknowledgedCount > 0 && (
             <Button
               variant="outline"
-              size="sm"
+              size="icon"
               onClick={() => setConfirmarTodos(true)}
               disabled={acknowledgeAll.isPending}
-              className="h-9 gap-2"
+              className="gap-2"
             >
               {acknowledgeAll.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               Reconhecer Todos ({unacknowledgedCount})
@@ -153,16 +153,22 @@ export const AlertsPage = () => {
       </AlertDialog>
 
       {/* Charts — recolhidos para a lista de alertas caber na primeira tela */}
-      {alertsList.length > 0 && (
-        <Collapsible defaultOpen={false}>
-          <div className="flex justify-end">
-            <CollapsibleTrigger asChild>
-              <Button variant="outline" size="sm" className="h-9 gap-2">
-                <BarChart3 className="h-4 w-4" />
-                Graficos
-              </Button>
-            </CollapsibleTrigger>
-          </div>
+      <Collapsible defaultOpen={false} className="space-y-3">
+        <AlertFilters
+          filters={filters}
+          onChange={setFilters}
+          graficos={
+            alertsList.length > 0 ? (
+              <CollapsibleTrigger asChild>
+                <Button variant="outline" size="sm" className="gap-2">
+                  <BarChart3 className="h-4 w-4" />
+                  Graficos
+                </Button>
+              </CollapsibleTrigger>
+            ) : undefined
+          }
+        />
+        {alertsList.length > 0 && (
           <CollapsibleContent>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <Card>
@@ -179,11 +185,11 @@ export const AlertsPage = () => {
                         <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                         <XAxis
                           dataKey="name"
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                         />
                         <YAxis
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                           allowDecimals={false}
                         />
@@ -252,10 +258,9 @@ export const AlertsPage = () => {
               </Card>
             </div>
           </CollapsibleContent>
-        </Collapsible>
-      )}
+        )}
+      </Collapsible>
 
-      <AlertFilters filters={filters} onChange={setFilters} />
       {isError ? (
         <DataError
           title="Não foi possível carregar os alertas"

@@ -65,17 +65,17 @@ export function RecordingStorageCostCard({ className }: RecordingStorageCostCard
               onChange={(e) => setPrice(Number(e.target.value))}
             />
           </div>
-          <div className="rounded-lg border border-border bg-muted/30 p-4">
+          <div className="rounded-md border border-border bg-muted/30 p-4">
             <p className="text-xs text-muted-foreground">Volume ativo</p>
             <p className="text-2xl font-semibold">{formatGb(totals.activeBytes)}</p>
           </div>
-          <div className="rounded-lg border border-border bg-muted/30 p-4">
+          <div className="rounded-md border border-border bg-muted/30 p-4">
             <p className="flex items-center gap-1 text-xs text-muted-foreground">
               <Coins className="h-3 w-3" aria-hidden="true" /> Custo mensal estimado
             </p>
             <p className="text-2xl font-semibold">{formatBRL(totals.monthlyCost)}</p>
           </div>
-          <div className="rounded-lg border border-border bg-muted/30 p-4">
+          <div className="rounded-md border border-border bg-muted/30 p-4">
             <p className="flex items-center gap-1 text-xs text-muted-foreground">
               <Recycle className="h-3 w-3" aria-hidden="true" /> Recuperado por retenção
             </p>
@@ -115,7 +115,7 @@ export function RecordingStorageCostCard({ className }: RecordingStorageCostCard
               </ResponsiveContainer>
             </div>
 
-            <ul className="divide-y divide-border rounded-lg border border-border">
+            <ul className="divide-y divide-border rounded-md border border-border">
               {usage.map((item) => (
                 <li
                   key={item.companyId}

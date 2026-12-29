@@ -31,14 +31,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { WelcomeBanner } from "@/components/WelcomeBanner";
+import { OnboardingChecklist } from "@/components/onboarding/OnboardingChecklist";
 
 import { PresentationMode } from "@/components/dashboard/PresentationMode";
 import { useDashboardLayout } from "@/hooks/useDashboardLayout";
 import { AIInsights } from "@/components/dashboard/AIInsights";
 import { TopApplicationsCard } from "@/components/dashboard/TopApplicationsCard";
-import { OnboardingChecklist } from "@/components/onboarding/OnboardingChecklist";
 import { SecurityPostureCard } from "@/components/dashboard/SecurityPostureCard";
 import {
   DashboardDeadlines,
@@ -256,7 +256,7 @@ export const DashboardPage = () => {
   const alertsCount = stats?.alertsCount ?? 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <WelcomeBanner />
       <OnboardingChecklist />
 
@@ -265,7 +265,7 @@ export const DashboardPage = () => {
         description={`${t("dashboard.subtitle")} — ${new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}`}
         showBackButton={false}
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div
               className="text-muted-foreground mr-2 hidden items-center gap-1.5 text-xs sm:flex"
               aria-live="polite"
@@ -278,7 +278,7 @@ export const DashboardPage = () => {
                 Ao vivo · {now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
               </span>
             </div>
-            <div role="tablist" aria-label="Período" className="mr-2 flex gap-1">
+            <div role="tablist" aria-label="Período" className="flex gap-1 sm:mr-2">
               {(["day", "week", "month"] as Period[]).map((p) => (
                 <Button
                   key={p}
@@ -286,7 +286,7 @@ export const DashboardPage = () => {
                   aria-selected={period === p}
                   variant={period === p ? "default" : "outline"}
                   onClick={() => setPeriod(p)}
-                  className="min-h-11 min-w-11 px-3"
+                  className="min-h-11 min-w-11 px-3 sm:min-h-9 sm:min-w-9"
                 >
                   {p === "day" ? "Dia" : p === "week" ? "Semana" : "Mês"}
                 </Button>
@@ -295,7 +295,7 @@ export const DashboardPage = () => {
             <Button
               variant="outline"
               onClick={() => setShowFilters(!showFilters)}
-              className="min-h-11 min-w-11"
+              className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
               aria-label={departmentFilter !== ALL_DEPARTMENTS ? "Filtros (1 ativo)" : "Filtros"}
               aria-expanded={showFilters}
             >
@@ -360,7 +360,7 @@ export const DashboardPage = () => {
       />
 
       {showFilters && (
-        <div className="bg-muted/30 flex items-center gap-4 rounded-lg border p-3">
+        <div className="bg-muted/30 flex items-center gap-4 rounded-md border p-3">
           <Select value={departmentFilter} onValueChange={setDepartmentFilter}>
             <SelectTrigger className="w-[180px]">
               <SelectValue placeholder="Departamento" />

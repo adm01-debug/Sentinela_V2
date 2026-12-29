@@ -15,17 +15,23 @@ export function useChartColors() {
 
     const resolve = (varName: string): string => {
       const val = style.getPropertyValue(varName).trim();
-      return val ? `hsl(${val})` : '#6366f1';
+      return val ? `hsl(${val})` : 'currentColor';
     };
 
+    const series = [1, 2, 3, 4, 5, 6].map((index) => resolve(`--chart-${index}`));
+    const muted = resolve('--muted-foreground');
+    const axisTick = { fill: muted, fontSize: 12 };
+
     return {
+      series,
+      axisTick,
       primary: resolve('--primary'),
       accent: resolve('--accent'),
       success: resolve('--success'),
       warning: resolve('--warning'),
       info: resolve('--info'),
       destructive: resolve('--destructive'),
-      muted: resolve('--muted-foreground'),
+      muted,
       foreground: resolve('--foreground'),
       border: resolve('--border'),
       card: resolve('--card'),

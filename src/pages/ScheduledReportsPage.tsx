@@ -98,7 +98,7 @@ export default function ScheduledReportsPage() {
         description="Configure relatórios automáticos e periódicos por e-mail"
         showBackButton={false}
         actions={
-          <Button onClick={handleOpenCreate} className="h-9 gap-2">
+          <Button size="sm" onClick={handleOpenCreate} className="gap-2">
             <Plus className="h-4 w-4" />
             Novo Agendamento
           </Button>
@@ -188,13 +188,13 @@ export default function ScheduledReportsPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="truncate font-medium">{r.name}</p>
-                    <Badge variant={r.is_active ? "default" : "secondary"} className="text-[10px]">
+                    <Badge variant={r.is_active ? "default" : "secondary"} className="text-xs">
                       {r.is_active ? "Ativo" : "Inativo"}
                     </Badge>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-xs">
                       {scheduleLabels[r.schedule] || r.schedule}
                     </Badge>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-xs">
                       {formatLabels[r.format] || r.format}
                     </Badge>
                   </div>
@@ -221,8 +221,8 @@ export default function ScheduledReportsPage() {
                 <div className="flex shrink-0 items-center gap-2">
                   <Button
                     variant="outline"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
+                    className=""
                     disabled={isRunning}
                     onClick={() => handleRunNow(r.id)}
                     title="Executar agora"
@@ -231,16 +231,16 @@ export default function ScheduledReportsPage() {
                   </Button>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
+                    className=""
                     onClick={() => handleOpenEdit(r)}
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </Button>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="text-destructive hover:text-destructive h-8 w-8"
+                    size="icon-sm"
+                    className="text-destructive hover:text-destructive"
                     onClick={() => {
                       setDeletingReport(r);
                       setIsDeleteDialogOpen(true);
