@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7f0cec5c5` · branch `main` · 2026-12-29 20:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4ac6fc5165` · branch `main` · 2026-12-29 21:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2527,7 +2527,7 @@ _nenhum item encontrado_
 | `MIN_CHUNK_CHARS` | `32` | `src/hooks/useDlpFingerprintsPage.ts` |
 | `MAX_CHUNKS_PER_DOCUMENT` | `2000` | `src/hooks/useDlpFingerprintsPage.ts` |
 | `ROW_LIMIT` | `5000` | `src/hooks/useDlpFingerprintsPage.ts` |
-| `BASE_TITLE` | `'Sentinela'` | `src/hooks/useDocumentTitle.ts` |
+| `BASE_TITLE` | `"Sentinela"` | `src/hooks/useDocumentTitle.ts` |
 | `DESCRIPTION_MAX_LENGTH` | `280` | `src/hooks/useFeatureFlagsPage.ts` |
 | `MAX_ROWS` | `1000` | `src/hooks/useFileTransfers.ts` |
 | `UNKNOWN_EMPLOYEE` | `"Funcionário não identificado"` | `src/hooks/useGeofenceEvents.ts` |
@@ -3323,7 +3323,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2726 testes em 238 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2738 testes em 239 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3390,6 +3390,7 @@ _nenhum item encontrado_
 | `src/test/osm-map.test.tsx` | 12 | OsmMap · valida coordenadas dentro do intervalo do Web Mercator · projeta o centro do mundo no meio da imagem de tiles · escolhe o zoom para caber todos os marcadores … |
 | `src/test/policy-ack-pendings.test.ts` | 12 | normalizePersonName · ignora acento, caixa e espaco nas pontas · trata nulo como vazio · buildPendingAcks … |
 | `src/test/retention-policies.test.tsx` | 12 | resolveEffectiveRetention · usa o fallback do codigo quando nao existe politica nenhuma · nao inventa retencao para tipo sem job de expurgo · politica ativa da empresa vence a global … |
+| `src/test/route-names.test.ts` | 12 | route-names · toda rota do menu tem nome na lista · toda rota do menu resolve um nome nao vazio · cada entrada tem o texto em portugues (name) … |
 | `src/test/telas-erro-vs-vazio.test.tsx` | 12 | Log de Auditoria · falha de permissão não vira  · falha na segunda consulta também é reportada · sem evento e sem erro continua dizendo que não há evento … |
 | `src/test/validators.test.ts` | 12 | employeeCreateSchema · validates correct employee data · rejects empty name · rejects invalid email … |
 | `src/hooks/__tests__/useOcrTelemetria.test.ts` | 11 | percentil · lista vazia devolve 0 · uma amostra devolve ela mesma · P95 fica entre o penultimo e o ultimo em 20 amostras … |
@@ -3785,6 +3786,7 @@ _nenhum item encontrado_
 | Permission Request Button */} | `src/components/security/NotificationSettings.tsx` |
 | guarda o que foi digitado. internalValue apenas espelha para o | `src/components/ui/input.tsx` |
 | * Regra da casa: nenhuma tela mostra o código do banco. Quando o valor não | `src/constants/labels.ts` |
+| * Regra do padrao: acentuado e so a primeira letra maiuscula. | `src/constants/route-names.ts` |
 | * Exige uma permissao da matriz granular (role_permissions -> permissions). | `src/guards/index.tsx` |
 | /admin/roles, que e o que o negocio realmente controla. | `src/guards/index.tsx` |
 | * O RLS de `settings_audit_log` libera SELECT apenas para admin (policy | `src/hooks/useActivityHeatmap.ts` |
@@ -4036,5 +4038,4 @@ _nenhum item encontrado_
 | `attendance_records`, e comparar com ISO completo empurra o limite superior | `supabase/functions/generate-report/reportRules.ts` |
 | Valor presente mas invalido nao pode virar "sem filtro": o usuario pediu um | `supabase/functions/generate-report/reportRules.ts` |
 | "restricted" nao pode ser servido aqui. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
-| (mapa) precisa saber que o token nao expira na validade informada. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
-| … +143 linhas — lista completa em `context.json` | |
+| … +144 linhas — lista completa em `context.json` | |
