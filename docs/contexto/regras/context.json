@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3076b557df60fe4c25e0bcca4457257a0e99f6a",
+  "sha": "35d53505d87744800075c0d2b386f43f4a913645",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 11:03 UTC",
+  "generated_at": "2026-12-29 12:32 UTC",
   "files_total": 2498,
   "code_files": 1843,
-  "code_lines": 280149
+  "code_lines": 280143
  },
  "version": "1.3.2",
- "facts_hash": "d00562351814b94f",
+ "facts_hash": "85815634ebb4a459",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39635,7 +39635,7 @@
   {
    "module": "src/components",
    "files": 262,
-   "lines": 37713,
+   "lines": 37706,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40399,7 +40399,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 43383,
+   "lines": 43384,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -103737,7 +103737,7 @@
   },
   "src/components/Header.tsx": {
    "path": "src/components/Header.tsx",
-   "lines": 454,
+   "lines": 455,
    "exports": [
     "const Header"
    ],
@@ -104128,7 +104128,7 @@
   },
   "src/components/ScreenCapturesCard.tsx": {
    "path": "src/components/ScreenCapturesCard.tsx",
-   "lines": 667,
+   "lines": 669,
    "exports": [
     "const ScreenCapturesCard"
    ],
@@ -104202,7 +104202,7 @@
   },
   "src/components/ScrollToTopButton.tsx": {
    "path": "src/components/ScrollToTopButton.tsx",
-   "lines": 46,
+   "lines": 45,
    "exports": [
     "const ScrollToTopButton"
    ]
@@ -104258,7 +104258,7 @@
   },
   "src/components/ViolationsByEmployeeChart.tsx": {
    "path": "src/components/ViolationsByEmployeeChart.tsx",
-   "lines": 85,
+   "lines": 64,
    "exports": [
     "function ViolationsByEmployeeChart"
    ]
@@ -104831,7 +104831,7 @@
   },
   "src/components/auth/SsoLoginButton.tsx": {
    "path": "src/components/auth/SsoLoginButton.tsx",
-   "lines": 128,
+   "lines": 135,
    "exports": [
     "function SsoLoginButton"
    ],
@@ -105389,7 +105389,7 @@
   },
   "src/components/gamification/EmployeeGamificationPanel.tsx": {
    "path": "src/components/gamification/EmployeeGamificationPanel.tsx",
-   "lines": 310,
+   "lines": 311,
    "exports": [
     "function EmployeeGamificationPanel"
    ]
@@ -105684,7 +105684,7 @@
   },
   "src/components/navigation/BackButton.tsx": {
    "path": "src/components/navigation/BackButton.tsx",
-   "lines": 57,
+   "lines": 56,
    "exports": [
     "function BackButton"
    ],
@@ -105840,7 +105840,7 @@
   },
   "src/components/reports/ReportRunsPanel.tsx": {
    "path": "src/components/reports/ReportRunsPanel.tsx",
-   "lines": 290,
+   "lines": 295,
    "exports": [
     "function ReportRunsPanel"
    ]
@@ -106550,7 +106550,7 @@
   },
   "src/components/ui/TrendIndicators.tsx": {
    "path": "src/components/ui/TrendIndicators.tsx",
-   "lines": 248,
+   "lines": 251,
    "exports": [
     "function TrendIndicator",
     "function ComparisonIndicator",
@@ -106606,7 +106606,7 @@
   },
   "src/components/ui/button.tsx": {
    "path": "src/components/ui/button.tsx",
-   "lines": 121,
+   "lines": 118,
    "exports": [
     "interface ButtonProps"
    ]
@@ -118930,7 +118930,7 @@
   },
   "src/pages/ApiKeysPage.tsx": {
    "path": "src/pages/ApiKeysPage.tsx",
-   "lines": 472,
+   "lines": 473,
    "exports": [
     "function ApiKeysPage"
    ],
@@ -119048,7 +119048,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 564,
+   "lines": 566,
    "exports": [
     "function Auth"
    ],
@@ -119091,7 +119091,7 @@
   },
   "src/pages/CalendarPage.tsx": {
    "path": "src/pages/CalendarPage.tsx",
-   "lines": 282,
+   "lines": 277,
    "exports": [
     "function CalendarPage"
    ],
@@ -119273,7 +119273,7 @@
   },
   "src/pages/DevicesPage.tsx": {
    "path": "src/pages/DevicesPage.tsx",
-   "lines": 646,
+   "lines": 652,
    "exports": [
     "function DevicesPage"
    ],
@@ -119386,7 +119386,7 @@
   },
   "src/pages/GamificationPage.tsx": {
    "path": "src/pages/GamificationPage.tsx",
-   "lines": 501,
+   "lines": 498,
    "exports": [
     "function GamificationPage"
    ],
@@ -119409,7 +119409,7 @@
   },
   "src/pages/GeofencingPage.tsx": {
    "path": "src/pages/GeofencingPage.tsx",
-   "lines": 508,
+   "lines": 509,
    "exports": [
     "function GeofencingPage"
    ],
@@ -119985,7 +119985,7 @@
   },
   "src/pages/ScreenshotsPage.tsx": {
    "path": "src/pages/ScreenshotsPage.tsx",
-   "lines": 172,
+   "lines": 173,
    "exports": [
     "function ScreenshotsPage"
    ],
@@ -120259,7 +120259,7 @@
   },
   "src/pages/UsersPage.tsx": {
    "path": "src/pages/UsersPage.tsx",
-   "lines": 227,
+   "lines": 228,
    "exports": [
     "function UsersPage"
    ],
@@ -120400,7 +120400,7 @@
   },
   "src/pages/WebhooksPage.tsx": {
    "path": "src/pages/WebhooksPage.tsx",
-   "lines": 450,
+   "lines": 446,
    "exports": [
     "function WebhooksPage"
    ],
@@ -120417,7 +120417,7 @@
   },
   "src/pages/WhatsAppIntegrationPage.tsx": {
    "path": "src/pages/WhatsAppIntegrationPage.tsx",
-   "lines": 409,
+   "lines": 412,
    "exports": [
     "function WhatsAppIntegrationPage"
    ],
@@ -120701,7 +120701,7 @@
   },
   "src/pages/admin/ComplianceFrameworksPage.tsx": {
    "path": "src/pages/admin/ComplianceFrameworksPage.tsx",
-   "lines": 529,
+   "lines": 527,
    "exports": [
     "function ComplianceFrameworksPage"
    ],
@@ -141008,10 +141008,128 @@
   }
  },
  "git": {
-  "sha": "f3076b557df60fe4c25e0bcca4457257a0e99f6a",
+  "sha": "35d53505d87744800075c0d2b386f43f4a913645",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "35d53505d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): E054 botoes em 3 alturas e sem altura escrita a mao (#1007)",
+    "files": [
+     "src/components/AlertList.tsx",
+     "src/components/Header.tsx",
+     "src/components/PWAInstallPrompt.tsx",
+     "src/components/ScrollToTopButton.tsx",
+     "src/components/ViolationCommentsPanel.tsx",
+     "src/components/auth/SsoLoginButton.tsx",
+     "src/components/dashboard/NotificationsWidget.tsx",
+     "src/components/dashboard/PresentationMode.tsx",
+     "src/components/dashboard/QuickTasksWidget.tsx",
+     "src/components/employees/EmployeeFilters.tsx",
+     "src/components/employees/EmployeeTable.tsx",
+     "src/components/exports/XlsxExportButton.tsx",
+     "src/components/gamification/EmployeeGamificationPanel.tsx",
+     "src/components/geofence/GeofenceMapEditor.tsx",
+     "src/components/map/OsmMap.tsx",
+     "src/components/navigation/BackButton.tsx",
+     "src/components/reports/ReportRunsPanel.tsx",
+     "src/components/security/NotificationSettings.tsx",
+     "src/components/security/SecurityAlertsTab.tsx",
+     "src/components/ui/Lightbox.tsx",
+     "src/components/ui/RichTextEditor.tsx",
+     "src/components/ui/SearchInput.tsx",
+     "src/components/ui/button.tsx",
+     "src/components/violations/ViolationTimelineDialog.tsx",
+     "src/pages/ActivitiesPage.tsx",
+     "src/pages/AlertDetailPage.tsx",
+     "src/pages/AlertsPage.tsx",
+     "src/pages/AnalyticsProductivityPage.tsx",
+     "src/pages/ApiKeysPage.tsx",
+     "src/pages/AttendancePage.tsx",
+     "src/pages/Auth.tsx",
+     "src/pages/CalendarPage.tsx",
+     "src/pages/DevicesPage.tsx",
+     "src/pages/EmployeesPage.tsx",
+     "src/pages/GamificationPage.tsx",
+     "src/pages/GeofencingPage.tsx",
+     "src/pages/InternetAccessPage.tsx",
+     "src/pages/MonitoringPage.tsx",
+     "src/pages/ProjectsPage.tsx",
+     "src/pages/ReportDetailPage.tsx",
+     "src/pages/ReportsPage.tsx",
+     "src/pages/ScheduledReportsPage.tsx",
+     "src/pages/ScreenshotsPage.tsx",
+     "src/pages/TeamDetailPage.tsx",
+     "src/pages/TeamsPage.tsx",
+     "src/pages/UsersPage.tsx",
+     "src/pages/ViolationDetailPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/WebhooksPage.tsx",
+     "src/pages/WhatsAppIntegrationPage.tsx",
+     "src/pages/WorkSchedulesPage.tsx",
+     "src/pages/admin/BenchmarkingPage.tsx",
+     "src/pages/admin/FeatureFlagsPage.tsx",
+     "src/pages/admin/MessageTemplatesPage.tsx"
+    ]
+   },
+   {
+    "sha": "1434d4f07",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): E066 resto das cores soltas passa a vir do tema (#1017)",
+    "files": [
+     "src/components/AlertSettingsPanel.tsx",
+     "src/components/EmployeeViolationsRanking.tsx",
+     "src/components/KeystrokeActivityCard.tsx",
+     "src/components/ProductivityCard.tsx",
+     "src/components/ViolationsByEmployeeChart.tsx",
+     "src/components/geofence/GeofencePositionCheck.tsx",
+     "src/components/map/OsmMap.tsx",
+     "src/components/security/IPWhitelistManager.tsx",
+     "src/components/security/SecurityPostureCard.tsx",
+     "src/components/ui/RichTextEditor.tsx",
+     "src/components/ui/TrendIndicators.tsx",
+     "src/hooks/useCollaborationSentiment.ts",
+     "src/hooks/useGamification.ts",
+     "src/lib/uebaLevels.ts",
+     "src/pages/AIAnalysisPage.tsx",
+     "src/pages/ApiDocsPage.tsx",
+     "src/pages/DepartmentDetailPage.tsx",
+     "src/pages/EmployeeDetailPage.tsx",
+     "src/pages/FontesSincronizacaoPage.tsx",
+     "src/pages/GamificationPage.tsx",
+     "src/pages/HoursTrackingPage.tsx",
+     "src/pages/InternetAccessPage.tsx",
+     "src/pages/TrendForecastPage.tsx",
+     "src/pages/WorkSchedulesPage.tsx",
+     "src/pages/admin/ComplianceFrameworksPage.tsx",
+     "src/pages/admin/DisasterRecoveryPage.tsx",
+     "src/pages/admin/EdgeFunctionDashboard.tsx",
+     "src/pages/admin/ProcessMiningPage.tsx",
+     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
+     "src/pages/admin/SentimentPage.tsx",
+     "src/pages/admin/SsoSettingsPage.tsx",
+     "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx"
+    ]
+   },
+   {
+    "sha": "1b5ceabba",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): E065 cores de senha, capturas, comentarios e feedback vem do tema (#1016)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/ScreenCapturesCard.tsx",
+     "src/components/ViolationCommentsPanel.tsx",
+     "src/components/auth/PasswordResetApprovalPanel.tsx",
+     "src/components/auth/PasswordResetRequestForm.tsx",
+     "src/components/auth/PasswordStrengthChecker.tsx",
+     "src/components/ui/Feedback.tsx",
+     "src/pages/ResetPasswordPage.tsx"
+    ]
+   },
    {
     "sha": "f3076b557",
     "date": "2026-12-29",
@@ -141769,149 +141887,88 @@
      "src/components/AlertFilters.tsx",
      "src/components/AlertList.tsx"
     ]
-   },
-   {
-    "sha": "2c54d1c98",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(i18n): mostrar severidade, status e tipo das violações em português (E134) (#979)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/ScreenCapturesCard.tsx",
-     "src/components/ViolationsByTypeChart.tsx",
-     "src/components/ViolationsDrilldownDialog.tsx",
-     "src/components/admin/SlackDlqCard.tsx",
-     "src/components/admin/SlackFallbackHistoryCard.tsx",
-     "src/components/disputes/DisputeSlaAlertsCard.tsx",
-     "src/components/employees/EmployeeViolationsTab.tsx",
-     "src/components/recordings/RecordingEventTimeline.tsx",
-     "src/components/security/SecurityAlertsTab.tsx",
-     "src/components/violations/ViolationDetailDialog.tsx",
-     "src/components/violations/ViolationTimelineDialog.tsx",
-     "src/hooks/useAlerts.ts",
-     "src/hooks/useDailyJourney.ts",
-     "src/hooks/useDashboard.ts",
-     "src/hooks/useDashboardWidgets.ts",
-     "src/hooks/useNotifications.ts",
-     "src/hooks/useRecordingSessions.ts",
-     "src/hooks/useSecurityNotifications.ts",
-     "src/lib/violation-labels.ts",
-     "src/pages/ViolationDetailPage.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/admin/DLPIncidentsPage.tsx",
-     "src/pages/admin/DLPPoliciesPage.tsx",
-     "src/utils/violationsPdf.ts"
-    ]
-   },
-   {
-    "sha": "3abcb1e71",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(i18n): traduzir filtros, tabela e gráfico da tela Atividades (E132) (#977)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/ActivityFilters.tsx",
-     "src/components/ActivityTable.tsx",
-     "src/components/ApplicationBreakdown.tsx"
-    ]
-   },
-   {
-    "sha": "8042a13ed",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(a11y): traduzir os textos em inglês dos componentes base (E131) (#976)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/ui/breadcrumb.tsx",
-     "src/components/ui/dialog.tsx",
-     "src/components/ui/input.tsx",
-     "src/components/ui/pagination.tsx",
-     "src/components/ui/sheet.tsx",
-     "src/hooks/useSkipLinks.ts",
-     "src/test/breadcrumbs.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    28
+    26
+   ],
+   [
+    "src/pages/GamificationPage.tsx",
+    7
    ],
    [
     "src/pages/ViolationsPage.tsx",
     7
    ],
    [
+    "src/pages/CalendarPage.tsx",
+    6
+   ],
+   [
+    "src/components/Header.tsx",
+    5
+   ],
+   [
+    "src/pages/DevicesPage.tsx",
+    5
+   ],
+   [
+    "src/pages/admin/BenchmarkingPage.tsx",
+    5
+   ],
+   [
+    "src/pages/admin/ComplianceFrameworksPage.tsx",
+    5
+   ],
+   [
+    "src/pages/admin/SentimentPage.tsx",
+    5
+   ],
+   [
     "src/components/ui/select.tsx",
     5
    ],
    [
-    "src/pages/CalendarPage.tsx",
-    5
-   ],
-   [
-    "src/pages/GamificationPage.tsx",
-    5
-   ],
-   [
-    "src/components/AppSidebar.tsx",
-    4
-   ],
-   [
-    "src/components/ui/sheet.tsx",
-    4
-   ],
-   [
-    "src/pages/DevicesPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/EdrConsolesPage.tsx",
-    4
-   ],
-   [
-    "src/components/Header.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/BenchmarkingPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/ComplianceFrameworksPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/DisputeEscalationAuditPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/FinopsPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/SIEMPage.tsx",
-    4
-   ],
-   [
-    "src/components/ui/input.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/FocusTimePage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/SentimentPage.tsx",
-    4
-   ],
-   [
     "src/components/ScrollToTopButton.tsx",
-    3
+    4
    ],
    [
-    "src/layouts/MainLayout.tsx",
-    3
+    "src/components/map/OsmMap.tsx",
+    4
+   ],
+   [
+    "src/components/ui/RichTextEditor.tsx",
+    4
+   ],
+   [
+    "src/pages/ApiKeysPage.tsx",
+    4
+   ],
+   [
+    "src/pages/AttendancePage.tsx",
+    4
+   ],
+   [
+    "src/pages/MonitoringPage.tsx",
+    4
+   ],
+   [
+    "src/pages/ProjectsPage.tsx",
+    4
+   ],
+   [
+    "src/pages/ReportDetailPage.tsx",
+    4
+   ],
+   [
+    "src/pages/UsersPage.tsx",
+    4
+   ],
+   [
+    "src/pages/WorkSchedulesPage.tsx",
+    4
    ]
   ]
  }
