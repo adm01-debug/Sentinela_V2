@@ -252,9 +252,9 @@ export default function GamificationPage() {
                 </PieChart>
               </ResponsiveContainer>
             </div>
-            <div className="mt-1 flex justify-center gap-3">
+            <div className="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1">
               {levelData.map((d) => (
-                <div key={d.name} className="flex items-center gap-1.5 text-xs">
+                <div key={d.name} className="flex items-center gap-1.5 text-xs whitespace-nowrap">
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: d.color }} />
                   <span className="text-muted-foreground">{d.name}</span>
                   <span className="font-medium">{d.value}</span>

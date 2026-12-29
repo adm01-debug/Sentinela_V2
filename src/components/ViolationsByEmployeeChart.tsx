@@ -34,31 +34,35 @@ export function ViolationsByEmployeeChart({ violations }: ViolationsByEmployeeCh
       {} as Record<string, number>
     );
 
-    return Object.entries(employeeCounts)
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 10);
+    return (
+      Object.entries(employeeCounts)
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count)
+        // 6 nomes cabem na altura de 180px do cartao; 10 estouravam.
+        .slice(0, 6)
+    );
   }, [violations]);
 
   if (data.length === 0) {
     return (
-      <div className="text-muted-foreground flex h-[250px] items-center justify-center">
+      <div className="text-muted-foreground flex h-full items-center justify-center text-center">
         Nenhuma violação registrada
       </div>
     );
   }
 
   return (
-    <ResponsiveContainer width="100%" height={250}>
-      <BarChart data={data} layout="vertical" margin={{ top: 5, right: 30, left: 80, bottom: 5 }}>
+    <ResponsiveContainer width="100%" height="100%">
+      <BarChart data={data} layout="vertical" margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-        <XAxis type="number" stroke="hsl(var(--muted-foreground))" />
+        <XAxis type="number" stroke="hsl(var(--muted-foreground))" allowDecimals={false} />
         <YAxis
           type="category"
           dataKey="name"
           stroke="hsl(var(--muted-foreground))"
           tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
-          width={75}
+          tickFormatter={(v: string) => (v.length > 14 ? `${v.slice(0, 14)}…` : v)}
+          width={90}
         />
         <Tooltip
           contentStyle={{
