@@ -165,9 +165,9 @@ function HoursTrackingPage() {
       />
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <CardContent className="flex items-center gap-3 p-3 md:p-4">
             <Clock className="text-primary h-8 w-8" />
             <div>
               <p className="text-muted-foreground text-sm">Total de Horas</p>
@@ -176,7 +176,7 @@ function HoursTrackingPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <CardContent className="flex items-center gap-3 p-3 md:p-4">
             <Users className="h-8 w-8 text-blue-600" />
             <div>
               <p className="text-muted-foreground text-sm">Funcionários Ativos</p>
@@ -185,7 +185,7 @@ function HoursTrackingPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <CardContent className="flex items-center gap-3 p-3 md:p-4">
             <TrendingUp className="h-8 w-8 text-green-600" />
             <div>
               <p className="text-muted-foreground text-sm">Média por Funcionário</p>
@@ -194,7 +194,7 @@ function HoursTrackingPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <CardContent className="flex items-center gap-3 p-3 md:p-4">
             <Target className="h-8 w-8 text-orange-600" />
             <div>
               <p className="text-muted-foreground text-sm">Projetos Ativos</p>

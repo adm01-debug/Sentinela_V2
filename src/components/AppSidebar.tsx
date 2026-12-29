@@ -432,7 +432,7 @@ export const AppSidebar = memo(function AppSidebar({
                               to={item.path}
                               onClick={onNavigate}
                               className={cn(
-                                "group relative flex items-center gap-2.5 rounded-md px-2 py-[7px] text-[13px] transition-all duration-150",
+                                "group relative flex items-center gap-2.5 rounded-md px-2 py-[7px] text-[13px] transition-all duration-150 max-md:min-h-11",
                                 isActive
                                   ? "bg-[hsl(var(--sidebar-primary)/0.15)] font-medium text-[hsl(var(--sidebar-primary))]"
                                   : "text-[hsl(var(--sidebar-foreground))] hover:bg-[hsl(var(--sidebar-accent))] hover:text-[hsl(var(--sidebar-accent-foreground))]"

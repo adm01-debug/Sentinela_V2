@@ -187,7 +187,7 @@ export default function EdrConsolesPage() {
         actions={<Button onClick={abrirNovo}>Novo console</Button>}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Detecções</CardDescription>
@@ -243,7 +243,7 @@ export default function EdrConsolesPage() {
             />
           ) : (
             <Card>
-              <CardContent className="pt-6">
+              <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -331,7 +331,7 @@ export default function EdrConsolesPage() {
             />
           ) : (
             <Card>
-              <CardContent className="pt-6">
+              <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -429,7 +429,7 @@ export default function EdrConsolesPage() {
             />
           ) : (
             <Card>
-              <CardContent className="pt-6">
+              <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
                 <Table>
                   <TableHeader>
                     <TableRow>

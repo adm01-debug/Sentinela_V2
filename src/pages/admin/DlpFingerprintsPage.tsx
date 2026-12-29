@@ -114,7 +114,7 @@ export default function DlpFingerprintsPage() {
         </AlertDescription>
       </Alert>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Documentos registrados</CardDescription>
@@ -297,7 +297,7 @@ export default function DlpFingerprintsPage() {
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               <div className="space-y-2">
                 <Label htmlFor="fp-name">Nome do documento</Label>
                 <Input
@@ -325,7 +325,7 @@ export default function DlpFingerprintsPage() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               <div className="space-y-2">
                 <Label htmlFor="fp-severity">Severidade ao detectar</Label>
                 <Select

@@ -214,8 +214,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E138 — Pôr acentos em Ajuda, Papéis, conta, painel, métricas e relatórios (A/M)
 - [ ] E139 — Usar letra de 16 px nos campos no celular (M/P)
 - [ ] E140 — Afastar a barra do celular da faixa do iPhone e aumentar a letra dos atalhos (M/P)
-- [ ] E141 — Colocar os cartões de número em duas colunas no celular em 20 telas (M/M)
-- [ ] E142 — Dar área de toque de 44 px a botões, campos, abas e menu no celular (M/M)
+- [x] E141 — Colocar os cartões de número em duas colunas no celular em 20 telas (M/M)
+- [x] E142 — Dar área de toque de 44 px a botões, campos, abas e menu no celular (M/M)
 - [ ] E143 — Pôr acentos nas telas de configuração, limites, modelos e integrações (A/M)
 - [ ] E144 — Usar um só nome para cada coisa: Funcionário, Violação, Papel, Pontuação (M/M)
 - [ ] E145 — Usar vírgula nos decimais e dia/mês/ano nas datas, sem errar o prazo do caso forense (A/M)
@@ -2219,7 +2219,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'grid grid-cols-2 gap-3 ' src/pages/TimeClockPage.tsx src/pages/TimesheetsPage.tsx src/pages/AttendancePage.tsx src/pages/HoursTrackingPage.tsx src/pages/GeofenceViolationsPage.tsx src/pages/admin/FocusTimePage.tsx src/pages/AnalyticsPage.tsx src/pages/AIAnalysisPage.tsx src/pages/SmartRecommendationsPage.tsx src/pages/admin/BenchmarkingPage.tsx src/pages/admin/DLPRedactionLogPage.tsx src/pages/admin/SensitiveKeywordsPage.tsx src/pages/admin/DlpFingerprintsPage.tsx src/pages/admin/SIEMPage.tsx src/pages/admin/MitreMappingPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/admin/CoachingNudgesPage.tsx src/pages/admin/SentimentPage.tsx src/pages/admin/EdrConsolesPage.tsx src/pages/admin/ThreatIntelPage.tsx | wc -l` → >=23 (hoje 0). Em 375 px os cartões ficam em pares e nenhum número sai do cartão; em /attendance e /analytics a lista ou o gráfico começa pelo menos 150 px mais acima; em 1366 px nada muda.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E142 — Dar área de toque de 44 px a botões, campos, abas e menu no celular
 
@@ -2233,7 +2233,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -l 'max-md:min-h-11' src/components/ui/button.tsx src/components/ui/input.tsx src/components/ui/select.tsx src/components/ui/tabs.tsx src/components/Header.tsx src/components/AppSidebar.tsx | wc -l` → >=6 (hoje 0). Em 375 px os botões do topo, as abas, os campos e os itens do menu medem 44 px ou mais; o topo continua em uma linha; em 1366 px as medidas não mudam.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: E054
-- Status: [ ]
+- Status: [x]
 
 ### E143 — Pôr acentos nas telas de configuração, limites, modelos e integrações
 
