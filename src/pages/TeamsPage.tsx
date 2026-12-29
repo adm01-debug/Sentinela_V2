@@ -384,7 +384,7 @@ export default function TeamsPage() {
                 {t("common.cancel")}
               </AlertDialogCancel>
               <AlertDialogAction
-              variant="destructive"
+                variant="destructive"
                 onClick={handleConfirmDelete}
                 disabled={deleteTeam.isPending}
               >
