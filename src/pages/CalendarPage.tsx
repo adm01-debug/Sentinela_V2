@@ -9,6 +9,10 @@ import {
   UserCheck,
   UserX,
   Clock,
+  CheckCircle,
+  XCircle,
+  AlertTriangle,
+  Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ErrorEmptyState } from "@/components/EmptyStates";
@@ -20,6 +24,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { useCalendar } from "@/hooks/useCalendar";
 import { supabase } from "@/integrations/supabase/client";
 import { ATTENDANCE_STATUS } from "@/constants/labels";
+import { cn } from "@/lib/utils";
 
 interface AttendanceRecord {
   id: string;
@@ -33,11 +38,21 @@ interface AttendanceRecord {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  present: "bg-green-500/10 text-green-700 border-green-500/20",
-  absent: "bg-red-500/10 text-red-700 border-red-500/20",
-  late: "bg-yellow-500/10 text-yellow-700 border-yellow-500/20",
-  partial: "bg-yellow-500/10 text-yellow-700 border-yellow-500/20",
-  holiday: "bg-blue-500/10 text-blue-700 border-blue-500/20",
+  present: "bg-success/10 text-foreground border-success/20",
+  absent: "bg-destructive/10 text-foreground border-destructive/20",
+  late: "bg-warning/10 text-foreground border-warning/20",
+  partial: "bg-warning/10 text-foreground border-warning/20",
+  holiday: "bg-info/10 text-foreground border-info/20",
+};
+
+// Um desenho por situacao, para o celular caber em 34px.
+const STATUS_ICONS: Record<string, typeof Info> = {
+  present: CheckCircle,
+  absent: XCircle,
+  late: Clock,
+  partial: AlertTriangle,
+  early_departure: AlertTriangle,
+  holiday: Info,
 };
 
 export default function CalendarPage() {
@@ -184,23 +199,43 @@ export default function CalendarPage() {
                     return (
                       <div
                         key={dateKey}
-                        className={`hover:bg-accent/50 min-h-[60px] rounded-lg border p-1.5 text-xs transition-colors ${
-                          isToday(day)
-                            ? "border-primary ring-primary/40 ring-1"
-                            : "border-transparent"
-                        } ${dominant ? (STATUS_COLORS[dominant] ?? "") : ""}`}
+                        className={cn(
+                          "hover:bg-accent/50 min-h-[60px] min-w-0 overflow-hidden rounded-lg border p-1.5 text-xs transition-colors",
+                          dominant
+                            ? (STATUS_COLORS[dominant] ?? "border-transparent")
+                            : "border-transparent",
+                          isToday(day) && "border-primary ring-primary/40 ring-1"
+                        )}
                       >
                         <span
                           className={`mb-0.5 block text-right font-medium ${isToday(day) ? "text-primary" : ""}`}
                         >
                           {format(day, "d")}
                         </span>
-                        {dominant && (
-                          <span className="block text-center text-[10px] leading-tight">
-                            {ATTENDANCE_STATUS[dominant] ?? "Outro"}
-                            {dayRecords.length > 1 && ` ×${dayRecords.length}`}
-                          </span>
-                        )}
+                        {dominant &&
+                          (() => {
+                            const Icone = STATUS_ICONS[dominant] ?? Info;
+                            const nome = ATTENDANCE_STATUS[dominant] ?? "Outro";
+                            const resumo = `${nome}${dayRecords.length > 1 ? ` ×${dayRecords.length}` : ""}`;
+                            return (
+                              <>
+                                <span
+                                  className="flex justify-center sm:hidden"
+                                  role="img"
+                                  aria-label={resumo}
+                                  title={resumo}
+                                >
+                                  <Icone className="h-3.5 w-3.5" aria-hidden="true" />
+                                </span>
+                                <span
+                                  className="hidden truncate text-center text-xs sm:block"
+                                  title={resumo}
+                                >
+                                  {resumo}
+                                </span>
+                              </>
+                            );
+                          })()}
                       </div>
                     );
                   })}

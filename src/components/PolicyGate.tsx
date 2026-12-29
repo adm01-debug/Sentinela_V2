@@ -108,11 +108,11 @@ export function PolicyGate({ children }: PolicyGateProps) {
                 </p>
               </div>
 
-              <div className="mb-6 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4">
+              <div className="border-warning/30 bg-warning/10 mb-6 rounded-md border p-4">
                 <div className="flex items-start gap-3">
-                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+                  <AlertTriangle className="text-warning mt-0.5 h-5 w-5 shrink-0" />
                   <div className="text-sm">
-                    <p className="mb-1 font-medium text-amber-400">Confirmação Obrigatória</p>
+                    <p className="text-foreground mb-1 font-medium">Confirmação Obrigatória</p>
                     <p className="text-muted-foreground">
                       Esta confirmação inclui captura de foto em tempo real e sua localização atual.
                       Esses dados são necessários para validar sua identidade e registrar o aceite

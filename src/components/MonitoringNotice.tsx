@@ -1,33 +1,33 @@
-import { useState } from 'react';
-import { AlertTriangle, Eye, X, ExternalLink } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { cn } from '@/lib/utils';
+import { useState } from "react";
+import { AlertTriangle, Eye, X, ExternalLink } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { cn } from "@/lib/utils";
 
 interface MonitoringNoticeProps {
   text?: string;
-  variant?: 'admin' | 'employee';
+  variant?: "admin" | "employee";
   dismissible?: boolean;
   className?: string;
   clickable?: boolean;
 }
 
-export function MonitoringNotice({ 
-  text = 'Este dispositivo está sendo monitorado para fins de segurança corporativa.',
-  variant = 'employee',
+export function MonitoringNotice({
+  text = "Este dispositivo está sendo monitorado para fins de segurança corporativa.",
+  variant = "employee",
   dismissible = false,
   className,
-  clickable = true
+  clickable = true,
 }: MonitoringNoticeProps) {
   const [dismissed, setDismissed] = useState(false);
   const navigate = useNavigate();
 
   if (dismissed) return null;
 
-  const isAdmin = variant === 'admin';
+  const isAdmin = variant === "admin";
 
   const handleClick = () => {
     if (clickable && !isAdmin) {
-      navigate('/monitoring-policies');
+      navigate("/monitoring-policies");
     }
   };
 
@@ -35,43 +35,33 @@ export function MonitoringNotice({
     <div
       onClick={handleClick}
       className={cn(
-        'flex items-center gap-3 px-4 py-3 rounded-lg border transition-all',
-        isAdmin 
-          ? 'bg-blue-500/10 border-blue-500/30 text-blue-400'
-          : 'bg-amber-500/10 border-amber-500/30 text-amber-400',
-        clickable && !isAdmin && 'cursor-pointer hover:bg-amber-500/20',
+        "flex items-center gap-3 rounded-md border px-4 py-3 transition-colors",
+        isAdmin
+          ? "bg-info/10 border-info/30 text-foreground"
+          : "bg-warning/10 border-warning/30 text-foreground",
+        clickable && !isAdmin && "hover:bg-warning/20 cursor-pointer",
         className
       )}
     >
-      <div className={cn(
-        'flex items-center justify-center w-10 h-10 rounded-full',
-        isAdmin ? 'bg-blue-500/20' : 'bg-amber-500/20'
-      )}>
-        {isAdmin ? (
-          <Eye className="h-5 w-5" />
-        ) : (
-          <AlertTriangle className="h-5 w-5" />
+      <div
+        className={cn(
+          "flex h-10 w-10 items-center justify-center rounded-full",
+          isAdmin ? "bg-info/20 text-info" : "bg-warning/20 text-warning"
         )}
+      >
+        {isAdmin ? <Eye className="h-5 w-5" /> : <AlertTriangle className="h-5 w-5" />}
       </div>
-      
+
       <div className="flex-1">
-        <p className={cn(
-          'font-medium text-sm',
-          isAdmin ? 'text-blue-300' : 'text-amber-300'
-        )}>
-          {isAdmin ? 'Modo Administrador' : 'Aviso de Monitoramento'}
+        <p className="text-foreground text-sm font-medium">
+          {isAdmin ? "Modo Administrador" : "Aviso de Monitoramento"}
         </p>
-        <p className="text-sm opacity-80">
-          {isAdmin 
-            ? 'Você está visualizando dados de monitoramento dos colaboradores.'
-            : text
-          }
+        <p className="text-muted-foreground text-sm">
+          {isAdmin ? "Você está visualizando dados de monitoramento dos colaboradores." : text}
         </p>
       </div>
 
-      {clickable && !isAdmin && (
-        <ExternalLink className="h-4 w-4 opacity-60" />
-      )}
+      {clickable && !isAdmin && <ExternalLink className="text-muted-foreground h-4 w-4 shrink-0" />}
 
       {dismissible && (
         <button
@@ -79,7 +69,7 @@ export function MonitoringNotice({
             e.stopPropagation();
             setDismissed(true);
           }}
-          className="p-1 hover:bg-white/10 rounded transition-colors"
+          className="hover:bg-muted rounded-md p-1 transition-colors"
         >
           <X className="h-4 w-4" />
         </button>
@@ -89,29 +79,31 @@ export function MonitoringNotice({
 }
 
 // Standalone employee widget component for embedding
-export function EmployeeMonitoringWidget({ 
-  noticeText = 'Este dispositivo está sendo monitorado para fins de segurança corporativa.'
-}: { noticeText?: string }) {
+export function EmployeeMonitoringWidget({
+  noticeText = "Este dispositivo está sendo monitorado para fins de segurança corporativa.",
+}: {
+  noticeText?: string;
+}) {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate('/monitoring-policies');
+    navigate("/monitoring-policies");
   };
 
   return (
-    <div 
+    <div
       onClick={handleClick}
-      className="fixed bottom-4 right-4 z-50 max-w-sm animate-in slide-in-from-bottom-4 cursor-pointer"
+      className="animate-in slide-in-from-bottom-4 fixed right-4 bottom-4 z-50 max-w-sm cursor-pointer"
     >
-      <div className="flex items-center gap-3 px-4 py-3 rounded-lg border bg-background/95 backdrop-blur border-amber-500/30 shadow-lg hover:bg-amber-500/10 transition-colors">
-        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-amber-500/20">
-          <Eye className="h-4 w-4 text-amber-500" />
+      <div className="bg-background/95 border-warning/30 hover:bg-warning/10 flex items-center gap-3 rounded-md border px-4 py-3 backdrop-blur transition-colors">
+        <div className="bg-warning/20 flex h-8 w-8 items-center justify-center rounded-md">
+          <Eye className="text-warning h-4 w-4" />
         </div>
         <div className="flex-1">
-          <p className="font-medium text-xs text-amber-500">Monitoramento Ativo</p>
-          <p className="text-xs text-muted-foreground">{noticeText}</p>
+          <p className="text-foreground text-xs font-medium">Monitoramento Ativo</p>
+          <p className="text-muted-foreground text-xs">{noticeText}</p>
         </div>
-        <ExternalLink className="h-3 w-3 text-amber-500 opacity-60" />
+        <ExternalLink className="text-warning h-3 w-3 shrink-0" />
       </div>
     </div>
   );

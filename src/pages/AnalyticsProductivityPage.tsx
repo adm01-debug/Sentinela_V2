@@ -216,7 +216,7 @@ export default function AnalyticsProductivityPage() {
               <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             </div>
           ) : (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <WeeklyTrendCard days={Math.max(1, Number(days) || 7)} />
               <ProductivityScoreCard usage={usage} idleSeconds={idleSeconds} />
             </div>
@@ -230,7 +230,7 @@ export default function AnalyticsProductivityPage() {
 
           <WeeklyInsightsCard days={Math.max(1, Number(days) || 7)} />
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Card>
               <CardHeader>
                 <CardTitle>Top Produtivos</CardTitle>
@@ -285,7 +285,7 @@ export default function AnalyticsProductivityPage() {
             <CardHeader>
               <CardTitle>Métricas de Produtividade</CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-4 md:grid-cols-3">
+            <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {metrics.map((m, i) => (
                 <div key={i} className="rounded-lg border p-4 text-center">
                   <p className="text-2xl font-semibold tabular-nums">{m.value}</p>

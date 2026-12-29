@@ -33,6 +33,7 @@ export const ATTENDANCE_STATUS: Record<string, string> = {
   late: "Atrasado",
   partial: "Parcial",
   holiday: "Feriado",
+  early_departure: "Saída antecipada",
   half_day: "Meio período",
   vacation: "Férias",
   leave: "Afastamento",

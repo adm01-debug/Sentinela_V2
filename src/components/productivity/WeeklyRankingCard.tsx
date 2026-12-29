@@ -1,8 +1,8 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
-import { Skeleton } from '@/components/Skeleton';
-import { Trophy, Medal, Award, Users } from 'lucide-react';
-import { useWeeklyProductivityRanking } from '@/hooks/useWeeklyProductivityRanking';
+import { Trophy, Medal, Award, Users } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Skeleton } from "@/components/Skeleton";
+import { useWeeklyProductivityRanking } from "@/hooks/useWeeklyProductivityRanking";
 
 interface Props {
   days?: number;
@@ -17,10 +17,10 @@ function formatHours(seconds: number): string {
 }
 
 function rankIcon(index: number) {
-  if (index === 0) return <Trophy className="h-4 w-4 text-warning" aria-label="1º lugar" />;
-  if (index === 1) return <Medal className="h-4 w-4 text-muted-foreground" aria-label="2º lugar" />;
-  if (index === 2) return <Award className="h-4 w-4 text-warning/70" aria-label="3º lugar" />;
-  return <span className="text-xs text-muted-foreground w-4 text-center">{index + 1}</span>;
+  if (index === 0) return <Trophy className="text-warning h-4 w-4" aria-label="1º lugar" />;
+  if (index === 1) return <Medal className="text-muted-foreground h-4 w-4" aria-label="2º lugar" />;
+  if (index === 2) return <Award className="text-warning/70 h-4 w-4" aria-label="3º lugar" />;
+  return <span className="text-muted-foreground w-4 text-center text-xs">{index + 1}</span>;
 }
 
 export function WeeklyRankingCard({ days = 7, limit = 10 }: Props) {
@@ -31,7 +31,7 @@ export function WeeklyRankingCard({ days = 7, limit = 10 }: Props) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Trophy className="h-4 w-4 text-warning" /> Ranking semanal
+            <Trophy className="text-warning h-4 w-4" /> Ranking semanal
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -51,16 +51,17 @@ export function WeeklyRankingCard({ days = 7, limit = 10 }: Props) {
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Trophy className="h-4 w-4 text-warning" /> Ranking semanal
+            <Trophy className="text-warning h-4 w-4" /> Ranking semanal
           </CardTitle>
-          <div className="flex items-center gap-1 text-xs text-muted-foreground">
-            <Users className="h-3.5 w-3.5" /> Média da equipe: <span className="font-semibold text-foreground">{teamAvg}%</span>
+          <div className="text-muted-foreground flex items-center gap-1 text-xs">
+            <Users className="h-3.5 w-3.5" /> Média da equipe:{" "}
+            <span className="text-foreground font-semibold">{teamAvg}%</span>
           </div>
         </div>
       </CardHeader>
       <CardContent>
         {entries.length === 0 ? (
-          <div className="py-8 text-center text-sm text-muted-foreground">
+          <div className="text-muted-foreground py-8 text-center text-sm">
             Sem dados de produtividade nos últimos {days} dias.
           </div>
         ) : (
@@ -69,18 +70,27 @@ export function WeeklyRankingCard({ days = 7, limit = 10 }: Props) {
               const aboveAvg = e.score >= teamAvg;
               return (
                 <li key={e.employeeName} className="flex items-center gap-3">
-                  <div className="w-6 flex justify-center">{rankIcon(i)}</div>
-                  <div className="flex-1 min-w-0">
+                  <div className="flex w-6 justify-center">{rankIcon(i)}</div>
+                  <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="truncate text-sm font-medium text-foreground">{e.employeeName}</span>
-                      <span className={`text-sm font-semibold ${aboveAvg ? 'text-success' : 'text-muted-foreground'}`}>
+                      <span
+                        className="text-foreground truncate text-sm font-medium"
+                        title={e.employeeName}
+                      >
+                        {e.employeeName}
+                      </span>
+                      <span
+                        className={`shrink-0 text-sm font-semibold tabular-nums ${aboveAvg ? "text-success" : "text-muted-foreground"}`}
+                      >
                         {e.score}%
                       </span>
                     </div>
-                    <Progress value={e.score} className="h-1.5 mt-1" />
-                    <div className="mt-1 flex items-center justify-between text-[11px] text-muted-foreground">
+                    <Progress value={e.score} className="mt-1 h-1.5" />
+                    <div className="text-muted-foreground mt-1 flex items-center justify-between text-[11px]">
                       <span>{formatHours(e.productiveSeconds)} produtivos</span>
-                      <span>{e.activeDays} {e.activeDays === 1 ? 'dia ativo' : 'dias ativos'}</span>
+                      <span>
+                        {e.activeDays} {e.activeDays === 1 ? "dia ativo" : "dias ativos"}
+                      </span>
                     </div>
                   </div>
                 </li>
