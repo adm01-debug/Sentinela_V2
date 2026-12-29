@@ -4,9 +4,9 @@
 |---|---|
 | nome | generate-report |
 | status | ACTIVE |
-| versão | 681 |
+| versão | 682 |
 | verify_jwt | não |
-| entrypoint | file:///app/supabase/functions/generate-report/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_b4c07214-5b85-47eb-82fe-d96b789f151a_682/source/supabase/functions/generate-report/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/generate-report |
 | fonte no repo | `supabase/functions/generate-report/` |
