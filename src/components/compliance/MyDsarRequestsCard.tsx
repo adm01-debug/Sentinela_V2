@@ -148,10 +148,7 @@ export function MyDsarRequestsCard() {
                     .filter((r) => !DSAR_OPEN_STATUSES.includes(r.status))
                     .map((r) => (
                       <li key={r.id} className="flex flex-wrap items-center gap-2 text-sm">
-                        <Badge
-                          variant="outline"
-                          className={`text-[10px] ${STATUS_STYLE[r.status]}`}
-                        >
+                        <Badge variant="outline" className={`text-xs ${STATUS_STYLE[r.status]}`}>
                           {DSAR_STATUS_LABEL[r.status]}
                         </Badge>
                         <span>{dsarTypeLabel(r.request_type)}</span>

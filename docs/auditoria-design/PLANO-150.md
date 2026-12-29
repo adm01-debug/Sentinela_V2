@@ -93,16 +93,16 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E038 — Subir o corpo do texto para 14 px e o título de card para 16 px (A/P)
 - [ ] E039 — Criar tons de leitura para verde, âmbar, azul, vermelho e índigo (A/P)
 - [ ] E040 — Clarear textos apagados e o item ativo do menu lateral (A/P)
-- [ ] E041 — Parar de enfraquecer texto e ícone com opacidade (A/P)
-- [ ] E042 — Usar uma só paleta nos gráficos base, com cores que acompanham o tema (A/M)
-- [ ] E043 — Escurecer o texto sobre botões e selos verdes, azuis e vermelhos (M/P)
-- [ ] E044 — Dar contorno visível aos campos de formulário (M/P)
-- [ ] E045 — Ordenar as camadas da tela: menus, janelas, avisos e dicas (M/M)
+- [x] E041 — Parar de enfraquecer texto e ícone com opacidade (A/P)
+- [x] E042 — Usar uma só paleta nos gráficos base, com cores que acompanham o tema (A/M)
+- [x] E043 — Escurecer o texto sobre botões e selos verdes, azuis e vermelhos (M/P)
+- [x] E044 — Dar contorno visível aos campos de formulário (M/P)
+- [x] E045 — Ordenar as camadas da tela: menus, janelas, avisos e dicas (M/M)
 
 **Onda 3 — Fontes e proporções globais**
 
-- [ ] E046 — Trocar letras miúdas e tamanhos avulsos pela escala, com mínimo de 12 px (A/M)
-- [ ] E047 — Carregar só a fonte usada e dar a ela uma reserva (M/P)
+- [x] E046 — Trocar letras miúdas e tamanhos avulsos pela escala, com mínimo de 12 px (A/M)
+- [x] E047 — Carregar só a fonte usada e dar a ela uma reserva (M/P)
 - [ ] E048 — Pôr eixos, legendas e grades dos gráficos em 12 px e na cor do tema (M/M)
 
 **Onda 4 — Componentes base**
@@ -804,7 +804,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -rnoP '(?<![\w-])text-(muted-foreground|foreground|warning|success|info|destructive|primary)/[0-9]+' src --include=*.tsx --exclude=*.test.tsx | wc -l` deve dar 0 (hoje 19); `grep -hE 'text-(xs|sm) opacity-(70|90)|tracking-widest opacity-60' src/pages/dashboard/DashboardCards.tsx src/components/ui/toast.tsx src/components/ui/dropdown-menu.tsx | wc -l` deve dar 0 (hoje 3). Na tela: com uma notificação aberta, o horário mede 4,5:1 ou mais nos dois temas; ícones de lista vazia seguem suaves.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E039
-- Status: [ ]
+- Status: [x]
 
 ### E042 — Usar uma só paleta nos gráficos base, com cores que acompanham o tema
 
@@ -818,7 +818,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -ohE 'hsl\([0-9]+, ?[0-9]+%, ?[0-9]+%\)|#[0-9a-f]{6}' src/components/charts/Base*.tsx src/hooks/useChartColors.ts | wc -l` deve dar 0 (hoje 41); `grep -cE -e '--chart-[1-6]:' src/index.css` deve dar >=6 (hoje 0). Na tela: em Análises, trocar entre área, barra e linha mantém a série em índigo nos dois temas; em Geocercas a primeira barra deixa de ser vermelha. `npx vitest run src/test/base-donut-chart.test.tsx src/test/improvements-verification.test.ts` passa.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E043 — Escurecer o texto sobre botões e selos verdes, azuis e vermelhos
 
@@ -832,7 +832,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE -e '--(success|info)-foreground: 0 0% 100%|--destructive-foreground: 220 14% 93%' src/index.css` deve dar 0 (hoje 3). Na tela: selo verde e botão azul no claro e botão "Excluir" no escuro medem 4,5:1 ou mais; o vermelho do tema claro não muda.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E044 — Dar contorno visível aos campos de formulário
 
@@ -846,7 +846,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE -e '--input: (220 13% 87|222 16% 18)%' src/index.css` deve dar 0 (hoje 2). Na tela: campos, listas de escolha e botões de contorno mostram borda clara nos dois temas; a chave desligada também fica mais visível, e cards e divisórias continuam iguais.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E045 — Ordenar as camadas da tela: menus, janelas, avisos e dicas
 
@@ -860,7 +860,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -rnoP '(?<![\w-])z-(20|30|40|50|\[[0-9]+\])(?![\w-])' src --include=*.tsx --exclude=*.test.tsx | wc -l` deve dar 0 (hoje 27); `grep -cE -e '--z-index-(sticky|nav|dropdown|modal|popover|toast|tooltip):' src/index.css` deve dar 7 (hoje 0). Na tela: numa janela aberta, lista de escolha, menu e calendário abrem por cima dela; o toast aparece acima da janela; no celular a janela cobre a barra inferior.
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 3 — Fontes e proporções globais (3 etapas)
 
@@ -876,7 +876,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -rnoP 'text-\[(8|10|11|13|15)px\]|text-\[(0\.8|6)rem\]' src --include=*.tsx --exclude=*.test.tsx --exclude=BottomNav.tsx | wc -l` deve dar 0 (hoje 91); `grep -rnoP '(?<![\w-])text-xl(?![\w-])' src --include=*.tsx --exclude=*.test.tsx | wc -l` deve dar 0 (hoje 21). Na tela: nenhum texto dessas telas mede menos de 12 px; a 1366 px os nomes do menu e os selos cabem em uma linha; na ficha do funcionário as horas não se encostam.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E038
-- Status: [ ]
+- Status: [x]
 
 ### E047 — Carregar só a fonte usada e dar a ela uma reserva
 
@@ -890,7 +890,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'Plus\+Jakarta|JetBrains' src/index.css` deve dar 0 (hoje 1); `grep -c '"Geist", sans-serif' src/index.css` deve dar 0 (hoje 2). Na tela: na aba de rede só a Geist é baixada; com a fonte bloqueada, a página continua legível na letra do sistema.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E048 — Pôr eixos, legendas e grades dos gráficos em 12 px e na cor do tema
 

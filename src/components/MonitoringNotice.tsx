@@ -115,7 +115,7 @@ export function EmployeeMonitoringWidget({
           handleClick();
         }
       }}
-      className="animate-in slide-in-from-bottom-4 fixed right-4 bottom-4 z-50 max-w-sm cursor-pointer"
+      className="animate-in slide-in-from-bottom-4 z-toast fixed right-4 bottom-4 max-w-sm cursor-pointer"
     >
       <div className="bg-background/95 border-warning/30 hover:bg-warning/10 flex items-center gap-3 rounded-md border px-4 py-3 backdrop-blur transition-colors">
         <div className="bg-warning/20 flex h-8 w-8 items-center justify-center rounded-md">

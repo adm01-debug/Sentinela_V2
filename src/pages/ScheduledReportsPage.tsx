@@ -188,13 +188,13 @@ export default function ScheduledReportsPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="truncate font-medium">{r.name}</p>
-                    <Badge variant={r.is_active ? "default" : "secondary"} className="text-[10px]">
+                    <Badge variant={r.is_active ? "default" : "secondary"} className="text-xs">
                       {r.is_active ? "Ativo" : "Inativo"}
                     </Badge>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-xs">
                       {scheduleLabels[r.schedule] || r.schedule}
                     </Badge>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-xs">
                       {formatLabels[r.format] || r.format}
                     </Badge>
                   </div>

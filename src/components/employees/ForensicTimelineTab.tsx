@@ -30,11 +30,11 @@ function GrupoEvento({ evento, nomeFonte }: { evento: ForensicEvent; nomeFonte: 
         <span className="text-muted-foreground w-36 shrink-0 font-mono text-xs">
           {format(new Date(evento.quando), "dd/MM/yyyy HH:mm")}
         </span>
-        <Badge variant="secondary" className="text-[10px]">
+        <Badge variant="secondary" className="text-xs">
           {nomeFonte}
         </Badge>
         {evento.severidade && (
-          <Badge variant={TOM_SEVERIDADE[evento.severidade]} className="text-[10px]">
+          <Badge variant={TOM_SEVERIDADE[evento.severidade]} className="text-xs">
             {severityLabel(evento.severidade)}
           </Badge>
         )}

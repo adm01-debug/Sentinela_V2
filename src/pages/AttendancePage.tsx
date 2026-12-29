@@ -569,7 +569,7 @@ function AttendancePage() {
                         )}
                       </TableCell>
                       <TableCell>
-                        <Badge className={`text-[10px] ${cfg.color}`}>{cfg.label}</Badge>
+                        <Badge className={`text-xs ${cfg.color}`}>{cfg.label}</Badge>
                       </TableCell>
                     </TableRow>
                   );

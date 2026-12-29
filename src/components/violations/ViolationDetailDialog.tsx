@@ -226,7 +226,7 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
                     </div>
                   )}
                   {data.employee_ack_signature && (
-                    <div className="text-muted-foreground font-mono text-[10px] break-all">
+                    <div className="text-muted-foreground font-mono text-xs break-all">
                       SHA-256: {data.employee_ack_signature}
                     </div>
                   )}

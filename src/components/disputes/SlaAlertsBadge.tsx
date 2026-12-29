@@ -1,5 +1,5 @@
-import { useDisputeSlaAlerts } from '@/hooks/useDisputeSlaAlerts';
-import { cn } from '@/utils/cn';
+import { useDisputeSlaAlerts } from "@/hooks/useDisputeSlaAlerts";
+import { cn } from "@/utils/cn";
 
 interface Props {
   collapsed?: boolean;
@@ -15,21 +15,21 @@ export function SlaAlertsBadge({ collapsed, className }: Props) {
   const total = data?.length ?? 0;
   if (total === 0) return null;
 
-  const hasBreached = data!.some((a) => a.severity === 'breached');
-  const hasCritical = data!.some((a) => a.severity === 'critical');
+  const hasBreached = data!.some((a) => a.severity === "breached");
+  const hasCritical = data!.some((a) => a.severity === "critical");
   const tone = hasBreached
-    ? 'bg-destructive text-destructive-foreground'
+    ? "bg-destructive text-destructive-foreground"
     : hasCritical
-      ? 'bg-destructive/20 text-destructive'
-      : 'bg-warning/20 text-warning';
+      ? "bg-destructive/20 text-destructive"
+      : "bg-warning/20 text-warning";
 
   if (collapsed) {
     return (
       <span
         className={cn(
-          'absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full ring-2 ring-[hsl(var(--sidebar-background))]',
-          hasBreached ? 'bg-destructive' : hasCritical ? 'bg-destructive/70' : 'bg-warning',
-          className,
+          "absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full ring-2 ring-[hsl(var(--sidebar-background))]",
+          hasBreached ? "bg-destructive" : hasCritical ? "bg-destructive/70" : "bg-warning",
+          className
         )}
         aria-label={`${total} alertas de SLA`}
       />
@@ -39,13 +39,13 @@ export function SlaAlertsBadge({ collapsed, className }: Props) {
   return (
     <span
       className={cn(
-        'ml-auto min-w-[20px] rounded-full px-1.5 text-[10px] font-semibold leading-5 text-center',
+        "ml-auto min-w-[20px] rounded-full px-1.5 text-center text-xs leading-5 font-semibold",
         tone,
-        className,
+        className
       )}
       aria-label={`${total} alertas de SLA`}
     >
-      {total > 99 ? '99+' : total}
+      {total > 99 ? "99+" : total}
     </span>
   );
 }

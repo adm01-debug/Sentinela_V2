@@ -1,6 +1,12 @@
 interface ChartTooltipProps {
   active?: boolean;
-  payload?: Array<{ name: string; value: number; color?: string; dataKey?: string; payload?: unknown }>;
+  payload?: Array<{
+    name: string;
+    value: number;
+    color?: string;
+    dataKey?: string;
+    payload?: unknown;
+  }>;
   label?: string;
   labelFormatter?: (label: string) => string;
   valueFormatter?: (value: number) => string;
@@ -16,9 +22,9 @@ export function ChartTooltipContent({
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="rounded-lg border border-border/60 bg-popover/95 backdrop-blur-lg p-3 shadow-lg shadow-black/10 min-w-[140px] animate-in fade-in-0 zoom-in-95 duration-150">
+    <div className="border-border/60 bg-popover/95 animate-in fade-in-0 zoom-in-95 min-w-[140px] rounded-lg border p-3 shadow-lg shadow-black/10 backdrop-blur-lg duration-150">
       {label && (
-        <p className="text-xs font-semibold text-popover-foreground mb-1.5 pb-1.5 border-b border-border/40">
+        <p className="text-popover-foreground border-border/40 mb-1.5 border-b pb-1.5 text-xs font-semibold">
           {labelFormatter ? labelFormatter(label) : label}
         </p>
       )}
@@ -32,8 +38,10 @@ export function ChartTooltipContent({
               />
               <span className="text-muted-foreground truncate">{entry.name}</span>
             </div>
-            <span className="font-semibold tabular-nums text-popover-foreground">
-              {valueFormatter ? valueFormatter(Number(entry.value)) : entry.value?.toLocaleString('pt-BR')}
+            <span className="text-popover-foreground font-semibold tabular-nums">
+              {valueFormatter
+                ? valueFormatter(Number(entry.value))
+                : entry.value?.toLocaleString("pt-BR")}
             </span>
           </div>
         ))}

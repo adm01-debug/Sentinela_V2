@@ -139,7 +139,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
   const temVoltar = ROTAS_DE_DETALHE.some((rota) => matchPath(rota, location.pathname));
 
   return (
-    <header className="border-border/60 bg-background/95 sticky top-0 z-30 flex h-14 items-center gap-2 border-b px-3 backdrop-blur-sm sm:px-4 md:h-12">
+    <header className="border-border/60 bg-background/95 z-sticky sticky top-0 flex h-14 items-center gap-2 border-b px-3 backdrop-blur-sm sm:px-4 md:h-12">
       {/* Mobile menu: em todas as telas, sempre na primeira posicao */}
       <Button
         variant="ghost"
@@ -187,7 +187,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
             readOnly
             onClick={handleSearchFocus}
           />
-          <kbd className="bg-muted text-muted-foreground absolute top-1/2 right-2 hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded border px-1.5 text-[10px] font-medium sm:inline-flex">
+          <kbd className="bg-muted text-muted-foreground absolute top-1/2 right-2 hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded border px-1.5 text-xs font-medium sm:inline-flex">
             ⌘K
           </kbd>
         </div>
@@ -235,7 +235,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
 
         {/* Status */}
         <div
-          className="mr-0.5 hidden items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-medium sm:flex"
+          className="mr-0.5 hidden items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium sm:flex"
           aria-label="Sistema online"
         >
           <span className="relative flex h-1.5 w-1.5">
@@ -289,7 +289,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
             >
               <Bell className="h-3.5 w-3.5" />
               {unreadCount > 0 && (
-                <span className="bg-destructive text-destructive-foreground absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold">
+                <span className="bg-destructive text-destructive-foreground absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-bold">
                   {unreadCount}
                 </span>
               )}
@@ -313,9 +313,9 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
             <ScrollArea className="h-[260px]">
               {notifications.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-10 text-center">
-                  <Inbox className="text-muted-foreground/40 mb-2 h-8 w-8" />
+                  <Inbox className="text-muted-foreground mb-2 h-8 w-8" />
                   <p className="text-muted-foreground text-sm font-medium">Nenhuma notificação</p>
-                  <p className="text-muted-foreground/60 text-xs">Tudo tranquilo por aqui</p>
+                  <p className="text-muted-foreground text-xs">Tudo tranquilo por aqui</p>
                 </div>
               ) : (
                 <div className="divide-border divide-y">
@@ -333,18 +333,18 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
                         className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${severityDot[notif.severity]}`}
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="text-foreground text-[13px] leading-snug font-medium">
+                        <p className="text-foreground text-sm leading-snug font-medium">
                           {notif.title}
                         </p>
                         <p className="text-muted-foreground mt-0.5 truncate text-xs">
                           {notif.description}
                         </p>
-                        <p className="text-muted-foreground/60 mt-0.5 text-[11px]">{notif.time}</p>
+                        <p className="text-muted-foreground mt-0.5 text-xs">{notif.time}</p>
                       </div>
                       {!notif.read && (
                         <Badge
                           variant="secondary"
-                          className="bg-primary/10 text-primary h-5 shrink-0 self-start border-0 text-[10px]"
+                          className="bg-primary/10 text-primary h-5 shrink-0 self-start border-0 text-xs"
                         >
                           Novo
                         </Badge>
@@ -379,7 +379,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
             >
               <Avatar className="ring-primary/10 hover:ring-primary/30 h-7 w-7 ring-2 transition-shadow">
                 <AvatarImage src={user?.avatar || ""} alt={displayName} />
-                <AvatarFallback className="from-primary/20 to-accent/20 text-primary bg-gradient-to-br text-[11px] font-semibold">
+                <AvatarFallback className="from-primary/20 to-accent/20 text-primary bg-gradient-to-br text-xs font-semibold">
                   {initials}
                 </AvatarFallback>
               </Avatar>

@@ -397,7 +397,7 @@ const AuthContent = React.memo(function AuthContent() {
                           setMode("forgot");
                           setValidationErrors([]);
                         }}
-                        className="text-primary hover:text-primary/80 text-sm transition-colors"
+                        className="text-primary hover:text-primary-hover text-sm transition-colors"
                       >
                         Esqueceu a senha?
                       </button>
@@ -516,7 +516,7 @@ const AuthContent = React.memo(function AuthContent() {
                     setMode("register");
                     setValidationErrors([]);
                   }}
-                  className="text-primary hover:text-primary/80 font-medium transition-colors"
+                  className="text-primary hover:text-primary-hover font-medium transition-colors"
                 >
                   Criar conta grátis
                 </button>
@@ -531,7 +531,7 @@ const AuthContent = React.memo(function AuthContent() {
                     setMode("login");
                     setValidationErrors([]);
                   }}
-                  className="text-primary hover:text-primary/80 font-medium transition-colors"
+                  className="text-primary hover:text-primary-hover font-medium transition-colors"
                 >
                   Entrar
                 </button>

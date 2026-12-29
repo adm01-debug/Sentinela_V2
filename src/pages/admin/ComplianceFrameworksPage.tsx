@@ -357,7 +357,7 @@ export default function ComplianceFrameworksPage() {
                                 <div className="flex items-center gap-2 text-sm">
                                   {row.control.title}
                                   {row.control.is_core && (
-                                    <Badge variant="outline" className="text-[10px]">
+                                    <Badge variant="outline" className="text-xs">
                                       núcleo
                                     </Badge>
                                   )}
