@@ -141,7 +141,7 @@ export function useInternetAccessPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["internet-access-rules"] });
-      toast({ title: "Excluido!" });
+      toast({ title: "Excluído!" });
       setIsDeleteDialogOpen(false);
     },
     onError: (error: Error) => {

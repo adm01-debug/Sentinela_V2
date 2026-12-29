@@ -244,11 +244,11 @@ describe("useDashboardStats", () => {
 describe("DepartmentPieChart", () => {
   it("mostra estado vazio em vez de donut quando nao ha funcionario ativo", () => {
     render(<DepartmentPieChart departmentData={[]} />);
-    expect(screen.getByText("Nenhum funcionario ativo cadastrado.")).toBeInTheDocument();
+    expect(screen.getByText("Nenhum funcionário ativo cadastrado.")).toBeInTheDocument();
   });
 
   it("mostra estado de erro quando a consulta falha", () => {
     render(<DepartmentPieChart departmentData={[]} isError />);
-    expect(screen.getByText("Nao foi possivel carregar os departamentos.")).toBeInTheDocument();
+    expect(screen.getByText("Não foi possível carregar os departamentos.")).toBeInTheDocument();
   });
 });

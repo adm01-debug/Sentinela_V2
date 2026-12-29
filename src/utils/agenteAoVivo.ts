@@ -41,10 +41,10 @@ export function motivoIndisponivel(agente: {
   is_active: boolean;
   last_seen_at: string | null;
 }): string | null {
-  if (!agente.is_active) return "Chave revogada: reative para abrir a sessao ao vivo.";
+  if (!agente.is_active) return "Chave revogada: reative para abrir a sessão ao vivo.";
   if (!agenteOnline(agente.last_seen_at)) {
     return agente.last_seen_at
-      ? "Agente offline (sem atividade no ultimo minuto)."
+      ? "Agente offline (sem atividade no último minuto)."
       : "Agente nunca se conectou.";
   }
   return null;

@@ -120,7 +120,7 @@ describe("usePlanChangeRequests", () => {
       notes: "urgente",
     });
     expect(toastMock).toHaveBeenCalledWith(
-      expect.objectContaining({ title: "Solicitacao registrada" })
+      expect.objectContaining({ title: "Solicitação registrada" })
     );
   });
 
@@ -137,7 +137,7 @@ describe("usePlanChangeRequests", () => {
       .catch(() => undefined);
 
     expect(toastMock).toHaveBeenCalledWith(
-      expect.objectContaining({ title: "Solicitacao ja registrada" })
+      expect.objectContaining({ title: "Solicitação já registrada" })
     );
     expect(toastMock).not.toHaveBeenCalledWith(expect.objectContaining({ variant: "destructive" }));
   });

@@ -41,7 +41,7 @@ describe("ResetPasswordPage", () => {
 
   it("mostra link invalido quando nao existe sessao de recovery", () => {
     renderPage();
-    expect(screen.getByText("Link invalido")).toBeInTheDocument();
+    expect(screen.getByText("Link inválido")).toBeInTheDocument();
     expect(screen.getByText("Solicitar novo link")).toBeInTheDocument();
   });
 
@@ -49,7 +49,7 @@ describe("ResetPasswordPage", () => {
     window.location.hash =
       "#error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired";
     renderPage();
-    expect(screen.getByText(/expirou ou ja foi usado/i)).toBeInTheDocument();
+    expect(screen.getByText(/expirou ou já foi usado/i)).toBeInTheDocument();
   });
 
   it("troca a senha quando existe sessao de recovery", async () => {
@@ -85,7 +85,7 @@ describe("ResetPasswordPage", () => {
       target: { value: "OutraSenha@2026" },
     });
 
-    expect(screen.getByText("As senhas nao coincidem")).toBeInTheDocument();
+    expect(screen.getByText("As senhas não coincidem")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Salvar nova senha/i })).toBeDisabled();
     expect(supabase.auth.updateUser).not.toHaveBeenCalled();
   });

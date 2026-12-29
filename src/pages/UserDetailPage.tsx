@@ -31,14 +31,14 @@ export default function UserDetailPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={user?.name ?? "Detalhe do usuario"}
+        title={user?.name ?? "Detalhe do usuário"}
         description={user?.email}
         showBackButton={false}
         actions={
           <Button variant="outline" className="gap-2" asChild>
             <Link to={ROUTES.ADMIN_USERS}>
               <ArrowLeft className="h-4 w-4" />
-              Usuarios
+              Usuários
             </Link>
           </Button>
         }
@@ -47,7 +47,7 @@ export default function UserDetailPage() {
       {isError && (
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
-          <AlertTitle>Nao foi possivel carregar o usuario</AlertTitle>
+          <AlertTitle>Não foi possível carregar o usuário</AlertTitle>
           <AlertDescription>
             {(error as Error)?.message ?? "Tente novamente em alguns instantes."}
           </AlertDescription>
@@ -81,10 +81,10 @@ export default function UserDetailPage() {
               <CardHeader className="flex flex-row items-center justify-between space-y-0">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <ShieldCheck className="h-4 w-4" />
-                  Acesso e papeis
+                  Acesso e papéis
                 </CardTitle>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link to={ROUTES.ADMIN_ROLES}>Permissoes</Link>
+                  <Link to={ROUTES.ADMIN_ROLES}>Permissões</Link>
                 </Button>
               </CardHeader>
               <CardContent className="space-y-2">

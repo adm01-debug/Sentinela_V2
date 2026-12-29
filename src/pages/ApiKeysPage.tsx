@@ -75,7 +75,7 @@ function BotaoAoVivo({
 
   return (
     <Button variant="outline" size="sm" className="h-8 gap-1" asChild>
-      <Link to={caminhoAoVivo(agente.id)} title="Abrir sessao ao vivo deste agente">
+      <Link to={caminhoAoVivo(agente.id)} title="Abrir sessão ao vivo deste agente">
         <Video className="h-3.5 w-3.5" />
         Ao vivo
       </Link>

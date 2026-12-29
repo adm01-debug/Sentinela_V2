@@ -76,7 +76,7 @@ export function usePlanChangeRequests() {
 
   const requestMutation = useMutation({
     mutationFn: async ({ plan, currentPlan, notes }: RequestPlanChangeArgs) => {
-      if (!user?.id) throw new Error("Entre na sua conta para solicitar mudanca de plano.");
+      if (!user?.id) throw new Error("Entre na sua conta para solicitar mudança de plano.");
       // `profiles` nao tem `company_id` (o vinculo mora em `user_companies`).
       const { data: link } = await supabase
         .from("user_companies")
@@ -99,19 +99,19 @@ export function usePlanChangeRequests() {
     },
     onSuccess: () => {
       toast({
-        title: "Solicitacao registrada",
+        title: "Solicitação registrada",
         description: "Nossa equipe comercial entra em contato sobre o novo plano.",
       });
     },
     onError: (error: Error & { code?: string }) => {
       if (error.code === PENDING_UNIQUE_VIOLATION) {
         toast({
-          title: "Solicitacao ja registrada",
-          description: "Voce ja tem um pedido em aberto. Nossa equipe vai entrar em contato.",
+          title: "Solicitação já registrada",
+          description: "Você já tem um pedido em aberto. Nossa equipe vai entrar em contato.",
         });
       } else {
         toast({
-          title: "Nao foi possivel registrar a solicitacao",
+          title: "Não foi possível registrar a solicitação",
           description: error.message,
           variant: "destructive",
         });
@@ -130,12 +130,12 @@ export function usePlanChangeRequests() {
         .eq("status", "pending")
         .select("id");
       if (error) throw error;
-      if (!data?.length) throw new Error("Este pedido nao esta mais em aberto.");
+      if (!data?.length) throw new Error("Este pedido não está mais em aberto.");
     },
-    onSuccess: () => toast({ title: "Solicitacao cancelada" }),
+    onSuccess: () => toast({ title: "Solicitação cancelada" }),
     onError: (error: Error) =>
       toast({
-        title: "Nao foi possivel cancelar",
+        title: "Não foi possível cancelar",
         description: error.message,
         variant: "destructive",
       }),
@@ -193,12 +193,12 @@ export function useReviewPlanChangeRequest() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Solicitacao atualizada" });
+      toast({ title: "Solicitação atualizada" });
       queryClient.invalidateQueries({ queryKey: planChangeRequestKeys.all });
     },
     onError: (error: Error) =>
       toast({
-        title: "Nao foi possivel atualizar",
+        title: "Não foi possível atualizar",
         description: error.message,
         variant: "destructive",
       }),

@@ -37,7 +37,7 @@ describe("CustomMetricsPage", () => {
     });
 
     renderPage();
-    fireEvent.change(screen.getByPlaceholderText("Ex.: Violacoes graves"), {
+    fireEvent.change(screen.getByPlaceholderText("Ex.: Violações graves"), {
       target: { value: "count security_violations" },
     });
     fireEvent.click(screen.getByRole("button", { name: /Calcular/i }));

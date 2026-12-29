@@ -20,7 +20,7 @@ const ROTULOS: Record<ColorBlindMode, string> = {
 
 /**
  * Os graficos do sistema usam cor como unico canal de distincao em varias
- * telas. O filtro SVG do hook neutraliza a paleta para quem tem deficiencia
+ * telas. O filtro SVG do hook neutraliza a paleta para quem tem deficiência
  * de visao de cores; a preferencia fica no localStorage e sobrevive ao reload.
  */
 export function ColorBlindModePanel() {
@@ -34,13 +34,13 @@ export function ColorBlindModePanel() {
           Modo daltonismo
         </CardTitle>
         <CardDescription>
-          Ajusta as cores da interface para quem tem deficiencia de visao de cores.
+          Ajusta as cores da interface para quem tem deficiência de visão de cores.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <SVGFilters />
         <Select value={mode} onValueChange={(v) => setColorBlindMode(v as ColorBlindMode)}>
-          <SelectTrigger className="sm:w-64" aria-label="Modo de visao de cores">
+          <SelectTrigger className="sm:w-64" aria-label="Modo de visão de cores">
             <SelectValue placeholder="Selecione" />
           </SelectTrigger>
           <SelectContent>

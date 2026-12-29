@@ -211,7 +211,7 @@ export function useRequestAcknowledgment() {
         description:
           sent > 0
             ? `${sent} push enviado(s).${unresolved > 0 ? ` ${unresolved} colaborador(es) sem login vinculado.` : ""}`
-            : "Os colaboradores selecionados nao tem login vinculado ou nao assinaram push no navegador.",
+            : "Os colaboradores selecionados não têm login vinculado ou não assinaram push no navegador.",
       });
       void queryClient.invalidateQueries({ queryKey: POLICY_ACK_PENDING_QUERY_KEY });
     },

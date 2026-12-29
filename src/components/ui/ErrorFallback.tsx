@@ -12,7 +12,7 @@ interface ErrorFallbackProps {
 export const ErrorFallback = ({
   className,
   title = "Algo deu errado",
-  message = "Nao foi possivel carregar este conteudo.",
+  message = "Não foi possível carregar este conteúdo.",
   onRetry,
 }: ErrorFallbackProps) => (
   <div

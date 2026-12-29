@@ -150,13 +150,13 @@ export default function RolesPage() {
   return (
     <div className="space-y-6 p-6">
       <PageHeader
-        title="Funcoes e Permissoes"
-        description="Cada funcao define o que o usuario pode ver e fazer. Marque as permissoes por modulo."
+        title="Funções e Permissões"
+        description="Cada função define o que o usuário pode ver e fazer. Marque as permissões por módulo."
         actions={
           isAdmin ? (
             <Button onClick={openCreate} className="gap-1">
               <Plus className="h-4 w-4" />
-              Nova funcao
+              Nova função
             </Button>
           ) : undefined
         }
@@ -176,7 +176,7 @@ export default function RolesPage() {
       ) : roles.length === 0 ? (
         <Card>
           <CardContent className="text-muted-foreground py-10 text-center">
-            Nenhuma funcao encontrada no banco.
+            Nenhuma função encontrada no banco.
           </CardContent>
         </Card>
       ) : (
@@ -247,7 +247,7 @@ export default function RolesPage() {
                       <div className="flex flex-wrap gap-1">
                         {role.permissions.length === 0 && (
                           <span className="text-muted-foreground text-sm">
-                            Nenhuma permissao atribuida
+                            Nenhuma permissão atribuída
                           </span>
                         )}
                         {role.permissions.map((p) => (
@@ -259,7 +259,7 @@ export default function RolesPage() {
                       {isAdmin && (
                         <div className="flex flex-wrap gap-2">
                           <Button size="sm" variant="outline" onClick={() => startEdit(role)}>
-                            Editar permissoes
+                            Editar permissões
                           </Button>
                           <Button
                             size="sm"
@@ -299,9 +299,9 @@ export default function RolesPage() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{roleForm?.mode === "edit" ? "Editar funcao" : "Nova funcao"}</DialogTitle>
+            <DialogTitle>{roleForm?.mode === "edit" ? "Editar função" : "Nova função"}</DialogTitle>
             <DialogDescription>
-              Uma funcao agrupa permissoes. Depois de criar, marque as permissoes no card.
+              Uma função agrupa permissões. Depois de criar, marque as permissões no card.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
@@ -315,12 +315,12 @@ export default function RolesPage() {
               />
             </div>
             <div className="space-y-1">
-              <Label htmlFor="role-description">Descricao</Label>
+              <Label htmlFor="role-description">Descrição</Label>
               <Input
                 id="role-description"
                 value={formDescription}
                 onChange={(e) => setFormDescription(e.target.value)}
-                placeholder="O que esta funcao pode fazer"
+                placeholder="O que esta função pode fazer"
               />
             </div>
           </div>
@@ -348,8 +348,8 @@ export default function RolesPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir {deleteTarget?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              A funcao sera removida junto com as permissoes vinculadas a ela. Usuarios com esta
-              funcao perdem o acesso correspondente.
+              A função será removida junto com as permissões vinculadas a ela. Usuários com esta
+              função perdem o acesso correspondente.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

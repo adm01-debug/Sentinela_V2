@@ -87,7 +87,7 @@ export default function InternetAccessPage() {
         actions={
           <Button onClick={handleOpenCreate} className="h-9 gap-2">
             <Plus className="h-4 w-4" />
-            Nova Regra
+            Nova regra
           </Button>
         }
       />
@@ -222,7 +222,7 @@ export default function InternetAccessPage() {
       <Dialog open={isDialogOpen} onOpenChange={handleCloseDialog}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{editingRule ? "Editar Regra" : "Nova Regra de Acesso"}</DialogTitle>
+            <DialogTitle>{editingRule ? "Editar regra" : "Nova regra de acesso"}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div>
@@ -276,7 +276,7 @@ export default function InternetAccessPage() {
                   <SelectContent>
                     <SelectItem value="domain">Domínio</SelectItem>
                     <SelectItem value="url">URL</SelectItem>
-                    <SelectItem value="regex">Expressao regular</SelectItem>
+                    <SelectItem value="regex">Expressão regular</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -284,10 +284,10 @@ export default function InternetAccessPage() {
             <div>
               <Label>
                 {formData.target_type === "domain"
-                  ? "Dominio"
+                  ? "Domínio"
                   : formData.target_type === "url"
                     ? "URL"
-                    : "Expressao regular"}
+                    : "Expressão regular"}
               </Label>
               <Input
                 value={formData.target_value}
@@ -348,7 +348,7 @@ export default function InternetAccessPage() {
       <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir Regra?</AlertDialogTitle>
+            <AlertDialogTitle>Excluir regra?</AlertDialogTitle>
             <AlertDialogDescription>
               A regra {deletingRule?.name} será removida permanentemente.
             </AlertDialogDescription>

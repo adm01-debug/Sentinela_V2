@@ -120,12 +120,12 @@ export function usePWAPushNotifications() {
 
   const subscribe = useCallback(async (): Promise<PushSubscription | null> => {
     if (!isSupported) {
-      setError("Este navegador nao suporta notificacoes push.");
+      setError("Este navegador não suporta notificações push.");
       return null;
     }
     const vapidPublicKey = getVapidPublicKey();
     if (!vapidPublicKey) {
-      setError("Push nao configurado neste ambiente (falta VITE_VAPID_PUBLIC_KEY).");
+      setError("Push não configurado neste ambiente (falta VITE_VAPID_PUBLIC_KEY).");
       return null;
     }
 
@@ -136,7 +136,7 @@ export function usePWAPushNotifications() {
         Notification.permission === "default" ? await requestPermission() : Notification.permission;
       if (currentPermission !== "granted") {
         setError(
-          "Permissao de notificacao bloqueada no navegador. Libere nas configuracoes do site."
+          "Permissão de notificação bloqueada no navegador. Libere nas configurações do site."
         );
         return null;
       }
@@ -158,7 +158,7 @@ export function usePWAPushNotifications() {
       const message =
         subscribeError instanceof Error
           ? subscribeError.message
-          : "Falha ao ativar notificacoes push.";
+          : "Falha ao ativar notificações push.";
       logger.error("push: falha ao inscrever", subscribeError);
       setError(message);
       return null;
@@ -185,7 +185,7 @@ export function usePWAPushNotifications() {
       const message =
         unsubscribeError instanceof Error
           ? unsubscribeError.message
-          : "Falha ao desativar notificacoes push.";
+          : "Falha ao desativar notificações push.";
       logger.error("push: falha ao desinscrever", unsubscribeError);
       setError(message);
       return false;
