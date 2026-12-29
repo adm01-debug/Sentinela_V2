@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 21:00 UTC
+
+- **config: network_restrictions** alterado (1): `network_restrictions`
+- **constraints** alterado (1): `public.evidence_exports.evidence_exports_scope_ok`
+- **edge functions** alterado (63): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `edr-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset` … (+23)
+- **extensions** alterado (1): `supabase_vault`
+- **functions** removido (4): `public.preenche_company_id_do_funcionario()`, `public.process_funnel(p_company_id uuid, p_de date, p_ate date)`, `public.process_incident_paths(p_company_id uuid, p_de date, p_ate date)`, `public.set_sensitive_keywords_updated_at()`
+- **functions** alterado (1): `public.assert_company_access(p_company_id uuid)`
+- **views** alterado (1): `public.slack_webhook_mttr`
+
 ## 2026-12-29 20:01 UTC
 
 - **edge functions** alterado (63): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `edr-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset` … (+23)

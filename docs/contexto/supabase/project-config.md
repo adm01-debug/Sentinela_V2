@@ -38,6 +38,7 @@
   ],
   "custom_hostname": null,
   "network_restrictions": {
+    "applied_at": "2026-12-29T20:53:20.139912+00:00",
     "config": {
       "dbAllowedCidrs": [
         "0.0.0.0/0"

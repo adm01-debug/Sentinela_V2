@@ -8,5 +8,5 @@
 | pg_trgm | 1.6 | 1.6 | public |
 | pgcrypto | 1.3 | 1.3 | extensions |
 | plpgsql | 1.0 | 1.0 | pg_catalog |
-| supabase_vault | 0.3.1 | 0.3.1 | vault |
+| supabase_vault | 0.3.2 | 0.3.2 | vault |
 | uuid-ossp | 1.1 | 1.1 | extensions |

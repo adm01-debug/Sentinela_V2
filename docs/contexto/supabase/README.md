@@ -22,7 +22,7 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | tabelas | 167 |
 | colunas | 1852 |
 | views | 3 |
-| functions | 97 |
+| functions | 93 |
 | triggers | 93 |
 | policies (RLS) | 438 |
 | índices | 469 |
@@ -55,7 +55,7 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 
 | propriedade | valor |
 |---|---|
-| Postgres | 17.6 |
+| Postgres | 17.12 |
 | database | postgres |
 | timezone |  |
 | max_connections | 60 |
