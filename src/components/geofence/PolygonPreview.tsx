@@ -72,7 +72,7 @@ export function PolygonPreview({
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       className={className}
       role="img"
-      aria-label="Previa da area da geofence"
+      aria-label="Prévia da área da geofence"
       data-testid="polygon-preview"
     >
       <polygon

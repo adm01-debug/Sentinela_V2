@@ -105,7 +105,7 @@ export function EntityVersionsPanel({
           <History className="h-5 w-5" /> Histórico de versões
         </CardTitle>
         <CardDescription>
-          {versions.length} versao(ões) salvas para este {entityLabel}.
+          {versions.length} versão(ões) salvas para este {entityLabel}.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

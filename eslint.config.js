@@ -81,5 +81,47 @@ export default [
       "no-undef": "off",
     },
   },
+  // E146 — Blindagem do padrão visual. A auditoria encontrou 294 cores soltas
+  // (bg-slate-500, text-red-600...) e 94 tamanhos de letra avulsos (text-[13px]).
+  // Esses utilitários saem do tema e quebram no tema escuro; a partir daqui nenhum
+  // arquivo novo pode introduzi-los. O que já existe continua congelado no
+  // scripts/ci/eslint-baseline.json — o gate (node scripts/ci/lint-ratchet.mjs) só
+  // reprova ocorrência nova. Ver docs/auditoria-design/PADRAO-ALVO.md.
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: [
+      "src/test/**",
+      "src/**/*.test.{ts,tsx}",
+      "src/**/*.spec.{ts,tsx}",
+      "src/**/__tests__/**",
+    ],
+    rules: {
+      // As classes do Tailwind aparecem em texto, template literal e className.
+      // A regra olha o conteúdo das strings, não o nome do arquivo.
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: String.raw`Literal[value=/\b(?:bg|text|border|ring|from|via|to|fill|stroke|divide|outline|accent|caret|decoration|placeholder)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|blue|sky|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\b/]`,
+          message:
+            "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+        },
+        {
+          selector: String.raw`TemplateElement[value.raw=/\b(?:bg|text|border|ring|from|via|to|fill|stroke|divide|outline|accent|caret|decoration|placeholder)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|blue|sky|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\b/]`,
+          message:
+            "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+        },
+        {
+          selector: String.raw`Literal[value=/\btext-\[[0-9.]+(?:px|rem)\]/]`,
+          message:
+            "Tamanho de letra avulso. Use a escala do tema (text-2xs, text-xs, text-sm, text-base, text-lg, text-xl, text-2xl) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+        },
+        {
+          selector: String.raw`TemplateElement[value.raw=/\btext-\[[0-9.]+(?:px|rem)\]/]`,
+          message:
+            "Tamanho de letra avulso. Use a escala do tema (text-2xs, text-xs, text-sm, text-base, text-lg, text-xl, text-2xl) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+        },
+      ],
+    },
+  },
   prettier,
 ];

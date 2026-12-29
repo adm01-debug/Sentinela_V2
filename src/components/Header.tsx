@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useUIStore } from "@/stores/uiStore";
 import { useTheme } from "@/providers/ThemeProvider";
+import { useFeature } from "@/lib/feature-flags/provider";
 import { useAuth } from "@/hooks/useAuth";
 import { useHeaderNotifications } from "@/hooks/useNotifications";
 import { useSendFeedback } from "@/hooks/useFeedback";
@@ -69,6 +70,13 @@ const ROTAS_DE_DETALHE = [
 export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }: HeaderProps) {
   const { toggleSidebarCollapse } = useUIStore();
   const { theme, setTheme } = useTheme();
+  // A flag `dark_mode` e quem libera o escuro: desligada no painel, o seletor
+  // fica com claro/sistema e uma preferencia "dark" salva cai para claro.
+  const { enabled: darkModeEnabled } = useFeature("dark_mode");
+
+  useEffect(() => {
+    if (!darkModeEnabled && theme === "dark") setTheme("light");
+  }, [darkModeEnabled, theme, setTheme]);
   const { user, logout } = useAuth();
   const { notifications, unreadCount, markAllRead, markRead } = useHeaderNotifications();
   const sendFeedback = useSendFeedback();
@@ -263,10 +271,12 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
               <Sun className="h-3.5 w-3.5" />
               {t("header.themeLight")}
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setTheme("dark")} className="gap-2 text-xs">
-              <Moon className="h-3.5 w-3.5" />
-              {t("header.themeDark")}
-            </DropdownMenuItem>
+            {darkModeEnabled && (
+              <DropdownMenuItem onClick={() => setTheme("dark")} className="gap-2 text-xs">
+                <Moon className="h-3.5 w-3.5" />
+                {t("header.themeDark")}
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem onClick={() => setTheme("system")} className="gap-2 text-xs">
               <Monitor className="h-3.5 w-3.5" />
               {t("header.themeSystem")}
