@@ -493,9 +493,12 @@ export default function ViolationsPage() {
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="flex justify-center gap-3">
+                  <div className="flex flex-wrap justify-center gap-x-3 gap-y-1">
                     {statusChartData.map((d) => (
-                      <div key={d.name} className="flex items-center gap-1.5 text-xs">
+                      <div
+                        key={d.name}
+                        className="flex items-center gap-1.5 text-xs whitespace-nowrap"
+                      >
                         <span
                           className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: d.color }}

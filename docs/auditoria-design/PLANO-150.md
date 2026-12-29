@@ -67,10 +67,10 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E015 — Tornar legíveis os avisos de monitoramento no tema claro (A/P)
 - [ ] E016 — Mostrar os ícones invisíveis de Analytics e Dispositivos e trocar o emoji por ícone (A/P)
 - [ ] E017 — Dar a caixa de detalhes do tema aos 7 gráficos que mostram a caixa branca padrão (A/P)
-- [ ] E018 — Conter legendas e gráfico que saem do cartão em Violações, Gamificação e Funcionários (A/P)
+- [x] E018 — Conter legendas e gráfico que saem do cartão em Violações, Gamificação e Funcionários (A/P)
 - [ ] E019 — Manter os botões da violação visíveis com descrição longa e no celular (A/P)
 - [ ] E020 — Empilhar no celular os títulos, botões e filtros que saem da tela em 8 telas (A/M)
-- [ ] E021 — Impedir que as abas das normas cubram o conteúdo da tela (A/P)
+- [x] E021 — Impedir que as abas das normas cubram o conteúdo da tela (A/P)
 - [ ] E022 — Impedir que a versão e o menu de ações saiam da tela em Dispositivos (A/P)
 - [ ] E023 — Mostrar sem corte a borda e a situação das sessões gravadas (A/P)
 - [ ] E024 — Trocar o texto por um ícone nos dias do calendário no celular (A/P)
@@ -480,7 +480,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -nE '"(mt-1 )?flex justify-center gap-[34]( mt-2)?"' src/pages/ViolationsPage.tsx src/pages/GamificationPage.tsx src/pages/EmployeesPage.tsx | wc -l` deve dar 0 (hoje 3). `grep -nE 'height=\{250\}|h-\[250px\]' src/components/ViolationsByEmployeeChart.tsx | wc -l` deve dar 0 (hoje 2). Em 1366px e em 375px, toda legenda fica dentro do próprio cartão e o gráfico Por Funcionário não encosta nos filtros.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E019 — Manter os botões da violação visíveis com descrição longa e no celular
 
@@ -522,7 +522,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -n '<TabsList className="flex-wrap">' src/pages/admin/ComplianceFrameworksPage.tsx | wc -l` deve dar 0 (hoje 1). Em 375px as abas ficam em uma linha que rola para o lado; em 1366px, com mais de uma linha de abas, o conteúdo começa abaixo da última linha.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E004
-- Status: [ ]
+- Status: [x]
 
 ### E022 — Impedir que a versão e o menu de ações saiam da tela em Dispositivos
 
