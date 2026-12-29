@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15e710be74` · branch `main` · 2026-12-29 19:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7f0cec5c5` · branch `main` · 2026-12-29 20:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2475,7 +2475,7 @@ _nenhum item encontrado_
 | `STATIC_CACHE` | `"sentinela-static-v2"` | `public/sw-enhanced.js` |
 | `DYNAMIC_CACHE` | `"sentinela-dynamic-v2"` | `public/sw-enhanced.js` |
 | `TODOS` | `'todos'` | `src/components/ActivityFilters.tsx` |
-| `DEFAULT_FACTOR_LABEL` | `'Aplicativo autenticador'` | `src/components/MFASettings.tsx` |
+| `DEFAULT_FACTOR_LABEL` | `"Aplicativo autenticador"` | `src/components/MFASettings.tsx` |
 | `CODE_LENGTH` | `6` | `src/components/MFAVerify.tsx` |
 | `STALE_AFTER_MS` | `30` | `src/components/admin/ChaosCoverageCard.tsx` |
 | `SETTING_TYPE` | `"slack_fallback"` | `src/components/admin/SlackFallbackSettingsCard.tsx` |
@@ -3070,7 +3070,7 @@ _nenhum item encontrado_
 | ; import { Tabs, TabsContent, TabsList, TabsTrigger } from  | `src/components/MFAEnroll.tsx` |
 | >               <AlertDescription>{error}</AlertDescription>             </Alert>           )}            <div className= | `src/components/MFAEnroll.tsx` |
 | Não foi possível copiar. Copie manualmente. | `src/components/MFAEnroll.tsx` |
-|                >                 <AlertTriangle className= | `src/components/MFASettings.tsx` |
+| >                 <AlertTriangle className= | `src/components/MFASettings.tsx` |
 | Erro ao remover ${label}: ${error.message} | `src/components/MFASettings.tsx` |
 | ; import { Loader2, Shield, ArrowLeft } from  | `src/components/MFAVerify.tsx` |
 | >               <AlertDescription>{error}</AlertDescription>             </Alert>           )}            <div className= | `src/components/MFAVerify.tsx` |
@@ -3323,7 +3323,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2719 testes em 236 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2726 testes em 238 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3511,6 +3511,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Users.test.tsx` | 4 | UsersPage · renders users list correctly · filters users by search · links de convidar e de detalhe apontam para rotas que existem |
 | `src/test/analysis-report-pdf.test.ts` | 4 | analysisReportPdf · gera o PDF com os dados do relatorio sem lancar · lida com relatorio sem summary, insights nem recommendations · nao quebra quando as datas sao invalidas |
 | `src/test/api-docs-page.test.tsx` | 4 | ApiDocsPage · avisa que a API publica v1 nao esta publicada · mostra o caminho de integracao disponivel hoje · marca os endpoints como previstos, nao como disponiveis |
+| `src/test/app-sidebar-feature-flags.test.tsx` | 4 | AppSidebar governada por feature flags · esconde os itens avancados quando as flags estao desligadas · mostra os itens quando as flags estao ligadas · liga cada item pela sua propria flag, e nao por qualquer uma |
 | `src/test/command-palette-search.test.tsx` | 4 | CommandPalette - busca em dados · nao chama a busca para termo curto · mostra o resultado da busca e fecha a paleta ao selecionar · ignora resultado de tipo desconhecido |
 | `src/test/compliance-frameworks.test.ts` | 4 | frameworks de conformidade · todo check_key do seed tem checador no hook · todo checador do hook esta referenciado no catalogo · a migration e reexecutavel e protege a evidencia |
 | `src/test/compliance-policy-gate.test.tsx` | 4 | CompliancePage · oferece o aceite de politicas com o nome do usuario logado · explica que o aceite muda a regra LGPD de parcial para conforme · leva o gestor ao caminho de exclusao de dados do titular |
@@ -3536,6 +3537,7 @@ _nenhum item encontrado_
 | `src/components/charts/__tests__/PieChart.test.tsx` | 3 | BasePieChart · renders correctly with data · renders empty state when data is empty |
 | `src/components/charts/__tests__/RadarChart.test.tsx` | 3 | BaseRadarChart · renders correctly with data · renders empty state when data is empty |
 | `src/components/charts/__tests__/ScatterChart.test.tsx` | 3 | BaseScatterChart · renders correctly with data · renders empty state when data is empty |
+| `src/components/layout/__tests__/PageHeader.test.tsx` | 3 | PageHeader backFallback · leva ao fallback informado quando nao ha historico · usa /dashboard quando nao recebe fallback |
 | `src/components/skeletons/__tests__/skeletons.test.tsx` | 3 | skeletons de carregamento · ChartSkeleton desenha blocos animados em vez de texto de carregamento · ListSkeleton cresce com o numero de linhas pedido |
 | `src/components/ui/__tests__/SkipLinks.test.tsx` | 3 | SkipLinks · renderiza os alvos com os rotulos traduzidos · move o foco para o alvo e libera o tabindex ao sair |
 | `src/components/ui/__tests__/state-stubs.test.tsx` | 3 | estados de erro e carregamento · ErrorFallback nao renderiza texto placeholder e traz acao de tentar de novo · LoadingOverlay usa a implementacao real com spinner e mensagem |
