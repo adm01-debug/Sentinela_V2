@@ -117,7 +117,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E056 — Usar um só campo de busca e trazer de volta a lupa e os ícones escondidos (A/M)
 - [x] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
 - [x] E058 — Mostrar todos os avisos rápidos no mesmo lugar e no tema escolhido (A/M)
-- [ ] E059 — Tirar o roxo ao passar o mouse em botões, menus e linhas de lista (M/P)
+- [x] E059 — Tirar o roxo ao passar o mouse em botões, menus e linhas de lista (M/P)
 - [ ] E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE (M/P)
 - [ ] E061 — Encurtar para até 250 ms as animações que hoje passam disso (M/P)
 - [x] E062 — Tirar a margem extra entre o ícone e o texto dos botões (M/M)
@@ -1060,7 +1060,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Roxo ao passar o mouse ou focar: `rg -on '(hover|focus):bg-accent' src -g '*.tsx' | wc -l` → 0 (hoje 20); Item marcado na busca geral: `rg -n "selected='true'\]:bg-accent" src/components/ui/command.tsx | wc -l` → 0 (hoje 1). Ao passar o mouse em "Baixar Excel" e em um item do menu do usuário, o fundo fica cinza claro e o texto não muda de cor.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE
 

@@ -126,7 +126,7 @@ export default function UsersPage() {
       <Card>
         <CardContent className="divide-y p-0">
           {filtered.map((user) => (
-            <div key={user.id} className="hover:bg-accent/50 flex items-center justify-between p-4">
+            <div key={user.id} className="hover:bg-muted/50 flex items-center justify-between p-4">
               <Link
                 to={generateRoute.adminUser(user.id)}
                 className="flex min-w-0 flex-1 items-center gap-4"

@@ -431,7 +431,7 @@ export default function MonitoringPage() {
                 key={emp.id}
                 role="button"
                 tabIndex={0}
-                className="hover:bg-accent/50 focus-visible:ring-ring flex cursor-pointer items-center justify-between p-4 focus-visible:ring-2 focus-visible:outline-none"
+                className="hover:bg-muted/50 focus-visible:ring-ring flex cursor-pointer items-center justify-between p-4 focus-visible:ring-2 focus-visible:outline-none"
                 onClick={() => handleSelectEmployee(emp)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
