@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a9a9059ca1ca30c4ecbb7a568339be53a4aeda2f",
+  "sha": "e680e6b1aa24aabd1ae9651aeb961636149a645f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 14:54 UTC",
-  "files_total": 2496,
-  "code_files": 1841,
-  "code_lines": 279793
+  "generated_at": "2026-12-29 16:45 UTC",
+  "files_total": 2502,
+  "code_files": 1846,
+  "code_lines": 281460
  },
  "version": "1.3.2",
- "facts_hash": "beef98b44adb4570",
+ "facts_hash": "70acf726969264ec",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,10 +269,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 794,
-   ".tsx": 506,
+   ".ts": 795,
+   ".tsx": 508,
    ".sql": 486,
-   ".mjs": 41,
+   ".mjs": 43,
    ".py": 6,
    ".js": 5,
    ".cjs": 3
@@ -34476,7 +34476,7 @@
      "notify-dispute-decision"
     ],
     "rpc_transitive": [],
-    "deps_count": 132
+    "deps_count": 133
    },
    {
     "path": "ROUTES.HELP",
@@ -36924,6 +36924,20 @@
     "file": "src/routes/AppRoutes.tsx"
    },
    {
+    "path": "/dev/design-system",
+    "component": "DesignSystemPage",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/AppRoutes.tsx"
+   },
+   {
+    "path": "/dev/layout-table",
+    "component": "LayoutTableHarnessPage",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/AppRoutes.tsx"
+   },
+   {
     "path": "/dev/live-view-simulator",
     "component": "LiveViewSimulatorPage",
     "guard": "",
@@ -39108,7 +39122,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 250,
+   "lines": 305,
    "tables": [],
    "exports": [
     "playwright.config.ts: defineConfig",
@@ -39378,8 +39392,8 @@
   },
   {
    "module": "e2e",
-   "files": 5,
-   "lines": 194,
+   "files": 6,
+   "lines": 525,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39392,6 +39406,7 @@
     "e2e/a11y.spec.ts",
     "e2e/auth.spec.ts",
     "e2e/forgot-password.spec.ts",
+    "e2e/layout.spec.ts",
     "e2e/not-found.spec.ts",
     "e2e/verify-report.spec.ts"
    ]
@@ -39415,8 +39430,8 @@
   },
   {
    "module": "scripts",
-   "files": 59,
-   "lines": 18547,
+   "files": 61,
+   "lines": 19221,
    "tables": [
     "a",
     "agent_keys",
@@ -39452,6 +39467,7 @@
     "orphan-guard.mjs: resolveSpecifier, importSpecifiers, collectGraph, findOrphans",
     "role-enum-guard.mjs: parseAppRoleEnum, extractStringLiterals, resolveConstant, extractRoleFilters, extractHasRoleCalls, collectFiles",
     "schema-drift-guard.mjs: parseGeneratedTypes, parseMigrations, baselineNames, entriesWithoutReason, findDrift, analyze",
+    "textos-ptbr.mjs: PALAVRAS_SEM_ACENTO, PALAVRAS_INGLES, pareceClasseCss, normalizarTrecho, classificarTrecho, extrairTextos",
     "typecheck-ratchet.mjs: createBaseline, compareBaseline, assertUsableCompilerResult, main",
     "view-ddl-guard.mjs: parseViews, stripNoise, violationsIn, migrationsToCheck",
     "gerar-banco.mjs: PROJETO_OFICIAL, LIMIARES, PARECE_CREDENCIAL, extrairInventario, contarUsoNoCodigo, LEDGER_TOLERANCIA",
@@ -39543,6 +39559,8 @@
     "scripts/ci/role-enum-guard.unit.mjs",
     "scripts/ci/schema-drift-guard.mjs",
     "scripts/ci/schema-drift-guard.unit.mjs",
+    "scripts/ci/textos-ptbr.mjs",
+    "scripts/ci/textos-ptbr.unit.mjs",
     "scripts/ci/typecheck-ratchet.mjs",
     "scripts/ci/typecheck-ratchet.unit.mjs",
     "scripts/ci/view-ddl-guard.mjs",
@@ -39639,7 +39657,7 @@
   {
    "module": "src/components",
    "files": 260,
-   "lines": 37495,
+   "lines": 37593,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40402,8 +40420,8 @@
   },
   {
    "module": "src/pages",
-   "files": 143,
-   "lines": 43364,
+   "files": 145,
+   "lines": 43853,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40641,7 +40659,7 @@
   {
    "module": "src/routes",
    "files": 1,
-   "lines": 816,
+   "lines": 821,
    "tables": [],
    "exports": [
     "AppRoutes.tsx: AppRoutes"
@@ -40731,7 +40749,7 @@
   {
    "module": "src/test",
    "files": 154,
-   "lines": 25035,
+   "lines": 25050,
    "tables": [
     "application_rules",
     "badges",
@@ -44530,6 +44548,7 @@
     "src/lib/__tests__/error-boundary.test.tsx",
     "src/lib/error-handling/boundary.tsx",
     "src/lib/performanceBudget.ts",
+    "src/pages/dev/DesignSystemPage.tsx",
     "src/routes/AppRoutes.tsx"
    ],
    "EVOLUTION_API_KEY": [
@@ -49039,11 +49058,11 @@
    },
    {
     "file": "src/hooks/useAlerts.ts",
-    "msg": "Nao foi possivel reconhecer o alerta: ${error.message}"
+    "msg": "Não foi possível reconhecer o alerta: ${error.message}"
    },
    {
     "file": "src/hooks/useAlerts.ts",
-    "msg": "Nao foi possivel reconhecer todos: ${error.message}"
+    "msg": "Não foi possível reconhecer todos: ${error.message}"
    },
    {
     "file": "src/hooks/useAppCategories.ts",
@@ -50215,7 +50234,7 @@
    },
    {
     "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-    "msg": "Failed to recalculate"
+    "msg": "Não foi possível recalcular"
    },
    {
     "file": "src/pages/admin/ueba/UEBASettingsPage.tsx",
@@ -51064,6 +51083,10 @@
    {
     "file": "eslint.config.js",
     "text": "no-undef é ruído em TypeScript: o compilador já cobre isso, e a regra"
+   },
+   {
+    "file": "eslint.config.js",
+    "text": "A regra olha o conteúdo das strings, não o nome do arquivo."
    },
    {
     "file": "desktop-agent/src/config.ts",
@@ -63967,6 +63990,24 @@
    },
    {
     "file": "src/components/ui/input.tsx",
+    "field": "status",
+    "value": "success",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/ui/input.tsx",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/ui/input.tsx",
+    "field": "status",
+    "value": "warning",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/ui/input.tsx",
     "field": "type",
     "value": "password",
     "kind": "compara"
@@ -66762,6 +66803,36 @@
     "kind": "escreve"
    },
    {
+    "file": "src/pages/dev/DesignSystemPage.tsx",
+    "field": "role",
+    "value": "Legenda",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/dev/DesignSystemPage.tsx",
+    "field": "role",
+    "value": "Corpo",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/dev/DesignSystemPage.tsx",
+    "field": "status",
+    "value": "Ativo",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/dev/DesignSystemPage.tsx",
+    "field": "status",
+    "value": "Pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/dev/DesignSystemPage.tsx",
+    "field": "status",
+    "value": "Inativo",
+    "kind": "escreve"
+   },
+   {
     "file": "src/providers/AuthProvider.tsx",
     "field": "role",
     "value": "user",
@@ -69047,7 +69118,7 @@
     "file": "src/components/ui/Feedback.tsx",
     "name": "FeedbackDialog",
     "params": "{ onSubmit, trigger, title = 'Enviar feedback', }: FeedbackDialogProps",
-    "body": "const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant=\"outline\" size=\"sm\"> <MessageSquare className=\"h-4 w-4\" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </Dialog …"
+    "body": "const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant=\"outline\" size=\"sm\"> <MessageSquare className=\"h-4 w-4 mr-2\" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </D …"
    },
    {
     "file": "src/hooks/useAppConfigPage.ts",
@@ -69653,7 +69724,7 @@
   "temporal": [
    {
     "file": "playwright.config.ts",
-    "line": "timeout: 120_000,"
+    "line": "timeout: 300_000,"
    },
    {
     "file": "desktop-agent/src/config.ts",
@@ -70834,6 +70905,18 @@
    {
     "file": "e2e/forgot-password.spec.ts",
     "name": "rejeita email com formato invalido"
+   },
+   {
+    "file": "e2e/layout.spec.ts",
+    "name": "cabe na largura: ${rota} em ${tamanho.nome}"
+   },
+   {
+    "file": "e2e/layout.spec.ts",
+    "name": "cabe na largura: ${rota} em ${tamanho.nome}"
+   },
+   {
+    "file": "e2e/layout.spec.ts",
+    "name": "mostra 8 linhas: ${rota} em notebook 1366x768"
    },
    {
     "file": "e2e/not-found.spec.ts",
@@ -90401,6 +90484,15 @@
      "contacted": [
       "compara:src/pages/admin/PlanRequestsPage.tsx"
      ],
+     "Ativo": [
+      "escreve:src/pages/dev/DesignSystemPage.tsx"
+     ],
+     "Pendente": [
+      "escreve:src/pages/dev/DesignSystemPage.tsx"
+     ],
+     "Inativo": [
+      "escreve:src/pages/dev/DesignSystemPage.tsx"
+     ],
      "healthy": [
       "escreve:src/types/api.types.ts",
       "escreve:supabase/functions/health-check/healthRules.ts",
@@ -90495,6 +90587,12 @@
      ],
      "object": [
       "compara:src/pages/UsersPage.tsx"
+     ],
+     "Legenda": [
+      "escreve:src/pages/dev/DesignSystemPage.tsx"
+     ],
+     "Corpo": [
+      "escreve:src/pages/dev/DesignSystemPage.tsx"
      ],
      "user": [
       "escreve:src/providers/AuthProvider.tsx",
@@ -98528,6 +98626,27 @@
    },
    {
     "kind": "status",
+    "msg": "valor `Ativo` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/pages/dev/DesignSystemPage.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `Pendente` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/pages/dev/DesignSystemPage.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `Inativo` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/pages/dev/DesignSystemPage.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `pass` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/types/api.types.ts"
@@ -99130,9 +99249,10 @@
   },
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 86,
+   "lines": 128,
    "rule_comments": [
-    "no-undef é ruído em TypeScript: o compilador já cobre isso, e a regra"
+    "no-undef é ruído em TypeScript: o compilador já cobre isso, e a regra",
+    "A regra olha o conteúdo das strings, não o nome do arquivo."
    ],
    "doc": "Flat config (ESLint 9+). Tradução direta do .eslintrc.json anterior: mesmos plugins, mesmas regras, mesmos overrides — nada foi afrouxado nem endurecido aqui."
   },
@@ -99142,7 +99262,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 36,
+   "lines": 49,
    "exports": [
     "default defineConfig"
    ],
@@ -99150,7 +99270,7 @@
     "CI"
    ],
    "temporal": [
-    "timeout: 120_000,"
+    "timeout: 300_000,"
    ]
   },
   "release.config.js": {
@@ -101443,6 +101563,33 @@
     "rejeita email com formato invalido"
    ]
   },
+  "e2e/layout.spec.ts": {
+   "path": "e2e/layout.spec.ts",
+   "lines": 331,
+   "is_test": true,
+   "params": [
+    {
+     "name": "PROJETO",
+     "value": "\"placeholder\""
+    }
+   ],
+   "rule_comments": [
+    "30 s para servir o app. Duas tentativas e um prazo maior evitam reprovar"
+   ],
+   "temporal": [
+    ".waitFor({ state: \"visible\", timeout: 20_000 });",
+    ".waitFor({ state: \"visible\", timeout: 30_000 });",
+    "await expect(page.locator(\"tbody tr\").first()).toBeVisible({ timeout: 30_000 });",
+    "await page.goto(path, { timeout: 60_000 });",
+    "await page.reload({ timeout: 60_000 });",
+    "expires_in: 3600,"
+   ],
+   "tests": [
+    "cabe na largura: ${rota} em ${tamanho.nome}",
+    "cabe na largura: ${rota} em ${tamanho.nome}",
+    "mostra 8 linhas: ${rota} em notebook 1366x768"
+   ]
+  },
   "e2e/not-found.spec.ts": {
    "path": "e2e/not-found.spec.ts",
    "lines": 17,
@@ -102614,6 +102761,48 @@
    "path": "scripts/ci/schema-drift-guard.unit.mjs",
    "lines": 132
   },
+  "scripts/ci/textos-ptbr.mjs": {
+   "path": "scripts/ci/textos-ptbr.mjs",
+   "lines": 584,
+   "exports": [
+    "const PALAVRAS_SEM_ACENTO",
+    "const PALAVRAS_INGLES",
+    "function pareceClasseCss",
+    "function normalizarTrecho",
+    "function classificarTrecho",
+    "function extrairTextos",
+    "function chaveDaOcorrencia",
+    "function separarNovidades",
+    "function gerarBaseline",
+    "function executar"
+   ],
+   "params": [
+    {
+     "name": "SCHEMA_VERSION",
+     "value": "1"
+    },
+    {
+     "name": "DEFAULT_BASELINE",
+     "value": "\"scripts/ci/textos-ptbr-baseline.json\""
+    },
+    {
+     "name": "MAX_REPORTED",
+     "value": "40"
+    }
+   ],
+   "doc": "!/usr/bin/env node",
+   "calc_fns": [
+    {
+     "name": "gerarBaseline",
+     "params": "ocorrencias",
+     "body": "const entradas = ocorrencias.map(chaveDaOcorrencia).sort(); return { schemaVersion: SCHEMA_VERSION, generatedAt: new Date().toISOString().slice(0, 10), total: entradas.length, arquivos: new Set(ocorrencias.map((o) => o.file)).size, entries: entradas, };"
+    }
+   ]
+  },
+  "scripts/ci/textos-ptbr.unit.mjs": {
+   "path": "scripts/ci/textos-ptbr.unit.mjs",
+   "lines": 90
+  },
   "scripts/ci/typecheck-ratchet.mjs": {
    "path": "scripts/ci/typecheck-ratchet.mjs",
    "lines": 373,
@@ -103429,7 +103618,7 @@
   },
   "src/components/AlertFilters.tsx": {
    "path": "src/components/AlertFilters.tsx",
-   "lines": 84,
+   "lines": 89,
    "exports": [
     "const AlertFilters"
    ]
@@ -103515,7 +103704,7 @@
   },
   "src/components/BlockedIPsPanel.tsx": {
    "path": "src/components/BlockedIPsPanel.tsx",
-   "lines": 459,
+   "lines": 460,
    "exports": [
     "const BlockedIPsPanel"
    ],
@@ -103588,7 +103777,7 @@
   },
   "src/components/EmployeeHeader.tsx": {
    "path": "src/components/EmployeeHeader.tsx",
-   "lines": 130,
+   "lines": 153,
    "exports": [
     "const EmployeeHeader"
    ],
@@ -103648,7 +103837,7 @@
   },
   "src/components/Header.tsx": {
    "path": "src/components/Header.tsx",
-   "lines": 455,
+   "lines": 465,
    "exports": [
     "const Header"
    ],
@@ -104039,7 +104228,7 @@
   },
   "src/components/ScreenCapturesCard.tsx": {
    "path": "src/components/ScreenCapturesCard.tsx",
-   "lines": 665,
+   "lines": 669,
    "exports": [
     "const ScreenCapturesCard"
    ],
@@ -104144,7 +104333,7 @@
   },
   "src/components/StatCard.tsx": {
    "path": "src/components/StatCard.tsx",
-   "lines": 214,
+   "lines": 215,
    "exports": [
     "function StatCard",
     "function StatCardsGrid"
@@ -104681,7 +104870,7 @@
   },
   "src/components/auth/PasswordResetApprovalPanel.tsx": {
    "path": "src/components/auth/PasswordResetApprovalPanel.tsx",
-   "lines": 408,
+   "lines": 409,
    "exports": [
     "function PasswordResetApprovalPanel"
    ],
@@ -105164,7 +105353,7 @@
   },
   "src/components/employees/EmployeeFilters.tsx": {
    "path": "src/components/employees/EmployeeFilters.tsx",
-   "lines": 106,
+   "lines": 115,
    "exports": [
     "const EmployeeFilters"
    ]
@@ -105595,7 +105784,7 @@
   },
   "src/components/navigation/BackButton.tsx": {
    "path": "src/components/navigation/BackButton.tsx",
-   "lines": 57,
+   "lines": 56,
    "exports": [
     "function BackButton"
    ],
@@ -105609,7 +105798,7 @@
   },
   "src/components/onboarding/OnboardingChecklist.tsx": {
    "path": "src/components/onboarding/OnboardingChecklist.tsx",
-   "lines": 134,
+   "lines": 143,
    "exports": [
     "function OnboardingChecklist"
    ]
@@ -105751,7 +105940,7 @@
   },
   "src/components/reports/ReportRunsPanel.tsx": {
    "path": "src/components/reports/ReportRunsPanel.tsx",
-   "lines": 296,
+   "lines": 295,
    "exports": [
     "function ReportRunsPanel"
    ]
@@ -105807,14 +105996,14 @@
   },
   "src/components/security/GeoBlockingManager.tsx": {
    "path": "src/components/security/GeoBlockingManager.tsx",
-   "lines": 472,
+   "lines": 476,
    "exports": [
     "function GeoBlockingManager"
    ]
   },
   "src/components/security/IPWhitelistManager.tsx": {
    "path": "src/components/security/IPWhitelistManager.tsx",
-   "lines": 582,
+   "lines": 588,
    "exports": [
     "function IPWhitelistManager"
    ],
@@ -106015,7 +106204,7 @@
   },
   "src/components/security/SessionDevicesPanel.tsx": {
    "path": "src/components/security/SessionDevicesPanel.tsx",
-   "lines": 187,
+   "lines": 184,
    "exports": [
     "function SessionDevicesPanel"
    ],
@@ -106347,7 +106536,7 @@
     {
      "name": "FeedbackDialog",
      "params": "{ onSubmit, trigger, title = 'Enviar feedback', }: FeedbackDialogProps",
-     "body": "const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant=\"outline\" size=\"sm\"> <MessageSquare className=\"h-4 w-4\" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </Dialog …"
+     "body": "const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant=\"outline\" size=\"sm\"> <MessageSquare className=\"h-4 w-4 mr-2\" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </D …"
     }
    ]
   },
@@ -106408,7 +106597,7 @@
   },
   "src/components/ui/SearchInput.tsx": {
    "path": "src/components/ui/SearchInput.tsx",
-   "lines": 52,
+   "lines": 56,
    "exports": [
     "const SearchInput"
    ]
@@ -106472,7 +106661,7 @@
   },
   "src/components/ui/alert-dialog.tsx": {
    "path": "src/components/ui/alert-dialog.tsx",
-   "lines": 119
+   "lines": 113
   },
   "src/components/ui/alert.tsx": {
    "path": "src/components/ui/alert.tsx",
@@ -106591,7 +106780,7 @@
   },
   "src/components/ui/input.tsx": {
    "path": "src/components/ui/input.tsx",
-   "lines": 174,
+   "lines": 206,
    "exports": [
     "interface InputProps"
    ],
@@ -106599,6 +106788,21 @@
     {
      "field": "type",
      "value": "password",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "warning",
      "kind": "compara"
     },
     {
@@ -107643,8 +107847,8 @@
    },
    "errors": [
     ", id],\n    queryFn: async () => {\n      const { data, error } = await supabase\n        .from(",
-    "Nao foi possivel reconhecer o alerta: ${error.message}",
-    "Nao foi possivel reconhecer todos: ${error.message}"
+    "Não foi possível reconhecer o alerta: ${error.message}",
+    "Não foi possível reconhecer todos: ${error.message}"
    ],
    "hooks": [
     "useAlerts",
@@ -118722,7 +118926,7 @@
   },
   "src/pages/AlertsPage.tsx": {
    "path": "src/pages/AlertsPage.tsx",
-   "lines": 282,
+   "lines": 285,
    "exports": [
     "const AlertsPage"
    ]
@@ -118773,7 +118977,7 @@
   },
   "src/pages/ApiKeysPage.tsx": {
    "path": "src/pages/ApiKeysPage.tsx",
-   "lines": 471,
+   "lines": 473,
    "exports": [
     "function ApiKeysPage"
    ],
@@ -119126,7 +119330,7 @@
   },
   "src/pages/EmployeeCreatePage.tsx": {
    "path": "src/pages/EmployeeCreatePage.tsx",
-   "lines": 186,
+   "lines": 201,
    "exports": [
     "function EmployeeCreatePage"
    ],
@@ -119159,7 +119363,7 @@
   },
   "src/pages/EmployeeDetailPage.tsx": {
    "path": "src/pages/EmployeeDetailPage.tsx",
-   "lines": 351,
+   "lines": 343,
    "exports": [
     "function EmployeeDetailPage"
    ],
@@ -119178,7 +119382,7 @@
   },
   "src/pages/EmployeesPage.tsx": {
    "path": "src/pages/EmployeesPage.tsx",
-   "lines": 308,
+   "lines": 309,
    "exports": [
     "const EmployeesPage"
    ],
@@ -119207,7 +119411,7 @@
   },
   "src/pages/ForgotPasswordPage.tsx": {
    "path": "src/pages/ForgotPasswordPage.tsx",
-   "lines": 106,
+   "lines": 112,
    "exports": [
     "function ForgotPasswordPage"
    ],
@@ -119807,7 +120011,7 @@
   },
   "src/pages/ScheduledReportsPage.tsx": {
    "path": "src/pages/ScheduledReportsPage.tsx",
-   "lines": 469,
+   "lines": 473,
    "exports": [
     "function ScheduledReportsPage"
    ],
@@ -119912,7 +120116,7 @@
   },
   "src/pages/TimeClockPage.tsx": {
    "path": "src/pages/TimeClockPage.tsx",
-   "lines": 478,
+   "lines": 481,
    "exports": [
     "default TimeClockPage"
    ],
@@ -120274,7 +120478,7 @@
   },
   "src/pages/WorkSchedulesPage.tsx": {
    "path": "src/pages/WorkSchedulesPage.tsx",
-   "lines": 591,
+   "lines": 587,
    "exports": [
     "function WorkSchedulesPage"
    ],
@@ -120365,7 +120569,7 @@
   },
   "src/pages/__tests__/Employees.test.tsx": {
    "path": "src/pages/__tests__/Employees.test.tsx",
-   "lines": 185,
+   "lines": 208,
    "is_test": true,
    "tests": [
     "EmployeesPage",
@@ -120794,7 +120998,7 @@
   },
   "src/pages/admin/DlpFingerprintsPage.tsx": {
    "path": "src/pages/admin/DlpFingerprintsPage.tsx",
-   "lines": 522,
+   "lines": 527,
    "exports": [
     "function DlpFingerprintsPage"
    ],
@@ -120909,7 +121113,7 @@
   },
   "src/pages/admin/FeatureFlagsPage.tsx": {
    "path": "src/pages/admin/FeatureFlagsPage.tsx",
-   "lines": 354,
+   "lines": 356,
    "exports": [
     "function FeatureFlagsPage"
    ]
@@ -121345,7 +121549,7 @@
   },
   "src/pages/admin/MessageTemplatesPage.tsx": {
    "path": "src/pages/admin/MessageTemplatesPage.tsx",
-   "lines": 513,
+   "lines": 512,
    "exports": [
     "function MessageTemplatesPage"
    ],
@@ -121356,7 +121560,7 @@
   },
   "src/pages/admin/MitreMappingPage.tsx": {
    "path": "src/pages/admin/MitreMappingPage.tsx",
-   "lines": 611,
+   "lines": 614,
    "exports": [
     "function MitreMappingPage"
    ],
@@ -121468,7 +121672,7 @@
   },
   "src/pages/admin/RateLimitDashboardPage.tsx": {
    "path": "src/pages/admin/RateLimitDashboardPage.tsx",
-   "lines": 970,
+   "lines": 968,
    "exports": [
     "function RateLimitDashboardPage"
    ],
@@ -121507,7 +121711,7 @@
   },
   "src/pages/admin/RetentionPoliciesPage.tsx": {
    "path": "src/pages/admin/RetentionPoliciesPage.tsx",
-   "lines": 379,
+   "lines": 378,
    "exports": [
     "function RetentionPoliciesPage"
    ],
@@ -121724,7 +121928,7 @@
     "/admin/ueba/settings"
    ],
    "errors": [
-    "Failed to recalculate"
+    "Não foi possível recalcular"
    ],
    "side_effects": [
     "invoke("
@@ -121821,6 +122025,52 @@
      "params": "seed: number, count: number",
      "body": "const rnd = mulberry32(seed); const now = Date.now(); const distributionBias = rnd(); // some seeds skew heavy toward critical, others low const typeSubset = VIOLATION_TYPES.slice(0, 1 + Math.floor(rnd() * VIOLATION_TYPES.length)); return Array.from({ length: count }, (_, i) => { const sevRoll = rnd() * (1 + distributionBias); const severity = sevRoll > 1.4 ? 'critical' : sevRoll > 1.0 ? 'high' : sevRoll > 0.5 ? 'medium' : 'low'; return { id: `${seed}-${i}`, company_id: 'sim', employee_id: `emp- …"
     }
+   ]
+  },
+  "src/pages/dev/DesignSystemPage.tsx": {
+   "path": "src/pages/dev/DesignSystemPage.tsx",
+   "lines": 350,
+   "exports": [
+    "function DesignSystemPage",
+    "default memo"
+   ],
+   "env": [
+    "DEV"
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "Legenda",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "Corpo",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "Ativo",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "Pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "Inativo",
+     "kind": "escreve"
+    }
+   ]
+  },
+  "src/pages/dev/LayoutTableHarnessPage.tsx": {
+   "path": "src/pages/dev/LayoutTableHarnessPage.tsx",
+   "lines": 88,
+   "exports": [
+    "function LayoutTableHarnessPage",
+    "default memo"
    ]
   },
   "src/pages/dev/LiveViewSimulatorPage.tsx": {
@@ -122003,7 +122253,7 @@
   },
   "src/routes/AppRoutes.tsx": {
    "path": "src/routes/AppRoutes.tsx",
-   "lines": 816,
+   "lines": 821,
    "exports": [
     "const AppRoutes"
    ],
@@ -122026,6 +122276,18 @@
     {
      "path": "/dev/live-view-simulator",
      "component": "LiveViewSimulatorPage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/dev/design-system",
+     "component": "DesignSystemPage",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/dev/layout-table",
+     "component": "LayoutTableHarnessPage",
      "guard": "",
      "roles": []
     },
@@ -124369,7 +124631,7 @@
   },
   "src/test/employee-stats-panel.test.tsx": {
    "path": "src/test/employee-stats-panel.test.tsx",
-   "lines": 89,
+   "lines": 88,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent(/não foi possível carregar/i);\n  });\n\n  it("
@@ -124910,7 +125172,7 @@
   },
   "src/test/header-enhanced.test.tsx": {
    "path": "src/test/header-enhanced.test.tsx",
-   "lines": 275,
+   "lines": 280,
    "is_test": true,
    "tests": [
     "Header Enhanced Features",
@@ -124939,7 +125201,7 @@
   },
   "src/test/header-feedback.test.tsx": {
    "path": "src/test/header-feedback.test.tsx",
-   "lines": 137,
+   "lines": 142,
    "is_test": true,
    "tests": [
     "Header - feedback",
@@ -124950,7 +125212,7 @@
   },
   "src/test/header-help-center.test.tsx": {
    "path": "src/test/header-help-center.test.tsx",
-   "lines": 95,
+   "lines": 98,
    "is_test": true,
    "tests": [
     "Header - central de ajuda alcancavel",
@@ -126314,7 +126576,7 @@
   },
   "src/test/sessao-ao-vivo-alcancavel.test.tsx": {
    "path": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
-   "lines": 295,
+   "lines": 298,
    "is_test": true,
    "params": [
     {
@@ -140851,10 +141113,259 @@
   }
  },
  "git": {
-  "sha": "a9a9059ca1ca30c4ecbb7a568339be53a4aeda2f",
+  "sha": "e680e6b1aa24aabd1ae9651aeb961636149a645f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "e680e6b1a",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ci): barrar cor solta e tamanho de letra avulso em código novo (E146) (#989)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "e2e/layout.spec.ts",
+     "eslint.config.js",
+     "playwright.config.ts",
+     "scripts/ci/README.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/textos-ptbr-baseline.json",
+     "scripts/ci/textos-ptbr.mjs",
+     "scripts/ci/textos-ptbr.unit.mjs",
+     "src/components/ActivityTimeline.tsx",
+     "src/components/SavedFiltersBar.tsx",
+     "src/components/auth/SsoLoginButton.tsx",
+     "src/components/geofence/PolygonPreview.tsx",
+     "src/components/versions/EntityVersionsPanel.tsx",
+     "src/hooks/useAlerts.ts",
+     "src/pages/AlertsPage.tsx",
+     "src/pages/DevicesPage.tsx",
+     "src/pages/ForgotPasswordPage.tsx",
+     "src/pages/admin/ForensicsPage.tsx",
+     "src/pages/admin/SentimentPage.tsx",
+     "src/pages/admin/TelemetryTable.tsx",
+     "src/pages/admin/ueba/UEBADashboardPage.tsx",
+     "src/pages/dev/DesignSystemPage.tsx",
+     "src/pages/dev/LayoutTableHarnessPage.tsx",
+     "src/routes/AppRoutes.tsx",
+     "src/test/sessao-ao-vivo-alcancavel.test.tsx"
+    ]
+   },
+   {
+    "sha": "d19d4f1f4",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): número exato e formato brasileiro no cartão de indicador (E011) (#991)",
+    "files": [
+     "src/components/StatCard.tsx",
+     "src/components/employees/EmployeeStatsPanel.tsx",
+     "src/test/employee-stats-panel.test.tsx"
+    ]
+   },
+   {
+    "sha": "8bda1a3bb",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: flag dark_mode governa a opcao de tema escuro do Header (#1027)",
+    "files": [
+     "src/components/Header.tsx",
+     "src/test/header-enhanced.test.tsx",
+     "src/test/header-feedback.test.tsx",
+     "src/test/header-help-center.test.tsx"
+    ]
+   },
+   {
+    "sha": "45b17c59e",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): indicadores do dashboard sobem para a primeira tela (E069) (#1020)",
+    "files": [
+     "src/components/WelcomeBanner.tsx",
+     "src/components/onboarding/OnboardingChecklist.tsx"
+    ]
+   },
+   {
+    "sha": "0a231731c",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): nome uma vez na ficha do funcionario e exclusoes num menu (E088) (#1024)",
+    "files": [
+     "src/components/EmployeeHeader.tsx",
+     "src/pages/EmployeeDetailPage.tsx"
+    ]
+   },
+   {
+    "sha": "dcc5cb13d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): 8 funcionarios visiveis na primeira tela e graficos recolhidos (E070) (#1021)",
+    "files": []
+   },
+   {
+    "sha": "4f388634e",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): 8 alertas na primeira tela e graficos recolhidos (E071) (#1022)",
+    "files": [
+     "src/components/AIInsightsPanel.tsx",
+     "src/components/AlertFilters.tsx",
+     "src/components/AnomalyDetectionPanel.tsx",
+     "src/components/ApplicationRuleRow.tsx",
+     "src/components/BehaviorPatternsPanel.tsx",
+     "src/components/BlockedIPsPanel.tsx",
+     "src/components/DateRangePicker.tsx",
+     "src/components/EmployeeHeader.tsx",
+     "src/components/EmptyStates.tsx",
+     "src/components/Header.tsx",
+     "src/components/LiveViewCard.tsx",
+     "src/components/MFAEnroll.tsx",
+     "src/components/MFASettings.tsx",
+     "src/components/MFAVerify.tsx",
+     "src/components/PWAInstallPrompt.tsx",
+     "src/components/SavedFiltersBar.tsx",
+     "src/components/ScreenCapturesCard.tsx",
+     "src/components/ViolationActionsTimeline.tsx",
+     "src/components/ViolationCommentsPanel.tsx",
+     "src/components/WelcomeBanner.tsx",
+     "src/components/admin/ForensicCasesTab.tsx",
+     "src/components/admin/SlackDlqCard.tsx",
+     "src/components/admin/SlackIntegrationsCard.tsx",
+     "src/components/admin/SlackWebhookMttrCard.tsx",
+     "src/components/audit/AuditTrailPanel.tsx",
+     "src/components/auth/PasswordResetApprovalPanel.tsx",
+     "src/components/auth/PasswordResetRequestForm.tsx",
+     "src/components/auth/SsoLoginButton.tsx",
+     "src/components/compliance/DeleteSubjectDataDialog.tsx",
+     "src/components/compliance/MyDsarRequestsCard.tsx",
+     "src/components/dashboard/NotificationsWidget.tsx",
+     "src/components/dashboard/PresentationMode.tsx",
+     "src/components/employees/DeviceAssignDialog.tsx",
+     "src/components/employees/EmployeeFilters.tsx",
+     "src/components/employees/EmployeeFormDialog.tsx",
+     "src/components/employees/EmployeeTable.tsx",
+     "src/components/employees/ForensicTimelineTab.tsx",
+     "src/components/exports/XlsxExportButton.tsx",
+     "src/components/gamification/EmployeeGamificationPanel.tsx",
+     "src/components/geofence/GeofencePositionCheck.tsx",
+     "src/components/navigation/BackButton.tsx",
+     "src/components/onboarding/OnboardingChecklist.tsx",
+     "src/components/productivity/AppCategoryManager.tsx",
+     "src/components/reports/ReportRunsPanel.tsx",
+     "src/components/security/ChangePasswordForm.tsx",
+     "src/components/security/GeoBlockingManager.tsx",
+     "src/components/security/IPWhitelistManager.tsx",
+     "src/components/security/KnownDevicesPanel.tsx",
+     "src/components/security/MFAPhoneEnroll.tsx",
+     "src/components/security/MFAStatusTab.tsx",
+     "src/components/security/ReauthDialog.tsx",
+     "src/components/security/SecurityScoreCard.tsx",
+     "src/components/security/SessionDevicesPanel.tsx",
+     "src/components/security/UnifiedMFAPanel.tsx",
+     "src/components/security/WebAuthnSettings.tsx",
+     "src/components/settings/BrowserPushCard.tsx",
+     "src/components/ui/DatePicker.tsx",
+     "src/components/ui/ErrorFallback.tsx",
+     "src/components/ui/Feedback.tsx",
+     "src/components/ui/SearchInput.tsx",
+     "src/components/ui/__tests__/search-input.test.tsx",
+     "src/components/ui/alert-dialog.tsx",
+     "src/components/ui/button.tsx",
+     "src/components/ui/index.ts",
+     "src/components/ui/input.tsx",
+     "src/components/versions/EntityVersionsPanel.tsx",
+     "src/components/violations/ViolationAcknowledgeDialog.tsx",
+     "src/pages/AIAnalysisPage.tsx",
+     "src/pages/ActivityDetailPage.tsx",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/AgentOnboardingPage.tsx",
+     "src/pages/AlertsPage.tsx",
+     "src/pages/AnalyticsProductivityPage.tsx",
+     "src/pages/ApiDocsPage.tsx",
+     "src/pages/ApiKeysPage.tsx",
+     "src/pages/Auth.tsx",
+     "src/pages/BillingSettingsPage.tsx",
+     "src/pages/CompliancePage.tsx",
+     "src/pages/CustomMetricsPage.tsx",
+     "src/pages/CustomReportsPage.tsx",
+     "src/pages/DashboardPage.tsx",
+     "src/pages/DataExportPage.tsx",
+     "src/pages/DepartmentsPage.tsx",
+     "src/pages/DevicesPage.tsx",
+     "src/pages/EmployeeCreatePage.tsx",
+     "src/pages/EmployeeDetailPage.tsx",
+     "src/pages/EmployeesPage.tsx",
+     "src/pages/FontesSincronizacaoPage.tsx",
+     "src/pages/GeofenceViolationsPage.tsx",
+     "src/pages/GeofencingPage.tsx",
+     "src/pages/InternetAccessPage.tsx",
+     "src/pages/LiveViewPage.tsx",
+     "src/pages/MonitoringPage.tsx",
+     "src/pages/MonitoringPoliciesPage.tsx",
+     "src/pages/NotificationSettingsPage.tsx",
+     "src/pages/OrgChartPage.tsx",
+     "src/pages/ProfileSettingsPage.tsx",
+     "src/pages/ProjectsPage.tsx",
+     "src/pages/ResetPasswordPage.tsx",
+     "src/pages/RolesPage.tsx",
+     "src/pages/ScheduledReportsPage.tsx",
+     "src/pages/ScreenshotDetailPage.tsx",
+     "src/pages/ScreenshotsPage.tsx",
+     "src/pages/Settings.tsx",
+     "src/pages/SmartRecommendationsPage.tsx",
+     "src/pages/TeamDetailPage.tsx",
+     "src/pages/TeamsPage.tsx",
+     "src/pages/TimeClockPage.tsx",
+     "src/pages/TimesheetsPage.tsx",
+     "src/pages/TrendForecastPage.tsx",
+     "src/pages/UsersPage.tsx",
+     "src/pages/VerifyReportPage.tsx",
+     "src/pages/ViolationDetailPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/WebhooksPage.tsx",
+     "src/pages/WorkSchedulesPage.tsx",
+     "src/pages/__tests__/Employees.test.tsx",
+     "src/pages/admin/AppConfigPage.tsx",
+     "src/pages/admin/CoachingNudgesPage.tsx",
+     "src/pages/admin/ComplianceFrameworksPage.tsx",
+     "src/pages/admin/DLPPoliciesPage.tsx",
+     "src/pages/admin/DLPRedactionLogPage.tsx",
+     "src/pages/admin/DisputeEscalationAuditPage.tsx",
+     "src/pages/admin/DisputeMetricsPage.tsx",
+     "src/pages/admin/DlpFingerprintsPage.tsx",
+     "src/pages/admin/DsarRequestsPage.tsx",
+     "src/pages/admin/EdrConsolesPage.tsx",
+     "src/pages/admin/FeatureFlagsPage.tsx",
+     "src/pages/admin/FileTransfersPage.tsx",
+     "src/pages/admin/FinopsPage.tsx",
+     "src/pages/admin/ForensicsPage.tsx",
+     "src/pages/admin/IceDiagnosticsPage.tsx",
+     "src/pages/admin/KeystrokeDetailsPage.tsx",
+     "src/pages/admin/LiveViewReportPage.tsx",
+     "src/pages/admin/MessageTemplatesPage.tsx",
+     "src/pages/admin/MitreMappingPage.tsx",
+     "src/pages/admin/MobileMonitoringPage.tsx",
+     "src/pages/admin/MonitoringPoliciesPage.tsx",
+     "src/pages/admin/PlanRequestsPage.tsx",
+     "src/pages/admin/PolicyExemptionsPage.tsx",
+     "src/pages/admin/RateLimitDashboardPage.tsx",
+     "src/pages/admin/RetentionPoliciesPage.tsx",
+     "src/pages/admin/SIEMPage.tsx",
+     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
+     "src/pages/admin/SensitiveKeywordsPage.tsx",
+     "src/pages/admin/SessionRecordingsPage.tsx",
+     "src/pages/admin/SsoSettingsPage.tsx",
+     "src/pages/admin/ThreatIntelPage.tsx",
+     "src/pages/admin/ViolationRulesPage.tsx",
+     "src/pages/dev/VerifyReportSimulatorPage.tsx"
+    ]
+   },
+   {
+    "sha": "ca1d1c55d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "docs: marca no PLANO-150 as 30 etapas que ja estao implementadas na main (#1025)",
+    "files": []
+   },
    {
     "sha": "a9a9059ca",
     "date": "2026-12-29",
@@ -141642,263 +142153,31 @@
     "files": [
      "src/pages/ViolationsPage.tsx"
     ]
-   },
-   {
-    "sha": "42606f793",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(mobile): topo, botoes e filtros de 8 telas cabem no celular (E020) (#996)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/ActivityTimelinePage.tsx",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/ProjectsPage.tsx",
-     "src/pages/TimesheetsPage.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/WebhooksPage.tsx",
-     "src/pages/admin/ComplianceFrameworksPage.tsx",
-     "src/pages/admin/DisputeEscalationAuditPage.tsx",
-     "src/pages/admin/TelemetryComponents.tsx"
-    ]
-   },
-   {
-    "sha": "2c4466e0d",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): mapas de calor com cores do tema e menos de 500 botoes vazios (E013) (#995)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/dashboard/heatmaps.tsx"
-    ]
-   },
-   {
-    "sha": "93bbb4c75",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(mobile): texto quebrado no Dashboard e conteudo que passa da tela (E010, E009, E006) (#994)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/ViolationsByEmployeeChart.tsx",
-     "src/components/dashboard/SecurityPostureCard.tsx",
-     "src/pages/DashboardPage.tsx",
-     "src/pages/GamificationPage.tsx",
-     "src/pages/UserDetailPage.tsx",
-     "src/pages/UsersPage.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/admin/ComplianceFrameworksPage.tsx"
-    ]
-   },
-   {
-    "sha": "60d6e22bd",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(estilo): removidas do CSS as classes, animacoes e variaveis sem uso (E150) + reconciliacao do plano (#992)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/index.css"
-    ]
-   },
-   {
-    "sha": "7802c8a8d",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(input): campo padrao deixa de travar em vazio e aceita o que se digita (E001) (#993)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/ui/__tests__/input.test.tsx",
-     "src/components/ui/input.tsx",
-     "src/components/ui/select.tsx"
-    ]
-   },
-   {
-    "sha": "ee86aff17",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(i18n): um so nome para cada coisa em telas, textos e testes (E144) (#987)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/ActivityTimeline.tsx",
-     "src/components/CommandPalette.tsx",
-     "src/components/EmployeeHeader.tsx",
-     "src/components/ViolationsDrilldownDialog.tsx",
-     "src/components/admin/ForensicCasesTab.tsx",
-     "src/components/analytics/ProductivityComparison.tsx",
-     "src/components/dashboard/AIInsights.tsx",
-     "src/components/dashboard/SecurityPostureCard.tsx",
-     "src/components/employees/EmployeeViolationsTab.tsx",
-     "src/components/employees/ForensicTimelineTab.tsx",
-     "src/components/gamification/EmployeeGamificationPanel.tsx",
-     "src/components/geofence/GeofenceDashboard.tsx",
-     "src/components/layout/Breadcrumbs.tsx",
-     "src/components/onboarding/OnboardingChecklist.tsx",
-     "src/components/productivity/ProductivityScoreCard.tsx",
-     "src/components/productivity/WeeklyTrendCard.tsx",
-     "src/components/security/SecurityAlertsTab.tsx",
-     "src/components/timeline/DailyJourneyTimeline.tsx",
-     "src/components/timeline/TeamComparisonCard.tsx",
-     "src/components/violations/ViolationDetailDialog.tsx",
-     "src/components/violations/ViolationTimelineDialog.tsx",
-     "src/hooks/useAIAnalysisPage.ts",
-     "src/hooks/useActivityHeatmap.ts",
-     "src/hooks/useActivityTimeline.ts",
-     "src/hooks/useCompanyAppUsage.ts",
-     "src/hooks/useDailyJourney.ts",
-     "src/hooks/useEmployeeViolations.ts",
-     "src/hooks/useForensicTimeline.ts",
-     "src/hooks/useGamification.ts",
-     "src/hooks/useIntegrationMining.ts",
-     "src/hooks/useLiveViewSession.ts",
-     "src/hooks/useMitreMappingPage.ts",
-     "src/hooks/usePolicyAckPendings.ts",
-     "src/hooks/useProductivityComparison.ts",
-     "src/hooks/useRetentionPoliciesPage.ts",
-     "src/hooks/useSecurityPosture.ts",
-     "src/hooks/useTeamProductivityAverage.ts",
-     "src/hooks/useWeeklyProductivityInsights.ts",
-     "src/pages/AIAnalysisPage.tsx",
-     "src/pages/ActivityTimelinePage.tsx",
-     "src/pages/AgentOnboardingPage.tsx",
-     "src/pages/ApiDocsPage.tsx",
-     "src/pages/CustomMetricsPage.tsx",
-     "src/pages/CustomReportsPage.tsx",
-     "src/pages/DepartmentsPage.tsx",
-     "src/pages/EmployeeDetailPage.tsx",
-     "src/pages/FontesSincronizacaoPage.tsx",
-     "src/pages/GamificationPage.tsx",
-     "src/pages/GeofenceViolationsPage.tsx",
-     "src/pages/HelpPage.tsx",
-     "src/pages/LiveViewPage.tsx",
-     "src/pages/MonitoringPoliciesPage.tsx",
-     "src/pages/OrgChartPage.tsx",
-     "src/pages/RolesPage.tsx",
-     "src/pages/ScreenshotDetailPage.tsx",
-     "src/pages/ScreenshotsPage.tsx",
-     "src/pages/ViolationDetailPage.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/WorkSchedulesPage.tsx",
-     "src/pages/admin/AcknowledgmentReportPage.tsx",
-     "src/pages/admin/BenchmarkingPage.tsx",
-     "src/pages/admin/DLPPoliciesPage.tsx",
-     "src/pages/admin/DisputeMetricsPage.tsx",
-     "src/pages/admin/FocusTimePage.tsx",
-     "src/pages/admin/IntegrationMiningPage.tsx",
-     "src/pages/admin/MobileMonitoringPage.tsx",
-     "src/pages/admin/MonitoringPoliciesPage.tsx",
-     "src/pages/admin/ProcessMiningPage.tsx",
-     "src/pages/admin/SentimentPage.tsx",
-     "src/pages/admin/SessionRecordingsPage.tsx",
-     "src/pages/admin/ThreatIntelPage.tsx",
-     "src/pages/admin/ViolationRulesPage.tsx",
-     "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-     "src/routes/AppRoutes.tsx",
-     "src/services/analyticsService.ts",
-     "src/test/breadcrumbs.test.tsx",
-     "src/test/security-posture.test.tsx",
-     "src/test/sentiment-wiring.test.ts",
-     "src/utils/acknowledgmentReportPdf.ts",
-     "src/utils/analyticsPdf.ts",
-     "src/utils/geofenceReport.ts",
-     "src/utils/journeyPdf.ts",
-     "src/utils/violationsPdf.ts"
-    ]
-   },
-   {
-    "sha": "1f00deeb8",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(formato): virgula nos decimais, dia/mes/ano nas datas e prazo do caso forense no dia certo (E145) (#988)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/AnomalyDetectionPanel.tsx",
-     "src/components/BlockedIPsPanel.tsx",
-     "src/components/KeystrokeActivityCard.tsx",
-     "src/components/StatCard.tsx",
-     "src/components/admin/ForensicCasesTab.tsx",
-     "src/components/admin/SlackWebhookMttrCard.tsx",
-     "src/components/analytics/ProductivityComparison.tsx",
-     "src/components/employees/EmployeeStatsPanel.tsx",
-     "src/components/file-transfers/format.ts",
-     "src/components/recordings/RecordingSessionList.tsx",
-     "src/components/recordings/RecordingStorageCostCard.tsx",
-     "src/hooks/useCountUp.ts",
-     "src/hooks/useIntegrationMining.ts",
-     "src/hooks/useProcessMining.ts",
-     "src/lib/utils/number.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/ApiKeysPage.tsx",
-     "src/pages/AttendancePage.tsx",
-     "src/pages/DepartmentDetailPage.tsx",
-     "src/pages/EmployeeDetailPage.tsx",
-     "src/pages/HoursTrackingPage.tsx",
-     "src/pages/TimesheetsPage.tsx",
-     "src/pages/TrendForecastPage.tsx",
-     "src/pages/WorkSchedulesPage.tsx",
-     "src/pages/admin/AcknowledgmentReportPage.tsx",
-     "src/pages/admin/BenchmarkingPage.tsx",
-     "src/pages/admin/DisasterRecoveryPage.tsx",
-     "src/pages/admin/DisputeEscalationAuditPage.tsx",
-     "src/pages/admin/DisputeMetricsPage.tsx",
-     "src/pages/admin/EdgeFunctionDashboard.tsx",
-     "src/pages/admin/EdrConsolesPage.tsx",
-     "src/pages/admin/FinopsPage.tsx",
-     "src/pages/admin/FocusTimePage.tsx",
-     "src/pages/admin/KeystrokeDetailsPage.tsx",
-     "src/pages/admin/ProcessMiningPage.tsx",
-     "src/pages/admin/SIEMPage.tsx",
-     "src/pages/admin/SentimentPage.tsx",
-     "src/pages/admin/SessionRecordingsPage.tsx",
-     "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-     "src/test/ai-insights.test.tsx",
-     "src/test/department-detail-dados-reais.test.tsx",
-     "src/test/edge-function-dashboard-metricas.test.tsx",
-     "src/test/employee-stats-panel.test.tsx",
-     "src/test/useCountUp.test.ts",
-     "src/utils/acknowledgmentReportPdf.ts",
-     "src/utils/disputeMetricsPdf.ts",
-     "src/utils/escalationAuditPdf.ts",
-     "src/utils/violationsPdf.ts"
-    ]
-   },
-   {
-    "sha": "9c971ef6b",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(i18n): acentos nas telas de configuracao, limites, modelos e integracoes (E143) (#986)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/MobileDevicesMap.tsx",
-     "src/hooks/useAppConfigPage.ts",
-     "src/hooks/useFeatureFlagsPage.ts",
-     "src/hooks/useFinops.ts",
-     "src/pages/admin/AppConfigPage.tsx",
-     "src/pages/admin/FocusTimePage.tsx",
-     "src/pages/admin/IntegrationsHealthPage.tsx",
-     "src/pages/admin/MessageTemplatesPage.tsx",
-     "src/pages/admin/MobileMonitoringPage.tsx",
-     "src/pages/admin/RateLimitDashboardPage.tsx",
-     "src/test/app-config.test.tsx",
-     "src/test/feature-flags.test.tsx",
-     "src/test/integrations-health-edges.test.tsx",
-     "src/test/osm-map.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    20
+    12
    ],
    [
-    "src/pages/ViolationsPage.tsx",
+    "src/pages/DevicesPage.tsx",
     8
    ],
    [
-    "src/pages/WorkSchedulesPage.tsx",
+    "src/components/auth/PasswordResetApprovalPanel.tsx",
     7
    ],
    [
-    "src/components/auth/PasswordResetApprovalPanel.tsx",
+    "src/components/Header.tsx",
+    6
+   ],
+   [
+    "src/components/ScreenCapturesCard.tsx",
+    6
+   ],
+   [
+    "src/components/security/IPWhitelistManager.tsx",
     6
    ],
    [
@@ -141906,7 +142185,7 @@
     6
    ],
    [
-    "src/pages/DevicesPage.tsx",
+    "src/pages/MonitoringPage.tsx",
     6
    ],
    [
@@ -141918,23 +142197,31 @@
     6
    ],
    [
+    "src/pages/ViolationsPage.tsx",
+    6
+   ],
+   [
+    "src/pages/WorkSchedulesPage.tsx",
+    6
+   ],
+   [
+    "src/pages/admin/FeatureFlagsPage.tsx",
+    6
+   ],
+   [
     "src/pages/admin/SIEMPage.tsx",
     6
    ],
    [
-    "src/pages/TimesheetsPage.tsx",
+    "src/components/auth/SsoLoginButton.tsx",
     5
    ],
    [
-    "src/pages/admin/DLPPoliciesPage.tsx",
+    "src/pages/AlertsPage.tsx",
     5
    ],
    [
-    "src/components/ScreenCapturesCard.tsx",
-    5
-   ],
-   [
-    "src/components/security/IPWhitelistManager.tsx",
+    "src/components/WelcomeBanner.tsx",
     5
    ],
    [
@@ -141942,27 +142229,11 @@
     5
    ],
    [
-    "src/pages/TrendForecastPage.tsx",
+    "src/components/ViolationCommentsPanel.tsx",
     5
    ],
    [
-    "src/pages/admin/ComplianceFrameworksPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/DisputeEscalationAuditPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/FeatureFlagsPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/MessageTemplatesPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/FinopsPage.tsx",
+    "src/components/auth/PasswordResetRequestForm.tsx",
     5
    ]
   ]

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9a9059ca1` · branch `main` · 2026-12-29 14:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e680e6b1aa` · branch `main` · 2026-12-29 16:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -334,6 +334,9 @@ _nenhum item encontrado_
 | status | valor `strict_ok` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/VerifyReportPage.tsx` |
 | status | valor `found_only` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/VerifyReportPage.tsx` |
 | status | valor `restore_falhou` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/DisasterRecoveryPage.tsx` |
+| status | valor `Ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/dev/DesignSystemPage.tsx` |
+| status | valor `Pendente` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/dev/DesignSystemPage.tsx` |
+| status | valor `Inativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/dev/DesignSystemPage.tsx` |
 | status | valor `pass` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/types/api.types.ts` |
 | status | valor `failure` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/siem-forwarder/index.ts` |
 | status | valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/sync-fonte-externa/index.ts` |

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9a9059ca1` · branch `main` · 2026-12-29 14:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e680e6b1aa` · branch `main` · 2026-12-29 16:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -919,7 +919,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `succeeded` | compara | `src/hooks/useLiveViewSession.ts` |
 | `state` | `timeout` | escreve | `src/hooks/useLiveViewSession.ts` |
 | `state` | `unknown` | escreve | `src/hooks/useComplianceFrameworks.ts` |
+| `status` | `Ativo` | escreve | `src/pages/dev/DesignSystemPage.tsx` |
 | `status` | `CHANNEL_ERROR` | compara | `src/hooks/useViolationsRealtime.ts` |
+| `status` | `Inativo` | escreve | `src/pages/dev/DesignSystemPage.tsx` |
+| `status` | `Pendente` | escreve | `src/pages/dev/DesignSystemPage.tsx` |
 | `status` | `SUBSCRIBED` | compara | `src/hooks/useRealtime.ts` |
 | `status` | `TIMED_OUT` | compara | `src/hooks/useViolationsRealtime.ts` |
 | `status` | `absent` | compara | `src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx` |
@@ -1021,6 +1024,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `step` | `verify` | compara | `src/components/security/MFAPhoneEnroll.tsx` |
 | `role` | `Admin` | compara | `src/providers/AuthProvider.tsx`<br>`supabase/functions/delete-user-data/index.ts` |
 | `role` | `Analyst` | escreve | `supabase/functions/admin-invite-user/behavior_test.ts` |
+| `role` | `Corpo` | escreve | `src/pages/dev/DesignSystemPage.tsx` |
+| `role` | `Legenda` | escreve | `src/pages/dev/DesignSystemPage.tsx` |
 | `role` | `Papéis` | escreve | `src/constants/labels.ts` |
 | `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +16 |
 | `role` | `inactive` | compara, escreve | `supabase/functions/scim-v2/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
@@ -1990,7 +1995,7 @@ _nenhum item encontrado_
   ```
 - **FeedbackDialog({ onSubmit, trigger, title = 'Enviar feedback', }: FeedbackDialogProps)** — `src/components/ui/Feedback.tsx`
   ```
-  const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant="outline" size="sm"> <MessageSquare className="h-4 w-4" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </Dialog …
+  const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant="outline" size="sm"> <MessageSquare className="h-4 w-4 mr-2" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </D …
   ```
 - **validateAppConfigForm(form: AppConfigForm)** — `src/hooks/useAppConfigPage.ts`
   ```
@@ -2746,7 +2751,7 @@ _nenhum item encontrado_
 
 | Trecho | Arquivo |
 |---|---|
-| `timeout: 120_000,` | `playwright.config.ts` |
+| `timeout: 300_000,` | `playwright.config.ts` |
 | `AUTO_UPDATE_CHECK_INTERVAL_MS: 4 * 60 * 60 * 1000, // 4 hours` | `desktop-agent/src/config.ts` |
 | `LOCAL_CACHE_MAX_AGE_MS: 24 * 60 * 60 * 1000, // 24 hours` | `desktop-agent/src/config.ts` |
 | `SCREENSHOT_INTERVAL_MS: 5 * 60 * 1000, // 5 minutes` | `desktop-agent/src/config.ts` |
@@ -3136,8 +3141,8 @@ _nenhum item encontrado_
 | Erro ao remover chave | `src/hooks/useAgentKeysPage.ts` |
 | Erro ao revogar chave | `src/hooks/useAgentKeysPage.ts` |
 | , id],     queryFn: async () => {       const { data, error } = await supabase         .from( | `src/hooks/useAlerts.ts` |
-| Nao foi possivel reconhecer o alerta: ${error.message} | `src/hooks/useAlerts.ts` |
-| Nao foi possivel reconhecer todos: ${error.message} | `src/hooks/useAlerts.ts` |
+| Não foi possível reconhecer o alerta: ${error.message} | `src/hooks/useAlerts.ts` |
+| Não foi possível reconhecer todos: ${error.message} | `src/hooks/useAlerts.ts` |
 | Empresa não identificada | `src/hooks/useAppCategories.ts` |
 | Não foi possível salvar | `src/hooks/useAppConfigPage.ts` |
 | ${MAX_ATTEMPTS} tentativas falhas. Bloqueado por ${formatTimeRemaining(lockoutDuration)}. | `src/hooks/useAuthPage.ts` |
@@ -3318,7 +3323,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2711 testes em 234 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2714 testes em 235 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3524,6 +3529,7 @@ _nenhum item encontrado_
 | `src/test/whatsapp-saude-config.test.tsx` | 4 | saude do WhatsApp - tabela de configuracao · le whatsapp_config e nunca whatsapp_notification_settings · nao pede nenhuma coluna de segredo no select do navegador · identifica a instancia da Evolution quando nao ha numero da Meta |
 | `desktop-agent/src/services/rendererAssets.test.ts` | 3 | html carregado pelo main no app empacotado · nenhum codigo do main sobe dois niveis para achar o renderer · todo html citado no main existe em renderer/ ou src/renderer/ |
 | `e2e/forgot-password.spec.ts` | 3 | exibe o formulario de recuperacao de senha · barra o envio com email vazio · rejeita email com formato invalido |
+| `e2e/layout.spec.ts` | 3 | cabe na largura: ${rota} em ${tamanho.nome} · cabe na largura: ${rota} em ${tamanho.nome} · mostra 8 linhas: ${rota} em notebook 1366x768 |
 | `src/components/charts/__tests__/AreaChart.test.tsx` | 3 | BaseAreaChart · renders correctly with data · renders empty state when data is empty |
 | `src/components/charts/__tests__/Heatmap.test.tsx` | 3 | BaseHeatmap · renders correctly with data · renders empty state when data is empty |
 | `src/components/charts/__tests__/PieChart.test.tsx` | 3 | BasePieChart · renders correctly with data · renders empty state when data is empty |
@@ -3729,6 +3735,7 @@ _nenhum item encontrado_
 | Comentário | Arquivo |
 |---|---|
 | no-undef é ruído em TypeScript: o compilador já cobre isso, e a regra | `eslint.config.js` |
+| A regra olha o conteúdo das strings, não o nome do arquivo. | `eslint.config.js` |
 | no maximo um trecho; a retencao do servidor e de 7 dias | `desktop-agent/src/config.ts` |
 | Data sender (must be first - other services depend on it) | `desktop-agent/src/main.ts` |
 | - O veredito final é SEMPRE do servidor. O agente apenas reporta o fato; | `desktop-agent/src/services/fileTransferWatcher.ts` |
@@ -4027,5 +4034,4 @@ _nenhum item encontrado_
 | Valor presente mas invalido nao pode virar "sem filtro": o usuario pediu um | `supabase/functions/generate-report/reportRules.ts` |
 | "restricted" nao pode ser servido aqui. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | (mapa) precisa saber que o token nao expira na validade informada. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
-| Token publico do Mapbox nao expira; `expires_at` aqui e a validade da | `supabase/functions/get-mapbox-token/tokenRules.ts` |
-| … +142 linhas — lista completa em `context.json` | |
+| … +143 linhas — lista completa em `context.json` | |
