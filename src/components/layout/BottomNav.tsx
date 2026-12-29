@@ -31,7 +31,7 @@ function BottomNavComponent() {
   return (
     <nav
       aria-label={t('a11y.bottomNavLabel')}
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border/60 bg-background/95 backdrop-blur-md md:hidden safe-area-pb">
+      className="fixed bottom-0 left-0 right-0 z-overlay border-t border-border/60 bg-background/95 backdrop-blur-md md:hidden safe-area-pb">
       <div className="flex items-center justify-around h-16 px-1">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -43,7 +43,7 @@ function BottomNavComponent() {
               key={item.href}
               to={item.href}
               className={cn(
-                'relative flex flex-col items-center justify-center gap-0.5 px-0.5 py-2 rounded-xl transition-all duration-200 min-w-[56px]',
+                'relative flex flex-col items-center justify-center gap-0.5 px-0.5 py-2 rounded-md transition-all duration-200 min-w-[56px]',
                 isActive
                   ? 'text-primary'
                   : 'text-muted-foreground active:scale-95'
@@ -51,7 +51,7 @@ function BottomNavComponent() {
             >
               {/* Active background pill */}
               {isActive && (
-                <div className="absolute inset-x-2 inset-y-1 rounded-xl bg-primary/10 -z-10" />
+                <div className="absolute inset-x-2 inset-y-1 rounded-lg bg-primary/10 -z-10" />
               )}
               <Icon className={cn(
                 'h-5 w-5 transition-transform duration-200',

@@ -61,7 +61,7 @@ export function PWAInstallPrompt() {
   if (isInstalled || !showPrompt || !installPrompt) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 animate-in slide-in-from-bottom-4">
+    <div className="fixed bottom-4 right-4 z-overlay animate-in slide-in-from-bottom-4">
       <Card className="w-80 shadow-lg border-primary/20">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
@@ -71,8 +71,8 @@ export function PWAInstallPrompt() {
             </div>
             <Button
               variant="ghost"
-              size="icon"
-              className="h-6 w-6"
+              size="icon-sm"
+              className=""
               onClick={() => setShowPrompt(false)}
             >
               <X className="h-4 w-4" />
@@ -126,7 +126,7 @@ export function ConnectionStatus() {
   if (isOnline) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-destructive text-destructive-foreground px-4 py-2 text-center text-sm flex items-center justify-center gap-2">
+    <div className="fixed top-0 left-0 right-0 z-overlay bg-destructive text-destructive-foreground px-4 py-2 text-center text-sm flex items-center justify-center gap-2">
       <WifiOff className="h-4 w-4" />
       Você está offline. Algumas funcionalidades podem estar limitadas.
     </div>

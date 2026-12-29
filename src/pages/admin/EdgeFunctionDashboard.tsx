@@ -11,7 +11,9 @@ import {
   LineChart,
   Line,
 } from "recharts";
+import { format } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
+import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -25,8 +27,10 @@ import { Badge } from "@/components/ui/badge";
 import { DataError } from "@/components/ui/DataState";
 import { formatPercent } from "@/lib/utils/number";
 import { formatDateTime } from "@/lib/utils/date";
+import { useChartColors } from "@/hooks/useChartColors";
 
 const EdgeFunctionDashboard = () => {
+  const colors = useChartColors();
   const {
     data: logs,
     isLoading,
@@ -129,7 +133,7 @@ const EdgeFunctionDashboard = () => {
                 os logos permitem medir e a taxa de sucesso das ultimas 100
                 requisicoes — nao uptime —, entao o rotulo tambem mudou. */}
             <CardTitle className="text-sm font-medium">Taxa de Sucesso</CardTitle>
-            <Zap className="h-4 w-4 text-green-500" />
+            <Zap className="text-success h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
@@ -147,11 +151,18 @@ const EdgeFunctionDashboard = () => {
           <CardContent className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={logs?.slice(0, 20).reverse()}>
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                 <XAxis dataKey="created_at" tick={false} />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="duration_ms" fill="#8884d8" name="Duração (ms)" />
+                <YAxis tick={colors.axisTick} stroke={colors.border} />
+                <Tooltip
+                  content={
+                    <ChartTooltipContent
+                      labelFormatter={(l) => `Requisição: ${format(new Date(l), "dd/MM HH:mm")}`}
+                      valueFormatter={(v) => `${Math.round(v)} ms`}
+                    />
+                  }
+                />
+                <Bar dataKey="duration_ms" fill={colors.primary} name="Duração (ms)" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -163,11 +174,18 @@ const EdgeFunctionDashboard = () => {
           <CardContent className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={logs?.slice(0, 20).reverse()}>
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                 <XAxis dataKey="created_at" tick={false} />
-                <YAxis />
-                <Tooltip />
-                <Line type="monotone" dataKey="duration_ms" stroke="#82ca9d" name="ms" />
+                <YAxis tick={colors.axisTick} stroke={colors.border} />
+                <Tooltip
+                  content={
+                    <ChartTooltipContent
+                      labelFormatter={(l) => `Requisição: ${format(new Date(l), "dd/MM HH:mm")}`}
+                      valueFormatter={(v) => `${Math.round(v)} ms`}
+                    />
+                  }
+                />
+                <Line type="monotone" dataKey="duration_ms" stroke={colors.info} name="ms" />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>

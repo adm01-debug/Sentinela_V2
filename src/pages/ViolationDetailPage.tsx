@@ -67,8 +67,8 @@ export default function ViolationDetailPage() {
             <div className="flex flex-wrap items-center gap-2">
               {(violation.status === "open" || violation.status === "investigating") && (
                 <Button
-                  size="sm"
-                  className="h-9"
+                  size="icon"
+                  className=""
                   onClick={() => setAckOpen(true)}
                   disabled={acknowledging}
                 >
@@ -79,8 +79,8 @@ export default function ViolationDetailPage() {
               {violation.status !== "resolved" && (
                 <Button
                   variant="outline"
-                  size="sm"
-                  className="h-9"
+                  size="icon"
+                  className=""
                   onClick={handleResolve}
                   disabled={resolving}
                 >
@@ -91,15 +91,15 @@ export default function ViolationDetailPage() {
               <Button
                 variant="outline"
                 size="sm"
-                className="h-9"
+                className=""
                 onClick={() => setTimelineOpen(true)}
               >
                 Linha do tempo
               </Button>
               <Button
                 variant="outline"
-                size="sm"
-                className="h-9"
+                size="icon"
+                className=""
                 onClick={() => setDisputeOpen(true)}
               >
                 {violation.dispute_status ? "Ver contestação" : "Contestar"}
@@ -174,7 +174,7 @@ export default function ViolationDetailPage() {
                   </div>
                 )}
 
-                <div className="bg-muted/40 overflow-hidden rounded-lg border">
+                <div className="bg-muted/40 overflow-hidden rounded-sm border">
                   {violation.screenshot_url ? (
                     <a href={violation.screenshot_url} target="_blank" rel="noopener noreferrer">
                       <img

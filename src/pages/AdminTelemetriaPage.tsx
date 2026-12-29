@@ -266,7 +266,7 @@ export default function AdminTelemetriaPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <Activity className="text-primary h-7 w-7" />
           <div>
@@ -276,7 +276,7 @@ export default function AdminTelemetriaPage() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" onClick={handleExportCSV}>
             <Download className="mr-1.5 h-3.5 w-3.5" />
             CSV

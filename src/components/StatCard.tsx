@@ -30,7 +30,7 @@ interface StatCardProps {
   iconColor?: string;
   trend?: { value: number; label?: string; isPositive?: boolean };
   description?: string;
-  variant?: "default" | "gradient";
+  variant?: "default" | "gradient" | "elevated" | "outline";
   valueClassName?: string;
   isLoading?: boolean;
   accentColor?: AccentColor;
@@ -84,7 +84,7 @@ export function StatCard({
           <>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <Skeleton className="h-4 w-24" />
-              <Skeleton className="h-4 w-4 rounded" />
+              <Skeleton className="h-4 w-4 rounded-sm" />
             </CardHeader>
             <CardContent>
               <Skeleton className="mb-1 h-8 w-20" />
@@ -136,7 +136,7 @@ export function StatCard({
   return (
     <Card
       // "interactive" so quando ha clique; cartao parado nao finge ser botao.
-      variant={onClick ? "interactive" : variant === "gradient" ? "default" : "interactive"}
+      variant={onClick ? "interactive" : variant}
       onClick={onClick}
       className={cn("h-full", accentColor && `border-l-4 ${accentBorderMap[accentColor]}`)}
       aria-label={`${title}: ${displayValue}`}

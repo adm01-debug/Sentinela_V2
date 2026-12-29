@@ -9,7 +9,7 @@ interface Props<T extends Record<string, unknown>> {
   disabled?: boolean;
   label?: string;
   variant?: 'default' | 'outline' | 'ghost' | 'secondary';
-  size?: 'default' | 'sm' | 'lg' | 'icon';
+  size?: 'default' | 'sm' | 'xs' | 'icon' | 'icon-sm';
 }
 
 export function XlsxExportButton<T extends Record<string, unknown>>({
@@ -18,7 +18,7 @@ export function XlsxExportButton<T extends Record<string, unknown>>({
   disabled,
   label = 'Baixar Excel',
   variant = 'outline',
-  size = 'default',
+  size = 'sm',
 }: Props<T>) {
   const { toast } = useToast();
 

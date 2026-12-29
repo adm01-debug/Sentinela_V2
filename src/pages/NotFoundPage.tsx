@@ -13,7 +13,7 @@ export const NotFoundPage = () => {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
+        transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
         className="max-w-md space-y-6 text-center"
       >
         {/* Brand mark */}
@@ -35,7 +35,7 @@ export const NotFoundPage = () => {
 
         {/* Text */}
         <div className="space-y-2">
-          <h2 className="text-foreground text-xl font-semibold">{t("errors.notFound")}</h2>
+          <h2 className="text-foreground text-2xl font-semibold">{t("errors.notFound")}</h2>
           <p className="text-muted-foreground text-sm leading-relaxed">
             {t("errors.notFoundDescription")}
           </p>

@@ -34,7 +34,7 @@ export const EmptyState = memo(function EmptyState({
       {/* Branded icon container */}
       <div className="relative mb-6">
         <div className="absolute inset-0 rounded-full bg-primary/10 blur-xl scale-150" />
-        <div className="relative flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/15 to-accent/15 border border-primary/10">
+        <div className="relative flex items-center justify-center w-16 h-16 rounded-md bg-gradient-to-br from-primary/15 to-accent/15 border border-primary/10">
           <Icon className="h-7 w-7 text-primary" />
         </div>
       </div>

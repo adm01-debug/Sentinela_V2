@@ -374,16 +374,16 @@ export function getLevelProgress(currentPoints: number): number {
 export function getRarityColor(rarity: Badge["rarity"]): string {
   switch (rarity) {
     case "common":
-      return "text-gray-500";
+      return "text-muted-foreground";
     case "uncommon":
-      return "text-green-500";
+      return "text-success";
     case "rare":
-      return "text-blue-500";
+      return "text-info";
     case "epic":
-      return "text-purple-500";
+      return "text-accent";
     case "legendary":
-      return "text-yellow-500";
+      return "text-warning";
     default:
-      return "text-gray-500";
+      return "text-muted-foreground";
   }
 }

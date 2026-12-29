@@ -346,11 +346,11 @@ function AttendancePage() {
                       <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                       <XAxis
                         dataKey="date"
-                        tick={{ fill: colors.muted, fontSize: 10 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                       />
                       <YAxis
-                        tick={{ fill: colors.muted, fontSize: 11 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                         allowDecimals={false}
                       />
@@ -429,11 +429,11 @@ function AttendancePage() {
                       <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                       <XAxis
                         dataKey="name"
-                        tick={{ fill: colors.muted, fontSize: 11 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                       />
                       <YAxis
-                        tick={{ fill: colors.muted, fontSize: 11 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                         allowDecimals={false}
                       />
@@ -489,7 +489,7 @@ function AttendancePage() {
           </Select>
         </div>
         <CollapsibleTrigger asChild>
-          <Button variant="outline" className="h-9">
+          <Button size="sm" variant="outline" className="">
             <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
           </Button>
         </CollapsibleTrigger>
@@ -569,7 +569,7 @@ function AttendancePage() {
                         )}
                       </TableCell>
                       <TableCell>
-                        <Badge className={`text-[10px] ${cfg.color}`}>{cfg.label}</Badge>
+                        <Badge className={`text-xs ${cfg.color}`}>{cfg.label}</Badge>
                       </TableCell>
                     </TableRow>
                   );

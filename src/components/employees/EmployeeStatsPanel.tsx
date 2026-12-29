@@ -43,7 +43,7 @@ export function EmployeeStatsPanel({
     return (
       <div
         role="alert"
-        className="bg-card text-muted-foreground flex flex-col items-center gap-2 rounded-lg border p-12 text-center"
+        className="bg-card text-muted-foreground flex flex-col items-center gap-2 rounded-md border p-12 text-center"
       >
         <AlertCircle className="text-destructive h-6 w-6" aria-hidden="true" />
         <span>Não foi possível carregar as estatísticas deste funcionário.</span>
@@ -63,7 +63,7 @@ export function EmployeeStatsPanel({
 
   if (!stats) {
     return (
-      <div className="bg-card text-muted-foreground rounded-lg border p-12 text-center">
+      <div className="bg-card text-muted-foreground rounded-md border p-12 text-center">
         Sem estatísticas no período ({periodLabel}).
       </div>
     );

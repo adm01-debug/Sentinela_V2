@@ -1,4 +1,4 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { format, getDay, isToday, startOfMonth, endOfMonth } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -9,6 +9,10 @@ import {
   UserCheck,
   UserX,
   Clock,
+  CheckCircle,
+  XCircle,
+  AlertTriangle,
+  Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ErrorEmptyState } from "@/components/EmptyStates";
@@ -20,6 +24,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { useCalendar } from "@/hooks/useCalendar";
 import { supabase } from "@/integrations/supabase/client";
 import { ATTENDANCE_STATUS } from "@/constants/labels";
+import { cn } from "@/lib/utils";
 
 interface AttendanceRecord {
   id: string;
@@ -32,12 +37,23 @@ interface AttendanceRecord {
   employees: { name: string } | null;
 }
 
+// Tons do tema: o texto acompanha `foreground` para valer nos dois temas.
 const STATUS_COLORS: Record<string, string> = {
-  present: "bg-green-500/10 text-green-700 border-green-500/20",
-  absent: "bg-red-500/10 text-red-700 border-red-500/20",
-  late: "bg-yellow-500/10 text-yellow-700 border-yellow-500/20",
-  partial: "bg-yellow-500/10 text-yellow-700 border-yellow-500/20",
-  holiday: "bg-blue-500/10 text-blue-700 border-blue-500/20",
+  present: "bg-success/10 text-foreground border-success/20",
+  absent: "bg-destructive/10 text-foreground border-destructive/20",
+  late: "bg-warning/10 text-foreground border-warning/20",
+  partial: "bg-warning/10 text-foreground border-warning/20",
+  holiday: "bg-info/10 text-foreground border-info/20",
+};
+
+// Um desenho por situacao, para o celular caber em 34px.
+const STATUS_ICONS: Record<string, typeof Info> = {
+  present: CheckCircle,
+  absent: XCircle,
+  late: Clock,
+  partial: AlertTriangle,
+  early_departure: AlertTriangle,
+  holiday: Info,
 };
 
 export default function CalendarPage() {
@@ -103,10 +119,10 @@ export default function CalendarPage() {
             icon: UserCheck,
             label: "Presenças",
             value: monthStats.present,
-            color: "text-green-600",
+            color: "text-success",
           },
-          { icon: UserX, label: "Ausências", value: monthStats.absent, color: "text-red-600" },
-          { icon: Clock, label: "Atrasos", value: monthStats.late, color: "text-yellow-600" },
+          { icon: UserX, label: "Ausências", value: monthStats.absent, color: "text-destructive" },
+          { icon: Clock, label: "Atrasos", value: monthStats.late, color: "text-warning" },
           {
             icon: CalendarIcon,
             label: "Registros",
@@ -118,7 +134,7 @@ export default function CalendarPage() {
             <CardContent className="flex items-center gap-3 p-4">
               <Icon className={`h-7 w-7 ${color}`} />
               <div>
-                <p className="text-xl font-bold">{value}</p>
+                <p className="text-lg font-bold">{value}</p>
                 <p className="text-muted-foreground text-xs">{label}</p>
               </div>
             </CardContent>
@@ -133,18 +149,13 @@ export default function CalendarPage() {
               {format(currentDate, "MMMM yyyy", { locale: ptBR })}
             </CardTitle>
             <div className="flex items-center gap-1">
-              <Button variant="outline" size="icon" className="h-7 w-7" onClick={prevMonth}>
+              <Button variant="outline" size="icon-sm" className="" onClick={prevMonth}>
                 <ChevronLeft className="h-4 w-4" />
               </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-7"
-                onClick={() => goToDate(new Date())}
-              >
+              <Button variant="outline" size="xs" className="" onClick={() => goToDate(new Date())}>
                 Hoje
               </Button>
-              <Button variant="outline" size="icon" className="h-7 w-7" onClick={nextMonth}>
+              <Button variant="outline" size="icon-sm" className="" onClick={nextMonth}>
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>
@@ -184,23 +195,43 @@ export default function CalendarPage() {
                     return (
                       <div
                         key={dateKey}
-                        className={`hover:bg-accent/50 min-h-[60px] rounded-lg border p-1.5 text-xs transition-colors ${
-                          isToday(day)
-                            ? "border-primary ring-primary/40 ring-1"
-                            : "border-transparent"
-                        } ${dominant ? (STATUS_COLORS[dominant] ?? "") : ""}`}
+                        className={cn(
+                          "hover:bg-muted/50 min-h-[60px] min-w-0 overflow-hidden rounded-lg border p-1.5 text-xs transition-colors",
+                          dominant
+                            ? (STATUS_COLORS[dominant] ?? "border-transparent")
+                            : "border-transparent",
+                          isToday(day) && "border-primary ring-primary/40 ring-1"
+                        )}
                       >
                         <span
                           className={`mb-0.5 block text-right font-medium ${isToday(day) ? "text-primary" : ""}`}
                         >
                           {format(day, "d")}
                         </span>
-                        {dominant && (
-                          <span className="block text-center text-[10px] leading-tight">
-                            {ATTENDANCE_STATUS[dominant] ?? "Outro"}
-                            {dayRecords.length > 1 && ` ×${dayRecords.length}`}
-                          </span>
-                        )}
+                        {dominant &&
+                          (() => {
+                            const Icone = STATUS_ICONS[dominant] ?? Info;
+                            const nome = ATTENDANCE_STATUS[dominant] ?? "Outro";
+                            const resumo = `${nome}${dayRecords.length > 1 ? ` ×${dayRecords.length}` : ""}`;
+                            return (
+                              <>
+                                <span
+                                  className="flex justify-center sm:hidden"
+                                  role="img"
+                                  aria-label={resumo}
+                                  title={resumo}
+                                >
+                                  <Icone className="h-3.5 w-3.5" aria-hidden="true" />
+                                </span>
+                                <span
+                                  className="hidden truncate text-center text-xs sm:block"
+                                  title={resumo}
+                                >
+                                  {resumo}
+                                </span>
+                              </>
+                            );
+                          })()}
                       </div>
                     );
                   })}
@@ -229,10 +260,7 @@ export default function CalendarPage() {
                       {r.actual_end ? ` – ${format(new Date(r.actual_end), "HH:mm")}` : ""}
                     </span>
                   )}
-                  <Badge
-                    variant="outline"
-                    className={`text-[10px] ${STATUS_COLORS[r.status] ?? ""}`}
-                  >
+                  <Badge variant="outline" className={`text-xs ${STATUS_COLORS[r.status] ?? ""}`}>
                     {ATTENDANCE_STATUS[r.status] ?? "Outro"}
                   </Badge>
                 </div>

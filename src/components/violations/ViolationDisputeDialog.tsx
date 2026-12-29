@@ -157,12 +157,12 @@ export function ViolationDisputeDialog({
                     </div>
                     <p className="text-foreground whitespace-pre-wrap">{d.reason}</p>
                     {d.resolution_notes && (
-                      <div className="mt-2 rounded bg-muted/50 p-2 text-xs">
+                      <div className="mt-2 rounded-sm bg-muted/50 p-2 text-xs">
                         <strong>Decisão:</strong> {d.resolution_notes}
                       </div>
                     )}
                     {d.signature_sha256 && (
-                      <div className="text-[10px] font-mono text-muted-foreground break-all">
+                      <div className="text-xs font-mono text-muted-foreground break-all">
                         SHA-256: {d.signature_sha256}
                       </div>
                     )}

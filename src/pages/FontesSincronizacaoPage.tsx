@@ -59,10 +59,10 @@ const PAPEL_VARIANTE: Record<PapelEmpresa, "default" | "secondary" | "outline"> 
 };
 
 const STATUS_RUN = {
-  sucesso: { icone: CheckCircle2, classe: "text-green-600", rotulo: "Sucesso" },
-  parcial: { icone: AlertCircle, classe: "text-amber-600", rotulo: "Parcial" },
-  falha: { icone: AlertCircle, classe: "text-red-600", rotulo: "Falha" },
-  em_andamento: { icone: RefreshCw, classe: "text-blue-600", rotulo: "Em andamento" },
+  sucesso: { icone: CheckCircle2, classe: "text-success-text", rotulo: "Sucesso" },
+  parcial: { icone: AlertCircle, classe: "text-warning-text", rotulo: "Parcial" },
+  falha: { icone: AlertCircle, classe: "text-destructive", rotulo: "Falha" },
+  em_andamento: { icone: RefreshCw, classe: "text-info-text", rotulo: "Em andamento" },
 } as const;
 
 function formatarData(iso: string | null): string {
@@ -221,7 +221,7 @@ export default function FontesSincronizacaoPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {[
           {
             fonte: "singu" as const,
@@ -272,7 +272,7 @@ export default function FontesSincronizacaoPage() {
                       {run?.registros_gravados ?? 0} registros ·{" "}
                       {formatarData(run?.finalizado_em ?? null)}
                     </p>
-                    {run?.erro && <p className="text-xs text-red-600">{run.erro}</p>}
+                    {run?.erro && <p className="text-destructive text-xs">{run.erro}</p>}
                   </div>
                 ) : (
                   <p className="text-muted-foreground">Nunca sincronizado</p>

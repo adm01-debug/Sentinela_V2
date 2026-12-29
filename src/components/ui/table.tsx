@@ -19,7 +19,7 @@ const TableHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <thead
     ref={ref}
-    className={cn("bg-card sticky top-0 z-10 [&_tr]:border-b", className)}
+    className={cn("bg-card z-dropdown sticky top-0 [&_tr]:border-b", className)}
     {...props}
   />
 ));

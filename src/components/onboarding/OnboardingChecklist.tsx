@@ -66,12 +66,17 @@ export function OnboardingChecklist() {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-start justify-between space-y-0">
-        <div>
-          <CardTitle>Comece em 4 passos</CardTitle>
-          <p className="text-muted-foreground mt-1 text-sm">
-            {state.completed.length} de {STEPS.length} concluídos
-          </p>
+      <CardHeader className="flex flex-row items-center justify-between space-y-0">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <CardTitle className="shrink-0 text-base">Comece em 4 passos</CardTitle>
+          <Progress
+            value={progress}
+            className="h-2 w-full max-w-xs"
+            aria-label={`Progresso ${progress}%`}
+          />
+          <span className="text-muted-foreground shrink-0 text-xs">
+            {state.completed.length} de {STEPS.length}
+          </span>
         </div>
         <Button
           variant="ghost"
@@ -82,15 +87,14 @@ export function OnboardingChecklist() {
           <X className="h-4 w-4" />
         </Button>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <Progress value={progress} className="h-2" aria-label={`Progresso ${progress}%`} />
-        <ol className="space-y-2">
+      <CardContent className="pt-3">
+        <ol className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
           {STEPS.map((step, i) => {
             const done = state.completed.includes(step.id);
             return (
               <li
                 key={step.id}
-                className="hover:bg-muted/50 flex items-center gap-3 rounded-lg border p-3 transition-colors"
+                className="hover:bg-muted/50 flex items-center gap-2 rounded-lg border p-2 transition-colors"
               >
                 <button
                   type="button"
@@ -116,11 +120,16 @@ export function OnboardingChecklist() {
                   >
                     {step.title}
                   </p>
-                  <p className="text-muted-foreground truncate text-xs">{step.description}</p>
+                  <p
+                    className="text-muted-foreground hidden truncate text-xs sm:block xl:hidden"
+                    title={step.description}
+                  >
+                    {step.description}
+                  </p>
                 </div>
-                <Button asChild variant="ghost" size="sm">
-                  <Link to={step.to} aria-label={`Ir para ${step.title}`}>
-                    Ir <ChevronRight className="ml-1 h-4 w-4" />
+                <Button asChild variant="ghost" size="icon" className="h-8 w-8 shrink-0">
+                  <Link to={step.to} aria-label={`Ir para ${step.title}`} title={step.title}>
+                    <ChevronRight className="h-4 w-4" />
                   </Link>
                 </Button>
               </li>

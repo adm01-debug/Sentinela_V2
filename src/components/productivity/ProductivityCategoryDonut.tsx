@@ -81,7 +81,7 @@ export function ProductivityCategoryDonut({ usage, height = 280 }: Props) {
                   ))}
                 </Pie>
                 <Tooltip content={<ChartTooltipContent />} />
-                <Legend />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
               </PieChart>
             </ResponsiveContainer>
           )}

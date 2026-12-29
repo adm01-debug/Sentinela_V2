@@ -88,7 +88,7 @@ export const SessionHistoryTab = React.memo(function SessionHistoryTab({ loginEv
                 return (
                   <li
                     key={event.id}
-                    className="flex items-start gap-4 p-3 border rounded-lg"
+                    className="flex items-start gap-4 p-3 border rounded-md"
                   >
                     <div className={`p-2 rounded-full ${eventBg(event.event_type)}`}>
                       <EventIcon type={event.event_type} />

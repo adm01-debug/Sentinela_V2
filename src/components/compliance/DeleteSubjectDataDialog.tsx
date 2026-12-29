@@ -92,7 +92,7 @@ export function DeleteSubjectDataDialog({
         </AlertDialogHeader>
 
         <div className="space-y-3">
-          <div className="bg-muted/50 rounded-lg border p-3">
+          <div className="bg-muted/50 rounded-md border p-3">
             <div className="mb-2 text-sm font-medium">O que será apagado</div>
             {preview.isLoading && (
               <div className="text-muted-foreground flex items-center gap-2 text-sm">

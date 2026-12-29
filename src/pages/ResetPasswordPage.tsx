@@ -128,12 +128,12 @@ export default function ResetPasswordPage() {
     return (
       <div className="bg-background flex min-h-screen items-center justify-center p-4">
         <Card className="w-full max-w-md">
-          <CardContent className="pt-6">
+          <CardContent className="pt-4">
             <div className="space-y-4 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
-                <CheckCircle2 className="h-8 w-8 text-green-600 dark:text-green-400" />
+              <div className="bg-success/10 mx-auto flex h-16 w-16 items-center justify-center rounded-full">
+                <CheckCircle2 className="text-success-text h-8 w-8" />
               </div>
-              <h2 className="text-xl font-semibold">Senha redefinida</h2>
+              <h2 className="text-lg font-semibold">Senha redefinida</h2>
               <p className="text-muted-foreground">
                 Sua nova senha já está ativa. Entre novamente com ela.
               </p>
