@@ -327,7 +327,8 @@ function TimeClockPage() {
 
       {/* Search */}
       <div className="relative max-w-md">
-        <Input leftIcon={<Search className="h-4 w-4" />}
+        <Input
+          leftIcon={<Search className="h-4 w-4" />}
           placeholder="Buscar funcionário..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}

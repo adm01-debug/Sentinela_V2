@@ -150,7 +150,7 @@ export default function TeamsPage() {
           title={t("nav.teams")}
           description="Gerencie as equipes e seus membros"
           actions={
-            <Button size="icon" onClick={() => setIsDialogOpen(true)} className=" gap-2">
+            <Button size="icon" onClick={() => setIsDialogOpen(true)} className="gap-2">
               <Plus className="h-4 w-4" />
               {t("common.add")}
             </Button>
@@ -158,7 +158,8 @@ export default function TeamsPage() {
         />
 
         <div className="relative max-w-md">
-          <Input leftIcon={<Search className="h-4 w-4" />}
+          <Input
+            leftIcon={<Search className="h-4 w-4" />}
             placeholder={t("common.search")}
             className="h-10 pl-9"
             value={search}
@@ -226,11 +227,11 @@ export default function TeamsPage() {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button
- variant="ghost"
- size="icon-sm"
- className=" "
- aria-label={t("teams.actions", "Ações da equipe") + " " + team.name}
- >
+                        variant="ghost"
+                        size="icon-sm"
+                        className=" "
+                        aria-label={t("teams.actions", "Ações da equipe") + " " + team.name}
+                      >
                         <MoreVertical className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>

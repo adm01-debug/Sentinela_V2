@@ -126,11 +126,11 @@ export default function WorkSchedulesPage() {
         showBackButton={false}
         actions={
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" onClick={openAssignDialog} className=" gap-2">
+            <Button size="sm" variant="outline" onClick={openAssignDialog} className="gap-2">
               <Users className="h-4 w-4" />
               Atribuir
             </Button>
-            <Button size="sm" onClick={openCreateScheduleDialog} className=" gap-2">
+            <Button size="sm" onClick={openCreateScheduleDialog} className="gap-2">
               <Plus className="h-4 w-4" />
               Nova Escala
             </Button>
@@ -171,7 +171,8 @@ export default function WorkSchedulesPage() {
       </div>
 
       <div className="relative max-w-md">
-        <Input leftIcon={<Search className="h-4 w-4" />}
+        <Input
+          leftIcon={<Search className="h-4 w-4" />}
           placeholder="Buscar escalas..."
           className="pl-9"
           value={searchTerm}
@@ -220,19 +221,19 @@ export default function WorkSchedulesPage() {
                       <CardTitle className="text-base">{s.name}</CardTitle>
                       <div className="flex gap-1">
                         <Button
- variant="ghost"
- size="icon-sm"
- className=" "
- onClick={() => openEditScheduleDialog(s)}
- >
+                          variant="ghost"
+                          size="icon-sm"
+                          className=" "
+                          onClick={() => openEditScheduleDialog(s)}
+                        >
                           <Edit className="h-3 w-3" />
                         </Button>
                         <Button
- variant="ghost"
- size="icon-sm"
- className=" "
- onClick={() => openDeleteDialog(s)}
- >
+                          variant="ghost"
+                          size="icon-sm"
+                          className=" "
+                          onClick={() => openDeleteDialog(s)}
+                        >
                           <Trash2 className="h-3 w-3" />
                         </Button>
                       </div>

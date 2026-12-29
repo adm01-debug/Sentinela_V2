@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Eye, EyeOff, X, Search, AlertCircle, CheckCircle } from "lucide-react";
+import { AlertCircle, CheckCircle, Eye, EyeOff, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
@@ -26,6 +26,7 @@ export interface InputProps
   rightIcon?: React.ReactNode;
   clearable?: boolean;
   onClear?: () => void;
+  clearButtonLabel?: string;
   showPasswordToggle?: boolean;
   status?: "success" | "error" | "warning";
   statusMessage?: string;
@@ -41,6 +42,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       rightIcon,
       clearable,
       onClear,
+      clearButtonLabel,
       showPasswordToggle,
       status,
       statusMessage,
@@ -128,7 +130,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 <button
                   type="button"
                   onClick={handleClear}
-                  aria-label="Limpar campo"
+                  aria-label={clearButtonLabel ?? "Limpar campo"}
                   className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex h-8 w-8 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                   <X className="h-4 w-4" />

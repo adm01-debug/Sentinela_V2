@@ -15,11 +15,15 @@ const SearchInputComponent = forwardRef<HTMLInputElement, SearchInputProps>(
       type="search"
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      onClear={() => onClear?.()}
+      onClear={() => {
+        onChange("");
+        onClear?.();
+      }}
       placeholder={placeholder}
       className={cn("placeholder:text-muted-foreground", className)}
       leftIcon={<Search className="h-4 w-4" />}
       clearable
+      clearButtonLabel="Limpar busca"
       {...props}
     />
   )

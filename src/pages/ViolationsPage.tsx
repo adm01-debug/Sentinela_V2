@@ -228,12 +228,12 @@ export default function ViolationsPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <Button
- variant="ghost"
- size="xs"
- className="text-muted-foreground mb-1 -ml-2 px-2"
- onClick={() => void atualizarLista()}
- disabled={isLoading}
- >
+              variant="ghost"
+              size="xs"
+              className="text-muted-foreground mb-1 -ml-2 px-2"
+              onClick={() => void atualizarLista()}
+              disabled={isLoading}
+            >
               <RefreshCw className={`mr-1 h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
               Atualizar
             </Button>
@@ -528,7 +528,8 @@ export default function ViolationsPage() {
         {/* Filters */}
         <div className="flex flex-wrap gap-4">
           <div className="relative min-w-[200px] flex-1">
-            <Input leftIcon={<Search className="h-4 w-4" />}
+            <Input
+              leftIcon={<Search className="h-4 w-4" />}
               placeholder="Buscar por funcionário ou descrição..."
               className="pl-9"
               value={searchTerm}
