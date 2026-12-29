@@ -4,9 +4,9 @@
 |---|---|
 | nome | stix-taxii |
 | status | ACTIVE |
-| versão | 77 |
+| versão | 79 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_eaa6d012-65c2-48cd-b463-9a28e1761139_77/source/supabase/functions/stix-taxii/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_eaa6d012-65c2-48cd-b463-9a28e1761139_79/source/supabase/functions/stix-taxii/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/stix-taxii |
 | fonte no repo | `supabase/functions/stix-taxii/` |
