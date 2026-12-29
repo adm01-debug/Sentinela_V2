@@ -68,7 +68,7 @@ const EdgeFunctionDashboard = () => {
     return (
       <div className="space-y-6 p-8">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Monitoramento de Edge Functions</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Edge Functions</h1>
           <p className="text-muted-foreground">Acompanhe a performance e erros em tempo real.</p>
         </div>
         <DataError
@@ -93,7 +93,7 @@ const EdgeFunctionDashboard = () => {
   return (
     <div className="space-y-8 p-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Monitoramento de Edge Functions</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Edge Functions</h1>
         <p className="text-muted-foreground">Acompanhe a performance e erros em tempo real.</p>
       </div>
 

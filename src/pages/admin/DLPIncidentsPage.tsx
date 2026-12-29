@@ -86,7 +86,7 @@ export default function DLPIncidentsPage() {
     <div className="space-y-6 p-6">
       <header>
         <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <ShieldAlert className="text-destructive h-6 w-6" /> DLP — Incidentes
+          <ShieldAlert className="text-destructive h-6 w-6" /> Incidentes DLP
         </h1>
         <p className="text-muted-foreground text-sm">Detecções de dados sensíveis em tempo real.</p>
       </header>

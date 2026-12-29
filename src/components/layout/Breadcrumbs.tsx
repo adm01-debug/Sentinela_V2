@@ -1,5 +1,6 @@
 import { memo, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Home, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import {
@@ -10,41 +11,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-
-interface RouteConfig {
-  label: string;
-  parent?: string;
-}
-
-const routeLabels: Record<string, RouteConfig> = {
-  "/": { label: "Dashboard" },
-  "/dashboard": { label: "Dashboard" },
-  "/employees": { label: "Funcionários", parent: "/" },
-  "/teams": { label: "Equipes", parent: "/employees" },
-  "/devices": { label: "Dispositivos", parent: "/" },
-  "/gamification": { label: "Gamificação", parent: "/" },
-  "/monitoring": { label: "Monitoramento", parent: "/" },
-  "/violations": { label: "Violações", parent: "/monitoring" },
-  "/violation-rules": { label: "Regras", parent: "/violations" },
-  "/settings": { label: "Configurações", parent: "/" },
-  "/settings/profile": { label: "Perfil", parent: "/settings" },
-  "/settings/security": { label: "Segurança", parent: "/settings" },
-  "/settings/billing": { label: "Faturamento", parent: "/settings" },
-  "/activities": { label: "Atividades", parent: "/" },
-  "/admin/departments": { label: "Departamentos", parent: "/" },
-  "/admin/teams": { label: "Equipes (admin)", parent: "/employees" },
-  "/admin/ueba": { label: "UEBA", parent: "/" },
-  "/admin/users": { label: "Usuários", parent: "/" },
-  "/alerts": { label: "Alertas", parent: "/monitoring" },
-  "/alerts/rules": { label: "Regras de alerta", parent: "/alerts" },
-  "/analytics": { label: "Análises", parent: "/" },
-  "/geofencing": { label: "Cercas geográficas", parent: "/" },
-  "/integrations": { label: "Integrações", parent: "/" },
-  "/reports": { label: "Relatórios", parent: "/" },
-  "/screenshots": { label: "Capturas de tela", parent: "/" },
-  "/docs/api": { label: "Documentação da API", parent: "/" },
-  "/agents/onboarding": { label: "Instalar agente", parent: "/" },
-};
+import { ROUTE_NAMES, ROUTE_PARENTS, getRouteName } from "@/constants/route-names";
 
 interface BreadcrumbsProps {
   className?: string;
@@ -53,6 +20,7 @@ interface BreadcrumbsProps {
 
 function BreadcrumbsBase({ className, showHome = true }: BreadcrumbsProps) {
   const location = useLocation();
+  const { t } = useTranslation();
   const currentPath = location.pathname;
 
   const breadcrumbTrail = useMemo(() => {
@@ -67,21 +35,21 @@ function BreadcrumbsBase({ className, showHome = true }: BreadcrumbsProps) {
 
     while (path && !visited.has(path)) {
       visited.add(path);
-      const config = routeLabels[path];
+      const nome = getRouteName(path, t);
 
-      if (config) {
+      if (nome) {
         trail.unshift({
           path,
-          label: config.label,
+          label: nome,
           isCurrent: path === normalizedPath && !hasDynamicSegment,
           existe: true,
         });
-        path = config.parent || "";
+        path = ROUTE_PARENTS[path] || "";
       } else {
         const segments = path.split("/");
         const lastSegment = segments[segments.length - 1];
         if (lastSegment) {
-          // Trecho fora de routeLabels nao tem pagina propria: vira texto, nao link.
+          // Trecho fora de ROUTE_NAMES nao tem pagina propria: vira texto, nao link.
           trail.unshift({
             path,
             label: lastSegment.charAt(0).toUpperCase() + lastSegment.slice(1).replace(/-/g, " "),
@@ -98,7 +66,7 @@ function BreadcrumbsBase({ className, showHome = true }: BreadcrumbsProps) {
     }
 
     return trail.filter((item) => item.path !== "/" && item.path !== "/dashboard");
-  }, [currentPath]);
+  }, [currentPath, t]);
 
   if (currentPath === "/" || currentPath === "/dashboard") return null;
 

@@ -62,7 +62,7 @@ export const UEBADashboardPage = () => {
           <div>
             <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold tracking-tight">
               <Brain className="text-primary h-6 w-6" />
-              UEBA — Análise Comportamental
+              Análise de comportamento (UEBA)
             </h1>
             <p className="text-muted-foreground text-sm">
               Detecção de anomalias com Half-Space Trees + Z-score multi-feature

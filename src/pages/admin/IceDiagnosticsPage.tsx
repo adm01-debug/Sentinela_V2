@@ -130,7 +130,7 @@ export default function IceDiagnosticsPage() {
   return (
     <PageLayout>
       <PageHeader
-        title="Diagnóstico STUN / TURN"
+        title="Diagnóstico ICE/TURN"
         description="Valida a conectividade dos servidores usados pela visualização remota (Live View) via WebRTC."
         actions={
           <div className="flex gap-2">

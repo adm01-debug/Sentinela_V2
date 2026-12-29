@@ -223,7 +223,7 @@ export default function DLPPoliciesPage() {
       <header className="flex items-start justify-between gap-4">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-semibold">
-            <Shield className="text-primary h-6 w-6" /> DLP — Políticas
+            <Shield className="text-primary h-6 w-6" /> Políticas DLP
           </h1>
           <p className="text-muted-foreground text-sm">
             Inspeção de dados sensíveis em clipboard e screenshots no agente desktop.
