@@ -1,7 +1,6 @@
 import { memo } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/lib/utils';
 import {
   LayoutDashboard,
   Users,
@@ -9,19 +8,20 @@ import {
   FileText,
   Settings,
 } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { getRouteName } from '@/constants/route-names';
 
 interface NavItem {
-  labelKey: string;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
 const navItems: NavItem[] = [
-  { labelKey: 'nav.dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { labelKey: 'nav.employees', href: '/employees', icon: Users },
-  { labelKey: 'sections.security', href: '/violations', icon: Shield },
-  { labelKey: 'nav.reports', href: '/reports', icon: FileText },
-  { labelKey: 'nav.settings', href: '/settings', icon: Settings },
+  { href: '/dashboard', icon: LayoutDashboard },
+  { href: '/employees', icon: Users },
+  { href: '/violations', icon: Shield },
+  { href: '/reports', icon: FileText },
+  { href: '/settings', icon: Settings },
 ];
 
 function BottomNavComponent() {
@@ -61,7 +61,7 @@ function BottomNavComponent() {
                 'text-xs leading-tight',
                 isActive ? 'font-semibold' : 'font-medium'
               )}>
-                {t(item.labelKey)}
+                {getRouteName(item.href, t) ?? item.href}
               </span>
               {/* Active dot indicator */}
               {isActive && (
