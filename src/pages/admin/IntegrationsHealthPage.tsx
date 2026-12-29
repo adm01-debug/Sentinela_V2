@@ -536,7 +536,7 @@ export default function IntegrationsHealthPage() {
       />
 
       {query.isLoading ? (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {[0, 1, 2, 3, 4].map((i) => (
             <Skeleton key={i} className="h-64" />
           ))}
@@ -579,7 +579,7 @@ export default function IntegrationsHealthPage() {
             </CardContent>
           </Card>
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {channels.map((c) => (
               <ChannelCard key={c.label} health={c} />
             ))}
@@ -587,12 +587,12 @@ export default function IntegrationsHealthPage() {
 
           <div className="space-y-4">
             <SlackIntegrationsCard />
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <SlackUptimeHistoryCard />
               <SlackWebhookMttrCard />
             </div>
             <SlackDlqCard />
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <SlackFallbackSettingsCard />
               <SlackFallbackHistoryCard />
             </div>

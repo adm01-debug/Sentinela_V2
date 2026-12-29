@@ -312,7 +312,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'className="flex flex-1 items-center gap-4"' src/pages/UsersPage.tsx | wc -l` → 0 (hoje 1); `rg -n '<div className="space-y-1">' src/pages/UserDetailPage.tsx | wc -l` → 0 (hoje 1). /admin/users em 375 px: sobra lateral 0 com nomes comuns e com nome de 80 caracteres (hoje 38 e 192); /admin/users/:id com nome longo: 0 (hoje 6).
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E007 — Fazer a linha do ranking e os totais de Gamificação caberem no celular
 
@@ -326,7 +326,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'flex items-center gap-4 p-4' src/pages/GamificationPage.tsx | wc -l` → 0 (hoje 1); `rg -n '<p className="mt-1 text-2xl font-bold">' src/pages/GamificationPage.tsx | wc -l` → 0 (hoje 4). /gamification em 375 px: nenhum botão ou número da lista e dos cartões passa da borda, com dados comuns e com nome de 80 caracteres e pontos de 9 dígitos.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E008 — Fazer os gráficos do Dashboard caberem no quadro no celular
 
@@ -354,7 +354,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n '<div className="flex items-center gap-2">' src/pages/DashboardPage.tsx | wc -l` → 0 (hoje 1). Em /dashboard a 375 px a sobra lateral é 0 (hoje 130) e os 6 botões podem ser tocados; em 1366 continuam em uma linha.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E010 — Trocar "Reda??es" e "S? alerta" pelas palavras corretas no Dashboard
 
@@ -368,7 +368,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'Reda\?\?es|S\? alerta' src | wc -l` → 0 (hoje 2); `rg -n 'text-muted-foreground mt-1 text-\[10px\] uppercase' src/components/dashboard/SecurityPostureCard.tsx | wc -l` → 0 (hoje 3). Em /dashboard o quadro mostra "Bloqueios", "Redações" e "Só alerta" em 375 e 1366, em uma linha cada.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E011 — Mostrar o número exato no cartão de indicador, sem contagem animada
 
@@ -410,7 +410,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -ohP '(bg|text|border|fill|ring|ring-offset)-(red|orange|amber|yellow|green|emerald|blue|sky|purple|gray|slate)-[0-9]{2,3}' src/components/dashboard/heatmaps.tsx | wc -l` → 0 (hoje 35); `rg -n '<motion.button' src/components/dashboard/heatmaps.tsx | wc -l` → 0 (hoje 2). Em /activities, claro e escuro, zero é neutro e a célula mais ativa é a de cor mais forte; o Tab passa pelos dois mapas sem parar em cada célula e o valor segue na dica ao passar o mouse.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E014 — Deixar legível o texto dos dias do Calendário no tema escuro
 
@@ -522,7 +522,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -n '<TabsList className="flex-wrap">' src/pages/admin/ComplianceFrameworksPage.tsx | wc -l` deve dar 0 (hoje 1). Em 375px as abas ficam em uma linha que rola para o lado; em 1366px, com mais de uma linha de abas, o conteúdo começa abaixo da última linha.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E004
-- Status: [ ]
+- Status: [x]
 
 ### E022 — Impedir que a versão e o menu de ações saiam da tela em Dispositivos
 
@@ -634,7 +634,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -nE 'grid gap-[46] (md|lg):grid-cols-[23]' src/pages/admin/SIEMPage.tsx src/pages/admin/IntegrationsHealthPage.tsx src/pages/admin/FinopsPage.tsx src/pages/admin/DisputeEscalationAuditPage.tsx src/pages/FontesSincronizacaoPage.tsx | wc -l` deve dar 0 (hoje 11). `grep -n 'flex flex-col gap-2 sm:flex-row' src/components/admin/SlackWebhookMttrCard.tsx | wc -l` deve dar 0 (hoje 1). `grep -n 'className="h-64"' src/pages/admin/FinopsPage.tsx | wc -l` deve dar 0 (hoje 1). `grep -n 'run?.erro &&' src/pages/FontesSincronizacaoPage.tsx | grep -v 'break-words' | wc -l` deve dar 0 (hoje 1). `grep -n 'flex items-center gap-3 rounded-md border px-3 py-2' src/pages/admin/SentimentPage.tsx | wc -l` deve dar 0 (hoje 1). Em 375px, nas 6 telas, nenhum cartão passa da tela e as tabelas rolam para o lado dentro do próprio cartão.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E030 — Parar de sobrepor as linhas do histórico de auditoria no celular
 

@@ -1,4 +1,4 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { format, getDay, isToday, startOfMonth, endOfMonth } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -37,6 +37,7 @@ interface AttendanceRecord {
   employees: { name: string } | null;
 }
 
+// Tons do tema: o texto acompanha `foreground` para valer nos dois temas.
 const STATUS_COLORS: Record<string, string> = {
   present: "bg-success/10 text-foreground border-success/20",
   absent: "bg-destructive/10 text-foreground border-destructive/20",
@@ -118,10 +119,10 @@ export default function CalendarPage() {
             icon: UserCheck,
             label: "Presenças",
             value: monthStats.present,
-            color: "text-green-600",
+            color: "text-success",
           },
-          { icon: UserX, label: "Ausências", value: monthStats.absent, color: "text-red-600" },
-          { icon: Clock, label: "Atrasos", value: monthStats.late, color: "text-yellow-600" },
+          { icon: UserX, label: "Ausências", value: monthStats.absent, color: "text-destructive" },
+          { icon: Clock, label: "Atrasos", value: monthStats.late, color: "text-warning" },
           {
             icon: CalendarIcon,
             label: "Registros",
