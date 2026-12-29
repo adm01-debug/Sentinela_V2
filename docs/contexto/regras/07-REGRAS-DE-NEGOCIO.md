@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `771f4e7af6` · branch `main` · 2026-12-29 01:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee86aff17c` · branch `main` · 2026-12-29 01:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1996,7 +1996,7 @@ _nenhum item encontrado_
   ```
 - **validateAppConfigForm(form: AppConfigForm)** — `src/hooks/useAppConfigPage.ts`
   ```
-  const errors: AppConfigFormErrors = {}; const message = form.maintenanceMessage.trim(); if (form.maintenanceMode && message.length === 0) { errors.maintenanceMessage = "Informe a mensagem que o usuario vera durante a manutencao"; } else if (message.length > MAINTENANCE_MESSAGE_MAX_LENGTH) { errors.maintenanceMessage = `Mensagem deve ter no maximo ${MAINTENANCE_MESSAGE_MAX_LENGTH} caracteres`; } const upload = parseBoundedInt( form.maxUploadMb, MIN_UPLOAD_MB, MAX_UPLOAD_MB, "Limite de upload (MB) …
+  const errors: AppConfigFormErrors = {}; const message = form.maintenanceMessage.trim(); if (form.maintenanceMode && message.length === 0) { errors.maintenanceMessage = "Informe a mensagem que o usuário vera durante a manutenção"; } else if (message.length > MAINTENANCE_MESSAGE_MAX_LENGTH) { errors.maintenanceMessage = `Mensagem deve ter no máximo ${MAINTENANCE_MESSAGE_MAX_LENGTH} caracteres`; } const upload = parseBoundedInt( form.maxUploadMb, MIN_UPLOAD_MB, MAX_UPLOAD_MB, "Limite de upload (MB) …
   ```
 - **invalidate()** — `src/hooks/useApplicationRules.ts`
   ```
@@ -2032,7 +2032,7 @@ _nenhum item encontrado_
   ```
 - **validateFlagForm(form: FlagFormData, existing: FeatureFlag[] = [], ignoreId?: string)** — `src/hooks/useFeatureFlagsPage.ts`
   ```
-  const errors: Record<string, string> = {}; const name = normalizeFlagName(form.name); if (form.name.trim() === "") { errors.name = "Informe o nome da flag"; } else if (!NAME_PATTERN.test(name)) { errors.name = "Use de 3 a 50 caracteres: letras minusculas, numeros e _ (comecando por letra)"; } else if (existing.some((flag) => flag.name === name && flag.id !== ignoreId)) { errors.name = "Ja existe uma flag com esse nome"; } if (form.description.length > DESCRIPTION_MAX_LENGTH) { errors.description …
+  const errors: Record<string, string> = {}; const name = normalizeFlagName(form.name); if (form.name.trim() === "") { errors.name = "Informe o nome da flag"; } else if (!NAME_PATTERN.test(name)) { errors.name = "Use de 3 a 50 caracteres: letras minúsculas, números e _ (começando por letra)"; } else if (existing.some((flag) => flag.name === name && flag.id !== ignoreId)) { errors.name = "Já existe uma flag com esse nome"; } if (form.description.length > DESCRIPTION_MAX_LENGTH) { errors.description …
   ```
 - **invalidate()** — `src/hooks/useFinops.ts`
   ```
@@ -2417,7 +2417,7 @@ _nenhum item encontrado_
 | `? durations.sort((a, b) => a - b)[Math.floor(durations.length * 0.95)] \|\| 0` | `src/lib/apiMonitor.ts` |
 | `transition={{ delay: 0.5 + index * 0.1 }}` | `src/pages/Auth.tsx` |
 | `// null quando nao ha base de comparacao - melhor nao mostrar do que mostrar +100% de nada.` | `src/pages/ViolationsPage.tsx` |
-| `Nenhum colaborador acima de 30% de interação fora do expediente.` | `src/pages/admin/IntegrationMiningPage.tsx` |
+| `Nenhum funcionário acima de 30% de interação fora do expediente.` | `src/pages/admin/IntegrationMiningPage.tsx` |
 | `aparece quem passa de 30% do tempo fora do expediente.` | `src/pages/admin/IntegrationMiningPage.tsx` |
 | `período carregavam tom; abaixo de 50% a leitura aparece como não confiável.` | `src/pages/admin/SentimentPage.tsx` |
 | `doc.circle(centerX, centerY, radius * 0.5, 'F');` | `src/utils/pdf/pdfHelpers.ts` |
@@ -3142,7 +3142,7 @@ _nenhum item encontrado_
 | Nao foi possivel reconhecer o alerta: ${error.message} | `src/hooks/useAlerts.ts` |
 | Nao foi possivel reconhecer todos: ${error.message} | `src/hooks/useAlerts.ts` |
 | Empresa não identificada | `src/hooks/useAppCategories.ts` |
-| Nao foi possivel salvar | `src/hooks/useAppConfigPage.ts` |
+| Não foi possível salvar | `src/hooks/useAppConfigPage.ts` |
 | ${MAX_ATTEMPTS} tentativas falhas. Bloqueado por ${formatTimeRemaining(lockoutDuration)}. | `src/hooks/useAuthPage.ts` |
 | Cadastro desativado | `src/hooks/useAuthPage.ts` |
 | Email inválido | `src/hooks/useAuthPage.ts` |
@@ -3206,16 +3206,16 @@ _nenhum item encontrado_
 | Erro ao exportar Excel | `src/hooks/useExport.ts` |
 | Erro ao exportar JSON | `src/hooks/useExport.ts` |
 | Erro ao exportar PDF | `src/hooks/useExport.ts` |
-| Nao foi possivel alterar a flag | `src/hooks/useFeatureFlagsPage.ts` |
-| Nao foi possivel remover | `src/hooks/useFeatureFlagsPage.ts` |
-| Nao foi possivel salvar | `src/hooks/useFeatureFlagsPage.ts` |
+| Não foi possível alterar a flag | `src/hooks/useFeatureFlagsPage.ts` |
+| Não foi possível remover | `src/hooks/useFeatureFlagsPage.ts` |
+| Não foi possível salvar | `src/hooks/useFeatureFlagsPage.ts` |
 | Escolha uma nota de 1 a 5 estrelas. | `src/hooks/useFeedback.ts` |
 | Não foi possível identificar sua empresa. | `src/hooks/useFeedback.ts` |
 | Sessão expirada. Entre novamente para enviar o feedback. | `src/hooks/useFeedback.ts` |
-| Nao foi possivel fechar o mes | `src/hooks/useFinops.ts` |
-| Nao foi possivel remover | `src/hooks/useFinops.ts` |
-| Nao foi possivel salvar a regiao | `src/hooks/useFinops.ts` |
-| Selecione a empresa antes de definir a regiao. | `src/hooks/useFinops.ts` |
+| Não foi possível fechar o mes | `src/hooks/useFinops.ts` |
+| Não foi possível remover | `src/hooks/useFinops.ts` |
+| Não foi possível salvar a região | `src/hooks/useFinops.ts` |
+| Selecione a empresa antes de definir a região. | `src/hooks/useFinops.ts` |
 | Selecione a empresa antes de fechar o mes. | `src/hooks/useFinops.ts` |
 | Caso não encontrado | `src/hooks/useForensicCases.ts` |
 | Não foi possível abrir o caso | `src/hooks/useForensicCases.ts` |
@@ -3223,7 +3223,7 @@ _nenhum item encontrado_
 | Não foi possível vincular o evento | `src/hooks/useForensicCases.ts` |
 | Usuário não autenticado | `src/hooks/useForensicCases.ts` |
 | Usuário sem empresa vinculada | `src/hooks/useForensicCases.ts` |
-| Colaborador sem id | `src/hooks/useForensicTimeline.ts` |
+| Funcionário sem id | `src/hooks/useForensicTimeline.ts` |
 | Erro ao conceder badge | `src/hooks/useGamification.ts` |
 | Erro ao conceder pontos | `src/hooks/useGamification.ts` |
 | Funcionário já possui este badge | `src/hooks/useGamification.ts` |
@@ -3321,7 +3321,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2723 testes em 235 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2711 testes em 234 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3389,7 +3389,6 @@ _nenhum item encontrado_
 | `src/test/policy-ack-pendings.test.ts` | 12 | normalizePersonName · ignora acento, caixa e espaco nas pontas · trata nulo como vazio · buildPendingAcks … |
 | `src/test/retention-policies.test.tsx` | 12 | resolveEffectiveRetention · usa o fallback do codigo quando nao existe politica nenhuma · nao inventa retencao para tipo sem job de expurgo · politica ativa da empresa vence a global … |
 | `src/test/telas-erro-vs-vazio.test.tsx` | 12 | Log de Auditoria · falha de permissão não vira  · falha na segunda consulta também é reportada · sem evento e sem erro continua dizendo que não há evento … |
-| `src/test/useCountUp.test.ts` | 12 | useCountUp Hook · should initialize with value 0 · should return ref object for DOM attachment · should format with prefix and suffix … |
 | `src/test/validators.test.ts` | 12 | employeeCreateSchema · validates correct employee data · rejects empty name · rejects invalid email … |
 | `src/hooks/__tests__/useOcrTelemetria.test.ts` | 11 | percentil · lista vazia devolve 0 · uma amostra devolve ela mesma · P95 fica entre o penultimo e o ultimo em 20 amostras … |
 | `src/test/alertas-por-empresa.test.tsx` | 11 | leitura da configuracao de alerta · filtra o tipo e faz a linha da empresa vencer a global · sem linha nenhuma devolve o padrao, sem quebrar a tela · falha de consulta propaga como erro, nao como ausencia de configuracao … |
@@ -3518,7 +3517,7 @@ _nenhum item encontrado_
 | `src/test/edge-rate-limit-guard.test.ts` | 4 | rate limit das edge functions · declara os campos esperados em RateLimitResult · encontra as edge functions que aplicam rate limit · consome o resultado de checkRateLimit apenas por campos existentes |
 | `src/test/error-tracker.test.ts` | 4 | captureError · captures error without throwing · accepts severity levels · accepts context metadata |
 | `src/test/header-feedback.test.tsx` | 4 | Header - feedback · o item de ajuda abre o formulario de feedback · envia nota e texto ao backend e fecha o dialogo · mostra o erro quando o envio falha |
-| `src/test/integrations-health-edges.test.tsx` | 4 | IntegrationsHealthPage · verifica no gateway toda funcao de push monitorada · mostra o canal de funcoes fora do ar e expoe quais quebraram · confere no gateway todas as funcoes publicadas do catalogo |
+| `src/test/integrations-health-edges.test.tsx` | 4 | IntegrationsHealthPage · verifica no gateway toda funcao de push monitorada · mostra o canal de funcoes fora do ar e expoe quais quebraram · confere no gateway todas as funções publicadas do catálogo |
 | `src/test/monitoring-policies-page.test.tsx` | 4 | MonitoringPoliciesPage · mostra estado vazio quando nao ha politica cadastrada · lista as politicas com captura, aplicacao e coleta · mostra loading enquanto carrega |
 | `src/test/policy-acknowledgment-upload.test.tsx` | 4 | PolicyAcknowledgmentDialog - caminho do upload · envia a foto para a pasta do usuario autenticado · grava a URL assinada, e nao a URL publica de um bucket privado · grava o user_id do funcionario, senao o aceite fica anonimo e o gate nunca destrava |
 | `src/test/saved-filters-default.test.tsx` | 4 | useSavedFilters - um unico filtro padrao · salvar como padrao limpa o padrao anterior antes de inserir · salvar sem marcar como padrao nao mexe nos outros filtros · definir padrao limpa so os filtros do proprio usuario e da mesma entidade |
