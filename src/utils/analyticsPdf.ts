@@ -42,7 +42,7 @@ export const generateAnalyticsPdf = (payload: AnalyticsPdfPayload): void => {
   doc.setFontSize(9);
   doc.text(`Gerado em ${format(new Date(), "dd/MM/yyyy HH:mm", { locale: ptBR })}`, pageWidth - margin, 20, { align: 'right' });
   const filterLine = [
-    payload.filters.employee ? `Colaborador: ${payload.filters.employee}` : 'Todos os colaboradores',
+    payload.filters.employee ? `Funcionário: ${payload.filters.employee}` : 'Todos os funcionários',
     payload.filters.device ? `Dispositivo: ${payload.filters.device}` : null,
   ].filter(Boolean).join(' • ');
   doc.text(filterLine, pageWidth - margin, 30, { align: 'right' });
@@ -62,7 +62,7 @@ export const generateAnalyticsPdf = (payload: AnalyticsPdfPayload): void => {
     startY: y,
     head: [['Indicador', 'Valor', '% do total']],
     body: [
-      ['Score de produtividade', `${productivityScore}%`, '—'],
+      ['Pontuação de produtividade', `${productivityScore}%`, '—'],
       ['Média da equipe', `${payload.teamAverageScore}%`, '—'],
       ['Tempo produtivo', min(payload.score.productiveSeconds), pct(payload.score.productiveSeconds, total)],
       ['Tempo neutro', min(payload.score.neutralSeconds), pct(payload.score.neutralSeconds, total)],
@@ -121,7 +121,7 @@ export const generateAnalyticsPdf = (payload: AnalyticsPdfPayload): void => {
     y += 8;
     autoTable(doc, {
       startY: y,
-      head: [['#', 'Colaborador', 'Score', 'Produtivo (min)', 'Dias ativos']],
+      head: [['#', 'Funcionário', 'Score', 'Produtivo (min)', 'Dias ativos']],
       body: payload.ranking.slice(0, 25).map((r, i) => [
         String(i + 1),
         r.employeeName,

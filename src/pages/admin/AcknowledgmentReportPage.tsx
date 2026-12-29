@@ -110,7 +110,7 @@ export default function AcknowledgmentReportPage() {
     <PageLayout>
       <PageHeader
         title="Relatório de Ciência LGPD"
-        description="Taxa de reconhecimento das violações por colaborador com trilha assinada."
+        description="Taxa de reconhecimento das violações por funcionário com trilha assinada."
       />
 
       <Card>
@@ -127,7 +127,7 @@ export default function AcknowledgmentReportPage() {
             <Input id="to" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="emp">Colaborador (opcional)</Label>
+            <Label htmlFor="emp">Funcionário (opcional)</Label>
             <Input
               id="emp"
               placeholder="Nome exato"
@@ -201,8 +201,7 @@ export default function AcknowledgmentReportPage() {
           <div>
             <span className="text-base leading-none font-semibold">Pendências de aceite</span>
             <p className="text-muted-foreground mt-1 text-sm">
-              Colaboradores ativos que ainda não assinaram as políticas vigentes. Isentos não
-              entram.
+              Funcionários ativos que ainda não assinaram as políticas vigentes. Isentos não entram.
             </p>
           </div>
           <Button
@@ -231,7 +230,7 @@ export default function AcknowledgmentReportPage() {
             <p className="text-muted-foreground py-8 text-center text-sm">
               {pending && pending.activePoliciesCount === 0
                 ? "Nenhuma política ativa no momento."
-                : "Todos os colaboradores ativos já assinaram as políticas vigentes."}
+                : "Todos os funcionários ativos já assinaram as políticas vigentes."}
             </p>
           ) : (
             <Table>
@@ -244,7 +243,7 @@ export default function AcknowledgmentReportPage() {
                       aria-label="Selecionar todos"
                     />
                   </TableHead>
-                  <TableHead>Colaborador</TableHead>
+                  <TableHead>Funcionário</TableHead>
                   <TableHead>E-mail</TableHead>
                   <TableHead className="text-right">Políticas pendentes</TableHead>
                 </TableRow>
@@ -344,7 +343,7 @@ export default function AcknowledgmentReportPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Ranking por colaborador</CardTitle>
+          <CardTitle className="text-base">Ranking por funcionário</CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -361,7 +360,7 @@ export default function AcknowledgmentReportPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Colaborador</TableHead>
+                  <TableHead>Funcionário</TableHead>
                   <TableHead className="text-right">Total</TableHead>
                   <TableHead className="text-right">Notif.</TableHead>
                   <TableHead className="text-right">Ciência</TableHead>

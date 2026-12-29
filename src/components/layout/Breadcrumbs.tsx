@@ -19,7 +19,7 @@ interface RouteConfig {
 const routeLabels: Record<string, RouteConfig> = {
   "/": { label: "Dashboard" },
   "/dashboard": { label: "Dashboard" },
-  "/employees": { label: "Colaboradores", parent: "/" },
+  "/employees": { label: "Funcionários", parent: "/" },
   "/teams": { label: "Equipes", parent: "/employees" },
   "/devices": { label: "Dispositivos", parent: "/" },
   "/gamification": { label: "Gamificação", parent: "/" },

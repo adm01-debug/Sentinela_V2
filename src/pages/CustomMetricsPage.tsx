@@ -25,10 +25,10 @@ import { useMetrics } from "@/hooks/useMetrics";
 // Somente tabelas com policy de SELECT para `authenticated` nas migrations.
 const TABLES = [
   { table: "security_violations", label: "Violações de segurança", column: "severity" },
-  { table: "employees", label: "Colaboradores", column: "name" },
+  { table: "employees", label: "Funcionários", column: "name" },
   { table: "devices", label: "Dispositivos", column: "device_name" },
   { table: "file_transfers", label: "Transferências de arquivo", column: "file_size" },
-  { table: "employee_status", label: "Status dos colaboradores", column: "status" },
+  { table: "employee_status", label: "Status dos funcionários", column: "status" },
   { table: "geofences", label: "Geofences", column: "name" },
   { table: "timesheets", label: "Timesheets", column: "status" },
   { table: "tasks", label: "Tarefas", column: "status" },

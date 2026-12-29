@@ -164,7 +164,7 @@ export default function AgentOnboardingPage() {
               <KeyRound className="h-5 w-5 text-primary" /> Passo 1 · Gerar Agent Key
             </CardTitle>
             <CardDescription>
-              A chave vincula o agente a um colaborador ou dispositivo específico da sua empresa. Ela
+              A chave vincula o agente a um funcionário ou dispositivo específico da sua empresa. Ela
               é única, sensível e trafega apenas via HTTPS.
             </CardDescription>
           </CardHeader>
@@ -180,7 +180,7 @@ export default function AgentOnboardingPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="employee_name">Colaborador</Label>
+                <Label htmlFor="employee_name">Funcionário</Label>
                 <Input
                   id="employee_name"
                   placeholder="Nome do funcionário"
@@ -224,7 +224,7 @@ export default function AgentOnboardingPage() {
             </CardTitle>
             <CardDescription>
               Copie a chave gerada e baixe o pacote correspondente ao sistema operacional do
-              colaborador.
+              funcionário.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -380,7 +380,7 @@ export default function AgentOnboardingPage() {
             <div className="grid gap-3 rounded-lg border p-4 text-sm md:grid-cols-2">
               <InfoRow label="Chave" value={generatedKey.key_name} />
               <InfoRow label="Status" value={<Badge variant={isConnected ? 'default' : 'secondary'}>{isConnected ? 'Conectado' : 'Aguardando'}</Badge>} />
-              <InfoRow label="Colaborador" value={generatedKey.employee_name || '—'} />
+              <InfoRow label="Funcionário" value={generatedKey.employee_name || '—'} />
               <InfoRow label="Dispositivo" value={generatedKey.device_name || '—'} />
             </div>
 

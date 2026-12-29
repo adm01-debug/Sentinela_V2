@@ -334,7 +334,7 @@ export function useAwardBadge() {
         queryKey: ["gamification", "badges", variables.employeeId],
       });
       queryClient.invalidateQueries({ queryKey: ["gamification", "achievements"] });
-      // O painel do colaborador le "conquistas" por funcionario; sem isso a
+      // O painel do funcionário le "conquistas" por funcionario; sem isso a
       // medalha recem-concedida nao aparece la.
       queryClient.invalidateQueries({ queryKey: ["gamification"] });
       toast({

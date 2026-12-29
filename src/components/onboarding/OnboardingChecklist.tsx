@@ -16,7 +16,7 @@ interface Step {
 const STEPS: Step[] = [
   {
     id: "invite",
-    title: "Convidar colaboradores",
+    title: "Convidar funcionários",
     description: "Adicione sua equipe ao sistema.",
     to: "/employees",
   },

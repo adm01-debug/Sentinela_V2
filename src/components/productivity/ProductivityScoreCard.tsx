@@ -60,7 +60,7 @@ export function ProductivityScoreCard({ usage, idleSeconds = 0 }: Props) {
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-base">
           <Gauge className="text-primary h-5 w-5" />
-          Score de Produtividade
+          Pontuação de produtividade
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -74,7 +74,7 @@ export function ProductivityScoreCard({ usage, idleSeconds = 0 }: Props) {
           value={score ?? 0}
           className="h-2"
           aria-label={
-            semDados ? "Score indisponível: sem dados no período" : `Score: ${score} de 100`
+            semDados ? "Pontuação indisponível: sem dados no período" : `Pontuação: ${score} de 100`
           }
         />
         <p className="text-muted-foreground mt-2 text-xs">

@@ -143,7 +143,7 @@ export function WeeklyTrendCard({ days = 7 }: Props) {
           <div className="space-y-3">
             <div className="flex items-baseline justify-between">
               <div>
-                <div className="text-muted-foreground text-xs">Score atual</div>
+                <div className="text-muted-foreground text-xs">Pontuação atual</div>
                 <div className="text-foreground text-3xl font-bold tabular-nums">
                   {data.currentScore}%
                 </div>

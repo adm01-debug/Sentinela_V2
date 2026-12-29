@@ -246,7 +246,7 @@ export default function OrgChartPage() {
         <div>
           <h1 className="text-2xl font-bold">Organograma</h1>
           <p className="text-muted-foreground text-sm">
-            {totalEmployees} colaborador(es) na estrutura
+            {totalEmployees} funcionários na estrutura
           </p>
         </div>
         <div className="flex items-center gap-2">

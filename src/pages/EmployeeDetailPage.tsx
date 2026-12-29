@@ -137,11 +137,11 @@ export default function EmployeeDetailPage() {
         className="w-full"
       >
         <TabsList className="grid w-full max-w-[1080px] grid-cols-6">
-          <TabsTrigger value="timeline">Timeline</TabsTrigger>
+          <TabsTrigger value="timeline">Linha do tempo</TabsTrigger>
           <TabsTrigger value="forense">Forense</TabsTrigger>
           <TabsTrigger value="journey">Jornada</TabsTrigger>
           <TabsTrigger value="stats">Estatísticas</TabsTrigger>
-          <TabsTrigger value="violations">Infrações</TabsTrigger>
+          <TabsTrigger value="violations">Violações</TabsTrigger>
           <TabsTrigger value="versions">Histórico</TabsTrigger>
         </TabsList>
         <TabsContent value="timeline" className="mt-6">
@@ -209,7 +209,7 @@ export default function EmployeeDetailPage() {
           {journeySummary && journeySummary.totalSeconds > 0 && (
             <div className="grid gap-3 md:grid-cols-4">
               <div className="bg-card rounded-lg border p-4">
-                <div className="text-muted-foreground text-xs">Score de produtividade</div>
+                <div className="text-muted-foreground text-xs">Pontuação de produtividade</div>
                 <div className="text-success text-2xl font-bold">
                   {journeySummary.productivityScore}%
                 </div>

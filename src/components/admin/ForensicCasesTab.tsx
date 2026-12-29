@@ -125,12 +125,12 @@ export function ForensicCasesTab() {
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="fc-employee">Colaborador (opcional)</Label>
+            <Label htmlFor="fc-employee">Funcionário (opcional)</Label>
             <Input
               id="fc-employee"
               value={form.employee_name}
               onChange={(e) => setForm({ ...form, employee_name: e.target.value })}
-              placeholder="Nome do colaborador investigado"
+              placeholder="Nome do funcionário investigado"
             />
           </div>
           <div className="space-y-1">
@@ -276,7 +276,7 @@ export function ForensicCasesTab() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Caso</TableHead>
-                  <TableHead>Colaborador</TableHead>
+                  <TableHead>Funcionário</TableHead>
                   <TableHead>Severidade</TableHead>
                   <TableHead>Situação</TableHead>
                   <TableHead>Prazo</TableHead>

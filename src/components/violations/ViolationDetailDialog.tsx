@@ -163,7 +163,7 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
             <div className="grid gap-3 text-sm sm:grid-cols-2">
               {data.employee_name && (
                 <div>
-                  <div className="text-muted-foreground text-xs">Colaborador</div>
+                  <div className="text-muted-foreground text-xs">Funcionário</div>
                   <div className="text-foreground font-medium">{data.employee_name}</div>
                 </div>
               )}
@@ -204,7 +204,7 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
 
             <div className="space-y-2 rounded-md border p-3">
               <div className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-                Ciência do Colaborador (LGPD)
+                Ciência do Funcionário (LGPD)
               </div>
               {data.employee_acknowledged_at ? (
                 <div className="space-y-1">

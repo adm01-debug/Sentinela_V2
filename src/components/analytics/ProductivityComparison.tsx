@@ -31,7 +31,7 @@ import { formatHours } from "@/lib/utils/number";
 const ALL = "all";
 
 const SORT_OPTIONS: Array<{ value: NonNullable<ProductivityFilters["sortBy"]>; label: string }> = [
-  { value: "score", label: "Score" },
+  { value: "score", label: "Pontuação" },
   { value: "active_time", label: "Horas produtivas" },
   { value: "name", label: "Nome" },
 ];
@@ -76,7 +76,7 @@ interface ProductivityComparisonProps {
 }
 
 /**
- * Comparativo de produtividade entre colaboradores. Consome
+ * Comparativo de produtividade entre funcionários. Consome
  * `useProductivityComparison`, que existia completo e sem nenhum consumidor.
  */
 export function ProductivityComparison({ days }: ProductivityComparisonProps) {
@@ -107,11 +107,11 @@ export function ProductivityComparison({ days }: ProductivityComparisonProps) {
     <div className="space-y-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          title="Score médio"
+          title="Pontuação média"
           value={`${stats?.average_score ?? 0}%`}
           isLoading={isLoading}
           accentColor="primary"
-          description={`${stats?.measured_employees ?? 0} colaborador(es) com registro`}
+          description={`${stats?.measured_employees ?? 0} funcionários com registro`}
         />
         <StatCard
           title="Maior score"
@@ -137,7 +137,7 @@ export function ProductivityComparison({ days }: ProductivityComparisonProps) {
       <Card>
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="text-base">
-            Comparativo por colaborador · últimos {days} dia(s)
+            Comparativo por funcionário · últimos {days} dia(s)
           </CardTitle>
           <div className="flex flex-wrap gap-2">
             <Select value={department} onValueChange={setDepartment}>
@@ -179,15 +179,15 @@ export function ProductivityComparison({ days }: ProductivityComparisonProps) {
             </div>
           ) : (rows ?? []).length === 0 ? (
             <p className="text-muted-foreground py-10 text-center text-sm">
-              Nenhum colaborador ativo{department === ALL ? "" : " neste departamento"}.
+              Nenhum funcionário ativo{department === ALL ? "" : " neste departamento"}.
             </p>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Colaborador</TableHead>
+                  <TableHead>Funcionário</TableHead>
                   <TableHead>Departamento</TableHead>
-                  <TableHead className="text-right">Score</TableHead>
+                  <TableHead className="text-right">Pontuação</TableHead>
                   <TableHead className="text-right">Produtivas</TableHead>
                   <TableHead className="text-right">Improdutivas</TableHead>
                   <TableHead className="text-right">Apps</TableHead>

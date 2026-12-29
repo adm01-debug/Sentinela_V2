@@ -94,7 +94,7 @@ export default function ViolationDetailPage() {
                 className="h-9"
                 onClick={() => setTimelineOpen(true)}
               >
-                Timeline
+                Linha do tempo
               </Button>
               <Button
                 variant="outline"
@@ -179,7 +179,7 @@ export default function ViolationDetailPage() {
                     <a href={violation.screenshot_url} target="_blank" rel="noopener noreferrer">
                       <img
                         src={violation.screenshot_url}
-                        alt={`Screenshot da violação ${violationTypeLabel(violation.violation_type)}`}
+                        alt={`Captura de tela da violação ${violationTypeLabel(violation.violation_type)}`}
                         className="bg-muted max-h-[320px] w-full object-contain"
                         loading="lazy"
                       />
@@ -194,7 +194,7 @@ export default function ViolationDetailPage() {
                 <div className="grid gap-3 text-sm sm:grid-cols-2">
                   {violation.employee_name && (
                     <div>
-                      <div className="text-muted-foreground text-xs">Colaborador</div>
+                      <div className="text-muted-foreground text-xs">Funcionário</div>
                       <div className="text-foreground font-medium">{violation.employee_name}</div>
                     </div>
                   )}

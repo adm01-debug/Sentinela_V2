@@ -34,7 +34,7 @@ const sections: HelpSection[] = [
     links: [
       {
         label: "Funcionários",
-        description: "Lista com produtividade, departamento e equipe de cada colaborador.",
+        description: "Lista com produtividade, departamento e equipe de cada funcionário.",
         to: ROUTES.EMPLOYEES,
       },
       {
@@ -56,7 +56,7 @@ const sections: HelpSection[] = [
     links: [
       {
         label: "Política de monitoramento",
-        description: "Declaração de transparência exigida no aceite do colaborador.",
+        description: "Declaração de transparência exigida no aceite do funcionário.",
         to: "/monitoring-policies",
       },
       {

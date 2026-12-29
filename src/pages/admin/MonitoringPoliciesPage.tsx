@@ -47,7 +47,7 @@ import { useMonitoringPoliciesPage } from "@/hooks/useMonitoringPoliciesPage";
 const appliesToLabel: Record<string, string> = {
   all: "Todos",
   teams: "Equipes",
-  employees: "Colaboradores",
+  employees: "Funcionários",
 };
 
 export default function MonitoringPoliciesPage() {
@@ -299,7 +299,7 @@ export default function MonitoringPoliciesPage() {
                 <SelectContent>
                   <SelectItem value="all">Todos</SelectItem>
                   <SelectItem value="teams">Equipes</SelectItem>
-                  <SelectItem value="employees">Colaboradores</SelectItem>
+                  <SelectItem value="employees">Funcionários</SelectItem>
                 </SelectContent>
               </Select>
             </div>

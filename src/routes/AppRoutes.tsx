@@ -172,7 +172,7 @@ export const AppRoutes = () => (
         {/* Politica de Monitoramento — PUBLICA de proposito. O PolicyGate linka
             para ca durante o aceite obrigatorio; a versao admin fica sob
             AdminGuard e o RLS de monitoring_settings e so para admin, entao o
-            colaborador monitorado nao conseguiria abrir. */}
+            funcionário monitorado nao conseguiria abrir. */}
         <Route path="/monitoring-policies" element={<MonitoringPoliciesPublicPage />} />
 
         {/* Auth */}

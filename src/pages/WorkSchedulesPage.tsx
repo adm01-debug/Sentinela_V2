@@ -568,7 +568,7 @@ export default function WorkSchedulesPage() {
             </AlertDialogTitle>
             <AlertDialogDescription>
               Esta ação é irreversível. A escala será removida e deixará de valer para os
-              colaboradores atribuídos a ela.
+              funcionários atribuídos a ela.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

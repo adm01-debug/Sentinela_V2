@@ -54,7 +54,7 @@ export function GeofenceDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-sm font-medium">
               <Users className="text-primary h-4 w-4" />
-              Top 5 Colaboradores (Mais Violações)
+              Top 5 Funcionários (Mais Violações)
             </CardTitle>
           </CardHeader>
           <CardContent>

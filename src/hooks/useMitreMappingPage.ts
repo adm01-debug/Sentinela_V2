@@ -342,7 +342,7 @@ export function useMitreMappingPage(techniques: MitreTechnique[]) {
           type: "dlp_incident",
           companyId: record.company_id,
           severity: record.severity ?? "medium",
-          label: `${record.employee_name ?? "Colaborador não identificado"} · ${
+          label: `${record.employee_name ?? "Funcionário não identificado"} · ${
             record.source_type ?? "origem desconhecida"
           }`,
           detail: record.match_summary ?? record.classifier_code ?? "Sem resumo de detecção",
@@ -364,7 +364,7 @@ export function useMitreMappingPage(techniques: MitreTechnique[]) {
           type: "security_violation",
           companyId: null,
           severity: record.severity ?? "medium",
-          label: `${record.employee_name ?? "Colaborador não identificado"} · ${
+          label: `${record.employee_name ?? "Funcionário não identificado"} · ${
             record.violation_type ?? "violacao"
           }`,
           detail: record.policy_name ?? "Política não informada",

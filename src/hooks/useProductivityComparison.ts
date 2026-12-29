@@ -2,14 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 /**
- * Comparativo de produtividade entre colaboradores.
+ * Comparativo de produtividade entre funcionários.
  *
  * Alimentado por `productivity_logs` e `security_violations` — as duas tabelas
  * que o front ja consulta. Nenhum campo e constante nem sorteado: a versao
  * anterior deste hook (sem consumidor) devolvia
  * `trend_percentage: Math.round((Math.random() - 0.5) * 20)` e mantinha
  * `applications_used`, `keystrokes`, `mouse_clicks` e `screenshots_count`
- * fixos em 0, o que numa tela de comparacao se le como "esse colaborador nao
+ * fixos em 0, o que numa tela de comparacao se le como "esse funcionário nao
  * usou nenhum aplicativo".
  */
 
@@ -42,7 +42,7 @@ export interface ProductivityStats {
   total_active_hours: number;
   total_idle_hours: number;
   productivity_trend: number;
-  /** Quantos colaboradores tem registro no periodo (os demais ficam sem score). */
+  /** Quantos funcionários tem registro no periodo (os demais ficam sem score). */
   measured_employees: number;
 }
 
@@ -253,7 +253,7 @@ export function useProductivityStats(filters?: ProductivityFilters) {
     ],
     queryFn: () => {
       const rows = employees ?? [];
-      // So quem tem registro no periodo entra na media: incluir colaborador sem
+      // So quem tem registro no periodo entra na media: incluir funcionário sem
       // coleta como score 0 derrubaria a media da empresa sem nenhuma medicao.
       const measured = rows.filter(
         (e) => e.active_time_hours > 0 || e.idle_time_hours > 0 || e.neutral_time_hours > 0
@@ -298,7 +298,7 @@ export function useProductivityStats(filters?: ProductivityFilters) {
 }
 
 /**
- * Departamentos distintos dos colaboradores, para o filtro do comparativo.
+ * Departamentos distintos dos funcionários, para o filtro do comparativo.
  * Nome com prefixo para nao colidir com `useDepartments` de
  * `src/hooks/useDepartments.ts`, que le a tabela `departments`.
  */

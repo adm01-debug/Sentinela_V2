@@ -12,11 +12,11 @@ interface Endpoint {
 }
 
 const ENDPOINTS: Endpoint[] = [
-  { method: "GET", path: "/api/v1/employees", description: "Lista colaboradores", auth: "apiKey" },
+  { method: "GET", path: "/api/v1/employees", description: "Lista funcionários", auth: "apiKey" },
   {
     method: "GET",
     path: "/api/v1/employees/{id}",
-    description: "Detalhe do colaborador",
+    description: "Detalhe do funcionário",
     auth: "apiKey",
   },
   {

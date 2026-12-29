@@ -205,7 +205,7 @@ export default function FontesSincronizacaoPage() {
   const [buscaProduto, setBuscaProduto] = useState("");
 
   const empresas = useEmpresasEspelho({ busca: buscaEmpresa });
-  const colaboradores = useColaboradoresEspelho(buscaColaborador);
+  const funcionários = useColaboradoresEspelho(buscaColaborador);
   const produtos = useProdutosEspelho(buscaProduto);
   const runs = useFontesSyncRuns();
 
@@ -232,7 +232,7 @@ export default function FontesSincronizacaoPage() {
           {
             fonte: "departamento_pessoal" as const,
             titulo: "Departamento Pessoal",
-            descricao: "Colaboradores e cargos",
+            descricao: "Funcionários e cargos",
             icone: Users,
           },
           {
@@ -286,7 +286,7 @@ export default function FontesSincronizacaoPage() {
       <Tabs defaultValue="empresas">
         <TabsList>
           <TabsTrigger value="empresas">Empresas e contatos</TabsTrigger>
-          <TabsTrigger value="colaboradores">Colaboradores</TabsTrigger>
+          <TabsTrigger value="funcionários">Funcionários</TabsTrigger>
           <TabsTrigger value="produtos">Catálogo</TabsTrigger>
           <TabsTrigger value="historico">Histórico</TabsTrigger>
         </TabsList>
@@ -329,7 +329,7 @@ export default function FontesSincronizacaoPage() {
                       <TableHead>Papéis</TableHead>
                       <TableHead>Contato</TableHead>
                       <TableHead>Local</TableHead>
-                      <TableHead>Contatos</TableHead>
+                      <TableHead>Ações</TableHead>
                       <TableHead>Sincronizado</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -379,12 +379,12 @@ export default function FontesSincronizacaoPage() {
           </Card>
         </TabsContent>
 
-        <TabsContent value="colaboradores">
+        <TabsContent value="funcionários">
           <Card>
             <CardHeader>
-              <CardTitle>Colaboradores</CardTitle>
+              <CardTitle>Funcionários</CardTitle>
               <CardDescription>
-                Colaboradores da Promo Brindes espelhados do Departamento Pessoal. CPF sempre
+                Funcionários da Promo Brindes espelhados do Departamento Pessoal. CPF sempre
                 mascarado.
               </CardDescription>
               <div className="relative mt-2 max-w-sm">
@@ -398,17 +398,17 @@ export default function FontesSincronizacaoPage() {
               </div>
             </CardHeader>
             <CardContent>
-              {colaboradores.isError ? (
+              {funcionários.isError ? (
                 <EmptyState
                   icon={<AlertCircle className="h-10 w-10" />}
-                  title="Não foi possível carregar os colaboradores"
+                  title="Não foi possível carregar os funcionários"
                   description="Verifique a conexão e tente novamente."
                 />
-              ) : !colaboradores.isLoading && (colaboradores.data ?? []).length === 0 ? (
+              ) : !funcionários.isLoading && (funcionários.data ?? []).length === 0 ? (
                 <EmptyState
                   icon={<Users className="h-10 w-10" />}
-                  title="Nenhum colaborador sincronizado"
-                  description="Os colaboradores aparecem aqui após a primeira sincronização do Departamento Pessoal."
+                  title="Nenhum funcionário sincronizado"
+                  description="Os funcionários aparecem aqui após a primeira sincronização do Departamento Pessoal."
                 />
               ) : (
                 <Table>
@@ -422,11 +422,11 @@ export default function FontesSincronizacaoPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {colaboradores.isLoading
+                    {funcionários.isLoading
                       ? Array.from({ length: 5 }).map((_, i) => (
                           <LinhaCarregando key={i} colunas={5} />
                         ))
-                      : (colaboradores.data ?? []).map((c) => (
+                      : (funcionários.data ?? []).map((c) => (
                           <TableRow key={c.id}>
                             <TableCell className="font-medium">{c.nome}</TableCell>
                             <TableCell className="text-sm">{c.cargo ?? "—"}</TableCell>

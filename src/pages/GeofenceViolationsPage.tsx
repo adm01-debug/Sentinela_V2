@@ -78,7 +78,7 @@ export default function GeofenceViolationsPage() {
         actions={
           <Button variant="outline" onClick={handleExport} className="gap-2">
             <Download className="h-4 w-4" />
-            Exportar
+            Baixar PDF
           </Button>
         }
       />
@@ -117,8 +117,8 @@ export default function GeofenceViolationsPage() {
         <div className="relative">
           <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
           <Input
-            placeholder="Colaborador"
-            aria-label="Colaborador"
+            placeholder="Funcionário"
+            aria-label="Funcionário"
             className="h-9 w-[200px] pl-8"
             value={employeeFilter}
             onChange={(e) => setEmployeeFilter(e.target.value)}
@@ -177,12 +177,12 @@ export default function GeofenceViolationsPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Data/Hora</TableHead>
-                    <TableHead>Colaborador</TableHead>
+                    <TableHead>Funcionário</TableHead>
                     <TableHead>Dispositivo</TableHead>
                     <TableHead>Localização</TableHead>
                     <TableHead>Distância</TableHead>
-                    <TableHead>Ação</TableHead>
-                    <TableHead className="text-right">Ações</TableHead>
+                    <TableHead>Medida tomada</TableHead>
+                    <TableHead className="text-right">Mapa</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>

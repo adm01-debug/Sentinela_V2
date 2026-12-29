@@ -25,7 +25,7 @@ describe("Breadcrumbs Component", () => {
   it("shows home link on single-segment routes like /employees", () => {
     renderBreadcrumbs("/employees");
     expect(screen.getByLabelText("Trilha de navegação")).toBeInTheDocument();
-    expect(screen.getByText("Colaboradores")).toBeInTheDocument();
+    expect(screen.getByText("Funcionários")).toBeInTheDocument();
   });
 
   it("shows home link on single-segment routes like /alerts", () => {
