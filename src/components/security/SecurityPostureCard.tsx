@@ -14,9 +14,9 @@ const LEVEL_LABEL: Record<string, string> = {
 };
 
 const LEVEL_CLASS: Record<string, string> = {
-  excellent: "text-emerald-600",
+  excellent: "text-success-text",
   good: "text-primary",
-  fair: "text-amber-600",
+  fair: "text-warning-text",
   critical: "text-destructive",
 };
 
@@ -79,7 +79,7 @@ export function SecurityPostureCard() {
                 <li key={check.id} className="flex items-start gap-2 text-sm">
                   {check.passed ? (
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                      className="text-success-text mt-0.5 h-4 w-4 shrink-0"
                       aria-hidden="true"
                     />
                   ) : (
@@ -102,7 +102,7 @@ export function SecurityPostureCard() {
                 {failedChecks.length} item(ns) pendente(s) para a nota máxima.
               </p>
             ) : (
-              <p className="text-xs text-emerald-600">
+              <p className="text-success-text text-xs">
                 Todos os controles verificados estão ativos.
               </p>
             )}

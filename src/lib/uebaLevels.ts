@@ -37,9 +37,9 @@ export function getLevelMeta(level: RiskLevel): RiskLevelMeta {
     high: {
       level: 'high',
       label: 'Alto',
-      colorClass: 'text-orange-500',
-      bgClass: 'bg-orange-500/10',
-      borderClass: 'border-orange-500/30',
+      colorClass: 'text-warning',
+      bgClass: 'bg-warning/10',
+      borderClass: 'border-warning/30',
       icon: '●',
     },
     critical: {
