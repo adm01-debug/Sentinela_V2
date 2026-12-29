@@ -32,6 +32,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { WelcomeBanner } from "@/components/WelcomeBanner";
+import { OnboardingChecklist } from "@/components/onboarding/OnboardingChecklist";
 
 import { PresentationMode } from "@/components/dashboard/PresentationMode";
 import { useDashboardLayout } from "@/hooks/useDashboardLayout";
