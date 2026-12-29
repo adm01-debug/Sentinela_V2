@@ -15,7 +15,7 @@ const ACOES: Record<string, string> = {
   create: "Criado",
   insert: "Criado",
   update: "Alterado",
-  delete: "Excluido",
+  delete: "Excluído",
   restore: "Restaurado",
 };
 
@@ -74,7 +74,7 @@ export const ActivityTimeline = ({
   if (error) {
     return (
       <p role="alert" className="text-destructive text-sm">
-        Nao foi possivel carregar o historico do colaborador.
+        Não foi possível carregar o histórico do colaborador.
       </p>
     );
   }
@@ -87,7 +87,7 @@ export const ActivityTimeline = ({
         <Activity className="text-muted-foreground h-8 w-8" aria-hidden="true" />
         <p className="text-sm font-medium">Nenhuma atividade registrada</p>
         <p className="text-muted-foreground text-xs">
-          Criacoes e alteracoes deste colaborador aparecem aqui.
+          Criações e alterações deste colaborador aparecem aqui.
         </p>
       </div>
     );

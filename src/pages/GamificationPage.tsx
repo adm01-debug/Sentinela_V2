@@ -424,7 +424,7 @@ export default function GamificationPage() {
             <DialogTitle>Conceder medalha</DialogTitle>
             <DialogDescription>
               Escolha a medalha para {badgeTarget?.name}. Cada colaborador recebe a mesma medalha
-              uma unica vez.
+              uma única vez.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">

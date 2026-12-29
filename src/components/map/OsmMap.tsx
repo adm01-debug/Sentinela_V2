@@ -365,7 +365,7 @@ export function OsmMap({
       >
         <MapPin className="text-muted-foreground h-10 w-10" aria-hidden="true" />
         <p className="text-muted-foreground text-sm">
-          Nenhum ponto com localizacao para exibir no mapa.
+          Nenhum ponto com localização para exibir no mapa.
         </p>
       </div>
     );

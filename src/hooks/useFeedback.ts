@@ -38,14 +38,14 @@ export function useSendFeedback() {
   return useMutation({
     mutationFn: async (input: FeedbackInput) => {
       if (!user?.id) {
-        throw new Error("Sessao expirada. Entre novamente para enviar o feedback.");
+        throw new Error("Sessão expirada. Entre novamente para enviar o feedback.");
       }
       if (!Number.isInteger(input.rating) || input.rating < 1 || input.rating > 5) {
         throw new Error("Escolha uma nota de 1 a 5 estrelas.");
       }
       const companyId = await resolveCompanyId(user.id);
       if (!companyId) {
-        throw new Error("Nao foi possivel identificar sua empresa.");
+        throw new Error("Não foi possível identificar sua empresa.");
       }
 
       const { error } = await supabase.from("product_feedback").insert({

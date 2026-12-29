@@ -33,18 +33,18 @@ const sections: HelpSection[] = [
     description: "Cadastro de quem e monitorado e como o trabalho e organizado.",
     links: [
       {
-        label: "Funcionarios",
+        label: "Funcionários",
         description: "Lista com produtividade, departamento e equipe de cada colaborador.",
         to: ROUTES.EMPLOYEES,
       },
       {
-        label: "Cadastrar funcionario",
+        label: "Cadastrar funcionário",
         description: "Nome, e-mail, departamento, cargo e equipe.",
         to: ROUTES.EMPLOYEE_CREATE,
       },
       {
         label: "Departamentos e equipes",
-        description: "Estrutura usada pelos filtros e pelos relatorios por area.",
+        description: "Estrutura usada pelos filtros e pelos relatórios por area.",
         to: ROUTES.ADMIN_DEPARTMENTS,
       },
     ],
@@ -55,8 +55,8 @@ const sections: HelpSection[] = [
     description: "O que e coletado, com que finalidade e por quanto tempo.",
     links: [
       {
-        label: "Politica de monitoramento",
-        description: "Declaracao de transparencia exigida no aceite do colaborador.",
+        label: "Política de monitoramento",
+        description: "Declaração de transparência exigida no aceite do colaborador.",
         to: "/monitoring-policies",
       },
       {
@@ -66,15 +66,15 @@ const sections: HelpSection[] = [
       },
       {
         label: "Capturas de tela",
-        description: "Evidencias armazenadas, com acesso restrito a administradores.",
+        description: "Evidências armazenadas, com acesso restrito a administradores.",
         to: ROUTES.SCREENSHOTS,
       },
     ],
   },
   {
     icon: UserCog,
-    title: "Conta e seguranca",
-    description: "Seus dados, autenticacao em dois fatores e avisos.",
+    title: "Conta e segurança",
+    description: "Seus dados, autenticação em dois fatores e avisos.",
     links: [
       {
         label: "Meu perfil",
@@ -82,12 +82,12 @@ const sections: HelpSection[] = [
         to: ROUTES.SETTINGS_PROFILE,
       },
       {
-        label: "Seguranca da conta",
-        description: "Senha, verificacao em duas etapas e sessoes ativas.",
+        label: "Segurança da conta",
+        description: "Senha, verificação em duas etapas e sessões ativas.",
         to: ROUTES.SETTINGS_SECURITY,
       },
       {
-        label: "Notificacoes",
+        label: "Notificações",
         description: "Escolher quais alertas chegam por e-mail e no sistema.",
         to: ROUTES.SETTINGS_NOTIFICATIONS,
       },
@@ -95,22 +95,22 @@ const sections: HelpSection[] = [
   },
   {
     icon: Plug,
-    title: "Integracoes e API",
+    title: "Integrações e API",
     description: "Conectar o Sentinela a outros sistemas da empresa.",
     links: [
       {
-        label: "Integracoes",
-        description: "Fontes de dados e servicos conectados.",
+        label: "Integrações",
+        description: "Fontes de dados e serviços conectados.",
         to: ROUTES.SETTINGS_INTEGRATIONS,
       },
       {
-        label: "Referencia da API",
-        description: "Endpoints, autenticacao e exemplos de chamada.",
+        label: "Referência da API",
+        description: "Endpoints, autenticação e exemplos de chamada.",
         to: "/docs/api",
       },
       {
         label: "Chaves de API",
-        description: "Criar e revogar chaves de acesso programatico.",
+        description: "Criar e revogar chaves de acesso programático.",
         to: ROUTES.SETTINGS_API,
       },
     ],
@@ -119,12 +119,12 @@ const sections: HelpSection[] = [
 
 const shortcuts: { keys: string; action: string }[] = [
   { keys: "Alt + D", action: "Ir para o Dashboard" },
-  { keys: "Alt + E", action: "Ir para Funcionarios" },
+  { keys: "Alt + E", action: "Ir para Funcionários" },
   { keys: "Alt + A", action: "Ir para Alertas" },
-  { keys: "Alt + R", action: "Ir para Relatorios" },
-  { keys: "Alt + S", action: "Ir para Configuracoes" },
+  { keys: "Alt + R", action: "Ir para Relatórios" },
+  { keys: "Alt + S", action: "Ir para Configurações" },
   { keys: "Shift + ?", action: "Mostrar a lista de atalhos" },
-  { keys: "Esc", action: "Voltar para a pagina anterior" },
+  { keys: "Esc", action: "Voltar para a página anterior" },
 ];
 
 export default function HelpPage() {
@@ -175,7 +175,7 @@ export default function HelpPage() {
             Atalhos de teclado
           </CardTitle>
           <CardDescription>
-            Funcionam fora de campos de texto. A lista tambem abre com Shift + ?.
+            Funcionam fora de campos de texto. A lista também abre com Shift + ?.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -195,8 +195,8 @@ export default function HelpPage() {
       <div className="bg-muted/50 flex items-start gap-3 rounded-lg border p-4">
         <ShieldCheck className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
         <p className="text-muted-foreground text-sm">
-          Duvida sobre um dado especifico ou sobre o tratamento das suas informacoes? Fale com o
-          administrador da conta da sua empresa — ele responde pelo acesso, pelos prazos de retencao
+          Dúvida sobre um dado específico ou sobre o tratamento das suas informações? Fale com o
+          administrador da conta da sua empresa — ele responde pelo acesso, pelos prazos de retenção
           e pelos pedidos previstos na LGPD.
         </p>
       </div>

@@ -185,7 +185,7 @@ export const DashboardPage = () => {
         icon: Users,
         iconColor: "bg-primary/10 text-primary",
         trend: stats
-          ? { value: stats.employeesTrend, label: `admissoes ${trendLabel}` }
+          ? { value: stats.employeesTrend, label: `admissões ${trendLabel}` }
           : undefined,
         accentColor: "primary" as const,
         isError: !stats && statsError,

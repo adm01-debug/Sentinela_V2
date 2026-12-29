@@ -67,7 +67,7 @@ export function GeofenceOccupancyMap({ areas }: GeofenceOccupancyMapProps) {
           id: key,
           latitude: point.latitude,
           longitude: point.longitude,
-          label: row?.employee_name ?? "Funcionario",
+          label: row?.employee_name ?? "Funcionário",
           description: row
             ? `${row.geofence_name} · ${formatMoment(point.lastChecked)}`
             : undefined,
@@ -126,19 +126,19 @@ export function GeofenceOccupancyMap({ areas }: GeofenceOccupancyMapProps) {
             Onde esta o time agora
           </CardTitle>
           <CardDescription>
-            Ultima posicao conhecida de quem esta dentro de uma area monitorada.
+            Última posição conhecida de quem está dentro de uma área monitorada.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {isLoading ? (
             <Skeleton className="h-[360px] w-full" />
           ) : error ? (
-            <p className="text-destructive text-sm">Nao foi possivel carregar as posicoes.</p>
+            <p className="text-destructive text-sm">Não foi possível carregar as posições.</p>
           ) : markers.length === 0 ? (
             <p className="text-muted-foreground text-sm">
-              Nenhuma posicao registrada para quem esta dentro das areas agora.
+              Nenhuma posição registrada para quem está dentro das áreas agora.
               {data && data.withoutPosition > 0
-                ? ` ${data.withoutPosition} funcionario(s) estao dentro, mas sem evento anterior com coordenada.`
+                ? ` ${data.withoutPosition} funcionário(s) estão dentro, mas sem evento anterior com coordenada.`
                 : ""}
             </p>
           ) : (
@@ -150,12 +150,12 @@ export function GeofenceOccupancyMap({ areas }: GeofenceOccupancyMapProps) {
                 attribution={tileSource.usingMapbox ? MAPBOX_ATTRIBUTION : undefined}
                 selectedId={selectedId}
                 onMarkerClick={(id) => setSelectedId((current) => (current === id ? null : id))}
-                ariaLabel="Mapa do time dentro das areas monitoradas"
+                ariaLabel="Mapa do time dentro das áreas monitoradas"
               />
               <p aria-live="polite" className="text-muted-foreground text-sm">
                 {selected
                   ? `${selected.label}${selected.description ? ` · ${selected.description}` : ""}`
-                  : "Selecione um marcador para ver o funcionario."}
+                  : "Selecione um marcador para ver o funcionário."}
               </p>
             </>
           )}
@@ -166,10 +166,10 @@ export function GeofenceOccupancyMap({ areas }: GeofenceOccupancyMapProps) {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <Users className="text-primary h-4 w-4" />
-            Ocupacao por area
+            Ocupação por área
           </CardTitle>
           <CardDescription>
-            {data ? `${data.insideCount} pessoa(s) dentro no ultimo check.` : "Carregando..."}
+            {data ? `${data.insideCount} pessoa(s) dentro no último check.` : "Carregando..."}
           </CardDescription>
         </CardHeader>
         <CardContent>

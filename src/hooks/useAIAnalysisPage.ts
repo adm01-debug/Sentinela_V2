@@ -152,7 +152,7 @@ export function useAIAnalysisPage() {
       if (insertError) throw insertError;
     },
     onSuccess: () => {
-      toast({ title: "Analise concluida!" });
+      toast({ title: "Análise concluída!" });
       refetch();
       setIsAnalyzing(false);
     },

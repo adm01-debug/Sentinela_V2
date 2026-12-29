@@ -64,11 +64,11 @@ describe("funcoes e permissoes - cadastro", () => {
   it("cria uma funcao nova com nome e descricao", async () => {
     render(<RolesPage />, { wrapper });
 
-    fireEvent.click(screen.getByRole("button", { name: /nova funcao/i }));
+    fireEvent.click(screen.getByRole("button", { name: /nova função/i }));
     fireEvent.change(screen.getByLabelText("Nome"), {
       target: { value: "Supervisor de turno" },
     });
-    fireEvent.change(screen.getByLabelText("Descricao"), {
+    fireEvent.change(screen.getByLabelText("Descrição"), {
       target: { value: "Acompanha escalas" },
     });
     fireEvent.click(screen.getByRole("button", { name: /^salvar$/i }));

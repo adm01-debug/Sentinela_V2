@@ -53,7 +53,7 @@ export function analysisReportPdf(data: AnalysisReportPdfData): jsPDF {
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(16);
   doc.setFont("helvetica", "bold");
-  doc.text("SecureWatch - Relatorio de Analise", margin, 13);
+  doc.text("SecureWatch - Relatório de Análise", margin, 13);
   doc.setFontSize(9);
   doc.setFont("helvetica", "normal");
   doc.text(`Emitido em ${format(new Date(), "dd/MM/yyyy HH:mm")}`, margin, 19);
@@ -61,7 +61,7 @@ export function analysisReportPdf(data: AnalysisReportPdfData): jsPDF {
   doc.setTextColor(30, 30, 30);
   doc.setFontSize(12);
   doc.setFont("helvetica", "bold");
-  doc.text(data.employee_name || data.report_type || "Relatorio", margin, 34);
+  doc.text(data.employee_name || data.report_type || "Relatório", margin, 34);
 
   const cardW = (pageW - margin * 2 - 8) / 3;
   drawMetricCard(doc, "Tipo", data.report_type || "-", margin, 40, cardW, 18, colors.primary);
@@ -124,7 +124,7 @@ export function analysisReportPdf(data: AnalysisReportPdfData): jsPDF {
     const rows = recommendations.map((text, i) => [String(i + 1), text]);
     autoTable(doc, {
       startY: y,
-      head: [["#", "Recomendacao"]],
+      head: [["#", "Recomendação"]],
       body: rows,
       margin: { left: margin, right: margin },
       styles: { fontSize: 8, cellPadding: 2 },
@@ -137,7 +137,7 @@ export function analysisReportPdf(data: AnalysisReportPdfData): jsPDF {
     doc.setPage(p);
     doc.setFontSize(7);
     doc.setTextColor(120, 120, 120);
-    doc.text(`SecureWatch - relatorio ${data.id}`, margin, doc.internal.pageSize.getHeight() - 8);
+    doc.text(`SecureWatch - relatório ${data.id}`, margin, doc.internal.pageSize.getHeight() - 8);
     doc.text(`${p}/${total}`, pageW - margin, doc.internal.pageSize.getHeight() - 8, {
       align: "right",
     });

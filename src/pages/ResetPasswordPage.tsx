@@ -47,8 +47,8 @@ function readLinkErrorFromHash(): string | null {
   const raw = `${errorCode ?? ""} ${errorDescription ?? ""}`.toLowerCase();
   const isLinkProblem = LINK_ERROR_PATTERNS.some((p) => raw.includes(p));
   return isLinkProblem
-    ? "Este link de redefinicao expirou ou ja foi usado. Solicite um novo."
-    : (errorDescription ?? "Nao foi possivel validar o link de redefinicao.");
+    ? "Este link de redefinição expirou ou já foi usado. Solicite um novo."
+    : (errorDescription ?? "Não foi possível validar o link de redefinição.");
 }
 
 function isPasswordStrong(password: string): boolean {
@@ -83,13 +83,13 @@ export default function ResetPasswordPage() {
     if (!isPasswordStrong(password)) {
       toast({
         title: "Senha fraca",
-        description: "Use ao menos 8 caracteres com maiuscula, minuscula, numero e simbolo.",
+        description: "Use ao menos 8 caracteres com maiúscula, minúscula, número e símbolo.",
         variant: "destructive",
       });
       return;
     }
     if (password !== confirmPassword) {
-      toast({ title: "As senhas nao coincidem", variant: "destructive" });
+      toast({ title: "As senhas não coincidem", variant: "destructive" });
       return;
     }
 
@@ -135,7 +135,7 @@ export default function ResetPasswordPage() {
               </div>
               <h2 className="text-xl font-semibold">Senha redefinida</h2>
               <p className="text-muted-foreground">
-                Sua nova senha ja esta ativa. Entre novamente com ela.
+                Sua nova senha já está ativa. Entre novamente com ela.
               </p>
               <Button className="w-full" onClick={goToLogin}>
                 Ir para o login
@@ -156,9 +156,9 @@ export default function ResetPasswordPage() {
             <div className="bg-destructive/10 mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full">
               <AlertTriangle className="text-destructive h-6 w-6" />
             </div>
-            <CardTitle>Link invalido</CardTitle>
+            <CardTitle>Link inválido</CardTitle>
             <CardDescription>
-              {linkError ?? "Abra esta pagina pelo link enviado ao seu email."}
+              {linkError ?? "Abra esta página pelo link enviado ao seu email."}
             </CardDescription>
           </CardHeader>
           <CardFooter className="flex-col gap-3">
@@ -183,7 +183,7 @@ export default function ResetPasswordPage() {
           </div>
           <CardTitle>Definir nova senha</CardTitle>
           <CardDescription>
-            {isAuthenticated ? "Voce esta autenticado. " : ""}
+            {isAuthenticated ? "Você está autenticado. " : ""}
             Escolha uma senha forte para a conta {session?.user?.email ?? ""}.
           </CardDescription>
         </CardHeader>
@@ -212,13 +212,13 @@ export default function ResetPasswordPage() {
                 required
               />
               {confirmPassword && password !== confirmPassword && (
-                <p className="text-destructive text-sm">As senhas nao coincidem</p>
+                <p className="text-destructive text-sm">As senhas não coincidem</p>
               )}
             </div>
             <Alert>
               <AlertTriangle className="h-4 w-4" />
               <AlertDescription>
-                Ao redefinir, todas as sessoes antigas continuam validas. Saia dos outros
+                Ao redefinir, todas as sessões antigas continuam válidas. Saia dos outros
                 dispositivos se desconfiar de acesso indevido.
               </AlertDescription>
             </Alert>

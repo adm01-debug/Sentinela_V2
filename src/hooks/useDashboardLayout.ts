@@ -42,7 +42,7 @@ const DEFAULT_WIDGETS: DashboardWidget[] = [
   {
     id: "charts",
     type: "chart",
-    title: "Tendencias",
+    title: "Tendências",
     position: { x: 0, y: 2, w: 2, h: 1 },
     visible: true,
     size: "full",
@@ -74,7 +74,7 @@ const DEFAULT_WIDGETS: DashboardWidget[] = [
   {
     id: "apps",
     type: "employees",
-    title: "Aplicacoes",
+    title: "Aplicações",
     position: { x: 1, y: 4, w: 1, h: 1 },
     visible: true,
     size: "medium",
@@ -82,7 +82,7 @@ const DEFAULT_WIDGETS: DashboardWidget[] = [
   {
     id: "security",
     type: "security",
-    title: "Postura de seguranca",
+    title: "Postura de segurança",
     position: { x: 0, y: 5, w: 2, h: 1 },
     visible: true,
     size: "full",
@@ -90,7 +90,7 @@ const DEFAULT_WIDGETS: DashboardWidget[] = [
   {
     id: "quick-tasks",
     type: "custom",
-    title: "Tarefas rapidas",
+    title: "Tarefas rápidas",
     position: { x: 0, y: 6, w: 1, h: 1 },
     visible: true,
     size: "medium",
@@ -98,7 +98,7 @@ const DEFAULT_WIDGETS: DashboardWidget[] = [
   {
     id: "notifications",
     type: "alerts",
-    title: "Notificacoes",
+    title: "Notificações",
     position: { x: 1, y: 6, w: 1, h: 1 },
     visible: true,
     size: "medium",
@@ -106,7 +106,7 @@ const DEFAULT_WIDGETS: DashboardWidget[] = [
   {
     id: "deadlines",
     type: "chart",
-    title: "Proximos prazos",
+    title: "Próximos prazos",
     position: { x: 0, y: 7, w: 1, h: 1 },
     visible: true,
     size: "medium",

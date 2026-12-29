@@ -53,7 +53,7 @@ export interface ReportFormData {
 
 export const REPORT_TYPES = [
   { value: "productivity", label: "Produtividade" },
-  { value: "violations", label: "Violacoes" },
+  { value: "violations", label: "Violações" },
   { value: "activity", label: "Atividade" },
   { value: "summary", label: "Resumo Executivo" },
   { value: "custom", label: "Personalizado" },
@@ -98,7 +98,7 @@ export function useScheduledReportsPage() {
         const filters = (r.filters as Record<string, unknown>) || {};
         return {
           id: r.id as string,
-          name: (r.name as string) || "Relatorio",
+          name: (r.name as string) || "Relatório",
           description: "",
           report_type: (r.report_type || "summary") as ScheduledReport["report_type"],
           format: (r.format === "xlsx" ? "excel" : r.format || "pdf") as ScheduledReport["format"],
@@ -157,7 +157,7 @@ export function useScheduledReportsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["scheduled-reports"] });
-      toast({ title: "Relatorio agendado!" });
+      toast({ title: "Relatório agendado!" });
       handleCloseDialog();
     },
     onError: (error: Error) => {
@@ -197,7 +197,7 @@ export function useScheduledReportsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["scheduled-reports"] });
-      toast({ title: "Excluido!" });
+      toast({ title: "Excluído!" });
       setIsDeleteDialogOpen(false);
     },
     onError: (error: Error) => {
@@ -218,7 +218,7 @@ export function useScheduledReportsPage() {
       }
     },
     onSuccess: () => {
-      toast({ title: "Relatorio sendo gerado!" });
+      toast({ title: "Relatório sendo gerado!" });
       queryClient.invalidateQueries({ queryKey: ["scheduled-reports"] });
       queryClient.invalidateQueries({ queryKey: ["report-logs"] });
     },
@@ -331,7 +331,7 @@ export function useScheduledReportsPage() {
     executions,
     executionsLoading: executionsQuery.isLoading,
     executionsError: executionsQuery.error
-      ? (executionsQuery.error as { message?: string }).message || "Erro ao carregar execucoes"
+      ? (executionsQuery.error as { message?: string }).message || "Erro ao carregar execuções"
       : null,
     executionLimit: EXECUTION_LIMIT,
     handleOpenCreate,

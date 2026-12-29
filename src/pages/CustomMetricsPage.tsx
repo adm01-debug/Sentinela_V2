@@ -24,10 +24,10 @@ import { useMetrics } from "@/hooks/useMetrics";
 
 // Somente tabelas com policy de SELECT para `authenticated` nas migrations.
 const TABLES = [
-  { table: "security_violations", label: "Violacoes de seguranca", column: "severity" },
+  { table: "security_violations", label: "Violações de segurança", column: "severity" },
   { table: "employees", label: "Colaboradores", column: "name" },
   { table: "devices", label: "Dispositivos", column: "device_name" },
-  { table: "file_transfers", label: "Transferencias de arquivo", column: "file_size" },
+  { table: "file_transfers", label: "Transferências de arquivo", column: "file_size" },
   { table: "employee_status", label: "Status dos colaboradores", column: "status" },
   { table: "geofences", label: "Geofences", column: "name" },
   { table: "timesheets", label: "Timesheets", column: "status" },
@@ -37,9 +37,9 @@ const TABLES = [
 const AGGREGATIONS = [
   { value: "count", label: "Contagem" },
   { value: "sum", label: "Soma" },
-  { value: "avg", label: "Media" },
-  { value: "min", label: "Minimo" },
-  { value: "max", label: "Maximo" },
+  { value: "avg", label: "Média" },
+  { value: "min", label: "Mínimo" },
+  { value: "max", label: "Máximo" },
 ] as const;
 
 type Aggregation = (typeof AGGREGATIONS)[number]["value"];
@@ -124,8 +124,8 @@ export default function CustomMetricsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Metricas personalizadas"
-        description="Monte indicadores proprios a partir das tabelas do sistema: escolha o que contar, somar ou tirar a media no periodo."
+        title="Métricas personalizadas"
+        description="Monte indicadores próprios a partir das tabelas do sistema: escolha o que contar, somar ou tirar a média no período."
         showBackButton={false}
       />
 
@@ -136,22 +136,22 @@ export default function CustomMetricsPage() {
             Indicadores
           </CardTitle>
           <CardDescription>
-            Cada indicador vira uma consulta direta ao banco. Nada e salvo: o calculo roda na hora.
+            Cada indicador vira uma consulta direta ao banco. Nada é salvo: o cálculo roda na hora.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex flex-wrap items-end gap-3">
             <div className="space-y-2">
-              <Label htmlFor="periodo">Periodo</Label>
+              <Label htmlFor="período">Período</Label>
               <Select value={periodoDias} onValueChange={setPeriodoDias}>
                 <SelectTrigger id="periodo" className="w-40">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="7">Ultimos 7 dias</SelectItem>
-                  <SelectItem value="30">Ultimos 30 dias</SelectItem>
-                  <SelectItem value="90">Ultimos 90 dias</SelectItem>
-                  <SelectItem value="0">Todo o historico</SelectItem>
+                  <SelectItem value="7">Últimos 7 dias</SelectItem>
+                  <SelectItem value="30">Últimos 30 dias</SelectItem>
+                  <SelectItem value="90">Últimos 90 dias</SelectItem>
+                  <SelectItem value="0">Todo o histórico</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -175,7 +175,7 @@ export default function CustomMetricsPage() {
                   <Input
                     id={`nome-${definicao.id}`}
                     value={definicao.name}
-                    placeholder="Ex.: Violacoes graves"
+                    placeholder="Ex.: Violações graves"
                     onChange={(event) => atualizar(definicao.id, { name: event.target.value })}
                   />
                 </div>
@@ -215,7 +215,7 @@ export default function CustomMetricsPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor={`agg-${definicao.id}`}>Calculo</Label>
+                  <Label htmlFor={`agg-${definicao.id}`}>Cálculo</Label>
                   <Select
                     value={definicao.aggregation}
                     onValueChange={(value) =>
@@ -279,7 +279,7 @@ export default function CustomMetricsPage() {
                 <TableRow>
                   <TableHead>Indicador</TableHead>
                   <TableHead>Fonte</TableHead>
-                  <TableHead>Calculo</TableHead>
+                  <TableHead>Cálculo</TableHead>
                   <TableHead className="text-right">Valor</TableHead>
                 </TableRow>
               </TableHeader>

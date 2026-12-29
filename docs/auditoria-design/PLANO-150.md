@@ -211,7 +211,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E135 — Mostrar status, plano, papel, permissão e tipo em português nas demais telas (A/M)
 - [x] E136 — Pôr acentos nas telas de Violações, Regras, Políticas, DLP, Perícia, EDR, Coaching e Sentimento (A/M)
 - [ ] E137 — Pôr acentos nas telas de LGPD, normas, retenção e ciência das políticas (A/M)
-- [ ] E138 — Pôr acentos em Ajuda, Papéis, conta, painel, métricas e relatórios (A/M)
+- [x] E138 — Pôr acentos em Ajuda, Papéis, conta, painel, métricas e relatórios (A/M)
 - [ ] E139 — Usar letra de 16 px nos campos no celular (M/P)
 - [ ] E140 — Afastar a barra do celular da faixa do iPhone e aumentar a letra dos atalhos (M/P)
 - [ ] E141 — Colocar os cartões de número em duas colunas no celular em 20 telas (M/M)
@@ -2177,7 +2177,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -niP '(?<![\w./$-])(?!(?<=["\x27])(?-i:[a-z_-]+)["\x27])(?:[a-z]{2,}(?:[cs]ao|[cs]oes|encias?|[ai]vel|[ai]veis)|acoes|areas|atribuida|calculo|codigo|concluida|conteudo|diferencas|dominio|duvida|endereco|especifico|estao|excluido|funcionario|funcionarios|historico|invalido|italico|ja|maiuscula|maximo|metricas|minimo|minuscula|mudanca|nao|numero|pagina|paginas|papeis|politica|programatico|proprios|proximos|rapidas|relatorio|relatorios|seguranca|sera|serao|servicos|simbolo|tambem|ultimo|ultimos|unica|usuario|usuarios|validas|versao|versoes|visao|voce)(?!\w|[/=-]|[(](?!oes)|[.?][\w.]|: ?["\x27\w{$])' src/components/security/SessionDevicesPanel.tsx src/hooks/usePWAPushNotifications.ts src/hooks/usePlanChangeRequests.ts src/pages/ApiKeysPage.tsx src/pages/HelpPage.tsx src/pages/InviteUserPage.tsx src/pages/ResetPasswordPage.tsx src/pages/RolesPage.tsx src/pages/UserDetailPage.tsx src/components/ActivityTimeline.tsx src/components/ServiceWorkerUpdateNotice.tsx src/components/geofence/GeofenceOccupancyMap.tsx src/components/map/OsmMap.tsx src/components/security/ColorBlindModePanel.tsx src/components/ui/RichTextEditor.tsx src/components/versions/EntityVersionsPanel.tsx src/hooks/useAIAnalysisPage.ts src/hooks/useDashboardLayout.ts src/hooks/useDashboardWidgets.ts src/hooks/useFeedback.ts src/hooks/useInternetAccessPage.ts src/hooks/usePolicyAckPendings.ts src/hooks/useScheduledReportsPage.ts src/hooks/useSessionManager.ts src/hooks/useUsers.ts src/pages/ActivitiesPage.tsx src/pages/CustomMetricsPage.tsx src/pages/DashboardPage.tsx src/pages/GamificationPage.tsx src/pages/InternetAccessPage.tsx src/pages/dashboard/DashboardCharts.tsx src/components/ui/ErrorFallback.tsx src/utils/agenteAoVivo.ts src/utils/analysisReportPdf.ts | grep -vE ':[0-9]+: *([{]?/?[*]|//|import )|console\.|logger\.|definicoes\b.*(=|=>)|const definicao|!definicao|return areas|areas, data|areas }|ACOES\[|<code>user_' | wc -l` → 0 (hoje 181). Leitura de /help, /reset-password, /admin/roles e /dashboard sem palavra sem acento; os testes que comparam esses textos são ajustados na mesma PR.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E032, E125
-- Status: [ ]
+- Status: [x]
 
 ### E139 — Usar letra de 16 px nos campos no celular
 

@@ -152,7 +152,7 @@ describe("useSessionManager", () => {
 
     expect(result.current.sessions.find((s) => s.id === "sess-1")?.current).toBe(true);
     expect(result.current.sessions.find((s) => s.id === "sess-2")?.current).toBe(false);
-    expect(result.current.sessions.find((s) => s.id === "sess-2")?.ip).toBe("Nao registrado");
+    expect(result.current.sessions.find((s) => s.id === "sess-2")?.ip).toBe("Não registrado");
     expect(result.current.activeSessions).toBe(2);
   });
 
@@ -169,13 +169,13 @@ describe("useSessionManager", () => {
 
     await act(async () => {
       await expect(result.current.revokeSession("sess-1")).rejects.toThrow(
-        "O dispositivo atual nao pode ser encerrado"
+        "O dispositivo atual não pode ser encerrado"
       );
     });
 
     expect(calls.some(([method]) => method === "delete")).toBe(false);
     await waitFor(() =>
-      expect(result.current.error).toBe("O dispositivo atual nao pode ser encerrado")
+      expect(result.current.error).toBe("O dispositivo atual não pode ser encerrado")
     );
   });
 

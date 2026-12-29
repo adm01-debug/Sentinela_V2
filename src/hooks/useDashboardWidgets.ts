@@ -62,7 +62,7 @@ export function useDashboardTasks(limit = 8) {
       .limit(1)
       .maybeSingle();
     if (error) throw error;
-    if (!data) throw new Error("Nenhum projeto disponivel para receber a tarefa");
+    if (!data) throw new Error("Nenhum projeto disponível para receber a tarefa");
     return (data as { id: string }).id;
   }, []);
 
@@ -157,7 +157,7 @@ export function useDashboardNotifications(limit = 6) {
         return {
           id: row.id,
           title: violationTypeLabel(row.violation_type),
-          message: `${quem}${row.description || "Detalhes indisponiveis"}`,
+          message: `${quem}${row.description || "Detalhes indisponíveis"}`,
           type: severityToType(row.severity),
           timestamp: new Date(row.created_at),
           read: Boolean(row.read),

@@ -79,7 +79,7 @@ const edgeErrorMessage = async (fnError: unknown): Promise<string> => {
         .catch(() => null)
     : null;
   const detail = (body as { error?: string } | null)?.error;
-  return detail || (fnError as Error)?.message || "Falha na chamada da funcao";
+  return detail || (fnError as Error)?.message || "Falha na chamada da função";
 };
 
 export const useUsers = () => {
@@ -127,7 +127,7 @@ export const useUserDetail = (id?: string) => {
         fetchRolesByUser([userId]),
       ]);
       if (profileRes.error) throw profileRes.error;
-      if (!profileRes.data) throw new Error("Usuario nao encontrado");
+      if (!profileRes.data) throw new Error("Usuário não encontrado");
 
       const { data: links, error: linksError } = await supabase
         .from("user_companies")
