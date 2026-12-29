@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Shield, Plus, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -365,14 +365,9 @@ export default function DLPPoliciesPage() {
         </Dialog>
       </header>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Classifiers disponíveis</CardTitle>
-          <CardDescription>
-            Detectores pré-configurados para dados sensíveis brasileiros e segredos comuns.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+      <Card className="p-3">
+        <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:gap-4">
+          <CardTitle className="shrink-0 text-base">Classificadores</CardTitle>
           <div className="flex flex-wrap gap-2">
             {classifiers.map((c) => (
               <Badge key={c.id} variant="outline" className="gap-1">
@@ -386,15 +381,12 @@ export default function DLPPoliciesPage() {
               <span className="text-muted-foreground text-sm">Nenhum classifier carregado.</span>
             )}
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Políticas ativas</CardTitle>
-          <CardDescription>
-            {policies.length} política(s) configurada(s) para esta empresa.
-          </CardDescription>
+          <CardTitle>Políticas ativas ({policies.length})</CardTitle>
         </CardHeader>
         <CardContent>
           {loading ? (
@@ -425,19 +417,19 @@ export default function DLPPoliciesPage() {
               </TableHeader>
               <TableBody>
                 {policies.map((p) => (
-                  <TableRow key={p.id}>
-                    <TableCell className="font-medium">{p.name}</TableCell>
-                    <TableCell>{classifierName(p.classifier_id)}</TableCell>
-                    <TableCell>
+                  <TableRow key={p.id} className="h-10">
+                    <TableCell className="py-2 font-medium">{p.name}</TableCell>
+                    <TableCell className="py-2">{classifierName(p.classifier_id)}</TableCell>
+                    <TableCell className="py-2">
                       <Badge variant="outline" className={severityColor[p.severity]}>
                         {severityLabel(p.severity)}
                       </Badge>
                     </TableCell>
-                    <TableCell>{actionLabel[p.action]}</TableCell>
-                    <TableCell>
+                    <TableCell className="py-2">{actionLabel[p.action]}</TableCell>
+                    <TableCell className="py-2">
                       <span className="text-muted-foreground text-xs">{p.scope.join(", ")}</span>
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="py-2 text-right">
                       <Switch
                         checked={p.is_active}
                         onCheckedChange={(v) => togglePolicy(p.id, v)}
