@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ee86aff17c35ab3dc1a3f2cf51561c552f8b5151",
+  "sha": "7802c8a8d42cd168fe370247b51bf213252f6eda",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 04:28 UTC",
+  "generated_at": "2026-12-29 04:32 UTC",
   "files_total": 2498,
   "code_files": 1843,
-  "code_lines": 279838
+  "code_lines": 279846
  },
  "version": "1.3.2",
- "facts_hash": "b9384b2092dcbb0a",
+ "facts_hash": "ed7578477ac235c7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39635,7 +39635,7 @@
   {
    "module": "src/components",
    "files": 262,
-   "lines": 37653,
+   "lines": 37661,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -51226,6 +51226,10 @@
    {
     "file": "src/components/security/NotificationSettings.tsx",
     "text": "Permission Request Button */}"
+   },
+   {
+    "file": "src/components/ui/input.tsx",
+    "text": "guarda o que foi digitado. internalValue apenas espelha para o"
    },
    {
     "file": "src/constants/labels.ts",
@@ -71289,19 +71293,19 @@
    },
    {
     "file": "src/components/ui/__tests__/input.test.tsx",
-    "name": "guarda tudo o que se digita mesmo sem controlled value"
+    "name": "nao apaga o que se digita quando a tela so informa o valor no primeiro render"
    },
    {
     "file": "src/components/ui/__tests__/input.test.tsx",
-    "name": "mantém a digitação com register(), que devolve nome, ref, onChange e onBlur"
+    "name": "mostra o valor salvo que a tela informa"
    },
    {
     "file": "src/components/ui/__tests__/input.test.tsx",
-    "name": "usa o value da tela quando informado"
+    "name": "esvazia o campo pelo botao de limpar mesmo sem value"
    },
    {
     "file": "src/components/ui/__tests__/input.test.tsx",
-    "name": "esvazia o campo pelo X quando não há value da tela"
+    "name": "nao perde o texto quando a tela re-renderiza sem informar o valor"
    },
    {
     "file": "src/components/ui/__tests__/loading-exports.test.tsx",
@@ -106671,7 +106675,7 @@
   },
   "src/components/ui/input.tsx": {
    "path": "src/components/ui/input.tsx",
-   "lines": 201,
+   "lines": 206,
    "exports": [
     "interface InputProps"
    ],
@@ -106731,6 +106735,9 @@
      "value": "success",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "guarda o que foi digitado. internalValue apenas espelha para o"
    ]
   },
   "src/components/ui/label.tsx": {
@@ -106843,14 +106850,14 @@
   },
   "src/components/ui/__tests__/input.test.tsx": {
    "path": "src/components/ui/__tests__/input.test.tsx",
-   "lines": 51,
+   "lines": 54,
    "is_test": true,
    "tests": [
     "Input",
-    "guarda tudo o que se digita mesmo sem controlled value",
-    "mantém a digitação com register(), que devolve nome, ref, onChange e onBlur",
-    "usa o value da tela quando informado",
-    "esvazia o campo pelo X quando não há value da tela"
+    "nao apaga o que se digita quando a tela so informa o valor no primeiro render",
+    "mostra o valor salvo que a tela informa",
+    "esvazia o campo pelo botao de limpar mesmo sem value",
+    "nao perde o texto quando a tela re-renderiza sem informar o valor"
    ]
   },
   "src/components/ui/__tests__/loading-exports.test.tsx": {
@@ -140996,10 +141003,22 @@
   }
  },
  "git": {
-  "sha": "ee86aff17c35ab3dc1a3f2cf51561c552f8b5151",
+  "sha": "7802c8a8d42cd168fe370247b51bf213252f6eda",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "7802c8a8d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(input): campo padrao deixa de travar em vazio e aceita o que se digita (E001) (#993)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/ui/__tests__/input.test.tsx",
+     "src/components/ui/input.tsx",
+     "src/components/ui/select.tsx"
+    ]
+   },
    {
     "sha": "ee86aff17",
     "date": "2026-12-28",
@@ -141694,21 +141713,6 @@
      "src/pages/TeamsPage.tsx",
      "src/pages/WorkSchedulesPage.tsx"
     ]
-   },
-   {
-    "sha": "2d81d0eb8",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(analise): nao mostrar zero enquanto carrega ou quando faltou dado (#947)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/productivity/ProductivityScoreCard.tsx",
-     "src/pages/AnalyticsPage.tsx",
-     "src/pages/SmartRecommendationsPage.tsx",
-     "src/pages/admin/BenchmarkingPage.tsx",
-     "src/pages/admin/ProcessMiningPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141718,7 +141722,7 @@
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    8
+    7
    ],
    [
     "src/pages/ViolationsPage.tsx",
@@ -141727,6 +141731,10 @@
    [
     "src/pages/admin/SentimentPage.tsx",
     5
+   ],
+   [
+    "src/components/ui/input.tsx",
+    4
    ],
    [
     "src/pages/GamificationPage.tsx",
@@ -141741,10 +141749,6 @@
     4
    ],
    [
-    "src/pages/admin/BenchmarkingPage.tsx",
-    4
-   ],
-   [
     "src/pages/admin/FocusTimePage.tsx",
     4
    ],
@@ -141755,6 +141759,10 @@
    [
     "scripts/ci/eslint-baseline.json",
     4
+   ],
+   [
+    "src/components/ui/select.tsx",
+    3
    ],
    [
     "src/components/EmployeeHeader.tsx",
@@ -141781,15 +141789,11 @@
     3
    ],
    [
+    "src/pages/admin/BenchmarkingPage.tsx",
+    3
+   ],
+   [
     "src/pages/admin/DisputeMetricsPage.tsx",
-    3
-   ],
-   [
-    "src/pages/admin/MonitoringPoliciesPage.tsx",
-    3
-   ],
-   [
-    "src/pages/admin/ProcessMiningPage.tsx",
     3
    ]
   ]

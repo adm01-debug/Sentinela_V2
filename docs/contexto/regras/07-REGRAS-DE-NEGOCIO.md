@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee86aff17c` · branch `main` · 2026-12-29 04:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7802c8a8d4` · branch `main` · 2026-12-29 04:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3465,7 +3465,7 @@ _nenhum item encontrado_
 | `src/components/__tests__/AIInsightsPanel.test.tsx` | 5 | AIInsightsPanel · gera insights ao abrir pedindo apenas os tipos suportados · lista o insight com tipo, severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
 | `src/components/__tests__/AnomalyDetectionPanel.test.tsx` | 5 | AnomalyDetectionPanel · analisa ao abrir e mostra o estado vazio · lista a anomalia com severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
 | `src/components/__tests__/StatCard.sparkline.test.tsx` | 5 | StatCard — mini grafico de tendencia · desenha o sparkline quando ha serie com mais de um ponto · nao desenha nada com um unico ponto, que nao forma tendencia · segue sem sparkline quando a serie nao e informada … |
-| `src/components/ui/__tests__/input.test.tsx` | 5 | Input · guarda tudo o que se digita mesmo sem controlled value · mantém a digitação com register(), que devolve nome, ref, onChange e onBlur · usa o value da tela quando informado … |
+| `src/components/ui/__tests__/input.test.tsx` | 5 | Input · nao apaga o que se digita quando a tela so informa o valor no primeiro render · mostra o valor salvo que a tela informa · esvazia o campo pelo botao de limpar mesmo sem value … |
 | `src/hooks/__tests__/useActivityTimeline.test.tsx` | 5 | useActivityTimeline · le do settings_audit_log, nao do activity_logs obsoleto · filtra pelo colaborador e por entity_type employees · com data, recorta o dia inteiro no fuso de Sao Paulo … |
 | `src/hooks/__tests__/useForensicTimeline.test.tsx` | 5 | useForensicTimeline · junta as cinco fontes em ordem cronologica decrescente · devolve as falhas das fontes quando todas negam acesso · sem nome do colaborador consulta so a trilha de cadastro … |
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 5 | useLocalStorage · usa o valor inicial quando a chave nao existe · le o valor ja gravado no localStorage · grava no localStorage e atualiza o estado … |
@@ -3776,6 +3776,7 @@ _nenhum item encontrado_
 | Closure validation | `src/components/geofence/PolygonUpload.tsx` |
 | * Offset (em segundos desde o início) para o qual o player deve saltar. */ | `src/components/recordings/RecordingPlayer.tsx` |
 | Permission Request Button */} | `src/components/security/NotificationSettings.tsx` |
+| guarda o que foi digitado. internalValue apenas espelha para o | `src/components/ui/input.tsx` |
 | * Regra da casa: nenhuma tela mostra o código do banco. Quando o valor não | `src/constants/labels.ts` |
 | * Exige uma permissao da matriz granular (role_permissions -> permissions). | `src/guards/index.tsx` |
 | /admin/roles, que e o que o negocio realmente controla. | `src/guards/index.tsx` |
@@ -4030,5 +4031,4 @@ _nenhum item encontrado_
 | "restricted" nao pode ser servido aqui. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | (mapa) precisa saber que o token nao expira na validade informada. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | Token publico do Mapbox nao expira; `expires_at` aqui e a validade da | `supabase/functions/get-mapbox-token/tokenRules.ts` |
-| RESPOSTA (quando o cliente deve pedir outro), nao do token. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
-| … +141 linhas — lista completa em `context.json` | |
+| … +142 linhas — lista completa em `context.json` | |
