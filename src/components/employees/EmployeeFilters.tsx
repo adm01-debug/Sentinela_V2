@@ -1,4 +1,4 @@
-import { memo, useCallback } from "react";
+import { memo, useCallback, type ReactNode } from "react";
 import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,8 @@ interface EmployeeFiltersProps {
   onStatusChange: (value: string) => void;
   onTeamChange: (value: string) => void;
   onClearFilters: () => void;
+  /** Espaco no fim da linha de filtros: no `/employees` recebe o botao que abre os graficos. */
+  graficos?: ReactNode;
 }
 
 function EmployeeFiltersComponent({
@@ -32,6 +34,7 @@ function EmployeeFiltersComponent({
   onStatusChange,
   onTeamChange,
   onClearFilters,
+  graficos,
 }: EmployeeFiltersProps) {
   const hasActiveFilters =
     filters.searchTerm !== "" || filters.statusFilter !== "all" || filters.teamFilter !== "all";
@@ -46,19 +49,23 @@ function EmployeeFiltersComponent({
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
       <div className="relative flex-1">
+        <Search
+          className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
+          aria-hidden="true"
+        />
         <Input
-          leftIcon={<Search className="h-4 w-4" />}
           placeholder="Buscar por nome, email ou departamento..."
           value={filters.searchTerm}
           onChange={handleSearchChange}
-          className="h-9 pl-10"
+          inputSize="sm"
+          className="pl-9"
           aria-label="Buscar funcionários por nome, email ou departamento"
         />
       </div>
 
       <Select value={filters.statusFilter} onValueChange={onStatusChange}>
         <SelectTrigger
-          className="h-9 w-full sm:w-[160px]"
+          className="w-full sm:w-[160px]"
           aria-label="Filtrar por status do funcionário"
         >
           <SelectValue placeholder="Status" />
@@ -73,7 +80,7 @@ function EmployeeFiltersComponent({
       </Select>
 
       <Select value={filters.teamFilter} onValueChange={onTeamChange}>
-        <SelectTrigger className="h-9 w-full sm:w-[160px]" aria-label="Filtrar por equipe">
+        <SelectTrigger className="w-full sm:w-[160px]" aria-label="Filtrar por equipe">
           <SelectValue placeholder="Equipe" />
         </SelectTrigger>
         <SelectContent>
@@ -98,6 +105,8 @@ function EmployeeFiltersComponent({
           <X className="h-4 w-4" aria-hidden="true" />
         </Button>
       )}
+
+      {graficos}
     </div>
   );
 }

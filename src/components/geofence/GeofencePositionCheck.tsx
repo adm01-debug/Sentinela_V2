@@ -111,9 +111,9 @@ export function GeofencePositionCheck({ areas = [] }: GeofencePositionCheckProps
         <div className="flex flex-wrap items-center gap-3">
           <Button onClick={submit} disabled={isChecking}>
             {isChecking ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
-              <Crosshair className="h-4 w-4" />
+              <Crosshair className="mr-2 h-4 w-4" />
             )}
             Verificar posição
           </Button>

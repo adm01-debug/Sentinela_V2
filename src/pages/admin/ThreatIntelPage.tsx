@@ -174,7 +174,7 @@ export default function ThreatIntelPage() {
           </div>
 
           {resumo && resumo.sem_observavel > 0 ? (
-            <div className="border-warning/40 bg-warning/5 flex items-start gap-3 rounded-lg border p-4">
+            <div className="border-warning/40 bg-warning/5 flex items-start gap-3 rounded-md border p-4">
               <AlertTriangle className="text-warning mt-0.5 h-5 w-5 shrink-0" />
               <div className="text-base md:text-sm">
                 <p className="font-medium">
@@ -216,11 +216,11 @@ export default function ThreatIntelPage() {
                   <Badge variant={ativo ? "default" : "secondary"}>
                     {ativo ? (
                       <>
-                        <Check className="h-3 w-3" /> Ativo
+                        <Check className="mr-1 h-3 w-3" /> Ativo
                       </>
                     ) : (
                       <>
-                        <ShieldOff className="h-3 w-3" /> Desligado
+                        <ShieldOff className="mr-1 h-3 w-3" /> Desligado
                       </>
                     )}
                   </Badge>
@@ -268,7 +268,7 @@ export default function ThreatIntelPage() {
                     onClick={aplicarDias}
                     disabled={!dias || salvar.isPending}
                   >
-                    <RefreshCw className="h-4 w-4" /> Aplicar
+                    <RefreshCw className="mr-1 h-4 w-4" /> Aplicar
                   </Button>
                 </div>
                 <p className="text-muted-foreground text-xs">

@@ -73,7 +73,7 @@ export const DashboardAlertsCard = memo(
                 {alerts.map((alert) => (
                   <div
                     key={alert.id}
-                    className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm ${severityStyles[alert.severity]}`}
+                    className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm ${severityStyles[alert.severity]}`}
                     onClick={() => navigate(`/alerts/${alert.id}`)}
                     role="button"
                     tabIndex={0}

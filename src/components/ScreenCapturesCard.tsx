@@ -205,7 +205,7 @@ function ScreenCapturesCardBase() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <mark
-                  className={`${severityColor} text-foreground cursor-help rounded border px-1 font-semibold`}
+                  className={`${severityColor} text-foreground cursor-help rounded-sm border px-1 font-semibold`}
                 >
                   {part}
                 </mark>
@@ -345,8 +345,8 @@ function ScreenCapturesCardBase() {
               Capturas de Tela
             </CardTitle>
             <div className="relative max-w-xs flex-1">
+              <Search className="text-muted-foreground absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2" />
               <Input
-                leftIcon={<Search className="h-4 w-4" />}
                 placeholder="Buscar por texto OCR..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -385,7 +385,7 @@ function ScreenCapturesCardBase() {
                   key={capture.id}
                   role="button"
                   tabIndex={0}
-                  className="group border-border/50 bg-muted/30 relative cursor-pointer overflow-hidden rounded-lg border"
+                  className="group border-border/50 bg-muted/30 relative cursor-pointer overflow-hidden rounded-sm border"
                   onClick={() => setSelectedCapture(capture)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -568,12 +568,12 @@ function ScreenCapturesCardBase() {
                   >
                     {ocrLoading === selectedCapture.id ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                         Extraindo...
                       </>
                     ) : (
                       <>
-                        <FileText className="h-4 w-4" />
+                        <FileText className="mr-2 h-4 w-4" />
                         {selectedCapture.extracted_text ? "Reprocessar OCR" : "Extrair Texto (OCR)"}
                       </>
                     )}
@@ -639,11 +639,15 @@ function ScreenCapturesCardBase() {
                           variant="ghost"
                           onClick={() => copyText(selectedCapture.extracted_text!)}
                         >
-                          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                          {copied ? (
+                            <Check className="mr-1 h-4 w-4" />
+                          ) : (
+                            <Copy className="mr-1 h-4 w-4" />
+                          )}
                           Copiar
                         </Button>
                       </div>
-                      <ScrollArea className="bg-muted/30 h-[400px] rounded-lg border p-4">
+                      <ScrollArea className="bg-muted/30 h-[400px] rounded-md border p-4">
                         <pre className="font-mono text-base whitespace-pre-wrap md:text-sm">
                           {highlightSensitiveText(selectedCapture.extracted_text)}
                         </pre>

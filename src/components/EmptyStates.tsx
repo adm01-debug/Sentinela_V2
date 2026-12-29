@@ -273,7 +273,7 @@ export function EmptyState({
               onClick={primaryAction.onClick}
             >
               {primaryAction.icon && (
-                <primaryAction.icon className="h-4 w-4" />
+                <primaryAction.icon className="h-4 w-4 mr-2" />
               )}
               {primaryAction.label}
             </Button>
@@ -285,7 +285,7 @@ export function EmptyState({
               onClick={secondaryAction.onClick}
             >
               {secondaryAction.icon && (
-                <secondaryAction.icon className="h-4 w-4" />
+                <secondaryAction.icon className="h-4 w-4 mr-2" />
               )}
               {secondaryAction.label}
             </Button>

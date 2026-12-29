@@ -114,7 +114,7 @@ export function ViolationsTrendChart({
   };
 
   return (
-    <div className="border-border bg-card rounded-xl border p-6">
+    <div className="border-border bg-card rounded-md border p-6">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold">Tendência de Violações</h3>

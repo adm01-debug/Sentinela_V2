@@ -137,7 +137,7 @@ export function ReportRunsPanel() {
             { rotulo: "Em andamento", valor: stats.pending },
             { rotulo: "Falhas", valor: stats.failed },
           ].map((item) => (
-            <div key={item.rotulo} className="rounded-lg border p-3">
+            <div key={item.rotulo} className="rounded-md border p-3">
               <p className="text-2xl font-semibold tabular-nums">{item.valor}</p>
               <p className="text-muted-foreground text-xs">{item.rotulo}</p>
             </div>
@@ -172,7 +172,7 @@ export function ReportRunsPanel() {
               return (
                 <li
                   key={relatorio.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-3"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-medium">
@@ -277,7 +277,6 @@ export function ReportRunsPanel() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              variant="destructive"
               onClick={() => {
                 if (confirmarExclusao) handleDelete(confirmarExclusao.id);
                 setConfirmarExclusao(null);

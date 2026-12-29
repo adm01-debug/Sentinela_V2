@@ -86,7 +86,7 @@ export function SessionDevicesPanel() {
           <AlertDescription>{loadError ?? "Erro desconhecido"}</AlertDescription>
         </Alert>
       ) : sessions.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-6 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-md border border-dashed p-6 text-center">
           <Laptop className="text-muted-foreground h-6 w-6" aria-hidden="true" />
           <p className="text-sm font-medium">Nenhum dispositivo registrado ainda</p>
           <p className="text-muted-foreground text-sm">
@@ -133,7 +133,7 @@ export function SessionDevicesPanel() {
                             void revokeSession(session.id);
                           }}
                         >
-                          <Trash2 className="h-4 w-4" />
+                          <Trash2 className="mr-1 h-4 w-4" />
                           Encerrar
                         </Button>
                       )}
@@ -146,14 +146,14 @@ export function SessionDevicesPanel() {
 
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="outline" onClick={() => void refresh()} disabled={isRefreshing}>
-              <RefreshCw className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
+              <RefreshCw className={`mr-2 h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
               Atualizar lista
             </Button>
 
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button variant="outline" disabled={others.length === 0 || isRevoking}>
-                  <LogOut className="h-4 w-4" />
+                  <LogOut className="mr-2 h-4 w-4" />
                   Encerrar os outros ({others.length})
                 </Button>
               </AlertDialogTrigger>
@@ -167,10 +167,7 @@ export function SessionDevicesPanel() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction
-                    variant="destructive"
-                    onClick={() => void revokeAllOtherSessions()}
-                  >
+                  <AlertDialogAction onClick={() => void revokeAllOtherSessions()}>
                     Encerrar
                   </AlertDialogAction>
                 </AlertDialogFooter>

@@ -167,7 +167,7 @@ export function GeoBlockingManager() {
           </div>
 
           {/* Mode Info */}
-          <div className="flex items-center gap-2 p-3 rounded-lg bg-primary/5 border border-primary/20">
+          <div className="flex items-center gap-2 p-3 rounded-md bg-primary/5 border border-primary/20">
             <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" />
             <div className="text-sm">
               <span className="font-medium text-foreground">Modo Whitelist Ativo:</span>
@@ -184,7 +184,7 @@ export function GeoBlockingManager() {
               { id: 'block-proxy', label: 'Bloquear Proxy', key: 'block_proxy' as const },
               { id: 'block-tor', label: 'Bloquear Tor', key: 'block_tor' as const },
             ].map((opt) => (
-              <div key={opt.id} className="flex items-center justify-between p-3 rounded-lg border">
+              <div key={opt.id} className="flex items-center justify-between p-3 rounded-md border">
                 <Label htmlFor={opt.id} className="flex items-center gap-2 cursor-pointer">
                   <AlertTriangle className="h-4 w-4 text-warning" aria-hidden="true" />
                   {opt.label}
@@ -201,7 +201,7 @@ export function GeoBlockingManager() {
           </div>
 
           {/* Log Option */}
-          <div className="flex items-center justify-between p-3 rounded-lg border">
+          <div className="flex items-center justify-between p-3 rounded-md border">
             <Label htmlFor="log-blocked" className="flex items-center gap-2 cursor-pointer">
               <MapPin className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
               <span>
@@ -256,7 +256,7 @@ export function GeoBlockingManager() {
                         ? 'Todos os países já estão na whitelist'
                         : 'Selecione um país para adicionar...')}
                   </span>
-                  <ChevronsUpDown className=" h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
+                  <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
@@ -276,7 +276,7 @@ export function GeoBlockingManager() {
                         >
                           <Check
                             className={cn(
-                              'h-4 w-4',
+                              'mr-2 h-4 w-4',
                               selectedCountry === country.code ? 'opacity-100' : 'opacity-0',
                             )}
                             aria-hidden="true"
@@ -311,7 +311,11 @@ export function GeoBlockingManager() {
 
           {/* Search na whitelist (estado independente) */}
           <div className="relative">
-            <Input leftIcon={<Search className="h-4 w-4" />}
+            <Search
+              className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <Input
               type="search"
               placeholder="Buscar na whitelist..."
               value={whitelistSearch}
@@ -338,7 +342,7 @@ export function GeoBlockingManager() {
                 {filteredWhitelist.map((block) => (
                   <div
                     key={block.id}
-                    className="flex items-center justify-between p-3 rounded-lg border bg-card hover:bg-muted/50 transition-colors"
+                    className="flex items-center justify-between p-3 rounded-md border bg-card hover:bg-muted/50 transition-colors"
                   >
                     <div className="flex items-center gap-3">
                       <span className="text-2xl" aria-hidden="true">
@@ -364,12 +368,12 @@ export function GeoBlockingManager() {
                       <Badge variant={block.is_active ? 'default' : 'secondary'}>
                         {block.is_active ? (
                           <>
-                            <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                            <CheckCircle2 className="h-3 w-3 mr-1" aria-hidden="true" />
                             Ativo
                           </>
                         ) : (
                           <>
-                            <XCircle className="h-3 w-3" aria-hidden="true" />
+                            <XCircle className="h-3 w-3 mr-1" aria-hidden="true" />
                             Inativo
                           </>
                         )}
@@ -456,10 +460,10 @@ export function GeoBlockingManager() {
             <AlertDialogAction
               onClick={handleConfirmDelete}
               disabled={isRemoving}
-              variant="destructive"
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               {isRemoving && (
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />
               )}
               Remover
             </AlertDialogAction>

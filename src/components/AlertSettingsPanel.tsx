@@ -38,7 +38,7 @@ export function AlertSettingsPanel() {
   return (
     <div className="space-y-6">
       {/* Enable/Disable */}
-      <div className="flex items-center justify-between p-4 rounded-lg border border-border bg-card">
+      <div className="flex items-center justify-between p-4 rounded-md border border-border bg-card">
         <div className="flex items-center gap-3">
           <Bell className="h-5 w-5 text-primary" />
           <div>
@@ -55,7 +55,7 @@ export function AlertSettingsPanel() {
       </div>
 
       {/* Severity Filters */}
-      <div className="p-4 rounded-lg border border-border bg-card space-y-4">
+      <div className="p-4 rounded-md border border-border bg-card space-y-4">
         <h3 className="font-medium">Notificar por Severidade</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="flex items-center gap-2">
@@ -102,7 +102,7 @@ export function AlertSettingsPanel() {
       </div>
 
       {/* Email Recipients */}
-      <div className="p-4 rounded-lg border border-border bg-card space-y-4">
+      <div className="p-4 rounded-md border border-border bg-card space-y-4">
         <h3 className="font-medium flex items-center gap-2">
           <Mail className="h-4 w-4" />
           Destinatários
@@ -129,7 +129,7 @@ export function AlertSettingsPanel() {
                 {email}
                 <button
                   onClick={() => removeEmail(email)}
-                  className="hover:bg-destructive/20 rounded p-0.5 transition-colors"
+                  className="hover:bg-destructive/20 rounded-sm p-0.5 transition-colors"
                 >
                   <X className="h-3 w-3" />
                 </button>

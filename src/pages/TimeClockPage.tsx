@@ -92,7 +92,7 @@ function TimeClockSkeleton() {
         <CardContent>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="flex items-center gap-3 rounded-lg border p-3">
+              <div key={i} className="flex items-center gap-3 rounded-md border p-3">
                 <Skeleton className="h-10 w-10 rounded-full" />
                 <div className="flex-1">
                   <Skeleton className="h-4 w-28" />
@@ -327,8 +327,11 @@ function TimeClockPage() {
 
       {/* Search */}
       <div className="relative max-w-md">
+        <Search
+          className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
+          aria-hidden="true"
+        />
         <Input
-          leftIcon={<Search className="h-4 w-4" />}
           placeholder="Buscar funcionário..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -384,7 +387,7 @@ function TimeClockPage() {
                 return (
                   <div
                     key={emp.id}
-                    className="bg-card hover:bg-muted/50 flex items-center gap-3 rounded-lg border p-3 transition-colors"
+                    className="bg-card hover:bg-muted/50 flex items-center gap-3 rounded-md border p-3 transition-colors"
                   >
                     <div className="relative">
                       <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold">
@@ -417,7 +420,7 @@ function TimeClockPage() {
                       </p>
                       {emp.isClockedIn && emp.clockInAt && (
                         <p className="text-success mt-0.5 text-xs">
-                          <Clock className="inline h-3 w-3" aria-hidden="true" />
+                          <Clock className="mr-1 inline h-3 w-3" aria-hidden="true" />
                           Desde {format(new Date(emp.clockInAt), "HH:mm", { locale: ptBR })}
                         </p>
                       )}

@@ -42,7 +42,7 @@ export default function ActivityDetailPage() {
         title="Detalhes da Atividade"
         actions={
           <Button variant="ghost" onClick={() => navigate(-1)}>
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="mr-2 h-4 w-4" />
             Voltar
           </Button>
         }

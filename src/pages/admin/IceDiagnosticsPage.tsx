@@ -135,11 +135,11 @@ export default function IceDiagnosticsPage() {
         actions={
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={() => void loadConfig()} disabled={loadingCfg}>
-              <RefreshCw className={` size-4 ${loadingCfg ?'animate-spin' :''}`} />
+              <RefreshCw className={`mr-2 size-4 ${loadingCfg ? 'animate-spin' : ''}`} />
               Recarregar
             </Button>
             <Button size="sm" onClick={() => void runProbes()} disabled={running || !config}>
-              {running ? <Loader2 className=" size-4 animate-spin" /> : null}
+              {running ? <Loader2 className="mr-2 size-4 animate-spin" /> : null}
               {running ? 'Testando…' : 'Executar teste'}
             </Button>
           </div>
@@ -163,7 +163,7 @@ export default function IceDiagnosticsPage() {
               </li>
               <li>
                 Copie a lista de servidores no formato JSON, ex:
-                <pre className="mt-1 overflow-x-auto rounded bg-muted p-2 text-xs">{`[
+                <pre className="mt-1 overflow-x-auto rounded-sm bg-muted p-2 text-xs">{`[
   { "urls": "turn:global.turn.example:3478", "username": "user", "credential": "pass" },
   { "urls": "turns:global.turn.example:5349?transport=tcp", "username": "user", "credential": "pass" }
 ]`}</pre>
@@ -221,7 +221,7 @@ export default function IceDiagnosticsPage() {
             return (
               <div
                 key={key}
-                className="flex flex-wrap items-center justify-between gap-2 rounded border border-border/60 p-3 text-sm"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-sm border border-border/60 p-3 text-sm"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 font-medium">

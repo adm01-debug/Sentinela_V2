@@ -1,3 +1,4 @@
+import { type ReactNode } from "react";
 import { X } from "lucide-react";
 import {
   Select,
@@ -11,6 +12,8 @@ import { Button } from "@/components/ui/button";
 interface Props {
   filters: { severity?: string; acknowledged?: boolean };
   onChange: (f: { severity?: string; acknowledged?: boolean }) => void;
+  /** Slot para o botao de graficos ficar na mesma linha dos filtros. */
+  graficos?: ReactNode;
 }
 
 const severities = [
@@ -27,8 +30,8 @@ const acknowledgement = [
   { value: "true", label: "Reconhecidos" },
 ];
 
-export const AlertFilters = ({ filters, onChange }: Props) => (
-  <div className="flex gap-4">
+export const AlertFilters = ({ filters, onChange, graficos }: Props) => (
+  <div className="flex flex-wrap items-center gap-2">
     <Select
       value={filters.severity || "all"}
       onValueChange={(value) =>
@@ -79,5 +82,7 @@ export const AlertFilters = ({ filters, onChange }: Props) => (
         <X className="h-4 w-4" />
       </Button>
     )}
+
+    {graficos}
   </div>
 );

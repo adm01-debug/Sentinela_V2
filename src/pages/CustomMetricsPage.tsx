@@ -159,7 +159,7 @@ export default function CustomMetricsPage() {
               variant="outline"
               onClick={() => setDefinicoes((prev) => [...prev, novoMetric()])}
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="mr-2 h-4 w-4" />
               Adicionar indicador
             </Button>
           </div>
@@ -168,7 +168,7 @@ export default function CustomMetricsPage() {
             {definicoes.map((definicao) => (
               <div
                 key={definicao.id}
-                className="grid gap-3 rounded-lg border p-3 md:grid-cols-[1.4fr_1.4fr_1fr_1fr_auto]"
+                className="grid gap-3 rounded-md border p-3 md:grid-cols-[1.4fr_1.4fr_1fr_1fr_auto]"
               >
                 <div className="space-y-1">
                   <Label htmlFor={`nome-${definicao.id}`}>Nome do indicador</Label>

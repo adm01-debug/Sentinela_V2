@@ -22,7 +22,7 @@ export interface ChartWrapperProps {
 
 function ChartWrapperComponent({ title, subtitle, children, chartType, onChartTypeChange, availableChartTypes, controls, legend, onLegendToggle, loading = false, error, onRetry, className }: ChartWrapperProps) {
   return (
-    <div className={cn('bg-card border rounded-xl p-4 sm:p-6', className)}>
+    <div className={cn('bg-card border rounded-md p-4 sm:p-6', className)}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
         <div>
           <h3 className="text-sm font-semibold">{title}</h3>

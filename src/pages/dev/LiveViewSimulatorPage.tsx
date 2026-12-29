@@ -212,7 +212,7 @@ export default function LiveViewSimulatorPage() {
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs md:grid-cols-3">
                 {Object.entries(byCat).map(([cat, v]) => (
-                  <div key={cat} className="flex items-center justify-between rounded border border-border/60 px-2 py-1">
+                  <div key={cat} className="flex items-center justify-between rounded-sm border border-border/60 px-2 py-1">
                     <span className="font-mono">{cat}</span>
                     <Badge variant={v.pass === v.total ? 'default' : 'destructive'}>
                       {v.pass}/{v.total}
@@ -221,7 +221,7 @@ export default function LiveViewSimulatorPage() {
                 ))}
               </div>
               {failures.length > 0 && (
-                <div className="rounded border border-destructive/40 bg-destructive/5 p-3 text-xs">
+                <div className="rounded-sm border border-destructive/40 bg-destructive/5 p-3 text-xs">
                   <p className="mb-2 font-semibold">Falhas ({failures.length}):</p>
                   <ul className="space-y-1 font-mono">
                     {failures.map((f) => (

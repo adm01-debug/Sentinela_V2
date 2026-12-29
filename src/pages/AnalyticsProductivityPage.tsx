@@ -127,7 +127,7 @@ export default function AnalyticsProductivityPage() {
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
-          <div className="bg-card flex flex-wrap items-center gap-2 rounded-lg border p-3">
+          <div className="bg-card flex flex-wrap items-center gap-2 rounded-md border p-3">
             <span className="text-muted-foreground text-xs font-medium">Períodos rápidos:</span>
             {QUICK_PRESETS.map((p) => (
               <Button
@@ -207,7 +207,7 @@ export default function AnalyticsProductivityPage() {
               }}
               disabled={isLoadingUsage}
             >
-              <FileDown className="h-4 w-4" /> Exportar PDF
+              <FileDown className="mr-2 h-4 w-4" /> Exportar PDF
             </Button>
           </div>
 
@@ -262,7 +262,7 @@ export default function AnalyticsProductivityPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 {byDepartment.map((dept, i) => (
-                  <div key={i} className="flex items-center justify-between rounded-lg border p-4">
+                  <div key={i} className="flex items-center justify-between rounded-md border p-4">
                     <div>
                       <p className="font-medium">{dept.name || dept.label}</p>
                       <p className="text-muted-foreground text-sm">
@@ -287,7 +287,7 @@ export default function AnalyticsProductivityPage() {
             </CardHeader>
             <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {metrics.map((m, i) => (
-                <div key={i} className="rounded-lg border p-4 text-center">
+                <div key={i} className="rounded-md border p-4 text-center">
                   <p className="text-2xl font-semibold tabular-nums">{m.value}</p>
                   <p className="text-muted-foreground">{m.label}</p>
                 </div>

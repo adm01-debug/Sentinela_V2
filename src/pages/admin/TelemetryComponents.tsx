@@ -88,7 +88,7 @@ export function TopOffendersCard({ offenders, formatDuration }: TopOffendersCard
       <CardContent>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {offenders.map((o) => (
-            <div key={o.name} className="border-border/50 bg-muted/30 rounded-lg border p-3">
+            <div key={o.name} className="border-border/50 bg-muted/30 rounded-md border p-3">
               <p className="truncate font-mono text-sm font-medium" title={o.name}>
                 {o.name}
               </p>

@@ -196,7 +196,7 @@ export function SecurityPostureCard() {
                 {(dlp?.bySeverity ?? []).map(({ severity, count }) => (
                   <div
                     key={severity}
-                    className={`rounded-lg border p-2 text-center ${LEVEL_STYLE[severity]}`}
+                    className={`rounded-md border p-2 text-center ${LEVEL_STYLE[severity]}`}
                   >
                     <div className="text-lg leading-none font-bold">{count}</div>
                     <div className="mt-1 text-xs uppercase">{LEVEL_LABEL[severity]}</div>
@@ -224,15 +224,15 @@ export function SecurityPostureCard() {
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="rounded-lg border p-2">
+                    <div className="rounded-md border p-2">
                       <div className="text-lg leading-none font-bold">{dlp.blocked}</div>
                       <div className="text-muted-foreground mt-1 text-xs">Bloqueios</div>
                     </div>
-                    <div className="rounded-lg border p-2">
+                    <div className="rounded-md border p-2">
                       <div className="text-lg leading-none font-bold">{dlp.redacted}</div>
                       <div className="text-muted-foreground mt-1 text-xs">Redações</div>
                     </div>
-                    <div className="rounded-lg border p-2">
+                    <div className="rounded-md border p-2">
                       <div className="text-lg leading-none font-bold">{dlp.alertOnly}</div>
                       <div className="text-muted-foreground mt-1 text-xs">Só alerta</div>
                     </div>

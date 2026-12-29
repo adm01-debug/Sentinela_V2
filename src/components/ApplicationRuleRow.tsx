@@ -60,7 +60,7 @@ export function ApplicationRuleRow({ rule, onStatusChange, onDelete, onEdit }: A
   };
 
   return (
-    <div className="flex items-center justify-between gap-4 rounded-lg border border-border bg-card p-4">
+    <div className="flex items-center justify-between gap-4 rounded-md border border-border bg-card p-4">
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent text-lg">
           {appIcons[rule.name] || '📦'}
@@ -124,7 +124,7 @@ export function ApplicationRuleRow({ rule, onStatusChange, onDelete, onEdit }: A
                 <AlertDialogAction 
                   onClick={handleDelete}
                   disabled={deleting}
-                  variant="destructive"
+                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 >
                   {deleting ? 'Excluindo...' : 'Excluir'}
                 </AlertDialogAction>

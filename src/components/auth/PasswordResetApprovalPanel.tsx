@@ -168,7 +168,7 @@ export function PasswordResetApprovalPanel() {
                   </div>
                   
                   {request.reviewer_notes && (
-                    <div className="mt-2 p-2 rounded bg-muted text-sm">
+                    <div className="mt-2 p-2 rounded-sm bg-muted text-sm">
                       <span className="font-medium">Notas: </span>
                       {request.reviewer_notes}
                     </div>
@@ -244,7 +244,7 @@ export function PasswordResetApprovalPanel() {
               </div>
             </div>
             <Button variant="outline" size="sm" onClick={() => refetch()}>
-              <RefreshCw className="h-4 w-4" />
+              <RefreshCw className="h-4 w-4 mr-2" />
               Atualizar
             </Button>
           </div>
@@ -281,7 +281,8 @@ export function PasswordResetApprovalPanel() {
         <CardContent className="pt-4">
           <div className="mb-4">
             <div className="relative">
-              <Input leftIcon={<Search className="h-4 w-4" />}
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
                 placeholder="Buscar por email ou nome..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -374,7 +375,7 @@ export function PasswordResetApprovalPanel() {
               onClick={handleAction}
               disabled={isApproving || isRejecting}
             >
-              {(isApproving || isRejecting) && <Loader2 className="h-4 w-4 animate-spin" />}
+              {(isApproving || isRejecting) && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
               {actionType === 'approve' ? 'Aprovar e Enviar Email' : 'Rejeitar'}
             </Button>
           </DialogFooter>
@@ -394,9 +395,9 @@ export function PasswordResetApprovalPanel() {
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => deleteTarget && handleDelete(deleteTarget)}
-              variant="destructive"
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {isDeleting && <Loader2 className="h-4 w-4 animate-spin" />}
+              {isDeleting && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -83,7 +83,7 @@ export const ActivityTimeline = ({
 
   if (lista.length === 0) {
     return (
-      <div className="bg-card flex flex-col items-center gap-2 rounded-lg border p-8 text-center">
+      <div className="bg-card flex flex-col items-center gap-2 rounded-md border p-8 text-center">
         <Activity className="text-muted-foreground h-8 w-8" aria-hidden="true" />
         <p className="text-sm font-medium">Nenhuma atividade registrada</p>
         <p className="text-muted-foreground text-xs">
@@ -96,7 +96,7 @@ export const ActivityTimeline = ({
   return (
     <div className="space-y-2">
       {lista.map((e) => (
-        <div key={e.id} className="bg-card flex items-center gap-4 rounded-lg border p-4">
+        <div key={e.id} className="bg-card flex items-center gap-4 rounded-md border p-4">
           <time dateTime={e.created_at} className="text-muted-foreground w-32 shrink-0 text-sm">
             {format(new Date(e.created_at), "dd/MM/yyyy HH:mm")}
           </time>

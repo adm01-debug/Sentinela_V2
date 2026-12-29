@@ -1,4 +1,4 @@
-import { Edit, Trash2, Mail, Phone } from "lucide-react";
+import { Edit, Trash2, Mail, Phone, MoreHorizontal, ShieldOff } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { EmployeeEditDialog } from "./EmployeeEditDialog";
@@ -6,6 +6,12 @@ import { EmployeeWithDetails } from "@/hooks/useEmployees";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -21,9 +27,11 @@ import { label, EMPLOYEE_STATUS } from "@/constants/labels";
 
 interface Props {
   employee: EmployeeWithDetails;
+  /** Abre a confirmacao de exclusao dos dados pessoais (LGPD). */
+  onDeleteData?: () => void;
 }
 
-export const EmployeeHeader = ({ employee }: Props) => {
+export const EmployeeHeader = ({ employee, onDeleteData }: Props) => {
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const deleteEmployee = useDeleteEmployee();
@@ -56,23 +64,21 @@ export const EmployeeHeader = ({ employee }: Props) => {
   const departmentLabel = employee.department ?? "-";
 
   return (
-    <div className="bg-card flex items-start justify-between rounded-lg p-6">
-      <div className="flex gap-4">
-        <Avatar className="h-16 w-16">
+    <div className="bg-card flex items-start justify-between rounded-lg p-4">
+      <div className="flex items-center gap-3">
+        <Avatar className="h-12 w-12">
           <AvatarImage src={avatarSrc} alt={displayName} />
           <AvatarFallback>{getInitials(displayName)}</AvatarFallback>
         </Avatar>
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold">{displayName}</h1>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-medium">{roleLabel}</span>
+            <span className="text-muted-foreground text-sm">{departmentLabel}</span>
             <Badge variant={employee.status === "active" ? "default" : "secondary"}>
               {label(EMPLOYEE_STATUS, employee.status)}
             </Badge>
           </div>
-          <p className="text-muted-foreground">
-            {roleLabel} - {departmentLabel}
-          </p>
-          <div className="mt-2 flex gap-4 text-sm">
+          <div className="text-muted-foreground mt-1 flex flex-wrap gap-4 text-sm">
             <span className="flex items-center gap-1">
               <Mail className="h-4 w-4" /> {employee.email}
             </span>
@@ -84,17 +90,34 @@ export const EmployeeHeader = ({ employee }: Props) => {
           </div>
         </div>
       </div>
-      <div className="flex gap-2">
-        <Button variant="outline" onClick={() => setIsEditOpen(true)}>
+      <div className="flex shrink-0 gap-2">
+        <Button onClick={() => setIsEditOpen(true)}>
           <Edit className="h-4 w-4" /> Editar
         </Button>
-        <Button
-          variant="destructive"
-          onClick={() => setIsDeleteOpen(true)}
-          disabled={deleteEmployee.isPending}
-        >
-          <Trash2 className="h-4 w-4" />
-        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="icon" aria-label="Mais ações" title="Mais ações">
+              <MoreHorizontal className="h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem
+              className="text-destructive focus:text-destructive"
+              disabled={deleteEmployee.isPending}
+              onSelect={() => setIsDeleteOpen(true)}
+            >
+              <Trash2 className="h-4 w-4" /> Excluir funcionário
+            </DropdownMenuItem>
+            {onDeleteData && (
+              <DropdownMenuItem
+                className="text-destructive focus:text-destructive"
+                onSelect={onDeleteData}
+              >
+                <ShieldOff className="h-4 w-4" /> Excluir dados (LGPD)
+              </DropdownMenuItem>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       <EmployeeEditDialog
@@ -116,7 +139,7 @@ export const EmployeeHeader = ({ employee }: Props) => {
             <AlertDialogCancel disabled={deleteEmployee.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               disabled={deleteEmployee.isPending}
-              variant="destructive"
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={() => void handleDelete()}
             >
               {deleteEmployee.isPending ? "Excluindo..." : "Excluir"}

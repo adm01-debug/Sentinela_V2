@@ -228,7 +228,7 @@ export const LiveViewCard = memo(function LiveViewCard() {
                   <img
                     src={latestScreenshot.url}
                     alt="Live screenshot"
-                    className="h-auto w-full cursor-pointer rounded-lg border"
+                    className="h-auto w-full cursor-pointer rounded-md border"
                   />
                 </div>
                 <Button
@@ -243,7 +243,7 @@ export const LiveViewCard = memo(function LiveViewCard() {
                   variant={timeSinceUpdate && timeSinceUpdate < 30 ? "default" : "secondary"}
                   className="absolute top-2 left-2"
                 >
-                  <Clock className="h-3 w-3" />
+                  <Clock className="mr-1 h-3 w-3" />
                   {timeSinceUpdate !== null
                     ? timeSinceUpdate < 60
                       ? `${timeSinceUpdate}s atrás`

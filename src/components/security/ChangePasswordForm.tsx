@@ -216,12 +216,12 @@ export function ChangePasswordForm() {
         <Button type="submit" disabled={submitting}>
           {submitting ? (
             <>
-              <Loader2 className=" h-4 w-4 animate-spin" aria-hidden="true" />
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
               Atualizando...
             </>
           ) : (
             <>
-              <Key className=" h-4 w-4" aria-hidden="true" />
+              <Key className="mr-2 h-4 w-4" aria-hidden="true" />
               Alterar senha
             </>
           )}
@@ -235,12 +235,12 @@ export function ChangePasswordForm() {
         >
           {showPasswords ? (
             <>
-              <EyeOff className=" h-4 w-4" aria-hidden="true" />
+              <EyeOff className="mr-2 h-4 w-4" aria-hidden="true" />
               Ocultar senhas
             </>
           ) : (
             <>
-              <Eye className=" h-4 w-4" aria-hidden="true" />
+              <Eye className="mr-2 h-4 w-4" aria-hidden="true" />
               Mostrar senhas
             </>
           )}

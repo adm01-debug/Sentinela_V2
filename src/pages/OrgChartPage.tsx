@@ -40,7 +40,7 @@ function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) {
     <button
       type="button"
       onClick={onClick}
-      className={`bg-card focus-visible:ring-primary inline-flex flex-col items-center gap-1 rounded-lg border px-4 py-2 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:outline-none ${
+      className={`bg-card focus-visible:ring-primary inline-flex flex-col items-center gap-1 rounded-md border px-4 py-2 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:outline-none ${
         matches ? "ring-primary ring-2" : ""
       }`}
       aria-label={`${node.type} ${node.name}`}
@@ -251,8 +251,8 @@ export default function OrgChartPage() {
         </div>
         <div className="flex items-center gap-2">
           <div className="relative">
+            <Search className="text-muted-foreground absolute top-1/2 left-2 h-4 w-4 -translate-y-1/2" />
             <Input
-              leftIcon={<Search className="h-4 w-4" />}
               aria-label="Buscar no organograma"
               className="w-64 pl-8"
               placeholder="Buscar..."

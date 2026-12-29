@@ -194,8 +194,8 @@ export default function ApiKeysPage() {
 
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full max-w-md">
+              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
-                leftIcon={<Search className="h-4 w-4" />}
                 placeholder="Buscar por nome ou funcionário..."
                 className="pl-9"
                 value={search}
@@ -321,7 +321,7 @@ export default function ApiKeysPage() {
                 </DialogDescription>
               </DialogHeader>
               <div className="flex items-center gap-2">
-                <code className="bg-muted flex-1 rounded border p-2 text-sm break-all">
+                <code className="bg-muted flex-1 rounded-sm border p-2 text-sm break-all">
                   {newKey ?? ""}
                 </code>
                 <Button
@@ -455,8 +455,10 @@ export default function ApiKeysPage() {
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
                 <AlertDialogAction
-                  variant={confirmAction === "delete" ? "destructive" : "default"}
                   onClick={runConfirmAction}
+                  className={
+                    confirmAction === "delete" ? "bg-destructive text-destructive-foreground" : ""
+                  }
                 >
                   Confirmar
                 </AlertDialogAction>

@@ -183,7 +183,7 @@ export default function RetentionPoliciesPage() {
         <CardContent>
           {isLoading ? (
             <div className="text-muted-foreground flex items-center justify-center py-10">
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               Carregando politicas...
             </div>
           ) : isError ? (
@@ -256,12 +256,12 @@ export default function RetentionPoliciesPage() {
                             >
                               {own ? (
                                 <>
-                                  <Pencil className="h-3.5 w-3.5" />
+                                  <Pencil className="mr-1 h-3.5 w-3.5" />
                                   Editar
                                 </>
                               ) : (
                                 <>
-                                  <Plus className="h-3.5 w-3.5" />
+                                  <Plus className="mr-1 h-3.5 w-3.5" />
                                   Definir
                                 </>
                               )}
@@ -313,7 +313,7 @@ export default function RetentionPoliciesPage() {
                   }
                 />
               </div>
-              <div className="flex items-center justify-between rounded-lg border p-3">
+              <div className="flex items-center justify-between rounded-md border p-3">
                 <div>
                   <div className="text-sm font-medium">Política ativa</div>
                   <div className="text-muted-foreground text-xs">
@@ -341,7 +341,7 @@ export default function RetentionPoliciesPage() {
                 edit.retentionDays > 3650
               }
             >
-              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Salvar
             </Button>
           </DialogFooter>
@@ -361,7 +361,6 @@ export default function RetentionPoliciesPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              variant="destructive"
               disabled={isDeleting}
               onClick={() => {
                 if (deleting) void deletePolicy(deleting.id);

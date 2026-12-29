@@ -90,7 +90,7 @@ const PasskeyItem = React.memo(function PasskeyItem({ credential, onDelete, onRe
 
   return (
     <>
-      <li className="flex items-start gap-4 p-4 border rounded-lg">
+      <li className="flex items-start gap-4 p-4 border rounded-md">
         <div className="p-2 rounded-full bg-primary/10 text-primary" aria-hidden="true">
           <DeviceIcon type={credentialType} />
         </div>
@@ -143,7 +143,7 @@ const PasskeyItem = React.memo(function PasskeyItem({ credential, onDelete, onRe
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                <AlertDialogAction variant="destructive" onClick={() => onDelete(credential.id)}>
+                <AlertDialogAction onClick={() => onDelete(credential.id)} className="bg-destructive text-destructive-foreground">
                   Remover
                 </AlertDialogAction>
               </AlertDialogFooter>
@@ -219,7 +219,7 @@ export const WebAuthnSettings = React.memo(function WebAuthnSettings() {
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Status Card */}
-        <div className="flex items-center justify-between p-4 border rounded-lg">
+        <div className="flex items-center justify-between p-4 border rounded-md">
           <div className="flex items-center gap-4">
             {isSupported ? (
               hasPasskeys ? (
@@ -290,7 +290,7 @@ export const WebAuthnSettings = React.memo(function WebAuthnSettings() {
             </ul>
           </ScrollArea>
         ) : isSupported ? (
-          <div className="text-center py-8 border rounded-lg border-dashed">
+          <div className="text-center py-8 border rounded-md border-dashed">
             <Fingerprint className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
             <p className="text-muted-foreground mb-4">
               Nenhuma passkey registrada ainda
@@ -308,12 +308,12 @@ export const WebAuthnSettings = React.memo(function WebAuthnSettings() {
             >
               {isRegistering ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                   Registrando...
                 </>
               ) : (
                 <>
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-4 w-4 mr-2" />
                   Adicionar Passkey
                 </>
               )}
@@ -354,12 +354,12 @@ export const WebAuthnSettings = React.memo(function WebAuthnSettings() {
                   <Button onClick={handleRegister} disabled={isRegistering}>
                     {isRegistering ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                         Aguardando...
                       </>
                     ) : (
                       <>
-                        <Fingerprint className="h-4 w-4" />
+                        <Fingerprint className="h-4 w-4 mr-2" />
                         Registrar
                       </>
                     )}

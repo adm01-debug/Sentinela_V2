@@ -119,7 +119,7 @@ function UnifiedMFAPanelBase() {
           ) : (
             <>
               {/* Status summary */}
-              <div className="flex items-center justify-between gap-3 flex-wrap p-4 border rounded-lg">
+              <div className="flex items-center justify-between gap-3 flex-wrap p-4 border rounded-md">
                 <div className="flex items-center gap-3">
                   {isEnrolled ? (
                     <ShieldCheck className="h-10 w-10 text-success" aria-hidden="true" />
@@ -159,7 +159,7 @@ function UnifiedMFAPanelBase() {
                       return (
                         <li
                           key={factor.id}
-                          className="flex items-center justify-between gap-3 p-3 border rounded-lg"
+                          className="flex items-center justify-between gap-3 p-3 border rounded-md"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <FactorIcon type={factor.factor_type} />
@@ -198,7 +198,7 @@ function UnifiedMFAPanelBase() {
                 className="w-full"
                 aria-label="Adicionar novo fator MFA"
               >
-                <Plus className="h-4 w-4" aria-hidden="true" />
+                <Plus className="h-4 w-4 mr-2" aria-hidden="true" />
                 Adicionar novo fator
               </Button>
             </>
@@ -227,7 +227,7 @@ function UnifiedMFAPanelBase() {
                 void confirmRemove();
               }}
               disabled={removing}
-              variant="destructive"
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               {removing ? 'Removendo…' : 'Remover'}
             </AlertDialogAction>

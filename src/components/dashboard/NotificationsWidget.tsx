@@ -70,7 +70,7 @@ export function NotificationsWidget({
             {notifications.map((n) => (
               <div
                 key={n.id}
-                className={`rounded-lg border p-3 ${typeColors[n.type]} ${!n.read ? "ring-primary/20 ring-2" : "opacity-75"}`}
+                className={`rounded-md border p-3 ${typeColors[n.type]} ${!n.read ? "ring-primary/20 ring-2" : "opacity-75"}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1">
@@ -102,7 +102,7 @@ export function NotificationsWidget({
                   <span className="text-xs opacity-60">{formatTime(n.timestamp)}</span>
                   {n.link && (
                     <Button variant="link" size="sm" className="h-auto p-0 text-xs">
-                      <ExternalLink className="h-3 w-3" />
+                      <ExternalLink className="mr-1 h-3 w-3" />
                       Ver
                     </Button>
                   )}

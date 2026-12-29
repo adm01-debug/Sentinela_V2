@@ -299,8 +299,8 @@ export default function FontesSincronizacaoPage() {
                 Clientes, fornecedores e transportadoras espelhados do Singu.
               </CardDescription>
               <div className="relative mt-2 max-w-sm">
+                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
                 <Input
-                  leftIcon={<Search className="h-4 w-4" />}
                   placeholder="Buscar por razão social"
                   className="pl-8"
                   value={buscaEmpresa}
@@ -388,8 +388,8 @@ export default function FontesSincronizacaoPage() {
                 mascarado.
               </CardDescription>
               <div className="relative mt-2 max-w-sm">
+                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
                 <Input
-                  leftIcon={<Search className="h-4 w-4" />}
                   placeholder="Buscar por nome ou cargo"
                   className="pl-8"
                   value={buscaColaborador}
@@ -454,8 +454,8 @@ export default function FontesSincronizacaoPage() {
                 Produtos e técnicas de personalização espelhados do Promo Gifts.
               </CardDescription>
               <div className="relative mt-2 max-w-sm">
+                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
                 <Input
-                  leftIcon={<Search className="h-4 w-4" />}
                   placeholder="Buscar por nome ou SKU"
                   className="pl-8"
                   value={buscaProduto}
