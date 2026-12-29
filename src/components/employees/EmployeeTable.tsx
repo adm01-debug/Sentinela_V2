@@ -255,8 +255,8 @@ function EmployeeTableComponent({
                 <TooltipTrigger asChild>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
+                    className=" "
                     onClick={(e) => {
                       e.stopPropagation();
                       onAssignDevice(employee);
@@ -274,8 +274,8 @@ function EmployeeTableComponent({
                 <TooltipTrigger asChild>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
+                    className=" "
                     onClick={(e) => {
                       e.stopPropagation();
                       onEdit(employee);
@@ -293,8 +293,8 @@ function EmployeeTableComponent({
                 <TooltipTrigger asChild>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
+                    className=" "
                     onClick={(e) => {
                       e.stopPropagation();
                       onDelete(employee);

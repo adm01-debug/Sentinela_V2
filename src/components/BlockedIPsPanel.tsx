@@ -258,8 +258,7 @@ export const BlockedIPsPanel = memo(() => {
           </div>
           <div className="flex items-center gap-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-              <Input
+              <Input leftIcon={<Search className="h-4 w-4" />}
                 type="search"
                 placeholder="Buscar IP, motivo ou endpoint..."
                 value={search}

@@ -95,8 +95,9 @@ export default function UsersPage() {
         actions={
           <div className="flex gap-2">
             <Button
+              size="sm"
               variant="outline"
-              className="h-9 gap-2"
+              className="gap-2"
               onClick={() => exportarUsuarios(filtered)}
               disabled={filtered.length === 0}
             >
@@ -104,7 +105,7 @@ export default function UsersPage() {
               Exportar
             </Button>
             <Link to={ROUTES.ADMIN_USER_INVITE}>
-              <Button className="h-9 gap-2">
+              <Button size="sm" className="gap-2">
                 <Plus className="h-4 w-4" />
                 Convidar
               </Button>
@@ -114,8 +115,8 @@ export default function UsersPage() {
       />
 
       <div className="relative max-w-md">
-        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
         <Input
+          leftIcon={<Search className="h-4 w-4" />}
           placeholder="Buscar usuários..."
           className="pl-9"
           value={search}

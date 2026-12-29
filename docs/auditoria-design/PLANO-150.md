@@ -114,7 +114,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E053 — Igualar as folgas internas dos cartões com e sem título (A/M)
 - [x] E054 — Ficar com 3 alturas de botão (32, 36 e 40 px) e tirar as escritas à mão (A/M)
 - [x] E055 — Ficar com 2 alturas de campo (36 e 40 px) e dar foco visível aos botões de dentro (A/M)
-- [ ] E056 — Usar um só campo de busca e trazer de volta a lupa e os ícones escondidos (A/M)
+- [x] E056 — Usar um só campo de busca e trazer de volta a lupa e os ícones escondidos (A/M)
 - [ ] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
 - [x] E058 — Mostrar todos os avisos rápidos no mesmo lugar e no tema escolhido (A/M)
 - [ ] E059 — Tirar o roxo ao passar o mouse em botões, menus e linhas de lista (M/P)
@@ -1018,7 +1018,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Lupas soltas: `rg -nU -g '*.tsx' '<Search\s+className="[^"]*absolute' src | rg '<Search' | wc -l` → 0 (hoje 39); Outros ícones escondidos: `rg -n '<(User|Mail|Phone|Building2|Briefcase|Smartphone) className="absolute left' src/pages/EmployeeCreatePage.tsx src/pages/GeofenceViolationsPage.tsx | wc -l` → 0 (hoje 6); Componente repetido: `rg -n 'const SearchInput' src/components/ui/input.tsx | wc -l` → 0 (hoje 1). Em /employees, /admin/siem e /employees/new o ícone aparece dentro do campo.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E055
-- Status: [ ]
+- Status: [x]
 
 ### E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso
 

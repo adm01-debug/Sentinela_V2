@@ -219,8 +219,8 @@ export default function MessageTemplatesPage() {
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
+                leftIcon={<Search className="h-4 w-4" />}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Buscar por nome, descrição ou texto"
@@ -429,9 +429,9 @@ export default function MessageTemplatesPage() {
                     key={variable.key}
                     type="button"
                     variant="outline"
-                    size="sm"
+                    size="icon-sm"
                     title={variable.description}
-                    className="h-7 font-mono text-xs"
+                    className="font-mono text-xs"
                     onClick={() => {
                       setForm((current) => {
                         const nextBody = `${current.body}${current.body ? " " : ""}${variable.key}`;

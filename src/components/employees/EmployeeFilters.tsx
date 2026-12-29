@@ -46,11 +46,8 @@ function EmployeeFiltersComponent({
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
       <div className="relative flex-1">
-        <Search
-          className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
-          aria-hidden="true"
-        />
         <Input
+          leftIcon={<Search className="h-4 w-4" />}
           placeholder="Buscar por nome, email ou departamento..."
           value={filters.searchTerm}
           onChange={handleSearchChange}
@@ -94,7 +91,7 @@ function EmployeeFiltersComponent({
         <Button
           variant="ghost"
           size="icon"
-          className="h-9 w-9"
+          className=" "
           onClick={onClearFilters}
           aria-label="Limpar todos os filtros"
         >

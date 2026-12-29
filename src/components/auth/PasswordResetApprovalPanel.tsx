@@ -281,8 +281,7 @@ export function PasswordResetApprovalPanel() {
         <CardContent className="pt-6">
           <div className="mb-4">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
+              <Input leftIcon={<Search className="h-4 w-4" />}
                 placeholder="Buscar por email ou nome..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}

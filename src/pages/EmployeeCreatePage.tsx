@@ -81,18 +81,12 @@ export default function EmployeeCreatePage() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="name">Nome Completo</Label>
-                    <div className="relative">
-                      <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input id="name" placeholder="Ex: João Silva" className="pl-10" {...register('name')} />
-                    </div>
+                    <Input id="name" placeholder="Ex: João Silva" leftIcon={<User className="h-4 w-4" />} {...register('name')} />
                     {errors.name && <p className="text-xs text-destructive">{errors.name.message}</p>}
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email Corporativo</Label>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input id="email" type="email" placeholder="joao@empresa.com" className="pl-10" {...register('email')} />
-                    </div>
+                    <Input id="email" type="email" placeholder="joao@empresa.com" leftIcon={<Mail className="h-4 w-4" />} {...register('email')} />
                     {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
                   </div>
                 </div>
@@ -100,10 +94,7 @@ export default function EmployeeCreatePage() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="phone">Telefone</Label>
-                    <div className="relative">
-                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input id="phone" placeholder="(11) 99999-9999" className="pl-10" {...register('phone')} />
-                    </div>
+                    <Input id="phone" placeholder="(11) 99999-9999" leftIcon={<Phone className="h-4 w-4" />} {...register('phone')} />
                   </div>
                 </div>
 
@@ -133,19 +124,13 @@ export default function EmployeeCreatePage() {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="department">Departamento</Label>
-                  <div className="relative">
-                    <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input id="department" placeholder="Ex: Engenharia" className="pl-10" {...register('department')} />
-                  </div>
+                  <Input id="department" placeholder="Ex: Engenharia" leftIcon={<Building2 className="h-4 w-4" />} {...register('department')} />
                   {errors.department && <p className="text-xs text-destructive">{errors.department.message}</p>}
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="position">Cargo</Label>
-                  <div className="relative">
-                    <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input id="position" placeholder="Ex: Desenvolvedor Senior" className="pl-10" {...register('position')} />
-                  </div>
+                  <Input id="position" placeholder="Ex: Desenvolvedor Senior" leftIcon={<Briefcase className="h-4 w-4" />} {...register('position')} />
                   {errors.position && <p className="text-xs text-destructive">{errors.position.message}</p>}
                 </div>
 

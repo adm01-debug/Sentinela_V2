@@ -251,8 +251,8 @@ export default function OrgChartPage() {
         </div>
         <div className="flex items-center gap-2">
           <div className="relative">
-            <Search className="text-muted-foreground absolute top-1/2 left-2 h-4 w-4 -translate-y-1/2" />
             <Input
+              leftIcon={<Search className="h-4 w-4" />}
               aria-label="Buscar no organograma"
               className="w-64 pl-8"
               placeholder="Buscar..."

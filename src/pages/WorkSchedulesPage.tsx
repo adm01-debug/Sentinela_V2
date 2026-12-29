@@ -126,11 +126,11 @@ export default function WorkSchedulesPage() {
         showBackButton={false}
         actions={
           <div className="flex gap-2">
-            <Button variant="outline" onClick={openAssignDialog} className="h-9 gap-2">
+            <Button size="sm" variant="outline" onClick={openAssignDialog} className="gap-2">
               <Users className="h-4 w-4" />
               Atribuir
             </Button>
-            <Button onClick={openCreateScheduleDialog} className="h-9 gap-2">
+            <Button size="sm" onClick={openCreateScheduleDialog} className="gap-2">
               <Plus className="h-4 w-4" />
               Nova Escala
             </Button>
@@ -171,8 +171,8 @@ export default function WorkSchedulesPage() {
       </div>
 
       <div className="relative max-w-md">
-        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
         <Input
+          leftIcon={<Search className="h-4 w-4" />}
           placeholder="Buscar escalas..."
           className="pl-9"
           value={searchTerm}
@@ -222,16 +222,16 @@ export default function WorkSchedulesPage() {
                       <div className="flex gap-1">
                         <Button
                           variant="ghost"
-                          size="icon"
-                          className="h-8 w-8"
+                          size="icon-sm"
+                          className=" "
                           onClick={() => openEditScheduleDialog(s)}
                         >
                           <Edit className="h-3 w-3" />
                         </Button>
                         <Button
                           variant="ghost"
-                          size="icon"
-                          className="h-8 w-8"
+                          size="icon-sm"
+                          className=" "
                           onClick={() => openDeleteDialog(s)}
                         >
                           <Trash2 className="h-3 w-3" />

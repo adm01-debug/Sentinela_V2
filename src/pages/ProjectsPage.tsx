@@ -366,8 +366,8 @@ function ProjectsPage() {
         </div>
 
         <div className="relative max-w-md">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <Input
+            leftIcon={<Search className="h-4 w-4" />}
             placeholder="Buscar projeto..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -430,8 +430,8 @@ function ProjectsPage() {
                         >
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="h-7 w-7"
+                            size="icon-sm"
+                            className=" "
                             onClick={() =>
                               setEditingProject({
                                 ...project,
@@ -443,8 +443,8 @@ function ProjectsPage() {
                           </Button>
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="text-destructive hover:text-destructive h-7 w-7"
+                            size="icon-sm"
+                            className="text-destructive hover:text-destructive"
                             onClick={() => setDeletingProjectId(project.id)}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -603,8 +603,8 @@ function ProjectsPage() {
                                 )}
                                 <Button
                                   variant="ghost"
-                                  size="icon"
-                                  className="text-destructive hover:text-destructive h-6 w-6"
+                                  size="icon-sm"
+                                  className="text-destructive hover:text-destructive"
                                   onClick={() => setDeletingTaskId(task.id)}
                                 >
                                   <Trash2 className="h-3 w-3" />

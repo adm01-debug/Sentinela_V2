@@ -124,14 +124,15 @@ export default function GeofencingPage() {
         actions={
           <div className="flex gap-2">
             <Button
+              size="sm"
               variant="outline"
               onClick={() => navigate("/geofencing/alerts")}
-              className="h-9 gap-2"
+              className="gap-2"
             >
               <Bell className="h-4 w-4" />
               Ver Alertas
             </Button>
-            <Button onClick={handleOpenCreate} className="h-9 gap-2">
+            <Button size="sm" onClick={handleOpenCreate} className="gap-2">
               <Plus className="h-4 w-4" />
               Nova Geofence
             </Button>
@@ -230,8 +231,8 @@ export default function GeofencingPage() {
                       <div className="flex gap-1">
                         <Button
                           variant="ghost"
-                          size="icon"
-                          className="h-8 w-8"
+                          size="icon-sm"
+                          className=" "
                           onClick={(e) => {
                             e.stopPropagation();
                             handleOpenEdit(geo);
@@ -241,8 +242,8 @@ export default function GeofencingPage() {
                         </Button>
                         <Button
                           variant="ghost"
-                          size="icon"
-                          className="h-8 w-8"
+                          size="icon-sm"
+                          className=" "
                           onClick={(e) => {
                             e.stopPropagation();
                             setSelectedGeofence(geo);
@@ -415,8 +416,8 @@ export default function GeofencingPage() {
                   <Label>Coordenadas do Polígono</Label>
                   <Button
                     variant="outline"
-                    size="sm"
-                    className="h-7 gap-1 text-xs"
+                    size="xs"
+                    className="gap-1 text-xs"
                     onClick={() => setIsUploadOpen(true)}
                   >
                     <Upload className="h-3 w-3" />
