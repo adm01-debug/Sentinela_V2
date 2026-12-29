@@ -238,7 +238,6 @@ export function KnownDevicesPanel() {
             <AlertDialogAction
               onClick={() => pendingRemove && removeMutation.mutate(pendingRemove.id)}
               disabled={removeMutation.isPending}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               {removeMutation.isPending ? 'Removendo...' : 'Remover'}
             </AlertDialogAction>

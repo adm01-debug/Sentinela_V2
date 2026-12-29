@@ -701,7 +701,7 @@ export default function SIEMPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleRemove} disabled={isRemoving}>
+            <AlertDialogAction variant="destructive" onClick={handleRemove} disabled={isRemoving}>
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -241,8 +241,8 @@ function ViolationCommentsPanelBase({
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deleteComment.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               disabled={deleteComment.isPending}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={() => {
                 if (!comentarioARemover) return;
                 deleteComment.mutate(
