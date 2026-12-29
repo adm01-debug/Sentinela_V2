@@ -237,17 +237,29 @@ export default function AuditLogPage() {
                       className="hover:bg-accent/50 flex items-center justify-between border-b p-4 transition-colors"
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Badge variant={event.source === "security" ? "destructive" : "outline"}>
-                            {label(AUDIT_EVENT, event.type)}
+                        <div className="flex min-w-0 items-center gap-2">
+                          <Badge
+                            variant={event.source === "security" ? "destructive" : "outline"}
+                            className="min-w-0"
+                          >
+                            <span className="truncate" title={label(AUDIT_EVENT, event.type)}>
+                              {label(AUDIT_EVENT, event.type)}
+                            </span>
                           </Badge>
                           {event.ip && (
-                            <span className="text-muted-foreground text-xs">IP: {event.ip}</span>
+                            <span className="text-muted-foreground hidden text-xs sm:inline">
+                              IP: {event.ip}
+                            </span>
                           )}
-                          <Badge variant="secondary" className="text-[10px]">
+                          <Badge variant="secondary" className="shrink-0 text-xs">
                             {event.source === "security" ? "Segurança" : "Config"}
                           </Badge>
                         </div>
+                        {event.ip && (
+                          <span className="text-muted-foreground mt-1 block text-xs sm:hidden">
+                            IP: {event.ip}
+                          </span>
+                        )}
                         <p className="text-muted-foreground mt-1 truncate text-sm">
                           {event.detail}
                         </p>

@@ -14,6 +14,7 @@ import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { useApplicationAnalytics } from "@/hooks/useAnalytics";
+import { useChartColors } from "@/hooks/useChartColors";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 const COLORS = [
@@ -37,6 +38,7 @@ interface AppCategory {
 
 export default function AnalyticsApplicationsPage() {
   const { data } = useApplicationAnalytics();
+  const colors = useChartColors();
 
   return (
     <div className="space-y-6">
@@ -101,8 +103,12 @@ export default function AnalyticsApplicationsPage() {
           <div className="h-64">
             <ResponsiveContainer>
               <BarChart data={data?.byHour}>
-                <XAxis dataKey="label" />
-                <YAxis />
+                <XAxis
+                  dataKey="label"
+                  stroke={colors.muted}
+                  tick={{ fill: colors.muted, fontSize: 12 }}
+                />
+                <YAxis stroke={colors.muted} tick={{ fill: colors.muted, fontSize: 12 }} />
                 <Tooltip
                   content={
                     <ChartTooltipContent
