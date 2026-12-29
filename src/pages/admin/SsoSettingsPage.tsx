@@ -353,7 +353,7 @@ export default function SsoSettingsPage() {
               ].map((item) => (
                 <div key={item.key} className="flex items-center gap-2">
                   <span className="text-muted-foreground w-20 shrink-0">{item.label}</span>
-                  <code className="bg-muted flex-1 truncate rounded px-2 py-1 text-xs">
+                  <code className="bg-muted flex-1 truncate rounded-sm px-2 py-1 text-xs">
                     {item.value}
                   </code>
                   <Button size="icon" variant="ghost" onClick={() => copiar(item.value, item.key)}>
@@ -393,7 +393,7 @@ export default function SsoSettingsPage() {
                 Gerar token
               </Button>
               {novoToken && (
-                <div className="flex w-full items-center gap-2 rounded border border-amber-500/40 bg-amber-500/10 p-2">
+                <div className="flex w-full items-center gap-2 rounded-sm border border-amber-500/40 bg-amber-500/10 p-2">
                   <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
                   <code className="flex-1 truncate text-xs">{novoToken}</code>
                   <Button size="sm" variant="outline" onClick={() => copiar(novoToken, "novo")}>

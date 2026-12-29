@@ -74,7 +74,7 @@ export function DailyJourneyTimeline({ date, events, onScreenshotClick, onViolat
                     {lane.label}
                   </div>
                   <div
-                    className="bg-muted/40 relative h-8 flex-1 rounded"
+                    className="bg-muted/40 relative h-8 flex-1 rounded-sm"
                     role="group"
                     aria-label={`Faixa ${lane.label}`}
                   >
@@ -96,7 +96,7 @@ export function DailyJourneyTimeline({ date, events, onScreenshotClick, onViolat
                           type="button"
                           onClick={clickable ? handle : undefined}
                           disabled={!clickable}
-                          className={`absolute top-1 bottom-1 rounded ${lane.color} focus-visible:ring-foreground opacity-80 hover:opacity-100 focus-visible:ring-2 focus-visible:outline-none ${
+                          className={`absolute top-1 bottom-1 rounded-sm ${lane.color} focus-visible:ring-foreground opacity-80 hover:opacity-100 focus-visible:ring-2 focus-visible:outline-none ${
                             clickable ? "cursor-pointer" : "cursor-default"
                           }`}
                           style={{ left: `${left}%`, width: `${width}%` }}

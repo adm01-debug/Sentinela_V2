@@ -122,7 +122,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E061 — Encurtar para até 250 ms as animações que hoje passam disso (M/P)
 - [x] E062 — Tirar a margem extra entre o ícone e o texto dos botões (M/M)
 - [x] E063 — Ficar com um só aviso de lista vazia, com ícone de até 48 px (M/M)
-- [ ] E064 — Unificar o arredondamento dos cantos em 6, 10 e 12 px (M/M)
+- [x] E064 — Unificar o arredondamento dos cantos em 6, 10 e 12 px (M/M)
 - [ ] E065 — Trocar cores soltas pelas do tema em senha, capturas, comentários e feedback (M/M)
 - [x] E066 — Trocar o resto das cores soltas pelas do tema em análises, ponto, segurança e administração (M/M)
 
@@ -1130,7 +1130,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Medidas fora da escala: `grep -rohP '(?<![\w-])rounded(-t)?-(xl|2xl|\[2px\])(?![\w-])|(?<![\w-])rounded(?=[ "\x27\x60])' src --include=*.tsx --exclude=Auth.tsx --exclude=NotFoundPage.tsx --exclude=*.test.tsx | wc -l` → 0 (hoje 101); Cartão e lista com canto de janela: `grep -rnP '(?<![\w-])rounded-lg(?![\w-])' src/pages src/components --include=*.tsx --exclude=*.test.tsx | grep -P '\bborder\b' | grep -vE 'fixed|absolute|bg-popover|shadow-lg|ui/(dialog|alert-dialog|popover|chart|sheet|toast)' | wc -l` → 0 (hoje 138). Em /settings, o quadro de Dispositivos e as linhas dentro dele têm cantos de 10 px (hoje 16 e 12).
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E065 — Trocar cores soltas pelas do tema em senha, capturas, comentários e feedback
 

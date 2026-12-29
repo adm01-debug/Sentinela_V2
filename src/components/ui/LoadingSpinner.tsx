@@ -34,10 +34,10 @@ export function BrandedSplash() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-8 overflow-hidden">
       <div className="relative">
         {/* Glow rings */}
-        <div className="absolute inset-0 rounded-2xl bg-primary/25 blur-2xl animate-pulse scale-150" />
-        <div className="absolute inset-0 rounded-2xl bg-accent/20 blur-xl animate-pulse delay-700" />
+        <div className="absolute inset-0 rounded-lg bg-primary/25 blur-2xl animate-pulse scale-150" />
+        <div className="absolute inset-0 rounded-lg bg-accent/20 blur-xl animate-pulse delay-700" />
         
-        <div className="relative flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-accent shadow-2xl border border-white/10 overflow-hidden group">
+        <div className="relative flex items-center justify-center w-20 h-20 rounded-md bg-gradient-to-br from-primary to-accent shadow-2xl border border-white/10 overflow-hidden group">
           <Shield className="h-10 w-10 text-white animate-in zoom-in-50 duration-500" />
           <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         </div>

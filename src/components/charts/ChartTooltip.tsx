@@ -16,7 +16,7 @@ export function ChartTooltipContent({
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="rounded-lg border border-border/60 bg-popover/95 backdrop-blur-lg p-3 shadow-lg shadow-black/10 min-w-[140px] animate-in fade-in-0 zoom-in-95 duration-150">
+    <div className="rounded-md border border-border/60 bg-popover/95 backdrop-blur-lg p-3 shadow-lg shadow-black/10 min-w-[140px] animate-in fade-in-0 zoom-in-95 duration-150">
       {label && (
         <p className="text-xs font-semibold text-popover-foreground mb-1.5 pb-1.5 border-b border-border/40">
           {labelFormatter ? labelFormatter(label) : label}

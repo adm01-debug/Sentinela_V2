@@ -57,7 +57,7 @@ export const PulseDots = memo(function PulseDots({ count = 3, className }: Pulse
 
 interface ShimmerProps {
   className?: string;
-  rounded?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  radius?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
   style?: React.CSSProperties;
 }
 
@@ -66,16 +66,16 @@ const roundedClasses = {
   sm: 'rounded-sm',
   md: 'rounded-md',
   lg: 'rounded-lg',
-  xl: 'rounded-xl',
+  xl: 'rounded-md',
   full: 'rounded-full',
 };
 
-export const Shimmer = memo(function Shimmer({ className, rounded = 'md', style }: ShimmerProps) {
+export const Shimmer = memo(function Shimmer({ className, radius = 'md', style }: ShimmerProps) {
   return (
     <div
       className={cn(
         'relative overflow-hidden bg-muted',
-        roundedClasses[rounded],
+        roundedClasses[radius],
         className
       )}
       style={style}
@@ -106,10 +106,10 @@ export const SkeletonCard = memo(function SkeletonCard({
   switch (variant) {
     case 'stat':
       return (
-        <div className={cn('p-5 rounded-xl bg-card border space-y-3', className)}>
+        <div className={cn('p-5 rounded-md bg-card border space-y-3', className)}>
           <div className="flex justify-between items-start">
             <Shimmer className="h-4 w-24" />
-            <Shimmer className="h-10 w-10 rounded-xl" />
+            <Shimmer className="h-10 w-10 rounded-md" />
           </div>
           <Shimmer className="h-8 w-20" />
           <Shimmer className="h-3 w-32" />
@@ -118,7 +118,7 @@ export const SkeletonCard = memo(function SkeletonCard({
 
     case 'chart':
       return (
-        <div className={cn('p-6 rounded-xl bg-card border space-y-4', className)}>
+        <div className={cn('p-6 rounded-md bg-card border space-y-4', className)}>
           <div className="flex justify-between items-center">
             <div className="space-y-2">
               <Shimmer className="h-5 w-32" />
@@ -131,7 +131,7 @@ export const SkeletonCard = memo(function SkeletonCard({
               <Shimmer
                 key={i}
                 className="flex-1"
-                rounded="sm"
+                radius="sm"
                 style={{ height: `${30 + Math.random() * 70}%` } as React.CSSProperties}
               />
             ))}
@@ -141,15 +141,15 @@ export const SkeletonCard = memo(function SkeletonCard({
 
     case 'list':
       return (
-        <div className={cn('p-4 rounded-xl bg-card border space-y-3', className)}>
+        <div className={cn('p-4 rounded-md bg-card border space-y-3', className)}>
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="flex items-center gap-3 p-2">
-              <Shimmer className="h-10 w-10 rounded-full" rounded="full" />
+              <Shimmer className="h-10 w-10 rounded-full" radius="full" />
               <div className="flex-1 space-y-2">
                 <Shimmer className="h-4 w-3/4" />
                 <Shimmer className="h-3 w-1/2" />
               </div>
-              <Shimmer className="h-6 w-16 rounded-full" rounded="full" />
+              <Shimmer className="h-6 w-16 rounded-full" radius="full" />
             </div>
           ))}
         </div>
@@ -157,7 +157,7 @@ export const SkeletonCard = memo(function SkeletonCard({
 
     case 'table':
       return (
-        <div className={cn('rounded-xl bg-card border overflow-hidden', className)}>
+        <div className={cn('rounded-md bg-card border overflow-hidden', className)}>
           {/* Header */}
           <div className="flex gap-4 p-4 border-b bg-muted/30">
             {Array.from({ length: 5 }).map((_, i) => (

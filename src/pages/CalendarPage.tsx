@@ -201,7 +201,7 @@ export default function CalendarPage() {
                       <div
                         key={dateKey}
                         className={cn(
-                          "hover:bg-accent/50 min-h-[60px] min-w-0 overflow-hidden rounded-lg border p-1.5 text-xs transition-colors",
+                          "hover:bg-accent/50 min-h-[60px] min-w-0 overflow-hidden rounded-sm border p-1.5 text-xs transition-colors",
                           dominant
                             ? (STATUS_COLORS[dominant] ?? "border-transparent")
                             : "border-transparent",

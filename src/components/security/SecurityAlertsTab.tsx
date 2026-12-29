@@ -117,7 +117,7 @@ export const SecurityAlertsTab = React.memo(function SecurityAlertsTab({
                 return (
                   <li
                     key={alert.id}
-                    className={`flex items-start gap-4 rounded-lg border p-3 ${
+                    className={`flex items-start gap-4 rounded-md border p-3 ${
                       !alert.read ? "bg-muted/50 border-primary/30" : ""
                     }`}
                   >

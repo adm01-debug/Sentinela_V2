@@ -345,7 +345,7 @@ export default function WhatsAppIntegrationPage() {
           ) : (
             <div className="space-y-3">
               {templates.map((t) => (
-                <div key={t.id} className="flex items-center justify-between rounded-lg border p-3">
+                <div key={t.id} className="flex items-center justify-between rounded-md border p-3">
                   <div>
                     <p className="font-medium">{t.name}</p>
                     <p className="text-muted-foreground max-w-md truncate text-sm">
@@ -384,7 +384,7 @@ export default function WhatsAppIntegrationPage() {
           ) : (
             <div className="space-y-3">
               {messages.map((m) => (
-                <div key={m.id} className="flex items-start justify-between rounded-lg border p-3">
+                <div key={m.id} className="flex items-start justify-between rounded-md border p-3">
                   <div>
                     <p className="font-medium">{m.to}</p>
                     <p className="text-muted-foreground max-w-md truncate text-sm">{m.content}</p>

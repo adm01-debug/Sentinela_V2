@@ -358,7 +358,7 @@ export function OsmMap({
     return (
       <div
         className={cn(
-          "bg-muted/40 flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-lg border text-center",
+          "bg-muted/40 flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-md border text-center",
           className
         )}
         data-testid="osm-map-empty"
@@ -374,7 +374,7 @@ export function OsmMap({
   return (
     <div
       className={cn(
-        "bg-muted relative aspect-video w-full touch-none overflow-hidden rounded-lg border",
+        "bg-muted relative aspect-video w-full touch-none overflow-hidden rounded-sm border",
         onMapClick && "cursor-crosshair",
         className
       )}
@@ -487,7 +487,7 @@ export function OsmMap({
         target="_blank"
         rel="noreferrer"
         data-testid="osm-map-attribution"
-        className="bg-background/80 text-muted-foreground absolute right-1 bottom-1 rounded px-1 text-xs hover:underline"
+        className="bg-background/80 text-muted-foreground absolute right-1 bottom-1 rounded-sm px-1 text-xs hover:underline"
       >
         {attribution.label}
       </a>

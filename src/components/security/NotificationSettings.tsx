@@ -94,7 +94,7 @@ export const NotificationSettings = React.memo(function NotificationSettings() {
       <CardContent className="space-y-6">
         {/* Status Card */}
         <div
-          className="flex items-center justify-between p-4 border rounded-lg"
+          className="flex items-center justify-between p-4 border rounded-md"
           role="status"
           aria-live="polite"
         >
@@ -123,7 +123,7 @@ export const NotificationSettings = React.memo(function NotificationSettings() {
           <div className="space-y-4">
             {permission === 'denied' ? (
               <div
-                className="flex items-start gap-3 p-4 border border-warning/40 bg-warning/5 rounded-lg"
+                className="flex items-start gap-3 p-4 border border-warning/40 bg-warning/5 rounded-md"
                 role="alert"
               >
                 <AlertTriangle className="h-5 w-5 text-warning mt-0.5 shrink-0" aria-hidden="true" />

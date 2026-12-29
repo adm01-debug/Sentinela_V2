@@ -240,7 +240,7 @@ export function ViolationTimelineDialog({
         ) : (
           <div className="flex-1 space-y-5 overflow-y-auto pr-1">
             {/* Header meta */}
-            <div className="bg-card space-y-3 rounded-lg border p-4">
+            <div className="bg-card space-y-3 rounded-md border p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className={severityTone[main.severity ?? "medium"] ?? severityTone.medium}>
                   {severityLabel(main.severity ?? "medium")}
@@ -359,7 +359,7 @@ export function ViolationTimelineDialog({
                 <img
                   src={selectedCapture.capture_url}
                   alt={`Captura ${selectedCapture.app_name ?? ""}`}
-                  className="bg-muted max-h-[65vh] w-full rounded border object-contain"
+                  className="bg-muted max-h-[65vh] w-full rounded-sm border object-contain"
                   loading="lazy"
                 />
               ) : (
@@ -368,7 +368,7 @@ export function ViolationTimelineDialog({
                 </div>
               )}
               {selectedCapture.extracted_text && (
-                <div className="bg-muted/30 text-muted-foreground max-h-40 overflow-y-auto rounded border p-3 text-xs whitespace-pre-wrap">
+                <div className="bg-muted/30 text-muted-foreground max-h-40 overflow-y-auto rounded-sm border p-3 text-xs whitespace-pre-wrap">
                   <div className="text-foreground mb-1 font-medium">OCR</div>
                   {selectedCapture.extracted_text}
                 </div>
@@ -429,7 +429,7 @@ function TimelineItem({
         <span className="bg-destructive ring-destructive/20 absolute top-2 left-2 flex h-5 w-5 items-center justify-center rounded-full ring-4">
           <Target className="text-destructive-foreground h-3 w-3" />
         </span>
-        <div className="border-destructive/40 bg-destructive/5 rounded-lg border-2 p-3">
+        <div className="border-destructive/40 bg-destructive/5 rounded-md border-2 p-3">
           <div className="flex items-center justify-between gap-2">
             <div className="text-foreground text-sm font-semibold">
               {violationTypeLabel(event.violation.violation_type)}
@@ -465,7 +465,7 @@ function TimelineItem({
         <span className="bg-warning ring-warning/20 absolute top-2 left-2 flex h-5 w-5 items-center justify-center rounded-full ring-4">
           <AlertTriangle className="text-warning-foreground h-3 w-3" />
         </span>
-        <div className="bg-warning/5 rounded-lg border p-3">
+        <div className="bg-warning/5 rounded-md border p-3">
           <div className="flex items-center justify-between gap-2">
             <div className="text-foreground text-sm font-medium">
               Violação correlata: {violationTypeLabel(event.violation.violation_type)}
@@ -501,12 +501,12 @@ function TimelineItem({
       <span className="bg-primary ring-primary/15 absolute top-2 left-2 flex h-5 w-5 items-center justify-center rounded-full ring-4">
         <Camera className="text-primary-foreground h-3 w-3" />
       </span>
-      <div className="bg-card flex gap-3 rounded-lg border p-3">
+      <div className="bg-card flex gap-3 rounded-md border p-3">
         {cap.capture_url ? (
           <button
             type="button"
             onClick={() => onOpenCapture(cap)}
-            className="bg-muted focus-visible:ring-primary shrink-0 overflow-hidden rounded border focus-visible:ring-2 focus-visible:outline-none"
+            className="bg-muted focus-visible:ring-primary shrink-0 overflow-hidden rounded-sm border focus-visible:ring-2 focus-visible:outline-none"
             aria-label="Ampliar captura"
           >
             <img
@@ -517,7 +517,7 @@ function TimelineItem({
             />
           </button>
         ) : (
-          <div className="bg-muted text-muted-foreground flex h-16 w-24 shrink-0 items-center justify-center rounded border">
+          <div className="bg-muted text-muted-foreground flex h-16 w-24 shrink-0 items-center justify-center rounded-sm border">
             <ImageIcon className="h-5 w-5" />
           </div>
         )}

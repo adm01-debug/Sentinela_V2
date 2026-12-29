@@ -2,7 +2,7 @@ import { Skeleton } from '@/components/Skeleton';
 
 export const DashboardSkeleton = () => (
   <div className="space-y-6 animate-in fade-in duration-300">
-    <Skeleton height={80} className="rounded-xl" />
+    <Skeleton height={80} className="rounded-md" />
     <div className="space-y-2">
       <Skeleton width={200} height={32} />
       <Skeleton width={320} height={16} />
@@ -11,7 +11,7 @@ export const DashboardSkeleton = () => (
       {[0, 1, 2, 3].map(i => (
         <div
           key={i}
-          className="rounded-xl border bg-card p-5 space-y-3 animate-in fade-in slide-in-from-bottom-2 fill-mode-both"
+          className="rounded-md border bg-card p-5 space-y-3 animate-in fade-in slide-in-from-bottom-2 fill-mode-both"
           style={{ animationDelay: `${i * 100}ms`, animationDuration: '400ms' }}
         >
           <div className="flex items-center justify-between">
@@ -24,11 +24,11 @@ export const DashboardSkeleton = () => (
       ))}
     </div>
     <div className="grid grid-cols-1 lg:grid-cols-7 gap-4">
-      <div className="lg:col-span-4 rounded-xl border bg-card p-5 space-y-3 animate-in fade-in slide-in-from-bottom-2 fill-mode-both" style={{ animationDelay: '400ms', animationDuration: '400ms' }}>
+      <div className="lg:col-span-4 rounded-md border bg-card p-5 space-y-3 animate-in fade-in slide-in-from-bottom-2 fill-mode-both" style={{ animationDelay: '400ms', animationDuration: '400ms' }}>
         <Skeleton width={180} height={16} />
         <Skeleton height={240} className="rounded-lg" />
       </div>
-      <div className="lg:col-span-3 rounded-xl border bg-card p-5 space-y-3 animate-in fade-in slide-in-from-bottom-2 fill-mode-both" style={{ animationDelay: '500ms', animationDuration: '400ms' }}>
+      <div className="lg:col-span-3 rounded-md border bg-card p-5 space-y-3 animate-in fade-in slide-in-from-bottom-2 fill-mode-both" style={{ animationDelay: '500ms', animationDuration: '400ms' }}>
         <Skeleton width={140} height={16} />
         <div className="flex items-center justify-center h-[240px]">
           <Skeleton width={180} height={180} className="rounded-full" />
@@ -39,7 +39,7 @@ export const DashboardSkeleton = () => (
       {[0, 1, 2].map(i => (
         <div
           key={i}
-          className="lg:col-span-4 rounded-xl border bg-card p-5 space-y-3 animate-in fade-in slide-in-from-bottom-2 fill-mode-both"
+          className="lg:col-span-4 rounded-md border bg-card p-5 space-y-3 animate-in fade-in slide-in-from-bottom-2 fill-mode-both"
           style={{ animationDelay: `${600 + i * 80}ms`, animationDuration: '400ms' }}
         >
           <Skeleton width={160} height={16} />

@@ -137,7 +137,7 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
               </div>
             )}
 
-            <div className="bg-muted/40 overflow-hidden rounded-lg border">
+            <div className="bg-muted/40 overflow-hidden rounded-sm border">
               {data.screenshot_url ? (
                 <a
                   href={data.screenshot_url}
