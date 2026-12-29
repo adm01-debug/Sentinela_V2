@@ -276,7 +276,7 @@ export default function KeystrokeDetailsPage() {
                 {entries.map((entry) => (
                   <TableRow key={entry.id}>
                     <TableCell className="font-mono text-xs whitespace-nowrap">
-                      {format(new Date(entry.recorded_at), "dd/MM HH:mm:ss")}
+                      {format(new Date(entry.recorded_at), "dd/MM/yyyy HH:mm:ss")}
                     </TableCell>
                     <TableCell>{entry.employee_name}</TableCell>
                     <TableCell>

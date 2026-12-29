@@ -62,7 +62,7 @@ describe("DepartmentDetailPage — metricas reais", () => {
     expect(screen.getByText("12")).toBeInTheDocument();
     expect(screen.getByText("Funcionários ativos")).toBeInTheDocument();
     expect(screen.getByText("73%")).toBeInTheDocument();
-    expect(screen.getByText("6.5h")).toBeInTheDocument();
+    expect(screen.getByText("6 h 30 min")).toBeInTheDocument();
     expect(screen.queryByText("N/A")).not.toBeInTheDocument();
   });
 

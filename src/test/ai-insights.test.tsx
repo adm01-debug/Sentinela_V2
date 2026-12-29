@@ -143,8 +143,8 @@ describe("TrendForecastPage", () => {
     expect(await screen.findByText("Atividade monitorada")).toBeTruthy();
     expect(screen.getByText("Violações de política")).toBeTruthy();
     expect(screen.getByText("Produtividade média")).toBeTruthy();
-    expect(screen.getByText("+20.0%")).toBeTruthy();
-    expect(screen.getByText("-2.0%")).toBeTruthy();
+    expect(screen.getByText("+20,0%")).toBeTruthy();
+    expect(screen.getByText("-2,0%")).toBeTruthy();
     expect(screen.getByText("Violações em alta")).toBeTruthy();
     expect(screen.getByText(/Confiança 82%/)).toBeTruthy();
     await waitFor(() =>

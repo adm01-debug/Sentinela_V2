@@ -14,6 +14,7 @@ import {
   type DisputeCategory,
   type DisputeStatus,
 } from '@/hooks/useViolationDisputes';
+import { formatHours, formatNumber, formatPercent } from "@/lib/utils/number";
 
 interface Params {
   from: string;
@@ -59,7 +60,7 @@ export function exportDisputeMetricsPdf({ from, to, metrics }: Params): void {
   drawMetricCard(
     doc,
     `Compliance ${DISPUTE_SLA_HOURS}h`,
-    `${metrics.slaCompliancePct.toFixed(1)}%`,
+    formatPercent(metrics.slaCompliancePct, 1),
     margin + (cardW + 3),
     y,
     cardW,
@@ -73,7 +74,7 @@ export function exportDisputeMetricsPdf({ from, to, metrics }: Params): void {
   drawMetricCard(
     doc,
     'Tempo médio (h)',
-    metrics.avgResolutionHours ? metrics.avgResolutionHours.toFixed(1) : '—',
+    metrics.avgResolutionHours ? formatNumber(metrics.avgResolutionHours, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '—',
     margin + (cardW + 3) * 2,
     y,
     cardW,
@@ -104,7 +105,7 @@ export function exportDisputeMetricsPdf({ from, to, metrics }: Params): void {
     `Pendentes/em análise: ${metrics.pending}`,
     `Julgadas no SLA: ${metrics.resolvedWithinSla} · Fora do SLA: ${metrics.resolvedBreachedSla}`,
     metrics.p90ResolutionHours != null
-      ? `Percentil 90 de tempo de julgamento: ${metrics.p90ResolutionHours.toFixed(1)}h`
+      ? `Percentil 90 de tempo de julgamento: ${formatHours(metrics.p90ResolutionHours)}`
       : 'Sem dados suficientes para calcular p90.',
     metrics.slaCompliancePct >= 90
       ? 'Compliance saudável — manter cadência atual.'

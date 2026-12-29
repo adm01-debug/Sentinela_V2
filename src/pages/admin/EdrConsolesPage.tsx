@@ -272,7 +272,7 @@ export default function EdrConsolesPage() {
                             </div>
                           ) : c.ultimo_sucesso_em ? (
                             <Badge variant="secondary">
-                              ok em {format(new Date(c.ultimo_sucesso_em), "dd/MM HH:mm")}
+                              ok em {format(new Date(c.ultimo_sucesso_em), "dd/MM/yyyy HH:mm")}
                             </Badge>
                           ) : (
                             <Badge variant="outline">nunca sincronizado</Badge>
@@ -351,7 +351,7 @@ export default function EdrConsolesPage() {
                       return (
                         <TableRow key={d.id}>
                           <TableCell className="text-sm whitespace-nowrap">
-                            {format(new Date(d.ocorrida_em), "dd/MM HH:mm")}
+                            {format(new Date(d.ocorrida_em), "dd/MM/yyyy HH:mm")}
                           </TableCell>
                           <TableCell className="font-mono text-sm">{d.hostname}</TableCell>
                           <TableCell>
@@ -444,7 +444,7 @@ export default function EdrConsolesPage() {
                     {acoes.map((a) => (
                       <TableRow key={a.id}>
                         <TableCell className="text-sm whitespace-nowrap">
-                          {format(new Date(a.solicitada_em), "dd/MM HH:mm")}
+                          {format(new Date(a.solicitada_em), "dd/MM/yyyy HH:mm")}
                         </TableCell>
                         <TableCell>{acaoLabel(a.acao)}</TableCell>
                         <TableCell className="font-mono text-sm">{a.hostname}</TableCell>

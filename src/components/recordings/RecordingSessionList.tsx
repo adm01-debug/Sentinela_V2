@@ -107,7 +107,7 @@ function RecordingSessionListComponent({
                             <span className="truncate text-muted-foreground">
                               {session.consent_signer_name ?? 'sem assinatura'}
                               {session.consent_accepted_at
-                                ? ` · ${format(new Date(session.consent_accepted_at), 'dd/MM HH:mm')}`
+                                ? ` · ${format(new Date(session.consent_accepted_at), 'dd/MM/yyyy HH:mm')}`
                                 : ''}
                             </span>
                           </>

@@ -44,6 +44,7 @@ import {
 } from "@/components/ui/table";
 import { TableSkeleton } from "@/components/skeletons";
 import { useChartColors } from "@/hooks/useChartColors";
+import { formatHours } from "@/lib/utils/number";
 
 const statusConfig: Record<string, { label: string; color: string }> = {
   present: { label: "Presente", color: "bg-success/10 text-success" },
@@ -550,7 +551,7 @@ function AttendancePage() {
                       <TableCell>
                         {record.actual_end ? format(new Date(record.actual_end), "HH:mm") : "—"}
                       </TableCell>
-                      <TableCell className="text-right">{workedHours}h</TableCell>
+                      <TableCell className="text-right">{formatHours(workedHours)}</TableCell>
                       <TableCell className="text-right">
                         {(record.late_minutes || 0) > 0 ? (
                           <span className="text-warning">{record.late_minutes}min</span>
@@ -561,7 +562,7 @@ function AttendancePage() {
                       <TableCell className="text-right">
                         {(record.overtime_minutes || 0) > 0 ? (
                           <span className="text-info">
-                            {Math.round((record.overtime_minutes / 60) * 10) / 10}h
+                            {formatHours(record.overtime_minutes / 60)}
                           </span>
                         ) : (
                           "—"

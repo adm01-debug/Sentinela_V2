@@ -135,7 +135,7 @@ export function exportEscalationAuditPdf(report: EscalationAuditReport): void {
       report.errors24h.recent.length === 0
         ? [['—', '—', 'Nenhuma falha registrada nas últimas 24h.']]
         : report.errors24h.recent.map((e) => [
-            format(new Date(e.created_at), 'dd/MM HH:mm', { locale: ptBR }),
+            format(new Date(e.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR }),
             String(e.status ?? '?'),
             e.message,
           ]),
