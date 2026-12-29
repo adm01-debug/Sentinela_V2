@@ -96,7 +96,7 @@ export const ReportsPage = () => {
               ]}
               disabled={reports.length === 0}
             />
-            <Button onClick={() => navigate("/reports/custom")} className="h-9 gap-2">
+            <Button size="sm" onClick={() => navigate("/reports/custom")} className="gap-2">
               <Plus className="h-4 w-4" />
               Novo Relatório
             </Button>

@@ -117,7 +117,12 @@ export function ReportRunsPanel() {
                 ))}
               </SelectContent>
             </Select>
-            <Button variant="outline" className="h-9 gap-2" onClick={() => setIsGenerateOpen(true)}>
+            <Button
+              size="sm"
+              variant="outline"
+              className="gap-2"
+              onClick={() => setIsGenerateOpen(true)}
+            >
               <Plus className="h-4 w-4" />
               Gerar agora
             </Button>
@@ -185,8 +190,8 @@ export function ReportRunsPanel() {
                     {relatorio.file_url && (
                       <Button
                         variant="outline"
-                        size="sm"
-                        className="h-8 gap-1"
+                        size="xs"
+                        className="gap-1"
                         onClick={() => handleDownload(relatorio.file_url as string)}
                       >
                         <Download className="h-3.5 w-3.5" />
@@ -196,8 +201,8 @@ export function ReportRunsPanel() {
                     {isAdmin && (
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="text-destructive h-8 gap-1"
+                        size="xs"
+                        className="text-destructive gap-1"
                         onClick={() =>
                           setConfirmarExclusao({
                             id: relatorio.id,

@@ -123,13 +123,13 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E062 — Tirar a margem extra entre o ícone e o texto dos botões (M/M)
 - [x] E063 — Ficar com um só aviso de lista vazia, com ícone de até 48 px (M/M)
 - [ ] E064 — Unificar o arredondamento dos cantos em 6, 10 e 12 px (M/M)
-- [ ] E065 — Trocar cores soltas pelas do tema em senha, capturas, comentários e feedback (M/M)
+- [x] E065 — Trocar cores soltas pelas do tema em senha, capturas, comentários e feedback (M/M)
 - [x] E066 — Trocar o resto das cores soltas pelas do tema em análises, ponto, segurança e administração (M/M)
 
 **Onda 5 — Telas das tarefas frequentes**
 
-- [ ] E067 — Trocar "Acesso Bloqueado" por um convite ao aceite e explicar o botão da foto parado (A/P)
-- [x] E068 — Fazer caber 8 folhas na primeira tela de Folhas de Ponto (A/P)
+- [x] E067 — Trocar "Acesso Bloqueado" por um convite ao aceite e explicar o botão da foto parado (A/P)
+- [ ] E068 — Fazer caber 8 folhas na primeira tela de Folhas de Ponto (A/P)
 - [ ] E069 — Trazer os indicadores do Dashboard para a primeira tela (A/M)
 - [x] E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos (A/M)
 - [x] E071 — Mostrar 8 alertas na primeira tela e recolher os gráficos (A/M)
@@ -1144,7 +1144,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Cores fixas: `grep -ohP '(?<![\w-])(bg|text|border|from|to|via|fill|stroke|ring|ring-offset)-(red|orange|amber|yellow|green|emerald|blue|sky|purple|gray|slate)-[0-9]{2,3}' src/components/auth/PasswordResetApprovalPanel.tsx src/components/auth/PasswordStrengthChecker.tsx src/components/auth/PasswordResetRequestForm.tsx src/pages/ResetPasswordPage.tsx src/components/ScreenCapturesCard.tsx src/components/ViolationCommentsPanel.tsx src/components/ui/Feedback.tsx | wc -l` → 0 (hoje 87); Animação inexistente: `rg -n 'animate-scale-in' src/components/ui/Feedback.tsx | wc -l` → 0 (hoje 1). No tema escuro, o quadro de pedidos pendentes de senha e as etiquetas das capturas têm contraste de texto de pelo menos 4,5:1.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E039
-- Status: [ ]
+- Status: [x]
 
 ### E066 — Trocar o resto das cores soltas pelas do tema em análises, ponto, segurança e administração
 
@@ -1174,7 +1174,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'Acesso Bloqueado|bg-destructive/5|<Lock ' src/components/PolicyGate.tsx` deve dar 0 (hoje 3); `grep -c 'Aguardando localização' src/components/PolicyAcknowledgmentDialog.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'Tentar de novo' src/components/PolicyAcknowledgmentDialog.tsx` deve dar 1 ou mais (hoje 0). Sem o aceite do dia, a tela mostra o convite sem vermelho; negando a localização, aparecem o motivo e o botão com texto.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E068 — Fazer caber 8 folhas na primeira tela de Folhas de Ponto
 
@@ -1188,7 +1188,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'text-3xl' src/pages/TimesheetsPage.tsx` deve dar 0 (hoje 1); `grep -c 'tabular-nums' src/pages/TimesheetsPage.tsx` deve dar 1 ou mais (hoje 0). A 1366×768 aparecem pelo menos 8 folhas inteiras, e a linha com Aprovar tem a mesma altura das outras.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E020, E051, E054, E055
-- Status: [x]
+- Status: [ ]
 
 ### E069 — Trazer os indicadores do Dashboard para a primeira tela
 
