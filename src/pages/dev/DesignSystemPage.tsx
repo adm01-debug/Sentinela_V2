@@ -80,7 +80,7 @@ const TEXT_ROLES: { role: string; className: string; note: string }[] = [
   },
 ];
 
-const BUTTON_SIZES = ["sm", "default", "lg"] as const;
+const BUTTON_SIZES = ["xs", "sm", "default"] as const;
 const BUTTON_VARIANTS = [
   "default",
   "secondary",
@@ -161,16 +161,18 @@ export function DesignSystemPage() {
         description="Resolvidas de useChartColors(), já prontas para SVG."
       >
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-          {Object.entries(chartColors).map(([name, value]) => (
-            <div key={name} className="space-y-1">
-              <div
-                className="border-border h-10 w-full rounded-md border"
-                style={{ backgroundColor: value }}
-                aria-hidden="true"
-              />
-              <p className="text-muted-foreground truncate text-xs">{name}</p>
-            </div>
-          ))}
+          {Object.entries(chartColors).flatMap(([name, value]) =>
+            (typeof value === "string" ? [value] : []).map((color) => (
+              <div key={`${name}-${color}`} className="space-y-1">
+                <div
+                  className="border-border h-10 w-full rounded-md border"
+                  style={{ backgroundColor: color }}
+                  aria-hidden="true"
+                />
+                <p className="text-muted-foreground truncate text-xs">{name}</p>
+              </div>
+            ))
+          )}
         </div>
       </Section>
 
