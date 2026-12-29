@@ -922,7 +922,8 @@ export default function RateLimitDashboardPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction variant="destructive"
+            <AlertDialogAction
+              variant="destructive"
               onClick={() => {
                 if (deletingOverride) {
                   handleDeleteOverride({
@@ -950,7 +951,8 @@ export default function RateLimitDashboardPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction variant="destructive"
+            <AlertDialogAction
+              variant="destructive"
               onClick={() => {
                 if (deleting) handleDeleteSettings(deleting.id);
                 setDeleting(null);

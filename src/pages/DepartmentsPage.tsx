@@ -170,7 +170,7 @@ export default function DepartmentsPage() {
             <AlertDialogFooter>
               <AlertDialogCancel disabled={deleteDepartment.isPending}>Cancelar</AlertDialogCancel>
               <AlertDialogAction
-              variant="destructive"
+                variant="destructive"
                 disabled={deleteDepartment.isPending}
                 onClick={() => {
                   if (!deletingDepartment) return;

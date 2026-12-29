@@ -494,7 +494,8 @@ export default function MessageTemplatesPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction variant="destructive"
+            <AlertDialogAction
+              variant="destructive"
               onClick={() => {
                 if (deleting) deleteTemplate.mutate(deleting.id);
                 setDeleting(null);

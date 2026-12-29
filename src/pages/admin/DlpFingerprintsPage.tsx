@@ -512,10 +512,7 @@ export default function DlpFingerprintsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              onClick={page.handleRemove}
-            >
+            <AlertDialogAction variant="destructive" onClick={page.handleRemove}>
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

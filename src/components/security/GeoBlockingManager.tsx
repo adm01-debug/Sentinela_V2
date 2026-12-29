@@ -1,19 +1,15 @@
-import { useMemo, useState } from 'react';
-import { useGeoBlocking, COUNTRIES } from '@/hooks/useGeoBlocking';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Switch } from '@/components/ui/switch';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Separator } from '@/components/ui/separator';
-import { Skeleton } from '@/components/ui/skeleton';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+import { useMemo, useState } from "react";
+import { useGeoBlocking, COUNTRIES } from "@/hooks/useGeoBlocking";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   Command,
   CommandEmpty,
@@ -21,7 +17,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/components/ui/command';
+} from "@/components/ui/command";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -31,7 +27,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+} from "@/components/ui/alert-dialog";
 import {
   Globe,
   Plus,
@@ -47,17 +43,17 @@ import {
   Flag,
   ChevronsUpDown,
   Check,
-} from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-import { cn } from '@/lib/utils';
+} from "lucide-react";
+import { formatDistanceToNow } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { cn } from "@/lib/utils";
 
 // Emoji de bandeira a partir do ISO-3166-1 alpha-2
 const getCountryFlag = (code: string) => {
-  if (!/^[A-Za-z]{2}$/.test(code)) return '🏳️';
+  if (!/^[A-Za-z]{2}$/.test(code)) return "🏳️";
   const codePoints = code
     .toUpperCase()
-    .split('')
+    .split("")
     .map((char) => 127397 + char.charCodeAt(0));
   return String.fromCodePoint(...codePoints);
 };
@@ -79,8 +75,8 @@ export function GeoBlockingManager() {
 
   // Estados separados — antes um único `searchTerm` filtrava simultaneamente
   // o combobox de adicionar e a lista da whitelist, causando confusão.
-  const [whitelistSearch, setWhitelistSearch] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState<string>('');
+  const [whitelistSearch, setWhitelistSearch] = useState("");
+  const [selectedCountry, setSelectedCountry] = useState<string>("");
   const [comboOpen, setComboOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
 
@@ -88,14 +84,12 @@ export function GeoBlockingManager() {
   const filteredWhitelist = useMemo(() => {
     if (!q) return whitelistedCountries;
     return whitelistedCountries.filter(
-      (c) =>
-        c.country_name.toLowerCase().includes(q) ||
-        c.country_code.toLowerCase().includes(q),
+      (c) => c.country_name.toLowerCase().includes(q) || c.country_code.toLowerCase().includes(q)
     );
   }, [whitelistedCountries, q]);
 
   const selectedCountryLabel = useMemo(() => {
-    if (!selectedCountry) return '';
+    if (!selectedCountry) return "";
     const c = COUNTRIES.find((x) => x.code === selectedCountry);
     return c ? `${getCountryFlag(c.code)} ${c.name} (${c.code})` : selectedCountry;
   }, [selectedCountry]);
@@ -106,7 +100,7 @@ export function GeoBlockingManager() {
     if (!country) return;
     addCountry(
       { countryCode: country.code, countryName: country.name },
-      { onSuccess: () => setSelectedCountry('') },
+      { onSuccess: () => setSelectedCountry("") }
     );
   };
 
@@ -129,11 +123,11 @@ export function GeoBlockingManager() {
   return (
     <div className="space-y-6">
       {/* Header Card */}
-      <Card className="border-primary/20 bg-gradient-to-br from-background to-primary/5">
+      <Card className="border-primary/20 from-background to-primary/5 bg-gradient-to-br">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-full bg-primary/10">
-              <Globe className="h-6 w-6 text-primary" aria-hidden="true" />
+            <div className="bg-primary/10 rounded-full p-3">
+              <Globe className="text-primary h-6 w-6" aria-hidden="true" />
             </div>
             <div>
               <CardTitle>Bloqueio Geográfico</CardTitle>
@@ -145,14 +139,14 @@ export function GeoBlockingManager() {
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Main Toggle */}
-          <div className="flex items-center justify-between p-4 rounded-lg bg-muted/50">
+          <div className="bg-muted/50 flex items-center justify-between rounded-lg p-4">
             <div className="flex items-center gap-3">
-              <Shield className="h-5 w-5 text-primary" aria-hidden="true" />
+              <Shield className="text-primary h-5 w-5" aria-hidden="true" />
               <div>
-                <Label htmlFor="geo-enabled" className="font-medium cursor-pointer">
+                <Label htmlFor="geo-enabled" className="cursor-pointer font-medium">
                   Bloqueio Geográfico Ativo
                 </Label>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground text-sm">
                   Apenas países na whitelist terão acesso
                 </p>
               </div>
@@ -160,17 +154,17 @@ export function GeoBlockingManager() {
             <Switch
               id="geo-enabled"
               checked={settings?.enabled ?? false}
-              onCheckedChange={(checked) => updateSettings({ enabled: checked, mode: 'whitelist' })}
+              onCheckedChange={(checked) => updateSettings({ enabled: checked, mode: "whitelist" })}
               disabled={isUpdating}
               aria-label="Ativar bloqueio geográfico"
             />
           </div>
 
           {/* Mode Info */}
-          <div className="flex items-center gap-2 p-3 rounded-md bg-primary/5 border border-primary/20">
-            <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" />
+          <div className="bg-primary/5 border-primary/20 flex items-center gap-2 rounded-md border p-3">
+            <ShieldCheck className="text-primary h-5 w-5" aria-hidden="true" />
             <div className="text-sm">
-              <span className="font-medium text-foreground">Modo Whitelist Ativo:</span>
+              <span className="text-foreground font-medium">Modo Whitelist Ativo:</span>
               <span className="text-muted-foreground ml-1">
                 Somente países listados abaixo podem acessar o sistema
               </span>
@@ -180,13 +174,13 @@ export function GeoBlockingManager() {
           {/* Additional Security Options */}
           <div className="grid gap-4 md:grid-cols-3">
             {[
-              { id: 'block-vpn', label: 'Bloquear VPN', key: 'block_vpn' as const },
-              { id: 'block-proxy', label: 'Bloquear Proxy', key: 'block_proxy' as const },
-              { id: 'block-tor', label: 'Bloquear Tor', key: 'block_tor' as const },
+              { id: "block-vpn", label: "Bloquear VPN", key: "block_vpn" as const },
+              { id: "block-proxy", label: "Bloquear Proxy", key: "block_proxy" as const },
+              { id: "block-tor", label: "Bloquear Tor", key: "block_tor" as const },
             ].map((opt) => (
-              <div key={opt.id} className="flex items-center justify-between p-3 rounded-md border">
-                <Label htmlFor={opt.id} className="flex items-center gap-2 cursor-pointer">
-                  <AlertTriangle className="h-4 w-4 text-warning" aria-hidden="true" />
+              <div key={opt.id} className="flex items-center justify-between rounded-md border p-3">
+                <Label htmlFor={opt.id} className="flex cursor-pointer items-center gap-2">
+                  <AlertTriangle className="text-warning h-4 w-4" aria-hidden="true" />
                   {opt.label}
                 </Label>
                 <Switch
@@ -201,12 +195,12 @@ export function GeoBlockingManager() {
           </div>
 
           {/* Log Option */}
-          <div className="flex items-center justify-between p-3 rounded-md border">
-            <Label htmlFor="log-blocked" className="flex items-center gap-2 cursor-pointer">
-              <MapPin className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+          <div className="flex items-center justify-between rounded-md border p-3">
+            <Label htmlFor="log-blocked" className="flex cursor-pointer items-center gap-2">
+              <MapPin className="text-muted-foreground h-4 w-4" aria-hidden="true" />
               <span>
                 <span className="block">Registrar tentativas bloqueadas</span>
-                <span className="block text-xs text-muted-foreground">
+                <span className="text-muted-foreground block text-xs">
                   Salvar logs de acessos negados
                 </span>
               </span>
@@ -232,8 +226,7 @@ export function GeoBlockingManager() {
             </CardTitle>
             <Badge variant="outline" className="gap-1">
               <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-              {whitelistedCountries.length}{' '}
-              {whitelistedCountries.length === 1 ? 'país' : 'países'}
+              {whitelistedCountries.length} {whitelistedCountries.length === 1 ? "país" : "países"}
             </Badge>
           </div>
         </CardHeader>
@@ -253,8 +246,8 @@ export function GeoBlockingManager() {
                   <span className="truncate">
                     {selectedCountryLabel ||
                       (availableCountries.length === 0
-                        ? 'Todos os países já estão na whitelist'
-                        : 'Selecione um país para adicionar...')}
+                        ? "Todos os países já estão na whitelist"
+                        : "Selecione um país para adicionar...")}
                   </span>
                   <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
                 </Button>
@@ -276,8 +269,8 @@ export function GeoBlockingManager() {
                         >
                           <Check
                             className={cn(
-                              'mr-2 h-4 w-4',
-                              selectedCountry === country.code ? 'opacity-100' : 'opacity-0',
+                              "mr-2 h-4 w-4",
+                              selectedCountry === country.code ? "opacity-100" : "opacity-0"
                             )}
                             aria-hidden="true"
                           />
@@ -285,7 +278,7 @@ export function GeoBlockingManager() {
                             {getCountryFlag(country.code)}
                           </span>
                           {country.name}
-                          <span className="ml-1 text-muted-foreground">({country.code})</span>
+                          <span className="text-muted-foreground ml-1">({country.code})</span>
                         </CommandItem>
                       ))}
                     </CommandGroup>
@@ -312,7 +305,7 @@ export function GeoBlockingManager() {
           {/* Search na whitelist (estado independente) */}
           <div className="relative">
             <Search
-              className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
+              className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
               aria-hidden="true"
             />
             <Input
@@ -328,13 +321,13 @@ export function GeoBlockingManager() {
           {/* Whitelist */}
           <ScrollArea className="h-[400px]">
             {filteredWhitelist.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
-                <Globe className="h-12 w-12 mb-4 opacity-50" aria-hidden="true" />
+              <div className="text-muted-foreground flex flex-col items-center justify-center py-12">
+                <Globe className="mb-4 h-12 w-12 opacity-50" aria-hidden="true" />
                 <p className="font-medium">
-                  {q ? 'Nenhum país corresponde à busca' : 'Nenhum país na whitelist'}
+                  {q ? "Nenhum país corresponde à busca" : "Nenhum país na whitelist"}
                 </p>
                 <p className="text-sm">
-                  {q ? 'Ajuste os termos de busca' : 'Adicione países para permitir o acesso'}
+                  {q ? "Ajuste os termos de busca" : "Adicione países para permitir o acesso"}
                 </p>
               </div>
             ) : (
@@ -342,7 +335,7 @@ export function GeoBlockingManager() {
                 {filteredWhitelist.map((block) => (
                   <div
                     key={block.id}
-                    className="flex items-center justify-between p-3 rounded-md border bg-card hover:bg-muted/50 transition-colors"
+                    className="bg-card hover:bg-muted/50 flex items-center justify-between rounded-md border p-3 transition-colors"
                   >
                     <div className="flex items-center gap-3">
                       <span className="text-2xl" aria-hidden="true">
@@ -355,8 +348,8 @@ export function GeoBlockingManager() {
                             {block.country_code}
                           </Badge>
                         </div>
-                        <p className="text-xs text-muted-foreground">
-                          Adicionado{' '}
+                        <p className="text-muted-foreground text-xs">
+                          Adicionado{" "}
                           {formatDistanceToNow(new Date(block.created_at), {
                             addSuffix: true,
                             locale: ptBR,
@@ -365,15 +358,15 @@ export function GeoBlockingManager() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Badge variant={block.is_active ? 'default' : 'secondary'}>
+                      <Badge variant={block.is_active ? "default" : "secondary"}>
                         {block.is_active ? (
                           <>
-                            <CheckCircle2 className="h-3 w-3 mr-1" aria-hidden="true" />
+                            <CheckCircle2 className="mr-1 h-3 w-3" aria-hidden="true" />
                             Ativo
                           </>
                         ) : (
                           <>
-                            <XCircle className="h-3 w-3 mr-1" aria-hidden="true" />
+                            <XCircle className="mr-1 h-3 w-3" aria-hidden="true" />
                             Inativo
                           </>
                         )}
@@ -383,7 +376,7 @@ export function GeoBlockingManager() {
                         onCheckedChange={(checked) =>
                           toggleCountry({ id: block.id, isActive: checked })
                         }
-                        aria-label={`${block.is_active ? 'Desativar' : 'Ativar'} ${block.country_name}`}
+                        aria-label={`${block.is_active ? "Desativar" : "Ativar"} ${block.country_name}`}
                       />
                       <Button
                         variant="ghost"
@@ -406,33 +399,31 @@ export function GeoBlockingManager() {
       {/* Status Summary */}
       <Card
         className={
-          settings?.enabled
-            ? 'border-success/50 bg-success/5'
-            : 'border-warning/50 bg-warning/5'
+          settings?.enabled ? "border-success/50 bg-success/5" : "border-warning/50 bg-warning/5"
         }
       >
         <CardContent className="py-4">
           <div className="flex items-center gap-3">
             {settings?.enabled ? (
               <>
-                <ShieldCheck className="h-6 w-6 text-success" aria-hidden="true" />
+                <ShieldCheck className="text-success h-6 w-6" aria-hidden="true" />
                 <div>
-                  <p className="font-medium text-foreground">Proteção Geográfica Ativa</p>
-                  <p className="text-sm text-muted-foreground">
-                    Apenas acessos de {whitelistedCountries.length}{' '}
-                    {whitelistedCountries.length === 1 ? 'país' : 'países'} são permitidos
-                    {settings?.block_vpn && ' • VPN bloqueada'}
-                    {settings?.block_proxy && ' • Proxy bloqueado'}
-                    {settings?.block_tor && ' • Tor bloqueado'}
+                  <p className="text-foreground font-medium">Proteção Geográfica Ativa</p>
+                  <p className="text-muted-foreground text-sm">
+                    Apenas acessos de {whitelistedCountries.length}{" "}
+                    {whitelistedCountries.length === 1 ? "país" : "países"} são permitidos
+                    {settings?.block_vpn && " • VPN bloqueada"}
+                    {settings?.block_proxy && " • Proxy bloqueado"}
+                    {settings?.block_tor && " • Tor bloqueado"}
                   </p>
                 </div>
               </>
             ) : (
               <>
-                <AlertTriangle className="h-6 w-6 text-warning" aria-hidden="true" />
+                <AlertTriangle className="text-warning h-6 w-6" aria-hidden="true" />
                 <div>
-                  <p className="font-medium text-foreground">Proteção Geográfica Desativada</p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-foreground font-medium">Proteção Geográfica Desativada</p>
+                  <p className="text-muted-foreground text-sm">
                     Acessos de qualquer país são permitidos
                   </p>
                 </div>
@@ -451,8 +442,8 @@ export function GeoBlockingManager() {
           <AlertDialogHeader>
             <AlertDialogTitle>Remover país da whitelist?</AlertDialogTitle>
             <AlertDialogDescription>
-              Acessos deste país serão bloqueados se a proteção geográfica estiver ativa.
-              Esta ação pode ser desfeita adicionando o país novamente.
+              Acessos deste país serão bloqueados se a proteção geográfica estiver ativa. Esta ação
+              pode ser desfeita adicionando o país novamente.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -462,9 +453,7 @@ export function GeoBlockingManager() {
               onClick={handleConfirmDelete}
               disabled={isRemoving}
             >
-              {isRemoving && (
-                <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />
-              )}
+              {isRemoving && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -324,7 +324,7 @@ export default function TeamDetailPage() {
             <AlertDialogFooter>
               <AlertDialogCancel disabled={removeMember.isPending}>Cancelar</AlertDialogCancel>
               <AlertDialogAction
-              variant="destructive"
+                variant="destructive"
                 onClick={handleConfirmRemove}
                 disabled={removeMember.isPending}
               >
