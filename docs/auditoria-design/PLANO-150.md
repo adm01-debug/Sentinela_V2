@@ -72,12 +72,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E020 — Empilhar no celular os títulos, botões e filtros que saem da tela em 8 telas (A/M)
 - [ ] E021 — Impedir que as abas das normas cubram o conteúdo da tela (A/P)
 - [x] E022 — Impedir que a versão e o menu de ações saiam da tela em Dispositivos (A/P)
-- [ ] E023 — Mostrar sem corte a borda e a situação das sessões gravadas (A/P)
-- [ ] E024 — Trocar o texto por um ícone nos dias do calendário no celular (A/P)
+- [x] E023 — Mostrar sem corte a borda e a situação das sessões gravadas (A/P)
+- [x] E024 — Trocar o texto por um ícone nos dias do calendário no celular (A/P)
 - [x] E025 — Impedir que nome longo empurre Ponto e Projetos para o lado no celular (A/P)
 - [x] E026 — Desligar o "carregando" eterno do resultado de Métricas (A/P)
-- [ ] E027 — Deixar legíveis no tema escuro o conteúdo do relatório e as notas de resolução (A/P)
-- [ ] E028 — Impedir que os cartões da Análise de produtividade estourem a tela no celular (A/P)
+- [x] E027 — Deixar legíveis no tema escuro o conteúdo do relatório e as notas de resolução (A/P)
+- [x] E028 — Impedir que os cartões da Análise de produtividade estourem a tela no celular (A/P)
 - [ ] E029 — Conter em 6 telas os cartões que passam da largura do celular (A/M)
 - [ ] E030 — Parar de sobrepor as linhas do histórico de auditoria no celular (A/P)
 - [x] E031 — Impedir que texto longo empurre os cartões de Segurança e Digitação para fora do celular (A/P)
@@ -190,7 +190,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 **Onda 8 — Navegação e acessibilidade**
 
-- [ ] E120 — Manter o botão do menu no topo em todas as telas do celular (A/P)
+- [x] E120 — Manter o botão do menu no topo em todas as telas do celular (A/P)
 - [x] E121 — Avisar quando a pessoa não tem acesso à tela que abriu (A/P)
 - [x] E122 — Tirar da trilha do topo os links que levam a página inexistente (A/P)
 - [x] E123 — Retirar o menu Ações sem função do painel de comentários da violação (A/P)
@@ -480,7 +480,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -nE '"(mt-1 )?flex justify-center gap-[34]( mt-2)?"' src/pages/ViolationsPage.tsx src/pages/GamificationPage.tsx src/pages/EmployeesPage.tsx | wc -l` deve dar 0 (hoje 3). `grep -nE 'height=\{250\}|h-\[250px\]' src/components/ViolationsByEmployeeChart.tsx | wc -l` deve dar 0 (hoje 2). Em 1366px e em 375px, toda legenda fica dentro do próprio cartão e o gráfico Por Funcionário não encosta nos filtros.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E019 — Manter os botões da violação visíveis com descrição longa e no celular
 
@@ -508,7 +508,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -lE 'flex-col gap-3 sm:flex-row' src/pages/ViolationsPage.tsx src/pages/TimesheetsPage.tsx src/pages/ProjectsPage.tsx src/pages/AdminTelemetriaPage.tsx src/pages/WebhooksPage.tsx src/pages/ActivityTimelinePage.tsx | wc -l` deve dar 6 ou mais (hoje 0). `grep -n 'className="flex gap-2">' src/pages/admin/DisputeEscalationAuditPage.tsx | wc -l` deve dar 0 (hoje 1). `grep -n '"w-\[220px\]"' src/pages/admin/ComplianceFrameworksPage.tsx | wc -l` deve dar 0 (hoje 1). Em 375px, nas 8 telas, todos os botões e filtros do topo e os botões de cada webhook aparecem inteiros, sem rolar para o lado; em 1366px nada muda de lugar.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E021 — Impedir que as abas das normas cubram o conteúdo da tela
 
@@ -550,7 +550,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -n '\[&>div\]:!block' src/components/ui/scroll-area.tsx | wc -l` deve dar 1 ou mais (hoje 0). `grep -n 'grid gap-6 lg:grid-cols-3' src/pages/admin/SessionRecordingsPage.tsx | wc -l` deve dar 0 (hoje 1). Em 1366px e em 375px, cada sessão mostra a borda direita e o selo da situação inteiros. Conferir também o menu lateral, os avisos do topo e a tela Segurança, que usam a mesma área de rolagem.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E024 — Trocar o texto por um ícone nos dias do calendário no celular
 
@@ -564,7 +564,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -n 'text-\[10px\] leading-tight' src/pages/CalendarPage.tsx | wc -l` deve dar 0 (hoje 1). `grep -n 'sm:hidden' src/pages/CalendarPage.tsx | wc -l` deve dar 1 ou mais (hoje 0). Em 375px nenhum texto sai do próprio dia e cada situação tem um ícone diferente; em 1366px o nome aparece por extenso, em letra de 12px.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E025 — Impedir que nome longo empurre Ponto e Projetos para o lado no celular
 
@@ -606,7 +606,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -n 'prose' src/pages/ReportDetailPage.tsx src/components/ui/RichTextEditor.tsx | grep -v 'dark:prose-invert' | wc -l` deve dar 0 (hoje 2). No tema escuro, o texto do relatório e o texto digitado nas notas de resolução ficam claros sobre fundo escuro, com contraste de 4,5 para 1 ou mais; no tema claro continuam escuros.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E028 — Impedir que os cartões da Análise de produtividade estourem a tela no celular
 
@@ -620,7 +620,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -nE '<div className="grid gap-[46] md:grid-cols-[23]">' src/pages/AnalyticsProductivityPage.tsx | wc -l` deve dar 0 (hoje 3). Em 375px, com um nome de 80 letras sem espaço, nenhum cartão passa da tela, o nome termina em reticências e a porcentagem continua visível.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E029 — Conter em 6 telas os cartões que passam da largura do celular
 
@@ -1922,7 +1922,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Condição removida: `rg -n '^\s*\{isDashboard && \($' src/components/Header.tsx | wc -l` (hoje 1, alvo 0). Na tela, em 375 px: o botão "Abrir menu de navegação" existe em /time-clock e abre o menu; em /violations/:id aparecem menu e voltar, sem rolagem lateral no topo.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E121 — Avisar quando a pessoa não tem acesso à tela que abriu
 

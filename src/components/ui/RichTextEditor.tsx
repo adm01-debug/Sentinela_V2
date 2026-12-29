@@ -235,7 +235,7 @@ export function RichTextEditor({
         aria-multiline="true"
         aria-label={placeholder}
         className={cn(
-          "prose prose-sm max-w-none overflow-auto p-4 outline-none",
+          "prose prose-sm dark:prose-invert max-w-none overflow-auto p-4 outline-none",
           "focus:outline-none"
         )}
         style={{ minHeight, maxHeight }}

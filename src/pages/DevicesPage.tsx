@@ -203,7 +203,7 @@ export default function DevicesPage() {
         </Card>
         <Card>
           <CardContent className="flex items-center gap-2 p-3">
-            <Smartphone className="text-accent-foreground h-5 w-5 shrink-0" />
+            <Smartphone className="text-accent h-5 w-5 shrink-0" />
             <div className="min-w-0">
               <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.mobile}</p>
               <p className="text-muted-foreground truncate text-xs">Mobile</p>
