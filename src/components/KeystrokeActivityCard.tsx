@@ -5,6 +5,7 @@ import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
+import { formatNumber } from "@/lib/utils/number";
 
 interface KeystrokeLog {
   id: string;
@@ -114,7 +115,7 @@ export function KeystrokeActivityCard() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-lg font-bold">{log.keystrokes_count.toLocaleString()}</p>
+                  <p className="text-lg font-bold">{formatNumber(log.keystrokes_count)}</p>
                   <p className="text-muted-foreground text-xs">teclas</p>
                 </div>
                 <div className="ml-4 text-right">

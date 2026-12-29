@@ -45,6 +45,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkSchedulesPage, formatWorkDays, WEEKDAYS } from "@/hooks/useWorkSchedulesPage";
+import { format, parseISO } from 'date-fns';
 
 const rotuloSituacao: Record<string, string> = {
   vigente: "Vigente nesta data",
@@ -282,7 +283,7 @@ export default function WorkSchedulesPage() {
               </div>
               <p className="text-muted-foreground pb-2 text-sm">
                 {funcionariosComVigente} de {Object.keys(vigentesPorFuncionario).length}{" "}
-                funcionário(s) com escala vigente em {dataVigente}.
+                funcionários com escala válida em {format(parseISO(dataVigente), "dd/MM/yyyy")}.
               </p>
             </CardContent>
           </Card>
@@ -315,13 +316,15 @@ export default function WorkSchedulesPage() {
                       {es.schedule_name || "Escala removida"}
                     </p>
                     <p className="text-muted-foreground text-xs">
-                      A partir de {es.effective_from}
-                      {es.effective_until ? ` até ${es.effective_until}` : ""}
+                      A partir de {format(parseISO(es.effective_from), "dd/MM/yyyy")}
+                      {es.effective_until
+                        ? ` até ${format(parseISO(es.effective_until), "dd/MM/yyyy")}`
+                        : ""}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
                     {vigentesPorFuncionario[es.employee_id]?.id === es.id && (
-                      <span className="text-xs text-green-600">Vale em {dataVigente}</span>
+                      <span className="text-xs text-green-600">Vale em {format(parseISO(dataVigente), "dd/MM/yyyy")}</span>
                     )}
                     <Button
                       variant="outline"

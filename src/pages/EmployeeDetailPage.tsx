@@ -105,7 +105,7 @@ export default function EmployeeDetailPage() {
               "Sem escala vigente nesta data"}
           </span>
         </div>
-        <span className="text-muted-foreground text-sm">Escala vigente em {journeyDate}</span>
+        <span className="text-muted-foreground text-sm">Data consultada: {format(parseISO(journeyDate), "dd/MM/yyyy")}</span>
         {escalaVigente && (
           <span className="text-muted-foreground text-sm">
             {formatWorkDays(escalaVigente.work_days ?? [])} · {escalaVigente.start_time} às{" "}
@@ -119,9 +119,9 @@ export default function EmployeeDetailPage() {
         )}
         {escalaAtribuicao && (
           <span className="text-muted-foreground text-xs">
-            Atribuída desde {escalaAtribuicao.effective_from.slice(0, 10)}
+            Atribuída desde {format(parseISO(escalaAtribuicao.effective_from), "dd/MM/yyyy")}
             {escalaAtribuicao.effective_until
-              ? ` até ${escalaAtribuicao.effective_until.slice(0, 10)}`
+              ? ` até ${format(parseISO(escalaAtribuicao.effective_until), "dd/MM/yyyy")}`
               : ""}
           </span>
         )}

@@ -31,13 +31,14 @@ import {
   useCollaborationSentimentDaily,
   type SentimentoPessoa,
 } from "@/hooks/useCollaborationSentiment";
+import { formatNumber } from '@/lib/utils/number';
 
 const DIAS = [7, 30, 90];
 
 function formatarNota(nota: number | null): string {
   if (nota === null) return "—";
   const sinal = nota > 0 ? "+" : "";
-  return `${sinal}${nota.toFixed(1)}`;
+  return `${sinal}${formatNumber(nota, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`;
 }
 
 function formatarDia(dia: string): string {

@@ -30,6 +30,7 @@ import {
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useAcknowledgmentReport, formatAckDuration } from "@/hooks/useAcknowledgmentReport";
 import { exportAcknowledgmentCsv, exportAcknowledgmentPdf } from "@/utils/acknowledgmentReportPdf";
+import { formatPercent } from '@/lib/utils/number';
 
 export default function AcknowledgmentReportPage() {
   // Janela e funcionario vivem no endereco
@@ -379,7 +380,7 @@ export default function AcknowledgmentReportPage() {
                     <TableCell className="text-warning text-right">{e.pending}</TableCell>
                     <TableCell className="text-right">
                       <Badge variant={rateVariant(e.ackRate, e.notified)}>
-                        {e.notified === 0 ? "-" : `${e.ackRate.toFixed(1)}%`}
+                        {e.notified === 0 ? "-" : formatPercent(e.ackRate, 1)}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-muted-foreground text-right">

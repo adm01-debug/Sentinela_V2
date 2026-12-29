@@ -25,18 +25,7 @@ import {
   type RecordingSession,
   type RecordingStatus,
 } from "@/hooks/useRecordingSessions";
-
-function formatBytes(bytes: number): string {
-  if (!bytes) return "0 MB";
-  const mb = bytes / (1024 * 1024);
-  if (mb >= 1024) return `${(mb / 1024).toFixed(1)} GB`;
-  return `${mb.toFixed(1)} MB`;
-}
-
-function formatHours(seconds: number): string {
-  const hours = seconds / 3600;
-  return hours >= 1 ? `${hours.toFixed(1)} h` : `${Math.round(seconds / 60)} min`;
-}
+import { formatBytes, formatHours } from '@/lib/utils/number';
 
 export default function SessionRecordingsPage() {
   const [employeeName, setEmployeeName] = useState("");
@@ -87,7 +76,7 @@ export default function SessionRecordingsPage() {
           <CardContent className="flex items-center gap-3 p-4">
             <TimerReset className="text-primary h-5 w-5" aria-hidden="true" />
             <div>
-              <p className="text-2xl font-semibold">{formatHours(stats.totalSeconds)}</p>
+              <p className="text-2xl font-semibold">{formatHours(stats.totalSeconds / 3600)}</p>
               <p className="text-muted-foreground text-xs">Tempo gravado</p>
             </div>
           </CardContent>

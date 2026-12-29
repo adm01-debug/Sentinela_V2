@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
+import { formatHours } from '@/lib/utils/number';
 
 interface MttrRow {
   integration_id: string;
@@ -21,8 +22,8 @@ function fmt(sec: number | null | undefined): string {
   if (!sec || sec < 0) return "—";
   if (sec < 60) return `${sec}s`;
   if (sec < 3600) return `${Math.round(sec / 60)}min`;
-  if (sec < 86400) return `${(sec / 3600).toFixed(1)}h`;
-  return `${(sec / 86400).toFixed(1)}d`;
+  if (sec < 86400) return formatHours(sec / 3600);
+  return formatHours(sec / 3600);
 }
 
 function severityForMttr(sec: number): "default" | "secondary" | "destructive" {

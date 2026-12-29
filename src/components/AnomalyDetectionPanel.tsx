@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAnomalyDetection } from "@/hooks/useAnomalyDetection";
 import { SEVERITY_BADGE_VARIANT, SEVERITY_LABEL, type BadgeVariant } from "@/lib/severity";
+import { formatDateTime } from '@/lib/utils/date';
 
 export const AnomalyDetectionPanel = () => {
   const {
@@ -86,7 +87,7 @@ export const AnomalyDetectionPanel = () => {
                       </Badge>
                       <span className="text-muted-foreground text-xs">
                         {Math.round(anomaly.probability * 100)}% de confiança ·{" "}
-                        {anomaly.timestamp.toLocaleString()}
+                        {formatDateTime(anomaly.timestamp)}
                       </span>
                     </div>
                     <p className="text-foreground text-sm">{anomaly.description}</p>

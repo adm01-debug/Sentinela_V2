@@ -35,6 +35,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SearchInput } from "@/components/ui/SearchInput";
+import { formatHours } from '@/lib/utils/number';
 
 function HoursTrackingPage() {
   const [period, setPeriod] = useState("week");
@@ -286,7 +287,7 @@ function HoursTrackingPage() {
                     <p className="text-muted-foreground text-xs">{emp.department || "—"}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-bold">{emp.hours}h</p>
+                    <p className="text-sm font-bold">{formatHours(emp.hours)}</p>
                     <div className="bg-muted h-1.5 w-24 overflow-hidden rounded-full">
                       <div
                         className="bg-primary h-full rounded-full"
@@ -324,7 +325,7 @@ function HoursTrackingPage() {
                     style={{ backgroundColor: proj.color }}
                   />
                   <p className="flex-1 text-sm font-medium">{proj.name}</p>
-                  <p className="text-sm font-bold">{proj.hours}h</p>
+                  <p className="text-sm font-bold">{formatHours(proj.hours)}</p>
                 </div>
               ))}
               {projectHours.length === 0 && (

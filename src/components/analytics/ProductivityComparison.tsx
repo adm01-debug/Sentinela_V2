@@ -26,6 +26,7 @@ import {
   type EmployeeProductivity,
   type ProductivityFilters,
 } from "@/hooks/useProductivityComparison";
+import { formatHours } from '@/lib/utils/number';
 
 const ALL = "all";
 
@@ -215,8 +216,8 @@ export function ProductivityComparison({ days }: ProductivityComparisonProps) {
                           </Badge>
                         )}
                       </TableCell>
-                      <TableCell className="text-right">{row.active_time_hours}h</TableCell>
-                      <TableCell className="text-right">{row.idle_time_hours}h</TableCell>
+                      <TableCell className="text-right">{formatHours(row.active_time_hours)}</TableCell>
+                      <TableCell className="text-right">{formatHours(row.idle_time_hours)}</TableCell>
                       <TableCell className="text-right">{row.applications_used}</TableCell>
                       <TableCell className="text-right">{row.violations_count}</TableCell>
                       <TableCell className="text-right">

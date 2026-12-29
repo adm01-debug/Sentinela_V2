@@ -456,7 +456,7 @@ export default function SIEMPage() {
                       {outbox.slice(0, OUTBOX_LIMIT).map((entry) => (
                         <TableRow key={entry.id}>
                           <TableCell className="text-xs whitespace-nowrap">
-                            <div>{format(new Date(entry.enqueued_at), "dd/MM HH:mm")}</div>
+                            <div>{format(new Date(entry.enqueued_at), "dd/MM/yyyy HH:mm")}</div>
                             <div className="text-muted-foreground">
                               {formatAge(entry.enqueued_at)}
                             </div>
@@ -524,7 +524,7 @@ export default function SIEMPage() {
                       {deliveries.slice(0, DELIVERY_LIMIT).map((entry) => (
                         <TableRow key={entry.id}>
                           <TableCell className="text-xs whitespace-nowrap">
-                            {format(new Date(entry.delivered_at), "dd/MM HH:mm:ss")}
+                            {format(new Date(entry.delivered_at), "dd/MM/yyyy HH:mm:ss")}
                           </TableCell>
                           <TableCell className="text-xs">
                             {connectorName(entry.connector_id)}

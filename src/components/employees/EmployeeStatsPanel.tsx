@@ -8,6 +8,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { StatCard } from "@/components/StatCard";
+import { formatHours } from '@/lib/utils/number';
 
 export interface EmployeeStatsData {
   productivity: number;
@@ -92,7 +93,7 @@ export function EmployeeStatsPanel({
         />
         <StatCard
           title="Média de horas por dia"
-          value={`${stats.avgHoursPerDay}h`}
+          value={formatHours(stats.avgHoursPerDay)}
           icon={Clock}
           iconColor="bg-info/10 text-info"
           accentColor="info"

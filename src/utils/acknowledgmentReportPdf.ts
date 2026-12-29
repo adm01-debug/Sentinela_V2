@@ -12,6 +12,7 @@ import type {
   EmployeeAckStats,
 } from '@/hooks/useAcknowledgmentReport';
 import { formatAckDuration } from '@/hooks/useAcknowledgmentReport';
+import { formatPercent } from '@/lib/utils/number';
 
 function fmt(iso: string | null): string {
   if (!iso) return '—';
@@ -131,7 +132,7 @@ export function exportAcknowledgmentPdf(
   drawMetricCard(
     doc,
     'Taxa de ciência',
-    `${data.totals.ackRate.toFixed(1)}%`,
+    formatPercent(data.totals.ackRate, 1),
     14 + (cardW + 4) * 3,
     y,
     cardW,
@@ -161,7 +162,7 @@ export function exportAcknowledgmentPdf(
       e.acknowledged,
       e.pending,
       e.notNotified,
-      `${e.ackRate.toFixed(1)}%`,
+      formatPercent(e.ackRate, 1),
       formatAckDuration(e.avgAckSeconds),
     ]),
     styles: { fontSize: 8, cellPadding: 2 },

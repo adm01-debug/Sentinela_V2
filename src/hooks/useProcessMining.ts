@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { formatHours } from '@/lib/utils/number';
 
 export interface IncidenteCaminho {
   violation_id: string;
@@ -172,8 +173,8 @@ export function formatarHoras(h: number | null): string {
   if (h === null || Number.isNaN(h)) return "—";
   const absoluto = Math.abs(h);
   if (absoluto < 1) return `${Math.round(absoluto * 60)}min`;
-  if (absoluto < 48) return `${absoluto.toFixed(1).replace(".0", "")}h`;
-  return `${(absoluto / 24).toFixed(1).replace(".0", "")}d`;
+  if (absoluto < 48) return formatHours(absoluto);
+  return formatHours(absoluto);
 }
 
 export function formatarMoeda(v: number): string {

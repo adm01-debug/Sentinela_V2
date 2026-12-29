@@ -25,6 +25,7 @@ import {
 import { EmptyState } from "@/components/EmptyState";
 import { diaLocal, useFocusBlocks, useFocusTime } from "@/hooks/useFocusTime";
 import { useToast } from "@/hooks/use-toast";
+import { formatPercent } from '@/lib/utils/number';
 
 function duration(seg: number): string {
   if (!seg) return "—";
@@ -171,7 +172,7 @@ export default function FocusTimePage() {
         <div className="flex items-baseline gap-2">
           <span className="text-muted-foreground text-xs">Proporcao do tempo ativo</span>
           <span className="text-2xl leading-7 font-semibold tabular-nums">
-            {mediaRatio.toFixed(1)}%
+            {formatPercent(mediaRatio, 1)}
           </span>
         </div>
         <div className="flex items-baseline gap-2">
@@ -240,7 +241,7 @@ export default function FocusTimePage() {
                     <TableCell numeric>
                       <div className="flex items-center justify-end gap-1">
                         <TrendingUp className="text-muted-foreground h-3 w-3" />
-                        {Number(r.focus_ratio).toFixed(1)}%
+                        {formatPercent(Number(r.focus_ratio), 1)}
                       </div>
                     </TableCell>
                   </TableRow>

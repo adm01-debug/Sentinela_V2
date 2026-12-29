@@ -34,6 +34,7 @@ import {
   type DisputeCategory,
   type DisputeStatus,
 } from "@/hooks/useViolationDisputes";
+import { formatHours, formatPercent } from '@/lib/utils/number';
 
 export default function DisputeMetricsPage() {
   // Janela vivem no endereco
@@ -157,7 +158,7 @@ export default function DisputeMetricsPage() {
               compact
               icon={TrendingUp}
               title={`Compliance ${DISPUTE_SLA_HOURS}h`}
-              value={`${data.slaCompliancePct.toFixed(1)}%`}
+              value={formatPercent(data.slaCompliancePct, 1)}
               badge={
                 <Badge variant={complianceVariant(data.slaCompliancePct)}>
                   {data.resolvedWithinSla} on-time
@@ -168,9 +169,9 @@ export default function DisputeMetricsPage() {
               compact
               icon={Clock}
               title="Tempo médio de julgamento"
-              value={data.avgResolutionHours ? `${data.avgResolutionHours.toFixed(1)}h` : "—"}
+              value={data.avgResolutionHours ? formatHours(data.avgResolutionHours) : "—"}
               description={
-                data.p90ResolutionHours ? `p90: ${data.p90ResolutionHours.toFixed(1)}h` : ""
+                data.p90ResolutionHours ? `p90: ${formatHours(data.p90ResolutionHours)}` : ""
               }
             />
             <StatCard

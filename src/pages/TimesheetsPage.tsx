@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/table";
 import { TableSkeleton } from "@/components/skeletons";
 import { useToast } from "@/hooks/use-toast";
+import { formatHours } from '@/lib/utils/number';
 
 const statusConfig: Record<
   string,
@@ -299,15 +300,15 @@ function TimesheetsPage() {
                           {ts.period_type === "weekly" ? "Semanal" : "Mensal"}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-right">{ts.regular_hours}h</TableCell>
+                      <TableCell className="text-right">{formatHours(ts.regular_hours)}</TableCell>
                       <TableCell className="text-right">
                         {ts.overtime_hours > 0 ? (
-                          <span className="text-warning">{ts.overtime_hours}h</span>
+                          <span className="text-warning">{formatHours(ts.overtime_hours)}</span>
                         ) : (
                           "0h"
                         )}
                       </TableCell>
-                      <TableCell className="text-right font-medium">{ts.total_hours}h</TableCell>
+                      <TableCell className="text-right font-medium">{formatHours(ts.total_hours)}</TableCell>
                       <TableCell>
                         <Badge variant={stCfg.variant}>{stCfg.label}</Badge>
                       </TableCell>

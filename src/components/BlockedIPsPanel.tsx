@@ -228,7 +228,7 @@ export const BlockedIPsPanel = memo(() => {
     return (
       <Badge variant="outline" className="gap-1">
         <Clock className="h-3 w-3" aria-hidden="true" />
-        {format(expDate, "dd/MM HH:mm", { locale: ptBR })}
+        {format(expDate, "dd/MM/yyyy HH:mm", { locale: ptBR })}
       </Badge>
     );
   };

@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/Skeleton';
 import { useDepartment } from '@/hooks/useDepartments';
 import { useDashboardStats } from '@/hooks/useDashboard';
+import { formatHours } from '@/lib/utils/number';
 
 export default function DepartmentDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -18,7 +19,7 @@ export default function DepartmentDetailPage() {
   if (isLoading) return <div className="p-6"><Skeleton className="h-96" /></div>;
   if (!dept) return <div className="p-6">Departamento não encontrado</div>;
 
-  const productiveHours = ((stats?.productiveSecondsInPeriod ?? 0) / 3600).toFixed(1);
+  const productiveHours = formatHours((stats?.productiveSecondsInPeriod ?? 0) / 3600);
 
   return (
     <div className="p-6 space-y-6">

@@ -38,6 +38,7 @@ import {
   useProcessSettings,
   useSalvarProcessSettings,
 } from "@/hooks/useProcessMining";
+import { formatPercent } from '@/lib/utils/number';
 
 const ETAPA_LABEL: Record<string, string> = {
   detectado: "Detectado",
@@ -224,7 +225,7 @@ export default function ProcessMiningPage() {
               ) : roi?.pct_dentro_do_sla === null || roi?.pct_dentro_do_sla === undefined ? (
                 "—"
               ) : (
-                `${Number(roi.pct_dentro_do_sla).toFixed(1)}%`
+                formatPercent(Number(roi.pct_dentro_do_sla), 1)
               )}
             </CardTitle>
             <p className="text-muted-foreground text-xs">
@@ -349,7 +350,7 @@ export default function ProcessMiningPage() {
                         </TableCell>
                         <TableCell className="text-right">{f.incidentes}</TableCell>
                         <TableCell className="text-right">
-                          {Number(f.pct_do_anterior).toFixed(1)}%
+                          {formatPercent(Number(f.pct_do_anterior), 1)}
                         </TableCell>
                         <TableCell className="text-right">
                           {formatarHoras(f.media_horas_etapa)}

@@ -23,6 +23,8 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { DataError } from "@/components/ui/DataState";
+import { formatPercent } from '@/lib/utils/number';
+import { formatDateTime } from '@/lib/utils/date';
 
 const EdgeFunctionDashboard = () => {
   const {
@@ -107,7 +109,7 @@ const EdgeFunctionDashboard = () => {
             <AlertCircle className="text-destructive h-4 w-4" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{temDados ? `${errorRate.toFixed(1)}%` : "—"}</div>
+            <div className="text-2xl font-bold">{temDados ? formatPercent(errorRate, 1) : "—"}</div>
           </CardContent>
         </Card>
         <Card>
@@ -131,7 +133,7 @@ const EdgeFunctionDashboard = () => {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {temDados ? `${successRate.toFixed(1)}%` : "—"}
+              {temDados ? formatPercent(successRate, 1) : "—"}
             </div>
           </CardContent>
         </Card>
@@ -199,7 +201,7 @@ const EdgeFunctionDashboard = () => {
                   <TableCell numeric>{log.duration_ms}ms</TableCell>
                   <TableCell className="font-mono text-xs">{log.request_id}</TableCell>
                   <TableCell className="text-muted-foreground text-xs">
-                    {new Date(log.created_at).toLocaleString()}
+                    {formatDateTime(log.created_at)}
                   </TableCell>
                 </TableRow>
               ))}
