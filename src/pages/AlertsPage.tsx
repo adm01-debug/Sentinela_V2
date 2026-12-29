@@ -153,16 +153,22 @@ export const AlertsPage = () => {
       </AlertDialog>
 
       {/* Charts — recolhidos para a lista de alertas caber na primeira tela */}
-      {alertsList.length > 0 && (
-        <Collapsible defaultOpen={false}>
-          <div className="flex justify-end">
-            <CollapsibleTrigger asChild>
-              <Button variant="outline" size="sm" className="gap-2">
-                <BarChart3 className="h-4 w-4" />
-                Graficos
-              </Button>
-            </CollapsibleTrigger>
-          </div>
+      <Collapsible defaultOpen={false} className="space-y-3">
+        <AlertFilters
+          filters={filters}
+          onChange={setFilters}
+          graficos={
+            alertsList.length > 0 ? (
+              <CollapsibleTrigger asChild>
+                <Button variant="outline" size="sm" className="gap-2">
+                  <BarChart3 className="h-4 w-4" />
+                  Graficos
+                </Button>
+              </CollapsibleTrigger>
+            ) : undefined
+          }
+        />
+        {alertsList.length > 0 && (
           <CollapsibleContent>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <Card>
@@ -251,11 +257,10 @@ export const AlertsPage = () => {
                 </CardContent>
               </Card>
             </div>
-          </CollapsibleContent>
-        </Collapsible>
-      )}
+                  </CollapsibleContent>
+        )}
+      </Collapsible>
 
-      <AlertFilters filters={filters} onChange={setFilters} />
       {isError ? (
         <DataError
           title="Não foi possível carregar os alertas"
