@@ -16,7 +16,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { StatCard } from "@/components/StatCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -135,10 +135,6 @@ export default function PolicyExemptionsPage() {
             <UserCheck className="h-5 w-5" />
             Lista de isenções
           </CardTitle>
-          <CardDescription>
-            A isenção vale enquanto não passar a data de validade. Expirada, o funcionário volta a
-            confirmar as políticas todos os dias.
-          </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
@@ -231,25 +227,26 @@ export default function PolicyExemptionsPage() {
                             {employee?.department ? ` · ${employee.department}` : ""}
                           </div>
                         </TableCell>
-                        <TableCell className="max-w-[280px] truncate text-sm">
+                        <TableCell className="max-w-[280px] truncate py-1 text-sm">
                           {exemption.reason || <span className="text-muted-foreground">—</span>}
                         </TableCell>
-                        <TableCell className="text-sm whitespace-nowrap">
+                        <TableCell className="py-1 text-sm whitespace-nowrap">
                           {formatDate(exemption.created_at)}
                         </TableCell>
-                        <TableCell className="text-sm whitespace-nowrap">
+                        <TableCell className="py-1 text-sm whitespace-nowrap">
                           {formatDate(exemption.expires_at)}
                         </TableCell>
-                        <TableCell className="whitespace-nowrap">
+                        <TableCell className="py-1 whitespace-nowrap">
                           <Badge variant={state === "active" ? "default" : "secondary"}>
                             {EXEMPTION_STATE_LABEL[state]}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-right">
+                        <TableCell className="py-1 text-right">
                           <div className="flex justify-end gap-1">
                             <Button
                               variant="ghost"
                               size="sm"
+                              className="h-8"
                               onClick={() => handleExtend(exemption, 30)}
                               disabled={isSaving}
                               title="Estender por 30 dias"
@@ -260,6 +257,7 @@ export default function PolicyExemptionsPage() {
                             <Button
                               variant="ghost"
                               size="icon"
+                              className="h-8 w-8"
                               onClick={() => handleOpenEdit(exemption)}
                               aria-label="Editar isenção"
                             >
@@ -268,6 +266,7 @@ export default function PolicyExemptionsPage() {
                             <Button
                               variant="ghost"
                               size="icon"
+                              className="h-8 w-8"
                               onClick={() => setDeletingExemption(exemption)}
                               aria-label="Remover isenção"
                             >

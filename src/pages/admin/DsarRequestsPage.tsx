@@ -201,7 +201,7 @@ export default function DsarRequestsPage() {
                           </span>
                         )}
                       </TableCell>
-                      <TableCell className="text-sm">
+                      <TableCell className="py-1 text-sm">
                         {dsarTypeLabel(req.request_type)}
                         {req.details && (
                           <span
@@ -212,20 +212,25 @@ export default function DsarRequestsPage() {
                           </span>
                         )}
                       </TableCell>
-                      <TableCell className="whitespace-nowrap">
+                      <TableCell className="py-1 whitespace-nowrap">
                         <Badge variant="outline" className={STATUS_STYLE[req.status]}>
                           {DSAR_STATUS_LABEL[req.status]}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
+                      <TableCell className="text-muted-foreground py-1 text-sm whitespace-nowrap">
                         {dataBR(req.created_at)}
                       </TableCell>
                       <TableCell>
                         <PrazoCell req={req} />
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="py-1 text-right">
                         {req.status === "pending" || req.status === "in_progress" ? (
-                          <Button variant="outline" size="sm" onClick={() => abrirTriagem(req)}>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-8"
+                            onClick={() => abrirTriagem(req)}
+                          >
                             Triar
                           </Button>
                         ) : (

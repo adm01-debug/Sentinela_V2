@@ -14,7 +14,7 @@ import { ErrorEmptyState } from "@/components/EmptyStates";
 import { StatCard } from "@/components/StatCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -103,9 +103,6 @@ export default function MonitoringPoliciesPage() {
       <Card>
         <CardHeader>
           <CardTitle>Configurações cadastradas</CardTitle>
-          <CardDescription>
-            Cada política e uma entrada de configuração lida pelo agente instalado no aparelho.
-          </CardDescription>
           <div className="relative max-w-sm">
             <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
             <Input
@@ -162,16 +159,16 @@ export default function MonitoringPoliciesPage() {
                         </div>
                       ) : null}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap">
+                    <TableCell className="py-1 whitespace-nowrap">
                       {policy.screenshot_interval > 0
                         ? `a cada ${policy.screenshot_interval}s`
                         : "desligada"}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap">
+                    <TableCell className="py-1 whitespace-nowrap">
                       {appliesToLabel[policy.applies_to] ?? policy.applies_to}
                     </TableCell>
                     <TableCell>
-                      <div className="flex flex-wrap gap-1">
+                      <div className="flex flex-nowrap gap-1">
                         {policy.app_tracking && <Badge variant="secondary">Apps</Badge>}
                         {policy.url_tracking && <Badge variant="secondary">Sites</Badge>}
                         {policy.location_tracking && <Badge variant="secondary">Local</Badge>}
@@ -191,11 +188,12 @@ export default function MonitoringPoliciesPage() {
                         {policy.is_active ? "Ativa" : "Inativa"}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="py-1 text-right">
                       <div className="flex justify-end gap-2">
                         <Button
                           variant="ghost"
                           size="sm"
+                          className="h-8"
                           onClick={() => handleOpenEdit(policy)}
                           aria-label={`Editar ${policy.name}`}
                         >
@@ -204,6 +202,7 @@ export default function MonitoringPoliciesPage() {
                         <Button
                           variant="ghost"
                           size="sm"
+                          className="h-8"
                           disabled={!policy.is_active}
                           onClick={() => {
                             setDeletingPolicy(policy);
