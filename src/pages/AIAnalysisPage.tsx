@@ -102,7 +102,7 @@ export default function AIAnalysisPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         <Card>
-          <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
+          <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
             <div className="flex items-center gap-2">
               <BarChart3 className="text-primary h-5 w-5" />
               <span className="text-muted-foreground text-sm">Análises</span>
@@ -111,7 +111,7 @@ export default function AIAnalysisPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
+          <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
             <div className="flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-green-500" />
               <span className="text-muted-foreground text-sm">Score Médio</span>
@@ -120,7 +120,7 @@ export default function AIAnalysisPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
+          <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
             <div className="flex items-center gap-2">
               <AlertTriangle className="h-5 w-5 text-orange-500" />
               <span className="text-muted-foreground text-sm">Análises de Risco</span>
@@ -129,7 +129,7 @@ export default function AIAnalysisPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
+          <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
             <div className="flex items-center gap-2">
               <Lightbulb className="h-5 w-5 text-yellow-500" />
               <span className="text-muted-foreground text-sm">Insights</span>

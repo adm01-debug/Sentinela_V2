@@ -320,7 +320,7 @@ export default function VerifyReportSimulatorPage() {
 
       {running && (
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="pt-4">
             <Progress value={progress} />
             <p className="mt-2 text-center text-xs text-muted-foreground">{progress}%</p>
           </CardContent>
