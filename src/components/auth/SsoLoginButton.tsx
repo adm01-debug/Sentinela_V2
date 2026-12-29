@@ -89,7 +89,7 @@ export function SsoLoginButton() {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="voce@suaempresa.com"
+          placeholder="seu.nome@suaempresa.com"
           autoComplete="email"
           className="bg-muted/50 border-muted-foreground/20 focus:border-primary h-11"
           onKeyDown={(e) => {

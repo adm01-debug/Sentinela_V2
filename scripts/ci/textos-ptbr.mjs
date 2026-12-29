@@ -70,7 +70,35 @@ const PARECE_CODIGO = /^[a-z0-9_.:-]+$/u;
 // Caminho de arquivo citado numa tela ou mensagem: tecnico, nao e portugues.
 const CAMINHO_DE_ARQUIVO = /^(?:[\w.-]+\/)+[\w.-]+$/u;
 // Classe do Tailwind embutida em template: bg-success/20, text-warning h-4.
-const PARECE_CLASSE_CSS = /^(?:[!-]?(?:[a-z0-9]+:)*[a-z][\w./[\]%-]*\s*)+$/u;
+// Classe do Tailwind embutida em template: bg-success/20, text-warning h-4-2.
+const PREFIXOS_DE_CLASSE = new Set([
+  "bg", "text", "border", "ring", "outline", "divide", "from", "via", "to",
+  "p", "px", "py", "pt", "pb", "pl", "pr", "m", "mx", "my", "mt", "mb", "ml", "mr",
+  "w", "h", "min", "max", "gap", "space", "grid", "col", "row", "font", "leading",
+  "tracking", "rounded", "shadow", "opacity", "z", "top", "bottom", "left", "right",
+  "inset", "translate", "scale", "rotate", "duration", "delay", "ease", "aspect",
+  "basis", "order", "flex", "items", "justify", "self", "overflow", "object",
+  "cursor", "select", "whitespace", "animate", "transition", "fill", "stroke",
+  "accent", "caret", "resize", "list", "decoration", "break", "hyphens", "indent",
+  "align", "float", "clear", "stroke", "fill", "backdrop", "blur", "brightness",
+  "contrast", "saturate", "grayscale", "invert", "hue", "sepia",
+]);
+
+/** Um trecho feito so de nomes de classe do Tailwind nao e texto de tela. */
+export function pareceClasseCss(trecho) {
+  const partes = trecho.split(/\s+/u).filter(Boolean);
+  if (partes.length === 0) return false;
+  return partes.every((parte) => {
+    if (!/^[a-z0-9:/[\].%!#-]+$/u.test(parte)) return false;
+    if (!/[a-z]/u.test(parte)) return false;
+    // tira variante (md:, hover:) e sinal de importante
+    const semVariante = parte.replace(/^!?(?:[a-z0-9-]+:)+/u, "");
+    const base = semVariante.split("/")[0].split("[" )[0].split(".")[0];
+    const prefixo = base.split("-")[0];
+    return PREFIXOS_DE_CLASSE.has(prefixo);
+  });
+}
+
 
 function escapar(palavra) {
   return palavra.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/ /gu, "\\s+");
@@ -110,7 +138,7 @@ export function classificarTrecho(valor) {
   if (trecho.length < 4) return null;
   if (PARECE_CODIGO.test(trecho)) return null;
   if (CAMINHO_DE_ARQUIVO.test(trecho)) return null;
-  if (PARECE_CLASSE_CSS.test(trecho)) return null;
+  if (pareceClasseCss(trecho)) return null;
   if (!/\p{L}/u.test(trecho)) return null;
 
   const achados = [];
