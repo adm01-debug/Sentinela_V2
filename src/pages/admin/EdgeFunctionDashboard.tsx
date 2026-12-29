@@ -149,9 +149,9 @@ const EdgeFunctionDashboard = () => {
           <CardContent className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={logs?.slice(0, 20).reverse()}>
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                 <XAxis dataKey="created_at" tick={false} />
-                <YAxis />
+                <YAxis tick={colors.axisTick} stroke={colors.border} />
                 <Tooltip
                   content={
                     <ChartTooltipContent
@@ -172,9 +172,9 @@ const EdgeFunctionDashboard = () => {
           <CardContent className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={logs?.slice(0, 20).reverse()}>
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                 <XAxis dataKey="created_at" tick={false} />
-                <YAxis />
+                <YAxis tick={colors.axisTick} stroke={colors.border} />
                 <Tooltip
                   content={
                     <ChartTooltipContent

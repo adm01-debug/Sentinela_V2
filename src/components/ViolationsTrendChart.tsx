@@ -178,7 +178,7 @@ export function ViolationsTrendChart({
             labelStyle={{ color: c.foreground }}
           />
           <Legend
-            wrapperStyle={{ paddingTop: "20px" }}
+            wrapperStyle={{ paddingTop: "20px", fontSize: 12 }}
             formatter={(value) => {
               const labels: Record<string, string> = {
                 total: "Total",

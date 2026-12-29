@@ -60,7 +60,7 @@ export function BasePieChart({
           ))}
         </Pie>
         <Tooltip content={<ChartTooltipContent valueFormatter={valueFormatter} />} />
-        {showLegend && <Legend wrapperStyle={{ paddingTop: 16 }} />}
+        {showLegend && <Legend wrapperStyle={{ paddingTop: 16, fontSize: 12 }} />}
       </PieChart>
     </ResponsiveContainer>
   );

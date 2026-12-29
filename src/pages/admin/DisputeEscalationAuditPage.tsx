@@ -486,8 +486,8 @@ export default function DisputeEscalationAuditPage() {
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={timeline} margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke={chartColors.border} />
-              <XAxis dataKey="hour" tick={{ fill: chartColors.muted, fontSize: 11 }} />
-              <YAxis allowDecimals={false} tick={{ fill: chartColors.muted, fontSize: 11 }} />
+              <XAxis dataKey="hour" tick={{ fill: chartColors.muted, fontSize: 12 }} />
+              <YAxis allowDecimals={false} tick={{ fill: chartColors.muted, fontSize: 12 }} />
               <Tooltip
                 contentStyle={{
                   backgroundColor: chartColors.card,
@@ -537,8 +537,8 @@ export default function DisputeEscalationAuditPage() {
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={histogram} margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={chartColors.border} />
-                  <XAxis dataKey="label" tick={{ fill: chartColors.muted, fontSize: 11 }} />
-                  <YAxis allowDecimals={false} tick={{ fill: chartColors.muted, fontSize: 11 }} />
+                  <XAxis dataKey="label" tick={{ fill: chartColors.muted, fontSize: 12 }} />
+                  <YAxis allowDecimals={false} tick={{ fill: chartColors.muted, fontSize: 12 }} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: chartColors.card,
