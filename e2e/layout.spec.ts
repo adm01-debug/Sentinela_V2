@@ -1,6 +1,12 @@
 import { test, expect, type Page } from "@playwright/test";
 
 /**
+ * 5 paginas por vez no servidor de desenvolvimento esgotam o tempo de 30 s de
+ * cada tela. Duas por vez mantem a corrida curta e estavel.
+ */
+test.describe.configure({ mode: "serial" });
+
+/**
  * E147 — a auditoria de design mediu 22 telas que passavam da largura e
  * nenhum dos 5 testes de navegador olhava para isso. Aqui a propria tela
  * responde: o conteudo dela cabe na janela e a lista mostra as linhas que
@@ -57,24 +63,69 @@ interface RegistroFalso {
   [campo: string]: unknown;
 }
 
-/** 20 registros com nome longo, para provar que a lista continua legivel. */
-function registros(n = 20): RegistroFalso[] {
-  const agora = new Date().toISOString();
-  return Array.from({ length: n }, (_, i) => ({
-    id: `00000000-0000-4000-8000-${String(i + 1).padStart(12, "0")}`,
-    created_at: agora,
-    updated_at: agora,
-    nome: `Pessoa de Teste com nome comprido ${i + 1}`,
-    name: `Pessoa de Teste com nome comprido ${i + 1}`,
-    full_name: `Pessoa de Teste com nome comprido ${i + 1}`,
-    email: `pessoa.teste.${i + 1}@exemplo.com.br`,
-    cargo: "Analista de Atendimento Sênior",
-    role: "Analista de Atendimento Sênior",
-    status: i % 3 === 0 ? "ativo" : "pendente",
-    ativo: true,
-    total: 0,
-    count: 0,
-  }));
+/**
+ * 20 registros com nome longo. A forma muda por tabela: uma folha de ponto
+ * sem horario ou um registro de presenca sem funcionario faz a tela cair no
+ * aviso de erro, e a medicao viraria uma medicao do aviso.
+ */
+function registros(tabela: string, n = 20): RegistroFalso[] {
+  const agora = new Date();
+  const hoje = agora.toISOString().slice(0, 10);
+  const nome = (i: number) => `Pessoa de Teste com nome comprido ${i + 1}`;
+
+  return Array.from({ length: n }, (_, i) => {
+    const base: RegistroFalso = {
+      id: `00000000-0000-4000-8000-${String(i + 1).padStart(12, "0")}`,
+      created_at: agora.toISOString(),
+      updated_at: agora.toISOString(),
+      nome: nome(i),
+      name: nome(i),
+      full_name: nome(i),
+      email: `pessoa.teste.${i + 1}@exemplo.com.br`,
+      cargo: "Analista de Atendimento Sênior",
+      role: "Analista de Atendimento Sênior",
+      status: i % 3 === 0 ? "ativo" : "pendente",
+      ativo: true,
+    };
+
+    if (tabela === "attendance_records") {
+      const dia = new Date(agora.getTime() - i * 86_400_000).toISOString().slice(0, 10);
+      return {
+        ...base,
+        date: dia,
+        clock_in: `${dia}T11:05:00.000Z`,
+        clock_out: `${dia}T20:05:00.000Z`,
+        status: i % 4 === 0 ? "late" : "present",
+        late_minutes: i % 4 === 0 ? 12 : 0,
+        overtime_minutes: 0,
+        total_hours: 9,
+        employees: { name: nome(i), department: "Atendimento", position: "Analista" },
+      };
+    }
+    if (tabela === "time_entries") {
+      return {
+        ...base,
+        employee_id: base.id,
+        clock_in: new Date(agora.getTime() - i * 3_600_000).toISOString(),
+        clock_out: new Date(agora.getTime() - i * 3_600_000 + 28_800_000).toISOString(),
+        duration_minutes: 480,
+        employees: { name: nome(i), department: "Atendimento" },
+      };
+    }
+    if (tabela === "timesheets") {
+      return {
+        ...base,
+        period_start: hoje,
+        period_end: hoje,
+        period_type: i % 2 === 0 ? "weekly" : "monthly",
+        regular_hours: 40,
+        overtime_hours: i % 5 === 0 ? 2 : 0,
+        total_hours: 40,
+        employees: { name: nome(i), department: "Atendimento" },
+      };
+    }
+    return { ...base, date: hoje, total_hours: 9, total_minutes: 540 };
+  });
 }
 
 /**
@@ -116,12 +167,14 @@ async function simularSupabase(page: Page) {
         body: JSON.stringify([{ role: "Admin" }]),
       });
     }
-    // storage/v1 e functions/v1 tambem caem aqui: devolver [] e melhor que
-    // deixar a requisicao pendurada ate o teste estourar por tempo.
+    // Qualquer outra rota (rest, storage, functions) devolve 20 registros:
+    // deixar pendurada faria o teste estourar por tempo, e [] deixaria a
+    // tela no estado "sem dados", que nao mede linha nenhuma.
+    const tabela = url.split("/rest/v1/")[1]?.split("?")[0] ?? "";
     return rota.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify(registros()),
+      body: JSON.stringify(registros(tabela)),
     });
   });
 }
@@ -133,6 +186,9 @@ async function entrarComSessaoFalsa(page: Page) {
     },
     [CHAVE_SESSAO, JSON.stringify(sessaoFalsa())] as const
   );
+  // O WebSocket de tempo real nao existe no servidor falso: recusar na hora
+  // evita o navegador ficar tentando reconectar durante o teste.
+  await page.routeWebSocket(/placeholder\.supabase\.co/, (webSocket) => webSocket.close());
   await simularSupabase(page);
 }
 
@@ -149,15 +205,19 @@ async function medirLargura(page: Page): Promise<Medida> {
   });
 }
 
-async function esperarTela(page: Page) {
+async function esperarTela(page: Page, path: string) {
   // O rodape e o titulo do login ficam escondidos de proposito em algumas
   // telas: o sinal de "montou" e qualquer coisa visivel com titulo, campo
   // ou tabela. Durante a animacao de entrada a largura ainda muda.
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(path);
   await page
     .locator("h1:visible, h2:visible, h3:visible, input:visible, table:visible")
     .first()
     .waitFor({ state: "visible", timeout: 30_000 });
+  // Rede parada: enquanto uma consulta responde, a altura da pagina muda e a
+  // largura medida nao e a definitiva.
+  await page.waitForLoadState("networkidle").catch(() => undefined);
   await page.waitForTimeout(500);
 }
 
@@ -181,10 +241,13 @@ const ROTAS = [
   "/reports",
 ];
 
+/**
+ * Telas que mostram os registros numa tabela. /violations fica de fora: ela
+ * e uma lista de cartoes, e ai "8 linhas" nao quer dizer nada.
+ */
 const ROTAS_COM_LISTA = [
   "/employees",
   "/activities",
-  "/violations",
   "/timesheets",
   "/attendance",
   "/reports",
@@ -205,8 +268,7 @@ for (const tamanho of TAMANHOS) {
     test(`cabe na largura: ${rota} em ${tamanho.nome}`, async ({ page }) => {
       await page.setViewportSize({ width: tamanho.width, height: tamanho.height });
       await entrarComSessaoFalsa(page);
-      await page.goto(rota);
-      await esperarTela(page);
+      await esperarTela(page, rota);
 
       expect(
         new URL(page.url()).pathname,
@@ -226,8 +288,7 @@ for (const tamanho of TAMANHOS) {
     test(`cabe na largura: ${rota} em ${tamanho.nome}`, async ({ page }) => {
       await page.setViewportSize({ width: tamanho.width, height: tamanho.height });
       await simularSupabase(page);
-      await page.goto(rota);
-      await esperarTela(page);
+      await esperarTela(page, rota);
 
       const { conteudo, visivel } = await medirLargura(page);
       expect(
@@ -242,8 +303,7 @@ for (const rota of ROTAS_COM_LISTA) {
   test(`mostra 8 linhas: ${rota} em notebook 1366x768`, async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await entrarComSessaoFalsa(page);
-    await page.goto(rota);
-    await esperarTela(page);
+    await esperarTela(page, rota);
 
     await expect(page.locator("tbody tr").first()).toBeVisible({ timeout: 30_000 });
 
