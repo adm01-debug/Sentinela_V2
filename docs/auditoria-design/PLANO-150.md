@@ -91,8 +91,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 **Onda 2 — Fundação**
 
 - [x] E038 — Subir o corpo do texto para 14 px e o título de card para 16 px (A/P)
-- [ ] E039 — Criar tons de leitura para verde, âmbar, azul, vermelho e índigo (A/P)
-- [ ] E040 — Clarear textos apagados e o item ativo do menu lateral (A/P)
+- [x] E039 — Criar tons de leitura para verde, âmbar, azul, vermelho e índigo (A/P)
+- [x] E040 — Clarear textos apagados e o item ativo do menu lateral (A/P)
 - [x] E041 — Parar de enfraquecer texto e ícone com opacidade (A/P)
 - [x] E042 — Usar uma só paleta nos gráficos base, com cores que acompanham o tema (A/M)
 - [x] E043 — Escurecer o texto sobre botões e selos verdes, azuis e vermelhos (M/P)
@@ -107,8 +107,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 **Onda 4 — Componentes base**
 
-- [ ] E049 — Baixar o título padrão do card de 22 para 16 px e corrigir a ordem dos títulos (A/P)
-- [ ] E050 — Fazer janelas e painel lateral caberem e rolarem em tela baixa ou celular (A/P)
+- [x] E049 — Baixar o título padrão do card de 22 para 16 px e corrigir a ordem dos títulos (A/P)
+- [x] E050 — Fazer janelas e painel lateral caberem e rolarem em tela baixa ou celular (A/P)
 - [ ] E051 — Compactar as tabelas, prender o cabeçalho e alinhar os números à direita (A/M)
 - [x] E052 — Ficar com um só cabeçalho de página e alinhar 12 telas à margem das demais (A/P)
 - [ ] E053 — Igualar as folgas internas dos cartões com e sem título (A/M)
@@ -790,7 +790,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE -e '--sidebar-muted: 220 (15% 40|12% 45)%|--sidebar-primary: 243 75% (65|68)%|--sidebar-group-label: 220 12% 50%' src/index.css` deve dar 0 (hoje 5); `grep -cF 'from-[hsl(var(--sidebar-primary))]' src/components/AppSidebar.tsx` deve dar 0 (hoje 4). Na tela: no menu, nos dois temas, item ativo, e-mail e nomes de grupo medem 4,5:1 ou mais; o axe não acusa contraste em #main-nav.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E041 — Parar de enfraquecer texto e ícone com opacidade
 
@@ -920,7 +920,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'text-2xl font-semibold leading-none' src/components/ui/card.tsx` deve dar 0 (hoje 1); `grep -c '<h3' src/components/ui/card.tsx` deve dar 0 (hoje 1). Na tela: no Dashboard, "Comece em 4 passos" mede 16 px e o título da página 22 px; o axe não acusa heading-order em Dashboard, Funcionários e Análises.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E038
-- Status: [ ]
+- Status: [x]
 
 ### E050 — Fazer janelas e painel lateral caberem e rolarem em tela baixa ou celular
 
@@ -934,7 +934,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -LE 'max-h-\[85dvh\]' src/components/ui/dialog.tsx src/components/ui/alert-dialog.tsx | wc -l` deve dar 0 (hoje 2); `grep -h 'sm:space-x-2' src/components/ui/dialog.tsx src/components/ui/alert-dialog.tsx src/components/ui/sheet.tsx | wc -l` deve dar 0 (hoje 3); `grep -hF 'w-[400px] sm:w-[540px]' src/components/DashboardCustomizer.tsx src/pages/MonitoringPage.tsx | wc -l` deve dar 0 (hoje 2). Na tela: a 375×667, a janela de funcionário rola até Salvar, com 16 px de borda de cada lado e botões separados por 8 px; o painel de Monitoramento ocupa a largura do celular e rola; o menu do celular continua com 252 px.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E051 — Compactar as tabelas, prender o cabeçalho e alinhar os números à direita
 
@@ -948,7 +948,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Alturas antigas: `rg -n 'h-12 px-4|"p-4 align-middle' src/components/ui/table.tsx | wc -l` → 0 (hoje 2); Cabeçalho preso na base: `rg -n 'sticky top-0' src/components/ui/table.tsx | wc -l` → ≥ 1 (hoje 0); Colunas de número à esquerda: `rg -n '<TableHead>(Chunks|Tentativas|HTTP|Latência|Regiões|Tamanho|Duração|Duration|% em foco|Qtd\. mín\.)</TableHead>' src -g '*.tsx' | wc -l` → 0 (hoje 11); Tabela escrita à mão: `rg -n '<th className="(pr-4 )?pb-2">(Eventos|Médio|p50|p95|Máx\.)</th>' src/components/admin/SlackWebhookMttrCard.tsx | wc -l` → 0 (hoje 5). Na tela, linha de texto simples e cabeçalho medem 40 px, e o cabeçalho continua visível ao rolar a lista de IPs permitidos e o detalhe de violações.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E052 — Ficar com um só cabeçalho de página e alinhar 12 telas à margem das demais
 
