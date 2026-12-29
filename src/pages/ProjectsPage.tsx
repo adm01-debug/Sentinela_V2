@@ -593,9 +593,7 @@ function ProjectsPage() {
                                 )}
                               </div>
                               <div className="flex items-center gap-2">
-                                <Badge
-                                  className={`text-xs ${priorityColors[task.priority] || ""}`}
-                                >
+                                <Badge className={`text-xs ${priorityColors[task.priority] || ""}`}>
                                   {label(TASK_PRIORITY, task.priority)}
                                 </Badge>
                                 {task.estimated_hours && (
