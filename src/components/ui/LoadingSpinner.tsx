@@ -48,7 +48,7 @@ export function BrandedSplash() {
           Sentinela<span className="text-primary not-italic">v2</span>
         </h1>
         <div className="flex flex-col items-center gap-4">
-          <p className="text-sm font-medium text-muted-foreground/80 tracking-widest uppercase">
+          <p className="text-sm font-medium text-muted-foreground tracking-widest uppercase">
             Autenticando acesso seguro
           </p>
           <div className="w-48 h-1 bg-muted rounded-full overflow-hidden">

@@ -15,10 +15,13 @@ export function useChartColors() {
 
     const resolve = (varName: string): string => {
       const val = style.getPropertyValue(varName).trim();
-      return val ? `hsl(${val})` : '#6366f1';
+      return val ? `hsl(${val})` : 'currentColor';
     };
 
+    const series = [1, 2, 3, 4, 5, 6].map((index) => resolve(`--chart-${index}`));
+
     return {
+      series,
       primary: resolve('--primary'),
       accent: resolve('--accent'),
       success: resolve('--success'),

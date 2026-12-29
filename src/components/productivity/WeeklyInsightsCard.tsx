@@ -61,7 +61,7 @@ function InsightRow({ insight }: { insight: ProductivityInsight }) {
       <div className="min-w-0 flex-1 space-y-1.5">
         <div className="flex flex-wrap items-center gap-2">
           <h4 className="text-foreground text-sm font-semibold">{insight.title}</h4>
-          <Badge variant={meta.badgeVariant} className="text-[10px] tracking-wide uppercase">
+          <Badge variant={meta.badgeVariant} className="text-xs tracking-wide uppercase">
             {meta.label}
           </Badge>
           {insight.metric && (
@@ -69,7 +69,7 @@ function InsightRow({ insight }: { insight: ProductivityInsight }) {
           )}
         </div>
         <p className="text-muted-foreground text-sm">{insight.description}</p>
-        <p className="text-foreground/90 text-xs">
+        <p className="text-foreground text-xs">
           <span className="text-primary font-medium">Recomendação: </span>
           {insight.recommendation}
         </p>

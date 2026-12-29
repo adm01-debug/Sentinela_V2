@@ -13,7 +13,7 @@ const avatarVariants = cva(
         sm: "h-8 w-8 text-sm",
         default: "h-10 w-10",
         lg: "h-12 w-12 text-lg",
-        xl: "h-16 w-16 text-xl",
+        xl: "h-16 w-16 text-lg",
         "2xl": "h-20 w-20 text-2xl",
       },
       status: {
@@ -134,7 +134,7 @@ const AvatarGroup = ({ children, max = 4, size = "default", className }: AvatarG
     default: "h-10 w-10 text-sm",
     lg: "h-12 w-12 text-base",
     xl: "h-16 w-16 text-lg",
-    "2xl": "h-20 w-20 text-xl",
+    "2xl": "h-20 w-20 text-lg",
   };
 
   const overlapClasses = {

@@ -150,7 +150,7 @@ export function MyDsarRequestsCard() {
                       <li key={r.id} className="flex flex-wrap items-center gap-2 text-sm">
                         <Badge
                           variant="outline"
-                          className={`text-[10px] ${STATUS_STYLE[r.status]}`}
+                          className={`text-xs ${STATUS_STYLE[r.status]}`}
                         >
                           {DSAR_STATUS_LABEL[r.status]}
                         </Badge>

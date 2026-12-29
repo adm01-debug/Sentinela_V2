@@ -162,7 +162,7 @@ export function ViolationDisputeDialog({
                       </div>
                     )}
                     {d.signature_sha256 && (
-                      <div className="text-[10px] font-mono text-muted-foreground break-all">
+                      <div className="text-xs font-mono text-muted-foreground break-all">
                         SHA-256: {d.signature_sha256}
                       </div>
                     )}

@@ -39,7 +39,7 @@ export function SlaAlertsBadge({ collapsed, className }: Props) {
   return (
     <span
       className={cn(
-        'ml-auto min-w-[20px] rounded-full px-1.5 text-[10px] font-semibold leading-5 text-center',
+        'ml-auto min-w-[20px] rounded-full px-1.5 text-xs font-semibold leading-5 text-center',
         tone,
         className,
       )}

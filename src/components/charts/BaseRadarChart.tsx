@@ -31,13 +31,6 @@ interface BaseRadarChartProps {
   emptyDescription?: string;
 }
 
-const DEFAULT_COLORS = [
-  'hsl(243, 75%, 59%)',
-  'hsl(142, 76%, 36%)',
-  'hsl(38, 92%, 50%)',
-  'hsl(0, 84%, 60%)',
-];
-
 export function BaseRadarChart({
   data,
   series,
@@ -48,7 +41,8 @@ export function BaseRadarChart({
   emptyTitle,
   emptyDescription,
 }: BaseRadarChartProps) {
-  const colors = useChartColors();
+  const chartColors = useChartColors();
+  const colors = chartColors.series;
 
   if (!data.length) {
     return <ChartEmptyState icon={Activity} title={emptyTitle} description={emptyDescription} height={height} />;
@@ -57,20 +51,20 @@ export function BaseRadarChart({
   return (
     <ResponsiveContainer width="100%" height={height}>
       <RadarChart cx="50%" cy="50%" outerRadius="80%" data={data}>
-        <PolarGrid stroke={colors.border} />
+        <PolarGrid stroke={chartColors.border} />
         <PolarAngleAxis
           dataKey={angleKey}
-          tick={{ fill: colors.muted, fontSize: 12 }}
+          tick={{ fill: chartColors.muted, fontSize: 12 }}
         />
         <PolarRadiusAxis
           angle={30}
           domain={[0, 'auto']}
-          tick={{ fill: colors.muted, fontSize: 10 }}
+          tick={{ fill: chartColors.muted, fontSize: 10 }}
         />
         <Tooltip content={<ChartTooltipContent valueFormatter={valueFormatter} />} />
         {showLegend && <Legend wrapperStyle={{ paddingTop: 16 }} />}
         {series.map((s, i) => {
-          const color = s.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length];
+          const color = s.color || colors[i % colors.length];
           return (
             <Radar
               key={s.dataKey}

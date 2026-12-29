@@ -334,7 +334,7 @@ export const AppSidebar = memo(function AppSidebar({
         className={cn(
           embedded
             ? "relative flex h-full w-full flex-col"
-            : "fixed top-0 left-0 z-40 flex h-full flex-col transition-all duration-300",
+            : "fixed top-0 left-0 z-sticky flex h-full flex-col transition-all duration-300",
           "border-r border-[hsl(var(--sidebar-border))] bg-[hsl(var(--sidebar-background))]",
           !embedded && (collapsed ? "w-[60px]" : "w-[252px]")
         )}
@@ -346,7 +346,7 @@ export const AppSidebar = memo(function AppSidebar({
               <div className="from-primary flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br to-[hsl(var(--accent))]">
                 <Shield className="h-4 w-4 text-white" />
               </div>
-              <span className="text-[15px] font-bold tracking-tight text-[hsl(var(--sidebar-accent-foreground))]">
+              <span className="text-base font-bold tracking-tight text-[hsl(var(--sidebar-accent-foreground))]">
                 {APP_NAME}
               </span>
             </div>
@@ -432,7 +432,7 @@ export const AppSidebar = memo(function AppSidebar({
                               to={item.path}
                               onClick={onNavigate}
                               className={cn(
-                                "group relative flex items-center gap-2.5 rounded-md px-2 py-[7px] text-[13px] transition-all duration-150 max-md:min-h-11",
+                                "group relative flex items-center gap-2.5 rounded-md px-2 py-[7px] text-sm transition-all duration-150 max-md:min-h-11",
                                 isActive
                                   ? "bg-[hsl(var(--sidebar-primary)/0.15)] font-medium text-[hsl(var(--sidebar-primary))]"
                                   : "text-[hsl(var(--sidebar-foreground))] hover:bg-[hsl(var(--sidebar-accent))] hover:text-[hsl(var(--sidebar-accent-foreground))]"
@@ -487,14 +487,14 @@ export const AppSidebar = memo(function AppSidebar({
         <div className="shrink-0 border-t border-[hsl(var(--sidebar-border))] px-3 py-2">
           {!collapsed ? (
             <div className="flex items-center gap-2 px-1 py-1">
-              <div className="from-primary flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br to-[hsl(var(--accent))] text-[10px] font-bold text-white">
+              <div className="from-primary flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br to-[hsl(var(--accent))] text-xs font-bold text-white">
                 {initials}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs font-medium text-[hsl(var(--sidebar-accent-foreground))]">
                   {displayName}
                 </p>
-                <p className="truncate text-[10px] text-[hsl(var(--sidebar-muted))]">
+                <p className="truncate text-xs text-[hsl(var(--sidebar-muted))]">
                   {displayEmail}
                 </p>
               </div>
@@ -502,7 +502,7 @@ export const AppSidebar = memo(function AppSidebar({
           ) : (
             <Tooltip>
               <TooltipTrigger asChild>
-                <div className="from-primary mx-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br to-[hsl(var(--accent))] text-[10px] font-bold text-white">
+                <div className="from-primary mx-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br to-[hsl(var(--accent))] text-xs font-bold text-white">
                   {initials}
                 </div>
               </TooltipTrigger>
