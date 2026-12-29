@@ -50,13 +50,13 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 **Onda 1 — Quebras**
 
-- [ ] E001 — Corrigir o campo que apaga o que se digita e mostrar os valores atuais em Tempo de Foco (A/P)
-- [ ] E002 — Encostar os botões do topo na borda direita (A/P)
+- [x] E001 — Corrigir o campo que apaga o que se digita e mostrar os valores atuais em Tempo de Foco (A/P)
+- [x] E002 — Encostar os botões do topo na borda direita (A/P)
 - [ ] E003 — Consertar a tela de Configurações que quebra enquanto carrega (A/P)
 - [ ] E004 — Fazer as barras de abas rolarem no celular, sem rótulo sobreposto nem cortado (A/P)
 - [ ] E005 — Quebrar em linhas o cabeçalho do funcionário no celular e com nome longo (A/P)
 - [x] E006 — Manter papel e menu do usuário dentro da tela no celular (A/P)
-- [ ] E007 — Fazer a linha do ranking e os totais de Gamificação caberem no celular (A/P)
+- [x] E007 — Fazer a linha do ranking e os totais de Gamificação caberem no celular (A/P)
 - [ ] E008 — Fazer os gráficos do Dashboard caberem no quadro no celular (A/P)
 - [x] E009 — Quebrar em linhas os botões do topo do Dashboard no celular (A/P)
 - [x] E010 — Trocar "Reda??es" e "S? alerta" pelas palavras corretas no Dashboard (A/P)
@@ -67,10 +67,10 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E015 — Tornar legíveis os avisos de monitoramento no tema claro (A/P)
 - [ ] E016 — Mostrar os ícones invisíveis de Analytics e Dispositivos e trocar o emoji por ícone (A/P)
 - [ ] E017 — Dar a caixa de detalhes do tema aos 7 gráficos que mostram a caixa branca padrão (A/P)
-- [ ] E018 — Conter legendas e gráfico que saem do cartão em Violações, Gamificação e Funcionários (A/P)
+- [x] E018 — Conter legendas e gráfico que saem do cartão em Violações, Gamificação e Funcionários (A/P)
 - [ ] E019 — Manter os botões da violação visíveis com descrição longa e no celular (A/P)
 - [ ] E020 — Empilhar no celular os títulos, botões e filtros que saem da tela em 8 telas (A/M)
-- [ ] E021 — Impedir que as abas das normas cubram o conteúdo da tela (A/P)
+- [x] E021 — Impedir que as abas das normas cubram o conteúdo da tela (A/P)
 - [ ] E022 — Impedir que a versão e o menu de ações saiam da tela em Dispositivos (A/P)
 - [ ] E023 — Mostrar sem corte a borda e a situação das sessões gravadas (A/P)
 - [ ] E024 — Trocar o texto por um ícone nos dias do calendário no celular (A/P)
@@ -256,7 +256,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n '<div className="flex items-center gap-0.5">' src/components/Header.tsx | wc -l` → 0 (hoje 1); `rg -n 'ml-auto flex shrink-0 items-center' src/components/Header.tsx | wc -l` → >=1 (hoje 0). Em 1366 e 1920 o avatar termina a 16 px da borda direita; em 375 busca e botões continuam em uma linha, sem corte.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E003 — Consertar a tela de Configurações que quebra enquanto carrega
 
@@ -270,7 +270,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n '<Sidebar />|<Header />' src/components/skeletons src/components/DashboardSkeleton.tsx | wc -l` → 0 (hoje 8); `rg -n 'SkeletonPageLayout' src | wc -l` → 0 (hoje 4); `rg -n 'Loading settings' src | wc -l` → 0 (hoje 2). /settings com rede lenta e memória do navegador vazia mostra o carregamento e abre, sem "Algo deu errado", em 375 e 1366.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E004 — Fazer as barras de abas rolarem no celular, sem rótulo sobreposto nem cortado
 
@@ -326,7 +326,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'flex items-center gap-4 p-4' src/pages/GamificationPage.tsx | wc -l` → 0 (hoje 1); `rg -n '<p className="mt-1 text-2xl font-bold">' src/pages/GamificationPage.tsx | wc -l` → 0 (hoje 4). /gamification em 375 px: nenhum botão ou número da lista e dos cartões passa da borda, com dados comuns e com nome de 80 caracteres e pontos de 9 dígitos.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E008 — Fazer os gráficos do Dashboard caberem no quadro no celular
 
@@ -480,7 +480,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -nE '"(mt-1 )?flex justify-center gap-[34]( mt-2)?"' src/pages/ViolationsPage.tsx src/pages/GamificationPage.tsx src/pages/EmployeesPage.tsx | wc -l` deve dar 0 (hoje 3). `grep -nE 'height=\{250\}|h-\[250px\]' src/components/ViolationsByEmployeeChart.tsx | wc -l` deve dar 0 (hoje 2). Em 1366px e em 375px, toda legenda fica dentro do próprio cartão e o gráfico Por Funcionário não encosta nos filtros.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E019 — Manter os botões da violação visíveis com descrição longa e no celular
 
@@ -522,7 +522,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -n '<TabsList className="flex-wrap">' src/pages/admin/ComplianceFrameworksPage.tsx | wc -l` deve dar 0 (hoje 1). Em 375px as abas ficam em uma linha que rola para o lado; em 1366px, com mais de uma linha de abas, o conteúdo começa abaixo da última linha.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E004
-- Status: [ ]
+- Status: [x]
 
 ### E022 — Impedir que a versão e o menu de ações saiam da tela em Dispositivos
 
