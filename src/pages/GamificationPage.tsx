@@ -127,9 +127,9 @@ export default function GamificationPage() {
               <Button
                 key={p}
                 variant={period === p ? "default" : "outline"}
-                size="sm"
+                size="icon"
                 onClick={() => handlePeriodChange(p)}
-                className="h-9"
+                className=""
               >
                 {p === "week" ? "Semana" : p === "month" ? "Mês" : "Geral"}
               </Button>
@@ -143,28 +143,48 @@ export default function GamificationPage() {
         <Card>
           <CardContent className="pt-4 text-center">
             <Trophy className="text-warning mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.totalParticipants}</p>
+            <p
+              className="mt-1 truncate text-2xl font-bold tabular-nums"
+              title={String(stats.totalParticipants)}
+            >
+              {stats.totalParticipants}
+            </p>
             <p className="text-muted-foreground text-xs">Participantes</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
             <Star className="text-primary mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.totalPoints}</p>
+            <p
+              className="mt-1 truncate text-2xl font-bold tabular-nums"
+              title={String(stats.totalPoints)}
+            >
+              {stats.totalPoints}
+            </p>
             <p className="text-muted-foreground text-xs">Pontos Total</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
             <Medal className="text-info mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.topScore}</p>
+            <p
+              className="mt-1 truncate text-2xl font-bold tabular-nums"
+              title={String(stats.topScore)}
+            >
+              {stats.topScore}
+            </p>
             <p className="text-muted-foreground text-xs">Maior pontuação</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
             <TrendingUp className="text-success mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.avgScore}</p>
+            <p
+              className="mt-1 truncate text-2xl font-bold tabular-nums"
+              title={String(stats.avgScore)}
+            >
+              {stats.avgScore}
+            </p>
             <p className="text-muted-foreground text-xs">Média</p>
           </CardContent>
         </Card>
@@ -183,10 +203,10 @@ export default function GamificationPage() {
                   <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                   <XAxis
                     dataKey="name"
-                    tick={{ fill: colors.muted, fontSize: 11 }}
+                    tick={{ fill: colors.muted, fontSize: 12 }}
                     stroke={colors.border}
                   />
-                  <YAxis tick={{ fill: colors.muted, fontSize: 11 }} stroke={colors.border} />
+                  <YAxis tick={{ fill: colors.muted, fontSize: 12 }} stroke={colors.border} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: "hsl(var(--card))",
@@ -232,9 +252,9 @@ export default function GamificationPage() {
                 </PieChart>
               </ResponsiveContainer>
             </div>
-            <div className="mt-1 flex justify-center gap-3">
+            <div className="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1">
               {levelData.map((d) => (
-                <div key={d.name} className="flex items-center gap-1.5 text-xs">
+                <div key={d.name} className="flex items-center gap-1.5 text-xs whitespace-nowrap">
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: d.color }} />
                   <span className="text-muted-foreground">{d.name}</span>
                   <span className="font-medium">{d.value}</span>
@@ -280,20 +300,19 @@ export default function GamificationPage() {
             </Card>
           ) : (
             leaderboard.map((entry, i) => (
-              <Card
-                key={entry.id}
-                className={i < 3 ? "border-yellow-200 bg-yellow-50/30 dark:bg-yellow-500/5" : ""}
-              >
-                <CardContent className="flex items-center gap-4 p-4">
+              <Card key={entry.id} className={i < 3 ? "border-warning/40 bg-warning/10" : ""}>
+                <CardContent className="flex flex-wrap items-center gap-x-4 gap-y-3 p-4 sm:flex-nowrap">
                   <div className="text-muted-foreground w-8 text-center text-2xl font-bold">
                     {i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${entry.rank}`}
                   </div>
                   <Avatar>
                     <AvatarFallback>{entry.employee_name?.charAt(0) || "?"}</AvatarFallback>
                   </Avatar>
-                  <div className="flex-1">
-                    <p className="font-medium">{entry.employee_name}</p>
-                    <div className="mt-1 flex gap-1">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium" title={entry.employee_name}>
+                      {entry.employee_name}
+                    </p>
+                    <div className="mt-1 flex flex-wrap gap-1">
                       {entry.badges?.slice(0, 3).map((b, j) => (
                         <Badge key={j} variant="outline" className="text-xs">
                           {b}
@@ -301,16 +320,16 @@ export default function GamificationPage() {
                       ))}
                     </div>
                   </div>
-                  <div className="text-right">
-                    <p className="text-xl font-bold">{entry.points}</p>
+                  <div className="shrink-0 text-right whitespace-nowrap tabular-nums">
+                    <p className="text-lg font-bold">{entry.points}</p>
                     <p className="text-muted-foreground text-xs">Nível {entry.level}</p>
                   </div>
                   {user?.isAdmin && (
-                    <div className="flex gap-1">
+                    <div className="flex w-full justify-end gap-2 sm:w-auto">
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-9 gap-1"
+                        className="gap-1"
                         onClick={() => {
                           setAwardTarget({ id: entry.employee_id, name: entry.employee_name });
                           setPointsValue("10");
@@ -321,7 +340,7 @@ export default function GamificationPage() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-9 gap-1"
+                        className="gap-1"
                         onClick={() =>
                           setBadgeTarget({ id: entry.employee_id, name: entry.employee_name })
                         }

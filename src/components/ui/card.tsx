@@ -21,16 +21,9 @@ const cardVariants = cva(
         destructive: "border-destructive/20 bg-destructive/5",
         info: "border-info/20 bg-info/5",
       },
-      padding: {
-        none: "",
-        sm: "[&>*:first-child]:p-3 [&>*:first-child]:pb-1.5 [&>*:not(:first-child)]:p-3 [&>*:not(:first-child)]:pt-0",
-        default: "[&>*:first-child]:p-4 [&>*:first-child]:pb-1.5 [&>*:not(:first-child)]:p-4 [&>*:not(:first-child)]:pt-0",
-        lg: "[&>*:first-child]:p-6 [&>*:first-child]:pb-2 [&>*:not(:first-child)]:p-6 [&>*:not(:first-child)]:pt-0",
-      },
     },
     defaultVariants: {
       variant: "default",
-      padding: "default",
     },
   }
 );
@@ -40,10 +33,10 @@ export interface CardProps
     VariantProps<typeof cardVariants> {}
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, variant, padding, ...props }, ref) => (
+  ({ className, variant, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn(cardVariants({ variant, padding, className }))}
+      className={cn(cardVariants({ variant, className }))}
       {...props}
     />
   )
@@ -56,7 +49,8 @@ const CardHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex flex-col space-y-1.5 p-6", className)}
+    data-card-part=""
+    className={cn("flex flex-col space-y-1.5 p-4 pb-3", className)}
     {...props}
   />
 ));
@@ -93,7 +87,12 @@ const CardContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("p-6 pt-0", className)} {...props} />
+  <div
+    ref={ref}
+    data-card-part=""
+    className={cn("p-4 [[data-card-part]+&]:pt-0", className)}
+    {...props}
+  />
 ));
 CardContent.displayName = "CardContent";
 
@@ -103,7 +102,7 @@ const CardFooter = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex items-center p-6 pt-0", className)}
+    className={cn("flex items-center p-4 pt-0", className)}
     {...props}
   />
 ));

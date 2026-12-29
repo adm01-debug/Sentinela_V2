@@ -121,7 +121,7 @@ export function KeystrokeActivityCard() {
                 <div className="ml-4 text-right">
                   <div className="flex items-center gap-1 text-sm">
                     <Clock className="h-3 w-3" />
-                    <span className="text-green-500">{formatTime(log.active_time_seconds)}</span>
+                    <span className="text-success">{formatTime(log.active_time_seconds)}</span>
                   </div>
                   <p className="text-muted-foreground text-xs">
                     idle: {formatTime(log.idle_time_seconds)}

@@ -380,9 +380,9 @@ export default function DisasterRecoveryPage() {
           {registrar.isSuccess && (
             <p className="flex items-center gap-2 text-sm">
               {registrar.data?.passed ? (
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                <CheckCircle2 className="text-success h-4 w-4" />
               ) : (
-                <AlertTriangle className="h-4 w-4 text-amber-500" />
+                <AlertTriangle className="text-warning h-4 w-4" />
               )}
               Registrado: RTO {minutos(Number(registrar.data?.rto_minutes))}, RPO{" "}
               {minutos(Number(registrar.data?.rpo_minutes))} —{" "}

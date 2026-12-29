@@ -1,6 +1,7 @@
 import React from 'react';
-import { cn } from '@/lib/utils';
 import { TrendingUp, TrendingDown, Minus, ArrowUp, ArrowDown, ArrowRight } from 'lucide-react';
+import { useChartColors } from '@/hooks/useChartColors';
+import { cn } from '@/lib/utils';
 
 // ============================================
 // TREND INDICATOR
@@ -32,9 +33,9 @@ export function TrendIndicator({
   const getColor = () => {
     if (isNeutral) return 'text-muted-foreground';
     if (invertColors) {
-      return isPositive ? 'text-red-600' : 'text-green-600';
+      return isPositive ? 'text-destructive' : 'text-success-text';
     }
-    return isPositive ? 'text-green-600' : 'text-red-600';
+    return isPositive ? 'text-success-text' : 'text-destructive';
   };
 
   const sizeStyles = {
@@ -113,15 +114,15 @@ export function ChangeBadge({
   const isNegative = value < 0;
 
   const sizeStyles = {
-    sm: 'text-[10px] px-1.5 py-0.5',
+    sm: 'text-xs px-1.5 py-0.5',
     md: 'text-xs px-2 py-0.5',
     lg: 'text-sm px-2.5 py-1',
   };
 
   const colorStyles = isPositive
-    ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+    ? 'bg-success/10 text-success-text'
     : isNegative
-    ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
+    ? 'bg-destructive/10 text-destructive'
     : 'bg-muted text-muted-foreground';
 
   const Icon = isPositive ? ArrowUp : isNegative ? ArrowDown : ArrowRight;
@@ -199,6 +200,8 @@ export function SparklineTrend({
   showEndDot = true,
   className,
 }: SparklineTrendProps) {
+  const palette = useChartColors();
+
   if (data.length < 2) return null;
 
   const min = Math.min(...data);
@@ -206,7 +209,7 @@ export function SparklineTrend({
   const range = max - min || 1;
 
   const isPositive = data[data.length - 1] >= data[0];
-  const strokeColor = color || (isPositive ? '#22c55e' : '#ef4444');
+  const strokeColor = color || (isPositive ? palette.success : palette.destructive);
 
   const points = data.map((value, i) => {
     const x = (i / (data.length - 1)) * width;

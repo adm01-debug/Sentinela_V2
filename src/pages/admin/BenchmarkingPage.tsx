@@ -188,7 +188,7 @@ export default function BenchmarkingPage() {
               onChange={(e) => setMinimoEditado(Number(e.target.value))}
               title="Mínimo de registros por setor"
             />
-            <Button className="h-9" onClick={aplicarJanela} disabled={salvando || !empresa}>
+            <Button size="sm" className="" onClick={aplicarJanela} disabled={salvando || !empresa}>
               <Save />
               <span className="sr-only">Salvar janela</span>
             </Button>
@@ -201,7 +201,7 @@ export default function BenchmarkingPage() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Funcionários medidos</CardDescription>
-          <CardTitle className="text-xl">
+          <CardTitle className="text-lg">
             {sectorsQuery.isLoading ? (
               <Skeleton className="h-8 w-20" />
             ) : sectorsQuery.isError ? (
@@ -214,7 +214,7 @@ export default function BenchmarkingPage() {
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Melhor setor</CardDescription>
           <CardTitle
-            className="max-w-[60%] truncate text-xl"
+            className="max-w-[60%] truncate text-lg"
             title={
               melhor
                 ? `${melhor.setor} · ${formatPercent(Number(melhor.produtivo_pct), 1)}`
@@ -226,7 +226,7 @@ export default function BenchmarkingPage() {
         </Card>
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Amplitude entre setores</CardDescription>
-          <CardTitle className="text-xl">
+          <CardTitle className="text-lg">
             {sectorsQuery.isLoading ? (
               <Skeleton className="h-8 w-20" />
             ) : sectorsQuery.isError ? (

@@ -35,9 +35,9 @@ export const TOM_LABEL: Record<SentimentoTom, string> = {
 };
 
 export const TOM_CLASSE: Record<SentimentoTom, string> = {
-  positivo: "text-emerald-600",
+  positivo: "text-success-text",
   neutro: "text-muted-foreground",
-  tensionado: "text-amber-600",
+  tensionado: "text-warning-text",
   critico: "text-destructive",
 };
 

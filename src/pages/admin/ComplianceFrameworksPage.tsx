@@ -63,8 +63,8 @@ const STATUS_ICON = {
 
 function statusPercentClass(percent: number | null) {
   if (percent === null) return "text-muted-foreground";
-  if (percent >= 80) return "text-emerald-600 dark:text-emerald-400";
-  if (percent >= 50) return "text-amber-600 dark:text-amber-400";
+  if (percent >= 80) return "text-success-text";
+  if (percent >= 50) return "text-warning-text";
   return "text-destructive";
 }
 
@@ -190,7 +190,7 @@ export default function ComplianceFrameworksPage() {
         actions={
           <div className="flex items-center gap-2">
             <Select value={companyId ?? ""} onValueChange={setSelectedCompanyId}>
-              <SelectTrigger className="w-[220px]" aria-label="Empresa">
+              <SelectTrigger className="w-full sm:w-[220px]" aria-label="Empresa">
                 <SelectValue placeholder="Empresa" />
               </SelectTrigger>
               <SelectContent>
@@ -222,9 +222,7 @@ export default function ComplianceFrameworksPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Controles atendidos</CardDescription>
-            <CardTitle className="text-3xl text-emerald-600 dark:text-emerald-400">
-              {resumo.met}
-            </CardTitle>
+            <CardTitle className="text-success-text text-3xl">{resumo.met}</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
             {resumo.notApplicable} marcados como não aplicáveis
@@ -257,9 +255,14 @@ export default function ComplianceFrameworksPage() {
         />
       ) : (
         <Tabs value={abaNorma} onValueChange={setNormaParam}>
-          <TabsList className="flex-wrap">
+          <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto sm:flex-wrap">
             {scores.map((s) => (
-              <TabsTrigger key={s.framework.code} value={s.framework.code}>
+              <TabsTrigger
+                key={s.framework.code}
+                value={s.framework.code}
+                className="shrink-0"
+                title={s.framework.name}
+              >
                 {s.framework.code.toUpperCase()}
                 <span className={`ml-2 text-xs font-semibold ${statusPercentClass(s.percent)}`}>
                   {s.percent === null ? "—" : `${s.percent}%`}
@@ -352,7 +355,7 @@ export default function ComplianceFrameworksPage() {
                                 <div className="flex items-center gap-2 text-sm">
                                   {row.control.title}
                                   {row.control.is_core && (
-                                    <Badge variant="outline" className="text-[10px]">
+                                    <Badge variant="outline" className="text-xs">
                                       núcleo
                                     </Badge>
                                   )}

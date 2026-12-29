@@ -50,7 +50,7 @@ export const AnomalyDetectionPanel = () => {
       </CardHeader>
       <CardContent>
         {error && (
-          <div className="border-destructive/40 bg-destructive/5 flex items-center justify-between gap-3 rounded-lg border p-3">
+          <div className="border-destructive/40 bg-destructive/5 flex items-center justify-between gap-3 rounded-md border p-3">
             <p className="text-destructive text-sm">
               Não foi possível analisar as atividades: {error.message}
             </p>
@@ -78,7 +78,7 @@ export const AnomalyDetectionPanel = () => {
         {anomalies.length > 0 && (
           <ul className="space-y-3" data-testid="anomaly-list">
             {anomalies.map((anomaly) => (
-              <li key={anomaly.id} className="rounded-lg border p-3">
+              <li key={anomaly.id} className="rounded-md border p-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">

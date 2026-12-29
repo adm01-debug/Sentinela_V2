@@ -225,12 +225,12 @@ export default function ViolationsPage() {
   return (
     <div className="min-h-full">
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <Button
               variant="ghost"
-              size="sm"
-              className="text-muted-foreground mb-1 -ml-2 h-7 px-2"
+              size="xs"
+              className="text-muted-foreground mb-1 -ml-2 px-2"
               onClick={() => void atualizarLista()}
               disabled={isLoading}
             >
@@ -242,7 +242,7 @@ export default function ViolationsPage() {
               Gerencie incidentes e violações de políticas
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <XlsxExportButton
               filename="violações"
               sheets={[
@@ -366,7 +366,7 @@ export default function ViolationsPage() {
         <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
           <div className="flex justify-end">
             <CollapsibleTrigger asChild>
-              <Button variant="outline" size="sm" className="h-9">
+              <Button variant="outline" size="sm" className="">
                 <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
               </Button>
             </CollapsibleTrigger>
@@ -393,11 +393,11 @@ export default function ViolationsPage() {
                         <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                         <XAxis
                           dataKey="date"
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                         />
                         <YAxis
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                           allowDecimals={false}
                         />
@@ -436,11 +436,11 @@ export default function ViolationsPage() {
                         <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                         <XAxis
                           dataKey="name"
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                         />
                         <YAxis
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                           allowDecimals={false}
                         />
@@ -493,9 +493,12 @@ export default function ViolationsPage() {
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="flex justify-center gap-3">
+                  <div className="flex flex-wrap justify-center gap-x-3 gap-y-1">
                     {statusChartData.map((d) => (
-                      <div key={d.name} className="flex items-center gap-1.5 text-xs">
+                      <div
+                        key={d.name}
+                        className="flex items-center gap-1.5 text-xs whitespace-nowrap"
+                      >
                         <span
                           className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: d.color }}
@@ -619,9 +622,9 @@ export default function ViolationsPage() {
               {violations.map((violation) => (
                 <div
                   key={violation.id}
-                  className="hover:bg-muted/40 flex items-center justify-between px-4 py-2 transition-colors"
+                  className="hover:bg-muted/40 flex flex-col gap-3 px-4 py-2 transition-colors sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div className="flex flex-1 items-center gap-4">
+                  <div className="flex min-w-0 flex-1 items-center gap-4">
                     <Checkbox
                       checked={isViolationSelected(violation.id)}
                       onCheckedChange={() => toggleViolationSelection(violation.id)}
@@ -651,7 +654,10 @@ export default function ViolationsPage() {
                           })}
                         </span>
                       </div>
-                      <p className="text-muted-foreground mt-1 truncate text-sm">
+                      <p
+                        className="text-muted-foreground mt-1 truncate text-sm"
+                        title={violation.description || "Sem descrição"}
+                      >
                         {violation.description || "Sem descrição"}
                       </p>
                       <p className="text-muted-foreground mt-1 text-xs">
@@ -661,7 +667,7 @@ export default function ViolationsPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="ml-4 flex gap-2">
+                  <div className="flex shrink-0 justify-end gap-2 sm:ml-4">
                     <Button
                       variant="ghost"
                       size="sm"

@@ -62,7 +62,7 @@ export default function ReportDetailPage() {
             <Badge variant={r.status === "completed" ? "default" : "secondary"}>
               {label(REPORT_STATUS, r.status)}
             </Badge>
-            <Button className="h-9 gap-2" onClick={() => exportAnalysisReportPdf(r)}>
+            <Button size="sm" className="gap-2" onClick={() => exportAnalysisReportPdf(r)}>
               <Download className="h-4 w-4" />
               Baixar
             </Button>
@@ -72,7 +72,7 @@ export default function ReportDetailPage() {
 
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="pt-4">
             <div className="text-muted-foreground flex items-center gap-2">
               <FileText className="h-4 w-4" />
               <span>Tipo</span>
@@ -81,7 +81,7 @@ export default function ReportDetailPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="pt-4">
             <div className="text-muted-foreground flex items-center gap-2">
               <Calendar className="h-4 w-4" />
               <span>Período</span>
@@ -102,7 +102,7 @@ export default function ReportDetailPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="pt-4">
             <div className="text-muted-foreground flex items-center gap-2">
               <User className="h-4 w-4" />
               <span>Criado por</span>
@@ -118,7 +118,7 @@ export default function ReportDetailPage() {
         </CardHeader>
         <CardContent>
           <div
-            className="prose max-w-none"
+            className="prose prose-sm dark:prose-invert break-words"
             dangerouslySetInnerHTML={{ __html: r.content || r.summary || "" }}
           />
         </CardContent>

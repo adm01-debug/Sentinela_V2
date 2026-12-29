@@ -163,7 +163,7 @@ const AuthContent = React.memo(function AuthContent() {
         >
           <div className="relative">
             <div className="bg-primary/20 absolute inset-0 rounded-full blur-xl" />
-            <Shield className="text-primary relative z-10 h-12 w-12" />
+            <Shield className="text-primary z-dropdown relative h-12 w-12" />
           </div>
           <Loader2 className="text-primary h-6 w-6 animate-spin" />
         </motion.div>
@@ -201,7 +201,7 @@ const AuthContent = React.memo(function AuthContent() {
         <div className="grid-pattern absolute inset-0 opacity-10" />
 
         {/* Content */}
-        <div className="relative z-10 flex min-h-full w-full flex-col justify-center gap-10 p-12 xl:p-16">
+        <div className="z-dropdown relative flex min-h-full w-full flex-col justify-center gap-10 p-12 xl:p-16">
           {/* Logo */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
@@ -397,7 +397,7 @@ const AuthContent = React.memo(function AuthContent() {
                           setMode("forgot");
                           setValidationErrors([]);
                         }}
-                        className="text-primary hover:text-primary/80 text-sm transition-colors"
+                        className="text-primary hover:text-primary-hover text-sm transition-colors"
                       >
                         Esqueceu a senha?
                       </button>
@@ -438,8 +438,9 @@ const AuthContent = React.memo(function AuthContent() {
             </motion.div>
 
             <Button
+              size="icon"
               type="submit"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 group h-12 w-full text-base font-semibold transition-colors"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 group w-full text-base font-semibold transition-colors"
               disabled={isLoading}
             >
               {isLoading ? (
@@ -466,9 +467,10 @@ const AuthContent = React.memo(function AuthContent() {
                 </div>
 
                 <Button
+                  size="default"
                   type="button"
                   variant="outline"
-                  className="border-muted-foreground/20 hover:bg-muted/50 h-12 w-full text-base font-medium"
+                  className="border-muted-foreground/20 hover:bg-muted/50 w-full text-base font-medium"
                   onClick={async () => {
                     const { error } = await lovable.auth.signInWithOAuth("google", {
                       redirect_uri: window.location.origin,
@@ -516,7 +518,7 @@ const AuthContent = React.memo(function AuthContent() {
                     setMode("register");
                     setValidationErrors([]);
                   }}
-                  className="text-primary hover:text-primary/80 font-medium transition-colors"
+                  className="text-primary hover:text-primary-hover font-medium transition-colors"
                 >
                   Criar conta grátis
                 </button>
@@ -531,7 +533,7 @@ const AuthContent = React.memo(function AuthContent() {
                     setMode("login");
                     setValidationErrors([]);
                   }}
-                  className="text-primary hover:text-primary/80 font-medium transition-colors"
+                  className="text-primary hover:text-primary-hover font-medium transition-colors"
                 >
                   Entrar
                 </button>

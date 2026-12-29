@@ -36,7 +36,7 @@ function AuditLogItem({ entry }: { entry: AuditLogEntry }) {
     <Collapsible open={expanded} onOpenChange={setExpanded}>
       <div className="border-b border-border last:border-b-0 py-3">
         <CollapsibleTrigger asChild>
-          <button className="w-full text-left flex items-start gap-3 hover:bg-accent/50 rounded-lg p-2 -m-2 transition-colors">
+          <button className="w-full text-left flex items-start gap-3 hover:bg-muted/50 rounded-lg p-2 -m-2 transition-colors">
             <div className={cn('p-2 rounded-lg bg-accent shrink-0', config.color)}>
               <Icon className="h-4 w-4" />
             </div>
@@ -70,7 +70,7 @@ function AuditLogItem({ entry }: { entry: AuditLogEntry }) {
         <CollapsibleContent>
           <div className="mt-3 ml-11 space-y-2 text-sm">
             {(entry.old_value as string | null) && (
-              <div className="p-2 rounded bg-destructive/10 border border-destructive/20">
+              <div className="p-2 rounded-sm bg-destructive/10 border border-destructive/20">
                 <p className="text-xs font-medium text-destructive mb-1">Valor anterior:</p>
                 <pre className="text-xs overflow-x-auto">
                   {JSON.stringify(entry.old_value, null, 2)}
@@ -78,7 +78,7 @@ function AuditLogItem({ entry }: { entry: AuditLogEntry }) {
               </div>
             )}
             {(entry.new_value as string | null) && (
-              <div className="p-2 rounded bg-success/10 border border-success/20">
+              <div className="p-2 rounded-sm bg-success/10 border border-success/20">
                 <p className="text-xs font-medium text-success mb-1">Novo valor:</p>
                 <pre className="text-xs overflow-x-auto">
                   {JSON.stringify(entry.new_value, null, 2)}
@@ -100,10 +100,10 @@ export function SettingsAuditLog() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="rounded-xl border border-border bg-card">
+    <div className="rounded-md border border-border bg-card">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CollapsibleTrigger asChild>
-          <button className="w-full flex items-center justify-between p-4 hover:bg-accent/50 transition-colors rounded-t-xl">
+          <button className="w-full flex items-center justify-between p-4 hover:bg-muted/50 transition-colors rounded-t-xl">
             <div className="flex items-center gap-3">
               <History className="h-5 w-5 text-primary" />
               <div className="text-left">
@@ -131,7 +131,7 @@ export function SettingsAuditLog() {
                   <p className="text-center text-muted-foreground py-8">Carregando...</p>
                 ) : logs.length === 0 ? (
                   <div className="text-center py-8">
-                    <History className="h-12 w-12 mx-auto mb-2 text-muted-foreground/30" />
+                    <History className="h-12 w-12 mx-auto mb-2 text-muted-foreground" />
                     <p className="text-muted-foreground">Nenhuma alteração registrada</p>
                   </div>
                 ) : (

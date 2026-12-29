@@ -56,7 +56,7 @@ export const KeyboardShortcutsDialog = memo(function KeyboardShortcutsDialog({
                     className="flex items-center justify-between py-1.5"
                   >
                     <span className="text-foreground text-sm">{shortcut.description}</span>
-                    <kbd className="bg-muted text-muted-foreground inline-flex h-6 min-w-[24px] items-center justify-center rounded border px-1.5 text-[11px] font-medium">
+                    <kbd className="bg-muted text-muted-foreground inline-flex h-6 min-w-[24px] items-center justify-center rounded-sm border px-1.5 text-xs font-medium">
                       {formatShortcutKey(shortcut)}
                     </kbd>
                   </div>
@@ -67,10 +67,10 @@ export const KeyboardShortcutsDialog = memo(function KeyboardShortcutsDialog({
         </div>
         <p className="text-muted-foreground border-t pt-2 text-center text-xs">
           Pressione{' '}
-          <kbd className="bg-muted text-muted-foreground mx-0.5 inline-flex h-5 items-center rounded border px-1 text-[10px] font-medium">
+          <kbd className="bg-muted text-muted-foreground mx-0.5 inline-flex h-5 items-center rounded-sm border px-1 text-xs font-medium">
             Shift
           </kbd>
-          <kbd className="bg-muted text-muted-foreground mx-0.5 inline-flex h-5 items-center rounded border px-1 text-[10px] font-medium">
+          <kbd className="bg-muted text-muted-foreground mx-0.5 inline-flex h-5 items-center rounded-sm border px-1 text-xs font-medium">
             ?
           </kbd>{' '}
           para abrir/fechar

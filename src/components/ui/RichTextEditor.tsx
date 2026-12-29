@@ -44,8 +44,8 @@ const ToolbarButton = ({ icon, onClick, active, disabled, title }: ToolbarButton
   <Button
     type="button"
     variant={active ? "secondary" : "ghost"}
-    size="icon"
-    className="h-8 w-8"
+    size="icon-sm"
+    className=""
     onClick={onClick}
     disabled={disabled}
     title={title}
@@ -124,7 +124,7 @@ export function RichTextEditor({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-lg border",
+        "overflow-hidden rounded-sm border",
         isFocused && "ring-ring ring-2",
         disabled && "opacity-50",
         className
@@ -235,7 +235,7 @@ export function RichTextEditor({
         aria-multiline="true"
         aria-label={placeholder}
         className={cn(
-          "prose prose-sm max-w-none overflow-auto p-4 outline-none",
+          "prose prose-sm dark:prose-invert max-w-none overflow-auto p-4 outline-none",
           "focus:outline-none"
         )}
         style={{ minHeight, maxHeight }}
@@ -246,7 +246,7 @@ export function RichTextEditor({
         dangerouslySetInnerHTML={{ __html: value }}
         data-placeholder={placeholder}
       />
-      <style>{`[data-placeholder]:empty:before { content: attr(data-placeholder); color: #9ca3af; pointer-events: none; }`}</style>
+      <style>{`[data-placeholder]:empty:before { content: attr(data-placeholder); color: hsl(var(--muted-foreground)); pointer-events: none; }`}</style>
     </div>
   );
 }
