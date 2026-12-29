@@ -326,7 +326,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'flex items-center gap-4 p-4' src/pages/GamificationPage.tsx | wc -l` → 0 (hoje 1); `rg -n '<p className="mt-1 text-2xl font-bold">' src/pages/GamificationPage.tsx | wc -l` → 0 (hoje 4). /gamification em 375 px: nenhum botão ou número da lista e dos cartões passa da borda, com dados comuns e com nome de 80 caracteres e pontos de 9 dígitos.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E008 — Fazer os gráficos do Dashboard caberem no quadro no celular
 
