@@ -89,7 +89,7 @@ export default function FeatureFlagsPage() {
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Flags cadastradas</CardDescription>
           <CardTitle
-            className="text-xl"
+            className="text-lg"
             title={`${page.summary.enabled} ativas, ${page.summary.disabled} desligadas`}
           >
             {page.summary.total}
@@ -97,13 +97,13 @@ export default function FeatureFlagsPage() {
         </Card>
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Recursos liberados</CardDescription>
-          <CardTitle className="text-xl" title="Visíveis para os usuários da empresa">
+          <CardTitle className="text-lg" title="Visíveis para os usuários da empresa">
             {page.summary.enabled}
           </CardTitle>
         </Card>
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Com condições</CardDescription>
-          <CardTitle className="text-xl" title="Regras extras gravadas em JSON">
+          <CardTitle className="text-lg" title="Regras extras gravadas em JSON">
             {page.flags.filter((flag) => flag.conditions !== null).length}
           </CardTitle>
         </Card>

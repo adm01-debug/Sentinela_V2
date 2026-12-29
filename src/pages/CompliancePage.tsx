@@ -114,7 +114,7 @@ export default function CompliancePage() {
                 {compliant}/{rules.length}
               </p>
               <p className="text-muted-foreground text-xs">Itens conformes</p>
-              <p className="text-muted-foreground mt-0.5 text-[10px]">
+              <p className="text-muted-foreground mt-0.5 text-xs">
                 {counts.measured} de {counts.total} medidos no banco
               </p>
             </div>
@@ -200,12 +200,12 @@ export default function CompliancePage() {
                   <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                   <XAxis
                     dataKey="name"
-                    tick={{ fill: colors.muted, fontSize: 10 }}
+                    tick={{ fill: colors.muted, fontSize: 12 }}
                     stroke={colors.border}
                   />
                   <YAxis
                     domain={[0, 100]}
-                    tick={{ fill: colors.muted, fontSize: 11 }}
+                    tick={{ fill: colors.muted, fontSize: 12 }}
                     stroke={colors.border}
                   />
                   <Tooltip
@@ -248,7 +248,7 @@ export default function CompliancePage() {
                   <p className="font-medium">{item.name}</p>
                   <Badge variant="outline">{item.category}</Badge>
                   {item.source === "plataforma" && (
-                    <Badge variant="outline" className="gap-1 text-[10px]">
+                    <Badge variant="outline" className="gap-1 text-xs">
                       <HelpCircle className="h-3 w-3" aria-hidden="true" />
                       garantia da plataforma
                     </Badge>
@@ -256,7 +256,7 @@ export default function CompliancePage() {
                   {item.source === "nao_verificavel" && (
                     <Badge
                       variant="outline"
-                      className="text-warning border-warning/30 gap-1 text-[10px]"
+                      className="text-warning border-warning/30 gap-1 text-xs"
                     >
                       <HelpCircle className="h-3 w-3" aria-hidden="true" />
                       não verificável pelo app

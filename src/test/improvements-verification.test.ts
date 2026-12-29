@@ -747,7 +747,7 @@ describe("Charts: Theme Integration", () => {
 
   it("Charts use HSL color format", async () => {
     const fs = await import("fs");
-    const content = fs.readFileSync("src/components/charts/BaseLineChart.tsx", "utf8");
+    const content = fs.readFileSync("src/hooks/useChartColors.ts", "utf8");
     expect(content).toMatch(/hsl\(/);
   });
 });

@@ -10,6 +10,7 @@ import {
 } from "recharts";
 import { useMemo } from "react";
 import { SecurityViolation } from "@/hooks/useSecurityViolations";
+import { useChartColors } from "@/hooks/useChartColors";
 
 interface ViolationsByEmployeeChartProps {
   violations: SecurityViolation[];
@@ -24,6 +25,7 @@ const COLORS = [
 ];
 
 export function ViolationsByEmployeeChart({ violations }: ViolationsByEmployeeChartProps) {
+  const c = useChartColors();
   const data = useMemo(() => {
     const employeeCounts = violations.reduce(
       (acc, v) => {
@@ -55,12 +57,12 @@ export function ViolationsByEmployeeChart({ violations }: ViolationsByEmployeeCh
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={data} layout="vertical" margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-        <XAxis type="number" stroke="hsl(var(--muted-foreground))" allowDecimals={false} />
+        <XAxis type="number" tick={c.axisTick} stroke={c.border} allowDecimals={false} />
         <YAxis
           type="category"
           dataKey="name"
           stroke="hsl(var(--muted-foreground))"
-          tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+          tick={c.axisTick}
           tickFormatter={(v: string) => (v.length > 14 ? `${v.slice(0, 14)}…` : v)}
           width={90}
         />

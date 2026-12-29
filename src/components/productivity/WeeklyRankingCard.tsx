@@ -19,7 +19,7 @@ function formatHours(seconds: number): string {
 function rankIcon(index: number) {
   if (index === 0) return <Trophy className="text-warning h-4 w-4" aria-label="1º lugar" />;
   if (index === 1) return <Medal className="text-muted-foreground h-4 w-4" aria-label="2º lugar" />;
-  if (index === 2) return <Award className="text-warning/70 h-4 w-4" aria-label="3º lugar" />;
+  if (index === 2) return <Award className="text-warning h-4 w-4" aria-label="3º lugar" />;
   return <span className="text-muted-foreground w-4 text-center text-xs">{index + 1}</span>;
 }
 
@@ -86,7 +86,7 @@ export function WeeklyRankingCard({ days = 7, limit = 10 }: Props) {
                       </span>
                     </div>
                     <Progress value={e.score} className="mt-1 h-1.5" />
-                    <div className="text-muted-foreground mt-1 flex items-center justify-between text-[11px]">
+                    <div className="text-muted-foreground mt-1 flex items-center justify-between text-xs">
                       <span>{formatHours(e.productiveSeconds)} produtivos</span>
                       <span>
                         {e.activeDays} {e.activeDays === 1 ? "dia ativo" : "dias ativos"}

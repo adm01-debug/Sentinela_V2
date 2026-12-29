@@ -22,6 +22,7 @@ import {
   Line,
   Legend,
 } from "recharts";
+import { useChartColors } from "@/hooks/useChartColors";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { supabase } from "@/integrations/supabase/client";
@@ -38,6 +39,7 @@ import { SearchInput } from "@/components/ui/SearchInput";
 import { formatHours } from "@/lib/utils/number";
 
 function HoursTrackingPage() {
+  const colors = useChartColors();
   const [period, setPeriod] = useState("week");
   const [search, setSearch] = useState("");
 
@@ -227,19 +229,15 @@ function HoursTrackingPage() {
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={dailyData}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                <XAxis
-                  dataKey="date"
-                  className="text-xs"
-                  tick={{ fill: "hsl(var(--muted-foreground))" }}
-                />
-                <YAxis tick={{ fill: "hsl(var(--muted-foreground))" }} />
+                <XAxis dataKey="date" tick={colors.axisTick} stroke={colors.border} />
+                <YAxis tick={colors.axisTick} stroke={colors.border} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "hsl(var(--card))",
                     border: "1px solid hsl(var(--border))",
                   }}
                 />
-                <Legend />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Bar
                   dataKey="hours"
                   name="Horas Trabalhadas"

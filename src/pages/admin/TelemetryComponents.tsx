@@ -54,7 +54,7 @@ export function TelemetryStatsCards({ verySlow, slow, errors, avgDuration }: Tel
               <p className="truncate text-2xl font-bold tabular-nums" title={String(c.value)}>
                 {c.value}
               </p>
-              <p className="text-muted-foreground text-[11px]">{c.label}</p>
+              <p className="text-muted-foreground text-xs">{c.label}</p>
             </div>
           </CardContent>
         </Card>
@@ -96,7 +96,7 @@ export function TopOffendersCard({ offenders, formatDuration }: TopOffendersCard
                 <span className="text-muted-foreground text-xs">{o.count}× alertas</span>
                 <span className="text-destructive text-xs">max {formatDuration(o.maxMs)}</span>
               </div>
-              <p className="text-muted-foreground mt-0.5 text-[10px]">
+              <p className="text-muted-foreground mt-0.5 text-xs">
                 média: {formatDuration(o.avgMs)}
               </p>
             </div>
@@ -111,23 +111,23 @@ export function getSeverityBadge(severity: string) {
   switch (severity) {
     case "very_slow":
       return (
-        <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-[10px]">
+        <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-xs">
           🔴 Muito Lenta
         </Badge>
       );
     case "slow":
       return (
-        <Badge className="bg-warning/20 text-warning border-warning/30 text-[10px]">🟡 Lenta</Badge>
+        <Badge className="bg-warning/20 text-warning border-warning/30 text-xs">🟡 Lenta</Badge>
       );
     case "error":
       return (
-        <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-[10px]">
+        <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-xs">
           ❌ Erro
         </Badge>
       );
     default:
       return (
-        <Badge variant="secondary" className="text-[10px]">
+        <Badge variant="secondary" className="text-xs">
           {severity}
         </Badge>
       );

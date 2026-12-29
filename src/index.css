@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap");
 
 @import "tailwindcss";
 
@@ -100,6 +100,15 @@ html {
   --duration-base: 250ms;
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-default: ease;
+
+  /* Camadas de empilhamento */
+  --z-index-dropdown: 30;
+  --z-index-sticky: 40;
+  --z-index-overlay: 50;
+  --z-index-modal: 60;
+  --z-index-popover: 70;
+  --z-index-toast: 80;
+  --z-index-tooltip: 90;
 }
 
 @layer base {
@@ -354,7 +363,7 @@ html {
   --destructive-hover: 0 72% 44%;
 
   --success: 152 69% 38%;
-  --success-foreground: 0 0% 100%;
+  --success-foreground: 152 69% 7%;
   --success-hover: 152 69% 32%;
 
   --warning: 38 92% 50%;
@@ -362,7 +371,7 @@ html {
   --warning-hover: 38 92% 44%;
 
   --info: 199 89% 48%;
-  --info-foreground: 0 0% 100%;
+  --info-foreground: 199 89% 10%;
   --info-hover: 199 89% 42%;
 
   /* Reading tones: same hue/saturation as the brand colors, dark enough for 4.5:1 text */
@@ -375,7 +384,7 @@ html {
   /* Neutral scale */
 
   --border: 220 13% 87%;
-  --input: 220 13% 87%;
+  --input: 220 13% 55%;
   --ring: 243 75% 59%;
 
   --radius: 0.625rem;
@@ -448,13 +457,14 @@ html {
   /* Transitions */
 
   /* Z-index scale */
-  --z-dropdown: 50;
-  --z-sticky: 100;
-  --z-overlay: 200;
-  --z-modal: 300;
-  --z-popover: 400;
-  --z-toast: 500;
-  --z-tooltip: 600;
+
+  /* Cores das series dos graficos */
+  --chart-1: 243 75% 59%;
+  --chart-2: 199 89% 48%;
+  --chart-3: 152 69% 40%;
+  --chart-4: 38 92% 50%;
+  --chart-5: 0 84% 60%;
+  --chart-6: 291 64% 55%;
 
   /* Touch targets */
 }
@@ -491,7 +501,7 @@ html {
   --accent-hover: 262 83% 75%;
 
   --destructive: 0 72% 58%;
-  --destructive-foreground: 220 14% 93%;
+  --destructive-foreground: 222 22% 8%;
   --destructive-hover: 0 72% 65%;
 
   --success: 152 69% 48%;
@@ -516,7 +526,7 @@ html {
   /* Neutral scale dark */
 
   --border: 222 16% 18%;
-  --input: 222 16% 18%;
+  --input: 222 12% 42%;
   --ring: 243 75% 68%;
 
   /* Sidebar Dark — slightly deeper than background */
@@ -547,6 +557,14 @@ html {
   --shadow-glow: 0 0 50px hsl(243 75% 68% / 0.2);
   --shadow-card: 0 1px 3px hsl(0 0% 0% / 0.3), 0 1px 2px hsl(0 0% 0% / 0.2);
   --shadow-focus: 0 0 0 3px hsl(243 75% 68% / 0.3);
+
+  /* Cores das series dos graficos no tema escuro */
+  --chart-1: 243 75% 68%;
+  --chart-2: 199 89% 62%;
+  --chart-3: 152 69% 55%;
+  --chart-4: 38 92% 62%;
+  --chart-5: 0 84% 68%;
+  --chart-6: 291 64% 68%;
 }
 
 /* ============================================================

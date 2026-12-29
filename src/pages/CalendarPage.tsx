@@ -134,7 +134,7 @@ export default function CalendarPage() {
             <CardContent className="flex items-center gap-3 p-4">
               <Icon className={`h-7 w-7 ${color}`} />
               <div>
-                <p className="text-xl font-bold">{value}</p>
+                <p className="text-lg font-bold">{value}</p>
                 <p className="text-muted-foreground text-xs">{label}</p>
               </div>
             </CardContent>
@@ -265,10 +265,7 @@ export default function CalendarPage() {
                       {r.actual_end ? ` – ${format(new Date(r.actual_end), "HH:mm")}` : ""}
                     </span>
                   )}
-                  <Badge
-                    variant="outline"
-                    className={`text-[10px] ${STATUS_COLORS[r.status] ?? ""}`}
-                  >
+                  <Badge variant="outline" className={`text-xs ${STATUS_COLORS[r.status] ?? ""}`}>
                     {ATTENDANCE_STATUS[r.status] ?? "Outro"}
                   </Badge>
                 </div>

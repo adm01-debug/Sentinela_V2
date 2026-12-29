@@ -154,7 +154,7 @@ export function EmojiRating({
   className,
 }: EmojiRatingProps) {
   const sizeStyles = {
-    sm: 'text-xl',
+    sm: 'text-lg',
     md: 'text-2xl',
     lg: 'text-3xl',
   };

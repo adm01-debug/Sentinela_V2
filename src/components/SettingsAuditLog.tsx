@@ -131,7 +131,7 @@ export function SettingsAuditLog() {
                   <p className="text-center text-muted-foreground py-8">Carregando...</p>
                 ) : logs.length === 0 ? (
                   <div className="text-center py-8">
-                    <History className="h-12 w-12 mx-auto mb-2 text-muted-foreground/30" />
+                    <History className="h-12 w-12 mx-auto mb-2 text-muted-foreground" />
                     <p className="text-muted-foreground">Nenhuma alteração registrada</p>
                   </div>
                 ) : (
