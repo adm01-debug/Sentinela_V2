@@ -9,7 +9,7 @@ export { Badge, badgeVariants, type BadgeProps } from './badge';
 export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent } from './card';
 export { Avatar, AvatarImage, AvatarFallback } from './avatar';
 export { Skeleton, SkeletonText, SkeletonCard, SkeletonAvatar } from './skeleton';
-export { Input, SearchInput, inputVariants, type InputProps } from './input';
+export { Input, inputVariants, type InputProps } from './input';
 export { Label } from './label';
 export { Textarea } from './textarea';
 export {
@@ -72,6 +72,4 @@ export {
 // Re-export from files that don't conflict
 export * from './chart';
 export * from './pagination';
-export * from './toast';
-// Note: ./toaster is NOT re-exported here to avoid duplicate 'Toaster' with ./sonner (line 58)
-// Import Toaster from './toaster' directly if needed.
+// Note: ./toast e ./toaster sairam na E058 — `@/hooks/use-toast` agora usa o sonner.

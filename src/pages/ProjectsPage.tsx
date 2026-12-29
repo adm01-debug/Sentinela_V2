@@ -301,7 +301,7 @@ function ProjectsPage() {
           <Dialog open={showNewProject} onOpenChange={setShowNewProject}>
             <DialogTrigger asChild>
               <Button>
-                <Plus className="mr-2 h-4 w-4" /> Novo Projeto
+                <Plus className="h-4 w-4" /> Novo Projeto
               </Button>
             </DialogTrigger>
             <DialogContent>
@@ -366,8 +366,8 @@ function ProjectsPage() {
         </div>
 
         <div className="relative max-w-md">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <Input
+            leftIcon={<Search className="h-4 w-4" />}
             placeholder="Buscar projeto..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -472,7 +472,7 @@ function ProjectsPage() {
                 <Dialog open={showNewTask} onOpenChange={setShowNewTask}>
                   <DialogTrigger asChild>
                     <Button size="sm">
-                      <Plus className="mr-1 h-4 w-4" /> Nova Tarefa
+                      <Plus className="h-4 w-4" /> Nova Tarefa
                     </Button>
                   </DialogTrigger>
                   <DialogContent>
@@ -739,7 +739,7 @@ function ProjectsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => deletingProjectId && deleteProject.mutate(deletingProjectId)}
             >
               Excluir
@@ -765,7 +765,7 @@ function ProjectsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => deletingTaskId && deleteTask.mutate(deletingTaskId)}
             >
               Excluir

@@ -216,11 +216,11 @@ export default function ThreatIntelPage() {
                   <Badge variant={ativo ? "default" : "secondary"}>
                     {ativo ? (
                       <>
-                        <Check className="mr-1 h-3 w-3" /> Ativo
+                        <Check className="h-3 w-3" /> Ativo
                       </>
                     ) : (
                       <>
-                        <ShieldOff className="mr-1 h-3 w-3" /> Desligado
+                        <ShieldOff className="h-3 w-3" /> Desligado
                       </>
                     )}
                   </Badge>
@@ -268,7 +268,7 @@ export default function ThreatIntelPage() {
                     onClick={aplicarDias}
                     disabled={!dias || salvar.isPending}
                   >
-                    <RefreshCw className="mr-1 h-4 w-4" /> Aplicar
+                    <RefreshCw className="h-4 w-4" /> Aplicar
                   </Button>
                 </div>
                 <p className="text-muted-foreground text-xs">

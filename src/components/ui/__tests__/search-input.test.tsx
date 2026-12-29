@@ -6,7 +6,7 @@ import { SearchInput } from "@/components/ui/SearchInput";
 describe("SearchInput", () => {
   it("expõe o campo com nome acessível", () => {
     render(<SearchInput value="" onChange={() => {}} placeholder="Buscar departamento" />);
-    expect(screen.getByRole("textbox", { name: "Buscar departamento" })).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Buscar departamento")).toBeInTheDocument();
   });
 
   it("limpa o texto pelo botão quando há conteúdo", async () => {

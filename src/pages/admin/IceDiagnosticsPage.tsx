@@ -135,11 +135,11 @@ export default function IceDiagnosticsPage() {
         actions={
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={() => void loadConfig()} disabled={loadingCfg}>
-              <RefreshCw className={`mr-2 size-4 ${loadingCfg ? 'animate-spin' : ''}`} />
+              <RefreshCw className={` size-4 ${loadingCfg ?'animate-spin' :''}`} />
               Recarregar
             </Button>
             <Button size="sm" onClick={() => void runProbes()} disabled={running || !config}>
-              {running ? <Loader2 className="mr-2 size-4 animate-spin" /> : null}
+              {running ? <Loader2 className=" size-4 animate-spin" /> : null}
               {running ? 'Testando…' : 'Executar teste'}
             </Button>
           </div>

@@ -72,13 +72,11 @@ export default function FeatureFlagsPage() {
         actions={
           <div className="flex gap-2">
             <Button variant="outline" onClick={page.refetch} disabled={page.isLoading}>
-              <RefreshCw
-                className={page.isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"}
-              />
+              <RefreshCw className={page.isLoading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
               Atualizar
             </Button>
             <Button onClick={page.openCreate}>
-              <Plus className="mr-2 h-4 w-4" />
+              <Plus className="h-4 w-4" />
               Nova flag
             </Button>
           </div>
@@ -132,8 +130,8 @@ export default function FeatureFlagsPage() {
         <>
           <div className="flex items-center gap-4">
             <div className="relative flex-1 sm:max-w-[320px]">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
+                leftIcon={<Search className="h-4 w-4" />}
                 className="pl-9"
                 placeholder="Buscar por nome ou descrição"
                 value={page.term}
@@ -147,7 +145,7 @@ export default function FeatureFlagsPage() {
 
           {page.flags.length > 0 && (
             <p className="text-muted-foreground border-b px-4 py-2 text-sm">
-              <Info className="mr-2 inline h-4 w-4 align-text-bottom" aria-hidden="true" />
+              <Info className="inline h-4 w-4 align-text-bottom" aria-hidden="true" />
               Nenhuma tela do app lê estas flags ainda: ligar ou desligar aqui não muda o que o
               usuário vê.
             </p>
@@ -317,7 +315,7 @@ export default function FeatureFlagsPage() {
               Cancelar
             </Button>
             <Button onClick={page.handleSubmit} disabled={page.isSaving}>
-              {page.isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {page.isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               {page.editing ? "Salvar" : "Criar flag"}
             </Button>
           </DialogFooter>
@@ -343,7 +341,7 @@ export default function FeatureFlagsPage() {
             <AlertDialogAction
               onClick={page.handleRemove}
               disabled={page.isRemoving}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
             >
               Remover
             </AlertDialogAction>

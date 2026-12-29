@@ -291,7 +291,7 @@ export function EmployeeGamificationPanel() {
             <AlertDialogCancel disabled={isSaving}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               disabled={isSaving}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (!conquistaARemover) return;
                 handleRemover(conquistaARemover.id);

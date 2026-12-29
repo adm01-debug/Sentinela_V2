@@ -184,13 +184,13 @@ function TimesheetsPage() {
             onClick={() => generateTimesheets.mutate("weekly")}
             disabled={generateTimesheets.isPending}
           >
-            <Calendar className="mr-2 h-4 w-4" /> Gerar Semanal
+            <Calendar className="h-4 w-4" /> Gerar Semanal
           </Button>
           <Button
             onClick={() => generateTimesheets.mutate("monthly")}
             disabled={generateTimesheets.isPending}
           >
-            <Calendar className="mr-2 h-4 w-4" /> Gerar Mensal
+            <Calendar className="h-4 w-4" /> Gerar Mensal
           </Button>
         </div>
       </div>
@@ -226,8 +226,8 @@ function TimesheetsPage() {
       {/* Filters */}
       <div className="flex gap-4">
         <div className="relative max-w-md flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <Input
+            leftIcon={<Search className="h-4 w-4" />}
             placeholder="Buscar funcionário..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}

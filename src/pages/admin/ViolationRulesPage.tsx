@@ -113,7 +113,7 @@ export default function ViolationRulesPage() {
         showBackButton={false}
         actions={
           <Button onClick={handleOpenCreate}>
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="h-4 w-4" />
             Nova regra
           </Button>
         }
@@ -147,8 +147,8 @@ export default function ViolationRulesPage() {
           </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
               <Input
+                leftIcon={<Search className="h-4 w-4" />}
                 placeholder="Buscar por valor ou descrição"
                 className="h-9 pl-8"
                 value={searchTerm}
@@ -196,7 +196,7 @@ export default function ViolationRulesPage() {
         <CardContent>
           {isLoading ? (
             <div className="text-muted-foreground flex items-center justify-center py-12">
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando regras...
+              <Loader2 className="h-4 w-4 animate-spin" /> Carregando regras...
             </div>
           ) : isError && rules.length === 0 ? (
             <ErrorEmptyState
@@ -435,7 +435,7 @@ export default function ViolationRulesPage() {
               Cancelar
             </Button>
             <Button onClick={handleSubmit} disabled={isSaving || formData.name.trim().length === 0}>
-              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               {editingRule ? "Salvar" : "Criar regra"}
             </Button>
           </DialogFooter>
@@ -462,7 +462,7 @@ export default function ViolationRulesPage() {
               Cancelar
             </Button>
             <Button variant="destructive" onClick={handleDelete} disabled={isDeleting}>
-              {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isDeleting && <Loader2 className="h-4 w-4 animate-spin" />}
               Excluir
             </Button>
           </DialogFooter>

@@ -91,13 +91,11 @@ export default function DlpFingerprintsPage() {
         actions={
           <div className="flex gap-2">
             <Button variant="outline" onClick={page.refetch} disabled={page.isLoading}>
-              <RefreshCw
-                className={page.isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"}
-              />
+              <RefreshCw className={page.isLoading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
               Atualizar
             </Button>
             <Button onClick={page.openCreate}>
-              <Plus className="mr-2 h-4 w-4" />
+              <Plus className="h-4 w-4" />
               Novo documento
             </Button>
           </div>
@@ -177,8 +175,8 @@ export default function DlpFingerprintsPage() {
               </CardDescription>
             </div>
             <div className="relative">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
+                leftIcon={<Search className="h-4 w-4" />}
                 className="w-[260px] pl-9"
                 placeholder="Buscar por nome, tipo ou ação"
                 value={page.term}
@@ -416,9 +414,9 @@ export default function DlpFingerprintsPage() {
             </Button>
             <Button onClick={page.handleSubmit} disabled={page.isSaving}>
               {page.isSaving ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Upload className="mr-2 h-4 w-4" />
+                <Upload className="h-4 w-4" />
               )}
               Gerar fingerprints
             </Button>
@@ -489,7 +487,7 @@ export default function DlpFingerprintsPage() {
               Cancelar
             </Button>
             <Button onClick={page.handleTuningSubmit} disabled={page.isTuning}>
-              {page.isTuning && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {page.isTuning && <Loader2 className="h-4 w-4 animate-spin" />}
               Salvar
             </Button>
           </DialogFooter>
@@ -512,10 +510,7 @@ export default function DlpFingerprintsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={page.handleRemove}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
+            <AlertDialogAction onClick={page.handleRemove} variant="destructive">
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -178,8 +178,8 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
       {/* Search */}
       <div className="max-w-sm flex-1">
         <div className="relative">
-          <Search className="text-muted-foreground absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2" />
           <Input
+            leftIcon={<Search className="h-4 w-4" />}
             type="search"
             placeholder={t("header.searchPlaceholder")}
             className="bg-muted/40 hover:border-border focus:border-primary h-8 w-full cursor-pointer border-transparent pl-7 text-base transition-colors md:text-sm"

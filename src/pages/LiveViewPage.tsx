@@ -90,7 +90,7 @@ export default function LiveViewPage() {
         actions={
           <Button variant="outline" size="sm" asChild>
             <Link to="/agents/onboarding">
-              <ArrowLeft className="mr-2 size-4" /> Voltar
+              <ArrowLeft className="size-4" /> Voltar
             </Link>
           </Button>
         }
@@ -117,19 +117,24 @@ export default function LiveViewPage() {
                 variant={isLive ? "destructive" : "secondary"}
                 className="pointer-events-auto tracking-wide uppercase"
               >
-                <Radio className="mr-1 size-3 animate-pulse" />
+                <Radio className="size-3 animate-pulse" />
                 {STATUS_LABEL[status] ?? status}
               </Badge>
               <Badge
                 variant={consentMeta.variant}
                 className="pointer-events-auto tracking-wide uppercase"
               >
-                <ConsentIcon className="mr-1 size-3" />
+                <ConsentIcon className="size-3" />
                 LGPD · {consentMeta.label}
               </Badge>
               {isLive && (
+<<<<<<< HEAD
                 <span className="rounded-sm bg-black/40 px-2 py-1 backdrop-blur">
                   <Wifi className="mr-1 inline size-3" />
+=======
+                <span className="rounded bg-black/40 px-2 py-1 backdrop-blur">
+                  <Wifi className="inline size-3" />
+>>>>>>> origin/main
                   {metrics.latencyMs} ms · {metrics.fps} fps · {metrics.bitrateKbps} kbps
                 </span>
               )}
@@ -150,18 +155,18 @@ export default function LiveViewPage() {
               status !== "connecting" &&
               status !== "waiting_consent" && (
                 <Button onClick={() => void start()} disabled={!agentId}>
-                  <Play className="mr-2 size-4" /> Iniciar sessão
+                  <Play className="size-4" /> Iniciar sessão
                 </Button>
               )}
             <Button variant="outline" onClick={handleSnapshot} disabled={!isLive}>
-              <Camera className="mr-2 size-4" /> Snapshot
+              <Camera className="size-4" /> Snapshot
             </Button>
             <Button
               variant="destructive"
               onClick={() => void stop("user_stopped")}
               disabled={status === "idle" || status === "ended"}
             >
-              <Power className="mr-2 size-4" /> Encerrar
+              <Power className="size-4" /> Encerrar
             </Button>
           </div>
         </CardContent>

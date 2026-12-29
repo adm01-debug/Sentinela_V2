@@ -217,7 +217,7 @@ export default function SsoSettingsPage() {
         description="Login federado pelo IdP do cliente e criação automática de contas pelo SCIM 2.0."
         actions={
           <Button onClick={abrirNovo} disabled={!companyId}>
-            <Plus className="mr-2 h-4 w-4" /> Novo provedor
+            <Plus className="h-4 w-4" /> Novo provedor
           </Button>
         }
       />
@@ -243,13 +243,13 @@ export default function SsoSettingsPage() {
       <Tabs defaultValue="providers">
         <TabsList>
           <TabsTrigger value="providers">
-            <ShieldCheck className="mr-2 h-4 w-4" /> Provedores ({providers.length})
+            <ShieldCheck className="h-4 w-4" /> Provedores ({providers.length})
           </TabsTrigger>
           <TabsTrigger value="scim">
-            <KeyRound className="mr-2 h-4 w-4" /> Tokens SCIM ({tokens.length})
+            <KeyRound className="h-4 w-4" /> Tokens SCIM ({tokens.length})
           </TabsTrigger>
           <TabsTrigger value="mapa">
-            <Users className="mr-2 h-4 w-4" /> Grupos → papéis ({mappings.length})
+            <Users className="h-4 w-4" /> Grupos → papéis ({mappings.length})
           </TabsTrigger>
         </TabsList>
 
@@ -326,7 +326,7 @@ export default function SsoSettingsPage() {
                         }
                         disabled={removeProvider.isPending}
                       >
-                        <Trash2 className="mr-1 h-4 w-4" /> Remover
+                        <Trash2 className="h-4 w-4" /> Remover
                       </Button>
                     </div>
                   </CardContent>
@@ -386,9 +386,9 @@ export default function SsoSettingsPage() {
               </div>
               <Button onClick={criarToken} disabled={createToken.isPending || !companyId}>
                 {createToken.isPending ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <Plus className="mr-2 h-4 w-4" />
+                  <Plus className="h-4 w-4" />
                 )}
                 Gerar token
               </Button>
@@ -542,7 +542,7 @@ export default function SsoSettingsPage() {
                   saveMapping.isPending || !mappingDraft.providerId || !mappingDraft.idpGroup.trim()
                 }
               >
-                <Plus className="mr-2 h-4 w-4" /> Adicionar
+                <Plus className="h-4 w-4" /> Adicionar
               </Button>
             </CardContent>
           </Card>
@@ -755,7 +755,7 @@ export default function SsoSettingsPage() {
               onClick={enviar}
               disabled={saveProvider.isPending || !form.name.trim() || !companyId}
             >
-              {saveProvider.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {saveProvider.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
               Salvar
             </Button>
           </DialogFooter>
@@ -776,7 +776,7 @@ export default function SsoSettingsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (!confirmar) return;
                 if (confirmar.tipo === "provedor") removeProvider.mutate(confirmar.id);

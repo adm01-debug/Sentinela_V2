@@ -75,7 +75,7 @@ export default function KeystrokeDetailsPage() {
         description="Teclas individuais enviadas pelo agente no período selecionado. Registros de campos sensíveis aparecem mascarados."
         actions={
           <Button variant="outline" onClick={() => refetch()} disabled={isLoading}>
-            <RefreshCw className={isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"} />
+            <RefreshCw className={isLoading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
             Atualizar
           </Button>
         }
@@ -153,8 +153,8 @@ export default function KeystrokeDetailsPage() {
             <div className="min-w-[200px] flex-1 space-y-2">
               <Label htmlFor="keystroke-key">Buscar tecla</Label>
               <div className="relative">
-                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <Input
+                  leftIcon={<Search className="h-4 w-4" />}
                   id="keystroke-key"
                   className="pl-9"
                   placeholder="Ex.: Enter, Ctrl, a"

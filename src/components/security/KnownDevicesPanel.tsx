@@ -163,7 +163,7 @@ export function KnownDevicesPanel() {
                           <span className="font-medium">{device.os_name}</span>
                           {device.is_trusted && (
                             <Badge variant="secondary" className="ml-1">
-                              <ShieldCheck className="h-3 w-3 mr-1" aria-hidden="true" />
+                              <ShieldCheck className="h-3 w-3" aria-hidden="true" />
                               Confiável
                             </Badge>
                           )}
@@ -195,9 +195,9 @@ export function KnownDevicesPanel() {
                           aria-label={`Marcar ${deviceLabel} como confiável`}
                         >
                           {trustingThis ? (
-                            <Loader2 className="h-4 w-4 mr-1 animate-spin" aria-hidden="true" />
+                            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                           ) : (
-                            <ShieldCheck className="h-4 w-4 mr-1" aria-hidden="true" />
+                            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                           )}
                           Confiar
                         </Button>
@@ -238,7 +238,7 @@ export function KnownDevicesPanel() {
             <AlertDialogAction
               onClick={() => pendingRemove && removeMutation.mutate(pendingRemove.id)}
               disabled={removeMutation.isPending}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
             >
               {removeMutation.isPending ? 'Removendo...' : 'Remover'}
             </AlertDialogAction>

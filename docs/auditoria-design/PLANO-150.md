@@ -128,7 +128,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 **Onda 5 — Telas das tarefas frequentes**
 
-- [ ] E067 — Trocar "Acesso Bloqueado" por um convite ao aceite e explicar o botão da foto parado (A/P)
+- [x] E067 — Trocar "Acesso Bloqueado" por um convite ao aceite e explicar o botão da foto parado (A/P)
 - [ ] E068 — Fazer caber 8 folhas na primeira tela de Folhas de Ponto (A/P)
 - [ ] E069 — Trazer os indicadores do Dashboard para a primeira tela (A/M)
 - [x] E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos (A/M)
@@ -1174,7 +1174,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'Acesso Bloqueado|bg-destructive/5|<Lock ' src/components/PolicyGate.tsx` deve dar 0 (hoje 3); `grep -c 'Aguardando localização' src/components/PolicyAcknowledgmentDialog.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'Tentar de novo' src/components/PolicyAcknowledgmentDialog.tsx` deve dar 1 ou mais (hoje 0). Sem o aceite do dia, a tela mostra o convite sem vermelho; negando a localização, aparecem o motivo e o botão com texto.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E068 — Fazer caber 8 folhas na primeira tela de Folhas de Ponto
 
