@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { KeyRound, Plus, Copy, Trash2, Power, RotateCcw, Search, Eye, Video } from "lucide-react";
+import { KeyRound, Plus, Copy, Trash2, Power, RotateCcw, Eye, Video } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -39,6 +39,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { caminhoAoVivo, motivoIndisponivel } from "@/utils/agenteAoVivo";
 import { formatDateTime } from "@/lib/utils/date";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 interface CreateForm {
   key_name: string;
   employee_name: string;
@@ -193,15 +194,12 @@ export default function ApiKeysPage() {
           </div>
 
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative w-full max-w-md">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-              <Input
-                placeholder="Buscar por nome ou funcionário..."
-                className="pl-9"
-                value={search}
-                onChange={(e) => handleSearchChange(e.target.value)}
-              />
-            </div>
+            <SearchInput
+              className="w-full max-w-md"
+              value={search}
+              onChange={(v) => handleSearchChange(v)}
+              placeholder="Buscar por nome ou funcionário..."
+            />
             <Select value={statusFilter} onValueChange={handleStatusFilterChange}>
               <SelectTrigger className="w-[160px]">
                 <SelectValue placeholder="Status" />

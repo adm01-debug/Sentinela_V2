@@ -4,7 +4,6 @@ import {
   Users,
   Package,
   RefreshCw,
-  Search,
   AlertCircle,
   CheckCircle2,
   UserRound,
@@ -12,7 +11,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -34,6 +33,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { DataError } from "@/components/ui/DataState";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   useEmpresasEspelho,
   useColaboradoresEspelho,
@@ -298,15 +298,12 @@ export default function FontesSincronizacaoPage() {
               <CardDescription>
                 Clientes, fornecedores e transportadoras espelhados do Singu.
               </CardDescription>
-              <div className="relative mt-2 max-w-sm">
-                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
-                <Input
-                  placeholder="Buscar por razão social"
-                  className="pl-8"
-                  value={buscaEmpresa}
-                  onChange={(e) => setBuscaEmpresa(e.target.value)}
-                />
-              </div>
+              <SearchInput
+                className="mt-2 max-w-sm"
+                value={buscaEmpresa}
+                onChange={(v) => setBuscaEmpresa(v)}
+                placeholder="Buscar por razão social"
+              />
             </CardHeader>
             <CardContent>
               {empresas.isError ? (
@@ -387,15 +384,12 @@ export default function FontesSincronizacaoPage() {
                 Funcionários da Promo Brindes espelhados do Departamento Pessoal. CPF sempre
                 mascarado.
               </CardDescription>
-              <div className="relative mt-2 max-w-sm">
-                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
-                <Input
-                  placeholder="Buscar por nome ou cargo"
-                  className="pl-8"
-                  value={buscaColaborador}
-                  onChange={(e) => setBuscaColaborador(e.target.value)}
-                />
-              </div>
+              <SearchInput
+                className="mt-2 max-w-sm"
+                value={buscaColaborador}
+                onChange={(v) => setBuscaColaborador(v)}
+                placeholder="Buscar por nome ou cargo"
+              />
             </CardHeader>
             <CardContent>
               {funcionários.isError ? (
@@ -453,15 +447,12 @@ export default function FontesSincronizacaoPage() {
               <CardDescription>
                 Produtos e técnicas de personalização espelhados do Promo Gifts.
               </CardDescription>
-              <div className="relative mt-2 max-w-sm">
-                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
-                <Input
-                  placeholder="Buscar por nome ou SKU"
-                  className="pl-8"
-                  value={buscaProduto}
-                  onChange={(e) => setBuscaProduto(e.target.value)}
-                />
-              </div>
+              <SearchInput
+                className="mt-2 max-w-sm"
+                value={buscaProduto}
+                onChange={(v) => setBuscaProduto(v)}
+                placeholder="Buscar por nome ou SKU"
+              />
             </CardHeader>
             <CardContent>
               {produtos.isError ? (
