@@ -1,9 +1,47 @@
 import { LucideIcon, TrendingUp, TrendingDown } from "lucide-react";
-import { ReactNode, useId } from "react";
+import { ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Sparkline, type SparklinePoint } from "@/components/charts/Sparkline";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+
+// ============================================================
+// COUNT-UP HOOK
+// ============================================================
+/** Sem animação quando o sistema pede menos movimento ou o alvo é zero. */
+function semAnimacaoDoNumerador(target: number): boolean {
+  if (target === 0) return true;
+  return (
+    typeof window !== "undefined" &&
+    Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
+  );
+}
+
+function useCountUp(target: number, duration = 1200): number {
+  const [current, setCurrent] = useState(0);
+  const frameRef = useRef<number>(0);
+  const estatico = semAnimacaoDoNumerador(target);
+
+  useEffect(() => {
+    // Sem animação o valor sai do render (ver abaixo); escrever aqui dentro
+    // disparava renderização em cascata para mostrar o mesmo número.
+    if (estatico) return;
+    const start = performance.now();
+    const animate = (now: number) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCurrent(Math.round(eased * target));
+      if (progress < 1) {
+        frameRef.current = requestAnimationFrame(animate);
+      }
+    };
+    frameRef.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frameRef.current);
+  }, [target, duration, estatico]);
+
+  return estatico ? target : current;
+}
 
 // ============================================================
 // ACCENT COLOR MAP
@@ -67,7 +105,12 @@ export function StatCard({
   isError = false,
 }: StatCardProps) {
   // Parse numeric value for count-up
-  const displayValue = value;
+  const numericValue =
+    typeof value === "number" ? value : parseFloat(String(value).replace(/[^0-9.]/g, ""));
+  const suffix = typeof value === "string" ? String(value).replace(/[0-9.,]/g, "") : "";
+  const isNumeric = !isNaN(numericValue) && isFinite(numericValue);
+  const animatedValue = useCountUp(isNumeric ? numericValue : 0);
+  const displayValue = isNumeric ? `${animatedValue}${suffix}` : value;
   const sparklineId = useId().replace(/:/g, "");
 
   if (isLoading) {
