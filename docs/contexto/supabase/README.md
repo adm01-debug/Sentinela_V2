@@ -32,7 +32,7 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | filas pgmq | 0 |
 | migrations | 199 |
 | buckets | 4 |
-| edge functions | 0 |
+| edge functions | 63 |
 | webhooks | 0 |
 | lints ALTA | 0 |
 | lints total | 489 |
@@ -44,10 +44,10 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | fonte | estado |
 |---|---|
 | código do repo | coleta atual |
-| cron | coleta anterior |
+| cron | coleta atual |
 | triggers | coleta atual |
-| views | coleta anterior |
-| outras funções | coleta anterior; corpos SQL não atualizados |
+| views | coleta atual |
+| outras funções | coleta atual |
 
 
 
@@ -60,8 +60,8 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | timezone |  |
 | max_connections | 60 |
 | statement_timeout (global) | 120000 |
-| projeto |  |
-| região |  |
+| projeto | Sentinela_V2 |
+| região | us-east-1 |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co |
 
 
@@ -88,44 +88,3 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | `manifest.json` | data UTC da coleta concluída, erros e seções reaproveitadas; usado pelo índice de contexto |
 | `CHANGELOG.md` | diff semântico a cada mudança |
 | `errors.md` | seções que falharam na última coleta |
-
-## ⚠️ Problemas na última coleta
-
-Seções reaproveitadas da coleta anterior: `server`, `schemas`, `tables`, `columns`, `indexes`, `views`, `functions`, `policies`, `types`, `extensions`, `sequences`, `grants`, `roles`, `realtime`, `cron`, `queues`, `migrations`, `lints`.
-
-| seção | erro |
-|---|---|
-| server | Management API 502: error code: 502 |
-| schemas | Management API 502: error code: 502 |
-| tables | Management API 502: error code: 502 |
-| columns | Management API 502: error code: 502 |
-| indexes | Management API 502: error code: 502 |
-| views | Management API 502: error code: 502 |
-| functions | Management API 502: error code: 502 |
-| policies | Management API 502: error code: 502 |
-| types | Management API 502: error code: 502 |
-| extensions | Management API 502: error code: 502 |
-| sequences | Management API 502: error code: 502 |
-| grants | Management API 502: error code: 502 |
-| roles | Management API 502: error code: 502 |
-| realtime | Management API 502: error code: 502 |
-| cron | Management API 502: error code: 502 |
-| queues | Management API 502: error code: 502 |
-| migrations | Management API 502: error code: 502 |
-| lints | Management API 502: error code: 502 |
-| cron_runs | Management API 502: error code: 502 |
-| table_stats | Management API 502: error code: 502 |
-| db_stats | Management API 502: error code: 502 |
-| api.project | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb |
-| api.edge_functions | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/functions |
-| api.secrets | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/secrets |
-| api.auth_config | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/config/auth |
-| api.postgrest_config | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/postgrest |
-| api.postgres_config | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/config/database/postgres |
-| api.storage_config | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/config/storage |
-| api.network_restrictions | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/network-restrictions |
-| api.ssl_enforcement | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/ssl-enforcement |
-| api.custom_hostname | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/custom-hostname |
-| api.branches | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/branches |
-| api.backups | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/database/backups |
-| api.health | HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/health?services=auth,db,pooler,realtime,rest,storage |

@@ -1,0 +1,12 @@
+# Edge Function `rate-limit-logs`
+
+| campo | valor |
+|---|---|
+| nome | rate-limit-logs |
+| status | ACTIVE |
+| versão | 635 |
+| verify_jwt | sim |
+| entrypoint | file:///app/supabase/functions/rate-limit-logs/index.ts |
+| import_map |  |
+| URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/rate-limit-logs |
+| fonte no repo | `supabase/functions/rate-limit-logs/` |
