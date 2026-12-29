@@ -128,11 +128,7 @@ export default function LiveViewPage() {
                 LGPD · {consentMeta.label}
               </Badge>
               {isLive && (
-<<<<<<< HEAD
-                <span className="rounded bg-black/40 px-2 py-1 backdrop-blur">
-=======
                 <span className="rounded-sm bg-black/40 px-2 py-1 backdrop-blur">
->>>>>>> origin/main
                   <Wifi className="mr-1 inline size-3" />
                   {metrics.latencyMs} ms · {metrics.fps} fps · {metrics.bitrateKbps} kbps
                 </span>

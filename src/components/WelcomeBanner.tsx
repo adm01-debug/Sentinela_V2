@@ -35,15 +35,9 @@ export const WelcomeBanner = memo(function WelcomeBanner() {
       <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-primary/10 blur-3xl" />
       <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-accent/10 blur-3xl" />
 
-<<<<<<< HEAD
-      <div className="relative flex items-center gap-3">
-        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary/15 shrink-0">
-          <Shield className="h-5 w-5 text-primary" />
-=======
       <div className="relative flex items-center gap-4">
         <div className="flex items-center justify-center w-12 h-12 rounded-md bg-primary/15 shrink-0">
           <Shield className="h-6 w-6 text-primary" />
->>>>>>> origin/main
         </div>
         <div className="flex-1">
           <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
