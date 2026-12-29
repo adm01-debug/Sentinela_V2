@@ -106,7 +106,7 @@ export default function VerifyReportPage() {
           <ShieldCheck className="text-primary h-6 w-6" aria-hidden />
         </div>
         <h1 className="text-2xl font-bold tracking-tight">Verificar integridade de relatório</h1>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-base md:text-sm">
           Informe o ID do relatório impresso no rodapé do PDF. Opcionalmente, cole a assinatura
           SHA-256 completa da última página para verificação estrita.
         </p>
@@ -134,7 +134,7 @@ export default function VerifyReportPage() {
               placeholder="Cole aqui os 64 caracteres da assinatura"
               value={expected}
               onChange={(e) => setExpected(e.target.value)}
-              className="font-mono text-xs"
+              className="font-mono text-base md:text-xs"
               autoComplete="off"
             />
           </div>

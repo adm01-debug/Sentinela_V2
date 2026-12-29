@@ -295,7 +295,7 @@ export default function FeatureFlagsPage() {
               <Textarea
                 id="flag-conditions"
                 rows={4}
-                className="font-mono text-xs"
+                className="font-mono text-base md:text-xs"
                 placeholder={'{"plano": "enterprise"}'}
                 value={page.formData.conditions}
                 onChange={(event) =>
