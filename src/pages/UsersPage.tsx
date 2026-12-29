@@ -115,19 +115,17 @@ export default function UsersPage() {
       />
 
       <div className="relative max-w-md">
-        <Input
-          leftIcon={<Search className="h-4 w-4" />}
-          placeholder="Buscar usuários..."
-          className="pl-9"
+        <SearchInput
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          placeholder="Buscar usuários..."
         />
       </div>
 
       <Card>
         <CardContent className="divide-y p-0">
           {filtered.map((user) => (
-            <div key={user.id} className="hover:bg-accent/50 flex items-center justify-between p-4">
+            <div key={user.id} className="hover:bg-muted/50 flex items-center justify-between p-4">
               <Link
                 to={generateRoute.adminUser(user.id)}
                 className="flex min-w-0 flex-1 items-center gap-4"

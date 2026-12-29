@@ -166,12 +166,10 @@ export default function TeamDetailPage() {
             <div className="flex items-center justify-between gap-4">
               <CardTitle className="text-base">Membros</CardTitle>
               <div className="relative w-full max-w-xs">
-                <Input
-                  leftIcon={<Search className="h-4 w-4" />}
-                  className="h-9 pl-9"
-                  placeholder="Buscar por nome, e-mail ou departamento"
+                <SearchInput
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Buscar por nome, e-mail ou departamento"
                   aria-label="Buscar membros"
                 />
               </div>
@@ -259,13 +257,10 @@ export default function TeamDetailPage() {
             </DialogHeader>
             <div className="space-y-3">
               <div className="relative">
-                <Input
-                  leftIcon={<Search className="h-4 w-4" />}
-                  className="pl-9"
-                  placeholder="Buscar funcionário disponível"
+                <SearchInput
                   value={addSearch}
                   onChange={(e) => setAddSearch(e.target.value)}
-                  autoFocus
+                  placeholder="Buscar funcionário disponível"
                   aria-label="Buscar funcionário disponível"
                 />
               </div>

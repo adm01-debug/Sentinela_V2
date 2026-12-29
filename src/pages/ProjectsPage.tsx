@@ -366,12 +366,10 @@ function ProjectsPage() {
         </div>
 
         <div className="relative max-w-md">
-          <Input
-            leftIcon={<Search className="h-4 w-4" />}
-            placeholder="Buscar projeto..."
+          <SearchInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
+            placeholder="Buscar projeto..."
           />
         </div>
 
@@ -431,7 +429,7 @@ function ProjectsPage() {
                           <Button
                             variant="ghost"
                             size="icon-sm"
-                            className=" "
+                            className=""
                             onClick={() =>
                               setEditingProject({
                                 ...project,

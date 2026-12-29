@@ -85,14 +85,14 @@ export default function GeofenceViolationsPage() {
 
       {/* Indicadores em faixa: numero e legenda lado a lado, 72 px de altura */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-        <div className="bg-card flex items-center gap-3 rounded-lg border p-3">
+        <div className="bg-card flex items-center gap-3 rounded-md border p-3">
           <AlertTriangle className="text-destructive h-5 w-5 shrink-0" />
           <div className="min-w-0">
             <p className="text-2xl leading-7 font-semibold tabular-nums">{violations.length}</p>
             <p className="text-muted-foreground truncate text-xs">Total de Violações</p>
           </div>
         </div>
-        <div className="bg-card flex items-center gap-3 rounded-lg border p-3">
+        <div className="bg-card flex items-center gap-3 rounded-md border p-3">
           <Smartphone className="text-primary h-5 w-5 shrink-0" />
           <div className="min-w-0">
             <p className="text-2xl leading-7 font-semibold tabular-nums">
@@ -101,7 +101,7 @@ export default function GeofenceViolationsPage() {
             <p className="text-muted-foreground truncate text-xs">Dispositivos Ativos</p>
           </div>
         </div>
-        <div className="bg-card flex items-center gap-3 rounded-lg border p-3">
+        <div className="bg-card flex items-center gap-3 rounded-md border p-3">
           <MapPin className="text-warning h-5 w-5 shrink-0" />
           <div className="min-w-0">
             <p className="text-2xl leading-7 font-semibold tabular-nums">
@@ -115,13 +115,11 @@ export default function GeofenceViolationsPage() {
       {/* Filtros em uma linha, sem cartao: o rotulo vive no aria-label */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative">
-          <Input
-            leftIcon={<Search className="h-4 w-4" />}
-            placeholder="Funcionário"
-            aria-label="Funcionário"
-            className="h-9 w-[200px] pl-8"
+          <SearchInput
             value={employeeFilter}
             onChange={(e) => setEmployeeFilter(e.target.value)}
+            placeholder="Funcionário"
+            aria-label="Funcionário"
           />
         </div>
         <div className="relative">

@@ -59,10 +59,10 @@ const PAPEL_VARIANTE: Record<PapelEmpresa, "default" | "secondary" | "outline"> 
 };
 
 const STATUS_RUN = {
-  sucesso: { icone: CheckCircle2, classe: "text-green-600", rotulo: "Sucesso" },
-  parcial: { icone: AlertCircle, classe: "text-amber-600", rotulo: "Parcial" },
-  falha: { icone: AlertCircle, classe: "text-red-600", rotulo: "Falha" },
-  em_andamento: { icone: RefreshCw, classe: "text-blue-600", rotulo: "Em andamento" },
+  sucesso: { icone: CheckCircle2, classe: "text-success-text", rotulo: "Sucesso" },
+  parcial: { icone: AlertCircle, classe: "text-warning-text", rotulo: "Parcial" },
+  falha: { icone: AlertCircle, classe: "text-destructive", rotulo: "Falha" },
+  em_andamento: { icone: RefreshCw, classe: "text-info-text", rotulo: "Em andamento" },
 } as const;
 
 function formatarData(iso: string | null): string {
@@ -272,7 +272,7 @@ export default function FontesSincronizacaoPage() {
                       {run?.registros_gravados ?? 0} registros ·{" "}
                       {formatarData(run?.finalizado_em ?? null)}
                     </p>
-                    {run?.erro && <p className="text-xs text-red-600">{run.erro}</p>}
+                    {run?.erro && <p className="text-destructive text-xs">{run.erro}</p>}
                   </div>
                 ) : (
                   <p className="text-muted-foreground">Nunca sincronizado</p>
@@ -299,12 +299,10 @@ export default function FontesSincronizacaoPage() {
                 Clientes, fornecedores e transportadoras espelhados do Singu.
               </CardDescription>
               <div className="relative mt-2 max-w-sm">
-                <Input
-                  leftIcon={<Search className="h-4 w-4" />}
-                  placeholder="Buscar por razão social"
-                  className="pl-8"
+                <SearchInput
                   value={buscaEmpresa}
                   onChange={(e) => setBuscaEmpresa(e.target.value)}
+                  placeholder="Buscar por razão social"
                 />
               </div>
             </CardHeader>
@@ -388,12 +386,10 @@ export default function FontesSincronizacaoPage() {
                 mascarado.
               </CardDescription>
               <div className="relative mt-2 max-w-sm">
-                <Input
-                  leftIcon={<Search className="h-4 w-4" />}
-                  placeholder="Buscar por nome ou cargo"
-                  className="pl-8"
+                <SearchInput
                   value={buscaColaborador}
                   onChange={(e) => setBuscaColaborador(e.target.value)}
+                  placeholder="Buscar por nome ou cargo"
                 />
               </div>
             </CardHeader>
@@ -454,12 +450,10 @@ export default function FontesSincronizacaoPage() {
                 Produtos e técnicas de personalização espelhados do Promo Gifts.
               </CardDescription>
               <div className="relative mt-2 max-w-sm">
-                <Input
-                  leftIcon={<Search className="h-4 w-4" />}
-                  placeholder="Buscar por nome ou SKU"
-                  className="pl-8"
+                <SearchInput
                   value={buscaProduto}
                   onChange={(e) => setBuscaProduto(e.target.value)}
+                  placeholder="Buscar por nome ou SKU"
                 />
               </div>
             </CardHeader>

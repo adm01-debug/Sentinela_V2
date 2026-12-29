@@ -528,12 +528,10 @@ export default function ViolationsPage() {
         {/* Filters */}
         <div className="flex flex-wrap gap-4">
           <div className="relative min-w-[200px] flex-1">
-            <Input
-              leftIcon={<Search className="h-4 w-4" />}
-              placeholder="Buscar por funcionário ou descrição..."
-              className="pl-9"
+            <SearchInput
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Buscar por funcionário ou descrição..."
             />
           </div>
           <Select value={severityFilter} onValueChange={setSeverityFilter}>

@@ -140,12 +140,10 @@ export default function ScheduledReportsPage() {
       {/* Filters */}
       <div className="flex flex-wrap gap-4">
         <div className="relative min-w-[200px] flex-1">
-          <Input
-            leftIcon={<Search className="h-4 w-4" />}
-            placeholder="Buscar relatório..."
-            className="pl-9"
+          <SearchInput
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Buscar relatório..."
           />
         </div>
         <Select value={typeFilter} onValueChange={setTypeFilter}>
@@ -222,7 +220,7 @@ export default function ScheduledReportsPage() {
                   <Button
                     variant="outline"
                     size="icon-sm"
-                    className=" "
+                    className=""
                     disabled={isRunning}
                     onClick={() => handleRunNow(r.id)}
                     title="Executar agora"
@@ -232,7 +230,7 @@ export default function ScheduledReportsPage() {
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    className=" "
+                    className=""
                     onClick={() => handleOpenEdit(r)}
                   >
                     <Pencil className="h-3.5 w-3.5" />

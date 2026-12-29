@@ -229,12 +229,10 @@ export default function MitreMappingPage() {
                 </CardDescription>
               </div>
               <div className="relative">
-                <Input
-                  leftIcon={<Search className="h-4 w-4" />}
-                  className="w-[280px] pl-9"
-                  placeholder="Buscar por incidente, técnica ou observação"
+                <SearchInput
                   value={page.term}
                   onChange={(event) => page.setTerm(event.target.value)}
+                  placeholder="Buscar por incidente, técnica ou observação"
                 />
               </div>
             </CardHeader>
@@ -348,12 +346,10 @@ export default function MitreMappingPage() {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative">
-                  <Input
-                    leftIcon={<Search className="h-4 w-4" />}
-                    className="w-[220px] pl-9"
-                    placeholder="Buscar técnica ou tática"
+                  <SearchInput
                     value={page.techniqueTerm}
                     onChange={(event) => page.setTechniqueTerm(event.target.value)}
+                    placeholder="Buscar técnica ou tática"
                   />
                 </div>
                 <Select

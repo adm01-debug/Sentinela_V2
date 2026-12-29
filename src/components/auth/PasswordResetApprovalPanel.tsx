@@ -49,7 +49,7 @@ function getStatusBadge(status: string) {
     case 'pending':
       return <Badge variant="secondary" className="gap-1"><Clock className="h-3 w-3" />Pendente</Badge>;
     case 'approved':
-      return <Badge variant="default" className="gap-1 bg-green-600"><CheckCircle2 className="h-3 w-3" />Aprovado</Badge>;
+      return <Badge variant="default" className="gap-1 bg-success text-success-foreground"><CheckCircle2 className="h-3 w-3" />Aprovado</Badge>;
     case 'rejected':
       return <Badge variant="destructive" className="gap-1"><XCircle className="h-3 w-3" />Rejeitado</Badge>;
     default:
@@ -168,7 +168,7 @@ export function PasswordResetApprovalPanel() {
                   </div>
                   
                   {request.reviewer_notes && (
-                    <div className="mt-2 p-2 rounded bg-muted text-sm">
+                    <div className="mt-2 p-2 rounded-sm bg-muted text-sm">
                       <span className="font-medium">Notas: </span>
                       {request.reviewer_notes}
                     </div>
@@ -181,7 +181,7 @@ export function PasswordResetApprovalPanel() {
                       <Button
                         size="sm"
                         variant="default"
-                        className="bg-green-600 hover:bg-green-700"
+                        className="bg-success hover:bg-success-hover text-success-foreground"
                         onClick={() => {
                           setSelectedRequest(request);
                           setActionType('approve');
@@ -251,25 +251,25 @@ export function PasswordResetApprovalPanel() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-3 gap-4">
-            <Card className="bg-yellow-50 dark:bg-yellow-950/20 border-yellow-200 dark:border-yellow-900">
+            <Card className="bg-warning/10 border-warning/20">
               <CardContent className="p-4 text-center">
-                <Clock className="h-6 w-6 mx-auto mb-2 text-yellow-600 dark:text-yellow-400" />
-                <p className="text-2xl font-bold text-yellow-700 dark:text-yellow-300">{pendingRequests.length}</p>
-                <p className="text-sm text-yellow-600 dark:text-yellow-400">Pendentes</p>
+                <Clock className="h-6 w-6 mx-auto mb-2 text-warning-text" />
+                <p className="text-2xl font-bold text-foreground">{pendingRequests.length}</p>
+                <p className="text-sm text-muted-foreground">Pendentes</p>
               </CardContent>
             </Card>
-            <Card className="bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-900">
+            <Card className="bg-success/10 border-success/20">
               <CardContent className="p-4 text-center">
-                <CheckCircle2 className="h-6 w-6 mx-auto mb-2 text-green-600 dark:text-green-400" />
-                <p className="text-2xl font-bold text-green-700 dark:text-green-300">{approvedRequests.length}</p>
-                <p className="text-sm text-green-600 dark:text-green-400">Aprovadas</p>
+                <CheckCircle2 className="h-6 w-6 mx-auto mb-2 text-success-text" />
+                <p className="text-2xl font-bold text-foreground">{approvedRequests.length}</p>
+                <p className="text-sm text-muted-foreground">Aprovadas</p>
               </CardContent>
             </Card>
-            <Card className="bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-900">
+            <Card className="bg-destructive/10 border-destructive/20">
               <CardContent className="p-4 text-center">
-                <XCircle className="h-6 w-6 mx-auto mb-2 text-red-600 dark:text-red-400" />
-                <p className="text-2xl font-bold text-red-700 dark:text-red-300">{rejectedRequests.length}</p>
-                <p className="text-sm text-red-600 dark:text-red-400">Rejeitadas</p>
+                <XCircle className="h-6 w-6 mx-auto mb-2 text-destructive" />
+                <p className="text-2xl font-bold text-foreground">{rejectedRequests.length}</p>
+                <p className="text-sm text-muted-foreground">Rejeitadas</p>
               </CardContent>
             </Card>
           </div>
@@ -278,14 +278,13 @@ export function PasswordResetApprovalPanel() {
 
       {/* Search and Tabs */}
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="pt-4">
           <div className="mb-4">
             <div className="relative">
-              <Input leftIcon={<Search className="h-4 w-4" />}
-                placeholder="Buscar por email ou nome..."
+              <SearchInput
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-9"
+                placeholder="Buscar por email ou nome..."
               />
             </div>
           </div>

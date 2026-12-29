@@ -141,12 +141,10 @@ export default function PolicyExemptionsPage() {
           </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Input
-                leftIcon={<Search className="h-4 w-4" />}
+              <SearchInput
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Buscar por funcionário ou motivo"
-                className="h-9 pl-9"
                 aria-label="Buscar isenções"
               />
             </div>

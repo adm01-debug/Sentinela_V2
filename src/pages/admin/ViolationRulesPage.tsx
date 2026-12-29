@@ -147,12 +147,10 @@ export default function ViolationRulesPage() {
           </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Input
-                leftIcon={<Search className="h-4 w-4" />}
-                placeholder="Buscar por valor ou descrição"
-                className="h-9 pl-8"
+              <SearchInput
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="Buscar por valor ou descrição"
               />
             </div>
             <Select value={typeFilter} onValueChange={setTypeFilter}>
@@ -385,7 +383,7 @@ export default function ViolationRulesPage() {
               </Select>
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border p-3">
+            <div className="flex items-center justify-between rounded-md border p-3">
               <div>
                 <Label htmlFor="rule-notify-employee">Avisar o funcionário</Label>
                 <p className="text-muted-foreground text-xs">
@@ -401,7 +399,7 @@ export default function ViolationRulesPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border p-3">
+            <div className="flex items-center justify-between rounded-md border p-3">
               <div>
                 <Label htmlFor="rule-notify-admin">Avisar o administrador</Label>
                 <p className="text-muted-foreground text-xs">
@@ -415,7 +413,7 @@ export default function ViolationRulesPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border p-3">
+            <div className="flex items-center justify-between rounded-md border p-3">
               <div>
                 <Label htmlFor="rule-active">regra ativa</Label>
                 <p className="text-muted-foreground text-xs">

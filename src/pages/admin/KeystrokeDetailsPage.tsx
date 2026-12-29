@@ -153,13 +153,10 @@ export default function KeystrokeDetailsPage() {
             <div className="min-w-[200px] flex-1 space-y-2">
               <Label htmlFor="keystroke-key">Buscar tecla</Label>
               <div className="relative">
-                <Input
-                  leftIcon={<Search className="h-4 w-4" />}
-                  id="keystroke-key"
-                  className="pl-9"
-                  placeholder="Ex.: Enter, Ctrl, a"
+                <SearchInput
                   value={key}
                   onChange={(event) => setKey(event.target.value)}
+                  placeholder="Ex.: Enter, Ctrl, a"
                 />
               </div>
             </div>
@@ -288,7 +285,7 @@ export default function KeystrokeDetailsPage() {
                       )}
                     </TableCell>
                     <TableCell>
-                      <kbd className="bg-muted rounded border px-2 py-0.5 font-mono text-xs">
+                      <kbd className="bg-muted rounded-sm border px-2 py-0.5 font-mono text-xs">
                         {formatKeystroke(entry)}
                       </kbd>
                     </TableCell>

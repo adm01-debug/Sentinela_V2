@@ -177,12 +177,10 @@ export default function DlpFingerprintsPage() {
               </CardDescription>
             </div>
             <div className="relative">
-              <Input
-                leftIcon={<Search className="h-4 w-4" />}
-                className="w-[260px] pl-9"
-                placeholder="Buscar por nome, tipo ou ação"
+              <SearchInput
                 value={page.term}
                 onChange={(event) => page.setTerm(event.target.value)}
+                placeholder="Buscar por nome, tipo ou ação"
               />
             </div>
           </CardHeader>

@@ -226,16 +226,14 @@ function TimesheetsPage() {
       {/* Filters */}
       <div className="flex gap-4">
         <div className="relative max-w-md flex-1">
-          <Input
-            leftIcon={<Search className="h-4 w-4" />}
-            placeholder="Buscar funcionário..."
+          <SearchInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
+            placeholder="Buscar funcionário..."
           />
         </div>
         <Select value={periodFilter} onValueChange={setPeriodFilter}>
-          <SelectTrigger className="w-40">
+          <SelectTrigger className="h-9 w-40">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -290,7 +288,12 @@ function TimesheetsPage() {
                   const stCfg = statusConfig[ts.status] || statusConfig.pending;
                   return (
                     <TableRow key={ts.id}>
-                      <TableCell className="font-medium">{ts.employees?.name || "—"}</TableCell>
+                      <TableCell
+                        className="max-w-[220px] truncate font-medium"
+                        title={ts.employees?.name || ""}
+                      >
+                        {ts.employees?.name || "—"}
+                      </TableCell>
                       <TableCell className="text-sm">
                         {format(new Date(ts.period_start), "dd/MM", { locale: ptBR })} -{" "}
                         {format(new Date(ts.period_end), "dd/MM/yyyy", { locale: ptBR })}
@@ -300,21 +303,25 @@ function TimesheetsPage() {
                           {ts.period_type === "weekly" ? "Semanal" : "Mensal"}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-right">{formatHours(ts.regular_hours)}</TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {formatHours(ts.regular_hours)}
+                      </TableCell>
                       <TableCell className="text-right">
                         {ts.overtime_hours > 0 ? (
-                          <span className="text-warning">{formatHours(ts.overtime_hours)}</span>
+                          <span className="text-warning tabular-nums">
+                            {formatHours(ts.overtime_hours)}
+                          </span>
                         ) : (
                           "0h"
                         )}
                       </TableCell>
-                      <TableCell className="text-right font-medium">
+                      <TableCell className="text-right font-medium tabular-nums">
                         {formatHours(ts.total_hours)}
                       </TableCell>
                       <TableCell>
                         <Badge variant={stCfg.variant}>{stCfg.label}</Badge>
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="py-1 text-right">
                         {ts.status === "pending" && (
                           <Button
                             size="sm"
@@ -323,7 +330,7 @@ function TimesheetsPage() {
                             disabled={
                               approveTimesheet.isPending && approveTimesheet.variables === ts.id
                             }
-                            className="gap-1"
+                            className="h-8 gap-1 px-2"
                           >
                             {approveTimesheet.isPending && approveTimesheet.variables === ts.id ? (
                               <Loader2 className="h-4 w-4 animate-spin" />

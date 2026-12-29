@@ -158,13 +158,9 @@ export default function TeamsPage() {
         />
 
         <div className="relative max-w-md">
-          <Input
-            leftIcon={<Search className="h-4 w-4" />}
-            placeholder={t("common.search")}
-            className="h-10 pl-9"
+          <SearchInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            aria-label={t("common.search")}
           />
         </div>
 
@@ -229,7 +225,7 @@ export default function TeamsPage() {
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                        className=" "
+                        className=""
                         aria-label={t("teams.actions", "Ações da equipe") + " " + team.name}
                       >
                         <MoreVertical className="h-4 w-4" />

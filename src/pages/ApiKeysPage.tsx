@@ -194,12 +194,10 @@ export default function ApiKeysPage() {
 
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full max-w-md">
-              <Input
-                leftIcon={<Search className="h-4 w-4" />}
-                placeholder="Buscar por nome ou funcionário..."
-                className="pl-9"
+              <SearchInput
                 value={search}
                 onChange={(e) => handleSearchChange(e.target.value)}
+                placeholder="Buscar por nome ou funcionário..."
               />
             </div>
             <Select value={statusFilter} onValueChange={handleStatusFilterChange}>
@@ -321,7 +319,7 @@ export default function ApiKeysPage() {
                 </DialogDescription>
               </DialogHeader>
               <div className="flex items-center gap-2">
-                <code className="bg-muted flex-1 rounded border p-2 text-sm break-all">
+                <code className="bg-muted flex-1 rounded-sm border p-2 text-sm break-all">
                   {newKey ?? ""}
                 </code>
                 <Button

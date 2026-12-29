@@ -108,7 +108,7 @@ const SettingsContent = memo(function SettingsContent() {
           </TabsList>
 
           <TabsContent value="policies" className="space-y-6">
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-4 text-lg font-semibold">{categoryLabels.device}</h3>
               <div className="space-y-3">
                 {devicePolicies.map((policy) => (
@@ -117,7 +117,7 @@ const SettingsContent = memo(function SettingsContent() {
               </div>
             </div>
 
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-4 text-lg font-semibold">{categoryLabels.screen}</h3>
               <div className="space-y-3">
                 {screenPolicies.map((policy) => (
@@ -126,7 +126,7 @@ const SettingsContent = memo(function SettingsContent() {
               </div>
             </div>
 
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-4 text-lg font-semibold">{categoryLabels.network}</h3>
               <div className="space-y-3">
                 {networkPolicies.map((policy) => (
@@ -135,7 +135,7 @@ const SettingsContent = memo(function SettingsContent() {
               </div>
             </div>
 
-            <div className="border-primary/30 bg-primary/5 rounded-xl border p-6">
+            <div className="border-primary/30 bg-primary/5 rounded-md border p-6">
               <h3 className="mb-2 text-lg font-semibold">{t("common.details")}</h3>
               <p className="text-muted-foreground text-sm">
                 <span className="text-success font-medium">
@@ -148,7 +148,7 @@ const SettingsContent = memo(function SettingsContent() {
 
           <TabsContent value="notifications" className="space-y-6">
             <BrowserPushCard />
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-2 text-lg font-semibold">
                 {t("nav.notifications", "Notificações")}
               </h3>
@@ -167,12 +167,9 @@ const SettingsContent = memo(function SettingsContent() {
           <TabsContent value="apps" className="space-y-6">
             <div className="flex flex-col gap-4 sm:flex-row">
               <div className="relative flex-1">
-                <Input
-                  leftIcon={<Search className="h-4 w-4" />}
-                  placeholder={t("common.search")}
+                <SearchInput
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
                 />
               </div>
               <div className="flex flex-wrap gap-2">
@@ -189,7 +186,7 @@ const SettingsContent = memo(function SettingsContent() {
               </div>
             </div>
 
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="text-lg font-semibold">{t("monitoring.applications")}</h3>
                 <AddApplicationDialog onAdd={addAppRule} />
@@ -218,19 +215,19 @@ const SettingsContent = memo(function SettingsContent() {
             />
 
             <div className="grid grid-cols-3 gap-4">
-              <div className="border-success/30 bg-success/5 rounded-xl border p-4 text-center">
+              <div className="border-success/30 bg-success/5 rounded-md border p-4 text-center">
                 <p className="text-success text-2xl font-bold">
                   {appRules.filter((r) => r.status === "allowed").length}
                 </p>
                 <p className="text-muted-foreground text-sm">{t("common.enabled")}</p>
               </div>
-              <div className="border-warning/30 bg-warning/5 rounded-xl border p-4 text-center">
+              <div className="border-warning/30 bg-warning/5 rounded-md border p-4 text-center">
                 <p className="text-warning text-2xl font-bold">
                   {appRules.filter((r) => r.status === "monitored").length}
                 </p>
                 <p className="text-muted-foreground text-sm">{t("monitoring.title")}</p>
               </div>
-              <div className="border-destructive/30 bg-destructive/5 rounded-xl border p-4 text-center">
+              <div className="border-destructive/30 bg-destructive/5 rounded-md border p-4 text-center">
                 <p className="text-destructive text-2xl font-bold">
                   {appRules.filter((r) => r.status === "blocked").length}
                 </p>
@@ -240,7 +237,7 @@ const SettingsContent = memo(function SettingsContent() {
           </TabsContent>
 
           <TabsContent value="alerts" className="space-y-6">
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-4 text-lg font-semibold">{t("settings.emailNotifications")}</h3>
               <AlertSettingsPanel />
             </div>
@@ -249,7 +246,7 @@ const SettingsContent = memo(function SettingsContent() {
           <TabsContent value="account" className="space-y-6">
             <MFASettings />
 
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-4 text-lg font-semibold">{t("settings.security")}</h3>
               <div className="text-muted-foreground space-y-4 text-sm">
                 <p>• {t("auth.password")}</p>

@@ -88,12 +88,10 @@ export default function ScreenshotsPage() {
       />
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-[180px] flex-1">
-          <Input
-            leftIcon={<Search className="h-4 w-4" />}
-            placeholder="Buscar por aplicação..."
-            className="h-9 pl-9"
+          <SearchInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            placeholder="Buscar por aplicação..."
           />
         </div>
         <Select
@@ -120,7 +118,7 @@ export default function ScreenshotsPage() {
         />
         {(termo || employeeId || date) && (
           <Button
-            size="icon"
+            size="sm"
             variant="ghost"
             className=""
             onClick={() => {

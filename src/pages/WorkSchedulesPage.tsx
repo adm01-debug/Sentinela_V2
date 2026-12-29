@@ -171,12 +171,10 @@ export default function WorkSchedulesPage() {
       </div>
 
       <div className="relative max-w-md">
-        <Input
-          leftIcon={<Search className="h-4 w-4" />}
-          placeholder="Buscar escalas..."
-          className="pl-9"
+        <SearchInput
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
+          placeholder="Buscar escalas..."
         />
       </div>
 
@@ -223,7 +221,7 @@ export default function WorkSchedulesPage() {
                         <Button
                           variant="ghost"
                           size="icon-sm"
-                          className=" "
+                          className=""
                           onClick={() => openEditScheduleDialog(s)}
                         >
                           <Edit className="h-3 w-3" />
@@ -231,7 +229,7 @@ export default function WorkSchedulesPage() {
                         <Button
                           variant="ghost"
                           size="icon-sm"
-                          className=" "
+                          className=""
                           onClick={() => openDeleteDialog(s)}
                         >
                           <Trash2 className="h-3 w-3" />
@@ -324,7 +322,7 @@ export default function WorkSchedulesPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     {vigentesPorFuncionario[es.employee_id]?.id === es.id && (
-                      <span className="text-xs text-green-600">
+                      <span className="text-success-text text-xs">
                         Válida em {format(parseISO(dataVigente), "dd/MM/yyyy")}
                       </span>
                     )}

@@ -116,12 +116,10 @@ export default function SensitiveKeywordsPage() {
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
             <div className="relative flex-1">
-              <Input
-                leftIcon={<Search className="h-4 w-4" />}
+              <SearchInput
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Buscar palavra-chave"
-                className="pl-9"
               />
             </div>
             <Select

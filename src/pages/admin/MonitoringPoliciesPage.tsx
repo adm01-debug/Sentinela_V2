@@ -107,13 +107,11 @@ export default function MonitoringPoliciesPage() {
             Cada política e uma entrada de configuração lida pelo agente instalado no aparelho.
           </CardDescription>
           <div className="relative max-w-sm">
-            <Input
-              leftIcon={<Search className="h-4 w-4" />}
-              placeholder="Buscar por nome"
-              aria-label="Buscar por nome"
-              className="h-9 pl-8"
+            <SearchInput
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Buscar por nome"
+              aria-label="Buscar por nome"
             />
           </div>
         </CardHeader>
@@ -304,7 +302,7 @@ export default function MonitoringPoliciesPage() {
               </Select>
             </div>
 
-            <div className="space-y-3 rounded-lg border p-3">
+            <div className="space-y-3 rounded-md border p-3">
               <p className="text-sm font-medium">O que coletar</p>
               {(
                 [

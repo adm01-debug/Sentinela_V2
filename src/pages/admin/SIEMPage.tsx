@@ -267,12 +267,10 @@ export default function SIEMPage() {
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <div className="relative">
-                  <Input
-                    leftIcon={<Search className="h-4 w-4" />}
-                    className="w-[220px] pl-9"
-                    placeholder="Buscar por nome, tipo ou endereço"
+                  <SearchInput
                     value={term}
                     onChange={(event) => setTerm(event.target.value)}
+                    placeholder="Buscar por nome, tipo ou endereço"
                   />
                 </div>
                 <div className="flex items-center gap-2">

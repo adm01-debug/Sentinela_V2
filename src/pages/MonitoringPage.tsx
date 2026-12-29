@@ -155,7 +155,7 @@ export default function MonitoringPage() {
               <Button
                 variant={viewMode === "grid" ? "secondary" : "ghost"}
                 size="icon-sm"
-                className=" "
+                className=""
                 onClick={() => setViewMode("grid")}
               >
                 <Grid className="h-3.5 w-3.5" />
@@ -163,7 +163,7 @@ export default function MonitoringPage() {
               <Button
                 variant={viewMode === "list" ? "secondary" : "ghost"}
                 size="icon-sm"
-                className=" "
+                className=""
                 onClick={() => setViewMode("list")}
               >
                 <List className="h-3.5 w-3.5" />
@@ -226,12 +226,10 @@ export default function MonitoringPage() {
         {/* Filters */}
         <div className="flex flex-wrap gap-2">
           <div className="relative min-w-[200px] flex-1">
-            <Input
-              leftIcon={<Search className="h-4 w-4" />}
-              placeholder="Buscar funcionário..."
-              className="h-9 pl-9"
+            <SearchInput
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Buscar funcionário..."
             />
           </div>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
@@ -431,7 +429,7 @@ export default function MonitoringPage() {
                 key={emp.id}
                 role="button"
                 tabIndex={0}
-                className="hover:bg-accent/50 focus-visible:ring-ring flex cursor-pointer items-center justify-between p-4 focus-visible:ring-2 focus-visible:outline-none"
+                className="hover:bg-muted/50 focus-visible:ring-ring flex cursor-pointer items-center justify-between p-4 focus-visible:ring-2 focus-visible:outline-none"
                 onClick={() => handleSelectEmployee(emp)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {

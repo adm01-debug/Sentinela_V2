@@ -219,12 +219,10 @@ export default function MessageTemplatesPage() {
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
             <div className="relative flex-1">
-              <Input
-                leftIcon={<Search className="h-4 w-4" />}
+              <SearchInput
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Buscar por nome, descrição ou texto"
-                className="pl-9"
               />
             </div>
             <Select value={channelFilter} onValueChange={setChannelFilter}>
@@ -429,7 +427,7 @@ export default function MessageTemplatesPage() {
                     key={variable.key}
                     type="button"
                     variant="outline"
-                    size="icon-sm"
+                    size="xs"
                     title={variable.description}
                     className="font-mono text-xs"
                     onClick={() => {

@@ -132,12 +132,10 @@ export default function FeatureFlagsPage() {
         <>
           <div className="flex items-center gap-4">
             <div className="relative flex-1 sm:max-w-[320px]">
-              <Input
-                leftIcon={<Search className="h-4 w-4" />}
-                className="pl-9"
-                placeholder="Buscar por nome ou descrição"
+              <SearchInput
                 value={page.term}
                 onChange={(event) => page.setTerm(event.target.value)}
+                placeholder="Buscar por nome ou descrição"
               />
             </div>
             <span className="text-muted-foreground text-sm whitespace-nowrap">
