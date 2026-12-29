@@ -60,7 +60,7 @@ export function GeofenceEventsPanel() {
               {inside.map((state) => (
                 <div
                   key={`${state.employee_id}-${state.device_id}-${state.geofence_id}`}
-                  className="rounded-lg border p-3"
+                  className="rounded-md border p-3"
                 >
                   <p className="text-sm font-medium">{state.employee_name}</p>
                   <p className="text-muted-foreground text-xs">{state.geofence_name}</p>

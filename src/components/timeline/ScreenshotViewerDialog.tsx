@@ -51,7 +51,7 @@ export function ScreenshotViewerDialog({ screenshotId, onOpenChange }: Props) {
               {data.app_name && <Badge variant="secondary">{data.app_name}</Badge>}
               {data.device && <Badge variant="outline">{data.device}</Badge>}
             </div>
-            <div className="bg-muted overflow-hidden rounded-lg border">
+            <div className="bg-muted overflow-hidden rounded-sm border">
               <img
                 src={data.url}
                 alt={data.window_title ?? "Screenshot"}
@@ -60,7 +60,7 @@ export function ScreenshotViewerDialog({ screenshotId, onOpenChange }: Props) {
               />
             </div>
             {data.extracted_text && (
-              <div className="bg-card rounded-lg border p-3">
+              <div className="bg-card rounded-md border p-3">
                 <div className="text-muted-foreground mb-1 text-xs font-semibold">
                   Texto extraído (OCR)
                 </div>

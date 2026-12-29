@@ -114,7 +114,7 @@ export default function AnalyticsTrendsPage() {
           {data?.predictions?.map((pred: TrendPrediction) => (
             <div
               key={pred.metric}
-              className="flex items-center justify-between rounded-lg border p-4"
+              className="flex items-center justify-between rounded-md border p-4"
             >
               <div>
                 <p className="font-medium">{pred.metric}</p>

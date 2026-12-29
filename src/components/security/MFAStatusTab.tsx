@@ -50,7 +50,7 @@ export const MFAStatusTab = React.memo(function MFAStatusTab({ isEnrolled, facto
         <CardDescription>Gerencie seus métodos de autenticação de dois fatores</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex items-center justify-between p-4 border rounded-lg gap-3 flex-wrap">
+        <div className="flex items-center justify-between p-4 border rounded-md gap-3 flex-wrap">
           <div className="flex items-center gap-3">
             {isEnrolled ? (
               <ShieldCheck className="h-10 w-10 text-success" aria-hidden="true" />
@@ -79,7 +79,7 @@ export const MFAStatusTab = React.memo(function MFAStatusTab({ isEnrolled, facto
                 return (
                   <li
                     key={factor.id}
-                    className="flex items-center justify-between p-3 border rounded-lg gap-3"
+                    className="flex items-center justify-between p-3 border rounded-md gap-3"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Icon className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />

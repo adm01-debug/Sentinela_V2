@@ -174,7 +174,7 @@ export default function ViolationDetailPage() {
                   </div>
                 )}
 
-                <div className="bg-muted/40 overflow-hidden rounded-lg border">
+                <div className="bg-muted/40 overflow-hidden rounded-sm border">
                   {violation.screenshot_url ? (
                     <a href={violation.screenshot_url} target="_blank" rel="noopener noreferrer">
                       <img

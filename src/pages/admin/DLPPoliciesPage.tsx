@@ -377,7 +377,9 @@ export default function DLPPoliciesPage() {
             {classifiers.map((c) => (
               <Badge key={c.id} variant="outline" className="gap-1">
                 {c.name}
-                <span className={`ml-1 rounded px-1 text-xs ${severityColor[c.default_severity]}`}>
+                <span
+                  className={`ml-1 rounded-sm px-1 text-xs ${severityColor[c.default_severity]}`}
+                >
                   {severityLabel(c.default_severity)}
                 </span>
               </Badge>

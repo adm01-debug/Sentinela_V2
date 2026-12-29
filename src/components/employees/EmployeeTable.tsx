@@ -211,7 +211,7 @@ function EmployeeTableComponent({
                           <button
                             type="button"
                             aria-label={`Desvincular ${device.device_name}`}
-                            className="text-muted-foreground hover:text-destructive -my-1 flex h-6 w-6 items-center justify-center rounded"
+                            className="text-muted-foreground hover:text-destructive -my-1 flex h-6 w-6 items-center justify-center rounded-sm"
                             onClick={(e) => {
                               e.stopPropagation();
                               setDesvincular({

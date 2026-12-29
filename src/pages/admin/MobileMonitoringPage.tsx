@@ -194,26 +194,26 @@ export default function MobileMonitoringPage() {
             </p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <div className="rounded-lg border p-4">
+              <div className="rounded-md border p-4">
                 <p className="text-muted-foreground text-xs">Total de dispositivos</p>
                 <p className="text-2xl font-semibold">{deviceStats.totalDevices}</p>
                 <p className="text-muted-foreground mt-1 text-xs">
                   {deviceStats.desktops} computadores · {deviceStats.mobiles} móveis
                 </p>
               </div>
-              <div className="rounded-lg border p-4">
+              <div className="rounded-md border p-4">
                 <p className="text-muted-foreground text-xs">Online agora</p>
                 <p className="text-2xl font-semibold">{deviceStats.online}</p>
                 <p className="text-muted-foreground mt-1 text-xs">
                   {deviceStats.offline} sem sinal
                 </p>
               </div>
-              <div className="rounded-lg border p-4">
+              <div className="rounded-md border p-4">
                 <p className="text-muted-foreground text-xs">Alertas hoje</p>
                 <p className="text-2xl font-semibold">{deviceStats.alertsToday}</p>
                 <p className="text-muted-foreground mt-1 text-xs">violações de segurança</p>
               </div>
-              <div className="rounded-lg border p-4">
+              <div className="rounded-md border p-4">
                 <p className="text-muted-foreground text-xs">Bloqueios</p>
                 <p className="text-2xl font-semibold">{deviceStats.blockedAttempts}</p>
                 <p className="text-muted-foreground mt-1 text-xs">tentativas barradas</p>

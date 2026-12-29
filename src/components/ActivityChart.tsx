@@ -8,7 +8,7 @@ interface ActivityChartProps { data: Array<{ date: string; value: number }>; tit
 const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border bg-popover p-3 shadow-md">
+    <div className="rounded-md border bg-popover p-3 shadow-md">
       <p className="text-sm font-medium text-popover-foreground">{label}</p>
       <p className="text-xs text-muted-foreground">
         Atividades: <span className="font-medium text-popover-foreground">{payload[0].value}</span>

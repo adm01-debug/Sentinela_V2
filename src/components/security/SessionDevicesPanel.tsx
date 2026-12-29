@@ -86,7 +86,7 @@ export function SessionDevicesPanel() {
           <AlertDescription>{loadError ?? "Erro desconhecido"}</AlertDescription>
         </Alert>
       ) : sessions.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-6 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-md border border-dashed p-6 text-center">
           <Laptop className="text-muted-foreground h-6 w-6" aria-hidden="true" />
           <p className="text-sm font-medium">Nenhum dispositivo registrado ainda</p>
           <p className="text-muted-foreground text-sm">
