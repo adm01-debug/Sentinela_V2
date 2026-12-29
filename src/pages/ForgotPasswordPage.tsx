@@ -95,7 +95,7 @@ export default function ForgotPasswordPage() {
               type="button"
               variant="link"
               size="sm"
-              className="h-auto max-md:min-h-11 max-md:whitespace-normal text-center"
+              className="h-auto text-center max-md:min-h-11 max-md:whitespace-normal"
               onClick={() => setMode("approval")}
             >
               Solicitar redefinição com aprovação do administrador

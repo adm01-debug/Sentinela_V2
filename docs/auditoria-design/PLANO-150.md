@@ -223,7 +223,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 **Onda 10 — Blindagem**
 
 - [x] E146 — Barrar cor solta e tamanho de letra avulso em código novo (A/P)
-- [ ] E147 — Testar sozinho se as telas principais cabem na largura e mostram 8 linhas (A/M)
+- [x] E147 — Testar sozinho se as telas principais cabem na largura e mostram 8 linhas (A/M)
 - [x] E148 — Criar a página de referência visual com cores, textos e componentes (M/M)
 - [ ] E149 — Criar trava automática contra texto novo sem acento ou em inglês (M/M)
 - [x] E150 — Limpar do estilo as classes, animações e variáveis que nenhuma tela usa (B/P)
@@ -2305,7 +2305,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `ls e2e/layout.spec.ts 2>/dev/null | wc -l` → >=1 (hoje 0). `cat e2e/*.spec.ts | grep -c 'scrollWidth'` → >=1 (hoje 0). `npx playwright test e2e/layout.spec.ts --project=chromium` passa; voltar uma tela à versão antiga, com a tabela larga, faz o teste falhar.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E009, E018 a E037, E068 a E097
-- Status: [ ]
+- Status: [x]
 
 ### E148 — Criar a página de referência visual com cores, textos e componentes
 

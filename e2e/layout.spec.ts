@@ -252,13 +252,7 @@ const ROTAS = [
  * Telas que mostram os registros numa tabela. /violations fica de fora: ela
  * e uma lista de cartoes, e ai "8 linhas" nao quer dizer nada.
  */
-const ROTAS_COM_LISTA = [
-  "/employees",
-  "/activities",
-  "/timesheets",
-  "/attendance",
-  "/reports",
-];
+const ROTAS_COM_LISTA = ["/employees", "/activities", "/timesheets", "/attendance", "/reports"];
 
 /** Telas sem login, que tambem precisam caber. */
 const ROTAS_PUBLICAS = [

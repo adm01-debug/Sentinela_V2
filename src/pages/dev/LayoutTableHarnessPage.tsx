@@ -13,8 +13,7 @@ import {
 // dentro do MainLayout real: cabeçalho, busca, filtros e a lista com 20 linhas.
 // Só aparece em desenvolvimento, na mesma condição das outras rotas /dev.
 
-const NOME_LONGO =
-  "Ana Carolina Ferreira de Albuquerque Montenegro Vasconcelos Ribeiro Lima";
+const NOME_LONGO = "Ana Carolina Ferreira de Albuquerque Montenegro Vasconcelos Ribeiro Lima";
 
 function linha(indice: number, nomeLongo: boolean) {
   return {
@@ -29,14 +28,17 @@ function linha(indice: number, nomeLongo: boolean) {
 export function LayoutTableHarnessPage() {
   const [params] = useSearchParams();
   const nomeLongo = params.get("extremo") === "1";
-  const linhas = useMemo(() => Array.from({ length: 20 }, (_, i) => linha(i + 1, nomeLongo)), [nomeLongo]);
+  const linhas = useMemo(
+    () => Array.from({ length: 20 }, (_, i) => linha(i + 1, nomeLongo)),
+    [nomeLongo]
+  );
 
   return (
     <div className="space-y-4">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Funcionários</h1>
-          <p className="text-sm text-muted-foreground">20 de 20 funcionários</p>
+          <p className="text-muted-foreground text-sm">20 de 20 funcionários</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <input
