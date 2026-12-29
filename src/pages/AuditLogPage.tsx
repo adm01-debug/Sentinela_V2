@@ -234,7 +234,7 @@ export default function AuditLogPage() {
                         height: `${virtualRow.size}px`,
                         transform: `translateY(${virtualRow.start}px)`,
                       }}
-                      className="hover:bg-accent/50 flex items-center justify-between border-b p-4 transition-colors"
+                      className="hover:bg-muted/50 flex items-center justify-between border-b p-4 transition-colors"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex min-w-0 items-center gap-2">
