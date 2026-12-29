@@ -429,24 +429,24 @@ function ProjectsPage() {
                           onKeyDown={(e) => e.stopPropagation()}
                         >
                           <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7"
-                            onClick={() =>
-                              setEditingProject({
-                                ...project,
-                                budget_hours: project.budget_hours?.toString() ?? "",
-                              })
-                            }
-                          >
+ variant="ghost"
+ size="icon-sm"
+ className=" "
+ onClick={() =>
+ setEditingProject({
+ ...project,
+ budget_hours: project.budget_hours?.toString() ?? "",
+ })
+ }
+ >
                             <Pencil className="h-3.5 w-3.5" />
                           </Button>
                           <Button
-                            variant="ghost"
-                            size="icon"
-                            className="text-destructive hover:text-destructive h-7 w-7"
-                            onClick={() => setDeletingProjectId(project.id)}
-                          >
+ variant="ghost"
+ size="icon-sm"
+ className="text-destructive hover:text-destructive "
+ onClick={() => setDeletingProjectId(project.id)}
+ >
                             <Trash2 className="h-3.5 w-3.5" />
                           </Button>
                         </div>
@@ -602,11 +602,11 @@ function ProjectsPage() {
                                   </span>
                                 )}
                                 <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  className="text-destructive hover:text-destructive h-6 w-6"
-                                  onClick={() => setDeletingTaskId(task.id)}
-                                >
+ variant="ghost"
+ size="icon-sm"
+ className="text-destructive hover:text-destructive "
+ onClick={() => setDeletingTaskId(task.id)}
+ >
                                   <Trash2 className="h-3 w-3" />
                                 </Button>
                               </div>

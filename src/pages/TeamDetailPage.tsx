@@ -153,7 +153,7 @@ export default function TeamDetailPage() {
                 <Users className="h-3 w-3" />
                 {members.length} {members.length === 1 ? "membro" : "membros"}
               </Badge>
-              <Button className="h-9 gap-2" onClick={() => setAddOpen(true)}>
+              <Button size="sm" className=" gap-2" onClick={() => setAddOpen(true)}>
                 <Plus className="h-4 w-4" />
                 Adicionar membro
               </Button>

@@ -228,12 +228,12 @@ export default function ViolationsPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <Button
-              variant="ghost"
-              size="sm"
-              className="text-muted-foreground mb-1 -ml-2 h-7 px-2"
-              onClick={() => void atualizarLista()}
-              disabled={isLoading}
-            >
+ variant="ghost"
+ size="xs"
+ className="text-muted-foreground mb-1 -ml-2 px-2"
+ onClick={() => void atualizarLista()}
+ disabled={isLoading}
+ >
               <RefreshCw className={`mr-1 h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
               Atualizar
             </Button>
@@ -366,7 +366,7 @@ export default function ViolationsPage() {
         <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
           <div className="flex justify-end">
             <CollapsibleTrigger asChild>
-              <Button variant="outline" size="sm" className="h-9">
+              <Button variant="outline" size="sm" className="">
                 <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
               </Button>
             </CollapsibleTrigger>

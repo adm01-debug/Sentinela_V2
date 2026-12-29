@@ -9,7 +9,7 @@ export { Badge, badgeVariants, type BadgeProps } from './badge';
 export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent } from './card';
 export { Avatar, AvatarImage, AvatarFallback } from './avatar';
 export { Skeleton, SkeletonText, SkeletonCard, SkeletonAvatar } from './skeleton';
-export { Input, SearchInput, inputVariants, type InputProps } from './input';
+export { Input, inputVariants, type InputProps } from './input';
 export { Label } from './label';
 export { Textarea } from './textarea';
 export {

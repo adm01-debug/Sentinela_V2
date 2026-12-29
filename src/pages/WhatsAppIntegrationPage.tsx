@@ -86,12 +86,12 @@ export default function WhatsAppIntegrationPage() {
         description="Configure credenciais, envie mensagens e sincronize templates do WhatsApp Business"
         showBackButton={false}
         actions={
-          <Button
-            className="h-9 gap-2"
-            onClick={handleSyncTemplates}
-            disabled={isSyncingTemplates}
-            variant={isSyncingTemplates ? "secondary" : "default"}
-          >
+          <Button size="icon"
+ className=" gap-2"
+ onClick={handleSyncTemplates}
+ disabled={isSyncingTemplates}
+ variant={isSyncingTemplates ? "secondary" : "default"}
+ >
             <RefreshCw className={`h-4 w-4 ${isSyncingTemplates ? "animate-spin" : ""}`} />
             {isSyncingTemplates ? "Sincronizando&hellip;" : "Sincronizar templates"}
           </Button>
@@ -205,12 +205,12 @@ export default function WhatsAppIntegrationPage() {
                   placeholder="Token de acesso permanente da Meta"
                   className="flex-1"
                 />
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-9 shrink-0"
-                  onClick={() => setShowSecret((v) => !v)}
-                >
+                <Button size="icon"
+ type="button"
+ variant="outline"
+ className=" shrink-0"
+ onClick={() => setShowSecret((v) => !v)}
+ >
                   {showSecret ? "Ocultar" : "Mostrar"}
                 </Button>
               </div>
@@ -255,12 +255,12 @@ export default function WhatsAppIntegrationPage() {
                       placeholder="Token da instância PRINCIPAL"
                       className="flex-1"
                     />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="h-9 shrink-0"
-                      onClick={() => setShowSecret((v) => !v)}
-                    >
+                    <Button size="icon"
+ type="button"
+ variant="outline"
+ className=" shrink-0"
+ onClick={() => setShowSecret((v) => !v)}
+ >
                       {showSecret ? "Ocultar" : "Mostrar"}
                     </Button>
                   </div>

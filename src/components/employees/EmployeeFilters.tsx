@@ -92,12 +92,12 @@ function EmployeeFiltersComponent({
 
       {hasActiveFilters && (
         <Button
-          variant="ghost"
-          size="icon"
-          className="h-9 w-9"
-          onClick={onClearFilters}
-          aria-label="Limpar todos os filtros"
-        >
+ variant="ghost"
+ size="icon"
+ className=" "
+ onClick={onClearFilters}
+ aria-label="Limpar todos os filtros"
+ >
           <X className="h-4 w-4" aria-hidden="true" />
         </Button>
       )}

@@ -437,11 +437,11 @@ const AuthContent = React.memo(function AuthContent() {
               )}
             </motion.div>
 
-            <Button
-              type="submit"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 group h-12 w-full text-base font-semibold transition-colors"
-              disabled={isLoading}
-            >
+            <Button size="icon"
+ type="submit"
+ className="bg-primary text-primary-foreground hover:bg-primary/90 group w-full text-base font-semibold transition-colors"
+ disabled={isLoading}
+ >
               {isLoading ? (
                 <Loader2 className="h-5 w-5 animate-spin" />
               ) : (
@@ -465,21 +465,21 @@ const AuthContent = React.memo(function AuthContent() {
                   </div>
                 </div>
 
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="border-muted-foreground/20 hover:bg-muted/50 h-12 w-full text-base font-medium"
-                  onClick={async () => {
-                    const { error } = await lovable.auth.signInWithOAuth("google", {
-                      redirect_uri: window.location.origin,
-                    });
-                    if (error) {
-                      setValidationErrors([
-                        (error as Error).message || "Erro ao entrar com Google",
-                      ]);
-                    }
-                  }}
-                >
+                <Button size="default"
+ type="button"
+ variant="outline"
+ className="border-muted-foreground/20 hover:bg-muted/50 w-full text-base font-medium"
+ onClick={async () => {
+ const { error } = await lovable.auth.signInWithOAuth("google", {
+ redirect_uri: window.location.origin,
+ });
+ if (error) {
+ setValidationErrors([
+ (error as Error).message || "Erro ao entrar com Google",
+ ]);
+ }
+ }}
+ >
                   <svg className="mr-2 h-5 w-5" viewBox="0 0 24 24">
                     <path
                       d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"

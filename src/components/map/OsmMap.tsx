@@ -459,25 +459,25 @@ export function OsmMap({
 
       <div className="absolute top-2 right-2 flex flex-col gap-1">
         <Button
-          type="button"
-          size="icon"
-          variant="secondary"
-          className="h-8 w-8"
-          onClick={() => zoomBy(1)}
-          disabled={zoom >= MAX_ZOOM}
-          aria-label="Aproximar"
-        >
+ type="button"
+ size="icon-sm"
+ variant="secondary"
+ className=" "
+ onClick={() => zoomBy(1)}
+ disabled={zoom >= MAX_ZOOM}
+ aria-label="Aproximar"
+ >
           <Plus className="h-4 w-4" />
         </Button>
         <Button
-          type="button"
-          size="icon"
-          variant="secondary"
-          className="h-8 w-8"
-          onClick={() => zoomBy(-1)}
-          disabled={zoom <= MIN_ZOOM}
-          aria-label="Afastar"
-        >
+ type="button"
+ size="icon-sm"
+ variant="secondary"
+ className=" "
+ onClick={() => zoomBy(-1)}
+ disabled={zoom <= MIN_ZOOM}
+ aria-label="Afastar"
+ >
           <Minus className="h-4 w-4" />
         </Button>
       </div>

@@ -94,17 +94,17 @@ export default function UsersPage() {
         showBackButton={false}
         actions={
           <div className="flex gap-2">
-            <Button
-              variant="outline"
-              className="h-9 gap-2"
-              onClick={() => exportarUsuarios(filtered)}
-              disabled={filtered.length === 0}
-            >
+            <Button size="sm"
+ variant="outline"
+ className=" gap-2"
+ onClick={() => exportarUsuarios(filtered)}
+ disabled={filtered.length === 0}
+ >
               <Download className="h-4 w-4" />
               Exportar
             </Button>
             <Link to={ROUTES.ADMIN_USER_INVITE}>
-              <Button className="h-9 gap-2">
+              <Button size="sm" className=" gap-2">
                 <Plus className="h-4 w-4" />
                 Convidar
               </Button>

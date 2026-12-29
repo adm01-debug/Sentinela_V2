@@ -70,11 +70,11 @@ export function PWAInstallPrompt() {
               <CardTitle className="text-base">Instalar Sentinela</CardTitle>
             </div>
             <Button
-              variant="ghost"
-              size="icon"
-              className="h-6 w-6"
-              onClick={() => setShowPrompt(false)}
-            >
+ variant="ghost"
+ size="icon-sm"
+ className=" "
+ onClick={() => setShowPrompt(false)}
+ >
               <X className="h-4 w-4" />
             </Button>
           </div>

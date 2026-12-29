@@ -80,20 +80,20 @@ export function NotificationsWidget({
                   <div className="flex gap-1">
                     {!n.read && (
                       <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-6 w-6"
-                        onClick={() => onMarkRead?.(n.id)}
-                      >
+ variant="ghost"
+ size="icon-sm"
+ className=" "
+ onClick={() => onMarkRead?.(n.id)}
+ >
                         <Check className="h-3 w-3" />
                       </Button>
                     )}
                     <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-6 w-6"
-                      onClick={() => onDismiss?.(n.id)}
-                    >
+ variant="ghost"
+ size="icon-sm"
+ className=" "
+ onClick={() => onDismiss?.(n.id)}
+ >
                       <X className="h-3 w-3" />
                     </Button>
                   </div>

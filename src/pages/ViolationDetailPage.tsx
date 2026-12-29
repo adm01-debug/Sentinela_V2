@@ -67,41 +67,41 @@ export default function ViolationDetailPage() {
             <div className="flex flex-wrap items-center gap-2">
               {(violation.status === "open" || violation.status === "investigating") && (
                 <Button
-                  size="sm"
-                  className="h-9"
-                  onClick={() => setAckOpen(true)}
-                  disabled={acknowledging}
-                >
+ size="icon"
+ className=""
+ onClick={() => setAckOpen(true)}
+ disabled={acknowledging}
+ >
                   {acknowledging ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                   Reconhecer
                 </Button>
               )}
               {violation.status !== "resolved" && (
                 <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-9"
-                  onClick={handleResolve}
-                  disabled={resolving}
-                >
+ variant="outline"
+ size="icon"
+ className=""
+ onClick={handleResolve}
+ disabled={resolving}
+ >
                   {resolving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                   Resolver
                 </Button>
               )}
               <Button
-                variant="outline"
-                size="sm"
-                className="h-9"
-                onClick={() => setTimelineOpen(true)}
-              >
+ variant="outline"
+ size="icon"
+ className=""
+ onClick={() => setTimelineOpen(true)}
+ >
                 Linha do tempo
               </Button>
               <Button
-                variant="outline"
-                size="sm"
-                className="h-9"
-                onClick={() => setDisputeOpen(true)}
-              >
+ variant="outline"
+ size="icon"
+ className=""
+ onClick={() => setDisputeOpen(true)}
+ >
                 {violation.dispute_status ? "Ver contestação" : "Contestar"}
               </Button>
             </div>

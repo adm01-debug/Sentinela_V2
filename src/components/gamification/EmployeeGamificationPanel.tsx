@@ -116,13 +116,13 @@ export function EmployeeGamificationPanel() {
           <div className="flex items-center gap-1 rounded-md border p-0.5">
             {PERIODOS.map((opcao) => (
               <Button
-                key={opcao.valor}
-                size="sm"
-                variant={periodo === opcao.valor ? "secondary" : "ghost"}
-                className="h-7 px-2 text-xs"
-                onClick={() => setPeriodo(opcao.valor)}
-                aria-pressed={periodo === opcao.valor}
-              >
+ key={opcao.valor}
+ size="icon-sm"
+ variant={periodo === opcao.valor ? "secondary" : "ghost"}
+ className=" px-2 text-xs"
+ onClick={() => setPeriodo(opcao.valor)}
+ aria-pressed={periodo === opcao.valor}
+ >
                 {opcao.rotulo}
               </Button>
             ))}
@@ -215,17 +215,17 @@ export function EmployeeGamificationPanel() {
                           </div>
                         </div>
                         <Button
-                          variant="ghost"
-                          size="sm"
-                          className="text-destructive h-8"
-                          disabled={isSaving}
-                          onClick={() =>
-                            setConquistaARemover({
-                              id: conquista.id,
-                              nome: conquista.badge?.name ?? "sem nome",
-                            })
-                          }
-                        >
+ variant="ghost"
+ size="xs"
+ className="text-destructive "
+ disabled={isSaving}
+ onClick={() =>
+ setConquistaARemover({
+ id: conquista.id,
+ nome: conquista.badge?.name ?? "sem nome",
+ })
+ }
+ >
                           <Trash2 className="h-3.5 w-3.5" />
                           <span className="sr-only">
                             Remover conquista {conquista.badge?.name ?? ""}
@@ -256,14 +256,14 @@ export function EmployeeGamificationPanel() {
                       )}
                     </SelectContent>
                   </Select>
-                  <Button
-                    className="h-9 gap-2"
-                    disabled={!badgeSelecionado || badgeSelecionado === "__vazio" || isSaving}
-                    onClick={() => {
-                      handleConceder(badgeSelecionado);
-                      setBadgeSelecionado("");
-                    }}
-                  >
+                  <Button size="sm"
+ className=" gap-2"
+ disabled={!badgeSelecionado || badgeSelecionado === "__vazio" || isSaving}
+ onClick={() => {
+ handleConceder(badgeSelecionado);
+ setBadgeSelecionado("");
+ }}
+ >
                     <Award className="h-4 w-4" />
                     Conceder
                   </Button>

@@ -146,7 +146,7 @@ export const EmployeesPage = () => {
               ]}
               disabled={filteredEmployees.length === 0}
             />
-            <Button onClick={() => navigate("/employees/new")} className="h-9 gap-2">
+            <Button size="icon" onClick={() => navigate("/employees/new")} className=" gap-2">
               <Plus className="h-4 w-4" />
               {t("employees.addEmployee")}
             </Button>
@@ -159,7 +159,7 @@ export const EmployeesPage = () => {
       <Collapsible defaultOpen={false}>
         <div className="flex justify-end">
           <CollapsibleTrigger asChild>
-            <Button variant="outline" size="sm" className="h-9 gap-2">
+            <Button variant="outline" size="sm" className=" gap-2">
               <BarChart3 className="h-4 w-4" />
               Graficos
             </Button>

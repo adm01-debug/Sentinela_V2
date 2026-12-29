@@ -173,14 +173,14 @@ export default function WebhooksPage() {
         description="Configure webhooks para notificações automáticas em sistemas externos"
         showBackButton={false}
         actions={
-          <Button
-            onClick={() => {
-              closeDialog();
-              setIsOpen(true);
-            }}
-            disabled={isWebhooksError}
-            className="h-9 gap-2"
-          >
+          <Button size="sm"
+ onClick={() => {
+ closeDialog();
+ setIsOpen(true);
+ }}
+ disabled={isWebhooksError}
+ className=" gap-2"
+ >
             <Plus className="h-4 w-4" />
             Novo Webhook
           </Button>
@@ -254,21 +254,21 @@ export default function WebhooksPage() {
                       }
                     />
                     <Button
-                      variant="outline"
-                      size="sm"
-                      className="h-8 gap-1"
-                      disabled={(w.events || []).length === 0 || testDelivery.isPending}
-                      onClick={() => testDelivery.mutate(w)}
-                    >
+ variant="outline"
+ size="xs"
+ className=" gap-1"
+ disabled={(w.events || []).length === 0 || testDelivery.isPending}
+ onClick={() => testDelivery.mutate(w)}
+ >
                       <Send className="h-3.5 w-3.5" />
                       Testar
                     </Button>
                     <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-8 gap-1"
-                      onClick={() => setExpandedId(expandedId === w.id ? null : w.id)}
-                    >
+ variant="ghost"
+ size="icon-sm"
+ className=" gap-1"
+ onClick={() => setExpandedId(expandedId === w.id ? null : w.id)}
+ >
                       {expandedId === w.id ? (
                         <ChevronDown className="h-4 w-4" />
                       ) : (
@@ -277,19 +277,19 @@ export default function WebhooksPage() {
                       Entregas
                     </Button>
                     <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8"
-                      onClick={() => openEdit(w)}
-                    >
+ variant="ghost"
+ size="icon-sm"
+ className=" "
+ onClick={() => openEdit(w)}
+ >
                       <Pencil className="h-4 w-4" />
                     </Button>
                     <Button
-                      variant="ghost"
-                      size="icon"
-                      className="text-destructive hover:text-destructive h-8 w-8"
-                      onClick={() => setDeletingId(w.id)}
-                    >
+ variant="ghost"
+ size="icon-sm"
+ className="text-destructive hover:text-destructive "
+ onClick={() => setDeletingId(w.id)}
+ >
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>

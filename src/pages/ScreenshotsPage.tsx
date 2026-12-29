@@ -119,15 +119,15 @@ export default function ScreenshotsPage() {
           className="h-9 w-full sm:w-[220px]"
         />
         {(termo || employeeId || date) && (
-          <Button
-            variant="ghost"
-            className="h-9"
-            onClick={() => {
-              setSearch("");
-              setEmployeeId("");
-              setDate(undefined);
-            }}
-          >
+          <Button size="icon"
+ variant="ghost"
+ className=""
+ onClick={() => {
+ setSearch("");
+ setEmployeeId("");
+ setDate(undefined);
+ }}
+ >
             Limpar filtros
           </Button>
         )}

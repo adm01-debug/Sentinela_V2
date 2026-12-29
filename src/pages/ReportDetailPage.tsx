@@ -62,7 +62,7 @@ export default function ReportDetailPage() {
             <Badge variant={r.status === "completed" ? "default" : "secondary"}>
               {label(REPORT_STATUS, r.status)}
             </Badge>
-            <Button className="h-9 gap-2" onClick={() => exportAnalysisReportPdf(r)}>
+            <Button size="sm" className=" gap-2" onClick={() => exportAnalysisReportPdf(r)}>
               <Download className="h-4 w-4" />
               Baixar
             </Button>

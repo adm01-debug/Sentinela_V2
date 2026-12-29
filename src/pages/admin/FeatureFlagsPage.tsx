@@ -209,20 +209,20 @@ export default function FeatureFlagsPage() {
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
                         <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 w-8 p-0"
-                          onClick={() => page.openEdit(flag)}
-                        >
+ variant="ghost"
+ size="xs"
+ className=" w-8 p-0"
+ onClick={() => page.openEdit(flag)}
+ >
                           <Pencil className="h-4 w-4" />
                           <span className="sr-only">Editar flag</span>
                         </Button>
                         <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 w-8 p-0"
-                          onClick={() => page.setRemoving(flag)}
-                        >
+ variant="ghost"
+ size="xs"
+ className=" w-8 p-0"
+ onClick={() => page.setRemoving(flag)}
+ >
                           <Trash2 className="h-4 w-4" />
                           <span className="sr-only">Remover flag</span>
                         </Button>
