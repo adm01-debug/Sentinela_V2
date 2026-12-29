@@ -221,7 +221,11 @@ export default function DisputeMetricsPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={statusData}>
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
-                    <XAxis dataKey="name" stroke={colors.muted} />
+                    <XAxis
+                      dataKey="name"
+                      stroke={colors.muted}
+                      tick={{ fill: colors.muted, fontSize: 12 }}
+                    />
                     <YAxis stroke={colors.muted} tick={{ fill: colors.muted, fontSize: 12 }} />
                     <Tooltip
                       contentStyle={{
