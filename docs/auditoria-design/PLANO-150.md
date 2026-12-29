@@ -224,7 +224,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - [x] E146 — Barrar cor solta e tamanho de letra avulso em código novo (A/P)
 - [ ] E147 — Testar sozinho se as telas principais cabem na largura e mostram 8 linhas (A/M)
-- [ ] E148 — Criar a página de referência visual com cores, textos e componentes (M/M)
+- [x] E148 — Criar a página de referência visual com cores, textos e componentes (M/M)
 - [ ] E149 — Criar trava automática contra texto novo sem acento ou em inglês (M/M)
 - [ ] E150 — Limpar do estilo as classes, animações e variáveis que nenhuma tela usa (B/P)
 
@@ -2319,7 +2319,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'dev/design-system' src/routes/AppRoutes.tsx | wc -l` → >=1 (hoje 0). Com `npm run dev`, /dev/design-system abre sem login e sem erro no console, em 375 e 1366 px; no pacote de produção a rota não existe.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E038, E039, E042, E054, E055, E057, E063, E085
-- Status: [ ]
+- Status: [x]
 
 ### E149 — Criar trava automática contra texto novo sem acento ou em inglês
 
