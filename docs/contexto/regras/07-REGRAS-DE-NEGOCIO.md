@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4ac6fc5165` · branch `main` · 2026-12-29 21:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0733413922` · branch `main` · 2026-12-29 21:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2762,10 +2762,10 @@ _nenhum item encontrado_
 | `const REFRESH_INTERVAL_MS = 15 * 60 * 1000; // 15 min` | `desktop-agent/src/services/dlp/policySync.ts` |
 | `const start = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);` | `src/components/ActivityFilters.tsx` |
 | `const start = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);` | `src/components/ActivityFilters.tsx` |
-| `case '1h': expiresAt = addHours(now, 1).toISOString(); break;` | `src/components/BlockedIPsPanel.tsx` |
-| `case '24h': expiresAt = addHours(now, 24).toISOString(); break;` | `src/components/BlockedIPsPanel.tsx` |
-| `case '30d': expiresAt = addDays(now, 30).toISOString(); break;` | `src/components/BlockedIPsPanel.tsx` |
-| `case '7d': expiresAt = addDays(now, 7).toISOString(); break;` | `src/components/BlockedIPsPanel.tsx` |
+| `expiresAt = addDays(now, 30).toISOString();` | `src/components/BlockedIPsPanel.tsx` |
+| `expiresAt = addDays(now, 7).toISOString();` | `src/components/BlockedIPsPanel.tsx` |
+| `expiresAt = addHours(now, 1).toISOString();` | `src/components/BlockedIPsPanel.tsx` |
+| `expiresAt = addHours(now, 24).toISOString();` | `src/components/BlockedIPsPanel.tsx` |
 | `setTimeout(() => setCopied(false), 2000);` | `src/components/MFAEnroll.tsx` |
 | `const timer = setTimeout(() => setWasOffline(false), 5000);` | `src/components/NetworkStatusBanner.tsx` |
 | `setTimeout(() => { setShowPrompt(true); }, 30000);` | `src/components/PWAInstallPrompt.tsx` |

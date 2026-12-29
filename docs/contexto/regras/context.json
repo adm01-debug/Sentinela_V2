@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4ac6fc5165b77dc0da769272eaa90d9f184ebda1",
+  "sha": "0733413922118ad9ba78860395d2ef5ad5b0b9e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 21:17 UTC",
+  "generated_at": "2026-12-29 21:38 UTC",
   "files_total": 2507,
   "code_files": 1851,
-  "code_lines": 281975
+  "code_lines": 281968
  },
  "version": "1.3.2",
- "facts_hash": "9eac18a10b7b9667",
+ "facts_hash": "ac587acbd09d422b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -33652,7 +33652,7 @@
     "rpc_transitive": [
      "get_ip_whitelist_info"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -33710,7 +33710,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -33734,7 +33734,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -33769,7 +33769,7 @@
      "admin-remove-user"
     ],
     "rpc_transitive": [],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "",
@@ -33821,7 +33821,7 @@
      "send-scheduled-report"
     ],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -33840,7 +33840,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "",
@@ -33852,7 +33852,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -33885,7 +33885,7 @@
      "admin-remove-user"
     ],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "*",
@@ -34130,7 +34130,7 @@
      "consume_rate_limit",
      "get_user_company_id"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "/organization/chart",
@@ -34139,7 +34139,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "/projects",
@@ -34148,7 +34148,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "/reports/:id",
@@ -34168,7 +34168,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "/reports/metrics",
@@ -34207,7 +34207,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "/verify-report",
@@ -34232,7 +34232,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 52
+    "deps_count": 53
    },
    {
     "path": "/violations/:id",
@@ -34272,7 +34272,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "ROUTES.ACTIVITIES",
@@ -34528,7 +34528,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "ROUTES.SETTINGS",
@@ -34547,7 +34547,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "ROUTES.SETTINGS_API",
@@ -34559,7 +34559,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "ROUTES.SETTINGS_BILLING",
@@ -34597,7 +34597,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 61
+    "deps_count": 62
    },
    {
     "path": "ROUTES.SETTINGS_PROFILE",
@@ -34608,7 +34608,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "ROUTES.SETTINGS_SECURITY",
@@ -34620,7 +34620,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "ROUTES.TEAM_DETAIL",
@@ -34632,7 +34632,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    }
   ],
   "edge_functions": [
@@ -39658,7 +39658,7 @@
   {
    "module": "src/components",
    "files": 261,
-   "lines": 37612,
+   "lines": 37726,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40427,7 +40427,7 @@
   {
    "module": "src/pages",
    "files": 145,
-   "lines": 43848,
+   "lines": 43727,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -69778,19 +69778,19 @@
    },
    {
     "file": "src/components/BlockedIPsPanel.tsx",
-    "line": "case '1h': expiresAt = addHours(now, 1).toISOString(); break;"
+    "line": "expiresAt = addDays(now, 30).toISOString();"
    },
    {
     "file": "src/components/BlockedIPsPanel.tsx",
-    "line": "case '24h': expiresAt = addHours(now, 24).toISOString(); break;"
+    "line": "expiresAt = addDays(now, 7).toISOString();"
    },
    {
     "file": "src/components/BlockedIPsPanel.tsx",
-    "line": "case '30d': expiresAt = addDays(now, 30).toISOString(); break;"
+    "line": "expiresAt = addHours(now, 1).toISOString();"
    },
    {
     "file": "src/components/BlockedIPsPanel.tsx",
-    "line": "case '7d': expiresAt = addDays(now, 7).toISOString(); break;"
+    "line": "expiresAt = addHours(now, 24).toISOString();"
    },
    {
     "file": "src/components/MFAEnroll.tsx",
@@ -103810,7 +103810,7 @@
   },
   "src/components/BlockedIPsPanel.tsx": {
    "path": "src/components/BlockedIPsPanel.tsx",
-   "lines": 459,
+   "lines": 485,
    "exports": [
     "const BlockedIPsPanel"
    ],
@@ -103818,10 +103818,10 @@
     " className="
    ],
    "temporal": [
-    "case '1h': expiresAt = addHours(now, 1).toISOString(); break;",
-    "case '24h': expiresAt = addHours(now, 24).toISOString(); break;",
-    "case '30d': expiresAt = addDays(now, 30).toISOString(); break;",
-    "case '7d': expiresAt = addDays(now, 7).toISOString(); break;"
+    "expiresAt = addDays(now, 30).toISOString();",
+    "expiresAt = addDays(now, 7).toISOString();",
+    "expiresAt = addHours(now, 1).toISOString();",
+    "expiresAt = addHours(now, 24).toISOString();"
    ]
   },
   "src/components/BurnoutCard.tsx": {
@@ -104334,7 +104334,7 @@
   },
   "src/components/ScreenCapturesCard.tsx": {
    "path": "src/components/ScreenCapturesCard.tsx",
-   "lines": 669,
+   "lines": 667,
    "exports": [
     "const ScreenCapturesCard"
    ],
@@ -104969,14 +104969,14 @@
   },
   "src/components/audit/AuditTrailPanel.tsx": {
    "path": "src/components/audit/AuditTrailPanel.tsx",
-   "lines": 226,
+   "lines": 224,
    "exports": [
     "function AuditTrailPanel"
    ]
   },
   "src/components/auth/PasswordResetApprovalPanel.tsx": {
    "path": "src/components/auth/PasswordResetApprovalPanel.tsx",
-   "lines": 408,
+   "lines": 436,
    "exports": [
     "function PasswordResetApprovalPanel"
    ],
@@ -106888,7 +106888,7 @@
   },
   "src/components/ui/index.ts": {
    "path": "src/components/ui/index.ts",
-   "lines": 76,
+   "lines": 155,
    "errors": [
     ";\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent } from "
    ],
@@ -106896,7 +106896,7 @@
   },
   "src/components/ui/input.tsx": {
    "path": "src/components/ui/input.tsx",
-   "lines": 206,
+   "lines": 191,
    "exports": [
     "interface InputProps"
    ],
@@ -119120,7 +119120,7 @@
   },
   "src/pages/ApiKeysPage.tsx": {
    "path": "src/pages/ApiKeysPage.tsx",
-   "lines": 471,
+   "lines": 469,
    "exports": [
     "function ApiKeysPage"
    ],
@@ -119535,7 +119535,7 @@
   },
   "src/pages/FontesSincronizacaoPage.tsx": {
    "path": "src/pages/FontesSincronizacaoPage.tsx",
-   "lines": 598,
+   "lines": 589,
    "exports": [
     "function FontesSincronizacaoPage"
    ],
@@ -119589,7 +119589,7 @@
   },
   "src/pages/GeofenceViolationsPage.tsx": {
    "path": "src/pages/GeofenceViolationsPage.tsx",
-   "lines": 254,
+   "lines": 250,
    "exports": [
     "function GeofenceViolationsPage"
    ],
@@ -119848,7 +119848,7 @@
   },
   "src/pages/MonitoringPage.tsx": {
    "path": "src/pages/MonitoringPage.tsx",
-   "lines": 558,
+   "lines": 555,
    "exports": [
     "function MonitoringPage"
    ]
@@ -119911,7 +119911,7 @@
   },
   "src/pages/OrgChartPage.tsx": {
    "path": "src/pages/OrgChartPage.tsx",
-   "lines": 333,
+   "lines": 330,
    "exports": [
     "function OrgChartPage"
    ],
@@ -120010,7 +120010,7 @@
   },
   "src/pages/ProjectsPage.tsx": {
    "path": "src/pages/ProjectsPage.tsx",
-   "lines": 781,
+   "lines": 769,
    "exports": [
     "default ProjectsPage"
    ],
@@ -120154,7 +120154,7 @@
   },
   "src/pages/ScheduledReportsPage.tsx": {
    "path": "src/pages/ScheduledReportsPage.tsx",
-   "lines": 469,
+   "lines": 467,
    "exports": [
     "function ScheduledReportsPage"
    ],
@@ -120175,7 +120175,7 @@
   },
   "src/pages/ScreenshotsPage.tsx": {
    "path": "src/pages/ScreenshotsPage.tsx",
-   "lines": 173,
+   "lines": 171,
    "exports": [
     "function ScreenshotsPage"
    ],
@@ -120201,7 +120201,7 @@
   },
   "src/pages/Settings.tsx": {
    "path": "src/pages/Settings.tsx",
-   "lines": 292,
+   "lines": 290,
    "exports": [
     "function Settings"
    ],
@@ -120245,14 +120245,14 @@
   },
   "src/pages/TeamDetailPage.tsx": {
    "path": "src/pages/TeamDetailPage.tsx",
-   "lines": 340,
+   "lines": 333,
    "exports": [
     "function TeamDetailPage"
    ]
   },
   "src/pages/TeamsPage.tsx": {
    "path": "src/pages/TeamsPage.tsx",
-   "lines": 400,
+   "lines": 392,
    "exports": [
     "function TeamsPage"
    ]
@@ -120350,7 +120350,7 @@
   },
   "src/pages/TimesheetsPage.tsx": {
    "path": "src/pages/TimesheetsPage.tsx",
-   "lines": 360,
+   "lines": 357,
    "exports": [
     "default TimesheetsPage"
    ],
@@ -120449,7 +120449,7 @@
   },
   "src/pages/UsersPage.tsx": {
    "path": "src/pages/UsersPage.tsx",
-   "lines": 254,
+   "lines": 252,
    "exports": [
     "function UsersPage"
    ],
@@ -120563,7 +120563,7 @@
   },
   "src/pages/ViolationsPage.tsx": {
    "path": "src/pages/ViolationsPage.tsx",
-   "lines": 912,
+   "lines": 909,
    "exports": [
     "function ViolationsPage"
    ],
@@ -120621,7 +120621,7 @@
   },
   "src/pages/WorkSchedulesPage.tsx": {
    "path": "src/pages/WorkSchedulesPage.tsx",
-   "lines": 591,
+   "lines": 588,
    "exports": [
     "function WorkSchedulesPage"
    ],
@@ -121141,7 +121141,7 @@
   },
   "src/pages/admin/DlpFingerprintsPage.tsx": {
    "path": "src/pages/admin/DlpFingerprintsPage.tsx",
-   "lines": 525,
+   "lines": 521,
    "exports": [
     "function DlpFingerprintsPage"
    ],
@@ -121256,7 +121256,7 @@
   },
   "src/pages/admin/FeatureFlagsPage.tsx": {
    "path": "src/pages/admin/FeatureFlagsPage.tsx",
-   "lines": 356,
+   "lines": 344,
    "exports": [
     "function FeatureFlagsPage"
    ]
@@ -121619,7 +121619,7 @@
   },
   "src/pages/admin/KeystrokeDetailsPage.tsx": {
    "path": "src/pages/admin/KeystrokeDetailsPage.tsx",
-   "lines": 313,
+   "lines": 301,
    "exports": [
     "function KeystrokeDetailsPage"
    ],
@@ -121692,7 +121692,7 @@
   },
   "src/pages/admin/MessageTemplatesPage.tsx": {
    "path": "src/pages/admin/MessageTemplatesPage.tsx",
-   "lines": 513,
+   "lines": 502,
    "exports": [
     "function MessageTemplatesPage"
    ],
@@ -121703,7 +121703,7 @@
   },
   "src/pages/admin/MitreMappingPage.tsx": {
    "path": "src/pages/admin/MitreMappingPage.tsx",
-   "lines": 614,
+   "lines": 606,
    "exports": [
     "function MitreMappingPage"
    ],
@@ -121776,7 +121776,7 @@
   },
   "src/pages/admin/PolicyExemptionsPage.tsx": {
    "path": "src/pages/admin/PolicyExemptionsPage.tsx",
-   "lines": 403,
+   "lines": 400,
    "exports": [
     "function PolicyExemptionsPage"
    ],
@@ -121867,7 +121867,7 @@
   },
   "src/pages/admin/SIEMPage.tsx": {
    "path": "src/pages/admin/SIEMPage.tsx",
-   "lines": 713,
+   "lines": 709,
    "exports": [
     "function SIEMPage"
    ],
@@ -121908,7 +121908,7 @@
   },
   "src/pages/admin/SensitiveKeywordsPage.tsx": {
    "path": "src/pages/admin/SensitiveKeywordsPage.tsx",
-   "lines": 289,
+   "lines": 287,
    "exports": [
     "function SensitiveKeywordsPage"
    ]
@@ -122040,7 +122040,7 @@
   },
   "src/pages/admin/ViolationRulesPage.tsx": {
    "path": "src/pages/admin/ViolationRulesPage.tsx",
-   "lines": 475,
+   "lines": 472,
    "exports": [
     "function ViolationRulesPage"
    ],
@@ -122166,7 +122166,7 @@
   },
   "src/pages/dev/DesignSystemPage.tsx": {
    "path": "src/pages/dev/DesignSystemPage.tsx",
-   "lines": 352,
+   "lines": 355,
    "exports": [
     "function DesignSystemPage",
     "default memo"
@@ -141280,10 +141280,53 @@
   }
  },
  "git": {
-  "sha": "4ac6fc5165b77dc0da769272eaa90d9f184ebda1",
+  "sha": "0733413922118ad9ba78860395d2ef5ad5b0b9e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "073341392",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): campo de busca unico em 33 pontos (E056) (#1032)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "src/components/BlockedIPsPanel.tsx",
+     "src/components/ScreenCapturesCard.tsx",
+     "src/components/audit/AuditTrailPanel.tsx",
+     "src/components/auth/PasswordResetApprovalPanel.tsx",
+     "src/components/security/IPWhitelistManager.tsx",
+     "src/components/ui/index.ts",
+     "src/components/ui/input.tsx",
+     "src/pages/ApiKeysPage.tsx",
+     "src/pages/FontesSincronizacaoPage.tsx",
+     "src/pages/GeofenceViolationsPage.tsx",
+     "src/pages/MonitoringPage.tsx",
+     "src/pages/OrgChartPage.tsx",
+     "src/pages/ProjectsPage.tsx",
+     "src/pages/ScheduledReportsPage.tsx",
+     "src/pages/ScreenshotsPage.tsx",
+     "src/pages/Settings.tsx",
+     "src/pages/TeamDetailPage.tsx",
+     "src/pages/TeamsPage.tsx",
+     "src/pages/TimeClockPage.tsx",
+     "src/pages/TimesheetsPage.tsx",
+     "src/pages/UsersPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/WorkSchedulesPage.tsx",
+     "src/pages/admin/DlpFingerprintsPage.tsx",
+     "src/pages/admin/FeatureFlagsPage.tsx",
+     "src/pages/admin/KeystrokeDetailsPage.tsx",
+     "src/pages/admin/MessageTemplatesPage.tsx",
+     "src/pages/admin/MitreMappingPage.tsx",
+     "src/pages/admin/MonitoringPoliciesPage.tsx",
+     "src/pages/admin/PolicyExemptionsPage.tsx",
+     "src/pages/admin/SIEMPage.tsx",
+     "src/pages/admin/SensitiveKeywordsPage.tsx",
+     "src/pages/admin/ViolationRulesPage.tsx",
+     "src/pages/dev/DesignSystemPage.tsx"
+    ]
+   },
    {
     "sha": "4ac6fc516",
     "date": "2026-12-29",
@@ -142205,110 +142248,88 @@
      "src/components/ui/Feedback.tsx",
      "src/pages/ResetPasswordPage.tsx"
     ]
-   },
-   {
-    "sha": "f3076b557",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(ui): E061 animacoes acima de 250 ms encurtadas para 200 ms (#1011)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/AppSidebar.tsx",
-     "src/components/NetworkStatusBanner.tsx",
-     "src/components/ScrollToTopButton.tsx",
-     "src/components/WelcomeBanner.tsx",
-     "src/components/auth/PasswordStrengthChecker.tsx",
-     "src/components/dashboard/DashboardSkeleton.tsx",
-     "src/components/dashboard/TopApplicationsCard.tsx",
-     "src/components/ui/LoadingSpinner.tsx",
-     "src/components/ui/progress.tsx",
-     "src/components/ui/sheet.tsx",
-     "src/layouts/MainLayout.tsx",
-     "src/pages/NotFoundPage.tsx",
-     "src/pages/dashboard/DashboardSkeleton.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/pages/admin/DlpFingerprintsPage.tsx",
-    7
-   ],
-   [
     "src/components/auth/PasswordResetApprovalPanel.tsx",
-    7
+    8
    ],
    [
     "src/components/security/IPWhitelistManager.tsx",
-    7
+    8
    ],
    [
     "src/pages/UsersPage.tsx",
-    7
+    8
    ],
    [
     "src/pages/WorkSchedulesPage.tsx",
+    8
+   ],
+   [
+    "src/pages/admin/DlpFingerprintsPage.tsx",
+    8
+   ],
+   [
+    "src/pages/ApiKeysPage.tsx",
+    7
+   ],
+   [
+    "src/pages/ProjectsPage.tsx",
+    7
+   ],
+   [
+    "src/pages/TeamDetailPage.tsx",
+    7
+   ],
+   [
+    "src/pages/TeamsPage.tsx",
+    7
+   ],
+   [
+    "src/pages/admin/FeatureFlagsPage.tsx",
+    7
+   ],
+   [
+    "src/pages/admin/MessageTemplatesPage.tsx",
+    7
+   ],
+   [
+    "src/pages/admin/MitreMappingPage.tsx",
     7
    ],
    [
     "src/pages/admin/PolicyExemptionsPage.tsx",
-    6
-   ],
-   [
-    "src/components/ViolationCommentsPanel.tsx",
-    6
-   ],
-   [
-    "src/components/security/GeoBlockingManager.tsx",
-    6
-   ],
-   [
-    "src/pages/ApiKeysPage.tsx",
-    6
-   ],
-   [
-    "src/pages/DevicesPage.tsx",
-    6
-   ],
-   [
-    "src/pages/ProjectsPage.tsx",
-    6
-   ],
-   [
-    "src/pages/TeamDetailPage.tsx",
-    6
-   ],
-   [
-    "src/pages/TeamsPage.tsx",
-    6
-   ],
-   [
-    "src/pages/admin/FeatureFlagsPage.tsx",
-    6
-   ],
-   [
-    "src/pages/admin/MessageTemplatesPage.tsx",
-    6
-   ],
-   [
-    "src/pages/admin/MitreMappingPage.tsx",
-    6
+    7
    ],
    [
     "src/pages/admin/SIEMPage.tsx",
-    6
+    7
    ],
    [
     "src/pages/admin/SensitiveKeywordsPage.tsx",
+    7
+   ],
+   [
+    "src/components/BlockedIPsPanel.tsx",
     6
    ],
    [
-    "src/pages/admin/SsoSettingsPage.tsx",
+    "src/components/ScreenCapturesCard.tsx",
+    6
+   ],
+   [
+    "src/pages/ScheduledReportsPage.tsx",
+    6
+   ],
+   [
+    "src/pages/admin/KeystrokeDetailsPage.tsx",
     6
    ],
    [
     "src/pages/admin/MonitoringPoliciesPage.tsx",
-    5
+    6
    ]
   ]
  }
