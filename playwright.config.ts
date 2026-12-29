@@ -11,6 +11,11 @@ export default defineConfig({
     baseURL: "http://localhost:8081",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
+    // O `url` do webServer so prova que a porta responde. Logo depois do
+    // build a primeira carga ainda compila e servia o HTML sem os arquivos
+    // de apoio, e a primeira rodada a frio reprovava (E147).
+    actionTimeout: 20_000,
+    navigationTimeout: 60_000,
   },
   projects: [
     {
@@ -34,6 +39,9 @@ export default defineConfig({
   webServer: {
     command: "npm run build:dev && npm run preview -- --port 8081 --strictPort",
     url: "http://localhost:8081",
+    // A primeira tela servida precisa abrir inteira, nao so a porta.
+    stdout: "ignore",
+    stderr: "pipe",
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,
   },
