@@ -69,9 +69,11 @@ export default function UserDetailPage() {
                 <AvatarImage src={user.avatar ?? undefined} alt={user.name} />
                 <AvatarFallback>{user.name.charAt(0).toUpperCase()}</AvatarFallback>
               </Avatar>
-              <div className="space-y-1">
-                <p className="text-lg font-semibold">{user.name}</p>
-                <p className="text-muted-foreground text-sm">{user.email || "sem e-mail"}</p>
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="text-lg font-semibold break-words">{user.name}</p>
+                <p className="text-muted-foreground text-sm break-words">
+                  {user.email || "sem e-mail"}
+                </p>
               </div>
             </CardContent>
           </Card>
