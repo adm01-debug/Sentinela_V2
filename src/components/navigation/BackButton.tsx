@@ -48,7 +48,7 @@ export function BackButton({ className, label = 'Voltar', fallbackPath }: BackBu
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom">
-          <p className="text-[10px]">Atalho: Esc</p>
+          <p className="text-xs">Atalho: Esc</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

@@ -37,15 +37,6 @@ interface BaseBarChartProps {
   emptyDescription?: string;
 }
 
-const DEFAULT_COLORS = [
-  'hsl(0, 84%, 60%)',
-  'hsl(38, 92%, 50%)',
-  'hsl(217, 91%, 60%)',
-  'hsl(142, 76%, 36%)',
-  'hsl(262, 83%, 58%)',
-  'hsl(330, 81%, 60%)',
-];
-
 export function BaseBarChart({
   data,
   series,
@@ -55,12 +46,13 @@ export function BaseBarChart({
   showGrid = true,
   showLegend = false,
   colorByIndex = false,
-  colors = DEFAULT_COLORS,
+  colors: colorsProp,
   valueFormatter,
   emptyTitle,
   emptyDescription,
 }: BaseBarChartProps) {
   const chartColors = useChartColors();
+  const colors = colorsProp ?? chartColors.series;
 
   if (!data.length) {
     return <ChartEmptyState icon={BarChart3} title={emptyTitle} description={emptyDescription} height={height} />;

@@ -413,7 +413,7 @@ function ProjectsPage() {
                             <p className="text-muted-foreground text-xs">{project.client_name}</p>
                           )}
                           <div className="mt-2 flex items-center gap-2">
-                            <Badge className={`text-[10px] ${statusColors[project.status] || ""}`}>
+                            <Badge className={`text-xs ${statusColors[project.status] || ""}`}>
                               {label(PROJECT_STATUS, project.status)}
                             </Badge>
                             <span className="text-muted-foreground flex items-center gap-1 text-xs">
@@ -594,7 +594,7 @@ function ProjectsPage() {
                               </div>
                               <div className="flex items-center gap-2">
                                 <Badge
-                                  className={`text-[10px] ${priorityColors[task.priority] || ""}`}
+                                  className={`text-xs ${priorityColors[task.priority] || ""}`}
                                 >
                                   {label(TASK_PRIORITY, task.priority)}
                                 </Badge>

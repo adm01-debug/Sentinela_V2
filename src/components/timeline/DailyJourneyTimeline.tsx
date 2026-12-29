@@ -41,7 +41,7 @@ export function DailyJourneyTimeline({ date, events, onScreenshotClick, onViolat
     return m;
   }, [events]);
 
-  const hourMarks = Array.from({ length: 25 }, (_, i) => i);
+  const hourMarks = Array.from({ length: 13 }, (_, i) => i * 2);
 
   return (
     <Card>
@@ -56,7 +56,7 @@ export function DailyJourneyTimeline({ date, events, onScreenshotClick, onViolat
               {hourMarks.map((h) => (
                 <div
                   key={h}
-                  className="text-muted-foreground absolute top-0 -translate-x-1/2 text-[10px]"
+                  className="text-muted-foreground absolute top-0 -translate-x-1/2 text-xs"
                   style={{ left: `${(h / 24) * 100}%` }}
                 >
                   {String(h).padStart(2, "0")}h

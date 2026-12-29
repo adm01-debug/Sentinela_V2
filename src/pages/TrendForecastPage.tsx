@@ -132,19 +132,19 @@ export default function TrendForecastPage() {
               <div className="grid grid-cols-3 gap-3 text-sm">
                 <div>
                   <p className="text-muted-foreground">Hoje</p>
-                  <p className="text-xl font-semibold">{forecast.currentValue ?? "-"}</p>
+                  <p className="text-lg font-semibold">{forecast.currentValue ?? "-"}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Previsto</p>
-                  <p className="text-xl font-semibold">{forecast.predictedValue ?? "-"}</p>
+                  <p className="text-lg font-semibold">{forecast.predictedValue ?? "-"}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Variação</p>
                   <p
                     className={
                       forecast.percentChange >= 0
-                        ? "text-xl font-semibold text-orange-500"
-                        : "text-xl font-semibold text-green-500"
+                        ? "text-lg font-semibold text-orange-500"
+                        : "text-lg font-semibold text-green-500"
                     }
                   >
                     {forecast.percentChange >= 0 ? "+" : ""}

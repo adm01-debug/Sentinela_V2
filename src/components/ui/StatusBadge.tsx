@@ -123,7 +123,7 @@ function StatusBadgeComponent({
   const displayLabel = label || config.label;
 
   const sizeStyles = {
-    sm: 'text-[10px] px-1.5 py-0 h-5',
+    sm: 'text-xs px-1.5 py-0 h-5',
     md: 'text-xs px-2 py-0.5 h-6',
     lg: 'text-sm px-2.5 py-1 h-7',
   };

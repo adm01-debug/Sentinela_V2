@@ -162,7 +162,7 @@ export function ReauthDialog({
                   value={mfaCode}
                   onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="000000"
-                  className="text-center text-xl tracking-widest font-mono"
+                  className="text-center text-lg tracking-widest font-mono"
                   autoComplete="one-time-code"
                   aria-label="Código MFA de 6 dígitos"
                   aria-invalid={!!error}
