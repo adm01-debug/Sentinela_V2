@@ -210,7 +210,12 @@ export default function MessageTemplatesPage() {
             Desativar um modelo o remove da seleção do envio sem apagar o texto.
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
-            <SearchInput className="flex-1" value={search} onChange={(v) => setSearch(v)} placeholder="Buscar por nome, descrição ou texto" />
+            <SearchInput
+              className="flex-1"
+              value={search}
+              onChange={(v) => setSearch(v)}
+              placeholder="Buscar por nome, descrição ou texto"
+            />
             <Select value={channelFilter} onValueChange={setChannelFilter}>
               <SelectTrigger className="sm:w-52">
                 <SelectValue placeholder="Canal" />

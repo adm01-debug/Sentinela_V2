@@ -1,4 +1,15 @@
-import { AlertTriangle, FileKey, Loader2, Lock, Plus, RefreshCw, SlidersHorizontal, Trash2, Upload, Power } from "lucide-react";
+import {
+  AlertTriangle,
+  FileKey,
+  Loader2,
+  Lock,
+  Plus,
+  RefreshCw,
+  SlidersHorizontal,
+  Trash2,
+  Upload,
+  Power,
+} from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -165,7 +176,11 @@ export default function DlpFingerprintsPage() {
                 {page.visibleDocuments.length} de {page.documents.length} documentos
               </CardDescription>
             </div>
-            <SearchInput value={page.term} onChange={(v) => page.setTerm(v)} placeholder="Buscar por nome, tipo ou ação" />
+            <SearchInput
+              value={page.term}
+              onChange={(v) => page.setTerm(v)}
+              placeholder="Buscar por nome, tipo ou ação"
+            />
           </CardHeader>
           <CardContent className="p-0">
             {page.visibleDocuments.length === 0 ? (

@@ -1,4 +1,13 @@
-import { Camera, Loader2, MapPin, Pencil, Plus, PowerOff, ShieldCheck, Sliders } from "lucide-react";
+import {
+  Camera,
+  Loader2,
+  MapPin,
+  Pencil,
+  Plus,
+  PowerOff,
+  ShieldCheck,
+  Sliders,
+} from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { StatCard } from "@/components/StatCard";
@@ -97,7 +106,13 @@ export default function MonitoringPoliciesPage() {
           <CardDescription>
             Cada política e uma entrada de configuração lida pelo agente instalado no aparelho.
           </CardDescription>
-          <SearchInput className="max-w-sm" value={searchTerm} onChange={(v) => setSearchTerm(v)} aria-label="Buscar por nome" placeholder="Buscar por nome" />
+          <SearchInput
+            className="max-w-sm"
+            value={searchTerm}
+            onChange={(v) => setSearchTerm(v)}
+            aria-label="Buscar por nome"
+            placeholder="Buscar por nome"
+          />
         </CardHeader>
         <CardContent>
           {isLoading ? (

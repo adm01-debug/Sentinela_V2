@@ -251,7 +251,12 @@ export default function OrgChartPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <SearchInput value={search} onChange={(v) => setSearch(v)} aria-label="Buscar no organograma" placeholder="Buscar..." />
+          <SearchInput
+            value={search}
+            onChange={(v) => setSearch(v)}
+            aria-label="Buscar no organograma"
+            placeholder="Buscar..."
+          />
           <Button
             size="icon"
             variant="outline"

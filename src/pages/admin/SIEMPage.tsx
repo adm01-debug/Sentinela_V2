@@ -1,4 +1,16 @@
-import { AlertTriangle, CheckCircle2, Info, Loader2, Pause, Pencil, Play, Plus, Power, RefreshCw, Trash2 } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Info,
+  Loader2,
+  Pause,
+  Pencil,
+  Play,
+  Plus,
+  Power,
+  RefreshCw,
+  Trash2,
+} from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -254,7 +266,11 @@ export default function SIEMPage() {
                 </CardDescription>
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <SearchInput value={term} onChange={(v) => setTerm(v)} placeholder="Buscar por nome, tipo ou endereço" />
+                <SearchInput
+                  value={term}
+                  onChange={(v) => setTerm(v)}
+                  placeholder="Buscar por nome, tipo ou endereço"
+                />
                 <div className="flex items-center gap-2">
                   <Switch
                     id="siem-only-active"

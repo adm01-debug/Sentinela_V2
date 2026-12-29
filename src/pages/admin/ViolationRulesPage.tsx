@@ -1,4 +1,14 @@
-import { AlertTriangle, Layers, Loader2, Pencil, Plus, Power, PowerOff, ShieldAlert, Trash2 } from "lucide-react";
+import {
+  AlertTriangle,
+  Layers,
+  Loader2,
+  Pencil,
+  Plus,
+  Power,
+  PowerOff,
+  ShieldAlert,
+  Trash2,
+} from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { StatCard } from "@/components/StatCard";
@@ -136,7 +146,12 @@ export default function ViolationRulesPage() {
             aparelhos.
           </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <SearchInput className="flex-1" value={searchTerm} onChange={(v) => setSearchTerm(v)} placeholder="Buscar por valor ou descrição" />
+            <SearchInput
+              className="flex-1"
+              value={searchTerm}
+              onChange={(v) => setSearchTerm(v)}
+              placeholder="Buscar por valor ou descrição"
+            />
             <Select value={typeFilter} onValueChange={setTypeFilter}>
               <SelectTrigger className="h-9 w-full sm:w-52" aria-label="Filtrar por tipo">
                 <SelectValue placeholder="Tipo" />

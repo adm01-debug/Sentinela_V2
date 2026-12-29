@@ -237,7 +237,11 @@ export function DesignSystemPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="ds-busca">Busca</Label>
-            <SearchInput value={buscaEstado} onChange={setBuscaEstado} placeholder="Buscar por nome" />
+            <SearchInput
+              value={buscaEstado}
+              onChange={setBuscaEstado}
+              placeholder="Buscar por nome"
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="ds-erro">Campo com erro</Label>

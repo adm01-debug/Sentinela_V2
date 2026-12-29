@@ -1,5 +1,17 @@
 import { useState, memo, useEffect, useMemo, ReactNode } from "react";
-import { Monitor, Loader2, Maximize2, FileText, Copy, Check, X, Clock, AlertTriangle, EyeOff, ShieldCheck } from "lucide-react";
+import {
+  Monitor,
+  Loader2,
+  Maximize2,
+  FileText,
+  Copy,
+  Check,
+  X,
+  Clock,
+  AlertTriangle,
+  EyeOff,
+  ShieldCheck,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -333,7 +345,11 @@ function ScreenCapturesCardBase() {
               Capturas de Tela
             </CardTitle>
             <div className="relative max-w-xs flex-1">
-              <SearchInput value={searchQuery} onChange={(v) => setSearchQuery(v)} placeholder="Buscar por texto OCR..." />
+              <SearchInput
+                value={searchQuery}
+                onChange={(v) => setSearchQuery(v)}
+                placeholder="Buscar por texto OCR..."
+              />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}

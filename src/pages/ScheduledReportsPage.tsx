@@ -140,7 +140,12 @@ export default function ScheduledReportsPage() {
 
       {/* Filters */}
       <div className="flex flex-wrap gap-4">
-        <SearchInput className="min-w-[200px] flex-1" value={searchTerm} onChange={(v) => setSearchTerm(v)} placeholder="Buscar relatório..." />
+        <SearchInput
+          className="min-w-[200px] flex-1"
+          value={searchTerm}
+          onChange={(v) => setSearchTerm(v)}
+          placeholder="Buscar relatório..."
+        />
         <Select value={typeFilter} onValueChange={setTypeFilter}>
           <SelectTrigger className="w-[180px]">
             <SelectValue placeholder="Tipo" />

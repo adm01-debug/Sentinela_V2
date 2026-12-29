@@ -226,7 +226,12 @@ function TimesheetsPage() {
 
       {/* Filters */}
       <div className="flex gap-4">
-        <SearchInput className="max-w-md flex-1" value={search} onChange={(v) => setSearch(v)} placeholder="Buscar funcionário..." />
+        <SearchInput
+          className="max-w-md flex-1"
+          value={search}
+          onChange={(v) => setSearch(v)}
+          placeholder="Buscar funcionário..."
+        />
         <Select value={periodFilter} onValueChange={setPeriodFilter}>
           <SelectTrigger className="h-9 w-40">
             <SelectValue />

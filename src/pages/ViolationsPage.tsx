@@ -3,7 +3,15 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Link } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { ShieldAlert, AlertTriangle, CheckCircle, Clock, Eye, Loader2, XCircle } from "lucide-react";
+import {
+  ShieldAlert,
+  AlertTriangle,
+  CheckCircle,
+  Clock,
+  Eye,
+  Loader2,
+  XCircle,
+} from "lucide-react";
 import { BarChart3, FileDown, RefreshCw, Users } from "lucide-react";
 import {
   BarChart,
@@ -519,7 +527,12 @@ export default function ViolationsPage() {
 
         {/* Filters */}
         <div className="flex flex-wrap gap-4">
-          <SearchInput className="min-w-[200px] flex-1" value={searchTerm} onChange={(v) => setSearchTerm(v)} placeholder="Buscar por funcionário ou descrição..." />
+          <SearchInput
+            className="min-w-[200px] flex-1"
+            value={searchTerm}
+            onChange={(v) => setSearchTerm(v)}
+            placeholder="Buscar por funcionário ou descrição..."
+          />
           <Select value={severityFilter} onValueChange={setSeverityFilter}>
             <SelectTrigger className="w-[150px]" aria-label="Filtrar por severidade">
               <SelectValue placeholder="Severidade" />

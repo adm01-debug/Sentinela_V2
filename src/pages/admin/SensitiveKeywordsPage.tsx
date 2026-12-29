@@ -116,7 +116,12 @@ export default function SensitiveKeywordsPage() {
             A comparação ignora maiúsculas e minúsculas. Termos repetidos são bloqueados pelo banco.
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
-            <SearchInput className="flex-1" value={searchTerm} onChange={(v) => setSearchTerm(v)} placeholder="Buscar palavra-chave" />
+            <SearchInput
+              className="flex-1"
+              value={searchTerm}
+              onChange={(v) => setSearchTerm(v)}
+              placeholder="Buscar palavra-chave"
+            />
             <Select
               value={statusFilter}
               onValueChange={(value) => setStatusFilter(value as "all" | "active" | "inactive")}

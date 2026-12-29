@@ -122,7 +122,12 @@ export default function FeatureFlagsPage() {
       ) : (
         <>
           <div className="flex items-center gap-4">
-            <SearchInput className="flex-1 sm:max-w-[320px]" value={page.term} onChange={(v) => page.setTerm(v)} placeholder="Buscar por nome ou descrição" />
+            <SearchInput
+              className="flex-1 sm:max-w-[320px]"
+              value={page.term}
+              onChange={(v) => page.setTerm(v)}
+              placeholder="Buscar por nome ou descrição"
+            />
             <span className="text-muted-foreground text-sm whitespace-nowrap">
               {page.visibleFlags.length} de {page.flags.length} flags
             </span>

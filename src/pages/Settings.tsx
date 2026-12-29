@@ -167,7 +167,11 @@ const SettingsContent = memo(function SettingsContent() {
 
           <TabsContent value="apps" className="space-y-6">
             <div className="flex flex-col gap-4 sm:flex-row">
-              <SearchInput className="flex-1" value={searchTerm} onChange={(v) => setSearchTerm(v)} />
+              <SearchInput
+                className="flex-1"
+                value={searchTerm}
+                onChange={(v) => setSearchTerm(v)}
+              />
               <div className="flex flex-wrap gap-2">
                 {appCategories.map((cat) => (
                   <Button

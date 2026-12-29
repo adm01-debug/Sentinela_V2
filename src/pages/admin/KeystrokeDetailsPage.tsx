@@ -145,7 +145,11 @@ export default function KeystrokeDetailsPage() {
           <div className="flex flex-wrap items-end gap-4">
             <div className="min-w-[200px] flex-1 space-y-2">
               <Label htmlFor="keystroke-key">Buscar tecla</Label>
-              <SearchInput value={key} onChange={(v) => setKey(v)} placeholder="Ex.: Enter, Ctrl, a" />
+              <SearchInput
+                value={key}
+                onChange={(v) => setKey(v)}
+                placeholder="Ex.: Enter, Ctrl, a"
+              />
             </div>
             <div className="flex items-center gap-2 pb-2">
               <Switch

@@ -115,7 +115,12 @@ export default function UsersPage() {
         }
       />
 
-      <SearchInput className="max-w-md" value={search} onChange={(v) => setSearch(v)} placeholder="Buscar usuários..." />
+      <SearchInput
+        className="max-w-md"
+        value={search}
+        onChange={(v) => setSearch(v)}
+        placeholder="Buscar usuários..."
+      />
 
       <Card>
         <CardContent className="divide-y p-0">

@@ -1,5 +1,16 @@
 import { useMemo } from "react";
-import { AlertTriangle, BookOpen, Crosshair, Loader2, Pencil, Plus, RefreshCw, ShieldCheck, Target, Trash2 } from "lucide-react";
+import {
+  AlertTriangle,
+  BookOpen,
+  Crosshair,
+  Loader2,
+  Pencil,
+  Plus,
+  RefreshCw,
+  ShieldCheck,
+  Target,
+  Trash2,
+} from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -217,7 +228,11 @@ export default function MitreMappingPage() {
                   {page.visibleMappings.length} de {page.mappings.length} classificações
                 </CardDescription>
               </div>
-              <SearchInput value={page.term} onChange={(v) => page.setTerm(v)} placeholder="Buscar por incidente, técnica ou observação" />
+              <SearchInput
+                value={page.term}
+                onChange={(v) => page.setTerm(v)}
+                placeholder="Buscar por incidente, técnica ou observação"
+              />
             </CardHeader>
             <CardContent className="p-0">
               {page.visibleMappings.length === 0 ? (
@@ -328,7 +343,11 @@ export default function MitreMappingPage() {
                 </CardDescription>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <SearchInput value={page.techniqueTerm} onChange={(v) => page.setTechniqueTerm(v)} placeholder="Buscar técnica ou tática" />
+                <SearchInput
+                  value={page.techniqueTerm}
+                  onChange={(v) => page.setTechniqueTerm(v)}
+                  placeholder="Buscar técnica ou tática"
+                />
                 <Select
                   value={page.tactic || "all"}
                   onValueChange={(value) => page.setTactic(value === "all" ? "" : value)}

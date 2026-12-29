@@ -1,5 +1,16 @@
 import { useMemo, useState } from "react";
-import { Monitor, Wifi, WifiOff, Clock, Users, Grid, List, Keyboard, MousePointer2, BarChart3 } from "lucide-react";
+import {
+  Monitor,
+  Wifi,
+  WifiOff,
+  Clock,
+  Users,
+  Grid,
+  List,
+  Keyboard,
+  MousePointer2,
+  BarChart3,
+} from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
@@ -214,7 +225,12 @@ export default function MonitoringPage() {
       <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
         {/* Filters */}
         <div className="flex flex-wrap gap-2">
-          <SearchInput className="min-w-[200px] flex-1" value={searchTerm} onChange={(v) => setSearchTerm(v)} placeholder="Buscar funcionário..." />
+          <SearchInput
+            className="min-w-[200px] flex-1"
+            value={searchTerm}
+            onChange={(v) => setSearchTerm(v)}
+            placeholder="Buscar funcionário..."
+          />
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="h-9 w-[140px]">
               <SelectValue placeholder="Status" />

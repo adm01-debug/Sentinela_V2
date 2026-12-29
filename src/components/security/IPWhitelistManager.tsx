@@ -1,5 +1,18 @@
 import { useMemo, useState } from "react";
-import { CheckCircle, Clock, Edit2, Globe, Loader2, Lock, Plus, Search, Shield, Trash2, XCircle, Zap } from "lucide-react";
+import {
+  CheckCircle,
+  Clock,
+  Edit2,
+  Globe,
+  Loader2,
+  Lock,
+  Plus,
+  Search,
+  Shield,
+  Trash2,
+  XCircle,
+  Zap,
+} from "lucide-react";
 import { formatDistanceToNow, isPast } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";

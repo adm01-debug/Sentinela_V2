@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { MapPin, Smartphone, Calendar as CalendarIcon, Download, AlertTriangle, ExternalLink } from "lucide-react";
+import {
+  MapPin,
+  Smartphone,
+  Calendar as CalendarIcon,
+  Download,
+  AlertTriangle,
+  ExternalLink,
+} from "lucide-react";
 import { DateRangePicker } from "@/components/DateRangePicker";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { EmptyState } from "@/components/EmptyState";
@@ -107,7 +114,12 @@ export default function GeofenceViolationsPage() {
 
       {/* Filtros em uma linha, sem cartao: o rotulo vive no aria-label */}
       <div className="flex flex-wrap items-center gap-2">
-        <SearchInput value={employeeFilter} onChange={(v) => setEmployeeFilter(v)} aria-label="Funcionário" placeholder="Funcionário" />
+        <SearchInput
+          value={employeeFilter}
+          onChange={(v) => setEmployeeFilter(v)}
+          aria-label="Funcionário"
+          placeholder="Funcionário"
+        />
         <div className="relative">
           <Smartphone className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
           <Input

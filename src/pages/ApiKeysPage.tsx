@@ -194,7 +194,12 @@ export default function ApiKeysPage() {
           </div>
 
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <SearchInput className="w-full max-w-md" value={search} onChange={(v) => handleSearchChange(v)} placeholder="Buscar por nome ou funcionário..." />
+            <SearchInput
+              className="w-full max-w-md"
+              value={search}
+              onChange={(v) => handleSearchChange(v)}
+              placeholder="Buscar por nome ou funcionário..."
+            />
             <Select value={statusFilter} onValueChange={handleStatusFilterChange}>
               <SelectTrigger className="w-[160px]">
                 <SelectValue placeholder="Status" />

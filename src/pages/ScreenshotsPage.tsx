@@ -88,7 +88,12 @@ export default function ScreenshotsPage() {
         }
       />
       <div className="flex flex-wrap items-center gap-2">
-        <SearchInput className="min-w-[180px] flex-1" value={search} onChange={(v) => setSearch(v)} placeholder="Buscar por aplicação..." />
+        <SearchInput
+          className="min-w-[180px] flex-1"
+          value={search}
+          onChange={(v) => setSearch(v)}
+          placeholder="Buscar por aplicação..."
+        />
         <Select
           value={employeeId || TODOS}
           onValueChange={(v) => setEmployeeId(v === TODOS ? "" : v)}

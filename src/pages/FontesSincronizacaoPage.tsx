@@ -1,5 +1,14 @@
 import { useState } from "react";
-import { Building2, Users, Package, RefreshCw, AlertCircle, CheckCircle2, UserRound, Paintbrush } from "lucide-react";
+import {
+  Building2,
+  Users,
+  Package,
+  RefreshCw,
+  AlertCircle,
+  CheckCircle2,
+  UserRound,
+  Paintbrush,
+} from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -289,7 +298,12 @@ export default function FontesSincronizacaoPage() {
               <CardDescription>
                 Clientes, fornecedores e transportadoras espelhados do Singu.
               </CardDescription>
-              <SearchInput className="mt-2 max-w-sm" value={buscaEmpresa} onChange={(v) => setBuscaEmpresa(v)} placeholder="Buscar por razão social" />
+              <SearchInput
+                className="mt-2 max-w-sm"
+                value={buscaEmpresa}
+                onChange={(v) => setBuscaEmpresa(v)}
+                placeholder="Buscar por razão social"
+              />
             </CardHeader>
             <CardContent>
               {empresas.isError ? (
@@ -370,7 +384,12 @@ export default function FontesSincronizacaoPage() {
                 Funcionários da Promo Brindes espelhados do Departamento Pessoal. CPF sempre
                 mascarado.
               </CardDescription>
-              <SearchInput className="mt-2 max-w-sm" value={buscaColaborador} onChange={(v) => setBuscaColaborador(v)} placeholder="Buscar por nome ou cargo" />
+              <SearchInput
+                className="mt-2 max-w-sm"
+                value={buscaColaborador}
+                onChange={(v) => setBuscaColaborador(v)}
+                placeholder="Buscar por nome ou cargo"
+              />
             </CardHeader>
             <CardContent>
               {funcionários.isError ? (
@@ -428,7 +447,12 @@ export default function FontesSincronizacaoPage() {
               <CardDescription>
                 Produtos e técnicas de personalização espelhados do Promo Gifts.
               </CardDescription>
-              <SearchInput className="mt-2 max-w-sm" value={buscaProduto} onChange={(v) => setBuscaProduto(v)} placeholder="Buscar por nome ou SKU" />
+              <SearchInput
+                className="mt-2 max-w-sm"
+                value={buscaProduto}
+                onChange={(v) => setBuscaProduto(v)}
+                placeholder="Buscar por nome ou SKU"
+              />
             </CardHeader>
             <CardContent>
               {produtos.isError ? (

@@ -79,7 +79,12 @@ export function AuditTrailPanel() {
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <SearchInput className="min-w-[200px] flex-1" value={filters.term} onChange={(v) => setFilters({ ...filters, term: v })} placeholder="Buscar por registro, usuário ou campo..." />
+        <SearchInput
+          className="min-w-[200px] flex-1"
+          value={filters.term}
+          onChange={(v) => setFilters({ ...filters, term: v })}
+          placeholder="Buscar por registro, usuário ou campo..."
+        />
         <Select
           value={filters.action}
           onValueChange={(action) => setFilters({ ...filters, action })}

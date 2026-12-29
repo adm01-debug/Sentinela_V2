@@ -1,4 +1,15 @@
-import { AlertCircle, CalendarPlus, CalendarX, ListChecks, Loader2, Pencil, Plus, Timer, Trash2, UserCheck } from "lucide-react";
+import {
+  AlertCircle,
+  CalendarPlus,
+  CalendarX,
+  ListChecks,
+  Loader2,
+  Pencil,
+  Plus,
+  Timer,
+  Trash2,
+  UserCheck,
+} from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { StatCard } from "@/components/StatCard";
@@ -129,7 +140,13 @@ export default function PolicyExemptionsPage() {
             confirmar as políticas todos os dias.
           </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <SearchInput className="flex-1" value={searchTerm} onChange={(v) => setSearchTerm(v)} aria-label="Buscar isenções" placeholder="Buscar por funcionário ou motivo" />
+            <SearchInput
+              className="flex-1"
+              value={searchTerm}
+              onChange={(v) => setSearchTerm(v)}
+              aria-label="Buscar isenções"
+              placeholder="Buscar por funcionário ou motivo"
+            />
             <Select
               value={stateFilter}
               onValueChange={(value) => setStateFilter(value as typeof stateFilter)}

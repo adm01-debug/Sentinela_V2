@@ -1,5 +1,15 @@
 import { format, parseISO } from "date-fns";
-import { Clock, Plus, Edit, Trash2, Users, Calendar, CheckCircle, XCircle, Loader2 } from "lucide-react";
+import {
+  Clock,
+  Plus,
+  Edit,
+  Trash2,
+  Users,
+  Calendar,
+  CheckCircle,
+  XCircle,
+  Loader2,
+} from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
@@ -160,7 +170,12 @@ export default function WorkSchedulesPage() {
         </Card>
       </div>
 
-      <SearchInput className="max-w-md" value={searchTerm} onChange={(v) => setSearchTerm(v)} placeholder="Buscar escalas..." />
+      <SearchInput
+        className="max-w-md"
+        value={searchTerm}
+        onChange={(v) => setSearchTerm(v)}
+        placeholder="Buscar escalas..."
+      />
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>

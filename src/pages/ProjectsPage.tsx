@@ -356,7 +356,12 @@ function ProjectsPage() {
           </Dialog>
         </div>
 
-        <SearchInput className="max-w-md" value={search} onChange={(v) => setSearch(v)} placeholder="Buscar projeto..." />
+        <SearchInput
+          className="max-w-md"
+          value={search}
+          onChange={(v) => setSearch(v)}
+          placeholder="Buscar projeto..."
+        />
 
         <div className="grid gap-4 lg:grid-cols-3">
           {/* Projects list */}

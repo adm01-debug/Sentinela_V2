@@ -166,7 +166,13 @@ export default function TeamDetailPage() {
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between gap-4">
               <CardTitle className="text-base">Membros</CardTitle>
-              <SearchInput className="w-full max-w-xs" value={search} onChange={(v) => setSearch(v)} aria-label="Buscar membros" placeholder="Buscar por nome, e-mail ou departamento" />
+              <SearchInput
+                className="w-full max-w-xs"
+                value={search}
+                onChange={(v) => setSearch(v)}
+                aria-label="Buscar membros"
+                placeholder="Buscar por nome, e-mail ou departamento"
+              />
             </div>
           </CardHeader>
           <CardContent>
@@ -250,7 +256,12 @@ export default function TeamDetailPage() {
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-3">
-              <SearchInput value={addSearch} onChange={(v) => setAddSearch(v)} aria-label="Buscar funcionário disponível" placeholder="Buscar funcionário disponível" />
+              <SearchInput
+                value={addSearch}
+                onChange={(v) => setAddSearch(v)}
+                aria-label="Buscar funcionário disponível"
+                placeholder="Buscar funcionário disponível"
+              />
               <div className="max-h-72 overflow-y-auto rounded-md border">
                 {filteredAvailable.length === 0 ? (
                   <p className="text-muted-foreground p-6 text-center text-sm">
