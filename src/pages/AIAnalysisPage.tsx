@@ -172,7 +172,7 @@ export default function AIAnalysisPage() {
       </div>
 
       {/* Análise em tempo real (não persistida em ai_analysis_reports) */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 lg:grid-cols-2">
         <BehaviorPatternsPanel employeeName={selectedEmployeeName} />
         <AIInsightsPanel />
       </div>

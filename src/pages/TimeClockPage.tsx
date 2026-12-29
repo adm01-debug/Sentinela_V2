@@ -90,7 +90,7 @@ function TimeClockSkeleton() {
           <Skeleton className="h-6 w-56" />
         </CardHeader>
         <CardContent>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="flex items-center gap-3 rounded-lg border p-3">
                 <Skeleton className="h-10 w-10 rounded-full" />
@@ -381,7 +381,7 @@ function TimeClockPage() {
               )}
             </div>
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               {filtered.map((emp) => {
                 const cfg = statusConfig[emp.currentStatus] || statusConfig.offline;
                 return (

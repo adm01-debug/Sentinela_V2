@@ -324,7 +324,7 @@ function AttendancePage() {
 
       <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
         <CollapsibleContent>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 lg:grid-cols-3">
             <Card className="lg:col-span-1">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium">Presença Diária</CardTitle>
