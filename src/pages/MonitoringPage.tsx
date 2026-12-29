@@ -467,7 +467,7 @@ export default function MonitoringPage() {
 
       {/* Employee Detail Sheet */}
       <Sheet open={!!selectedEmployee} onOpenChange={() => handleSelectEmployee(null)}>
-        <SheetContent className="w-[400px] sm:w-[540px]">
+        <SheetContent className="w-full sm:max-w-md">
           <SheetHeader>
             <SheetTitle>{selectedEmployee?.name}</SheetTitle>
           </SheetHeader>
