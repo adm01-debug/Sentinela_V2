@@ -224,7 +224,7 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
             <div className="flex items-center gap-2">
               <code
                 id="totp-secret"
-                className="flex-1 bg-muted px-3 py-2 rounded text-sm font-mono break-all select-all"
+                className="flex-1 bg-muted px-3 py-2 rounded-sm text-sm font-mono break-all select-all"
               >
                 {secret}
               </code>

@@ -77,7 +77,7 @@ export function MyDsarRequestsCard() {
         ) : (
           <>
             {openRequest ? (
-              <div className="bg-muted/30 space-y-2 rounded-lg border p-3">
+              <div className="bg-muted/30 space-y-2 rounded-md border p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline" className={STATUS_STYLE[openRequest.status]}>
                     {DSAR_STATUS_LABEL[openRequest.status]}

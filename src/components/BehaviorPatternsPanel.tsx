@@ -74,7 +74,7 @@ export const BehaviorPatternsPanel = ({ employeeName }: BehaviorPatternsPanelPro
       </CardHeader>
       <CardContent>
         {error && (
-          <div className="border-destructive/40 bg-destructive/5 flex items-center justify-between gap-3 rounded-lg border p-3">
+          <div className="border-destructive/40 bg-destructive/5 flex items-center justify-between gap-3 rounded-md border p-3">
             <p className="text-destructive text-sm">
               Não foi possível analisar os padrões: {error.message}
             </p>
@@ -105,7 +105,7 @@ export const BehaviorPatternsPanel = ({ employeeName }: BehaviorPatternsPanelPro
         {patterns.length > 0 && (
           <ul className="space-y-3" data-testid="behavior-pattern-list">
             {patterns.map((pattern) => (
-              <li key={pattern.id} className="rounded-lg border p-3">
+              <li key={pattern.id} className="rounded-md border p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant={TYPE_VARIANT[pattern.type]}>{TYPE_LABEL[pattern.type]}</Badge>
                   <span className="text-muted-foreground text-xs">

@@ -64,15 +64,15 @@ export function TeamComparisonCard({ employeeScore, teamAverageScore, sampleSize
             </div>
             {/* Barra dupla */}
             <div className="space-y-1">
-              <div className="h-2 rounded bg-muted">
+              <div className="h-2 rounded-sm bg-muted">
                 <div
-                  className="h-2 rounded bg-primary transition-all"
+                  className="h-2 rounded-sm bg-primary transition-all"
                   style={{ width: `${Math.min(100, employeeScore)}%` }}
                 />
               </div>
-              <div className="h-2 rounded bg-muted">
+              <div className="h-2 rounded-sm bg-muted">
                 <div
-                  className="h-2 rounded bg-muted-foreground/60 transition-all"
+                  className="h-2 rounded-sm bg-muted-foreground/60 transition-all"
                   style={{ width: `${Math.min(100, teamAverageScore)}%` }}
                 />
               </div>

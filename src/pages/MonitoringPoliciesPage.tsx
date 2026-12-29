@@ -114,7 +114,7 @@ export default function MonitoringPoliciesPage() {
           ))}
         </div>
 
-        <div className="bg-muted/50 mt-6 flex items-start gap-3 rounded-lg border p-4">
+        <div className="bg-muted/50 mt-6 flex items-start gap-3 rounded-md border p-4">
           <Lock className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
           <p className="text-muted-foreground text-sm">
             As informações coletadas são tratadas como confidenciais, com controle de acesso por

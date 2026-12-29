@@ -190,7 +190,7 @@ function RecordingPlayerComponent({
         </Badge>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="overflow-hidden rounded-lg border bg-muted">
+        <div className="overflow-hidden rounded-sm border bg-muted">
           {/* eslint-disable-next-line jsx-a11y/media-has-caption -- gravação de tela sem trilha de áudio */}
           <video
             ref={videoRef}

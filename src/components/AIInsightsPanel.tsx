@@ -47,7 +47,7 @@ export const AIInsightsPanel = () => {
       </CardHeader>
       <CardContent>
         {error && (
-          <div className="border-destructive/40 bg-destructive/5 flex items-center justify-between gap-3 rounded-lg border p-3">
+          <div className="border-destructive/40 bg-destructive/5 flex items-center justify-between gap-3 rounded-md border p-3">
             <p className="text-destructive text-sm">
               Não foi possível gerar os insights: {error.message}
             </p>
@@ -74,7 +74,7 @@ export const AIInsightsPanel = () => {
         {insights.length > 0 && (
           <ul className="space-y-3" data-testid="ai-insight-list">
             {insights.map((insight) => (
-              <li key={insight.id} className="rounded-lg border p-3">
+              <li key={insight.id} className="rounded-md border p-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">

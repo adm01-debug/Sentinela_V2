@@ -183,7 +183,7 @@ export default function HelpPage() {
             {shortcuts.map((shortcut) => (
               <li key={shortcut.keys} className="flex items-center justify-between gap-4 py-2">
                 <span className="text-muted-foreground text-sm">{shortcut.action}</span>
-                <kbd className="bg-muted text-muted-foreground rounded border px-2 py-0.5 font-mono text-xs">
+                <kbd className="bg-muted text-muted-foreground rounded-sm border px-2 py-0.5 font-mono text-xs">
                   {shortcut.keys}
                 </kbd>
               </li>
@@ -192,7 +192,7 @@ export default function HelpPage() {
         </CardContent>
       </Card>
 
-      <div className="bg-muted/50 flex items-start gap-3 rounded-lg border p-4">
+      <div className="bg-muted/50 flex items-start gap-3 rounded-md border p-4">
         <ShieldCheck className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
         <p className="text-muted-foreground text-sm">
           Dúvida sobre um dado específico ou sobre o tratamento das suas informações? Fale com o

@@ -80,7 +80,7 @@ export function SsoLoginButton() {
   }
 
   return (
-    <div className="border-muted-foreground/20 space-y-3 rounded-lg border p-4">
+    <div className="border-muted-foreground/20 space-y-3 rounded-md border p-4">
       <label htmlFor="sso-email" className="text-sm font-medium">
         E-mail corporativo
       </label>

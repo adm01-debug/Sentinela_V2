@@ -321,7 +321,7 @@ export default function ApiKeysPage() {
                 </DialogDescription>
               </DialogHeader>
               <div className="flex items-center gap-2">
-                <code className="bg-muted flex-1 rounded border p-2 text-sm break-all">
+                <code className="bg-muted flex-1 rounded-sm border p-2 text-sm break-all">
                   {newKey ?? ""}
                 </code>
                 <Button

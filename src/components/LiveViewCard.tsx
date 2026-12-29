@@ -228,7 +228,7 @@ export const LiveViewCard = memo(function LiveViewCard() {
                   <img
                     src={latestScreenshot.url}
                     alt="Live screenshot"
-                    className="h-auto w-full cursor-pointer rounded-lg border"
+                    className="h-auto w-full cursor-pointer rounded-md border"
                   />
                 </div>
                 <Button
