@@ -366,8 +366,8 @@ function ProjectsPage() {
         </div>
 
         <div className="relative max-w-md">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <Input
+            leftIcon={<Search className="h-4 w-4" />}
             placeholder="Buscar projeto..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}

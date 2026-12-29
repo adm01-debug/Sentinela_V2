@@ -147,8 +147,8 @@ export default function ViolationRulesPage() {
           </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
               <Input
+                leftIcon={<Search className="h-4 w-4" />}
                 placeholder="Buscar por valor ou descrição"
                 className="h-9 pl-8"
                 value={searchTerm}
