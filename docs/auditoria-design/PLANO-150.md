@@ -60,7 +60,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E008 — Fazer os gráficos do Dashboard caberem no quadro no celular (A/P)
 - [ ] E009 — Quebrar em linhas os botões do topo do Dashboard no celular (A/P)
 - [ ] E010 — Trocar "Reda??es" e "S? alerta" pelas palavras corretas no Dashboard (A/P)
-- [ ] E011 — Mostrar o número exato no cartão de indicador, sem contagem animada (A/P)
+- [x] E011 — Mostrar o número exato no cartão de indicador, sem contagem animada (A/P)
 - [ ] E012 — Acertar as cores de Notificações e Status do sistema no Dashboard escuro (A/P)
 - [ ] E013 — Corrigir as cores dos mapas de calor e tirar mais de 500 botões vazios do teclado (A/P)
 - [ ] E014 — Deixar legível o texto dos dias do Calendário no tema escuro (A/P)
@@ -382,7 +382,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'useCountUp|Math.round\(eased|parseFloat|aria-live' src/components/StatCard.tsx | wc -l` → 0 (hoje 5); `rg -n 'avgHoursPerDay\}h' src/components/employees/EmployeeStatsPanel.tsx | wc -l` → 0 (hoje 1). `npx vitest run src/test/employee-stats-panel.test.tsx src/components/__tests__/StatCard.sparkline.test.tsx` passa; em /employees/:id a média de 7,4 h/dia aparece como "7,4h".
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E012 — Acertar as cores de Notificações e Status do sistema no Dashboard escuro
 
