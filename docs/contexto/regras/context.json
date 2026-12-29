@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "427b78859737a23e2128b829e77dafb00483022f",
+  "sha": "7815349a699db7d655775b933883e5956903b59b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 09:16 UTC",
+  "generated_at": "2026-12-29 09:57 UTC",
   "files_total": 2498,
   "code_files": 1843,
-  "code_lines": 280151
+  "code_lines": 280150
  },
  "version": "1.3.2",
- "facts_hash": "a36f8ca8e68fbd7c",
+ "facts_hash": "3abcfbae2262d6e8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39635,7 +39635,7 @@
   {
    "module": "src/components",
    "files": 262,
-   "lines": 37715,
+   "lines": 37714,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -106620,7 +106620,7 @@
   },
   "src/components/ui/card.tsx": {
    "path": "src/components/ui/card.tsx",
-   "lines": 120,
+   "lines": 119,
    "exports": [
     "interface CardProps"
    ]
@@ -141008,10 +141008,44 @@
   }
  },
  "git": {
-  "sha": "427b78859737a23e2128b829e77dafb00483022f",
+  "sha": "7815349a699db7d655775b933883e5956903b59b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "7815349a6",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): E053 folgas iguais nos cartoes e E051 marcado (#1006)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/ViolationsDrilldownDialog.tsx",
+     "src/components/auth/PasswordResetApprovalPanel.tsx",
+     "src/components/auth/PasswordResetRequestForm.tsx",
+     "src/components/layout/RouteErrorBoundary.tsx",
+     "src/components/ui/card.tsx",
+     "src/pages/AIAnalysisPage.tsx",
+     "src/pages/AnalyticsPage.tsx",
+     "src/pages/AnalyticsTrendsPage.tsx",
+     "src/pages/CompliancePage.tsx",
+     "src/pages/DepartmentDetailPage.tsx",
+     "src/pages/ReportDetailPage.tsx",
+     "src/pages/ResetPasswordPage.tsx",
+     "src/pages/ScreenshotDetailPage.tsx",
+     "src/pages/SmartRecommendationsPage.tsx",
+     "src/pages/admin/EdrConsolesPage.tsx",
+     "src/pages/dev/VerifyReportSimulatorPage.tsx"
+    ]
+   },
+   {
+    "sha": "88f81a4d5",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): E050 janelas e paineis cabem em tela baixa (#1005)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "427b78859",
     "date": "2026-12-29",
@@ -141774,32 +141808,12 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "8c972171d",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "chore(deps): subir o plugin do typescript-eslint separado do lote (#972)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "6ca7dafa3",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "chore(deps): juntar os bumps de dependencia abertos num lote unico (#971)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    24
+    26
    ],
    [
     "src/pages/ViolationsPage.tsx",
@@ -141808,6 +141822,10 @@
    [
     "src/pages/GamificationPage.tsx",
     5
+   ],
+   [
+    "src/pages/admin/EdrConsolesPage.tsx",
+    4
    ],
    [
     "src/components/ui/dialog.tsx",
@@ -141862,19 +141880,15 @@
     4
    ],
    [
-    "src/components/ui/alert-dialog.tsx",
+    "src/components/ViolationsDrilldownDialog.tsx",
     3
    ],
    [
-    "src/components/AppSidebar.tsx",
+    "src/pages/AIAnalysisPage.tsx",
     3
    ],
    [
-    "src/components/ApplicationBreakdown.tsx",
-    3
-   ],
-   [
-    "src/components/ScreenCapturesCard.tsx",
+    "src/pages/AnalyticsPage.tsx",
     3
    ]
   ]
