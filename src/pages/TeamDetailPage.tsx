@@ -153,7 +153,7 @@ export default function TeamDetailPage() {
                 <Users className="h-3 w-3" />
                 {members.length} {members.length === 1 ? "membro" : "membros"}
               </Badge>
-              <Button size="sm" className=" gap-2" onClick={() => setAddOpen(true)}>
+              <Button size="sm" className="gap-2" onClick={() => setAddOpen(true)}>
                 <Plus className="h-4 w-4" />
                 Adicionar membro
               </Button>
@@ -166,8 +166,8 @@ export default function TeamDetailPage() {
             <div className="flex items-center justify-between gap-4">
               <CardTitle className="text-base">Membros</CardTitle>
               <div className="relative w-full max-w-xs">
-                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <Input
+                  leftIcon={<Search className="h-4 w-4" />}
                   className="h-9 pl-9"
                   placeholder="Buscar por nome, e-mail ou departamento"
                   value={search}
@@ -259,8 +259,8 @@ export default function TeamDetailPage() {
             </DialogHeader>
             <div className="space-y-3">
               <div className="relative">
-                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <Input
+                  leftIcon={<Search className="h-4 w-4" />}
                   className="pl-9"
                   placeholder="Buscar funcionário disponível"
                   value={addSearch}

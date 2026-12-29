@@ -117,7 +117,12 @@ export function ReportRunsPanel() {
                 ))}
               </SelectContent>
             </Select>
-            <Button size="sm" variant="outline" className=" gap-2" onClick={() => setIsGenerateOpen(true)}>
+            <Button
+              size="sm"
+              variant="outline"
+              className="gap-2"
+              onClick={() => setIsGenerateOpen(true)}
+            >
               <Plus className="h-4 w-4" />
               Gerar agora
             </Button>
@@ -184,27 +189,27 @@ export function ReportRunsPanel() {
                     </Badge>
                     {relatorio.file_url && (
                       <Button
- variant="outline"
- size="xs"
- className=" gap-1"
- onClick={() => handleDownload(relatorio.file_url as string)}
- >
+                        variant="outline"
+                        size="xs"
+                        className="gap-1"
+                        onClick={() => handleDownload(relatorio.file_url as string)}
+                      >
                         <Download className="h-3.5 w-3.5" />
                         Baixar
                       </Button>
                     )}
                     {isAdmin && (
                       <Button
- variant="ghost"
- size="xs"
- className="text-destructive gap-1"
- onClick={() =>
- setConfirmarExclusao({
- id: relatorio.id,
- nome: `${relatorio.name || TIPO_LABEL[relatorio.type] || relatorio.type} de ${formatarData(relatorio.created_at)}`,
- })
- }
- >
+                        variant="ghost"
+                        size="xs"
+                        className="text-destructive gap-1"
+                        onClick={() =>
+                          setConfirmarExclusao({
+                            id: relatorio.id,
+                            nome: `${relatorio.name || TIPO_LABEL[relatorio.type] || relatorio.type} de ${formatarData(relatorio.created_at)}`,
+                          })
+                        }
+                      >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span className="sr-only">Excluir {relatorio.name}</span>
                       </Button>

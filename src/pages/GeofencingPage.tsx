@@ -123,15 +123,16 @@ export default function GeofencingPage() {
         showBackButton={false}
         actions={
           <div className="flex gap-2">
-            <Button size="sm"
- variant="outline"
- onClick={() => navigate("/geofencing/alerts")}
- className=" gap-2"
- >
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => navigate("/geofencing/alerts")}
+              className="gap-2"
+            >
               <Bell className="h-4 w-4" />
               Ver Alertas
             </Button>
-            <Button size="sm" onClick={handleOpenCreate} className=" gap-2">
+            <Button size="sm" onClick={handleOpenCreate} className="gap-2">
               <Plus className="h-4 w-4" />
               Nova Geofence
             </Button>
@@ -229,26 +230,26 @@ export default function GeofencingPage() {
                       </CardTitle>
                       <div className="flex gap-1">
                         <Button
- variant="ghost"
- size="icon-sm"
- className=" "
- onClick={(e) => {
- e.stopPropagation();
- handleOpenEdit(geo);
- }}
- >
+                          variant="ghost"
+                          size="icon-sm"
+                          className=" "
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleOpenEdit(geo);
+                          }}
+                        >
                           <Edit className="h-3 w-3" />
                         </Button>
                         <Button
- variant="ghost"
- size="icon-sm"
- className=" "
- onClick={(e) => {
- e.stopPropagation();
- setSelectedGeofence(geo);
- setIsDeleteDialogOpen(true);
- }}
- >
+                          variant="ghost"
+                          size="icon-sm"
+                          className=" "
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedGeofence(geo);
+                            setIsDeleteDialogOpen(true);
+                          }}
+                        >
                           <Trash2 className="h-3 w-3" />
                         </Button>
                       </div>
@@ -414,11 +415,11 @@ export default function GeofencingPage() {
                 <div className="flex items-center justify-between">
                   <Label>Coordenadas do Polígono</Label>
                   <Button
- variant="outline"
- size="xs"
- className=" gap-1 text-xs"
- onClick={() => setIsUploadOpen(true)}
- >
+                    variant="outline"
+                    size="xs"
+                    className="gap-1 text-xs"
+                    onClick={() => setIsUploadOpen(true)}
+                  >
                     <Upload className="h-3 w-3" />
                     Importar / Upload
                   </Button>

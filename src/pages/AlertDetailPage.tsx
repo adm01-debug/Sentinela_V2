@@ -50,7 +50,7 @@ export default function AlertDetailPage() {
               {severityLabel(alert.severity || "medium")}
             </Badge>
             {!alert.acknowledged && (
-              <Button size="sm" onClick={() => acknowledge.mutate(id!)} className=" gap-2">
+              <Button size="sm" onClick={() => acknowledge.mutate(id!)} className="gap-2">
                 <CheckCircle className="h-4 w-4" />
                 Reconhecer
               </Button>

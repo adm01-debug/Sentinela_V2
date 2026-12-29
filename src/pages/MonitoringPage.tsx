@@ -153,19 +153,19 @@ export default function MonitoringPage() {
             </div>
             <div className="bg-muted/50 flex gap-1 rounded-md p-1">
               <Button
- variant={viewMode === "grid" ? "secondary" : "ghost"}
- size="icon-sm"
- className=" "
- onClick={() => setViewMode("grid")}
- >
+                variant={viewMode === "grid" ? "secondary" : "ghost"}
+                size="icon-sm"
+                className=" "
+                onClick={() => setViewMode("grid")}
+              >
                 <Grid className="h-3.5 w-3.5" />
               </Button>
               <Button
- variant={viewMode === "list" ? "secondary" : "ghost"}
- size="icon-sm"
- className=" "
- onClick={() => setViewMode("list")}
- >
+                variant={viewMode === "list" ? "secondary" : "ghost"}
+                size="icon-sm"
+                className=" "
+                onClick={() => setViewMode("list")}
+              >
                 <List className="h-3.5 w-3.5" />
               </Button>
             </div>
@@ -226,8 +226,8 @@ export default function MonitoringPage() {
         {/* Filters */}
         <div className="flex flex-wrap gap-2">
           <div className="relative min-w-[200px] flex-1">
-            <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
             <Input
+              leftIcon={<Search className="h-4 w-4" />}
               placeholder="Buscar funcionário..."
               className="h-9 pl-9"
               value={searchTerm}

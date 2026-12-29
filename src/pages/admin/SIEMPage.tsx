@@ -267,8 +267,8 @@ export default function SIEMPage() {
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <div className="relative">
-                  <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                   <Input
+                    leftIcon={<Search className="h-4 w-4" />}
                     className="w-[220px] pl-9"
                     placeholder="Buscar por nome, tipo ou endereço"
                     value={term}

@@ -131,12 +131,12 @@ export default function AnalyticsProductivityPage() {
             <span className="text-muted-foreground text-xs font-medium">Períodos rápidos:</span>
             {QUICK_PRESETS.map((p) => (
               <Button
- key={p.days}
- size="icon"
- className=""
- variant={days === p.days ? "default" : "outline"}
- onClick={() => setDays(p.days)}
- >
+                key={p.days}
+                size="icon"
+                className=""
+                variant={days === p.days ? "default" : "outline"}
+                onClick={() => setDays(p.days)}
+              >
                 {p.label}
               </Button>
             ))}
@@ -179,34 +179,34 @@ export default function AnalyticsProductivityPage() {
               </Button>
             )}
             <Button
- variant="outline"
- size="sm"
- className="ml-auto "
- onClick={() => {
- const produtivo = usage
- .filter((u) => (u.app ?? "").toLowerCase().length > 0)
- .reduce((acc, u) => acc + (u.duration ?? 0), 0);
- generateAnalyticsPdf({
- periodLabel:
- QUICK_PRESETS.find((o) => o.days === days)?.label ?? `Últimos ${days} dias`,
- filters: {
- employee: employeeName === "all" ? undefined : employeeName,
- device: device.trim() || undefined,
- },
- score: {
- productiveSeconds: produtivo,
- neutralSeconds: idleSeconds,
- unproductiveSeconds: 0,
- idleSeconds,
- },
- topApps: usage.slice(0, 15).map((u) => ({ name: u.app, seconds: u.duration })),
- ranking: ranking?.entries ?? [],
- teamAverageScore: ranking?.teamAverageScore ?? 0,
- });
- toast.success("Relatório PDF gerado com sucesso");
- }}
- disabled={isLoadingUsage}
- >
+              variant="outline"
+              size="sm"
+              className="ml-auto"
+              onClick={() => {
+                const produtivo = usage
+                  .filter((u) => (u.app ?? "").toLowerCase().length > 0)
+                  .reduce((acc, u) => acc + (u.duration ?? 0), 0);
+                generateAnalyticsPdf({
+                  periodLabel:
+                    QUICK_PRESETS.find((o) => o.days === days)?.label ?? `Últimos ${days} dias`,
+                  filters: {
+                    employee: employeeName === "all" ? undefined : employeeName,
+                    device: device.trim() || undefined,
+                  },
+                  score: {
+                    productiveSeconds: produtivo,
+                    neutralSeconds: idleSeconds,
+                    unproductiveSeconds: 0,
+                    idleSeconds,
+                  },
+                  topApps: usage.slice(0, 15).map((u) => ({ name: u.app, seconds: u.duration })),
+                  ranking: ranking?.entries ?? [],
+                  teamAverageScore: ranking?.teamAverageScore ?? 0,
+                });
+                toast.success("Relatório PDF gerado com sucesso");
+              }}
+              disabled={isLoadingUsage}
+            >
               <FileDown className="mr-2 h-4 w-4" /> Exportar PDF
             </Button>
           </div>

@@ -67,7 +67,7 @@ function BotaoAoVivo({
 
   if (motivo) {
     return (
-      <Button variant="outline" size="xs" className=" gap-1" disabled title={motivo}>
+      <Button variant="outline" size="xs" className="gap-1" disabled title={motivo}>
         <Video className="h-3.5 w-3.5" />
         Ao vivo
       </Button>
@@ -75,7 +75,7 @@ function BotaoAoVivo({
   }
 
   return (
-    <Button variant="outline" size="xs" className=" gap-1" asChild>
+    <Button variant="outline" size="xs" className="gap-1" asChild>
       <Link to={caminhoAoVivo(agente.id)} title="Abrir sessão ao vivo deste agente">
         <Video className="h-3.5 w-3.5" />
         Ao vivo
@@ -158,12 +158,13 @@ export default function ApiKeysPage() {
         description="Gerencie as chaves de autenticação do desktop agent"
         showBackButton={false}
         actions={
-          <Button size="sm"
- onClick={handleOpenCreateDialog}
- disabled={isError}
- title={isError ? "Corrija a carga das chaves antes de criar outra" : undefined}
- className=" gap-2"
- >
+          <Button
+            size="sm"
+            onClick={handleOpenCreateDialog}
+            disabled={isError}
+            title={isError ? "Corrija a carga das chaves antes de criar outra" : undefined}
+            className="gap-2"
+          >
             <Plus className="h-4 w-4" />
             Nova Chave
           </Button>
@@ -193,8 +194,8 @@ export default function ApiKeysPage() {
 
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full max-w-md">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
+                leftIcon={<Search className="h-4 w-4" />}
                 placeholder="Buscar por nome ou funcionário..."
                 className="pl-9"
                 value={search}
@@ -246,11 +247,11 @@ export default function ApiKeysPage() {
                       </Badge>
                       {podeVerAoVivo ? <BotaoAoVivo agente={k} /> : null}
                       <Button
- variant="outline"
- size="xs"
- className=" gap-1"
- onClick={() => handleViewDetails(k)}
- >
+                        variant="outline"
+                        size="xs"
+                        className="gap-1"
+                        onClick={() => handleViewDetails(k)}
+                      >
                         <Eye className="h-3.5 w-3.5" />
                         Detalhes
                       </Button>
@@ -353,11 +354,11 @@ export default function ApiKeysPage() {
                     <span className="flex items-center gap-1 font-mono">
                       {selectedKey.agent_key.slice(0, 8)}...{" "}
                       <Button
- variant="ghost"
- size="icon-sm"
- className=" px-1"
- onClick={() => handleCopyKey(selectedKey.agent_key)}
- >
+                        variant="ghost"
+                        size="icon-sm"
+                        className="px-1"
+                        onClick={() => handleCopyKey(selectedKey.agent_key)}
+                      >
                         <Copy className="h-3 w-3" />
                       </Button>
                     </span>

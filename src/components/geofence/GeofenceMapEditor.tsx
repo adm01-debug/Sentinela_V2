@@ -67,35 +67,35 @@ export function GeofenceMapEditor({
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
         <Button
- type="button"
- size="icon-sm"
- variant={isDrawing ? "default" : "outline"}
- className=" gap-1 text-xs"
- onClick={onToggleDrawing}
- aria-pressed={isDrawing}
- >
+          type="button"
+          size="icon-sm"
+          variant={isDrawing ? "default" : "outline"}
+          className="gap-1 text-xs"
+          onClick={onToggleDrawing}
+          aria-pressed={isDrawing}
+        >
           <MousePointerClick className="h-3 w-3" />
           {isDrawing ? "Desenhando — clique no mapa" : "Desenhar no mapa"}
         </Button>
         <Button
- type="button"
- size="xs"
- variant="outline"
- className=" gap-1 text-xs"
- onClick={onRemoveLast}
- disabled={points.length === 0}
- >
+          type="button"
+          size="xs"
+          variant="outline"
+          className="gap-1 text-xs"
+          onClick={onRemoveLast}
+          disabled={points.length === 0}
+        >
           <RotateCcw className="h-3 w-3" />
           Desfazer último
         </Button>
         <Button
- type="button"
- size="xs"
- variant="outline"
- className=" gap-1 text-xs"
- onClick={onClear}
- disabled={points.length === 0}
- >
+          type="button"
+          size="xs"
+          variant="outline"
+          className="gap-1 text-xs"
+          onClick={onClear}
+          disabled={points.length === 0}
+        >
           <Trash2 className="h-3 w-3" />
           Limpar
         </Button>

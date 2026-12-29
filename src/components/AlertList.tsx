@@ -100,12 +100,12 @@ const AlertListBase = ({
           </div>
           {!alert.acknowledged && (
             <Button
- size="icon-sm"
- variant="outline"
- className=" flex-shrink-0 gap-2"
- onClick={() => onAcknowledge(alert.id)}
- disabled={acknowledgingId === alert.id}
- >
+              size="icon-sm"
+              variant="outline"
+              className="flex-shrink-0 gap-2"
+              onClick={() => onAcknowledge(alert.id)}
+              disabled={acknowledgingId === alert.id}
+            >
               {acknowledgingId === alert.id ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (

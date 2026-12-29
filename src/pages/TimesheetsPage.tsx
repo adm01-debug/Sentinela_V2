@@ -226,8 +226,7 @@ function TimesheetsPage() {
       {/* Filters */}
       <div className="flex gap-4">
         <div className="relative max-w-md flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
+          <Input leftIcon={<Search className="h-4 w-4" />}
             placeholder="Buscar funcionário..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}

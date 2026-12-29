@@ -254,14 +254,14 @@ function EmployeeTableComponent({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
- variant="ghost"
- size="icon-sm"
- className=" "
- onClick={(e) => {
- e.stopPropagation();
- onAssignDevice(employee);
- }}
- >
+                    variant="ghost"
+                    size="icon-sm"
+                    className=" "
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onAssignDevice(employee);
+                    }}
+                  >
                     <Link2 className="h-4 w-4" />
                   </Button>
                 </TooltipTrigger>
@@ -273,14 +273,14 @@ function EmployeeTableComponent({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
- variant="ghost"
- size="icon-sm"
- className=" "
- onClick={(e) => {
- e.stopPropagation();
- onEdit(employee);
- }}
- >
+                    variant="ghost"
+                    size="icon-sm"
+                    className=" "
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onEdit(employee);
+                    }}
+                  >
                     <Edit className="h-4 w-4" />
                   </Button>
                 </TooltipTrigger>
@@ -292,14 +292,14 @@ function EmployeeTableComponent({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
- variant="ghost"
- size="icon-sm"
- className=" "
- onClick={(e) => {
- e.stopPropagation();
- onDelete(employee);
- }}
- >
+                    variant="ghost"
+                    size="icon-sm"
+                    className=" "
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onDelete(employee);
+                    }}
+                  >
                     <Trash2 className="text-destructive h-4 w-4" />
                   </Button>
                 </TooltipTrigger>

@@ -153,11 +153,11 @@ export default function CalendarPage() {
                 <ChevronLeft className="h-4 w-4" />
               </Button>
               <Button
- variant="outline"
- size="icon-sm"
- className=""
- onClick={() => goToDate(new Date())}
- >
+                variant="outline"
+                size="icon-sm"
+                className=""
+                onClick={() => goToDate(new Date())}
+              >
                 Hoje
               </Button>
               <Button variant="outline" size="icon-sm" className=" " onClick={nextMonth}>

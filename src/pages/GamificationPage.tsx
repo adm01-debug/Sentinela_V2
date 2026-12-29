@@ -125,12 +125,12 @@ export default function GamificationPage() {
           <div className="flex gap-2">
             {(["week", "month", "all"] as const).map((p) => (
               <Button
- key={p}
- variant={period === p ? "default" : "outline"}
- size="icon"
- onClick={() => handlePeriodChange(p)}
- className=""
- >
+                key={p}
+                variant={period === p ? "default" : "outline"}
+                size="icon"
+                onClick={() => handlePeriodChange(p)}
+                className=""
+              >
                 {p === "week" ? "Semana" : p === "month" ? "Mês" : "Geral"}
               </Button>
             ))}
@@ -330,24 +330,24 @@ export default function GamificationPage() {
                   {user?.isAdmin && (
                     <div className="flex w-full justify-end gap-2 sm:w-auto">
                       <Button
- variant="outline"
- size="sm"
- className=" gap-1"
- onClick={() => {
- setAwardTarget({ id: entry.employee_id, name: entry.employee_name });
- setPointsValue("10");
- }}
- >
+                        variant="outline"
+                        size="sm"
+                        className="gap-1"
+                        onClick={() => {
+                          setAwardTarget({ id: entry.employee_id, name: entry.employee_name });
+                          setPointsValue("10");
+                        }}
+                      >
                         <Plus className="h-3.5 w-3.5" /> Pontos
                       </Button>
                       <Button
- variant="outline"
- size="sm"
- className=" gap-1"
- onClick={() =>
- setBadgeTarget({ id: entry.employee_id, name: entry.employee_name })
- }
- >
+                        variant="outline"
+                        size="sm"
+                        className="gap-1"
+                        onClick={() =>
+                          setBadgeTarget({ id: entry.employee_id, name: entry.employee_name })
+                        }
+                      >
                         <Medal className="h-3.5 w-3.5" /> Medalha
                       </Button>
                     </div>

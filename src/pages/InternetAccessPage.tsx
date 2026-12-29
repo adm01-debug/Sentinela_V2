@@ -85,7 +85,7 @@ export default function InternetAccessPage() {
         description="Gerencie regras de acesso a sites e aplicações web"
         showBackButton={false}
         actions={
-          <Button size="sm" onClick={handleOpenCreate} className=" gap-2">
+          <Button size="sm" onClick={handleOpenCreate} className="gap-2">
             <Plus className="h-4 w-4" />
             Nova regra
           </Button>

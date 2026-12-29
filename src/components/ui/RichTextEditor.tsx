@@ -42,14 +42,14 @@ interface ToolbarButtonProps {
 
 const ToolbarButton = ({ icon, onClick, active, disabled, title }: ToolbarButtonProps) => (
   <Button
- type="button"
- variant={active ? "secondary" : "ghost"}
- size="icon-sm"
- className=" "
- onClick={onClick}
- disabled={disabled}
- title={title}
- >
+    type="button"
+    variant={active ? "secondary" : "ghost"}
+    size="icon-sm"
+    className=" "
+    onClick={onClick}
+    disabled={disabled}
+    title={title}
+  >
     {icon}
   </Button>
 );

@@ -165,7 +165,13 @@ export default function DevicesPage() {
         description="Gerencie dispositivos monitorados"
         showBackButton={false}
         actions={
-          <Button size="sm" variant="outline" onClick={handleRefresh} disabled={isRefreshing} className="">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={handleRefresh}
+            disabled={isRefreshing}
+            className=""
+          >
             <RefreshCw className={`mr-2 h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
             Atualizar
           </Button>

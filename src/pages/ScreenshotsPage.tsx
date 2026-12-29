@@ -88,8 +88,8 @@ export default function ScreenshotsPage() {
       />
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-[180px] flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <Input
+            leftIcon={<Search className="h-4 w-4" />}
             placeholder="Buscar por aplicação..."
             className="h-9 pl-9"
             value={search}
@@ -119,15 +119,16 @@ export default function ScreenshotsPage() {
           className="h-9 w-full sm:w-[220px]"
         />
         {(termo || employeeId || date) && (
-          <Button size="icon"
- variant="ghost"
- className=""
- onClick={() => {
- setSearch("");
- setEmployeeId("");
- setDate(undefined);
- }}
- >
+          <Button
+            size="icon"
+            variant="ghost"
+            className=""
+            onClick={() => {
+              setSearch("");
+              setEmployeeId("");
+              setDate(undefined);
+            }}
+          >
             Limpar filtros
           </Button>
         )}

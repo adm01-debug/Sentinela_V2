@@ -3,9 +3,7 @@ import { Search } from "lucide-react";
 import { Input, type InputProps } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-interface SearchInputProps
-  extends Omit<InputProps, "value" | "onChange" | "type">,
-    Pick<React.ComponentProps<typeof Input>, "id" | "autoFocus" | "inputSize"> {
+interface SearchInputProps extends Omit<InputProps, "value" | "onChange" | "type"> {
   value: string;
   onChange: (value: string) => void;
 }

@@ -219,8 +219,8 @@ export default function MessageTemplatesPage() {
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
+                leftIcon={<Search className="h-4 w-4" />}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Buscar por nome, descrição ou texto"
@@ -426,27 +426,27 @@ export default function MessageTemplatesPage() {
               <div className="flex flex-wrap gap-1.5">
                 {TEMPLATE_VARIABLES.map((variable) => (
                   <Button
- key={variable.key}
- type="button"
- variant="outline"
- size="icon-sm"
- title={variable.description}
- className=" font-mono text-xs"
- onClick={() => {
- setForm((current) => {
- const nextBody = `${current.body}${current.body ? " " : ""}${variable.key}`;
- const currentList = current.variablesText
- .split(",")
- .map((item) => item.trim())
- .filter(Boolean);
- const variableName = variable.key.replace(/[{}]/g, "");
- const nextList = currentList.includes(variableName)
- ? currentList
- : [...currentList, variableName];
- return { ...current, body: nextBody, variablesText: nextList.join(", ") };
- });
- }}
- >
+                    key={variable.key}
+                    type="button"
+                    variant="outline"
+                    size="icon-sm"
+                    title={variable.description}
+                    className="font-mono text-xs"
+                    onClick={() => {
+                      setForm((current) => {
+                        const nextBody = `${current.body}${current.body ? " " : ""}${variable.key}`;
+                        const currentList = current.variablesText
+                          .split(",")
+                          .map((item) => item.trim())
+                          .filter(Boolean);
+                        const variableName = variable.key.replace(/[{}]/g, "");
+                        const nextList = currentList.includes(variableName)
+                          ? currentList
+                          : [...currentList, variableName];
+                        return { ...current, body: nextBody, variablesText: nextList.join(", ") };
+                      });
+                    }}
+                  >
                     {variable.key}
                   </Button>
                 ))}

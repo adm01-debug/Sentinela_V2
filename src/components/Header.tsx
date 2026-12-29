@@ -142,44 +142,44 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
     <header className="border-border/60 bg-background/95 z-sticky sticky top-0 flex h-14 items-center gap-2 border-b px-3 backdrop-blur-sm sm:px-4 md:h-12">
       {/* Mobile menu: em todas as telas, sempre na primeira posicao */}
       <Button
- variant="ghost"
- size="icon-sm"
- className=" shrink-0 max-md:min-h-11 max-md:min-w-11 md:hidden"
- onClick={handleMenuClick}
- aria-label={t("header.openNavMenu")}
- >
+        variant="ghost"
+        size="icon-sm"
+        className="shrink-0 max-md:min-h-11 max-md:min-w-11 md:hidden"
+        onClick={handleMenuClick}
+        aria-label={t("header.openNavMenu")}
+      >
         <Menu className="h-4 w-4" />
       </Button>
 
       {/* Mobile back button: so nas telas de detalhe */}
       {temVoltar && (
         <Button
- variant="ghost"
- size="icon-sm"
- className=" shrink-0 max-md:min-h-11 max-md:min-w-11 md:hidden"
- onClick={() => navigate(-1)}
- aria-label={t("common.back")}
- >
+          variant="ghost"
+          size="icon-sm"
+          className="shrink-0 max-md:min-h-11 max-md:min-w-11 md:hidden"
+          onClick={() => navigate(-1)}
+          aria-label={t("common.back")}
+        >
           <ArrowLeft className="h-4 w-4" />
         </Button>
       )}
 
       {/* Desktop sidebar toggle */}
       <Button
- variant="ghost"
- size="icon-sm"
- className="hidden shrink-0 md:inline-flex"
- onClick={toggleSidebarCollapse}
- aria-label={t("header.toggleSidebar")}
- >
+        variant="ghost"
+        size="icon-sm"
+        className="hidden shrink-0 md:inline-flex"
+        onClick={toggleSidebarCollapse}
+        aria-label={t("header.toggleSidebar")}
+      >
         <Menu className="h-4 w-4" />
       </Button>
 
       {/* Search */}
       <div className="max-w-sm flex-1">
         <div className="relative">
-          <Search className="text-muted-foreground absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2" />
           <Input
+            leftIcon={<Search className="h-4 w-4" />}
             type="search"
             placeholder={t("header.searchPlaceholder")}
             className="bg-muted/40 hover:border-border focus:border-primary h-8 w-full cursor-pointer border-transparent pl-7 text-base transition-colors md:text-sm"
@@ -250,11 +250,11 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
- variant="ghost"
- size="icon-sm"
- aria-label={t("header.changeTheme")}
- className=" shrink-0 max-md:min-h-11 max-md:min-w-11"
- >
+              variant="ghost"
+              size="icon-sm"
+              aria-label={t("header.changeTheme")}
+              className="shrink-0 max-md:min-h-11 max-md:min-w-11"
+            >
               <ThemeIcon className="h-3.5 w-3.5" />
             </Button>
           </DropdownMenuTrigger>
@@ -278,15 +278,15 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
         <Popover>
           <PopoverTrigger asChild>
             <Button
- variant="ghost"
- size="icon-sm"
- className="relative shrink-0 max-md:min-h-11 max-md:min-w-11"
- aria-label={
- unreadCount > 0
- ? t("header.notificationsWithCount", { count: unreadCount })
- : t("header.notifications")
- }
- >
+              variant="ghost"
+              size="icon-sm"
+              className="relative shrink-0 max-md:min-h-11 max-md:min-w-11"
+              aria-label={
+                unreadCount > 0
+                  ? t("header.notificationsWithCount", { count: unreadCount })
+                  : t("header.notifications")
+              }
+            >
               <Bell className="h-3.5 w-3.5" />
               {unreadCount > 0 && (
                 <span className="bg-destructive text-destructive-foreground absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-bold">
@@ -300,11 +300,11 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
               <h4 className="text-foreground text-sm font-semibold">Notificações</h4>
               {unreadCount > 0 && (
                 <Button
- variant="ghost"
- size="xs"
- className=" gap-1 px-2 text-xs"
- onClick={handleMarkAllRead}
- >
+                  variant="ghost"
+                  size="xs"
+                  className="gap-1 px-2 text-xs"
+                  onClick={handleMarkAllRead}
+                >
                   <CheckCircle2 className="h-3 w-3" />
                   Marcar lidas
                 </Button>
@@ -356,11 +356,11 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
             </ScrollArea>
             <div className="border-t px-4 py-1.5">
               <Button
- variant="ghost"
- size="icon-sm"
- className=" w-full text-base md:text-xs"
- onClick={() => navigate("/alerts")}
- >
+                variant="ghost"
+                size="icon-sm"
+                className="w-full text-base md:text-xs"
+                onClick={() => navigate("/alerts")}
+              >
                 Ver todas as notificações
               </Button>
             </div>
@@ -372,11 +372,12 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
         {/* User */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button size="icon-sm"
- variant="ghost"
- className="relative rounded-full p-0 max-md:min-h-11 max-md:min-w-11"
- aria-label={t("header.userMenuWithInitials", { initials })}
- >
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              className="relative rounded-full p-0 max-md:min-h-11 max-md:min-w-11"
+              aria-label={t("header.userMenuWithInitials", { initials })}
+            >
               <Avatar className="ring-primary/10 hover:ring-primary/30 h-7 w-7 ring-2 transition-shadow">
                 <AvatarImage src={user?.avatar || ""} alt={displayName} />
                 <AvatarFallback className="from-primary/20 to-accent/20 text-primary bg-gradient-to-br text-xs font-semibold">

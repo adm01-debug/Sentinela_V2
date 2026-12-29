@@ -1,32 +1,27 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Eye, EyeOff, X, AlertCircle, CheckCircle } from "lucide-react";
+import { Eye, EyeOff, X, Search, AlertCircle, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
   "flex w-full rounded-md border bg-background text-foreground ring-offset-background transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive",
   {
     variants: {
-      variant: {
-        default: "border-input",
-        success: "border-success/50 bg-success/5 focus-visible:ring-success",
-        error: "border-destructive/50 bg-destructive/5 focus-visible:ring-destructive",
-        warning: "border-warning/50 bg-warning/5 focus-visible:ring-warning",
-      },
       inputSize: {
         sm: "h-9 px-3 text-base max-md:min-h-11 md:text-sm",
         default: "h-10 px-3 py-2 text-base max-md:min-h-11 md:text-sm",
       },
     },
     defaultVariants: {
-      variant: "default",
       inputSize: "default",
     },
   }
 );
 
 export interface InputProps
-  extends Omit<React.ComponentProps<"input">, "size">, Pick<VariantProps<typeof inputVariants>, "inputSize"> {
+  extends
+    Omit<React.ComponentProps<"input">, "size">,
+    Pick<VariantProps<typeof inputVariants>, "inputSize"> {
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   clearable?: boolean;
@@ -41,13 +36,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     {
       className,
       type,
-      status,
       inputSize,
       leftIcon,
       rightIcon,
       clearable,
       onClear,
       showPasswordToggle,
+      status,
       statusMessage,
       value,
       defaultValue,
@@ -93,13 +88,6 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
     const inputType = type === "password" && showPassword ? "text" : type;
 
-    const getStatusVariant = () => {
-      if (status === "success") return "success";
-      if (status === "error") return "error";
-      if (status === "warning") return "warning";
-      return "default";
-    };
-
     const StatusIcon = () => {
       if (status === "success") return <CheckCircle className="text-success h-4 w-4" />;
       if (status === "error") return <AlertCircle className="text-destructive h-4 w-4" />;
@@ -121,7 +109,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             type={inputType}
             {...props}
             className={cn(
-              inputVariants({ variant: getStatusVariant(), inputSize }),
+              inputVariants({ inputSize }),
               leftIcon && "pl-10",
               hasRightContent && "pr-10",
               className
@@ -141,7 +129,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                   type="button"
                   onClick={handleClear}
                   aria-label="Limpar campo"
-                  className="text-muted-foreground hover:text-foreground inline-flex h-8 w-8 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex h-8 w-8 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -152,7 +140,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
                   aria-pressed={showPassword}
-                  className="text-muted-foreground hover:text-foreground inline-flex h-8 w-8 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex h-8 w-8 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -179,6 +167,5 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
   }
 );
 Input.displayName = "Input";
-
 
 export { Input, inputVariants };

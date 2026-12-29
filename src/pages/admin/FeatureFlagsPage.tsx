@@ -132,8 +132,8 @@ export default function FeatureFlagsPage() {
         <>
           <div className="flex items-center gap-4">
             <div className="relative flex-1 sm:max-w-[320px]">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
+                leftIcon={<Search className="h-4 w-4" />}
                 className="pl-9"
                 placeholder="Buscar por nome ou descrição"
                 value={page.term}
@@ -209,20 +209,20 @@ export default function FeatureFlagsPage() {
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
                         <Button
- variant="ghost"
- size="xs"
- className=" w-8 p-0"
- onClick={() => page.openEdit(flag)}
- >
+                          variant="ghost"
+                          size="xs"
+                          className="w-8 p-0"
+                          onClick={() => page.openEdit(flag)}
+                        >
                           <Pencil className="h-4 w-4" />
                           <span className="sr-only">Editar flag</span>
                         </Button>
                         <Button
- variant="ghost"
- size="xs"
- className=" w-8 p-0"
- onClick={() => page.setRemoving(flag)}
- >
+                          variant="ghost"
+                          size="xs"
+                          className="w-8 p-0"
+                          onClick={() => page.setRemoving(flag)}
+                        >
                           <Trash2 className="h-4 w-4" />
                           <span className="sr-only">Remover flag</span>
                         </Button>

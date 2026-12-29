@@ -66,12 +66,13 @@ export function SsoLoginButton() {
 
   if (!open) {
     return (
-      <Button size="default"
- type="button"
- variant="outline"
- className="border-muted-foreground/20 hover:bg-muted/50 w-full text-base font-medium"
- onClick={() => setOpen(true)}
- >
+      <Button
+        size="default"
+        type="button"
+        variant="outline"
+        className="border-muted-foreground/20 hover:bg-muted/50 w-full text-base font-medium"
+        onClick={() => setOpen(true)}
+      >
         <Building2 className="mr-2 h-5 w-5" />
         Entrar com SSO empresarial
       </Button>
@@ -99,7 +100,13 @@ export function SsoLoginButton() {
             }
           }}
         />
-        <Button size="icon" type="button" onClick={() => void handleSso()} disabled={loading} className="">
+        <Button
+          size="icon"
+          type="button"
+          onClick={() => void handleSso()}
+          disabled={loading}
+          className=""
+        >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (

@@ -158,8 +158,7 @@ export default function TeamsPage() {
         />
 
         <div className="relative max-w-md">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
+          <Input leftIcon={<Search className="h-4 w-4" />}
             placeholder={t("common.search")}
             className="h-10 pl-9"
             value={search}

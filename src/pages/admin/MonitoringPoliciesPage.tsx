@@ -107,8 +107,8 @@ export default function MonitoringPoliciesPage() {
             Cada política e uma entrada de configuração lida pelo agente instalado no aparelho.
           </CardDescription>
           <div className="relative max-w-sm">
-            <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
             <Input
+              leftIcon={<Search className="h-4 w-4" />}
               placeholder="Buscar por nome"
               aria-label="Buscar por nome"
               className="h-9 pl-8"

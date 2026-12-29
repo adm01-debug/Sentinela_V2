@@ -124,12 +124,12 @@ export const AlertsPage = () => {
         actions={
           unacknowledgedCount > 0 && (
             <Button
- variant="outline"
- size="icon"
- onClick={() => setConfirmarTodos(true)}
- disabled={acknowledgeAll.isPending}
- className=" gap-2"
- >
+              variant="outline"
+              size="icon"
+              onClick={() => setConfirmarTodos(true)}
+              disabled={acknowledgeAll.isPending}
+              className="gap-2"
+            >
               {acknowledgeAll.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               Reconhecer Todos ({unacknowledgedCount})
             </Button>
@@ -157,7 +157,7 @@ export const AlertsPage = () => {
         <Collapsible defaultOpen={false}>
           <div className="flex justify-end">
             <CollapsibleTrigger asChild>
-              <Button variant="outline" size="sm" className=" gap-2">
+              <Button variant="outline" size="sm" className="gap-2">
                 <BarChart3 className="h-4 w-4" />
                 Graficos
               </Button>

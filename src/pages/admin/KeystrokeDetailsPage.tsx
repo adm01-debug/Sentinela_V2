@@ -153,8 +153,8 @@ export default function KeystrokeDetailsPage() {
             <div className="min-w-[200px] flex-1 space-y-2">
               <Label htmlFor="keystroke-key">Buscar tecla</Label>
               <div className="relative">
-                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <Input
+                  leftIcon={<Search className="h-4 w-4" />}
                   id="keystroke-key"
                   className="pl-9"
                   placeholder="Ex.: Enter, Ctrl, a"
