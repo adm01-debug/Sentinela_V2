@@ -52,7 +52,7 @@ function DevicesSkeleton() {
       </CardHeader>
       <CardContent className="space-y-3">
         {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="flex items-center justify-between p-4 border rounded-lg gap-4">
+          <div key={i} className="flex items-center justify-between p-4 border rounded-md gap-4">
             <div className="flex items-center gap-4 flex-1">
               <Skeleton className="h-9 w-9 rounded-lg" />
               <div className="flex-1 space-y-2">

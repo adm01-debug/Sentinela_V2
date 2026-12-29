@@ -157,7 +157,7 @@ export function ViolationDisputeDialog({
                     </div>
                     <p className="text-foreground whitespace-pre-wrap">{d.reason}</p>
                     {d.resolution_notes && (
-                      <div className="mt-2 rounded bg-muted/50 p-2 text-xs">
+                      <div className="mt-2 rounded-sm bg-muted/50 p-2 text-xs">
                         <strong>Decisão:</strong> {d.resolution_notes}
                       </div>
                     )}

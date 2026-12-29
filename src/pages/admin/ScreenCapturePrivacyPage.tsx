@@ -123,7 +123,7 @@ export default function ScreenCapturePrivacyPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
+          <div className="flex items-center justify-between gap-4 rounded-md border p-4">
             <div className="space-y-1">
               <Label htmlFor="blur-sensitive" className="text-base">
                 Modo privacy-first (blur_sensitive)

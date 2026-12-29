@@ -84,7 +84,7 @@ export default function EmployeeDetailPage() {
 
       <EmployeeHeader employee={employee} onDeleteData={() => setDeleteDataOpen(true)} />
 
-      <div className="bg-card flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border p-4">
+      <div className="bg-card flex flex-wrap items-center gap-x-6 gap-y-2 rounded-md border p-4">
         <div className="flex items-center gap-2">
           {escalaAtribuicao ? (
             <CheckCircle className="text-success-text h-4 w-4" />
@@ -143,7 +143,7 @@ export default function EmployeeDetailPage() {
           <ForensicTimelineTab employeeId={id!} employeeName={displayName} />
         </TabsContent>
         <TabsContent value="journey" className="mt-6 space-y-4">
-          <div className="bg-card flex flex-wrap items-end gap-3 rounded-lg border p-4">
+          <div className="bg-card flex flex-wrap items-end gap-3 rounded-md border p-4">
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
@@ -199,26 +199,31 @@ export default function EmployeeDetailPage() {
             </div>
           </div>
           {journeySummary && journeySummary.totalSeconds > 0 && (
+<<<<<<< HEAD
             <div className="grid gap-4 md:grid-cols-4">
               <div className="bg-card rounded-lg border p-4">
+=======
+            <div className="grid gap-3 md:grid-cols-4">
+              <div className="bg-card rounded-md border p-4">
+>>>>>>> origin/main
                 <div className="text-muted-foreground text-xs">Pontuação de produtividade</div>
                 <div className="text-success text-2xl font-bold">
                   {journeySummary.productivityScore}%
                 </div>
               </div>
-              <div className="bg-card rounded-lg border p-4">
+              <div className="bg-card rounded-md border p-4">
                 <div className="text-muted-foreground text-xs">Produtivo</div>
                 <div className="text-2xl font-bold">
                   {Math.round(journeySummary.productiveSeconds / 60)} min
                 </div>
               </div>
-              <div className="bg-card rounded-lg border p-4">
+              <div className="bg-card rounded-md border p-4">
                 <div className="text-muted-foreground text-xs">Neutro</div>
                 <div className="text-2xl font-bold">
                   {Math.round(journeySummary.neutralSeconds / 60)} min
                 </div>
               </div>
-              <div className="bg-card rounded-lg border p-4">
+              <div className="bg-card rounded-md border p-4">
                 <div className="text-muted-foreground text-xs">Improdutivo</div>
                 <div className="text-destructive text-2xl font-bold">
                   {Math.round(journeySummary.unproductiveSeconds / 60)} min
@@ -238,7 +243,7 @@ export default function EmployeeDetailPage() {
             onViolationClick={(id) => setViolationId(id)}
           />
           {journeyClicks.length > 0 && (
-            <div className="bg-card rounded-lg border p-4">
+            <div className="bg-card rounded-md border p-4">
               <div className="mb-2 flex items-center justify-between text-sm font-semibold">
                 <span>Cliques registrados no dia</span>
                 <span className="text-muted-foreground font-normal">
@@ -275,7 +280,7 @@ export default function EmployeeDetailPage() {
             onOpenChange={(open) => !open && setViolationId(null)}
           />
           {journeySummary && journeySummary.topApps.length > 0 && (
-            <div className="bg-card rounded-lg border p-4">
+            <div className="bg-card rounded-md border p-4">
               <div className="mb-2 text-sm font-semibold">Top aplicações do dia</div>
               <ul className="space-y-1 text-sm">
                 {journeySummary.topApps.map((a) => (

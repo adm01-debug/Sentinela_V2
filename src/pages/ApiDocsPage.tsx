@@ -93,9 +93,9 @@ export default function ApiDocsPage() {
           publicada
         </p>
         <p className="text-muted-foreground mt-1">
-          Nenhum endpoint <code className="bg-muted rounded px-1.5 py-0.5 text-xs">/api/v1/*</code>{" "}
-          está no ar e{" "}
-          <code className="bg-muted rounded px-1.5 py-0.5 text-xs">api.sentinela.app</code> ainda
+          Nenhum endpoint{" "}
+          <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">/api/v1/*</code> está no ar e{" "}
+          <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">api.sentinela.app</code> ainda
           não aponta para o Sentinela. O conteúdo abaixo é o contrato previsto para a v1; o que já
           funciona hoje está em <strong>Integração disponível hoje</strong>.
         </p>
@@ -110,7 +110,7 @@ export default function ApiDocsPage() {
         <CardContent className="space-y-3">
           <p className="text-muted-foreground text-sm">
             Todas as requisições devem incluir o header{" "}
-            <code className="bg-muted rounded px-1.5 py-0.5 text-xs">
+            <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">
               Authorization: Bearer &lt;API_KEY&gt;
             </code>
             . Gere sua chave em Configurações → API Keys.
@@ -164,12 +164,12 @@ export default function ApiDocsPage() {
           <p>• 100 requisições por minuto por API Key.</p>
           <p>
             • Header{" "}
-            <code className="bg-muted rounded px-1.5 py-0.5 text-xs">X-RateLimit-Remaining</code>{" "}
+            <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">X-RateLimit-Remaining</code>{" "}
             indica requisições restantes.
           </p>
           <p>
-            • Status <code className="bg-muted rounded px-1.5 py-0.5 text-xs">429</code> com{" "}
-            <code className="bg-muted rounded px-1.5 py-0.5 text-xs">Retry-After</code> quando
+            • Status <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">429</code> com{" "}
+            <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">Retry-After</code> quando
             excedido.
           </p>
         </CardContent>
@@ -185,15 +185,15 @@ export default function ApiDocsPage() {
           <div>
             <p className="text-foreground font-medium">Supabase REST (PostgREST)</p>
             <p>
-              <code className="bg-muted rounded px-1.5 py-0.5 text-xs">
+              <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">
                 https://&lt;projeto&gt;.supabase.co/rest/v1/&lt;tabela&gt;
               </code>{" "}
               com{" "}
-              <code className="bg-muted rounded px-1.5 py-0.5 text-xs">
+              <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">
                 apikey: &lt;publishable_key&gt;
               </code>{" "}
               e{" "}
-              <code className="bg-muted rounded px-1.5 py-0.5 text-xs">
+              <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">
                 Authorization: Bearer &lt;jwt do usuário&gt;
               </code>
               . O acesso é filtrado por RLS: cada empresa só lê as próprias linhas.
@@ -202,12 +202,12 @@ export default function ApiDocsPage() {
           <div>
             <p className="text-foreground font-medium">Edge functions</p>
             <p>
-              <code className="bg-muted rounded px-1.5 py-0.5 text-xs">
+              <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">
                 https://&lt;projeto&gt;.supabase.co/functions/v1/&lt;nome&gt;
               </code>{" "}
               (por exemplo{" "}
-              <code className="bg-muted rounded px-1.5 py-0.5 text-xs">generate-report</code> e{" "}
-              <code className="bg-muted rounded px-1.5 py-0.5 text-xs">health-check</code>),
+              <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">generate-report</code> e{" "}
+              <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">health-check</code>),
               autenticadas com a chave publicável.
             </p>
           </div>
@@ -215,7 +215,7 @@ export default function ApiDocsPage() {
             <p className="text-foreground font-medium">Webhooks de saída</p>
             <p>
               O Sentinela envia eventos por{" "}
-              <code className="bg-muted rounded px-1.5 py-0.5 text-xs">send-webhook</code> para o
+              <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">send-webhook</code> para o
               endpoint cadastrado, sem precisar de polling.
             </p>
           </div>

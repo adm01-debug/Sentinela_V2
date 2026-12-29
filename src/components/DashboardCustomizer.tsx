@@ -86,7 +86,7 @@ export function DashboardCustomizer() {
             <div
               key={widget.id}
               className={cn(
-                'flex items-center gap-4 p-3 rounded-lg border transition-colors',
+                'flex items-center gap-4 p-3 rounded-md border transition-colors',
                 widget.visible ? 'bg-background' : 'bg-muted/50 opacity-60'
               )}
             >
