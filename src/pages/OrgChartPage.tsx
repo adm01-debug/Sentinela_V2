@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Tree, TreeNode } from "react-organizational-chart";
-import { Building2, Users, User, ZoomIn, ZoomOut, Search, Loader2 } from "lucide-react";
+import { Building2, Users, User, ZoomIn, ZoomOut, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 interface Node {
   id: string;
   name: string;
@@ -250,16 +251,12 @@ export default function OrgChartPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="relative">
-            <Search className="text-muted-foreground absolute top-1/2 left-2 h-4 w-4 -translate-y-1/2" />
-            <Input
-              aria-label="Buscar no organograma"
-              className="w-64 pl-8"
-              placeholder="Buscar..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
+          <SearchInput
+            value={search}
+            onChange={(v) => setSearch(v)}
+            aria-label="Buscar no organograma"
+            placeholder="Buscar..."
+          />
           <Button
             size="icon"
             variant="outline"

@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, History, Search, ShieldCheck } from "lucide-react";
+import { AlertTriangle, History, ShieldCheck } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+
 import { Skeleton } from "@/components/ui/skeleton";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   Dialog,
   DialogContent,
@@ -78,15 +79,12 @@ export function AuditTrailPanel() {
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <div className="relative min-w-[200px] flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
-            className="pl-9"
-            placeholder="Buscar por registro, usuário ou campo..."
-            value={filters.term}
-            onChange={(event) => setFilters({ ...filters, term: event.target.value })}
-          />
-        </div>
+        <SearchInput
+          className="min-w-[200px] flex-1"
+          value={filters.term}
+          onChange={(v) => setFilters({ ...filters, term: v })}
+          placeholder="Buscar por registro, usuário ou campo..."
+        />
         <Select
           value={filters.action}
           onValueChange={(action) => setFilters({ ...filters, action })}

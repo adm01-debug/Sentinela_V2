@@ -1,22 +1,55 @@
 import { memo, useEffect, useMemo, useState } from "react";
+import { Ban, Plus, Unlock, Trash2, Clock, Shield, RefreshCw } from "lucide-react";
+import { format, addHours, addDays } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Ban, Plus, Unlock, Trash2, Clock, Shield, RefreshCw, Search } from "lucide-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { useBlockedIPs, BlockIPInput } from "@/hooks/useBlockedIPs";
-import { format, addHours, addDays } from "date-fns";
-import { ptBR } from "date-fns/locale";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 // IPv4 (com opção de CIDR /0-32) e IPv6 (simplificado, aceita formas comuns e CIDR /0-128)
-const IPV4_REGEX = /^(25[0-5]|2[0-4]\d|[01]?\d\d?)(\.(25[0-5]|2[0-4]\d|[01]?\d\d?)){3}(\/([0-9]|[12]\d|3[0-2]))?$/;
-const IPV6_REGEX = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|::([0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{0,4}|([0-9a-fA-F]{1,4}:){1,6}(:[0-9a-fA-F]{1,4}){1,1}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5})(\/(1[01][0-9]|12[0-8]|[0-9]{1,2}))?$/;
+const IPV4_REGEX =
+  /^(25[0-5]|2[0-4]\d|[01]?\d\d?)(\.(25[0-5]|2[0-4]\d|[01]?\d\d?)){3}(\/([0-9]|[12]\d|3[0-2]))?$/;
+const IPV6_REGEX =
+  /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|::([0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{0,4}|([0-9a-fA-F]{1,4}:){1,6}(:[0-9a-fA-F]{1,4}){1,1}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5})(\/(1[01][0-9]|12[0-8]|[0-9]{1,2}))?$/;
 
 const isValidIP = (v: string) => {
   const t = v.trim();
@@ -40,36 +73,36 @@ const BlockIPDialog = ({
   onOpenChange,
   onBlock,
   isBlocking,
-  prefillIP = '',
-  prefillEndpoint = '',
+  prefillIP = "",
+  prefillEndpoint = "",
   prefillCount,
   existingIPs,
 }: BlockIPDialogProps) => {
   const [ipAddress, setIpAddress] = useState(prefillIP);
-  const [reason, setReason] = useState('');
-  const [expiration, setExpiration] = useState<string>('permanent');
+  const [reason, setReason] = useState("");
+  const [expiration, setExpiration] = useState<string>("permanent");
   const [touched, setTouched] = useState(false);
 
   // Sincroniza prefill sempre que dialog abre
   useEffect(() => {
     if (open) {
       setIpAddress(prefillIP);
-      setReason('');
-      setExpiration('permanent');
+      setReason("");
+      setExpiration("permanent");
       setTouched(false);
     }
   }, [open, prefillIP]);
 
   const trimmed = ipAddress.trim();
-  const isDuplicate = trimmed !== '' && existingIPs.includes(trimmed);
+  const isDuplicate = trimmed !== "" && existingIPs.includes(trimmed);
   const isValid = isValidIP(trimmed);
   const errorMsg = !trimmed
     ? null
     : !isValid
-    ? 'Endereço IP inválido. Use IPv4 ou IPv6 (CIDR opcional).'
-    : isDuplicate
-    ? 'Este IP já está bloqueado ativamente.'
-    : null;
+      ? "Endereço IP inválido. Use IPv4 ou IPv6 (CIDR opcional)."
+      : isDuplicate
+        ? "Este IP já está bloqueado ativamente."
+        : null;
 
   const canSubmit = isValid && !isDuplicate && !isBlocking;
 
@@ -80,11 +113,20 @@ const BlockIPDialog = ({
     let expiresAt: string | null = null;
     const now = new Date();
     switch (expiration) {
-      case '1h': expiresAt = addHours(now, 1).toISOString(); break;
-      case '24h': expiresAt = addHours(now, 24).toISOString(); break;
-      case '7d': expiresAt = addDays(now, 7).toISOString(); break;
-      case '30d': expiresAt = addDays(now, 30).toISOString(); break;
-      default: expiresAt = null;
+      case "1h":
+        expiresAt = addHours(now, 1).toISOString();
+        break;
+      case "24h":
+        expiresAt = addHours(now, 24).toISOString();
+        break;
+      case "7d":
+        expiresAt = addDays(now, 7).toISOString();
+        break;
+      case "30d":
+        expiresAt = addDays(now, 30).toISOString();
+        break;
+      default:
+        expiresAt = null;
     }
 
     onBlock({
@@ -105,7 +147,7 @@ const BlockIPDialog = ({
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Ban className="h-5 w-5 text-destructive" aria-hidden="true" />
+            <Ban className="text-destructive h-5 w-5" aria-hidden="true" />
             Bloquear IP
           </DialogTitle>
           <DialogDescription>
@@ -127,7 +169,7 @@ const BlockIPDialog = ({
               autoComplete="off"
             />
             {showError && (
-              <p id="block-ip-error" role="alert" className="text-sm text-destructive">
+              <p id="block-ip-error" role="alert" className="text-destructive text-sm">
                 {errorMsg}
               </p>
             )}
@@ -166,12 +208,8 @@ const BlockIPDialog = ({
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancelar
           </Button>
-          <Button
-            onClick={handleSubmit}
-            disabled={!canSubmit}
-            variant="destructive"
-          >
-            {isBlocking ? 'Bloqueando...' : 'Bloquear IP'}
+          <Button onClick={handleSubmit} disabled={!canSubmit} variant="destructive">
+            {isBlocking ? "Bloqueando..." : "Bloquear IP"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -180,24 +218,14 @@ const BlockIPDialog = ({
 };
 
 export const BlockedIPsPanel = memo(() => {
-  const {
-    activeBlocks,
-    inactiveBlocks,
-    isLoading,
-    blockIP,
-    unblockIP,
-    deleteBlock,
-    isBlocking,
-  } = useBlockedIPs();
+  const { activeBlocks, inactiveBlocks, isLoading, blockIP, unblockIP, deleteBlock, isBlocking } =
+    useBlockedIPs();
 
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [showAllHistory, setShowAllHistory] = useState(false);
 
-  const activeIPs = useMemo(
-    () => activeBlocks.map((b) => b.ip_address),
-    [activeBlocks]
-  );
+  const activeIPs = useMemo(() => activeBlocks.map((b) => b.ip_address), [activeBlocks]);
 
   const q = search.trim().toLowerCase();
   const filteredActive = useMemo(() => {
@@ -205,17 +233,15 @@ export const BlockedIPsPanel = memo(() => {
     return activeBlocks.filter(
       (b) =>
         b.ip_address.toLowerCase().includes(q) ||
-        (b.reason ?? '').toLowerCase().includes(q) ||
-        (b.endpoint ?? '').toLowerCase().includes(q)
+        (b.reason ?? "").toLowerCase().includes(q) ||
+        (b.endpoint ?? "").toLowerCase().includes(q)
     );
   }, [activeBlocks, q]);
 
   const filteredInactive = useMemo(() => {
     if (!q) return inactiveBlocks;
     return inactiveBlocks.filter(
-      (b) =>
-        b.ip_address.toLowerCase().includes(q) ||
-        (b.reason ?? '').toLowerCase().includes(q)
+      (b) => b.ip_address.toLowerCase().includes(q) || (b.reason ?? "").toLowerCase().includes(q)
     );
   }, [inactiveBlocks, q]);
 
@@ -236,8 +262,11 @@ export const BlockedIPsPanel = memo(() => {
   if (isLoading) {
     return (
       <Card>
-        <CardContent className="flex items-center justify-center h-64">
-          <RefreshCw className="h-6 w-6 animate-spin text-muted-foreground" aria-label="Carregando" />
+        <CardContent className="flex h-64 items-center justify-center">
+          <RefreshCw
+            className="text-muted-foreground h-6 w-6 animate-spin"
+            aria-label="Carregando"
+          />
         </CardContent>
       </Card>
     );
@@ -248,28 +277,24 @@ export const BlockedIPsPanel = memo(() => {
       <CardHeader>
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
-            <Shield className="h-5 w-5 text-destructive" aria-hidden="true" />
+            <Shield className="text-destructive h-5 w-5" aria-hidden="true" />
             <div>
               <CardTitle>IPs Bloqueados</CardTitle>
               <CardDescription>
-                Gerencie IPs bloqueados manualmente. {activeBlocks.length} IP(s) atualmente bloqueado(s).
+                Gerencie IPs bloqueados manualmente. {activeBlocks.length} IP(s) atualmente
+                bloqueado(s).
               </CardDescription>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-              <Input
-                type="search"
-                placeholder="Buscar IP, motivo ou endpoint..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="pl-8 md:w-64"
-                aria-label="Buscar IPs bloqueados"
-              />
-            </div>
+            <SearchInput
+              value={search}
+              onChange={(v) => setSearch(v)}
+              aria-label="Buscar IPs bloqueados"
+              placeholder="Buscar IP, motivo ou endpoint..."
+            />
             <Button onClick={() => setDialogOpen(true)}>
-              <Plus className="h-4 w-4 mr-2" aria-hidden="true" />
+              <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
               Bloquear IP
             </Button>
           </div>
@@ -279,9 +304,10 @@ export const BlockedIPsPanel = memo(() => {
       <CardContent className="space-y-6">
         {/* Active Blocks */}
         <div>
-          <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
-            <Ban className="h-4 w-4 text-destructive" aria-hidden="true" />
-            Bloqueios Ativos ({filteredActive.length}{q && ` de ${activeBlocks.length}`})
+          <h3 className="mb-3 flex items-center gap-2 text-sm font-medium">
+            <Ban className="text-destructive h-4 w-4" aria-hidden="true" />
+            Bloqueios Ativos ({filteredActive.length}
+            {q && ` de ${activeBlocks.length}`})
           </h3>
 
           <Table>
@@ -299,9 +325,7 @@ export const BlockedIPsPanel = memo(() => {
               {filteredActive.length > 0 ? (
                 filteredActive.map((block) => (
                   <TableRow key={block.id}>
-                    <TableCell className="font-mono font-medium">
-                      {block.ip_address}
-                    </TableCell>
+                    <TableCell className="font-mono font-medium">{block.ip_address}</TableCell>
                     <TableCell className="max-w-[200px] truncate" title={block.reason ?? undefined}>
                       {block.reason || <span className="text-muted-foreground">-</span>}
                     </TableCell>
@@ -324,7 +348,7 @@ export const BlockedIPsPanel = memo(() => {
                             size="sm"
                             aria-label={`Desbloquear IP ${block.ip_address}`}
                           >
-                            <Unlock className="h-4 w-4 mr-1" aria-hidden="true" />
+                            <Unlock className="mr-1 h-4 w-4" aria-hidden="true" />
                             Desbloquear
                           </Button>
                         </AlertDialogTrigger>
@@ -332,7 +356,8 @@ export const BlockedIPsPanel = memo(() => {
                           <AlertDialogHeader>
                             <AlertDialogTitle>Desbloquear IP?</AlertDialogTitle>
                             <AlertDialogDescription>
-                              O IP <span className="font-mono font-medium">{block.ip_address}</span> poderá fazer requisições novamente.
+                              O IP <span className="font-mono font-medium">{block.ip_address}</span>{" "}
+                              poderá fazer requisições novamente.
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
@@ -348,8 +373,10 @@ export const BlockedIPsPanel = memo(() => {
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
-                    {q ? 'Nenhum bloqueio ativo corresponde à busca' : 'Nenhum IP bloqueado atualmente'}
+                  <TableCell colSpan={6} className="text-muted-foreground py-8 text-center">
+                    {q
+                      ? "Nenhum bloqueio ativo corresponde à busca"
+                      : "Nenhum IP bloqueado atualmente"}
                   </TableCell>
                 </TableRow>
               )}
@@ -360,9 +387,10 @@ export const BlockedIPsPanel = memo(() => {
         {/* Inactive Blocks / History */}
         {inactiveBlocks.length > 0 && (
           <div>
-            <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
-              <Clock className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-              Histórico de Bloqueios ({filteredInactive.length}{q && ` de ${inactiveBlocks.length}`})
+            <h3 className="mb-3 flex items-center gap-2 text-sm font-medium">
+              <Clock className="text-muted-foreground h-4 w-4" aria-hidden="true" />
+              Histórico de Bloqueios ({filteredInactive.length}
+              {q && ` de ${inactiveBlocks.length}`})
             </h3>
 
             <Table>
@@ -378,11 +406,12 @@ export const BlockedIPsPanel = memo(() => {
                 {filteredInactive.length > 0 ? (
                   filteredInactive.slice(0, historyLimit).map((block) => (
                     <TableRow key={block.id} className="opacity-70">
-                      <TableCell className="font-mono">
-                        {block.ip_address}
-                      </TableCell>
-                      <TableCell className="max-w-[200px] truncate" title={block.reason ?? undefined}>
-                        {block.reason || '-'}
+                      <TableCell className="font-mono">{block.ip_address}</TableCell>
+                      <TableCell
+                        className="max-w-[200px] truncate"
+                        title={block.reason ?? undefined}
+                      >
+                        {block.reason || "-"}
                       </TableCell>
                       <TableCell className="text-sm">
                         {format(new Date(block.blocked_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}
@@ -402,8 +431,9 @@ export const BlockedIPsPanel = memo(() => {
                             <AlertDialogHeader>
                               <AlertDialogTitle>Remover registro?</AlertDialogTitle>
                               <AlertDialogDescription>
-                                Esta ação removerá permanentemente o histórico de bloqueio do IP{' '}
-                                <span className="font-mono font-medium">{block.ip_address}</span>. Não pode ser desfeita.
+                                Esta ação removerá permanentemente o histórico de bloqueio do IP{" "}
+                                <span className="font-mono font-medium">{block.ip_address}</span>.
+                                Não pode ser desfeita.
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
@@ -422,7 +452,7 @@ export const BlockedIPsPanel = memo(() => {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={4} className="text-center text-muted-foreground py-8">
+                    <TableCell colSpan={4} className="text-muted-foreground py-8 text-center">
                       Nenhum registro histórico corresponde à busca
                     </TableCell>
                   </TableRow>
@@ -432,12 +462,8 @@ export const BlockedIPsPanel = memo(() => {
 
             {filteredInactive.length > 10 && (
               <div className="mt-3 flex justify-center">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowAllHistory((v) => !v)}
-                >
-                  {showAllHistory ? 'Mostrar menos' : `Mostrar todos (${filteredInactive.length})`}
+                <Button variant="ghost" size="sm" onClick={() => setShowAllHistory((v) => !v)}>
+                  {showAllHistory ? "Mostrar menos" : `Mostrar todos (${filteredInactive.length})`}
                 </Button>
               </div>
             )}
