@@ -185,6 +185,7 @@ export default function EdrConsolesPage() {
         title="Integração EDR/XDR"
         description="Detecção de endpoint do CrowdStrike, SentinelOne e Defender correlacionada com as violações de política do Sentinela."
         actions={<Button onClick={abrirNovo}>Novo console</Button>}
+        showBackButton={false}
       />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">

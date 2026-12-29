@@ -79,6 +79,7 @@ export default function KeystrokeDetailsPage() {
             Atualizar
           </Button>
         }
+        showBackButton={false}
       />
 
       <Card>

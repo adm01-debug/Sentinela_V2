@@ -156,6 +156,7 @@ export default function SIEMPage() {
         description="Envio dos eventos de segurança para Splunk, Sentinel, syslog CEF ou webhook, com fila e histórico de entrega."
         actions={
           <div className="flex gap-2">
+            showBackButton={false}
             <Button variant="outline" onClick={() => refetchAll()} disabled={isLoading}>
               <RefreshCw className={isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"} />
               Atualizar

@@ -90,6 +90,7 @@ export default function DlpFingerprintsPage() {
         description="Registre documentos sigilosos por hash SHA-256 dos chunks para detectar vazamento por comparação de conteúdo (Exact Data Match)."
         actions={
           <div className="flex gap-2">
+            showBackButton={false}
             <Button variant="outline" onClick={page.refetch} disabled={page.isLoading}>
               <RefreshCw
                 className={page.isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"}
