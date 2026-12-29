@@ -109,25 +109,25 @@ export function PresentationMode({ slides, intervalMs = 8000 }: PresentationMode
             variant="ghost"
             size="icon"
             onClick={prev}
-            className="h-11 w-11"
+            className=""
             aria-label="Slide anterior"
           >
             <ChevronLeft className="h-5 w-5" />
           </Button>
           <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setPlaying((p) => !p)}
-            className="h-11 w-11"
-            aria-label={playing ? 'Pausar' : 'Reproduzir'}
-          >
+ variant="ghost"
+ size="icon"
+ onClick={() => setPlaying((p) => !p)}
+ className=" "
+ aria-label={playing ? 'Pausar' : 'Reproduzir'}
+ >
             {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
           </Button>
           <Button
             variant="ghost"
             size="icon"
             onClick={next}
-            className="h-11 w-11"
+            className=""
             aria-label="Próximo slide"
           >
             <ChevronRight className="h-5 w-5" />
@@ -136,7 +136,7 @@ export function PresentationMode({ slides, intervalMs = 8000 }: PresentationMode
             variant="outline"
             size="icon"
             onClick={close}
-            className="h-11 w-11"
+            className=""
             aria-label="Sair da apresentação (ESC)"
           >
             <X className="h-5 w-5" />

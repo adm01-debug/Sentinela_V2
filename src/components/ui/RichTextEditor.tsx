@@ -44,8 +44,8 @@ const ToolbarButton = ({ icon, onClick, active, disabled, title }: ToolbarButton
   <Button
     type="button"
     variant={active ? "secondary" : "ghost"}
-    size="icon"
-    className="h-8 w-8"
+    size="icon-sm"
+    className=""
     onClick={onClick}
     disabled={disabled}
     title={title}

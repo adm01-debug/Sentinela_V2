@@ -49,12 +49,12 @@ export function Lightbox({ images, initialIndex = 0, open, onOpenChange }: Light
         </div>
 
         {hasPrev && (
-          <Button variant="ghost" size="icon" onClick={prev} className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/20 h-12 w-12">
+          <Button variant="ghost" size="icon" onClick={prev} className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/20">
             <ChevronLeft className="h-8 w-8" />
           </Button>
         )}
         {hasNext && (
-          <Button variant="ghost" size="icon" onClick={next} className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/20 h-12 w-12">
+          <Button variant="ghost" size="icon" onClick={next} className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/20">
             <ChevronRight className="h-8 w-8" />
           </Button>
         )}

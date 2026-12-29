@@ -127,9 +127,9 @@ export default function GamificationPage() {
               <Button
                 key={p}
                 variant={period === p ? "default" : "outline"}
-                size="sm"
+                size="icon"
                 onClick={() => handlePeriodChange(p)}
-                className="h-9"
+                className=""
               >
                 {p === "week" ? "Semana" : p === "month" ? "Mês" : "Geral"}
               </Button>
@@ -329,7 +329,7 @@ export default function GamificationPage() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-9 gap-1"
+                        className="gap-1"
                         onClick={() => {
                           setAwardTarget({ id: entry.employee_id, name: entry.employee_name });
                           setPointsValue("10");
@@ -340,7 +340,7 @@ export default function GamificationPage() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-9 gap-1"
+                        className="gap-1"
                         onClick={() =>
                           setBadgeTarget({ id: entry.employee_id, name: entry.employee_name })
                         }

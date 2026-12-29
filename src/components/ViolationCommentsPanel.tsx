@@ -164,8 +164,8 @@ function ViolationCommentsPanelBase({
                     <DropdownMenuTrigger asChild>
                       <Button
                         variant="ghost"
-                        size="icon"
-                        className="h-6 w-6"
+                        size="icon-sm"
+                        className=""
                         aria-label="Ações do comentário"
                         title="Ações do comentário"
                       >
