@@ -591,7 +591,9 @@ export default function MitreMappingPage() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remover classificação?</AlertDialogTitle>
+            <AlertDialogTitle>
+              Remover a classificação {page.removing?.technique_id} deste incidente?
+            </AlertDialogTitle>
             <AlertDialogDescription>
               A técnica deixa de contar para este incidente e a cobertura por tática é recalculada.
               O incidente em si não é alterado.
@@ -599,10 +601,7 @@ export default function MitreMappingPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={page.handleRemove}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
+            <AlertDialogAction variant="destructive" onClick={page.handleRemove}>
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from 'react';
-import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
+import { useCallback, useMemo, useState } from "react";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import {
   AlertTriangle,
   Loader2,
@@ -8,11 +8,11 @@ import {
   ShieldOff,
   Smartphone,
   Trash2,
-} from 'lucide-react';
-import { toast } from 'sonner';
+} from "lucide-react";
+import { toast } from "sonner";
 
-import { MFAEnroll } from '@/components/MFAEnroll';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import { MFAEnroll } from "@/components/MFAEnroll";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -23,23 +23,23 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { useMFA } from '@/hooks/useMFA';
+} from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { useMFA } from "@/hooks/useMFA";
 
-const DEFAULT_FACTOR_LABEL = 'Aplicativo autenticador';
+const DEFAULT_FACTOR_LABEL = "Aplicativo autenticador";
 
 function formatEnrollmentDate(value: string | null | undefined): string {
-  if (!value) return '—';
+  if (!value) return "—";
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
-  return date.toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
+  if (Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
   });
 }
 
@@ -52,8 +52,8 @@ export function MFASettings() {
   const { verifiedFactors, unverifiedFactors } = useMemo(() => {
     const list = Array.isArray(factors) ? factors : [];
     return {
-      verifiedFactors: list.filter((f) => f.status === 'verified'),
-      unverifiedFactors: list.filter((f) => f.status !== 'verified'),
+      verifiedFactors: list.filter((f) => f.status === "verified"),
+      unverifiedFactors: list.filter((f) => f.status !== "verified"),
     };
   }, [factors]);
 
@@ -74,7 +74,7 @@ export function MFASettings() {
       toast.success(`${label} removido com sucesso`);
       return true;
     },
-    [unenroll],
+    [unenroll]
   );
 
   const handleClearUnverified = useCallback(async () => {
@@ -83,7 +83,7 @@ export function MFASettings() {
     try {
       // Serial para não estourar rate limit da API de auth
       for (const factor of unverifiedFactors) {
-        await handleUnenroll(factor.id, factor.friendly_name || 'Fator pendente');
+        await handleUnenroll(factor.id, factor.friendly_name || "Fator pendente");
       }
     } finally {
       setBulkCleaning(false);
@@ -99,7 +99,7 @@ export function MFASettings() {
           aria-live="polite"
           aria-label="Carregando configurações de 2FA"
         >
-          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" aria-hidden="true" />
+          <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" aria-hidden="true" />
           <span className="sr-only">Carregando…</span>
         </CardContent>
       </Card>
@@ -112,27 +112,25 @@ export function MFASettings() {
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div
-              className={`p-2 rounded-lg ${isEnrolled ? 'bg-success/20' : 'bg-muted'}`}
+              className={`rounded-lg p-2 ${isEnrolled ? "bg-success/20" : "bg-muted"}`}
               aria-hidden="true"
             >
               {isEnrolled ? (
-                <ShieldCheck className="h-5 w-5 text-success" />
+                <ShieldCheck className="text-success h-5 w-5" />
               ) : (
-                <ShieldOff className="h-5 w-5 text-muted-foreground" />
+                <ShieldOff className="text-muted-foreground h-5 w-5" />
               )}
             </div>
             <div>
               <CardTitle className="text-lg">Autenticação de dois fatores (2FA)</CardTitle>
-              <CardDescription>
-                Adicione uma camada extra de segurança à sua conta
-              </CardDescription>
+              <CardDescription>Adicione uma camada extra de segurança à sua conta</CardDescription>
             </div>
           </div>
           <Badge
-            variant={isEnrolled ? 'default' : 'secondary'}
-            className={isEnrolled ? 'bg-success text-success-foreground' : ''}
+            variant={isEnrolled ? "default" : "secondary"}
+            className={isEnrolled ? "bg-success text-success-foreground" : ""}
           >
-            {isEnrolled ? 'Ativo' : 'Inativo'}
+            {isEnrolled ? "Ativo" : "Inativo"}
           </Badge>
         </div>
       </CardHeader>
@@ -141,7 +139,7 @@ export function MFASettings() {
         {isEnrolled ? (
           <>
             <Alert className="bg-success/10 border-success/20">
-              <ShieldCheck className="h-4 w-4 text-success" aria-hidden="true" />
+              <ShieldCheck className="text-success h-4 w-4" aria-hidden="true" />
               <AlertDescription className="text-success">
                 Sua conta está protegida com autenticação de dois fatores.
               </AlertDescription>
@@ -154,16 +152,16 @@ export function MFASettings() {
                 return (
                   <li
                     key={factor.id}
-                    className="flex items-center justify-between gap-3 p-4 bg-muted/50 rounded-lg"
+                    className="bg-muted/50 flex items-center justify-between gap-3 rounded-lg p-4"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex min-w-0 items-center gap-3">
                       <Smartphone
-                        className="h-5 w-5 shrink-0 text-muted-foreground"
+                        className="text-muted-foreground h-5 w-5 shrink-0"
                         aria-hidden="true"
                       />
                       <div className="min-w-0">
-                        <p className="font-medium truncate">{label}</p>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="truncate font-medium">{label}</p>
+                        <p className="text-muted-foreground text-sm">
                           Configurado em {formatEnrollmentDate(factor.created_at)}
                         </p>
                       </div>
@@ -195,15 +193,12 @@ export function MFASettings() {
                         <AlertDialogFooter>
                           <AlertDialogCancel>Cancelar</AlertDialogCancel>
                           <AlertDialogAction
+                            variant="destructive"
                             onClick={() => handleUnenroll(factor.id, label)}
                             disabled={isDisabling}
-                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                           >
                             {isDisabling ? (
-                              <Loader2
-                                className="h-4 w-4 animate-spin mr-2"
-                                aria-hidden="true"
-                              />
+                              <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                             ) : null}
                             Desativar 2FA
                           </AlertDialogAction>
@@ -216,16 +211,12 @@ export function MFASettings() {
             </ul>
 
             {unverifiedFactors.length > 0 && (
-              <Alert
-                variant="destructive"
-                className="bg-warning/10 border-warning/30"
-                role="alert"
-              >
+              <Alert variant="destructive" className="bg-warning/10 border-warning/30" role="alert">
                 <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                 <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
                   <span>
                     {unverifiedFactors.length === 1
-                      ? 'Existe 1 configuração de 2FA incompleta.'
+                      ? "Existe 1 configuração de 2FA incompleta."
                       : `Existem ${unverifiedFactors.length} configurações de 2FA incompletas.`}
                   </span>
                   <Button
@@ -236,14 +227,11 @@ export function MFASettings() {
                   >
                     {bulkCleaning ? (
                       <>
-                        <Loader2
-                          className="h-4 w-4 animate-spin mr-2"
-                          aria-hidden="true"
-                        />
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                         Limpando…
                       </>
                     ) : (
-                      'Limpar pendentes'
+                      "Limpar pendentes"
                     )}
                   </Button>
                 </AlertDescription>
@@ -255,15 +243,15 @@ export function MFASettings() {
             <Alert>
               <Shield className="h-4 w-4" aria-hidden="true" />
               <AlertDescription>
-                A autenticação de dois fatores adiciona uma camada extra de segurança, exigindo
-                um código do seu celular além da senha para fazer login.
+                A autenticação de dois fatores adiciona uma camada extra de segurança, exigindo um
+                código do seu celular além da senha para fazer login.
               </AlertDescription>
             </Alert>
 
             <Dialog open={showEnrollDialog} onOpenChange={setShowEnrollDialog}>
               <DialogTrigger asChild>
                 <Button className="w-full">
-                  <ShieldCheck className="h-4 w-4 mr-2" aria-hidden="true" />
+                  <ShieldCheck className="mr-2 h-4 w-4" aria-hidden="true" />
                   Ativar 2FA
                 </Button>
               </DialogTrigger>

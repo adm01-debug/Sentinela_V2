@@ -388,7 +388,6 @@ export function GeoBlockingManager() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="text-destructive hover:text-destructive hover:bg-destructive/10"
                         onClick={() => setDeleteTarget(block.id)}
                         aria-label={`Remover ${block.country_name} da whitelist`}
                       >
@@ -460,7 +459,6 @@ export function GeoBlockingManager() {
             <AlertDialogAction
               onClick={handleConfirmDelete}
               disabled={isRemoving}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               {isRemoving && (
                 <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />

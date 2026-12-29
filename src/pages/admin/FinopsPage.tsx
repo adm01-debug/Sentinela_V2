@@ -503,7 +503,7 @@ export default function FinopsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (confirmar?.tipo === "regiao") removeRegion.mutate(confirmar.id);
                 else if (confirmar?.tipo === "mes") closePeriod.mutate();
