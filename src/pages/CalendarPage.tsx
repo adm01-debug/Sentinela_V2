@@ -1,4 +1,4 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { format, getDay, isToday, startOfMonth, endOfMonth } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -20,6 +20,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { useCalendar } from "@/hooks/useCalendar";
 import { supabase } from "@/integrations/supabase/client";
 import { ATTENDANCE_STATUS } from "@/constants/labels";
+import { cn } from "@/lib/utils";
 
 interface AttendanceRecord {
   id: string;
@@ -32,12 +33,13 @@ interface AttendanceRecord {
   employees: { name: string } | null;
 }
 
+// Tons do tema: o texto acompanha `foreground` para valer nos dois temas.
 const STATUS_COLORS: Record<string, string> = {
-  present: "bg-green-500/10 text-green-700 border-green-500/20",
-  absent: "bg-red-500/10 text-red-700 border-red-500/20",
-  late: "bg-yellow-500/10 text-yellow-700 border-yellow-500/20",
-  partial: "bg-yellow-500/10 text-yellow-700 border-yellow-500/20",
-  holiday: "bg-blue-500/10 text-blue-700 border-blue-500/20",
+  present: "bg-success/10 text-foreground border-success/20",
+  absent: "bg-destructive/10 text-foreground border-destructive/20",
+  late: "bg-warning/10 text-foreground border-warning/20",
+  partial: "bg-warning/10 text-foreground border-warning/20",
+  holiday: "bg-info/10 text-foreground border-info/20",
 };
 
 export default function CalendarPage() {
@@ -103,10 +105,10 @@ export default function CalendarPage() {
             icon: UserCheck,
             label: "Presenças",
             value: monthStats.present,
-            color: "text-green-600",
+            color: "text-success",
           },
-          { icon: UserX, label: "Ausências", value: monthStats.absent, color: "text-red-600" },
-          { icon: Clock, label: "Atrasos", value: monthStats.late, color: "text-yellow-600" },
+          { icon: UserX, label: "Ausências", value: monthStats.absent, color: "text-destructive" },
+          { icon: Clock, label: "Atrasos", value: monthStats.late, color: "text-warning" },
           {
             icon: CalendarIcon,
             label: "Registros",
@@ -184,11 +186,13 @@ export default function CalendarPage() {
                     return (
                       <div
                         key={dateKey}
-                        className={`hover:bg-accent/50 min-h-[60px] rounded-lg border p-1.5 text-xs transition-colors ${
-                          isToday(day)
-                            ? "border-primary ring-primary/40 ring-1"
-                            : "border-transparent"
-                        } ${dominant ? (STATUS_COLORS[dominant] ?? "") : ""}`}
+                        className={cn(
+                          "hover:bg-accent/50 min-h-[60px] rounded-lg border p-1.5 text-xs transition-colors",
+                          dominant
+                            ? (STATUS_COLORS[dominant] ?? "border-transparent")
+                            : "border-transparent",
+                          isToday(day) && "border-primary ring-primary/40 ring-1"
+                        )}
                       >
                         <span
                           className={`mb-0.5 block text-right font-medium ${isToday(day) ? "text-primary" : ""}`}
