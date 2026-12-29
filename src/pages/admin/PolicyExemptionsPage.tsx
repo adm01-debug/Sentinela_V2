@@ -110,7 +110,7 @@ export default function PolicyExemptionsPage() {
         showBackButton={false}
         actions={
           <Button onClick={handleOpenCreate}>
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="h-4 w-4" />
             Nova isenção
           </Button>
         }
@@ -368,7 +368,7 @@ export default function PolicyExemptionsPage() {
               Cancelar
             </Button>
             <Button onClick={handleSubmit} disabled={isSaving}>
-              {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+              {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               {editingExemption ? "Salvar" : "Registrar"}
             </Button>
           </DialogFooter>

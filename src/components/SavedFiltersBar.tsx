@@ -116,7 +116,7 @@ function SavedFiltersBarBase({
             className="rounded-r-none"
             onClick={() => handleApplyFilter(filter)}
           >
-            {filter.is_default && <Star className="mr-1 h-3 w-3 fill-current" />}
+            {filter.is_default && <Star className="h-3 w-3 fill-current" />}
             {filter.name}
           </Button>
           <DropdownMenu>
@@ -132,7 +132,7 @@ function SavedFiltersBarBase({
             <DropdownMenuContent align="end">
               {!filter.is_default && (
                 <DropdownMenuItem onClick={() => setDefault(filter.id)}>
-                  <Star className="mr-2 h-4 w-4" />
+                  <Star className="h-4 w-4" />
                   Definir como padrão
                 </DropdownMenuItem>
               )}
@@ -141,7 +141,7 @@ function SavedFiltersBarBase({
                 className="text-destructive"
                 onClick={() => setFilterToDelete(filter)}
               >
-                <Trash2 className="mr-2 h-4 w-4" />
+                <Trash2 className="h-4 w-4" />
                 Excluir
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -152,7 +152,7 @@ function SavedFiltersBarBase({
       {/* Save current filter button */}
       {hasActiveFilters && (
         <Button variant="ghost" size="sm" onClick={() => setShowSaveDialog(true)}>
-          <Plus className="mr-1 h-4 w-4" />
+          <Plus className="h-4 w-4" />
           Salvar filtro
         </Button>
       )}
@@ -213,7 +213,7 @@ function SavedFiltersBarBase({
               Cancelar
             </Button>
             <Button onClick={handleSaveFilter} disabled={!newFilterName.trim() || isSaving}>
-              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               Salvar
             </Button>
           </DialogFooter>

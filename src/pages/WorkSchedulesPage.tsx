@@ -333,7 +333,7 @@ export default function WorkSchedulesPage() {
                       size="sm"
                       onClick={() => handleRemoveAssignment(es.id)}
                     >
-                      <Trash2 className="mr-1 h-3 w-3" />
+                      <Trash2 className="h-3 w-3" />
                       Remover
                     </Button>
                   </div>
@@ -483,7 +483,7 @@ export default function WorkSchedulesPage() {
               onClick={selectedSchedule ? handleUpdateSchedule : handleCreateSchedule}
               disabled={!scheduleForm.name || isSavingSchedule}
             >
-              {isSavingSchedule && <Loader2 className="mr-1 h-4 w-4 animate-spin" />}
+              {isSavingSchedule && <Loader2 className="h-4 w-4 animate-spin" />}
               {selectedSchedule ? "Atualizar" : "Criar"}
             </Button>
           </DialogFooter>
@@ -552,7 +552,7 @@ export default function WorkSchedulesPage() {
               onClick={handleAssignSchedule}
               disabled={!assignForm.employee_id || !assignForm.schedule_id || isAssigningSchedule}
             >
-              {isAssigningSchedule && <Loader2 className="mr-1 h-4 w-4 animate-spin" />}
+              {isAssigningSchedule && <Loader2 className="h-4 w-4 animate-spin" />}
               Atribuir
             </Button>
           </DialogFooter>

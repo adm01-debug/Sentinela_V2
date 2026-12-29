@@ -417,7 +417,7 @@ function TimeClockPage() {
                       </p>
                       {emp.isClockedIn && emp.clockInAt && (
                         <p className="text-success mt-0.5 text-xs">
-                          <Clock className="mr-1 inline h-3 w-3" aria-hidden="true" />
+                          <Clock className="inline h-3 w-3" aria-hidden="true" />
                           Desde {format(new Date(emp.clockInAt), "HH:mm", { locale: ptBR })}
                         </p>
                       )}

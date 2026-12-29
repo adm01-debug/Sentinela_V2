@@ -256,7 +256,7 @@ export function GeoBlockingManager() {
                         ? 'Todos os países já estão na whitelist'
                         : 'Selecione um país para adicionar...')}
                   </span>
-                  <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
+                  <ChevronsUpDown className=" h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
@@ -276,7 +276,7 @@ export function GeoBlockingManager() {
                         >
                           <Check
                             className={cn(
-                              'mr-2 h-4 w-4',
+                              'h-4 w-4',
                               selectedCountry === country.code ? 'opacity-100' : 'opacity-0',
                             )}
                             aria-hidden="true"
@@ -364,12 +364,12 @@ export function GeoBlockingManager() {
                       <Badge variant={block.is_active ? 'default' : 'secondary'}>
                         {block.is_active ? (
                           <>
-                            <CheckCircle2 className="h-3 w-3 mr-1" aria-hidden="true" />
+                            <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                             Ativo
                           </>
                         ) : (
                           <>
-                            <XCircle className="h-3 w-3 mr-1" aria-hidden="true" />
+                            <XCircle className="h-3 w-3" aria-hidden="true" />
                             Inativo
                           </>
                         )}
@@ -459,7 +459,7 @@ export function GeoBlockingManager() {
               variant="destructive"
             >
               {isRemoving && (
-                <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               )}
               Remover
             </AlertDialogAction>

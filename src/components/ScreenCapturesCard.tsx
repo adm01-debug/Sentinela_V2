@@ -568,12 +568,12 @@ function ScreenCapturesCardBase() {
                   >
                     {ocrLoading === selectedCapture.id ? (
                       <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        <Loader2 className="h-4 w-4 animate-spin" />
                         Extraindo...
                       </>
                     ) : (
                       <>
-                        <FileText className="mr-2 h-4 w-4" />
+                        <FileText className="h-4 w-4" />
                         {selectedCapture.extracted_text ? "Reprocessar OCR" : "Extrair Texto (OCR)"}
                       </>
                     )}
@@ -639,11 +639,7 @@ function ScreenCapturesCardBase() {
                           variant="ghost"
                           onClick={() => copyText(selectedCapture.extracted_text!)}
                         >
-                          {copied ? (
-                            <Check className="mr-1 h-4 w-4" />
-                          ) : (
-                            <Copy className="mr-1 h-4 w-4" />
-                          )}
+                          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                           Copiar
                         </Button>
                       </div>

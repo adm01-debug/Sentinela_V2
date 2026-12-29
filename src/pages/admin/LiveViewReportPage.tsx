@@ -163,10 +163,10 @@ export default function LiveViewReportPage() {
           </div>
           <div className="flex items-end gap-2">
             <Button variant="outline" className="flex-1" onClick={handleCsv} disabled={isLoading}>
-              <FileSpreadsheet className="mr-2 size-4" /> CSV
+              <FileSpreadsheet className="size-4" /> CSV
             </Button>
             <Button className="flex-1" onClick={handlePdf} disabled={isLoading}>
-              <FileText className="mr-2 size-4" /> PDF
+              <FileText className="size-4" /> PDF
             </Button>
           </div>
         </CardContent>

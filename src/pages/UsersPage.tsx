@@ -159,12 +159,12 @@ export default function UsersPage() {
                         window.location.href = `mailto:${user.email}`;
                       }}
                     >
-                      <Mail className="mr-2 h-4 w-4" />
+                      <Mail className="h-4 w-4" />
                       Enviar email
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to={generateRoute.adminUser(user.id)}>
-                        <Shield className="mr-2 h-4 w-4" />
+                        <Shield className="h-4 w-4" />
                         Gerenciar permissões
                       </Link>
                     </DropdownMenuItem>
@@ -172,7 +172,7 @@ export default function UsersPage() {
                       className="text-destructive"
                       onClick={() => setDeletingUserId(user.id)}
                     >
-                      <Trash2 className="mr-2 h-4 w-4" />
+                      <Trash2 className="h-4 w-4" />
                       Remover
                     </DropdownMenuItem>
                   </DropdownMenuContent>

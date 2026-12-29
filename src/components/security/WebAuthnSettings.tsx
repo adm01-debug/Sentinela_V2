@@ -308,12 +308,12 @@ export const WebAuthnSettings = React.memo(function WebAuthnSettings() {
             >
               {isRegistering ? (
                 <>
-                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   Registrando...
                 </>
               ) : (
                 <>
-                  <Plus className="h-4 w-4 mr-2" />
+                  <Plus className="h-4 w-4" />
                   Adicionar Passkey
                 </>
               )}
@@ -354,12 +354,12 @@ export const WebAuthnSettings = React.memo(function WebAuthnSettings() {
                   <Button onClick={handleRegister} disabled={isRegistering}>
                     {isRegistering ? (
                       <>
-                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        <Loader2 className="h-4 w-4 animate-spin" />
                         Aguardando...
                       </>
                     ) : (
                       <>
-                        <Fingerprint className="h-4 w-4 mr-2" />
+                        <Fingerprint className="h-4 w-4" />
                         Registrar
                       </>
                     )}

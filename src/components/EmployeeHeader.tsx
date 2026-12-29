@@ -86,7 +86,7 @@ export const EmployeeHeader = ({ employee }: Props) => {
       </div>
       <div className="flex gap-2">
         <Button variant="outline" onClick={() => setIsEditOpen(true)}>
-          <Edit className="mr-2 h-4 w-4" /> Editar
+          <Edit className="h-4 w-4" /> Editar
         </Button>
         <Button
           variant="destructive"

@@ -201,7 +201,7 @@ export function MFASettings() {
                           >
                             {isDisabling ? (
                               <Loader2
-                                className="h-4 w-4 animate-spin mr-2"
+                                className="h-4 w-4 animate-spin"
                                 aria-hidden="true"
                               />
                             ) : null}
@@ -237,9 +237,9 @@ export function MFASettings() {
                     {bulkCleaning ? (
                       <>
                         <Loader2
-                          className="h-4 w-4 animate-spin mr-2"
-                          aria-hidden="true"
-                        />
+ className="h-4 w-4 animate-spin"
+ aria-hidden="true"
+ />
                         Limpando…
                       </>
                     ) : (
@@ -263,7 +263,7 @@ export function MFASettings() {
             <Dialog open={showEnrollDialog} onOpenChange={setShowEnrollDialog}>
               <DialogTrigger asChild>
                 <Button className="w-full">
-                  <ShieldCheck className="h-4 w-4 mr-2" aria-hidden="true" />
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   Ativar 2FA
                 </Button>
               </DialogTrigger>

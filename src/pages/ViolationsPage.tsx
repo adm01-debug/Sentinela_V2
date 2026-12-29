@@ -234,7 +234,7 @@ export default function ViolationsPage() {
               onClick={() => void atualizarLista()}
               disabled={isLoading}
             >
-              <RefreshCw className={`mr-1 h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
               Atualizar
             </Button>
             <h1 className="text-2xl font-bold">Violações de Segurança</h1>
@@ -263,7 +263,7 @@ export default function ViolationsPage() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" disabled={violations.length === 0}>
-                  <FileDown className="mr-2 h-4 w-4" /> Exportar PDF
+                  <FileDown className="h-4 w-4" /> Exportar PDF
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -285,7 +285,7 @@ export default function ViolationsPage() {
                     });
                   }}
                 >
-                  <FileDown className="mr-2 h-4 w-4" /> Lista completa
+                  <FileDown className="h-4 w-4" /> Lista completa
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
@@ -306,7 +306,7 @@ export default function ViolationsPage() {
                     });
                   }}
                 >
-                  <Users className="mr-2 h-4 w-4" /> Agrupado por funcionário
+                  <Users className="h-4 w-4" /> Agrupado por funcionário
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -612,7 +612,7 @@ export default function ViolationsPage() {
                     onClick={() => setIsBulkResolveOpen(true)}
                     disabled={isBulkResolving}
                   >
-                    {isBulkResolving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {isBulkResolving && <Loader2 className="h-4 w-4 animate-spin" />}
                     Resolver em lote
                   </Button>
                 </div>
