@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "60d6e22bda4738bc5f6aac40163b5e1728f8523e",
+  "sha": "93bbb4c7539a1b22fe65a10a29b0eca968901f0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 04:58 UTC",
+  "generated_at": "2026-12-29 05:12 UTC",
   "files_total": 2498,
   "code_files": 1843,
-  "code_lines": 279846
+  "code_lines": 279878
  },
  "version": "1.3.2",
- "facts_hash": "ed7578477ac235c7",
+ "facts_hash": "b384ab1ebd9d504c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39635,7 +39635,7 @@
   {
    "module": "src/components",
    "files": 262,
-   "lines": 37661,
+   "lines": 37657,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40399,7 +40399,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 43139,
+   "lines": 43175,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -104257,7 +104257,7 @@
   },
   "src/components/ViolationsByEmployeeChart.tsx": {
    "path": "src/components/ViolationsByEmployeeChart.tsx",
-   "lines": 79,
+   "lines": 83,
    "exports": [
     "function ViolationsByEmployeeChart"
    ]
@@ -105116,7 +105116,7 @@
   },
   "src/components/dashboard/SecurityPostureCard.tsx": {
    "path": "src/components/dashboard/SecurityPostureCard.tsx",
-   "lines": 319,
+   "lines": 311,
    "exports": [
     "function SecurityPostureCard"
    ],
@@ -119381,7 +119381,7 @@
   },
   "src/pages/GamificationPage.tsx": {
    "path": "src/pages/GamificationPage.tsx",
-   "lines": 479,
+   "lines": 501,
    "exports": [
     "function GamificationPage"
    ],
@@ -120243,7 +120243,7 @@
   },
   "src/pages/UserDetailPage.tsx": {
    "path": "src/pages/UserDetailPage.tsx",
-   "lines": 155,
+   "lines": 157,
    "exports": [
     "function UserDetailPage"
    ],
@@ -120254,7 +120254,7 @@
   },
   "src/pages/UsersPage.tsx": {
    "path": "src/pages/UsersPage.tsx",
-   "lines": 223,
+   "lines": 227,
    "exports": [
     "function UsersPage"
    ],
@@ -120368,7 +120368,7 @@
   },
   "src/pages/ViolationsPage.tsx": {
    "path": "src/pages/ViolationsPage.tsx",
-   "lines": 906,
+   "lines": 909,
    "exports": [
     "function ViolationsPage"
    ],
@@ -120696,7 +120696,7 @@
   },
   "src/pages/admin/ComplianceFrameworksPage.tsx": {
    "path": "src/pages/admin/ComplianceFrameworksPage.tsx",
-   "lines": 524,
+   "lines": 529,
    "exports": [
     "function ComplianceFrameworksPage"
    ],
@@ -141003,10 +141003,27 @@
   }
  },
  "git": {
-  "sha": "60d6e22bda4738bc5f6aac40163b5e1728f8523e",
+  "sha": "93bbb4c7539a1b22fe65a10a29b0eca968901f0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "93bbb4c75",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(mobile): texto quebrado no Dashboard e conteudo que passa da tela (E010, E009, E006) (#994)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/ViolationsByEmployeeChart.tsx",
+     "src/components/dashboard/SecurityPostureCard.tsx",
+     "src/pages/DashboardPage.tsx",
+     "src/pages/GamificationPage.tsx",
+     "src/pages/UserDetailPage.tsx",
+     "src/pages/UsersPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/admin/ComplianceFrameworksPage.tsx"
+    ]
+   },
    {
     "sha": "60d6e22bd",
     "date": "2026-12-29",
@@ -141687,21 +141704,6 @@
      "src/pages/admin/ScreenCapturePrivacyPage.tsx",
      "src/pages/admin/TelemetryTable.tsx"
     ]
-   },
-   {
-    "sha": "750399696",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(e118): avisar quando coaching, sentimento, EDR e mineracao falham (#950)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/hooks/useEdrConsole.ts",
-     "src/hooks/useIntegrationMining.ts",
-     "src/pages/admin/CoachingNudgesPage.tsx",
-     "src/pages/admin/EdrConsolesPage.tsx",
-     "src/pages/admin/IntegrationMiningPage.tsx",
-     "src/pages/admin/SentimentPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141710,23 +141712,23 @@
     25
    ],
    [
+    "src/pages/ViolationsPage.tsx",
+    6
+   ],
+   [
     "scripts/ci/prettier-baseline.json",
     6
    ],
    [
-    "src/pages/ViolationsPage.tsx",
+    "src/pages/GamificationPage.tsx",
     5
    ],
    [
-    "src/pages/admin/SentimentPage.tsx",
-    5
-   ],
-   [
-    "src/components/ui/input.tsx",
+    "src/pages/admin/ComplianceFrameworksPage.tsx",
     4
    ],
    [
-    "src/pages/GamificationPage.tsx",
+    "src/components/ui/input.tsx",
     4
    ],
    [
@@ -141738,8 +141740,16 @@
     4
    ],
    [
-    "src/pages/admin/EdrConsolesPage.tsx",
+    "src/pages/admin/SentimentPage.tsx",
     4
+   ],
+   [
+    "src/pages/UserDetailPage.tsx",
+    3
+   ],
+   [
+    "src/pages/UsersPage.tsx",
+    3
    ],
    [
     "src/components/ui/select.tsx",
@@ -141747,10 +141757,6 @@
    ],
    [
     "src/components/admin/ForensicCasesTab.tsx",
-    3
-   ],
-   [
-    "src/hooks/useIntegrationMining.ts",
     3
    ],
    [
@@ -141779,10 +141785,6 @@
    ],
    [
     "src/pages/admin/ViolationRulesPage.tsx",
-    3
-   ],
-   [
-    "src/test/breadcrumbs.test.tsx",
     3
    ]
   ]
