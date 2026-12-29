@@ -60,7 +60,7 @@ const Progress = React.forwardRef<
         >
           <ProgressPrimitive.Indicator
             className={cn(
-              "h-full w-full flex-1 transition-all duration-500 ease-out rounded-full",
+              "h-full w-full flex-1 transition-[width] duration-200 ease-out rounded-full",
               colorClasses[color],
               animated && "animate-pulse",
               striped &&
@@ -131,7 +131,7 @@ const CircularProgress = ({
           strokeWidth={strokeWidth}
           fill="none"
           strokeLinecap="round"
-          className={cn("transition-all duration-500 ease-out", colorClasses[color])}
+          className={cn("transition-[width] duration-200 ease-out", colorClasses[color])}
           style={{
             strokeDasharray: circumference,
             strokeDashoffset: offset,
@@ -251,7 +251,7 @@ const SegmentedProgress = ({
         <div
           key={index}
           className={cn(
-            "flex-1 rounded-full transition-colors duration-300",
+            "flex-1 rounded-full transition-colors duration-200",
             index < completed ? "bg-primary" : "bg-muted"
           )}
         />
