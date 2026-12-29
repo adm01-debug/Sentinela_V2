@@ -357,7 +357,7 @@ export default function RolesPage() {
             <AlertDialogAction
               onClick={confirmDelete}
               disabled={deleteRole.isPending}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
             >
               {deleteRole.isPending ? "Excluindo..." : "Excluir definitivamente"}
             </AlertDialogAction>

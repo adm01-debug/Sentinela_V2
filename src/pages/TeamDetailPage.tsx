@@ -326,7 +326,7 @@ export default function TeamDetailPage() {
               <AlertDialogAction
                 onClick={handleConfirmRemove}
                 disabled={removeMember.isPending}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                variant="destructive"
               >
                 {removeMember.isPending ? "Removendo..." : "Remover"}
               </AlertDialogAction>

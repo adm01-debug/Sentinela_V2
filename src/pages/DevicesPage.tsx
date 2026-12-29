@@ -625,7 +625,7 @@ export default function DevicesPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (!pendingAction) return;
                 if (pendingAction.action === "delete") handleDelete(pendingAction.deviceId);

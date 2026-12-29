@@ -343,7 +343,7 @@ export default function FeatureFlagsPage() {
             <AlertDialogAction
               onClick={page.handleRemove}
               disabled={page.isRemoving}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
             >
               Remover
             </AlertDialogAction>

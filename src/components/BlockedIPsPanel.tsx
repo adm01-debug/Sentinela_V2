@@ -410,7 +410,7 @@ export const BlockedIPsPanel = memo(() => {
                               <AlertDialogCancel>Cancelar</AlertDialogCancel>
                               <AlertDialogAction
                                 onClick={() => deleteBlock(block.id)}
-                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                variant="destructive"
                               >
                                 Remover
                               </AlertDialogAction>
