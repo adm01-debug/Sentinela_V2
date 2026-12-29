@@ -197,7 +197,7 @@ export function MFASettings() {
                           <AlertDialogAction
                             onClick={() => handleUnenroll(factor.id, label)}
                             disabled={isDisabling}
-                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                            variant="destructive"
                           >
                             {isDisabling ? (
                               <Loader2

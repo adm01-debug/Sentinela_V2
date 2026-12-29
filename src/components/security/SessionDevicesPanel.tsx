@@ -167,7 +167,10 @@ export function SessionDevicesPanel() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={() => void revokeAllOtherSessions()}>
+                  <AlertDialogAction
+                    variant="destructive"
+                    onClick={() => void revokeAllOtherSessions()}
+                  >
                     Encerrar
                   </AlertDialogAction>
                 </AlertDialogFooter>

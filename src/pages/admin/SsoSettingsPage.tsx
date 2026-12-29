@@ -776,7 +776,7 @@ export default function SsoSettingsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (!confirmar) return;
                 if (confirmar.tipo === "provedor") removeProvider.mutate(confirmar.id);

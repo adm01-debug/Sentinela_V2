@@ -456,7 +456,7 @@ export function GeoBlockingManager() {
             <AlertDialogAction
               onClick={handleConfirmDelete}
               disabled={isRemoving}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
             >
               {isRemoving && (
                 <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />
