@@ -103,7 +103,7 @@ export default function AnalyticsPage() {
           <Card>
             <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
               <div className="flex items-center gap-2">
-                <Users className="text-accent-foreground h-4 w-4" />
+                <Users className="text-accent h-4 w-4" />
                 <span className="text-muted-foreground text-sm">Usuários Ativos</span>
               </div>
               <p className="mt-2 truncate text-2xl font-bold">{indicador(data?.activeUsers)}</p>

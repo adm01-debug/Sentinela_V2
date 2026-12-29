@@ -1,15 +1,25 @@
-import { TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { useTrendsAnalytics } from '@/hooks/useAnalytics';
-import { PageHeader } from '@/components/layout/PageHeader';
+import { TrendingUp, TrendingDown, ArrowRight } from "lucide-react";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  Legend,
+} from "recharts";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
+import { Badge } from "@/components/ui/badge";
+import { useTrendsAnalytics } from "@/hooks/useAnalytics";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 interface TrendInsight {
   id: string;
   title: string;
   value: number;
-  trend?: 'up' | 'down';
+  trend?: "up" | "down";
   description?: string;
 }
 
@@ -38,15 +48,15 @@ export default function AnalyticsTrendsPage() {
           <Card key={insight.id}>
             <CardContent className="pt-6">
               <div className="flex items-center gap-2">
-                {insight.trend === 'up' ? (
-                  <TrendingUp className="h-5 w-5 text-success" />
+                {insight.trend === "up" ? (
+                  <TrendingUp className="text-success h-5 w-5" />
                 ) : (
-                  <TrendingDown className="h-5 w-5 text-destructive" />
+                  <TrendingDown className="text-destructive h-5 w-5" />
                 )}
                 <span className="font-medium">{insight.title}</span>
               </div>
-              <p className="text-2xl font-bold mt-2">{insight.value}</p>
-              <p className="text-sm text-muted-foreground">{insight.description}</p>
+              <p className="mt-2 text-2xl font-bold">{insight.value}</p>
+              <p className="text-muted-foreground text-sm">{insight.description}</p>
             </CardContent>
           </Card>
         ))}
@@ -63,10 +73,20 @@ export default function AnalyticsTrendsPage() {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="label" />
                 <YAxis />
-                <Tooltip />
+                <Tooltip content={<ChartTooltipContent />} />
                 <Legend />
-                <Line type="monotone" dataKey="productivity" stroke="hsl(var(--primary))" name="Produtividade" />
-                <Line type="monotone" dataKey="activeHours" stroke="hsl(var(--accent))" name="Horas Ativas" />
+                <Line
+                  type="monotone"
+                  dataKey="productivity"
+                  stroke="hsl(var(--primary))"
+                  name="Produtividade"
+                />
+                <Line
+                  type="monotone"
+                  dataKey="activeHours"
+                  stroke="hsl(var(--accent))"
+                  name="Horas Ativas"
+                />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -79,17 +99,20 @@ export default function AnalyticsTrendsPage() {
         </CardHeader>
         <CardContent className="space-y-4">
           {data?.predictions?.map((pred: TrendPrediction) => (
-            <div key={pred.metric} className="flex items-center justify-between p-4 border rounded-lg">
+            <div
+              key={pred.metric}
+              className="flex items-center justify-between rounded-lg border p-4"
+            >
               <div>
                 <p className="font-medium">{pred.metric}</p>
-                <p className="text-sm text-muted-foreground">Baseado nos últimos 30 dias</p>
+                <p className="text-muted-foreground text-sm">Baseado nos últimos 30 dias</p>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-muted-foreground">{pred.current}</span>
                 <ArrowRight className="h-4 w-4" />
-                <span className="font-bold text-lg">{pred.predicted}</span>
-                <Badge variant={pred.change > 0 ? 'default' : 'secondary'}>
-                  {pred.change > 0 ? '+' : ''}
+                <span className="text-lg font-bold">{pred.predicted}</span>
+                <Badge variant={pred.change > 0 ? "default" : "secondary"}>
+                  {pred.change > 0 ? "+" : ""}
                   {pred.change}%
                 </Badge>
               </div>

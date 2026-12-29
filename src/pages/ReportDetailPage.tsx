@@ -118,7 +118,7 @@ export default function ReportDetailPage() {
         </CardHeader>
         <CardContent>
           <div
-            className="prose max-w-none"
+            className="prose prose-sm dark:prose-invert break-words"
             dangerouslySetInnerHTML={{ __html: r.content || r.summary || "" }}
           />
         </CardContent>

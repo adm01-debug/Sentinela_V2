@@ -9,6 +9,10 @@ import {
   UserCheck,
   UserX,
   Clock,
+  CheckCircle,
+  XCircle,
+  AlertTriangle,
+  Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ErrorEmptyState } from "@/components/EmptyStates";
@@ -40,6 +44,16 @@ const STATUS_COLORS: Record<string, string> = {
   late: "bg-warning/10 text-foreground border-warning/20",
   partial: "bg-warning/10 text-foreground border-warning/20",
   holiday: "bg-info/10 text-foreground border-info/20",
+};
+
+// Um desenho por situacao, para o celular caber em 34px.
+const STATUS_ICONS: Record<string, typeof Info> = {
+  present: CheckCircle,
+  absent: XCircle,
+  late: Clock,
+  partial: AlertTriangle,
+  early_departure: AlertTriangle,
+  holiday: Info,
 };
 
 export default function CalendarPage() {
@@ -187,7 +201,7 @@ export default function CalendarPage() {
                       <div
                         key={dateKey}
                         className={cn(
-                          "hover:bg-accent/50 min-h-[60px] rounded-lg border p-1.5 text-xs transition-colors",
+                          "hover:bg-accent/50 min-h-[60px] min-w-0 overflow-hidden rounded-lg border p-1.5 text-xs transition-colors",
                           dominant
                             ? (STATUS_COLORS[dominant] ?? "border-transparent")
                             : "border-transparent",
@@ -199,12 +213,30 @@ export default function CalendarPage() {
                         >
                           {format(day, "d")}
                         </span>
-                        {dominant && (
-                          <span className="block text-center text-[10px] leading-tight">
-                            {ATTENDANCE_STATUS[dominant] ?? "Outro"}
-                            {dayRecords.length > 1 && ` ×${dayRecords.length}`}
-                          </span>
-                        )}
+                        {dominant &&
+                          (() => {
+                            const Icone = STATUS_ICONS[dominant] ?? Info;
+                            const nome = ATTENDANCE_STATUS[dominant] ?? "Outro";
+                            const resumo = `${nome}${dayRecords.length > 1 ? ` ×${dayRecords.length}` : ""}`;
+                            return (
+                              <>
+                                <span
+                                  className="flex justify-center sm:hidden"
+                                  role="img"
+                                  aria-label={resumo}
+                                  title={resumo}
+                                >
+                                  <Icone className="h-3.5 w-3.5" aria-hidden="true" />
+                                </span>
+                                <span
+                                  className="hidden truncate text-center text-xs sm:block"
+                                  title={resumo}
+                                >
+                                  {resumo}
+                                </span>
+                              </>
+                            );
+                          })()}
                       </div>
                     );
                   })}
