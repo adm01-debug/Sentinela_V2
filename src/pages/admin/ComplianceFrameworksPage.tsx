@@ -257,9 +257,14 @@ export default function ComplianceFrameworksPage() {
         />
       ) : (
         <Tabs value={abaNorma} onValueChange={setNormaParam}>
-          <TabsList className="flex-wrap">
+          <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto sm:flex-wrap">
             {scores.map((s) => (
-              <TabsTrigger key={s.framework.code} value={s.framework.code}>
+              <TabsTrigger
+                key={s.framework.code}
+                value={s.framework.code}
+                className="shrink-0"
+                title={s.framework.name}
+              >
                 {s.framework.code.toUpperCase()}
                 <span className={`ml-2 text-xs font-semibold ${statusPercentClass(s.percent)}`}>
                   {s.percent === null ? "—" : `${s.percent}%`}
