@@ -82,7 +82,7 @@ export const TopApplicationsCard = ({ limit = 8 }: TopApplicationsCardProps) => 
                     aria-label={`${app.name}: ${formatDuration(app.duration)}`}
                   >
                     <div
-                      className={`h-full ${barColor} transition-all duration-500`}
+                      className={`h-full ${barColor} transition-all duration-200`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>

@@ -119,7 +119,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E058 — Mostrar todos os avisos rápidos no mesmo lugar e no tema escolhido (A/M)
 - [x] E059 — Tirar o roxo ao passar o mouse em botões, menus e linhas de lista (M/P)
 - [ ] E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE (M/P)
-- [ ] E061 — Encurtar para até 250 ms as animações que hoje passam disso (M/P)
+- [x] E061 — Encurtar para até 250 ms as animações que hoje passam disso (M/P)
 - [x] E062 — Tirar a margem extra entre o ícone e o texto dos botões (M/M)
 - [x] E063 — Ficar com um só aviso de lista vazia, com ícone de até 48 px (M/M)
 - [ ] E064 — Unificar o arredondamento dos cantos em 6, 10 e 12 px (M/M)
@@ -1088,7 +1088,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Classes lentas: `grep -ohE 'duration-(300|500|700)' src/pages/dashboard/DashboardSkeleton.tsx src/components/dashboard/DashboardSkeleton.tsx src/layouts/MainLayout.tsx src/components/AppSidebar.tsx src/components/auth/PasswordStrengthChecker.tsx src/components/dashboard/TopApplicationsCard.tsx src/components/NetworkStatusBanner.tsx src/components/ScrollToTopButton.tsx src/components/ui/progress.tsx src/components/ui/LoadingSpinner.tsx | wc -l` → 0 (hoje 14); Painel lateral: `grep -ohE 'duration-(300|500)' src/components/ui/sheet.tsx | wc -l` → 0 (hoje 2); Tempos escritos em número: `rg -n "duration: 0\.[3-9]|animationDuration: '400ms'" src/components/WelcomeBanner.tsx src/pages -g '*.tsx' | wc -l` → 0 (hoje 7). Ao recolher o menu lateral, o conteúdo termina de se ajustar em até 200 ms.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E062 — Tirar a margem extra entre o ícone e o texto dos botões
 

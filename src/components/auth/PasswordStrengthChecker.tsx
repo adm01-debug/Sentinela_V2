@@ -213,7 +213,7 @@ export const PasswordStrengthChecker: React.FC<PasswordStrengthCheckerProps> = (
         </div>
         <div className="h-2 bg-muted rounded-full overflow-hidden">
           <div
-            className={cn('h-full transition-all duration-300 rounded-full', getProgressColor())}
+            className={cn('h-full transition-all duration-200 rounded-full', getProgressColor())}
             style={{ width: `${strength.score}%` }}
           />
         </div>
