@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "35d53505d87744800075c0d2b386f43f4a913645",
+  "sha": "8dda972beb2fb8894623208991c461f5f05f3718",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 12:32 UTC",
-  "files_total": 2498,
-  "code_files": 1843,
-  "code_lines": 280143
+  "generated_at": "2026-12-29 12:52 UTC",
+  "files_total": 2496,
+  "code_files": 1841,
+  "code_lines": 279857
  },
  "version": "1.3.2",
- "facts_hash": "85815634ebb4a459",
+ "facts_hash": "08c233b13fb340cf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 794,
-   ".tsx": 508,
+   ".tsx": 506,
    ".sql": 486,
    ".mjs": 41,
    ".py": 6,
@@ -33652,7 +33652,7 @@
     "rpc_transitive": [
      "get_ip_whitelist_info"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -33670,7 +33670,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -33694,7 +33694,7 @@
     "rpc_transitive": [
      "resolve_sso_provider"
     ],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -33723,7 +33723,7 @@
      "send-password-reset"
     ],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "",
@@ -33734,7 +33734,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "",
@@ -33753,7 +33753,7 @@
      "get-mapbox-token"
     ],
     "rpc_transitive": [],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -33821,7 +33821,7 @@
      "send-scheduled-report"
     ],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -33840,7 +33840,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "",
@@ -33884,7 +33884,7 @@
      "admin-remove-user"
     ],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "*",
@@ -33919,7 +33919,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "/ai-analysis",
@@ -33935,7 +33935,7 @@
      "generate-insights"
     ],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "/alerts/:id",
@@ -34017,7 +34017,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 14
    },
    {
     "path": "/export",
@@ -34026,7 +34026,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "/gamification",
@@ -34080,7 +34080,7 @@
      "send-webhook"
     ],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "/integrations/whatsapp",
@@ -34096,7 +34096,7 @@
      "sync-whatsapp-templates"
     ],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "/internet-access",
@@ -34107,7 +34107,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "/monitoring",
@@ -34147,7 +34147,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "/reports/:id",
@@ -34197,7 +34197,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "/timesheets",
@@ -34206,7 +34206,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "/verify-report",
@@ -34252,7 +34252,7 @@
      "notify-dispute-decision"
     ],
     "rpc_transitive": [],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "/work-schedules",
@@ -34443,7 +34443,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "ROUTES.EMPLOYEE_DETAIL",
@@ -34476,7 +34476,7 @@
      "notify-dispute-decision"
     ],
     "rpc_transitive": [],
-    "deps_count": 131
+    "deps_count": 132
    },
    {
     "path": "ROUTES.HELP",
@@ -34500,7 +34500,7 @@
      "generate-report"
     ],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "ROUTES.RESET_PASSWORD",
@@ -34511,7 +34511,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "ROUTES.SCREENSHOTS",
@@ -34527,7 +34527,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "ROUTES.SETTINGS",
@@ -34558,7 +34558,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "ROUTES.SETTINGS_BILLING",
@@ -34572,7 +34572,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "ROUTES.SETTINGS_INTEGRATIONS",
@@ -34619,7 +34619,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "ROUTES.TEAM_DETAIL",
@@ -34631,7 +34631,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    }
   ],
   "edge_functions": [
@@ -37577,11 +37577,15 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 262,
+  "components_count": 260,
   "hooks": [
    {
     "name": "useContacts",
     "file": "scripts/ai-context/gerar.unit.mjs"
+   },
+   {
+    "name": "useToast",
+    "file": "src/hooks/use-toast.ts"
    },
    {
     "name": "useAIAnalysisPage",
@@ -39634,8 +39638,8 @@
   },
   {
    "module": "src/components",
-   "files": 262,
-   "lines": 37706,
+   "files": 260,
+   "lines": 37539,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -39719,7 +39723,6 @@
     "@radix-ui/react-slot",
     "@radix-ui/react-switch",
     "@radix-ui/react-tabs",
-    "@radix-ui/react-toast",
     "@radix-ui/react-toggle",
     "@radix-ui/react-tooltip",
     "@radix-ui/react-visually-hidden",
@@ -39727,7 +39730,8 @@
     "@testing-library/react",
     "@testing-library/user-event",
     "class-variance-authority",
-    "cmdk"
+    "cmdk",
+    "date-fns"
    ],
    "imports_modules": [
     "src/constants",
@@ -39913,7 +39917,7 @@
   {
    "module": "src/hooks",
    "files": 193,
-   "lines": 32972,
+   "lines": 32853,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40053,7 +40057,7 @@
    ],
    "exports": [
     "google-analytics.ts: initGA, trackEvent, trackPageView",
-    "use-toast.ts: reducer",
+    "use-toast.ts: ToastVariant, ToastActionElement, ToastProps, ToastResult, toast, useToast",
     "useAIAnalysisPage.ts: AIAnalysisResult, AIInsight, REPORT_TYPES_BY_FILTER, useAIAnalysisPage",
     "useAIInsights.ts: AIInsightType, AIInsight, AIInsightsMetadata, UseAIInsightsOptions, useAIInsights",
     "useAccessControl.ts: useAccessControl",
@@ -40096,10 +40100,10 @@
    "docs": [
     "google-analytics.ts: Google Analytics 4 (gtag). Sem VITE_GA_MEASUREMENT_ID nada e enviado: as chamadas continuam validas e simplesmente nao fazem efeito, para nao quebrar ambientes sem a tag.",
     "index.ts: Hooks barrel - simplified to avoid duplicate exports Import hooks directly from their files for best results",
+    "use-toast.ts: Ponte entre a API do antigo `useToast` e o `sonner`. O sistema temia duas filas de aviso independentes: o `sonner` (montado pelo `AppProviders`) e a fila de `@/hooks/use-toast`, renderizada so pelo `ui/toaster`. Agora existe uma so: `toast()` e `useToast().toast` chamam o `sonner` e o `<Toaster />` …",
     "useBulkActions.ts: ============================================================ BULK ACTIONS HOOK Ações em lote para múltiplos registros ============================================================",
     "useExport.ts: ============================================================ EXPORT HOOK Exportação de dados para CSV, Excel e PDF ============================================================",
-    "useSavedFilters.ts: ============================================================ SAVED FILTERS HOOK Gerenciamento de filtros salvos por usuário e entidade ============================================================",
-    "useVersions.ts: ============================================================ ENTITY VERSIONS HOOK Versionamento e histórico de alterações de entidades ============================================================"
+    "useSavedFilters.ts: ============================================================ SAVED FILTERS HOOK Gerenciamento de filtros salvos por usuário e entidade ============================================================"
    ],
    "deps": [
     "@tanstack/react-query",
@@ -40595,7 +40599,7 @@
   {
    "module": "src/providers",
    "files": 8,
-   "lines": 654,
+   "lines": 652,
    "tables": [
     "companies",
     "user_roles"
@@ -40727,7 +40731,7 @@
   {
    "module": "src/test",
    "files": 154,
-   "lines": 25033,
+   "lines": 25035,
    "tables": [
     "application_rules",
     "badges",
@@ -47148,6 +47152,11 @@
     "file": "src/constants/routes.ts",
     "name": "SETTINGS_ROUTES",
     "values": "ROUTES.SETTINGS, ROUTES.SETTINGS_PROFILE, ROUTES.SETTINGS_SECURITY, ROUTES.SETTINGS_NOTIFICATIONS, ROUTES.SETTINGS_INTEGRATIONS, ROUTES.SETTINGS_BILLING, ROUTES.SETTINGS_API,"
+   },
+   {
+    "file": "src/hooks/use-toast.ts",
+    "name": "ToastVariant",
+    "values": "default | destructive | success | warning | info"
    },
    {
     "file": "src/hooks/useAIInsights.ts",
@@ -62080,16 +62089,6 @@
     "value": "'20.0.0'"
    },
    {
-    "file": "src/hooks/use-toast.ts",
-    "name": "TOAST_LIMIT",
-    "value": "1"
-   },
-   {
-    "file": "src/hooks/use-toast.ts",
-    "name": "TOAST_REMOVE_DELAY",
-    "value": "1000000"
-   },
-   {
     "file": "src/hooks/useActiveEmployees.ts",
     "name": "ONLINE_WINDOW_MS",
     "value": "5"
@@ -64072,60 +64071,6 @@
     "file": "src/guards/index.tsx",
     "field": "role",
     "value": "admin",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/use-toast.ts",
-    "field": "type",
-    "value": "REMOVE_TOAST",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/use-toast.ts",
-    "field": "type",
-    "value": "UPDATE_TOAST",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/use-toast.ts",
-    "field": "type",
-    "value": "DISMISS_TOAST",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/use-toast.ts",
-    "field": "type",
-    "value": "ADD_TOAST",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/use-toast.ts",
-    "field": "type",
-    "value": "DISMISS_TOAST",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/use-toast.ts",
-    "field": "type",
-    "value": "ADD_TOAST",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/use-toast.ts",
-    "field": "type",
-    "value": "UPDATE_TOAST",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/use-toast.ts",
-    "field": "type",
-    "value": "DISMISS_TOAST",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/use-toast.ts",
-    "field": "type",
-    "value": "REMOVE_TOAST",
     "kind": "compara"
    },
    {
@@ -89638,22 +89583,6 @@
       "compara:src/components/versions/EntityVersionsPanel.tsx",
       "escreve:src/hooks/useVersions.ts"
      ],
-     "REMOVE_TOAST": [
-      "compara:src/hooks/use-toast.ts",
-      "escreve:src/hooks/use-toast.ts"
-     ],
-     "UPDATE_TOAST": [
-      "compara:src/hooks/use-toast.ts",
-      "escreve:src/hooks/use-toast.ts"
-     ],
-     "DISMISS_TOAST": [
-      "compara:src/hooks/use-toast.ts",
-      "escreve:src/hooks/use-toast.ts"
-     ],
-     "ADD_TOAST": [
-      "compara:src/hooks/use-toast.ts",
-      "escreve:src/hooks/use-toast.ts"
-     ],
      "positive": [
       "escreve:src/hooks/useAIAnalysisPage.ts"
      ],
@@ -103987,7 +103916,7 @@
   },
   "src/components/PolicyAcknowledgmentDialog.tsx": {
    "path": "src/components/PolicyAcknowledgmentDialog.tsx",
-   "lines": 446,
+   "lines": 450,
    "exports": [
     "interface AcknowledgmentRecordInput",
     "interface AcknowledgmentInsertResult",
@@ -104082,7 +104011,7 @@
   },
   "src/components/PolicyGate.tsx": {
    "path": "src/components/PolicyGate.tsx",
-   "lines": 162,
+   "lines": 164,
    "exports": [
     "function PolicyGate"
    ],
@@ -106672,7 +106601,7 @@
   },
   "src/components/ui/index.ts": {
    "path": "src/components/ui/index.ts",
-   "lines": 78,
+   "lines": 76,
    "errors": [
     ";\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent } from "
    ],
@@ -106787,7 +106716,7 @@
   },
   "src/components/ui/sonner.tsx": {
    "path": "src/components/ui/sonner.tsx",
-   "lines": 61,
+   "lines": 62,
    "temporal": [
     "setTimeout(() => { node.remove(); }, 2000);"
    ]
@@ -106809,17 +106738,6 @@
    "lines": 24,
    "exports": [
     "type TextareaProps"
-   ]
-  },
-  "src/components/ui/toast.tsx": {
-   "path": "src/components/ui/toast.tsx",
-   "lines": 147
-  },
-  "src/components/ui/toaster.tsx": {
-   "path": "src/components/ui/toaster.tsx",
-   "lines": 25,
-   "exports": [
-    "function Toaster"
    ]
   },
   "src/components/ui/toggle.tsx": {
@@ -107278,66 +107196,24 @@
   },
   "src/hooks/use-toast.ts": {
    "path": "src/hooks/use-toast.ts",
-   "lines": 187,
+   "lines": 68,
    "exports": [
-    "const reducer"
+    "type ToastVariant",
+    "type ToastActionElement",
+    "type ToastProps",
+    "type ToastResult",
+    "function toast",
+    "function useToast"
    ],
-   "params": [
+   "enums": [
     {
-     "name": "TOAST_LIMIT",
-     "value": "1"
-    },
-    {
-     "name": "TOAST_REMOVE_DELAY",
-     "value": "1000000"
+     "name": "ToastVariant",
+     "values": "default | destructive | success | warning | info"
     }
    ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "REMOVE_TOAST",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "UPDATE_TOAST",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "DISMISS_TOAST",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "ADD_TOAST",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "DISMISS_TOAST",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "ADD_TOAST",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "UPDATE_TOAST",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "DISMISS_TOAST",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "REMOVE_TOAST",
-     "kind": "compara"
-    }
+   "doc": "Ponte entre a API do antigo `useToast` e o `sonner`. O sistema temia duas filas de aviso independentes: o `sonner` (montado pelo `AppProviders`) e a fila de `@/hooks/use-toast`, renderizada so pelo `ui/toaster`. Agora existe uma so: `toast()` e `useToast().toast` chamam o `sonner` e o `<Toaster />` …",
+   "hooks": [
+    "useToast"
    ]
   },
   "src/hooks/useAIAnalysisPage.ts": {
@@ -122018,7 +121894,7 @@
   },
   "src/providers/AppProviders.tsx": {
    "path": "src/providers/AppProviders.tsx",
-   "lines": 36,
+   "lines": 34,
    "exports": [
     "const AppProviders"
    ]
@@ -125855,7 +125731,7 @@
   },
   "src/test/policy-gate.test.tsx": {
    "path": "src/test/policy-gate.test.tsx",
-   "lines": 122,
+   "lines": 124,
    "is_test": true,
    "tests": [
     "PolicyGate",
@@ -141008,10 +140884,36 @@
   }
  },
  "git": {
-  "sha": "35d53505d87744800075c0d2b386f43f4a913645",
+  "sha": "8dda972beb2fb8894623208991c461f5f05f3718",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "8dda972be",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: troca Acesso Bloqueado por convite ao aceite e explica o botao da foto (E067) (#1018)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/PolicyAcknowledgmentDialog.tsx",
+     "src/components/PolicyGate.tsx",
+     "src/test/policy-gate.test.tsx"
+    ]
+   },
+   {
+    "sha": "dd53c8208",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(ui): E058 um unico sistema de avisos, todos pelo sonner (#1013)",
+    "files": [
+     "src/components/ui/index.ts",
+     "src/components/ui/sonner.tsx",
+     "src/components/ui/toast.tsx",
+     "src/components/ui/toaster.tsx",
+     "src/hooks/use-toast.ts",
+     "src/providers/AppProviders.tsx"
+    ]
+   },
    {
     "sha": "35d53505d",
     "date": "2026-12-29",
@@ -141853,46 +141755,12 @@
      "src/pages/admin/DisasterRecoveryPage.tsx",
      "src/pages/admin/PlanRequestsPage.tsx"
     ]
-   },
-   {
-    "sha": "e9319c621",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(a11y): um só atalho para o conteúdo e nomes claros nas áreas de navegação (E130) (#975)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "index.html",
-     "src/components/AppSidebar.tsx",
-     "src/components/Header.tsx",
-     "src/components/layout/BottomNav.tsx",
-     "src/i18n/locales/de.json",
-     "src/i18n/locales/en.json",
-     "src/i18n/locales/es.json",
-     "src/i18n/locales/fr.json",
-     "src/i18n/locales/it.json",
-     "src/i18n/locales/pt.json",
-     "src/layouts/MainLayout.tsx",
-     "src/test/header-enhanced.test.tsx",
-     "src/test/header-feedback.test.tsx",
-     "src/test/header-help-center.test.tsx"
-    ]
-   },
-   {
-    "sha": "6e6aa6ceb",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(i18n): traduzir filtros, selo, botão e data da lista de Alertas (E133) (#978)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/AlertFilters.tsx",
-     "src/components/AlertList.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    26
+    25
    ],
    [
     "src/pages/GamificationPage.tsx",
@@ -141905,10 +141773,6 @@
    [
     "src/pages/CalendarPage.tsx",
     6
-   ],
-   [
-    "src/components/Header.tsx",
-    5
    ],
    [
     "src/pages/DevicesPage.tsx",
@@ -141929,6 +141793,10 @@
    [
     "src/components/ui/select.tsx",
     5
+   ],
+   [
+    "src/components/Header.tsx",
+    4
    ],
    [
     "src/components/ScrollToTopButton.tsx",

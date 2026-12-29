@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35d53505d8` · branch `main` · 2026-12-29 12:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8dda972beb` · branch `main` · 2026-12-29 12:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -274,6 +274,7 @@
 | `PUBLIC_ROUTES` (TS) | ROUTES.LOGIN, ROUTES.REGISTER, ROUTES.FORGOT_PASSWORD, ROUTES.RESET_PASSWORD, ROUTES.VERIFY_EMAIL, |  | `src/constants/routes.ts` |
 | `ADMIN_ROUTES` (TS) | ROUTES.ADMIN, ROUTES.ADMIN_USERS, ROUTES.ADMIN_ROLES, ROUTES.ADMIN_DEPARTMENTS, ROUTES.ADMIN_TEAMS, ROUTES.ADMIN_AUDIT, ROUTES.ADMIN_SECURITY, ROUTES.ADMIN_COMPLIANCE_FRAMEWORKS, ROUTES.ADMIN_SCREEN_PRIVACY, ROUTES.ADMIN_FINOPS, ROUTES.ADMIN_DISASTER_RECOVERY, ROUTES.ADMIN_FORENSICS, ROUTES.ADMIN_BE … |  | `src/constants/routes.ts` |
 | `SETTINGS_ROUTES` (TS) | ROUTES.SETTINGS, ROUTES.SETTINGS_PROFILE, ROUTES.SETTINGS_SECURITY, ROUTES.SETTINGS_NOTIFICATIONS, ROUTES.SETTINGS_INTEGRATIONS, ROUTES.SETTINGS_BILLING, ROUTES.SETTINGS_API, |  | `src/constants/routes.ts` |
+| `ToastVariant` (TS) | default \| destructive \| success \| warning \| info |  | `src/hooks/use-toast.ts` |
 | `AIInsightType` (TS) | anomaly \| trend \| recommendation \| prediction |  | `src/hooks/useAIInsights.ts` |
 | `AnomalySeverity` (TS) | low \| medium \| high \| critical |  | `src/hooks/useAnomalyDetection.ts` |
 | `ProductivityCategory` (TS) | productive \| neutral \| unproductive |  | `src/hooks/useAppCategories.ts` |
@@ -306,8 +307,7 @@
 | `FeedbackCategory` (TS) | geral \| bug \| sugestao \| elogio |  | `src/hooks/useFeedback.ts` |
 | `TransferVerdict` (TS) | allowed \| blocked \| flagged |  | `src/hooks/useFileTransfers.ts` |
 | `TransferSensitivity` (TS) | unclassified \| public \| internal \| confidential \| restricted |  | `src/hooks/useFileTransfers.ts` |
-| `TRANSFER_CHANNELS` (TS) | "usb", "browser_upload", "browser_download", "cloud_sync", "email_attach", "network_share", "print", |  | `src/hooks/useFileTransfers.ts` |
-| … +208 linhas — lista completa em `context.json` | | | |
+| … +209 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

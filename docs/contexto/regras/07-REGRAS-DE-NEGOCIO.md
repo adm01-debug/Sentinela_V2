@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35d53505d8` · branch `main` · 2026-12-29 12:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8dda972beb` · branch `main` · 2026-12-29 12:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -784,18 +784,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 
 | Campo | Valor | Uso | Onde |
 |---|---|---|---|
-| `type` | `ADD_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
-| `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `Feature` | compara | `src/components/geofence/PolygonUpload.tsx` |
 | `type` | `FeatureCollection` | compara | `src/components/geofence/PolygonUpload.tsx` |
 | `type` | `POLYGON` | escreve | `supabase/functions/check-geofence/geoRules_test.ts` |
 | `type` | `Point` | escreve | `supabase/functions/_shared/schemas_test.ts`<br>`supabase/functions/check-geofence/geoRules_test.ts` |
 | `type` | `Polygon` | compara, escreve | `src/components/geofence/PolygonUpload.tsx`<br>`src/hooks/useGeofencingPage.ts`<br>`supabase/functions/_shared/schemas_test.ts`<br>`supabase/functions/check-geofence/geoRules_test.ts` |
-| `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `SKIP_WAITING` | compara, escreve | `public/sw-enhanced.js`<br>`src/hooks/useServiceWorker.ts` |
 | `type` | `Tipo` | escreve | `supabase/functions/_shared/violationEmail.ts` |
 | `type` | `Type` | escreve | `supabase/functions/_shared/violationEmail.ts` |
-| `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `abnormal_user_activity` | escreve | `supabase/functions/predict-anomaly/anomalyRules.ts` |
 | `type` | `actions` | compara, escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/_shared/slackReplay_test.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `activity` | compara, escreve | `src/types/report.ts`<br>`supabase/functions/generate-report/index.ts`<br>`supabase/functions/natural-language-query/index.ts` |
@@ -1097,6 +1093,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | PUBLIC_ROUTES | ROUTES.LOGIN, ROUTES.REGISTER, ROUTES.FORGOT_PASSWORD, ROUTES.RESET_PASSWORD, ROUTES.VERIFY_EMAIL, | `src/constants/routes.ts` |
 | ADMIN_ROUTES | ROUTES.ADMIN, ROUTES.ADMIN_USERS, ROUTES.ADMIN_ROLES, ROUTES.ADMIN_DEPARTMENTS, ROUTES.ADMIN_TEAMS, ROUTES.ADMIN_AUDIT, ROUTES.ADMIN_SECURITY, ROUTES.ADMIN_COMPLIANCE_FRAMEWORKS, ROUTES.ADMIN_SCREEN_PRIVACY, ROUTES.ADMIN_FINOPS, ROUTES.ADMIN_DISASTER_RECOVERY, ROUTES.ADMIN_FORENSICS, ROUTES.ADMIN_BE … | `src/constants/routes.ts` |
 | SETTINGS_ROUTES | ROUTES.SETTINGS, ROUTES.SETTINGS_PROFILE, ROUTES.SETTINGS_SECURITY, ROUTES.SETTINGS_NOTIFICATIONS, ROUTES.SETTINGS_INTEGRATIONS, ROUTES.SETTINGS_BILLING, ROUTES.SETTINGS_API, | `src/constants/routes.ts` |
+| ToastVariant | default \| destructive \| success \| warning \| info | `src/hooks/use-toast.ts` |
 | AIInsightType | anomaly \| trend \| recommendation \| prediction | `src/hooks/useAIInsights.ts` |
 | AnomalySeverity | low \| medium \| high \| critical | `src/hooks/useAnomalyDetection.ts` |
 | ProductivityCategory | productive \| neutral \| unproductive | `src/hooks/useAppCategories.ts` |
@@ -2498,8 +2495,6 @@ _nenhum item encontrado_
 | `UA_MAX` | `80` | `src/components/security/SessionHistoryTab.tsx` |
 | `TOTAL_MINUTES` | `24` | `src/components/timeline/DailyJourneyTimeline.tsx` |
 | `APP_VERSION` | `'20.0.0'` | `src/constants/index.ts` |
-| `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
-| `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |
 | `ONLINE_WINDOW_MS` | `5` | `src/hooks/useActiveEmployees.ts` |
 | `APP_TIME_ZONE` | `"America/Sao_Paulo"` | `src/hooks/useActivityHeatmap.ts` |
 | `MIN_UPLOAD_MB` | `1` | `src/hooks/useAppConfigPage.ts` |
@@ -2743,7 +2738,9 @@ _nenhum item encontrado_
 | `MEDIA_TAXII` | `"application/stix+json;version=2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
 | `TAXII_VERSAO` | `"2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
 | `EMPRESA` | `"aaaaaaaa-0000-0000-0000-000000000001"` | `supabase/functions/stix-taxii/taxiiRules_test.ts` |
-| … +13 linhas — lista completa em `context.json` | | |
+| `PAGINA_FONTE` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
+| `LOTE_ESCRITA` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
+| … +11 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
