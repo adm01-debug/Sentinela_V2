@@ -256,8 +256,8 @@ export default function SentimentPage() {
                   <CardContent className="flex items-start gap-3 py-4 text-sm">
                     <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                     <p>
-                      Nenhum funcionário tem sinal em metade dos eventos do periodo. Os conectores
-                      provavelmente publicam reacao so em parte das interacoes. Nesse caso o numero
+                      Nenhum funcionário tem sinal em metade dos eventos do período. Os conectores
+                      provavelmente publicam reação só em parte das interacoes. Nesse caso o numero
                       descreve uma minoria, entao a tela nao trata nenhum tom como conclusao.
                     </p>
                   </CardContent>

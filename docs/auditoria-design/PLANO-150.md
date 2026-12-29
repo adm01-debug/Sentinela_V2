@@ -225,7 +225,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E146 — Barrar cor solta e tamanho de letra avulso em código novo (A/P)
 - [x] E147 — Testar sozinho se as telas principais cabem na largura e mostram 8 linhas (A/M)
 - [x] E148 — Criar a página de referência visual com cores, textos e componentes (M/M)
-- [ ] E149 — Criar trava automática contra texto novo sem acento ou em inglês (M/M)
+- [x] E149 — Criar trava automática contra texto novo sem acento ou em inglês (M/M)
 - [x] E150 — Limpar do estilo as classes, animações e variáveis que nenhuma tela usa (B/P)
 
 ## Onda 1 — Quebras (37 etapas)
@@ -2333,7 +2333,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `ls scripts/ci/textos-ptbr.mjs 2>/dev/null | wc -l` → >=1 (hoje 0). `node --test scripts/ci/textos-ptbr.unit.mjs` passa; um texto novo "Nao foi possivel" em uma tela faz `node scripts/ci/textos-ptbr.mjs` falhar com arquivo e linha.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E134 a E138, E143 a E145
-- Status: [ ]
+- Status: [x]
 
 ### E150 — Limpar do estilo as classes, animações e variáveis que nenhuma tela usa
 
