@@ -57,7 +57,11 @@ function BreadcrumbsBase({ className, showHome = true }: BreadcrumbsProps) {
             existe: false,
           });
         }
-        path = segments.slice(0, -1).join("/") || (segments.length > 1 ? "/" : "");
+        // Caminho intermediario (ex.: /admin/dlp) segue o pai declarado;
+        // so desce um segmento quando o mapa nao diz nada.
+        path =
+          ROUTE_PARENTS[path] ??
+          (segments.slice(0, -1).join("/") || (segments.length > 1 ? "/" : ""));
       }
     }
 

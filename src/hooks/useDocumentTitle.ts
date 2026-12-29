@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { getRouteName } from '@/constants/route-names';
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { getRouteName } from "@/constants/route-names";
 
-const BASE_TITLE = 'Sentinela';
+const BASE_TITLE = "Sentinela";
 
 /**
  * Auto-sets document title based on current route.

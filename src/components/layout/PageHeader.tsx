@@ -15,6 +15,16 @@ interface PageHeaderProps {
   showBackButton?: boolean;
 }
 
+/** `useLocation` fora de um <Router> derruba a tela; o nome da rota e opcional. */
+function useOptionalPathname(): string {
+  try {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    return useLocation().pathname;
+  } catch {
+    return "";
+  }
+}
+
 export function PageHeader({
   title,
   description,
@@ -23,7 +33,7 @@ export function PageHeader({
   className,
   showBackButton = true,
 }: PageHeaderProps) {
-  const { pathname } = useLocation();
+  const pathname = useOptionalPathname();
   const { t } = useTranslation();
   const resolvedTitle = title ?? getRouteName(pathname, t) ?? "";
 
