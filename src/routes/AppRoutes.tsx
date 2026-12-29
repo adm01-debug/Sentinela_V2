@@ -120,6 +120,7 @@ const VerifyReportPage = lazy(() => import("@/pages/VerifyReportPage"));
 const MonitoringPoliciesPublicPage = lazy(() => import("@/pages/MonitoringPoliciesPage"));
 const LiveViewPage = lazy(() => import("@/pages/LiveViewPage"));
 const LiveViewSimulatorPage = lazy(() => import("@/pages/dev/LiveViewSimulatorPage"));
+const DesignSystemPage = lazy(() => import("@/pages/dev/DesignSystemPage"));
 const IceDiagnosticsPage = lazy(() => import("@/pages/admin/IceDiagnosticsPage"));
 const LiveViewReportPage = lazy(() => import("@/pages/admin/LiveViewReportPage"));
 const AcknowledgmentReportPage = lazy(() => import("@/pages/admin/AcknowledgmentReportPage"));
@@ -151,7 +152,8 @@ export const AppRoutes = () => (
       <Routes>
         {/* Simuladores de desenvolvimento. Ficam FORA de qualquer guard, entao
             em producao qualquer anonimo abria /dev/chart-simulation,
-            /dev/verify-simulator e /dev/live-view-simulator no dominio real.
+            /dev/verify-simulator, /dev/live-view-simulator e /dev/design-system
+            no dominio real.
             `import.meta.env.DEV` e resolvido no build: no bundle de producao
             estas rotas nao existem, e os tres chunks saem do bundle. */}
         {import.meta.env.DEV && (
@@ -159,6 +161,7 @@ export const AppRoutes = () => (
             <Route path="/dev/chart-simulation" element={<ChartSimulationPage />} />
             <Route path="/dev/verify-simulator" element={<VerifyReportSimulatorPage />} />
             <Route path="/dev/live-view-simulator" element={<LiveViewSimulatorPage />} />
+            <Route path="/dev/design-system" element={<DesignSystemPage />} />
           </>
         )}
 
