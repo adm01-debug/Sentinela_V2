@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4ef03f32d379380738ffffa643ae7d33ddad6f54",
+  "sha": "2c1704da34958133650fe374b67caec06704b22e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 07:45 UTC",
+  "generated_at": "2026-12-29 08:03 UTC",
   "files_total": 2498,
   "code_files": 1843,
-  "code_lines": 280211
+  "code_lines": 280151
  },
  "version": "1.3.2",
- "facts_hash": "5889e746d198c261",
+ "facts_hash": "a36f8ca8e68fbd7c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -34053,7 +34053,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 25
    },
    {
     "path": "/integrations",
@@ -39635,7 +39635,7 @@
   {
    "module": "src/components",
    "files": 262,
-   "lines": 37774,
+   "lines": 37715,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -39913,7 +39913,7 @@
   {
    "module": "src/hooks",
    "files": 193,
-   "lines": 32966,
+   "lines": 32972,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40399,7 +40399,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 43390,
+   "lines": 43383,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -69096,7 +69096,7 @@
     "file": "src/components/productivity/WeeklyRankingCard.tsx",
     "name": "rankIcon",
     "params": "index: number",
-    "body": "if (index === 0) return <Trophy className=\"text-warning h-4 w-4\" aria-label=\"1º lugar\" />; if (index === 1) return <Medal className=\"text-muted-foreground h-4 w-4\" aria-label=\"2º lugar\" />; if (index === 2) return <Award className=\"text-warning/70 h-4 w-4\" aria-label=\"3º lugar\" />; return <span className=\"text-muted-foreground w-4 text-center text-xs\">{index + 1}</span>;"
+    "body": "if (index === 0) return <Trophy className=\"text-warning h-4 w-4\" aria-label=\"1º lugar\" />; if (index === 1) return <Medal className=\"text-muted-foreground h-4 w-4\" aria-label=\"2º lugar\" />; if (index === 2) return <Award className=\"text-warning h-4 w-4\" aria-label=\"3º lugar\" />; return <span className=\"text-muted-foreground w-4 text-center text-xs\">{index + 1}</span>;"
    },
    {
     "file": "src/components/security/IPWhitelistManager.tsx",
@@ -103553,7 +103553,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 517,
+   "lines": 515,
    "exports": [
     "const AppSidebar"
    ],
@@ -104258,7 +104258,7 @@
   },
   "src/components/ViolationsByEmployeeChart.tsx": {
    "path": "src/components/ViolationsByEmployeeChart.tsx",
-   "lines": 83,
+   "lines": 85,
    "exports": [
     "function ViolationsByEmployeeChart"
    ]
@@ -104854,7 +104854,7 @@
   },
   "src/components/charts/BaseAreaChart.tsx": {
    "path": "src/components/charts/BaseAreaChart.tsx",
-   "lines": 109,
+   "lines": 101,
    "exports": [
     "interface AreaSeriesConfig",
     "function BaseAreaChart"
@@ -104862,7 +104862,7 @@
   },
   "src/components/charts/BaseBarChart.tsx": {
    "path": "src/components/charts/BaseBarChart.tsx",
-   "lines": 117,
+   "lines": 109,
    "exports": [
     "interface BarSeriesConfig",
     "function BaseBarChart"
@@ -104870,14 +104870,14 @@
   },
   "src/components/charts/BaseDonutChart.tsx": {
    "path": "src/components/charts/BaseDonutChart.tsx",
-   "lines": 77,
+   "lines": 69,
    "exports": [
     "function BaseDonutChart"
    ]
   },
   "src/components/charts/BaseHeatmap.tsx": {
    "path": "src/components/charts/BaseHeatmap.tsx",
-   "lines": 94,
+   "lines": 90,
    "exports": [
     "function BaseHeatmap"
    ],
@@ -104887,7 +104887,7 @@
   },
   "src/components/charts/BaseLineChart.tsx": {
    "path": "src/components/charts/BaseLineChart.tsx",
-   "lines": 95,
+   "lines": 87,
    "exports": [
     "interface LineSeriesConfig",
     "function BaseLineChart"
@@ -104895,14 +104895,14 @@
   },
   "src/components/charts/BasePieChart.tsx": {
    "path": "src/components/charts/BasePieChart.tsx",
-   "lines": 76,
+   "lines": 68,
    "exports": [
     "function BasePieChart"
    ]
   },
   "src/components/charts/BaseRadarChart.tsx": {
    "path": "src/components/charts/BaseRadarChart.tsx",
-   "lines": 89,
+   "lines": 83,
    "exports": [
     "interface RadarSeriesConfig",
     "function BaseRadarChart"
@@ -104910,7 +104910,7 @@
   },
   "src/components/charts/BaseScatterChart.tsx": {
    "path": "src/components/charts/BaseScatterChart.tsx",
-   "lines": 97,
+   "lines": 91,
    "exports": [
     "interface ScatterSeriesConfig",
     "function BaseScatterChart"
@@ -105024,7 +105024,7 @@
   },
   "src/components/compliance/MyDsarRequestsCard.tsx": {
    "path": "src/components/compliance/MyDsarRequestsCard.tsx",
-   "lines": 177,
+   "lines": 174,
    "exports": [
     "function MyDsarRequestsCard"
    ],
@@ -105748,7 +105748,7 @@
     {
      "name": "rankIcon",
      "params": "index: number",
-     "body": "if (index === 0) return <Trophy className=\"text-warning h-4 w-4\" aria-label=\"1º lugar\" />; if (index === 1) return <Medal className=\"text-muted-foreground h-4 w-4\" aria-label=\"2º lugar\" />; if (index === 2) return <Award className=\"text-warning/70 h-4 w-4\" aria-label=\"3º lugar\" />; return <span className=\"text-muted-foreground w-4 text-center text-xs\">{index + 1}</span>;"
+     "body": "if (index === 0) return <Trophy className=\"text-warning h-4 w-4\" aria-label=\"1º lugar\" />; if (index === 1) return <Medal className=\"text-muted-foreground h-4 w-4\" aria-label=\"2º lugar\" />; if (index === 2) return <Award className=\"text-warning h-4 w-4\" aria-label=\"3º lugar\" />; return <span className=\"text-muted-foreground w-4 text-center text-xs\">{index + 1}</span>;"
     }
    ]
   },
@@ -108460,7 +108460,7 @@
   },
   "src/hooks/useChartColors.ts": {
    "path": "src/hooks/useChartColors.ts",
-   "lines": 36,
+   "lines": 42,
    "exports": [
     "function useChartColors"
    ],
@@ -119091,7 +119091,7 @@
   },
   "src/pages/CalendarPage.tsx": {
    "path": "src/pages/CalendarPage.tsx",
-   "lines": 285,
+   "lines": 282,
    "exports": [
     "function CalendarPage"
    ],
@@ -119439,7 +119439,7 @@
   },
   "src/pages/HoursTrackingPage.tsx": {
    "path": "src/pages/HoursTrackingPage.tsx",
-   "lines": 343,
+   "lines": 341,
    "exports": [
     "default HoursTrackingPage"
    ],
@@ -119820,7 +119820,7 @@
   },
   "src/pages/ProjectsPage.tsx": {
    "path": "src/pages/ProjectsPage.tsx",
-   "lines": 783,
+   "lines": 781,
    "exports": [
     "default ProjectsPage"
    ],
@@ -120776,7 +120776,7 @@
   },
   "src/pages/admin/DLPPoliciesPage.tsx": {
    "path": "src/pages/admin/DLPPoliciesPage.tsx",
-   "lines": 458,
+   "lines": 456,
    "exports": [
     "function DLPPoliciesPage"
    ],
@@ -121015,7 +121015,7 @@
   },
   "src/pages/admin/EdgeFunctionDashboard.tsx": {
    "path": "src/pages/admin/EdgeFunctionDashboard.tsx",
-   "lines": 233,
+   "lines": 235,
    "exports": [
     "default EdgeFunctionDashboard"
    ],
@@ -141008,10 +141008,122 @@
   }
  },
  "git": {
-  "sha": "4ef03f32d379380738ffffa643ae7d33ddad6f54",
+  "sha": "2c1704da34958133650fe374b67caec06704b22e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "2c1704da3",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "refactor(ui): design E041-E048 sem churn de formatacao (#1002)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/AppSidebar.tsx",
+     "src/components/ApplicationBreakdown.tsx",
+     "src/components/ApplicationRuleRow.tsx",
+     "src/components/Header.tsx",
+     "src/components/KeyboardShortcutsDialog.tsx",
+     "src/components/MonitoringNotice.tsx",
+     "src/components/NetworkStatusBanner.tsx",
+     "src/components/PWAInstallPrompt.tsx",
+     "src/components/ScreenCapturesCard.tsx",
+     "src/components/ScrollToTopButton.tsx",
+     "src/components/ServiceWorkerUpdateNotice.tsx",
+     "src/components/SettingsAuditLog.tsx",
+     "src/components/ViolationsByEmployeeChart.tsx",
+     "src/components/ViolationsBySeverityChart.tsx",
+     "src/components/ViolationsTrendChart.tsx",
+     "src/components/WelcomeBanner.tsx",
+     "src/components/admin/SlackUptimeHistoryCard.tsx",
+     "src/components/admin/telemetry/TelemetryCharts.tsx",
+     "src/components/auth/PasswordResetRequestForm.tsx",
+     "src/components/auth/PasswordStrengthChecker.tsx",
+     "src/components/charts/BaseAreaChart.tsx",
+     "src/components/charts/BaseBarChart.tsx",
+     "src/components/charts/BaseDonutChart.tsx",
+     "src/components/charts/BaseHeatmap.tsx",
+     "src/components/charts/BaseLineChart.tsx",
+     "src/components/charts/BasePieChart.tsx",
+     "src/components/charts/BaseRadarChart.tsx",
+     "src/components/charts/BaseScatterChart.tsx",
+     "src/components/compliance/MyDsarRequestsCard.tsx",
+     "src/components/dashboard/PresentationMode.tsx",
+     "src/components/dashboard/SecurityPostureCard.tsx",
+     "src/components/dashboard/heatmaps.tsx",
+     "src/components/disputes/SlaAlertsBadge.tsx",
+     "src/components/employees/ForensicTimelineTab.tsx",
+     "src/components/layout/BottomNav.tsx",
+     "src/components/layout/Breadcrumbs.tsx",
+     "src/components/map/OsmMap.tsx",
+     "src/components/navigation/BackButton.tsx",
+     "src/components/productivity/ProductivityCategoryDonut.tsx",
+     "src/components/productivity/WeeklyInsightsCard.tsx",
+     "src/components/productivity/WeeklyRankingCard.tsx",
+     "src/components/security/ReauthDialog.tsx",
+     "src/components/timeline/DailyJourneyTimeline.tsx",
+     "src/components/ui/DatePicker.tsx",
+     "src/components/ui/Feedback.tsx",
+     "src/components/ui/Lightbox.tsx",
+     "src/components/ui/LoadingSpinner.tsx",
+     "src/components/ui/LoadingStates.tsx",
+     "src/components/ui/SkipLinks.tsx",
+     "src/components/ui/StatusBadge.tsx",
+     "src/components/ui/TrendIndicators.tsx",
+     "src/components/ui/alert-dialog.tsx",
+     "src/components/ui/avatar.tsx",
+     "src/components/ui/calendar.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/dropdown-menu.tsx",
+     "src/components/ui/popover.tsx",
+     "src/components/ui/select.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/components/ui/table.tsx",
+     "src/components/ui/toast.tsx",
+     "src/components/ui/tooltip.tsx",
+     "src/components/violations/ViolationDetailDialog.tsx",
+     "src/components/violations/ViolationDisputeDialog.tsx",
+     "src/components/violations/ViolationTimelineDialog.tsx",
+     "src/hooks/useChartColors.ts",
+     "src/index.css",
+     "src/pages/AlertsPage.tsx",
+     "src/pages/AttendancePage.tsx",
+     "src/pages/Auth.tsx",
+     "src/pages/CalendarPage.tsx",
+     "src/pages/CompliancePage.tsx",
+     "src/pages/DevicesPage.tsx",
+     "src/pages/GamificationPage.tsx",
+     "src/pages/HoursTrackingPage.tsx",
+     "src/pages/MonitoringPage.tsx",
+     "src/pages/NotFoundPage.tsx",
+     "src/pages/ProfileSettingsPage.tsx",
+     "src/pages/ProjectsPage.tsx",
+     "src/pages/ResetPasswordPage.tsx",
+     "src/pages/ScheduledReportsPage.tsx",
+     "src/pages/TimeClockPage.tsx",
+     "src/pages/TrendForecastPage.tsx",
+     "src/pages/VerifyReportPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/admin/BenchmarkingPage.tsx",
+     "src/pages/admin/ComplianceFrameworksPage.tsx",
+     "src/pages/admin/DLPPoliciesPage.tsx",
+     "src/pages/admin/DisputeEscalationAuditPage.tsx",
+     "src/pages/admin/EdgeFunctionDashboard.tsx",
+     "src/pages/admin/FeatureFlagsPage.tsx",
+     "src/pages/admin/FinopsPage.tsx",
+     "src/pages/admin/IntegrationsHealthPage.tsx",
+     "src/pages/admin/SIEMPage.tsx",
+     "src/pages/admin/TelemetryComponents.tsx",
+     "src/pages/admin/TelemetryTable.tsx",
+     "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
+     "src/pages/admin/ueba/UEBADashboardPage.tsx",
+     "src/pages/admin/ueba/UEBASettingsPage.tsx",
+     "src/pages/dashboard/DashboardCards.tsx",
+     "src/pages/dashboard/DashboardCharts.tsx",
+     "src/test/base-donut-chart.test.tsx",
+     "src/test/improvements-verification.test.ts"
+    ]
+   },
    {
     "sha": "4ef03f32d",
     "date": "2026-12-29",
@@ -141690,30 +141802,6 @@
      "src/test/policy-exemptions.test.tsx",
      "src/test/violations-bulk-resolve.test.tsx"
     ]
-   },
-   {
-    "sha": "faa466fcb",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "E127: busca, filtros e abas no endereco das telas de pessoas + CI verde (#969)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/orphan-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/ui/Headers.tsx",
-     "src/hooks/useEmployeesPage.ts",
-     "src/hooks/useGamificationPage.ts",
-     "src/pages/DepartmentsPage.tsx",
-     "src/pages/EmployeeDetailPage.tsx",
-     "src/pages/GamificationPage.tsx",
-     "src/pages/OrgChartPage.tsx",
-     "src/pages/TeamDetailPage.tsx",
-     "src/pages/TeamsPage.tsx",
-     "src/pages/UsersPage.tsx",
-     "src/test/gamification-award-badge.test.tsx",
-     "src/test/gamification-period.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141723,22 +141811,46 @@
    ],
    [
     "src/pages/ViolationsPage.tsx",
-    6
+    7
    ],
    [
     "src/pages/GamificationPage.tsx",
     5
    ],
    [
+    "src/pages/admin/ComplianceFrameworksPage.tsx",
+    5
+   ],
+   [
     "src/pages/admin/DisputeEscalationAuditPage.tsx",
+    5
+   ],
+   [
+    "src/components/Header.tsx",
+    4
+   ],
+   [
+    "src/components/ui/select.tsx",
+    4
+   ],
+   [
+    "src/pages/CalendarPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/BenchmarkingPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/FinopsPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/SIEMPage.tsx",
     4
    ],
    [
     "src/pages/admin/DisputeMetricsPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/ComplianceFrameworksPage.tsx",
     4
    ],
    [
@@ -141758,43 +141870,19 @@
     4
    ],
    [
-    "src/pages/ApiKeysPage.tsx",
+    "src/components/AppSidebar.tsx",
     3
    ],
    [
-    "src/pages/admin/FinopsPage.tsx",
+    "src/components/ApplicationBreakdown.tsx",
     3
    ],
    [
-    "src/pages/admin/SIEMPage.tsx",
+    "src/components/ScreenCapturesCard.tsx",
     3
    ],
    [
-    "src/pages/CalendarPage.tsx",
-    3
-   ],
-   [
-    "src/pages/admin/SessionRecordingsPage.tsx",
-    3
-   ],
-   [
-    "src/pages/TimesheetsPage.tsx",
-    3
-   ],
-   [
-    "src/pages/UserDetailPage.tsx",
-    3
-   ],
-   [
-    "src/pages/UsersPage.tsx",
-    3
-   ],
-   [
-    "src/components/ui/select.tsx",
-    3
-   ],
-   [
-    "src/components/admin/ForensicCasesTab.tsx",
+    "src/components/dashboard/SecurityPostureCard.tsx",
     3
    ]
   ]

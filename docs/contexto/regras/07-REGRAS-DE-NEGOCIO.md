@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4ef03f32d3` · branch `main` · 2026-12-29 07:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2c1704da34` · branch `main` · 2026-12-29 08:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1977,7 +1977,7 @@ _nenhum item encontrado_
   ```
 - **rankIcon(index: number)** — `src/components/productivity/WeeklyRankingCard.tsx`
   ```
-  if (index === 0) return <Trophy className="text-warning h-4 w-4" aria-label="1º lugar" />; if (index === 1) return <Medal className="text-muted-foreground h-4 w-4" aria-label="2º lugar" />; if (index === 2) return <Award className="text-warning/70 h-4 w-4" aria-label="3º lugar" />; return <span className="text-muted-foreground w-4 text-center text-xs">{index + 1}</span>;
+  if (index === 0) return <Trophy className="text-warning h-4 w-4" aria-label="1º lugar" />; if (index === 1) return <Medal className="text-muted-foreground h-4 w-4" aria-label="2º lugar" />; if (index === 2) return <Award className="text-warning h-4 w-4" aria-label="3º lugar" />; return <span className="text-muted-foreground w-4 text-center text-xs">{index + 1}</span>;
   ```
 - **validateForm()** — `src/components/security/IPWhitelistManager.tsx`
   ```
