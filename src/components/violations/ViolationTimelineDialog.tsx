@@ -107,7 +107,7 @@ function offsetLabel(anchor: string, at: string) {
 
 /**
  * Timeline detalhada de uma violação: sequência cronológica de screenshots,
- * violações correlatas do mesmo colaborador e evidências ao redor do evento.
+ * violações correlatas do mesmo funcionário e evidências ao redor do evento.
  */
 export function ViolationTimelineDialog({
   violationId,
@@ -266,7 +266,7 @@ export function ViolationTimelineDialog({
               <div className="text-muted-foreground grid gap-2 text-xs sm:grid-cols-4">
                 {main.employee_name && (
                   <div>
-                    <div className="tracking-wide uppercase">Colaborador</div>
+                    <div className="tracking-wide uppercase">Funcionário</div>
                     <div className="text-foreground font-medium">{main.employee_name}</div>
                   </div>
                 )}
@@ -299,7 +299,12 @@ export function ViolationTimelineDialog({
 
             {/* Resumo correlações */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <StatChip icon={Camera} label="Screenshots" value={captureCount} tone="primary" />
+              <StatChip
+                icon={Camera}
+                label="Capturas de tela"
+                value={captureCount}
+                tone="primary"
+              />
               <StatChip
                 icon={AlertTriangle}
                 label="Violações correlatas"

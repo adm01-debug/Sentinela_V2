@@ -28,7 +28,7 @@ const LANES: Array<{
   { kind: "click", label: "Cliques", color: "bg-warning", icon: MousePointerClick },
   { kind: "idle", label: "Ociosidade", color: "bg-muted-foreground", icon: Coffee },
   { kind: "violation", label: "Violações", color: "bg-destructive", icon: AlertTriangle },
-  { kind: "screenshot", label: "Screenshots", color: "bg-info", icon: Image },
+  { kind: "screenshot", label: "Capturas de tela", color: "bg-info", icon: Image },
 ];
 
 const TOTAL_MINUTES = 24 * 60;

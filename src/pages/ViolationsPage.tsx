@@ -294,7 +294,7 @@ export default function ViolationsPage() {
                     );
                     void generateViolationsPdf({
                       violations,
-                      periodLabel: `${violations.length} violaç${violations.length === 1 ? "ão" : "ões"} • agrupado por colaborador`,
+                      periodLabel: `${violations.length} violaç${violations.length === 1 ? "ão" : "ões"} • agrupado por funcionário`,
                       filters: {
                         search: searchTerm,
                         severity: severityFilter,
@@ -306,7 +306,7 @@ export default function ViolationsPage() {
                     });
                   }}
                 >
-                  <Users className="mr-2 h-4 w-4" /> Agrupado por colaborador
+                  <Users className="mr-2 h-4 w-4" /> Agrupado por funcionário
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

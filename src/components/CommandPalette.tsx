@@ -70,7 +70,7 @@ const commandGroups = [
     items: [
       { icon: Shield, label: "Violações", path: "/violations" },
       { icon: Bell, label: "Alertas", path: "/alerts" },
-      { icon: Camera, label: "Screenshots", path: "/screenshots" },
+      { icon: Camera, label: "Capturas de tela", path: "/screenshots" },
       { icon: Globe, label: "Acesso Internet", path: "/internet-access" },
     ],
   },

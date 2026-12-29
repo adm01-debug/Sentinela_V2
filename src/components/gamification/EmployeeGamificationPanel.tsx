@@ -282,7 +282,7 @@ export function EmployeeGamificationPanel() {
           <AlertDialogHeader>
             <AlertDialogTitle>Remover a conquista {conquistaARemover?.nome}?</AlertDialogTitle>
             <AlertDialogDescription>
-              A conquista sai do histórico do colaborador. O selo pode ser concedido novamente
+              A conquista sai do histórico do funcionário. O selo pode ser concedido novamente
               depois.
             </AlertDialogDescription>
           </AlertDialogHeader>

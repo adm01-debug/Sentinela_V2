@@ -15,7 +15,7 @@ import { SEVERITY_BADGE_VARIANT, severityLabel } from "@/lib/severity";
 
 const FONTES: { key: ForensicSource; label: string; icon: typeof Activity }[] = [
   { key: "acoes", label: "Cadastro", icon: Activity },
-  { key: "infracoes", label: "Infrações", icon: AlertTriangle },
+  { key: "infracoes", label: "Violações", icon: AlertTriangle },
   { key: "dlp", label: "DLP", icon: FileWarning },
   { key: "capturas", label: "Capturas", icon: ScanEye },
   { key: "sessoes", label: "Sessões", icon: ShieldAlert },
@@ -49,7 +49,7 @@ function GrupoEvento({ evento, nomeFonte }: { evento: ForensicEvent; nomeFonte: 
 
 /**
  * Linha do tempo forense: junta cadastro, infrações, DLP, capturas e sessões do
- * colaborador em ordem cronológica. As abas separadas continuam existindo; esta
+ * funcionário em ordem cronológica. As abas separadas continuam existindo; esta
  * é a visão de investigação, que responde "o que aconteceu, e em que ordem".
  */
 export function ForensicTimelineTab({
@@ -109,7 +109,7 @@ export function ForensicTimelineTab({
         <div className="bg-muted/40 flex items-start gap-2 rounded-md border p-3 text-sm">
           <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
-            Este colaborador não tem nome no cadastro, e as fontes de segurança (
+            Este funcionário não tem nome no cadastro, e as fontes de segurança (
             <code className="text-xs">security_violations</code>,{" "}
             <code className="text-xs">dlp_incidents</code>,{" "}
             <code className="text-xs">screen_captures</code>) se ligam ao evento pelo nome. Só as
@@ -133,7 +133,7 @@ export function ForensicTimelineTab({
         <EmptyState
           icon={ScanEye}
           title="Nada registrado"
-          description="Nenhuma fonte tem evento para este colaborador no período consultado."
+          description="Nenhuma fonte tem evento para este funcionário no período consultado."
         />
       ) : (
         <ul className="relative space-y-3 border-l pl-1">

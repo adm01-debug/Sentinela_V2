@@ -200,7 +200,7 @@ export default function BenchmarkingPage() {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
-          <CardDescription className="text-xs">Colaboradores medidos</CardDescription>
+          <CardDescription className="text-xs">Funcionários medidos</CardDescription>
           <CardTitle className="text-xl">
             {sectorsQuery.isLoading ? (
               <Skeleton className="h-8 w-20" />
@@ -243,7 +243,7 @@ export default function BenchmarkingPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <CardTitle className="text-base">Comparativo por setor</CardTitle>
             <span className="text-muted-foreground text-xs">
-              O setor vem das equipes cadastradas; colaborador sem equipe aparece como “Sem setor”.
+              O setor vem das equipes cadastradas; funcionário sem equipe aparece como “Sem setor”.
             </span>
           </div>
         </CardHeader>

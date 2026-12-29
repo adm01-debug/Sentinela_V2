@@ -1,6 +1,6 @@
 /**
  * PDF export for Violações de Segurança.
- * Respeita filtros e intervalo selecionado, com opção de agrupar por colaborador.
+ * Respeita filtros e intervalo selecionado, com opção de agrupar por funcionário.
  */
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
@@ -177,7 +177,7 @@ export const generateViolationsPdf = async (payload: ViolationsPdfPayload): Prom
     const insights: string[] = [];
     if (topEmp)
       insights.push(
-        `Colaborador com mais ocorrências: ${topEmp[0]} (${topEmp[1]} eventos, ${Math.round((topEmp[1] / total) * 100)}% do total).`
+        `Funcionário com mais ocorrências: ${topEmp[0]} (${topEmp[1]} eventos, ${Math.round((topEmp[1] / total) * 100)}% do total).`
       );
     if (topType)
       insights.push(
@@ -363,7 +363,7 @@ export const generateViolationsPdf = async (payload: ViolationsPdfPayload): Prom
   } else {
     autoTable(doc, {
       startY: y,
-      head: [["Data", "Colaborador", "Tipo", "Sev.", "Status", "Descrição"]],
+      head: [["Data", "Funcionário", "Tipo", "Sev.", "Status", "Descrição"]],
       body: violations.map((v) => [
         format(new Date(v.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR }),
         v.employee_name,

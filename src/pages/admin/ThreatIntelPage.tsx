@@ -143,7 +143,7 @@ export default function ThreatIntelPage() {
         </h1>
         <p className="text-muted-foreground text-base md:text-sm">
           As violações de compliance viram indicadores no formato que SIEM, MISP e EDR já leem. O
-          nome do colaborador nunca sai: só o ativo observado (IP ou máquina).
+          nome do funcionário nunca sai: só o ativo observado (IP ou máquina).
         </p>
       </div>
 
@@ -297,7 +297,7 @@ export default function ThreatIntelPage() {
                 alta 75, crítica 90.
               </p>
               <p>
-                <strong>Nunca sai</strong>: nome do colaborador, descrição livre da violação. Só a
+                <strong>Nunca sai</strong>: nome do funcionário, descrição livre da violação. Só a
                 política e o tipo, que descrevem o evento, não a pessoa.
               </p>
             </CardContent>

@@ -104,7 +104,7 @@ export default function SessionRecordingsPage() {
       <Card>
         <CardContent className="grid gap-4 p-4 md:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-2">
-            <Label htmlFor="recording-employee">Colaborador</Label>
+            <Label htmlFor="recording-employee">Funcionário</Label>
             <Input
               id="recording-employee"
               value={employeeName}

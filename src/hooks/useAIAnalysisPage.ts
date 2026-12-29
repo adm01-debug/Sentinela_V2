@@ -133,7 +133,7 @@ export function useAIAnalysisPage() {
       const anomalies = Array.isArray(analysis.anomalies) ? (analysis.anomalies as string[]) : [];
       const insights = [
         ...(typeof productivity?.score === "number"
-          ? [`Score de produtividade: ${productivity.score}%`]
+          ? [`Pontuação de produtividade: ${productivity.score}%`]
           : []),
         ...anomalies,
       ];

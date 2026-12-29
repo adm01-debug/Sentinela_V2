@@ -326,7 +326,7 @@ export default function DLPPoliciesPage() {
                     checked={form.scope_screenshot}
                     onCheckedChange={(v) => setForm({ ...form, scope_screenshot: v })}
                   />
-                  <label htmlFor="scope-screenshot">Screenshot</label>
+                  <label htmlFor="scope-screenshot">Captura de tela</label>
                 </span>
               </div>
 

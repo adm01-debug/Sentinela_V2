@@ -33,10 +33,10 @@ interface Props {
 }
 
 /**
- * Infrações de segurança do colaborador no detalhe dele.
+ * Infrações de segurança do funcionário no detalhe dele.
  *
  * Antes só existia a visão global (`ViolationsPage`) e a lista por jornada do
- * dia; a ficha do colaborador não mostrava o histórico de violações ligado ao
+ * dia; a ficha do funcionário não mostrava o histórico de violações ligado ao
  * nome dele. Os dados vêm de `security_violations.employee_name`.
  */
 export function EmployeeViolationsTab({ employeeName, onOpenViolation, violations }: Props) {
@@ -58,7 +58,7 @@ export function EmployeeViolationsTab({ employeeName, onOpenViolation, violation
   if (error) {
     return (
       <div className="bg-card text-destructive rounded-lg border p-4 text-sm">
-        Não foi possível carregar as infrações de {employeeName}.{" "}
+        Não foi possível carregar as violações de {employeeName}.{" "}
         {error instanceof Error ? error.message : String(error)}
       </div>
     );
@@ -68,7 +68,7 @@ export function EmployeeViolationsTab({ employeeName, onOpenViolation, violation
     return (
       <div className="bg-card rounded-lg border p-6 text-center">
         <ShieldAlert className="text-muted-foreground mx-auto mb-2 h-8 w-8" />
-        <p className="text-foreground text-sm font-medium">Nenhuma infração registrada</p>
+        <p className="text-foreground text-sm font-medium">Nenhuma violação registrada</p>
         <p className="text-muted-foreground text-xs">
           {employeeName} não possui violações de segurança no período consultado.
         </p>
@@ -89,7 +89,7 @@ export function EmployeeViolationsTab({ employeeName, onOpenViolation, violation
 
       <div className="bg-card rounded-lg border">
         <div className="flex items-center justify-between border-b p-4">
-          <span className="text-sm font-semibold">Últimas infrações</span>
+          <span className="text-sm font-semibold">Últimas violações</span>
           <span className="text-muted-foreground text-xs">{lista.length} registro(s)</span>
         </div>
         <ul className="divide-y">

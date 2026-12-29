@@ -113,7 +113,7 @@ export default function CustomReportsPage() {
                   <Badge variant="outline">{label(REPORT_TYPE, r.report_type)}</Badge>
                   {r.risk_score != null && (
                     <Badge variant={r.risk_score > 70 ? "destructive" : "default"}>
-                      Score: {r.risk_score}
+                      Pontuação: {r.risk_score}
                     </Badge>
                   )}
                 </div>

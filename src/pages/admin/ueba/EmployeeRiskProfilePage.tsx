@@ -71,7 +71,7 @@ export const EmployeeRiskProfilePage = () => {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-sm font-medium">
               <Activity className="h-4 w-4" />
-              Timeline de Risk Score (últimos {scores.length} cálculos)
+              Linha do tempo de pontuação de risco (últimos {scores.length} cálculos)
             </CardTitle>
           </CardHeader>
           <CardContent>

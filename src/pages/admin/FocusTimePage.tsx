@@ -187,7 +187,7 @@ export default function FocusTimePage() {
         <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
             <BarChart3 className="h-4 w-4" />
-            Por colaborador
+            Por funcionário
           </CardTitle>
           <CardDescription className="text-xs">
             Clique em uma linha para ver os blocos do dia.
@@ -214,7 +214,7 @@ export default function FocusTimePage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Colaborador</TableHead>
+                  <TableHead>Funcionário</TableHead>
                   <TableHead>Foco</TableHead>
                   <TableHead>Ativo</TableHead>
                   <TableHead>Blocos</TableHead>

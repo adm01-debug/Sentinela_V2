@@ -10,7 +10,7 @@ export interface TeamAverageResult {
 }
 
 /**
- * Calcula o score médio de produtividade da equipe (todos os colaboradores)
+ * Calcula o score médio de produtividade da equipe (todos os funcionários)
  * em uma data específica, para comparação com o desempenho individual.
  */
 export function useTeamProductivityAverage(date: string, excludeEmployeeName?: string) {
@@ -38,7 +38,7 @@ export function useTeamProductivityAverage(date: string, excludeEmployeeName?: s
         unproductive_time_seconds: number | null;
       }>;
 
-      // Agregar por colaborador
+      // Agregar por funcionário
       const perEmployee = new Map<string, { p: number; n: number; u: number }>();
       for (const r of rows) {
         const cur = perEmployee.get(r.employee_name) ?? { p: 0, n: 0, u: 0 };

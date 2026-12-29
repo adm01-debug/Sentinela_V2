@@ -207,7 +207,7 @@ export default function AIAnalysisPage() {
                     </Badge>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline">Score: {analysis.score}</Badge>
+                    <Badge variant="outline">Pontuação: {analysis.score}</Badge>
                     <span className="text-muted-foreground text-xs">
                       {format(new Date(analysis.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}
                     </span>

@@ -45,7 +45,7 @@ export default function ScreenshotsPage() {
 
   // O campo prometia "Buscar por aplicação" e o valor era lido apenas no
   // proprio `value=`: digitar nao filtrava nada. Busca sem acento e sem
-  // diferenciar caixa, sobre aplicacao e nome do colaborador.
+  // diferenciar caixa, sobre aplicacao e nome do funcionário.
   const termo = search.trim().toLowerCase();
   const filtrados = (screenshots || []).filter((s) => {
     if (!termo) return true;
@@ -64,7 +64,7 @@ export default function ScreenshotsPage() {
     <div className="space-y-6">
       <PageHeader
         showBackButton={false}
-        title="Screenshots"
+        title="Capturas de tela"
         actions={
           <div className="flex gap-2">
             <Button

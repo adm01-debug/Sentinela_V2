@@ -158,7 +158,7 @@ export function ViolationsDrilldownDialog({
             </Label>
             <Input
               id="drill-search"
-              placeholder="Colaborador, e-mail ou descrição"
+              placeholder="Funcionário, e-mail ou descrição"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -201,7 +201,7 @@ export function ViolationsDrilldownDialog({
             <TableHeader>
               <TableRow>
                 <TableHead>Data</TableHead>
-                <TableHead>Colaborador</TableHead>
+                <TableHead>Funcionário</TableHead>
                 <TableHead>Severidade</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Descrição</TableHead>

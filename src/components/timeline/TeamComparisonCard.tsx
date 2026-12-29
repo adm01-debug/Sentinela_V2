@@ -50,7 +50,7 @@ export function TeamComparisonCard({ employeeScore, teamAverageScore, sampleSize
           <div className="space-y-3">
             <div className="flex items-baseline justify-between">
               <div>
-                <div className="text-xs text-muted-foreground">Colaborador</div>
+                <div className="text-xs text-muted-foreground">Funcionário</div>
                 <div className="text-2xl font-bold text-foreground">{employeeScore}%</div>
               </div>
               <div className="text-right">

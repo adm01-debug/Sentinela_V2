@@ -233,7 +233,7 @@ export const analyticsService = {
       topPerformers,
       byDepartment,
       metrics: [
-        { label: "Colaboradores monitorados", value: perEmployee.size },
+        { label: "Funcionários monitorados", value: perEmployee.size },
         { label: "Média de produtividade", value: scoreOf(active, idle), unit: "%" },
         { label: "Horas produtivas", value: Math.round(active / 360) / 10, unit: "h" },
         { label: "Horas improdutivas", value: Math.round(idle / 360) / 10, unit: "h" },

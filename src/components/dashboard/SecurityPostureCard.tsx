@@ -81,7 +81,7 @@ function Linhas({ n }: { n: number }) {
 }
 
 /**
- * Risco por colaborador (UEBA) e incidentes DLP na tela inicial.
+ * Risco por funcionário (UEBA) e incidentes DLP na tela inicial.
  *
  * Por que existe: os dois subsistemas gravavam e exibiam apenas em
  * /admin/ueba* e /admin/dlp*. Quem abre o sistema nao via nada do que ele
@@ -99,7 +99,7 @@ export function SecurityPostureCard() {
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
               <ShieldAlert className="text-warning h-4 w-4" aria-hidden="true" />
-              Risco por colaborador
+              Risco por funcionário
             </CardTitle>
             <Button
               variant="ghost"
@@ -121,7 +121,7 @@ export function SecurityPostureCard() {
               <ShieldCheck className="text-success h-5 w-5" aria-hidden="true" />
               <span>Nenhum score calculado nos últimos 14 dias.</span>
               <span className="text-xs">
-                O baseline roda diariamente e precisa de 7 dias de coleta por colaborador.
+                O baseline roda diariamente e precisa de 7 dias de coleta por funcionário.
               </span>
             </div>
           ) : (
@@ -162,7 +162,7 @@ export function SecurityPostureCard() {
           {risco?.truncated && (
             <p className="text-muted-foreground mt-3 text-xs">
               Janela varrida parcialmente ({risco.scanned.toLocaleString("pt-BR")} registros): a
-              lista pode não cobrir todos os colaboradores dos últimos 14 dias.
+              lista pode não cobrir todos os funcionários dos últimos 14 dias.
             </p>
           )}
         </CardContent>
