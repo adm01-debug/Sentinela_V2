@@ -14,7 +14,6 @@ import {
 import { BaseAreaChart, BaseBarChart, BaseLineChart } from "@/components/charts";
 import { ChartWrapper } from "@/components/dashboard/chart/ChartWrapper";
 import type { ChartType } from "@/components/dashboard/chart/ChartTypeSwitcher";
-import { ChartControls } from "@/components/dashboard/chart/ChartControls";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { getErrorMessage } from "@/utils/error";
 
@@ -25,22 +24,6 @@ const PERIOD_LABEL: Record<string, string> = {
 };
 
 const CHART_SERIES_LABEL = "Produtividade";
-
-/**
- * Exporta a serie do grafico em CSV. O `ChartControls` pede tres formatos
- * (png/svg/pdf), mas nenhum deles tem implementacao no projeto; CSV e o unico
- * que entrega o dado bruto sem dependencia nova.
- */
-function exportCsv(rows: Array<{ date: string; productivity: number }>, label: string) {
-  const linhas = ["Data,Produtividade (%)", ...rows.map((r) => `${r.date},${r.productivity}`)];
-  const blob = new Blob([linhas.join("\n")], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `analytics-produtividade-${label}.csv`;
-  link.click();
-  URL.revokeObjectURL(url);
-}
 
 export default function AnalyticsPage() {
   const [period, setPeriod] = useState("7d");
@@ -128,7 +111,6 @@ export default function AnalyticsPage() {
           chartType={chartType}
           availableChartTypes={["area", "bar", "line"]}
           onChartTypeChange={setChartType}
-          controls={<ChartControls onExport={() => exportCsv(chartData, period)} />}
           legend={[{ id: "productivity", label: CHART_SERIES_LABEL, color: "hsl(243, 75%, 59%)" }]}
         >
           <div className="h-80">

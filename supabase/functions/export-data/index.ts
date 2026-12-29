@@ -5,7 +5,9 @@ import {
   contentTypeDe,
   filtrosPermitidos,
   formatoValido,
+  portaoDoPedido,
   RECURSOS_PERMITIDOS,
+  recorteDoTitular,
   recursoValido,
   toCsv,
 } from './exportRules.ts';
@@ -85,7 +87,49 @@ serve(async (req) => {
     });
     const scope = companyScope(callerCompany);
 
-    let query = withCompanyScope(supabase.from(resource).select('*'), scope);
+    // E174: a extracao so acontece para o titular, a pedido aberto e por admin
+    // da propria empresa. Sem isso a funcao era um botao de baixar a base.
+    const roles: string[] = Array.isArray(user?.app_metadata?.roles)
+      ? user.app_metadata.roles
+      : [];
+    const pedidoId = body.dsar_request_id ?? body.request_id;
+    const pedidoRes = typeof pedidoId === 'string' && pedidoId.trim()
+      ? await supabase
+          .from('dsar_requests')
+          .select('id, request_type, status, subject_email, subject_name, employee_id, company_id')
+          .eq('id', pedidoId.trim())
+          .maybeSingle()
+      : { data: null };
+
+    const portao = portaoDoPedido({
+      pedidoId,
+      pedido: (pedidoRes.data as Record<string, unknown> | null) ?? null,
+      ehAdminDaEmpresa: roles.includes('admin') && callerCompany !== null,
+      empresaDoChamador: callerCompany,
+    });
+    if (!portao.ok) {
+      return new Response(JSON.stringify({ error: portao.motivo }), {
+        status: portao.status,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // O recorte por titular e obrigatorio: extrato do pedido, nunca a base.
+    const recorte = recorteDoTitular(portao.pedido, resource);
+    if (!recorte) {
+      return new Response(
+        JSON.stringify({
+          error:
+            'Pedido sem o dado que amarra o titular (cadastro, e-mail ou nome): não há como recortar a extração.',
+        }),
+        { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    let query = withCompanyScope(supabase.from(resource).select('*'), scope).eq(
+      recorte.coluna,
+      recorte.valor
+    );
 
     // Só colunas da whitelist viram filtro. Antes, qualquer chave do corpo era
     // aceita — inclusive `company_id`, que anulava o escopo de tenant acima.

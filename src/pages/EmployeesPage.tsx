@@ -13,7 +13,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useChartColors } from "@/hooks/useChartColors";
 import { BaseBarChart, BaseDonutChart } from "@/components/charts";
-import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { EmployeeFormDialog } from "@/components/employees/EmployeeFormDialog";
 import { DeviceAssignDialog } from "@/components/employees/DeviceAssignDialog";
 import {
@@ -126,32 +125,10 @@ export const EmployeesPage = () => {
         showBackButton={false}
 
         actions={
-          <div className="flex gap-2">
-            <XlsxExportButton
-              size="sm"
-              filename="funcionarios"
-              sheets={[
-                {
-                  name: "Funcionários",
-                  rows: filteredEmployees.map((e) => ({
-                    Nome: String(e.name ?? e.full_name ?? ""),
-                    Email: String(e.email ?? ""),
-                    Departamento: String(e.department ?? ""),
-                    Cargo: String(e.position ?? ""),
-                    Status: STATUS_LABELS[String(e.status ?? "")] ?? String(e.status ?? ""),
-                    "Contratado em": e.hire_date
-                      ? new Date(e.hire_date).toLocaleDateString("pt-BR")
-                      : "",
-                  })),
-                },
-              ]}
-              disabled={filteredEmployees.length === 0}
-            />
             <Button size="sm" onClick={() => navigate("/employees/new")} className="gap-2">
               <Plus className="h-4 w-4" />
               {t("employees.addEmployee")}
             </Button>
-          </div>
         }
       />
 

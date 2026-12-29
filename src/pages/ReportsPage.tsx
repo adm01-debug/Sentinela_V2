@@ -23,7 +23,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
-import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { ReportRunsPanel } from "@/components/reports/ReportRunsPanel";
 import { label, REPORT_TYPE, REPORT_STATUS } from "@/constants/labels";
 
@@ -79,28 +78,10 @@ export const ReportsPage = () => {
         description="Gere e visualize relatórios detalhados de atividades e produtividade."
         showBackButton={false}
         actions={
-          <div className="flex gap-2">
-            <XlsxExportButton
-              filename="relatorios"
-              size="sm"
-              sheets={[
-                {
-                  name: "Relatórios",
-                  rows: reports.map((r) => ({
-                    Nome: r.name || label(REPORT_TYPE, r.report_type),
-                    Tipo: label(REPORT_TYPE, r.report_type),
-                    Status: STATUS_LABEL[r.status ?? "pending"] ?? label(REPORT_STATUS, r.status),
-                    "Criado em": fmtData(r.created_at),
-                  })),
-                },
-              ]}
-              disabled={reports.length === 0}
-            />
             <Button size="sm" onClick={() => navigate("/reports/custom")} className="gap-2">
               <Plus className="h-4 w-4" />
               Novo Relatório
             </Button>
-          </div>
         }
       />
 

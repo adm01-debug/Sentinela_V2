@@ -56,6 +56,141 @@ export function filtrosPermitidos(bruto: unknown): Filtro[] {
   return saida;
 }
 
+// ---------------------------------------------------------------------------
+// Porta do pedido do titular (LGPD art. 18, V).
+//
+// A E174 tirou o download de base das telas: nenhuma tela ou rota baixa lista
+// de funcionarios, atividades ou violacoes. Sobrou uma funcao so, e ela nao
+// serve para consultar — serve para o titular receber copia dos proprios dados.
+// Por isso o portao ganhou duas travas que antes nao existiam:
+//
+//   1. So ADMIN da propria empresa chama. Antes qualquer usuario autenticado
+//      baixava a base inteira da companhia so por ter sessao.
+//   2. So com pedido de portabilidade ABERTO do titular. Sem pedido, a chamada
+//      e recusada — e a copia do titular deixa rastro na fila legal, com prazo.
+// ---------------------------------------------------------------------------
+
+/** Tipos de pedido que autorizam a extracao dos dados do titular. */
+export const TIPOS_DE_PEDIDO_QUE_AUTORIZAM = ["access", "portability"] as const;
+
+/** Status de pedido em que a extracao ainda faz sentido. */
+export const STATUS_DE_PEDIDO_ABERTO = ["pending", "in_progress"] as const;
+
+export interface PedidoDoTitular {
+  request_type?: string | null;
+  status?: string | null;
+  subject_email?: string | null;
+  subject_name?: string | null;
+  employee_id?: string | null;
+  company_id?: string | null;
+}
+
+export type RecusaDoPedido =
+  | { ok: false; status: 403; motivo: string }
+  | { ok: false; status: 409; motivo: string };
+
+export type ResultadoDoPortao =
+  | { ok: true; pedido: PedidoDoTitular }
+  | RecusaDoPedido;
+
+function recusa(status: 403 | 409, motivo: string): RecusaDoPedido {
+  return { ok: false, status, motivo };
+}
+
+/**
+ * Decide se a extracao pode acontecer. Nao olha o banco: recebe o que foi lido
+ * e devolve a decisao, para o teste cobrir cada recusa sem subir a edge.
+ */
+export function portaoDoPedido(opts: {
+  pedidoId: unknown;
+  pedido: PedidoDoTitular | null;
+  ehAdminDaEmpresa: boolean;
+  empresaDoChamador: string | null;
+}): ResultadoDoPortao {
+  if (!opts.ehAdminDaEmpresa) {
+    return recusa(403, "Só o administrador da empresa atende pedido do titular.");
+  }
+
+  const pedidoId = typeof opts.pedidoId === "string" ? opts.pedidoId.trim() : "";
+  if (!pedidoId) {
+    return recusa(409, "Informe o pedido do titular que autoriza esta extração.");
+  }
+
+  const pedido = opts.pedido;
+  if (!pedido) {
+    return recusa(409, "Pedido do titular não encontrado nesta empresa.");
+  }
+
+  // Pedido de empresa alheia e tratado como inexistente: nao confirmamos nem
+  // que ele existe para quem nao deveria enxerga-lo.
+  if (
+    opts.empresaDoChamador !== null &&
+    pedido.company_id !== opts.empresaDoChamador
+  ) {
+    return recusa(409, "Pedido do titular não encontrado nesta empresa.");
+  }
+
+  const tipo = String(pedido.request_type ?? "");
+  if (!(TIPOS_DE_PEDIDO_QUE_AUTORIZAM as readonly string[]).includes(tipo)) {
+    return recusa(
+      409,
+      "Este pedido não é de acesso nem de portabilidade: não autoriza extração de dados."
+    );
+  }
+
+  const status = String(pedido.status ?? "");
+  if (!(STATUS_DE_PEDIDO_ABERTO as readonly string[]).includes(status)) {
+    return recusa(409, "Pedido já encerrado: a extração só vale enquanto ele está aberto.");
+  }
+
+  return { ok: true, pedido };
+}
+
+/**
+ * Recorte por titular, por recurso. O pedido amarra a copia a uma pessoa: ou
+ * pelo cadastro (`employee_id`), ou pelo e-mail do titular.
+ *
+ * Cada tabela guarda o vinculo com o funcionario em coluna propria — usar o
+ * mesmo nome de coluna em todas geraria erro de SQL em producao. Tabela sem
+ * vinculo direto devolve `null`, e a extracao FALHA FECHADA: melhor recusar do
+ * que devolver a base da empresa com nome de copia pessoal.
+ */
+// Colunas conferidas em producao (information_schema): nao existe
+// `employee_email` em tabela nenhuma — `employees` usa `email` e as duas de
+// captura guardam o NOME (`employee_name`), nao o id.
+const COLUNA_DO_TITULAR: Record<Recurso, ColunaDoTitular | null> = {
+  employees: "email",
+  activities: "employee_id",
+  violations: "employee_name",
+  devices: "employee_id",
+  keystroke_logs: "employee_name",
+  click_logs: "employee_name",
+};
+
+type ColunaDoTitular = "employee_id" | "email" | "employee_name";
+
+export interface Recorte {
+  coluna: ColunaDoTitular;
+  valor: string;
+}
+
+export function recorteDoTitular(
+  pedido: PedidoDoTitular,
+  recurso: Recurso
+): Recorte | null {
+  const coluna = COLUNA_DO_TITULAR[recurso];
+  if (!coluna) return null;
+
+  const limpo = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const employeeId = limpo(pedido.employee_id);
+  const email = limpo(pedido.subject_email);
+  const nome = limpo(pedido.subject_name);
+
+  if (coluna === "employee_id") return employeeId ? { coluna, valor: employeeId } : null;
+  if (coluna === "email") return email ? { coluna, valor: email } : null;
+  return nome ? { coluna, valor: nome } : null;
+}
+
 export function csvEscape(v: unknown): string {
   if (v === null || v === undefined) return "";
   const s = typeof v === "object" ? JSON.stringify(v) : String(v);

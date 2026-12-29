@@ -52,7 +52,6 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
-import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { useViolationsPage, type ViolationStatus } from "@/hooks/useViolationsPage";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { DataError } from "@/components/ui/DataState";
@@ -243,23 +242,6 @@ export default function ViolationsPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <XlsxExportButton
-              filename="violações"
-              sheets={[
-                {
-                  name: "Violações",
-                  rows: violations.map((v) => ({
-                    Funcionário: v.employee_name,
-                    Tipo: violationTypeLabel(v.violation_type),
-                    Severidade: severityLabel(v.severity),
-                    Status: violationStatusLabel(v.status),
-                    Descrição: v.description || "",
-                    Data: format(new Date(v.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR }),
-                  })),
-                },
-              ]}
-              disabled={violations.length === 0}
-            />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" disabled={violations.length === 0}>
