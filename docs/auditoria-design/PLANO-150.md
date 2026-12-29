@@ -410,7 +410,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -ohP '(bg|text|border|fill|ring|ring-offset)-(red|orange|amber|yellow|green|emerald|blue|sky|purple|gray|slate)-[0-9]{2,3}' src/components/dashboard/heatmaps.tsx | wc -l` → 0 (hoje 35); `rg -n '<motion.button' src/components/dashboard/heatmaps.tsx | wc -l` → 0 (hoje 2). Em /activities, claro e escuro, zero é neutro e a célula mais ativa é a de cor mais forte; o Tab passa pelos dois mapas sem parar em cada célula e o valor segue na dica ao passar o mouse.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E014 — Deixar legível o texto dos dias do Calendário no tema escuro
 
