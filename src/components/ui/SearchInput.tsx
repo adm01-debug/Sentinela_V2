@@ -37,8 +37,8 @@ const SearchInputComponent = forwardRef<HTMLInputElement, SearchInputProps>(
         {value && (
           <Button
             variant="ghost"
-            size="icon"
-            className="absolute top-1/2 right-1 h-7 w-7 -translate-y-1/2"
+            size="icon-sm"
+            className="absolute top-1/2 right-1 -translate-y-1/2"
             onClick={handleClear}
             aria-label="Limpar busca"
           >

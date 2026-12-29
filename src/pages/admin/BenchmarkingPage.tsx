@@ -188,7 +188,7 @@ export default function BenchmarkingPage() {
               onChange={(e) => setMinimoEditado(Number(e.target.value))}
               title="Mínimo de registros por setor"
             />
-            <Button className="h-9" onClick={aplicarJanela} disabled={salvando || !empresa}>
+            <Button size="sm" className="" onClick={aplicarJanela} disabled={salvando || !empresa}>
               <Save />
               <span className="sr-only">Salvar janela</span>
             </Button>

@@ -115,15 +115,15 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E054 — Ficar com 3 alturas de botão (32, 36 e 40 px) e tirar as escritas à mão (A/M)
 - [x] E055 — Ficar com 2 alturas de campo (36 e 40 px) e dar foco visível aos botões de dentro (A/M)
 - [ ] E056 — Usar um só campo de busca e trazer de volta a lupa e os ícones escondidos (A/M)
-- [ ] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
+- [x] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
 - [x] E058 — Mostrar todos os avisos rápidos no mesmo lugar e no tema escolhido (A/M)
-- [ ] E059 — Tirar o roxo ao passar o mouse em botões, menus e linhas de lista (M/P)
-- [x] E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE (M/P)
-- [ ] E061 — Encurtar para até 250 ms as animações que hoje passam disso (M/P)
+- [x] E059 — Tirar o roxo ao passar o mouse em botões, menus e linhas de lista (M/P)
+- [ ] E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE (M/P)
+- [x] E061 — Encurtar para até 250 ms as animações que hoje passam disso (M/P)
 - [x] E062 — Tirar a margem extra entre o ícone e o texto dos botões (M/M)
 - [x] E063 — Ficar com um só aviso de lista vazia, com ícone de até 48 px (M/M)
 - [ ] E064 — Unificar o arredondamento dos cantos em 6, 10 e 12 px (M/M)
-- [ ] E065 — Trocar cores soltas pelas do tema em senha, capturas, comentários e feedback (M/M)
+- [x] E065 — Trocar cores soltas pelas do tema em senha, capturas, comentários e feedback (M/M)
 - [x] E066 — Trocar o resto das cores soltas pelas do tema em análises, ponto, segurança e administração (M/M)
 
 **Onda 5 — Telas das tarefas frequentes**
@@ -1032,7 +1032,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Cópias do cartão: `rg -n '^(export )?function (StatCard|StatsCard|MetricCard)\(' src -g '*.tsx' -g '!src/components/StatCard.tsx' | wc -l` → 0 (hoje 6); Efeito de clique: `rg -n 'hover:-translate-y|group-hover:scale-110' src/components/StatCard.tsx | wc -l` → 0 (hoje 2); Números de largura fixa: `rg -n 'tabular-nums' src/components/StatCard.tsx | wc -l` → ≥ 1 (hoje 0); Funcionários usa o principal: `rg -n 'components/StatCard' src/components/employees/EmployeeStatsCards.tsx | wc -l` → ≥ 1 (hoje 0). Os 4 cartões do Dashboard têm a mesma altura em 1366 px (hoje "Ativos Agora" é mais baixo) e o cursor não vira mãozinha.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E011, E053
-- Status: [ ]
+- Status: [x]
 
 ### E058 — Mostrar todos os avisos rápidos no mesmo lugar e no tema escolhido
 
@@ -1060,7 +1060,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Roxo ao passar o mouse ou focar: `rg -on '(hover|focus):bg-accent' src -g '*.tsx' | wc -l` → 0 (hoje 20); Item marcado na busca geral: `rg -n "selected='true'\]:bg-accent" src/components/ui/command.tsx | wc -l` → 0 (hoje 1). Ao passar o mouse em "Baixar Excel" e em um item do menu do usuário, o fundo fica cinza claro e o texto não muda de cor.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE
 
@@ -1074,7 +1074,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Vermelho copiado à mão: `rg -nU -g '*.tsx' '<AlertDialogAction[^<]*bg-destructive' src | rg 'bg-destructive' | wc -l` → 0 (hoje 20); Perigosos em azul: `rg -l '<AlertDialogAction' src -g '*.tsx' -g '!*.test.tsx' -g '!BlockedIPsPanel.tsx' -g '!SessionTimeoutWarning.tsx' -g '!alert-dialog.tsx' | xargs perl -0777 -ne 'while(/<AlertDialogAction\b(.*?)<\/AlertDialogAction>/gs){print "x\n" unless $1=~/destructive/}' | wc -l` → 0 (hoje 13); Pergunta sem o item: `rg -n 'Remover classificação\?' src/pages/admin/MitreMappingPage.tsx | wc -l` → 0 (hoje 1). Em Palavras sensíveis e em Funcionários, o botão Excluir da confirmação é vermelho.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [x]
+- Status: [ ]
 
 ### E061 — Encurtar para até 250 ms as animações que hoje passam disso
 
@@ -1088,7 +1088,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Classes lentas: `grep -ohE 'duration-(300|500|700)' src/pages/dashboard/DashboardSkeleton.tsx src/components/dashboard/DashboardSkeleton.tsx src/layouts/MainLayout.tsx src/components/AppSidebar.tsx src/components/auth/PasswordStrengthChecker.tsx src/components/dashboard/TopApplicationsCard.tsx src/components/NetworkStatusBanner.tsx src/components/ScrollToTopButton.tsx src/components/ui/progress.tsx src/components/ui/LoadingSpinner.tsx | wc -l` → 0 (hoje 14); Painel lateral: `grep -ohE 'duration-(300|500)' src/components/ui/sheet.tsx | wc -l` → 0 (hoje 2); Tempos escritos em número: `rg -n "duration: 0\.[3-9]|animationDuration: '400ms'" src/components/WelcomeBanner.tsx src/pages -g '*.tsx' | wc -l` → 0 (hoje 7). Ao recolher o menu lateral, o conteúdo termina de se ajustar em até 200 ms.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E062 — Tirar a margem extra entre o ícone e o texto dos botões
 
@@ -1144,7 +1144,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Cores fixas: `grep -ohP '(?<![\w-])(bg|text|border|from|to|via|fill|stroke|ring|ring-offset)-(red|orange|amber|yellow|green|emerald|blue|sky|purple|gray|slate)-[0-9]{2,3}' src/components/auth/PasswordResetApprovalPanel.tsx src/components/auth/PasswordStrengthChecker.tsx src/components/auth/PasswordResetRequestForm.tsx src/pages/ResetPasswordPage.tsx src/components/ScreenCapturesCard.tsx src/components/ViolationCommentsPanel.tsx src/components/ui/Feedback.tsx | wc -l` → 0 (hoje 87); Animação inexistente: `rg -n 'animate-scale-in' src/components/ui/Feedback.tsx | wc -l` → 0 (hoje 1). No tema escuro, o quadro de pedidos pendentes de senha e as etiquetas das capturas têm contraste de texto de pelo menos 4,5:1.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E039
-- Status: [ ]
+- Status: [x]
 
 ### E066 — Trocar o resto das cores soltas pelas do tema em análises, ponto, segurança e administração
 
