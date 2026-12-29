@@ -82,7 +82,7 @@ export const DashboardAlertsCard = memo(
                     <Shield className="mt-0.5 h-4 w-4 shrink-0" />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm leading-snug font-medium">{alert.message}</p>
-                      <p className="mt-0.5 text-xs text-muted-foreground">
+                      <p className="text-muted-foreground mt-0.5 text-xs">
                         {alert.employee} · {alert.time}
                       </p>
                     </div>

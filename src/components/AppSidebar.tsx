@@ -334,7 +334,7 @@ export const AppSidebar = memo(function AppSidebar({
         className={cn(
           embedded
             ? "relative flex h-full w-full flex-col"
-            : "fixed top-0 left-0 z-40 flex h-full flex-col transition-all duration-300",
+            : "z-nav fixed top-0 left-0 flex h-full flex-col transition-all duration-300",
           "border-r border-[hsl(var(--sidebar-border))] bg-[hsl(var(--sidebar-background))]",
           !embedded && (collapsed ? "w-[60px]" : "w-[252px]")
         )}
@@ -494,9 +494,7 @@ export const AppSidebar = memo(function AppSidebar({
                 <p className="truncate text-xs font-medium text-[hsl(var(--sidebar-accent-foreground))]">
                   {displayName}
                 </p>
-                <p className="truncate text-xs text-[hsl(var(--sidebar-muted))]">
-                  {displayEmail}
-                </p>
+                <p className="truncate text-xs text-[hsl(var(--sidebar-muted))]">{displayEmail}</p>
               </div>
             </div>
           ) : (

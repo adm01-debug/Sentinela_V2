@@ -1,7 +1,7 @@
-import { useEffect, useState, useCallback, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
-import { Play, Pause, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useEffect, useState, useCallback, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { Play, Pause, X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface PresentationModeProps {
   /** Slides to cycle through in fullscreen. */
@@ -55,21 +55,21 @@ export function PresentationMode({ slides, intervalMs = 8000 }: PresentationMode
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
-      else if (e.key === ' ') {
+      if (e.key === "Escape") close();
+      else if (e.key === " ") {
         e.preventDefault();
         setPlaying((p) => !p);
-      } else if (e.key === 'ArrowRight') next();
-      else if (e.key === 'ArrowLeft') prev();
+      } else if (e.key === "ArrowRight") next();
+      else if (e.key === "ArrowLeft") prev();
     };
-    window.addEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
     const onFsChange = () => {
       if (!document.fullscreenElement && open) setOpen(false);
     };
-    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener("fullscreenchange", onFsChange);
     return () => {
-      window.removeEventListener('keydown', onKey);
-      document.removeEventListener('fullscreenchange', onFsChange);
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("fullscreenchange", onFsChange);
     };
   }, [open, close, next, prev]);
 
@@ -95,14 +95,14 @@ export function PresentationMode({ slides, intervalMs = 8000 }: PresentationMode
       role="dialog"
       aria-modal="true"
       aria-label="Modo apresentação"
-      className="fixed inset-0 z-[100] bg-background flex flex-col motion-safe:animate-in motion-safe:fade-in"
+      className="z-modal bg-background motion-safe:animate-in motion-safe:fade-in fixed inset-0 flex flex-col"
     >
-      <header className="flex items-center justify-between px-8 py-5 border-b">
+      <header className="flex items-center justify-between border-b px-8 py-5">
         <div>
-          <p className="text-xs uppercase tracking-wider text-muted-foreground">
+          <p className="text-muted-foreground text-xs tracking-wider uppercase">
             Slide {index + 1} / {slides.length}
           </p>
-          <h2 className="text-2xl font-semibold mt-1">{slide?.title}</h2>
+          <h2 className="mt-1 text-2xl font-semibold">{slide?.title}</h2>
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -119,7 +119,7 @@ export function PresentationMode({ slides, intervalMs = 8000 }: PresentationMode
             size="icon"
             onClick={() => setPlaying((p) => !p)}
             className="h-11 w-11"
-            aria-label={playing ? 'Pausar' : 'Reproduzir'}
+            aria-label={playing ? "Pausar" : "Reproduzir"}
           >
             {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
           </Button>
@@ -147,16 +147,16 @@ export function PresentationMode({ slides, intervalMs = 8000 }: PresentationMode
       <div className="flex-1 overflow-auto px-8 py-6">
         <div
           key={slide?.id}
-          className="max-w-[1400px] mx-auto motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2"
+          className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 mx-auto max-w-[1400px]"
         >
           {slide?.content}
         </div>
       </div>
 
       {/* Progress bar */}
-      <div className="h-1 w-full bg-muted" aria-hidden="true">
+      <div className="bg-muted h-1 w-full" aria-hidden="true">
         <div
-          className="h-full bg-primary motion-safe:transition-all"
+          className="bg-primary h-full motion-safe:transition-all"
           style={{ width: `${((index + 1) / Math.max(slides.length, 1)) * 100}%` }}
         />
       </div>

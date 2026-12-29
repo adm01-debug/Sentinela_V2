@@ -1,16 +1,11 @@
-import { memo } from 'react';
-import { Keyboard } from 'lucide-react';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { memo } from "react";
+import { Keyboard } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
   formatShortcutKey,
   groupShortcuts,
   type KeyboardShortcut,
-} from '@/hooks/useGlobalShortcuts';
+} from "@/hooks/useGlobalShortcuts";
 
 interface KeyboardShortcutsDialogProps {
   open: boolean;
@@ -46,7 +41,7 @@ export const KeyboardShortcutsDialog = memo(function KeyboardShortcutsDialog({
         <div className="space-y-5 py-2">
           {Object.entries(grouped).map(([category, items]) => (
             <div key={category}>
-              <h4 className="text-muted-foreground mb-2.5 text-xs font-semibold uppercase tracking-wider">
+              <h4 className="text-muted-foreground mb-2.5 text-xs font-semibold tracking-wider uppercase">
                 {category}
               </h4>
               <div className="space-y-2">
@@ -66,13 +61,13 @@ export const KeyboardShortcutsDialog = memo(function KeyboardShortcutsDialog({
           ))}
         </div>
         <p className="text-muted-foreground border-t pt-2 text-center text-xs">
-          Pressione{' '}
+          Pressione{" "}
           <kbd className="bg-muted text-muted-foreground mx-0.5 inline-flex h-5 items-center rounded border px-1 text-xs font-medium">
             Shift
           </kbd>
           <kbd className="bg-muted text-muted-foreground mx-0.5 inline-flex h-5 items-center rounded border px-1 text-xs font-medium">
             ?
-          </kbd>{' '}
+          </kbd>{" "}
           para abrir/fechar
         </p>
       </DialogContent>

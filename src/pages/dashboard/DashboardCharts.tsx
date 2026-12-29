@@ -1,9 +1,9 @@
-import { memo } from 'react';
-import { Activity, Clock, Users, AlertCircle } from 'lucide-react';
-import type { Period } from './dashboardData';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
-import { BaseAreaChart, BaseBarChart, BaseDonutChart } from '@/components/charts';
+import { memo } from "react";
+import { Activity, Clock, Users, AlertCircle } from "lucide-react";
+import type { Period } from "./dashboardData";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { BaseAreaChart, BaseBarChart, BaseDonutChart } from "@/components/charts";
 
 interface ChartColors {
   primary: string;
@@ -35,7 +35,7 @@ interface DashboardChartsRowProps {
  * timestamp: a granularidade mais fina do banco e diaria, entao "Dia" mostra os
  * ultimos 7 dias e o titulo diz isso — nenhum ponto inventado.
  */
-const windowLabel = (period: Period) => (period === 'month' ? 'últimos 30 dias' : 'últimos 7 dias');
+const windowLabel = (period: Period) => (period === "month" ? "últimos 30 dias" : "últimos 7 dias");
 
 const ChartShell = ({
   title,
@@ -50,7 +50,7 @@ const ChartShell = ({
 }) => (
   <Card className={`${className} card-hover`}>
     <CardHeader className="pb-2">
-      <CardTitle className="text-base font-semibold flex items-center gap-2">
+      <CardTitle className="flex items-center gap-2 text-base font-semibold">
         {icon}
         {title}
       </CardTitle>
@@ -62,19 +62,19 @@ const ChartShell = ({
 );
 
 const ChartError = () => (
-  <div className="h-full flex flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
-    <AlertCircle className="h-5 w-5 text-destructive" aria-hidden="true" />
+  <div className="text-muted-foreground flex h-full flex-col items-center justify-center gap-2 text-center text-sm">
+    <AlertCircle className="text-destructive h-5 w-5" aria-hidden="true" />
     <span>Não foi possível carregar os dados de produtividade.</span>
   </div>
 );
 
 export const DashboardChartsRow = memo(
   ({ colors, period, activity, productivity, isLoading, isError }: DashboardChartsRowProps) => (
-    <div className="grid gap-4 grid-cols-1 lg:grid-cols-7">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
       <ChartShell
         className="lg:col-span-4"
         title={`Atividade por dia (${windowLabel(period)})`}
-        icon={<Activity className="h-4 w-4 text-primary" aria-hidden="true" />}
+        icon={<Activity className="text-primary h-4 w-4" aria-hidden="true" />}
       >
         {isError ? (
           <ChartError />
@@ -83,7 +83,7 @@ export const DashboardChartsRow = memo(
         ) : (
           <BaseAreaChart
             data={activity}
-            series={[{ dataKey: 'value', label: 'Minutos ativos', color: colors.primary }]}
+            series={[{ dataKey: "value", label: "Minutos ativos", color: colors.primary }]}
             xAxisKey="label"
             height={280}
             valueFormatter={(v) => `${v} min`}
@@ -96,7 +96,7 @@ export const DashboardChartsRow = memo(
       <ChartShell
         className="lg:col-span-3"
         title={`Produtividade por dia (${windowLabel(period)})`}
-        icon={<Clock className="h-4 w-4 text-warning" aria-hidden="true" />}
+        icon={<Clock className="text-warning h-4 w-4" aria-hidden="true" />}
       >
         {isError ? (
           <ChartError />
@@ -105,7 +105,7 @@ export const DashboardChartsRow = memo(
         ) : (
           <BaseBarChart
             data={productivity}
-            series={[{ dataKey: 'value', label: 'Produtividade', color: colors.accent }]}
+            series={[{ dataKey: "value", label: "Produtividade", color: colors.accent }]}
             xAxisKey="label"
             height={280}
             valueFormatter={(v) => `${v}%`}
@@ -115,10 +115,10 @@ export const DashboardChartsRow = memo(
         )}
       </ChartShell>
     </div>
-  ),
+  )
 );
 
-DashboardChartsRow.displayName = 'DashboardChartsRow';
+DashboardChartsRow.displayName = "DashboardChartsRow";
 
 interface DepartmentPieChartProps {
   departmentData: { name: string; value: number; color: string }[];
@@ -126,59 +126,64 @@ interface DepartmentPieChartProps {
   isError?: boolean;
 }
 
-export const DepartmentPieChart = memo(({ departmentData, isLoading, isError }: DepartmentPieChartProps) => {
-  const total = departmentData.reduce((sum, d) => sum + d.value, 0);
+export const DepartmentPieChart = memo(
+  ({ departmentData, isLoading, isError }: DepartmentPieChartProps) => {
+    const total = departmentData.reduce((sum, d) => sum + d.value, 0);
 
-  return (
-    <Card className="lg:col-span-3 card-hover">
-      <CardHeader className="pb-2">
-        <CardTitle className="text-base font-semibold flex items-center gap-2">
-          <Users className="h-4 w-4 text-info" aria-hidden="true" />
-          Por Departamento
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        {isError ? (
-          <div className="h-[120px] sm:h-[150px] flex flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
-            <AlertCircle className="h-5 w-5 text-destructive" aria-hidden="true" />
-            <span>Não foi possível carregar os departamentos.</span>
-          </div>
-        ) : isLoading ? (
-          <Skeleton className="h-[120px] sm:h-[150px] w-full" />
-        ) : departmentData.length === 0 ? (
-          <div className="h-[120px] sm:h-[150px] flex items-center justify-center text-center text-sm text-muted-foreground">
-            Nenhum funcionário ativo cadastrado.
-          </div>
-        ) : (
-          <>
-            <div className="h-[120px] sm:h-[150px] relative">
-              <BaseDonutChart
-                data={departmentData}
-                height={150}
-                innerRadius={40}
-                outerRadius={65}
-                colors={departmentData.map((d) => d.color)}
-                showLabel={false}
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-lg font-bold">{total}</span>
-                <span className="text-xs text-muted-foreground uppercase">total</span>
-              </div>
+    return (
+      <Card className="card-hover lg:col-span-3">
+        <CardHeader className="pb-2">
+          <CardTitle className="flex items-center gap-2 text-base font-semibold">
+            <Users className="text-info h-4 w-4" aria-hidden="true" />
+            Por Departamento
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isError ? (
+            <div className="text-muted-foreground flex h-[120px] flex-col items-center justify-center gap-2 text-center text-sm sm:h-[150px]">
+              <AlertCircle className="text-destructive h-5 w-5" aria-hidden="true" />
+              <span>Não foi possível carregar os departamentos.</span>
             </div>
-            <div className="grid grid-cols-2 gap-1.5 mt-2">
-              {departmentData.map((dept) => (
-                <div key={dept.name} className="flex items-center gap-1.5 text-xs">
-                  <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: dept.color }} />
-                  <span className="text-muted-foreground truncate">{dept.name}</span>
-                  <span className="font-medium text-card-foreground ml-auto">{dept.value}</span>
+          ) : isLoading ? (
+            <Skeleton className="h-[120px] w-full sm:h-[150px]" />
+          ) : departmentData.length === 0 ? (
+            <div className="text-muted-foreground flex h-[120px] items-center justify-center text-center text-sm sm:h-[150px]">
+              Nenhum funcionário ativo cadastrado.
+            </div>
+          ) : (
+            <>
+              <div className="relative h-[120px] sm:h-[150px]">
+                <BaseDonutChart
+                  data={departmentData}
+                  height={150}
+                  innerRadius={40}
+                  outerRadius={65}
+                  colors={departmentData.map((d) => d.color)}
+                  showLabel={false}
+                />
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                  <span className="text-lg font-bold">{total}</span>
+                  <span className="text-muted-foreground text-xs uppercase">total</span>
                 </div>
-              ))}
-            </div>
-          </>
-        )}
-      </CardContent>
-    </Card>
-  );
-});
+              </div>
+              <div className="mt-2 grid grid-cols-2 gap-1.5">
+                {departmentData.map((dept) => (
+                  <div key={dept.name} className="flex items-center gap-1.5 text-xs">
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: dept.color }}
+                    />
+                    <span className="text-muted-foreground truncate">{dept.name}</span>
+                    <span className="text-card-foreground ml-auto font-medium">{dept.value}</span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </CardContent>
+      </Card>
+    );
+  }
+);
 
-DepartmentPieChart.displayName = 'DepartmentPieChart';
+DepartmentPieChart.displayName = "DepartmentPieChart";

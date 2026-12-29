@@ -9,11 +9,11 @@ import {
   ResponsiveContainer,
   Legend,
   Cell,
-} from 'recharts';
-import { useChartColors } from '@/hooks/useChartColors';
-import { ChartTooltipContent } from './ChartTooltip';
-import { ChartEmptyState } from './ChartEmptyState';
-import { Target } from 'lucide-react';
+} from "recharts";
+import { Target } from "lucide-react";
+import { ChartTooltipContent } from "./ChartTooltip";
+import { ChartEmptyState } from "./ChartEmptyState";
+import { useChartColors } from "@/hooks/useChartColors";
 
 export interface ScatterSeriesConfig {
   dataKey: string;
@@ -35,18 +35,11 @@ interface BaseScatterChartProps {
   emptyDescription?: string;
 }
 
-const DEFAULT_COLORS = [
-  'hsl(243, 75%, 59%)',
-  'hsl(142, 76%, 36%)',
-  'hsl(38, 92%, 50%)',
-  'hsl(0, 84%, 60%)',
-];
-
 export function BaseScatterChart({
   data,
   series,
-  xAxisKey = 'x',
-  yAxisKey = 'y',
+  xAxisKey = "x",
+  yAxisKey = "y",
   zAxisKey,
   height = 300,
   showGrid = true,
@@ -55,29 +48,36 @@ export function BaseScatterChart({
   emptyTitle,
   emptyDescription,
 }: BaseScatterChartProps) {
-  const colors = useChartColors();
+  const chartColors = useChartColors();
 
   if (!data.length) {
-    return <ChartEmptyState icon={Target} title={emptyTitle} description={emptyDescription} height={height} />;
+    return (
+      <ChartEmptyState
+        icon={Target}
+        title={emptyTitle}
+        description={emptyDescription}
+        height={height}
+      />
+    );
   }
 
   return (
     <ResponsiveContainer width="100%" height={height}>
       <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
-        {showGrid && <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />}
+        {showGrid && <CartesianGrid strokeDasharray="3 3" stroke={chartColors.border} />}
         <XAxis
           type="number"
           dataKey={xAxisKey}
           name={xAxisKey}
-          stroke={colors.muted}
-          tick={{ fill: colors.muted, fontSize: 12 }}
+          stroke={chartColors.muted}
+          tick={{ fill: chartColors.muted, fontSize: 12 }}
         />
         <YAxis
           type="number"
           dataKey={yAxisKey}
           name={yAxisKey}
-          stroke={colors.muted}
-          tick={{ fill: colors.muted, fontSize: 12 }}
+          stroke={chartColors.muted}
+          tick={{ fill: chartColors.muted, fontSize: 12 }}
         />
         {zAxisKey && <ZAxis type="number" dataKey={zAxisKey} range={[60, 400]} name={zAxisKey} />}
         <Tooltip content={<ChartTooltipContent valueFormatter={valueFormatter} />} />
@@ -86,8 +86,8 @@ export function BaseScatterChart({
           <Scatter
             key={s.dataKey}
             name={s.name}
-            data={data.filter(item => item.category === s.dataKey || !item.category)}
-            fill={s.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length]}
+            data={data.filter((item) => item.category === s.dataKey || !item.category)}
+            fill={s.color || chartColors.series[i % chartColors.series.length]}
           />
         ))}
       </ScatterChart>
