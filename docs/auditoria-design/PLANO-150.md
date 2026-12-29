@@ -129,7 +129,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 **Onda 5 — Telas das tarefas frequentes**
 
 - [ ] E067 — Trocar "Acesso Bloqueado" por um convite ao aceite e explicar o botão da foto parado (A/P)
-- [ ] E068 — Fazer caber 8 folhas na primeira tela de Folhas de Ponto (A/P)
+- [x] E068 — Fazer caber 8 folhas na primeira tela de Folhas de Ponto (A/P)
 - [ ] E069 — Trazer os indicadores do Dashboard para a primeira tela (A/M)
 - [x] E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos (A/M)
 - [x] E071 — Mostrar 8 alertas na primeira tela e recolher os gráficos (A/M)
@@ -1188,7 +1188,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'text-3xl' src/pages/TimesheetsPage.tsx` deve dar 0 (hoje 1); `grep -c 'tabular-nums' src/pages/TimesheetsPage.tsx` deve dar 1 ou mais (hoje 0). A 1366×768 aparecem pelo menos 8 folhas inteiras, e a linha com Aprovar tem a mesma altura das outras.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E020, E051, E054, E055
-- Status: [ ]
+- Status: [x]
 
 ### E069 — Trazer os indicadores do Dashboard para a primeira tela
 
