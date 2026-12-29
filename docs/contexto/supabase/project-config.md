@@ -2,53 +2,21 @@
 
 | campo | valor |
 |---|---|
-| projeto | Sentinela_V2 |
-| região | us-east-1 |
+| projeto |  |
+| região |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co |
-| schemas expostos (PostgREST) | public,graphql_public |
-| max_rows (PostgREST) | 1000 |
-| extra_search_path | public, extensions |
-| PITR | não |
-| branches | 2 |
+| schemas expostos (PostgREST) |  |
+| max_rows (PostgREST) |  |
+| extra_search_path |  |
+| PITR |  |
+| branches | 0 |
 
 ```json
 {
-  "backups_config": {
-    "pitr_enabled": false,
-    "region": "us-east-1",
-    "walg_enabled": true
-  },
-  "branches": [
-    {
-      "git_branch": "copilot/infra-deploy-nao-aplica-branch-221222-1840",
-      "id": "30639580-c0c8-4e9e-bfb7-7ab72a3c4330",
-      "is_default": false,
-      "name": "copilot/infra-deploy-nao-aplica-branch-221222-1840",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
-      "git_branch": "main",
-      "id": "cddd0f0b-cddc-4540-97b5-c4d513bc3d20",
-      "is_default": true,
-      "name": "main",
-      "persistent": false,
-      "status": "FUNCTIONS_DEPLOYED"
-    }
-  ],
+  "backups_config": null,
+  "branches": null,
   "custom_hostname": null,
-  "network_restrictions": {
-    "config": {
-      "dbAllowedCidrs": [
-        "0.0.0.0/0"
-      ],
-      "dbAllowedCidrsV6": [
-        "::/0"
-      ]
-    },
-    "entitlement": "allowed",
-    "status": "applied"
-  },
+  "network_restrictions": null,
   "pooler_config": [
     {
       "connectionString": "postgresql://postgres.jgnmwvzephsozsqmcpzb:[REDACTED]@aws-0-us-east-1.pooler.supabase.com:6543/postgres",
@@ -65,31 +33,10 @@
       "pool_mode": "transaction"
     }
   ],
-  "postgres_config": {},
-  "postgrest_config": {
-    "db_extra_search_path": "public, extensions",
-    "db_pool": null,
-    "db_pool_acquisition_timeout": 10,
-    "db_pool_max_idletime": 30,
-    "db_pool_max_lifetime": 1800,
-    "db_schema": "public,graphql_public",
-    "jwt_secret": "[REDACTED]",
-    "max_rows": 1000
-  },
-  "project": {
-    "created_at": "2026-07-27T13:53:56.805105Z",
-    "id": "jgnmwvzephsozsqmcpzb",
-    "name": "Sentinela_V2",
-    "organization_id": "zimgiqudhczztpjahthh",
-    "region": "us-east-1",
-    "status": "ACTIVE_HEALTHY"
-  },
-  "ssl_enforcement": {
-    "appliedSuccessfully": true,
-    "currentConfig": {
-      "database": false
-    }
-  },
+  "postgres_config": null,
+  "postgrest_config": null,
+  "project": null,
+  "ssl_enforcement": null,
   "url": "https://jgnmwvzephsozsqmcpzb.supabase.co"
 }
 ```
