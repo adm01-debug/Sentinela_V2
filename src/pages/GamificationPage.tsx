@@ -143,28 +143,48 @@ export default function GamificationPage() {
         <Card>
           <CardContent className="pt-4 text-center">
             <Trophy className="text-warning mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.totalParticipants}</p>
+            <p
+              className="mt-1 truncate text-2xl font-bold tabular-nums"
+              title={String(stats.totalParticipants)}
+            >
+              {stats.totalParticipants}
+            </p>
             <p className="text-muted-foreground text-xs">Participantes</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
             <Star className="text-primary mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.totalPoints}</p>
+            <p
+              className="mt-1 truncate text-2xl font-bold tabular-nums"
+              title={String(stats.totalPoints)}
+            >
+              {stats.totalPoints}
+            </p>
             <p className="text-muted-foreground text-xs">Pontos Total</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
             <Medal className="text-info mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.topScore}</p>
+            <p
+              className="mt-1 truncate text-2xl font-bold tabular-nums"
+              title={String(stats.topScore)}
+            >
+              {stats.topScore}
+            </p>
             <p className="text-muted-foreground text-xs">Maior pontuação</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
             <TrendingUp className="text-success mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.avgScore}</p>
+            <p
+              className="mt-1 truncate text-2xl font-bold tabular-nums"
+              title={String(stats.avgScore)}
+            >
+              {stats.avgScore}
+            </p>
             <p className="text-muted-foreground text-xs">Média</p>
           </CardContent>
         </Card>
@@ -284,16 +304,18 @@ export default function GamificationPage() {
                 key={entry.id}
                 className={i < 3 ? "border-yellow-200 bg-yellow-50/30 dark:bg-yellow-500/5" : ""}
               >
-                <CardContent className="flex items-center gap-4 p-4">
+                <CardContent className="flex flex-wrap items-center gap-x-4 gap-y-3 p-4 sm:flex-nowrap">
                   <div className="text-muted-foreground w-8 text-center text-2xl font-bold">
                     {i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${entry.rank}`}
                   </div>
                   <Avatar>
                     <AvatarFallback>{entry.employee_name?.charAt(0) || "?"}</AvatarFallback>
                   </Avatar>
-                  <div className="flex-1">
-                    <p className="font-medium">{entry.employee_name}</p>
-                    <div className="mt-1 flex gap-1">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium" title={entry.employee_name}>
+                      {entry.employee_name}
+                    </p>
+                    <div className="mt-1 flex flex-wrap gap-1">
                       {entry.badges?.slice(0, 3).map((b, j) => (
                         <Badge key={j} variant="outline" className="text-xs">
                           {b}
@@ -301,12 +323,12 @@ export default function GamificationPage() {
                       ))}
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="shrink-0 text-right whitespace-nowrap tabular-nums">
                     <p className="text-xl font-bold">{entry.points}</p>
                     <p className="text-muted-foreground text-xs">Nível {entry.level}</p>
                   </div>
                   {user?.isAdmin && (
-                    <div className="flex gap-1">
+                    <div className="flex w-full justify-end gap-2 sm:w-auto">
                       <Button
                         variant="outline"
                         size="sm"

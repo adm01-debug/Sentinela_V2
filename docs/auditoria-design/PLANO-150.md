@@ -56,7 +56,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E004 — Fazer as barras de abas rolarem no celular, sem rótulo sobreposto nem cortado (A/P)
 - [ ] E005 — Quebrar em linhas o cabeçalho do funcionário no celular e com nome longo (A/P)
 - [x] E006 — Manter papel e menu do usuário dentro da tela no celular (A/P)
-- [ ] E007 — Fazer a linha do ranking e os totais de Gamificação caberem no celular (A/P)
+- [x] E007 — Fazer a linha do ranking e os totais de Gamificação caberem no celular (A/P)
 - [ ] E008 — Fazer os gráficos do Dashboard caberem no quadro no celular (A/P)
 - [x] E009 — Quebrar em linhas os botões do topo do Dashboard no celular (A/P)
 - [x] E010 — Trocar "Reda??es" e "S? alerta" pelas palavras corretas no Dashboard (A/P)
@@ -326,7 +326,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'flex items-center gap-4 p-4' src/pages/GamificationPage.tsx | wc -l` → 0 (hoje 1); `rg -n '<p className="mt-1 text-2xl font-bold">' src/pages/GamificationPage.tsx | wc -l` → 0 (hoje 4). /gamification em 375 px: nenhum botão ou número da lista e dos cartões passa da borda, com dados comuns e com nome de 80 caracteres e pontos de 9 dígitos.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E008 — Fazer os gráficos do Dashboard caberem no quadro no celular
 

@@ -208,9 +208,7 @@ export function SecurityPostureCard() {
                 <div className="space-y-3 border-t pt-3">
                   <div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-muted-foreground text-xs">
-                        Tendência (7 dias)
-                      </span>
+                      <span className="text-muted-foreground text-xs">Tendência (7 dias)</span>
                       <span className="text-muted-foreground text-[10px]">
                         pico {Math.max(...dlp.daily.map((d) => d.count))}/dia
                       </span>
@@ -228,21 +226,15 @@ export function SecurityPostureCard() {
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div className="rounded-lg border p-2">
                       <div className="text-lg leading-none font-bold">{dlp.blocked}</div>
-                      <div className="text-muted-foreground mt-1 text-xs">
-                        Bloqueios
-                      </div>
+                      <div className="text-muted-foreground mt-1 text-xs">Bloqueios</div>
                     </div>
                     <div className="rounded-lg border p-2">
                       <div className="text-lg leading-none font-bold">{dlp.redacted}</div>
-                      <div className="text-muted-foreground mt-1 text-xs">
-                        Redações
-                      </div>
+                      <div className="text-muted-foreground mt-1 text-xs">Redações</div>
                     </div>
                     <div className="rounded-lg border p-2">
                       <div className="text-lg leading-none font-bold">{dlp.alertOnly}</div>
-                      <div className="text-muted-foreground mt-1 text-xs">
-                        Só alerta
-                      </div>
+                      <div className="text-muted-foreground mt-1 text-xs">Só alerta</div>
                     </div>
                   </div>
 
