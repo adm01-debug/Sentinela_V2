@@ -4,9 +4,9 @@
 |---|---|
 | nome | send-whatsapp |
 | status | ACTIVE |
-| versão | 716 |
+| versão | 717 |
 | verify_jwt | não |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_37a50399-2c36-45aa-8034-df718917b457_716/source/supabase/functions/send-whatsapp/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_37a50399-2c36-45aa-8034-df718917b457_717/source/supabase/functions/send-whatsapp/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/send-whatsapp |
 | fonte no repo | `supabase/functions/send-whatsapp/` |
