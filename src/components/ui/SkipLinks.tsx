@@ -26,7 +26,7 @@ export const SkipLinks = React.memo(function SkipLinks({ links }: SkipLinksProps
   return (
     <nav
       aria-label={t("a11y.a11yLinksLabel")}
-      className="sr-only focus-within:not-sr-only focus-within:fixed focus-within:top-2 focus-within:left-2 focus-within:z-tooltip"
+      className="focus-within:z-tooltip sr-only focus-within:not-sr-only focus-within:fixed focus-within:top-2 focus-within:left-2"
     >
       {todos.map((link) => (
         <a
