@@ -221,7 +221,7 @@ function PolicyAcknowledgmentDialogBase({
       // Upload photo to storage
       // A policy de storage exige que o arquivo fique em "<auth.uid()>/<arquivo>".
       if (!user?.id) {
-        throw new Error("Sessao sem usuario para registrar o aceite");
+        throw new Error("Sessão sem usuário para registrar o aceite");
       }
       const fileName = `${user.id}/${employeeName.replace(/\s+/g, "-")}-${Date.now()}.jpg`;
       const { error: uploadError } = await supabase.storage

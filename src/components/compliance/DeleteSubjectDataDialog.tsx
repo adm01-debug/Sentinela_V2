@@ -61,7 +61,7 @@ export function DeleteSubjectDataDialog({
     try {
       const result = await deletion.mutateAsync(confirmation);
       toast({
-        title: "Dados do titular excluidos",
+        title: "Dados do titular excluídos",
         description: `${result.tablesProcessed} tabelas limpas. ${
           result.audit_logged ? "Registro gravado na trilha de auditoria." : ""
         }`.trim(),
@@ -70,7 +70,7 @@ export function DeleteSubjectDataDialog({
       onDeleted?.();
     } catch (error) {
       toast({
-        title: "Nao foi possivel excluir os dados",
+        title: "Não foi possível excluir os dados",
         description: error instanceof Error ? error.message : "Erro inesperado",
         variant: "destructive",
       });
@@ -87,13 +87,13 @@ export function DeleteSubjectDataDialog({
           </AlertDialogTitle>
           <AlertDialogDescription>
             Apaga permanentemente a telemetria e o cadastro de <strong>{employeeName}</strong>. A
-            acao e irreversivel e fica registrada na trilha de auditoria.
+            ação é irreversível e fica registrada na trilha de auditoria.
           </AlertDialogDescription>
         </AlertDialogHeader>
 
         <div className="space-y-3">
           <div className="bg-muted/50 rounded-lg border p-3">
-            <div className="mb-2 text-sm font-medium">O que sera apagado</div>
+            <div className="mb-2 text-sm font-medium">O que será apagado</div>
             {preview.isLoading && (
               <div className="text-muted-foreground flex items-center gap-2 text-sm">
                 <Loader2 className="h-4 w-4 animate-spin" /> Contando registros...
@@ -102,7 +102,7 @@ export function DeleteSubjectDataDialog({
             {previewError && (
               <div className="text-destructive flex items-start gap-2 text-sm">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>Nao foi possivel contar os registros: {previewError}</span>
+                <span>Não foi possível contar os registros: {previewError}</span>
               </div>
             )}
             {preview.data && counted.length === 0 && (

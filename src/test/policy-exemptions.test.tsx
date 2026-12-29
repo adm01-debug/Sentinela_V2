@@ -257,7 +257,7 @@ describe("usePolicyExemptionsPage", () => {
 
     expect(writes.filter((w) => w.method === "insert")).toHaveLength(0);
     expect(toastMock).toHaveBeenCalledWith(
-      expect.objectContaining({ title: "Selecione o funcionario", variant: "destructive" })
+      expect.objectContaining({ title: "Selecione o funcionário", variant: "destructive" })
     );
   });
 
@@ -277,8 +277,8 @@ describe("usePolicyExemptionsPage", () => {
     await waitFor(() =>
       expect(toastMock).toHaveBeenCalledWith(
         expect.objectContaining({
-          title: "Erro ao registrar isencao",
-          description: expect.stringContaining("ja tem isencao"),
+          title: "Erro ao registrar isenção",
+          description: expect.stringContaining("já tem isenção"),
         })
       )
     );

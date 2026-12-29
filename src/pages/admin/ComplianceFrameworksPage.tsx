@@ -174,7 +174,7 @@ export default function ComplianceFrameworksPage() {
           errorMessage={
             companiesQuery.error?.message ??
             (error as Error | null)?.message ??
-            "Falha ao consultar o catalogo de normas e a evidencia da empresa."
+            "Falha ao consultar o catálogo de normas e a evidência da empresa."
           }
           onRetry={refresh}
         />
@@ -186,7 +186,7 @@ export default function ComplianceFrameworksPage() {
     <div className="space-y-6 p-6">
       <PageHeader
         title="Normas de Conformidade"
-        description="Controle a controle, o que a plataforma mede, o que esta atendido e o que falta para cada certificacao."
+        description="Controle a controle, o que a plataforma mede, o que está atendido e o que falta para cada certificação."
         actions={
           <div className="flex items-center gap-2">
             <Select value={companyId ?? ""} onValueChange={setSelectedCompanyId}>
@@ -216,7 +216,7 @@ export default function ComplianceFrameworksPage() {
             <CardTitle className="text-3xl">{resumo.frameworks}</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
-            {totalControles} controles no catalogo
+            {totalControles} controles no catálogo
           </CardContent>
         </Card>
         <Card>
@@ -227,25 +227,25 @@ export default function ComplianceFrameworksPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
-            {resumo.notApplicable} marcados como nao aplicaveis
+            {resumo.notApplicable} marcados como não aplicáveis
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Lacunas de nucleo</CardDescription>
+            <CardDescription>Lacunas de núcleo</CardDescription>
             <CardTitle className="text-destructive text-3xl">{resumo.gapsCriticos}</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
-            Controles obrigatorios nao atendidos
+            Controles obrigatórios não atendidos
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Evidencias vencendo</CardDescription>
+            <CardDescription>Evidências vencendo</CardDescription>
             <CardTitle className="text-3xl">{resumo.vencendoEm30Dias}</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
-            Vencem nos proximos 30 dias
+            Vencem nos próximos 30 dias
           </CardContent>
         </Card>
       </div>
@@ -253,7 +253,7 @@ export default function ComplianceFrameworksPage() {
       {scores.length === 0 ? (
         <EmptyState
           title="Nenhuma norma com controles"
-          description="O catalogo de normas esta vazio. Rode a migration de frameworks para carregar as normas."
+          description="O catálogo de normas esta vazio. Rode a migration de frameworks para carregar as normas."
         />
       ) : (
         <Tabs value={abaNorma} onValueChange={setNormaParam}>
@@ -280,20 +280,20 @@ export default function ComplianceFrameworksPage() {
                         <Badge variant="outline">{score.framework.version}</Badge>
                       )}
                       <span className={`text-sm font-medium ${statusPercentClass(score.percent)}`}>
-                        {score.met} de {score.total - score.notApplicable} aplicaveis atendidos
+                        {score.met} de {score.total - score.notApplicable} aplicáveis atendidos
                       </span>
                     </CardTitle>
                     <CardDescription>
                       {score.framework.description ??
-                        "Abrangencia da norma e o que cada controle exige."}
+                        "Abrangência da norma e o que cada controle exige."}
                       {score.framework.authority && ` — ${score.framework.authority}`}
                     </CardDescription>
                     {score.coreGaps.length > 0 && (
                       <div className="border-destructive/40 bg-destructive/5 flex items-start gap-2 rounded-md border p-3 text-sm">
                         <AlertTriangle className="text-destructive mt-0.5 h-4 w-4 shrink-0" />
                         <span>
-                          {score.coreGaps.length} controle(s) de nucleo pendente(s):{" "}
-                          {score.coreGaps.map((g) => g.control.code).join(", ")}. Certificacao nao
+                          {score.coreGaps.length} controle(s) de núcleo pendente(s):{" "}
+                          {score.coreGaps.map((g) => g.control.code).join(", ")}. Certificação não
                           passa enquanto algum deles estiver aberto.
                         </span>
                       </div>
@@ -301,8 +301,8 @@ export default function ComplianceFrameworksPage() {
                     {score.unknown > 0 && (
                       <p className="text-muted-foreground flex items-center gap-2 text-xs">
                         <HelpCircle className="h-3.5 w-3.5" />
-                        {score.unknown} controle(s) nao puderam ser medidos. &ldquo;Nao
-                        medido&rdquo; nao e &ldquo;conforme&rdquo;.
+                        {score.unknown} controle(s) não puderam ser medidos. &ldquo;Não
+                        medido&rdquo; não é &ldquo;conforme&rdquo;.
                       </p>
                     )}
                   </CardHeader>
@@ -312,10 +312,10 @@ export default function ComplianceFrameworksPage() {
                         <TableRow>
                           <TableHead className="w-24">Controle</TableHead>
                           <TableHead>Requisito</TableHead>
-                          <TableHead className="w-28">Medicao</TableHead>
-                          <TableHead className="w-32">Situacao</TableHead>
-                          <TableHead>Evidencia</TableHead>
-                          <TableHead className="w-28 text-right">Acao</TableHead>
+                          <TableHead className="w-28">Medição</TableHead>
+                          <TableHead className="w-32">Situação</TableHead>
+                          <TableHead>Evidência</TableHead>
+                          <TableHead className="w-28 text-right">Ação</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -336,7 +336,7 @@ export default function ComplianceFrameworksPage() {
                                           [row.control.id]: !prev[row.control.id],
                                         }))
                                       }
-                                      aria-label="Ver descricao"
+                                      aria-label="Ver descrição"
                                     >
                                       {isOpen ? (
                                         <ChevronDown className="h-3.5 w-3.5" />
@@ -353,7 +353,7 @@ export default function ComplianceFrameworksPage() {
                                   {row.control.title}
                                   {row.control.is_core && (
                                     <Badge variant="outline" className="text-[10px]">
-                                      nucleo
+                                      núcleo
                                     </Badge>
                                   )}
                                 </div>
@@ -367,7 +367,7 @@ export default function ComplianceFrameworksPage() {
                                 <Badge
                                   variant={row.mode === "automatico" ? "secondary" : "outline"}
                                 >
-                                  {row.mode === "automatico" ? "Automatica" : "Documental"}
+                                  {row.mode === "automatico" ? "Automática" : "Documental"}
                                 </Badge>
                               </TableCell>
                               <TableCell>
@@ -420,8 +420,8 @@ export default function ComplianceFrameworksPage() {
       )}
 
       <p className="text-muted-foreground text-xs">
-        Controles automaticos sao medidos direto no banco a cada abertura da tela. Controles
-        documentais so passam a contar com evidencia anexada pelo administrador, e a evidencia vence
+        Controles automáticos são medidos direto no banco a cada abertura da tela. Controles
+        documentais so passam a contar com evidência anexada pelo administrador, e a evidência vence
         depois de 30 dias para ser reatestadada.
       </p>
 
@@ -432,14 +432,14 @@ export default function ComplianceFrameworksPage() {
               {edit?.coverage.control.code} — {edit?.coverage.control.title}
             </DialogTitle>
             <DialogDescription>
-              Medicao automatica: {edit?.coverage.detail}. Evidencia anexada aqui tem prioridade
-              sobre a medicao.
+              Medição automática: {edit?.coverage.detail}. Evidência anexada aqui tem prioridade
+              sobre a medição.
             </DialogDescription>
           </DialogHeader>
           {edit && (
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="evidence-status">Situacao</Label>
+                <Label htmlFor="evidence-status">Situação</Label>
                 <Select
                   value={edit.status}
                   onValueChange={(v) => setEdit({ ...edit, status: v as EvidenceStatus })}
@@ -449,8 +449,8 @@ export default function ComplianceFrameworksPage() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="met">Atendido</SelectItem>
-                    <SelectItem value="not_met">Nao atendido</SelectItem>
-                    <SelectItem value="not_applicable">Nao aplicavel</SelectItem>
+                    <SelectItem value="not_met">Não atendido</SelectItem>
+                    <SelectItem value="not_applicable">Não aplicável</SelectItem>
                   </SelectContent>
                 </Select>
                 {edit.coverage.evidence && (
@@ -464,25 +464,25 @@ export default function ComplianceFrameworksPage() {
                       setEdit(null);
                     }}
                   >
-                    Remover evidencia e voltar para a medicao automatica
+                    Remover evidência e voltar para a medição automática
                   </Button>
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="evidence-ref">Referencia da evidencia</Label>
+                <Label htmlFor="evidence-ref">Referência da evidência</Label>
                 <Input
                   id="evidence-ref"
-                  placeholder="Ex.: politica-interna-v3.pdf, auditoria 2026-Q1"
+                  placeholder="Ex.: política-interna-v3.pdf, auditoria 2026-Q1"
                   value={edit.evidenceRef}
                   onChange={(e) => setEdit({ ...edit, evidenceRef: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="evidence-notes">
-                  Observacoes
+                  Observações
                   {edit.status === "not_applicable" && (
                     <span className="text-muted-foreground ml-1 text-xs">
-                      (obrigatorio: por que este controle nao se aplica)
+                      (obrigatório: por que este controle não se aplica)
                     </span>
                   )}
                 </Label>

@@ -95,17 +95,17 @@ const TABLE_LABELS: Record<string, string> = {
   keystroke_details: "Detalhes de teclas",
   click_logs: "Cliques",
   screen_captures: "Capturas de tela",
-  session_recordings: "Gravacoes de sessao",
-  security_violations: "Violacoes de seguranca",
+  session_recordings: "Gravações de sessão",
+  security_violations: "Violações de segurança",
   mobile_activity_logs: "Atividade mobile",
   internet_access_settings: "Regras de internet",
-  geofence_violations: "Violacoes de geofence",
+  geofence_violations: "Violações de geofence",
   employee_badges: "Badges",
   employee_points: "Pontos",
-  employee_geofences: "Geofences atribuidas",
-  employee_schedules: "Escalas atribuidas",
+  employee_geofences: "Geofences atribuídas",
+  employee_schedules: "Escalas atribuídas",
   employee_devices: "Dispositivos",
-  employees: "Cadastro do funcionario",
+  employees: "Cadastro do funcionário",
 };
 
 export function subjectDataTableLabel(table: string): string {

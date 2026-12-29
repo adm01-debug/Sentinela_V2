@@ -210,7 +210,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E134 — Mostrar severidade, status e tipo das violações em português (A/M)
 - [x] E135 — Mostrar status, plano, papel, permissão e tipo em português nas demais telas (A/M)
 - [x] E136 — Pôr acentos nas telas de Violações, Regras, Políticas, DLP, Perícia, EDR, Coaching e Sentimento (A/M)
-- [ ] E137 — Pôr acentos nas telas de LGPD, normas, retenção e ciência das políticas (A/M)
+- [x] E137 — Pôr acentos nas telas de LGPD, normas, retenção e ciência das políticas (A/M)
 - [x] E138 — Pôr acentos em Ajuda, Papéis, conta, painel, métricas e relatórios (A/M)
 - [ ] E139 — Usar letra de 16 px nos campos no celular (M/P)
 - [ ] E140 — Afastar a barra do celular da faixa do iPhone e aumentar a letra dos atalhos (M/P)
