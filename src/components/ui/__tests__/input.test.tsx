@@ -8,13 +8,7 @@ import { Input } from "@/components/ui/input";
 // recebe no onChange, mas nao usa <input> nativo — passa pelo Input padrao.
 function CampoComOnChangeQueGuarda() {
   const [texto, setTexto] = React.useState("");
-  return (
-    <Input
-      id="email"
-      value={texto || undefined}
-      onChange={(e) => setTexto(e.target.value)}
-    />
-  );
+  return <Input id="email" value={texto || undefined} onChange={(e) => setTexto(e.target.value)} />;
 }
 
 describe("Input", () => {
