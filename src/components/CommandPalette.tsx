@@ -23,7 +23,6 @@ import {
   Gamepad2,
   UserCog,
   ScrollText,
-  Download,
   Webhook,
   Settings,
   Key,
@@ -102,7 +101,6 @@ const commandGroups = [
       { icon: UserCog, path: "/admin/users" },
       { icon: Shield, path: "/admin/roles" },
       { icon: ScrollText, path: "/admin/audit" },
-      { icon: Download, path: "/export" },
     ],
   },
   {

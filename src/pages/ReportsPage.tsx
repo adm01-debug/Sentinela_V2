@@ -24,7 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { ReportRunsPanel } from "@/components/reports/ReportRunsPanel";
-import { label, REPORT_TYPE, REPORT_STATUS } from "@/constants/labels";
+import { label, REPORT_TYPE } from "@/constants/labels";
 
 interface ReportItem {
   id: string;

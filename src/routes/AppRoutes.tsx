@@ -61,7 +61,6 @@ const WhatsAppIntegrationPage = lazy(() => import("@/pages/WhatsAppIntegrationPa
 const CalendarPage = lazy(() => import("@/pages/CalendarPage"));
 const GeofencingPage = lazy(() => import("@/pages/GeofencingPage"));
 const WorkSchedulesPage = lazy(() => import("@/pages/WorkSchedulesPage"));
-const DataExportPage = lazy(() => import("@/pages/DataExportPage"));
 const CompliancePage = lazy(() => import("@/pages/CompliancePage"));
 const AIAnalysisPage = lazy(() => import("@/pages/AIAnalysisPage"));
 const SmartRecommendationsPage = lazy(() => import("@/pages/SmartRecommendationsPage"));
@@ -355,7 +354,6 @@ export const AppRoutes = () => (
             }
           />
           <Route path="/work-schedules" element={<WorkSchedulesPage />} />
-          <Route path="/export" element={<DataExportPage />} />
           <Route path="/compliance" element={<CompliancePage />} />
           <Route path="/ai-analysis" element={<AIAnalysisPage />} />
           <Route path={ROUTES.AI_RECOMMENDATIONS} element={<SmartRecommendationsPage />} />

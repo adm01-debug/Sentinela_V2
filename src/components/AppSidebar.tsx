@@ -27,7 +27,6 @@ import {
   Network,
   RefreshCw,
   Boxes,
-  Download,
   Key,
   Webhook,
   MessageSquare,
@@ -224,7 +223,6 @@ const navSections: NavSection[] = [
       { icon: ShieldAlert, path: "/admin/violation-rules" },
       { icon: Video, path: "/admin/live-view-report" },
       { icon: Wifi, path: "/admin/ice-diagnostics" },
-      { icon: Download, path: "/export" },
     ],
   },
   {

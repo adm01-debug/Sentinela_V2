@@ -7,13 +7,11 @@ import {
   ShieldX,
   Clock,
 } from "lucide-react";
-import { toast } from "sonner";
 import { StatCard } from "@/components/StatCard";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -90,7 +88,6 @@ export default function LiveViewReportPage() {
   const sessions = data?.sessions ?? [];
   const audit = data?.audit ?? [];
 
-  const periodLabel = `${new Date(fromDate).toLocaleDateString("pt-BR")} — ${new Date(toDate).toLocaleDateString("pt-BR")}`;
 
   return (
     <PageLayout>

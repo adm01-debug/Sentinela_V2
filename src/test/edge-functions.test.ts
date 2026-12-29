@@ -115,10 +115,24 @@ describe('Edge Functions', () => {
   });
 
   describe('export-data', () => {
-    it('should export data in CSV format', async () => {
+    it('exports a titular request in CSV format when carrying the dsar_request_id', async () => {
       mockInvoke.mockResolvedValueOnce({ data: { url: 'https://storage.test/export.csv', format: 'csv' }, error: null });
-      const { data } = await supabase.functions.invoke('export-data', { body: { type: 'employees', format: 'csv' } });
+      const { data } = await supabase.functions.invoke('export-data', {
+        body: { dsar_request_id: 'pedido-1', type: 'employees', format: 'csv' },
+      });
       expect(data.format).toBe('csv');
+    });
+
+    it('refuses an export with no titular request behind it', async () => {
+      mockInvoke.mockResolvedValueOnce({
+        data: null,
+        error: { message: 'Informe o pedido do titular que autoriza esta extração.' },
+      });
+      const { data, error } = await supabase.functions.invoke('export-data', {
+        body: { type: 'employees', format: 'csv' },
+      });
+      expect(data).toBeNull();
+      expect(error?.message).toContain('pedido do titular');
     });
   });
 

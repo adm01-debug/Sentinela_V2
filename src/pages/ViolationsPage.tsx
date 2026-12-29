@@ -12,7 +12,7 @@ import {
   Loader2,
   XCircle,
 } from "lucide-react";
-import { BarChart3, FileDown, RefreshCw, Users } from "lucide-react";
+import { BarChart3, RefreshCw } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -62,14 +62,6 @@ import { DotIndicator } from "@/components/ui/StatusBadge";
 import { useBulkActions } from "@/hooks/useBulkActions";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useViolationsRealtime } from "@/hooks/useViolationsRealtime";
-import { generateViolationsPdf } from "@/utils/violationsPdf";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
 import { useChartColors } from "@/hooks/useChartColors";
 import { SEVERITY_CLASS, severityClass, severityLabel } from "@/lib/severity";
 import { violationStatusLabel, violationTypeLabel } from "@/lib/violation-labels";
@@ -240,58 +232,6 @@ export default function ViolationsPage() {
             <p className="text-muted-foreground mt-1">
               Gerencie incidentes e violações de políticas
             </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" disabled={violations.length === 0}>
-                  <FileDown className="mr-2 h-4 w-4" /> Exportar PDF
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem
-                  onClick={() => {
-                    const typeLabels = Object.fromEntries(
-                      VIOLATION_TYPES.map((t) => [t.value, t.label])
-                    );
-                    void generateViolationsPdf({
-                      violations,
-                      periodLabel: `${violations.length} violaç${violations.length === 1 ? "ão" : "ões"} • filtros ativos`,
-                      filters: {
-                        search: searchTerm,
-                        severity: severityFilter,
-                        status: statusFilter,
-                        type: typeFilter,
-                      },
-                      typeLabels,
-                    });
-                  }}
-                >
-                  <FileDown className="mr-2 h-4 w-4" /> Lista completa
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => {
-                    const typeLabels = Object.fromEntries(
-                      VIOLATION_TYPES.map((t) => [t.value, t.label])
-                    );
-                    void generateViolationsPdf({
-                      violations,
-                      periodLabel: `${violations.length} violaç${violations.length === 1 ? "ão" : "ões"} • agrupado por funcionário`,
-                      filters: {
-                        search: searchTerm,
-                        severity: severityFilter,
-                        status: statusFilter,
-                        type: typeFilter,
-                      },
-                      typeLabels,
-                      groupByEmployee: true,
-                    });
-                  }}
-                >
-                  <Users className="mr-2 h-4 w-4" /> Agrupado por funcionário
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
           </div>
         </div>
 
