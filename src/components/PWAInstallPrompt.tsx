@@ -71,8 +71,8 @@ export function PWAInstallPrompt() {
             </div>
             <Button
               variant="ghost"
-              size="icon"
-              className="h-6 w-6"
+              size="icon-sm"
+              className=""
               onClick={() => setShowPrompt(false)}
             >
               <X className="h-4 w-4" />

@@ -126,11 +126,11 @@ export default function WorkSchedulesPage() {
         showBackButton={false}
         actions={
           <div className="flex gap-2">
-            <Button variant="outline" onClick={openAssignDialog} className="h-9 gap-2">
+            <Button size="sm" variant="outline" onClick={openAssignDialog} className="gap-2">
               <Users className="h-4 w-4" />
               Atribuir
             </Button>
-            <Button onClick={openCreateScheduleDialog} className="h-9 gap-2">
+            <Button size="sm" onClick={openCreateScheduleDialog} className="gap-2">
               <Plus className="h-4 w-4" />
               Nova Escala
             </Button>
@@ -222,16 +222,16 @@ export default function WorkSchedulesPage() {
                       <div className="flex gap-1">
                         <Button
                           variant="ghost"
-                          size="icon"
-                          className="h-8 w-8"
+                          size="icon-sm"
+                          className=""
                           onClick={() => openEditScheduleDialog(s)}
                         >
                           <Edit className="h-3 w-3" />
                         </Button>
                         <Button
                           variant="ghost"
-                          size="icon"
-                          className="h-8 w-8"
+                          size="icon-sm"
+                          className=""
                           onClick={() => openDeleteDialog(s)}
                         >
                           <Trash2 className="h-3 w-3" />
