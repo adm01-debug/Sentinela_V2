@@ -8,7 +8,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { StatCard } from "@/components/StatCard";
-import { formatHours } from "@/lib/utils/number";
+import { formatNumber } from "@/lib/utils/number";
 
 export interface EmployeeStatsData {
   productivity: number;
@@ -93,7 +93,7 @@ export function EmployeeStatsPanel({
         />
         <StatCard
           title="Média de horas por dia"
-          value={formatHours(stats.avgHoursPerDay)}
+          value={`${formatNumber(stats.avgHoursPerDay, { maximumFractionDigits: 1 })}h`}
           icon={Clock}
           iconColor="bg-info/10 text-info"
           accentColor="info"
@@ -109,8 +109,8 @@ export function EmployeeStatsPanel({
         />
         <StatCard
           title="Teclas registradas"
-          // Numero puro: o StatCard anima o valor com `parseFloat`, e o
-          // separador de milhar pt-BR ("12.345") seria lido como 12,345.
+          // Numero puro: o StatCard formata em pt-BR ("12.345"); mandar o
+          // texto pronto duplicaria a formatacao se ela mudasse.
           value={stats.totalKeystrokes}
           icon={Keyboard}
           iconColor="bg-accent/10 text-accent"

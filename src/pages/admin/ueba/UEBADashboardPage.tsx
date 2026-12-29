@@ -38,9 +38,9 @@ export const UEBADashboardPage = () => {
         body: { period: "24h" },
       });
       if (error) throw error;
-      toast.success("Risk scores recalculated");
+      toast.success("Pontuações de risco recalculadas");
     } catch (e) {
-      toast.error("Failed to recalculate", {
+      toast.error("Não foi possível recalcular", {
         description: e instanceof Error ? e.message : "Unknown",
       });
     } finally {

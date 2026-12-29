@@ -49,6 +49,14 @@ jobs:
       - name: Type Check (ratchet)
         run: node scripts/ci/typecheck-ratchet.mjs
 
+      # Texto de tela em português sem acento ou em inglês. Baseline vazio:
+      # toda ocorrência nova já é erro. Ver scripts/ci/README.md.
+      - name: Texto em português (ratchet)
+        run: node scripts/ci/textos-ptbr.mjs
+
+      - name: Texto em português (testes do analisador)
+        run: node --test scripts/ci/textos-ptbr.unit.mjs
+
       - name: Security Audit
         run: npm audit --audit-level=high || true
 

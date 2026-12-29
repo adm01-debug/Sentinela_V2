@@ -199,7 +199,7 @@ function CustodiaTab() {
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="fx-module">Modulo (opcional)</Label>
+            <Label htmlFor="fx-module">Módulo (opcional)</Label>
             <Input
               id="fx-module"
               value={form.module}

@@ -4,6 +4,7 @@ import { Sparkline, type SparklinePoint } from "@/components/charts/Sparkline";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/utils/number";
 
 // ============================================================
 // ACCENT COLOR MAP
@@ -66,8 +67,9 @@ export function StatCard({
   onClick,
   isError = false,
 }: StatCardProps) {
-  // Parse numeric value for count-up
-  const displayValue = value;
+  // Numero sai no formato brasileiro (virgula decimal, ponto de milhar);
+  // texto sai como veio.
+  const displayValue = typeof value === "number" ? formatNumber(value) : value;
   const sparklineId = useId().replace(/:/g, "");
 
   if (isLoading) {
@@ -104,7 +106,6 @@ export function StatCard({
         compact && "leading-6",
         valueClassName
       )}
-      aria-live="polite"
     >
       {displayValue}
     </div>
@@ -116,7 +117,7 @@ export function StatCard({
         className={cn("h-full py-0", accentColor && `border-l-4 ${accentBorderMap[accentColor]}`)}
         onClick={onClick}
         title={description}
-        aria-label={`${title}: ${value}`}
+        aria-label={`${title}: ${displayValue}`}
       >
         <CardContent className="flex items-center gap-3 px-4 py-3">
           {Icon && <Icon className={cn("h-4 w-4 flex-shrink-0", iconColor)} aria-hidden="true" />}
@@ -138,7 +139,7 @@ export function StatCard({
       variant={onClick ? "interactive" : variant}
       onClick={onClick}
       className={cn("h-full", accentColor && `border-l-4 ${accentBorderMap[accentColor]}`)}
-      aria-label={`${title}: ${value}`}
+      aria-label={`${title}: ${displayValue}`}
     >
       <CardContent className="relative p-4">
         {" "}
@@ -184,7 +185,7 @@ export function StatCard({
               <TrendingDown className="mr-1 h-3 w-3" aria-hidden="true" />
             )}
             <span className="sr-only">{isPositive ? "Aumento de" : "Redução de"}</span>
-            <span>{Math.abs(trend.value)}%</span>
+            <span>{formatNumber(Math.abs(trend.value))}%</span>
             <span className="text-muted-foreground ml-1 font-normal">
               {trend.label || "desde o último período"}
             </span>

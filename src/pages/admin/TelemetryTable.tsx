@@ -49,7 +49,7 @@ export function TelemetryTable({
             ))}
           </div>
         ) : isError ? (
-          <DataError title="Nao foi possivel ler a telemetria" error={error} onRetry={onRetry} />
+          <DataError title="Não foi possível ler a telemetria" error={error} onRetry={onRetry} />
         ) : rows.length === 0 ? (
           <div className="text-muted-foreground py-16 text-center">
             <Activity className="mx-auto mb-3 h-12 w-12 opacity-30" />

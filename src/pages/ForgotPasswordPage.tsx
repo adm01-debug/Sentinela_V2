@@ -91,7 +91,13 @@ export default function ForgotPasswordPage() {
             <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? "Enviando..." : "Enviar instruções"}
             </Button>
-            <Button type="button" variant="link" size="sm" onClick={() => setMode("approval")}>
+            <Button
+              type="button"
+              variant="link"
+              size="sm"
+              className="h-auto text-center max-md:min-h-11 max-md:whitespace-normal"
+              onClick={() => setMode("approval")}
+            >
               Solicitar redefinição com aprovação do administrador
             </Button>
             <Link to="/login" className="text-muted-foreground hover:text-primary text-sm">
