@@ -1,12 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
 /**
- * 5 paginas por vez no servidor de desenvolvimento esgotam o tempo de 30 s de
- * cada tela. Duas por vez mantem a corrida curta e estavel.
- */
-test.describe.configure({ mode: "serial" });
-
-/**
  * E147 — a auditoria de design mediu 22 telas que passavam da largura e
  * nenhum dos 5 testes de navegador olhava para isso. Aqui a propria tela
  * responde: o conteudo dela cabe na janela e a lista mostra as linhas que
@@ -210,11 +204,24 @@ async function esperarTela(page: Page, path: string) {
   // telas: o sinal de "montou" e qualquer coisa visivel com titulo, campo
   // ou tabela. Durante a animacao de entrada a largura ainda muda.
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(path);
-  await page
-    .locator("h1:visible, h2:visible, h3:visible, input:visible, table:visible")
-    .first()
-    .waitFor({ state: "visible", timeout: 30_000 });
+
+  // Com 5 paginas por vez o servidor de desenvolvimento as vezes leva mais de
+  // 30 s para servir o app. Duas tentativas e um prazo maior evitam reprovar
+  // por lentidao do servidor, e nao por layout.
+  await page.goto(path, { timeout: 60_000 });
+  try {
+    await page
+      .locator("h1:visible, h2:visible, h3:visible, input:visible, table:visible")
+      .first()
+      .waitFor({ state: "visible", timeout: 20_000 });
+  } catch {
+    await page.reload({ timeout: 60_000 });
+    await page
+      .locator("h1:visible, h2:visible, h3:visible, input:visible, table:visible")
+      .first()
+      .waitFor({ state: "visible", timeout: 30_000 });
+  }
+
   // Rede parada: enquanto uma consulta responde, a altura da pagina muda e a
   // largura medida nao e a definitiva.
   await page.waitForLoadState("networkidle").catch(() => undefined);
