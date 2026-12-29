@@ -426,7 +426,7 @@ function TimeClockPage() {
                       )}
                     </div>
                     <div className="flex flex-col items-end gap-1">
-                      <Badge variant="outline" className={`text-[10px] ${cfg.colorClass}`}>
+                      <Badge variant="outline" className={`text-xs ${cfg.colorClass}`}>
                         {cfg.label}
                       </Badge>
                       {emp.isClockedIn ? (

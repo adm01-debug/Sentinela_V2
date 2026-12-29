@@ -35,7 +35,7 @@ export const NotFoundPage = () => {
 
         {/* Text */}
         <div className="space-y-2">
-          <h2 className="text-foreground text-xl font-semibold">{t("errors.notFound")}</h2>
+          <h2 className="text-foreground text-2xl font-semibold">{t("errors.notFound")}</h2>
           <p className="text-muted-foreground text-sm leading-relaxed">
             {t("errors.notFoundDescription")}
           </p>

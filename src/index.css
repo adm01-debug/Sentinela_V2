@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap");
 
 @import "tailwindcss";
 
@@ -140,7 +140,7 @@ html {
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: "Geist", sans-serif;
+    font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -354,7 +354,7 @@ html {
   --destructive-hover: 0 72% 44%;
 
   --success: 152 69% 38%;
-  --success-foreground: 0 0% 100%;
+  --success-foreground: 152 69% 7%;
   --success-hover: 152 69% 32%;
 
   --warning: 38 92% 50%;
@@ -362,7 +362,7 @@ html {
   --warning-hover: 38 92% 44%;
 
   --info: 199 89% 48%;
-  --info-foreground: 0 0% 100%;
+  --info-foreground: 199 89% 10%;
   --info-hover: 199 89% 42%;
 
   /* Reading tones: same hue/saturation as the brand colors, dark enough for 4.5:1 text */
@@ -375,7 +375,7 @@ html {
   /* Neutral scale */
 
   --border: 220 13% 87%;
-  --input: 220 13% 87%;
+  --input: 220 13% 55%;
   --ring: 243 75% 59%;
 
   --radius: 0.625rem;
@@ -491,7 +491,7 @@ html {
   --accent-hover: 262 83% 75%;
 
   --destructive: 0 72% 58%;
-  --destructive-foreground: 220 14% 93%;
+  --destructive-foreground: 222 22% 8%;
   --destructive-hover: 0 72% 65%;
 
   --success: 152 69% 48%;
@@ -516,7 +516,7 @@ html {
   /* Neutral scale dark */
 
   --border: 222 16% 18%;
-  --input: 222 16% 18%;
+  --input: 222 12% 42%;
   --ring: 243 75% 68%;
 
   /* Sidebar Dark — slightly deeper than background */
@@ -633,7 +633,7 @@ html {
   --normal-text: hsl(var(--foreground));
   border-radius: var(--radius-lg);
   box-shadow: 0 8px 30px -10px hsl(var(--foreground) / 0.1);
-  font-family: "Geist", sans-serif;
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-type="success"] {

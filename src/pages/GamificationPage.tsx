@@ -324,7 +324,7 @@ export default function GamificationPage() {
                     </div>
                   </div>
                   <div className="shrink-0 text-right whitespace-nowrap tabular-nums">
-                    <p className="text-xl font-bold">{entry.points}</p>
+                    <p className="text-lg font-bold">{entry.points}</p>
                     <p className="text-muted-foreground text-xs">Nível {entry.level}</p>
                   </div>
                   {user?.isAdmin && (

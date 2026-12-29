@@ -82,11 +82,11 @@ export const DashboardAlertsCard = memo(
                     <Shield className="mt-0.5 h-4 w-4 shrink-0" />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm leading-snug font-medium">{alert.message}</p>
-                      <p className="mt-0.5 text-xs opacity-70">
+                      <p className="mt-0.5 text-xs text-muted-foreground">
                         {alert.employee} · {alert.time}
                       </p>
                     </div>
-                    <Badge variant="outline" className="shrink-0 text-[10px] capitalize">
+                    <Badge variant="outline" className="shrink-0 text-xs capitalize">
                       {severityLabels[alert.severity]}
                     </Badge>
                   </div>
@@ -160,7 +160,7 @@ export const DashboardActivityCard = memo(
                       className="hover:bg-muted/50 flex items-center gap-3 rounded-lg p-2.5 transition-all duration-200 hover:-translate-y-0.5"
                     >
                       <div className="from-primary/20 to-accent/20 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br">
-                        <span className="text-primary text-[11px] font-semibold">{initials}</span>
+                        <span className="text-primary text-xs font-semibold">{initials}</span>
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="text-card-foreground text-sm">

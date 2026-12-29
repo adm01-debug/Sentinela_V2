@@ -133,7 +133,7 @@ export default function ResetPasswordPage() {
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
                 <CheckCircle2 className="h-8 w-8 text-green-600 dark:text-green-400" />
               </div>
-              <h2 className="text-xl font-semibold">Senha redefinida</h2>
+              <h2 className="text-lg font-semibold">Senha redefinida</h2>
               <p className="text-muted-foreground">
                 Sua nova senha já está ativa. Entre novamente com ela.
               </p>
