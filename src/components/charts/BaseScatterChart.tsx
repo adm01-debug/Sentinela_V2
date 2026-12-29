@@ -49,7 +49,7 @@ export function BaseScatterChart({
   emptyDescription,
 }: BaseScatterChartProps) {
   const chartColors = useChartColors();
-  const colors = chartColors;
+  const colors = chartColors.series;
 
   if (!data.length) {
     return <ChartEmptyState icon={Target} title={emptyTitle} description={emptyDescription} height={height} />;
@@ -81,7 +81,7 @@ export function BaseScatterChart({
             key={s.dataKey}
             name={s.name}
             data={data.filter(item => item.category === s.dataKey || !item.category)}
-            fill={s.color || chartColors.series[i % chartColors.series.length]}
+            fill={s.color || colors[i % colors.length]}
           />
         ))}
       </ScatterChart>

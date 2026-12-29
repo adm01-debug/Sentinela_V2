@@ -404,7 +404,7 @@ function StatChip({
     <div className="bg-card flex items-center gap-2 rounded-md border px-3 py-2">
       <Icon className={cn("h-4 w-4", toneClass)} />
       <div className="min-w-0">
-        <div className="text-muted-foreground text-[10px] tracking-wide uppercase">{label}</div>
+        <div className="text-muted-foreground text-xs tracking-wide uppercase">{label}</div>
         <div className="text-foreground text-sm font-semibold">{value}</div>
       </div>
     </div>

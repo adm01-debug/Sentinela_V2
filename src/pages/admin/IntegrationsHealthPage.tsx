@@ -490,7 +490,7 @@ function ChannelCard({ health }: { health: ChannelHealth }) {
               : "sem registros"}
           </span>
           {health.detail && (
-            <span className="text-destructive/80 max-w-[60%] truncate" title={health.detail}>
+            <span className="text-destructive max-w-[60%] truncate" title={health.detail}>
               {health.detail}
             </span>
           )}

@@ -46,7 +46,7 @@ export function BaseLineChart({
   emptyDescription,
 }: BaseLineChartProps) {
   const chartColors = useChartColors();
-  const colors = chartColors;
+  const colors = chartColors.series;
 
   if (!data.length) {
     return <ChartEmptyState icon={TrendingUp} title={emptyTitle} description={emptyDescription} height={height} />;
@@ -74,7 +74,7 @@ export function BaseLineChart({
             type="monotone"
             dataKey={s.dataKey}
             name={s.label}
-            stroke={s.color || chartColors.series[i % chartColors.series.length]}
+            stroke={s.color || colors[i % colors.length]}
             strokeWidth={s.strokeWidth ?? 2}
             dot={s.dot ?? false}
             strokeDasharray={s.dashed ? '5 5' : undefined}

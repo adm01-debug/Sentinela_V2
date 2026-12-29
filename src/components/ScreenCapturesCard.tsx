@@ -214,7 +214,7 @@ function ScreenCapturesCardBase() {
                   <span>
                     Palavra sensível: <strong>{matchedKeyword.rule_value}</strong>
                   </span>
-                  <Badge variant="outline" className="ml-1 text-[10px]">
+                  <Badge variant="outline" className="ml-1 text-xs">
                     {severityLabel(matchedKeyword.severity)}
                   </Badge>
                 </div>
@@ -413,7 +413,7 @@ function ScreenCapturesCardBase() {
                             <TooltipTrigger asChild>
                               <Badge
                                 variant="secondary"
-                                className="gap-1 bg-purple-600/85 px-1 text-[10px] text-white"
+                                className="gap-1 bg-purple-600/85 px-1 text-xs text-white"
                               >
                                 <EyeOff className="h-2.5 w-2.5" />
                                 Redigida
@@ -439,7 +439,7 @@ function ScreenCapturesCardBase() {
                       {capture.watermark_id && !capture.redacted && (
                         <Badge
                           variant="secondary"
-                          className="gap-1 bg-slate-700/70 px-1 text-[10px] text-white"
+                          className="gap-1 bg-slate-700/70 px-1 text-xs text-white"
                           title={`Marca d'água ${capture.watermark_id}`}
                         >
                           <ShieldCheck className="h-2.5 w-2.5" />
@@ -454,7 +454,7 @@ function ScreenCapturesCardBase() {
                           return (
                             <Badge
                               variant="secondary"
-                              className="bg-green-500/80 px-1 text-[10px] text-white"
+                              className="bg-green-500/80 px-1 text-xs text-white"
                             >
                               OCR
                             </Badge>
@@ -464,7 +464,7 @@ function ScreenCapturesCardBase() {
                           return (
                             <Badge
                               variant="secondary"
-                              className="flex items-center gap-1 bg-blue-500/80 px-1 text-[10px] text-white"
+                              className="flex items-center gap-1 bg-blue-500/80 px-1 text-xs text-white"
                             >
                               <Loader2 className="h-2.5 w-2.5 animate-spin" />
                               OCR
@@ -475,7 +475,7 @@ function ScreenCapturesCardBase() {
                           return (
                             <Badge
                               variant="secondary"
-                              className="bg-purple-600/85 px-1 text-[10px] text-white"
+                              className="bg-purple-600/85 px-1 text-xs text-white"
                             >
                               Redigida
                             </Badge>
@@ -485,7 +485,7 @@ function ScreenCapturesCardBase() {
                           return (
                             <Badge
                               variant="secondary"
-                              className="bg-gray-500/80 px-1 text-[10px] text-white"
+                              className="bg-gray-500/80 px-1 text-xs text-white"
                             >
                               Sem texto
                             </Badge>
@@ -494,7 +494,7 @@ function ScreenCapturesCardBase() {
                         return (
                           <Badge
                             variant="secondary"
-                            className="flex items-center gap-1 bg-amber-500/80 px-1 text-[10px] text-white"
+                            className="flex items-center gap-1 bg-amber-500/80 px-1 text-xs text-white"
                           >
                             <Clock className="h-2.5 w-2.5" />
                             Pendente

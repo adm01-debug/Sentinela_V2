@@ -341,7 +341,7 @@ export default function SIEMPage() {
                           <TableCell>
                             <div className="flex flex-wrap gap-1">
                               {(connector.event_filters ?? []).map((eventType) => (
-                                <Badge key={eventType} variant="outline" className="text-[10px]">
+                                <Badge key={eventType} variant="outline" className="text-xs">
                                   {EVENT_TYPE_LABEL[eventType]}
                                 </Badge>
                               ))}
@@ -466,7 +466,7 @@ export default function SIEMPage() {
                           </TableCell>
                           <TableCell>
                             <div className="text-xs">{EVENT_TYPE_LABEL[entry.event_type]}</div>
-                            <div className="text-muted-foreground text-[10px]">
+                            <div className="text-muted-foreground text-xs">
                               {entry.source_table ?? "—"}
                             </div>
                           </TableCell>
@@ -475,7 +475,7 @@ export default function SIEMPage() {
                               {OUTBOX_STATUS_LABEL[entry.status]}
                             </Badge>
                             {entry.last_error && (
-                              <div className="text-destructive mt-1 max-w-[160px] truncate text-[10px]">
+                              <div className="text-destructive mt-1 max-w-[160px] truncate text-xs">
                                 {entry.last_error}
                               </div>
                             )}
@@ -540,7 +540,7 @@ export default function SIEMPage() {
                               {entry.status === "success" ? "Entregue" : "Falhou"}
                             </Badge>
                             {entry.error && (
-                              <div className="text-destructive mt-1 max-w-[160px] truncate text-[10px]">
+                              <div className="text-destructive mt-1 max-w-[160px] truncate text-xs">
                                 {entry.error}
                               </div>
                             )}

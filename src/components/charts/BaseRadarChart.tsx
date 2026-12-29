@@ -42,7 +42,7 @@ export function BaseRadarChart({
   emptyDescription,
 }: BaseRadarChartProps) {
   const chartColors = useChartColors();
-  const colors = chartColors;
+  const colors = chartColors.series;
 
   if (!data.length) {
     return <ChartEmptyState icon={Activity} title={emptyTitle} description={emptyDescription} height={height} />;
@@ -64,7 +64,7 @@ export function BaseRadarChart({
         <Tooltip content={<ChartTooltipContent valueFormatter={valueFormatter} />} />
         {showLegend && <Legend wrapperStyle={{ paddingTop: 16 }} />}
         {series.map((s, i) => {
-          const color = s.color || chartColors.series[i % chartColors.series.length];
+          const color = s.color || colors[i % colors.length];
           return (
             <Radar
               key={s.dataKey}

@@ -27,12 +27,13 @@ export function BasePieChart({
   outerRadius = 90,
   showLabel = true,
   showLegend = true,
-  colors,
+  colors: colorsProp,
   valueFormatter,
   emptyTitle,
   emptyDescription,
 }: BasePieChartProps) {
   const chartColors = useChartColors();
+  const colors = colorsProp ?? chartColors.series;
 
   if (!data.length) {
     return <ChartEmptyState icon={PieIcon} title={emptyTitle} description={emptyDescription} height={height} />;

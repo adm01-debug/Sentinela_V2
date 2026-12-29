@@ -234,7 +234,7 @@ export const PasswordStrengthChecker: React.FC<PasswordStrengthCheckerProps> = (
               {met ? (
                 <Check className="h-3.5 w-3.5 flex-shrink-0" />
               ) : (
-                <X className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground/50" />
+                <X className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground" />
               )}
               <span className={cn(req.priority === 'recommended' && 'italic')}>
                 {req.label}
@@ -258,7 +258,7 @@ export const PasswordStrengthChecker: React.FC<PasswordStrengthCheckerProps> = (
                 <ShieldAlert className="h-4 w-4 flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium">Senha comprometida!</p>
-                  <p className="text-destructive/80">
+                  <p className="text-destructive">
                     Esta senha apareceu em {leakStatus.count.toLocaleString('pt-BR')} vazamentos de dados. 
                     Escolha outra senha.
                   </p>

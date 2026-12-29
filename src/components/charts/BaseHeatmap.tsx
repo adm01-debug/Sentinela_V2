@@ -40,7 +40,6 @@ export function BaseHeatmap({
   emptyDescription,
 }: BaseHeatmapProps) {
   const chartColors = useChartColors();
-  const colors = chartColors;
 
   if (!data.length) {
     return <ChartEmptyState icon={Grid} title={emptyTitle} description={emptyDescription} height={height} />;
@@ -75,12 +74,10 @@ export function BaseHeatmap({
         <Scatter data={data} shape="square">
           {data.map((entry, index) => {
             const ratio = maxValue ? entry.value / maxValue : 0;
-            // Simple interpolation between colorRange[0] and colorRange[1]
-            // In a real project we might use d3-color or similar
             return (
               <Cell 
                 key={`cell-${index}`} 
-                fill={colorRange[1]} 
+                fill={(colorRange ?? [chartColors.border, chartColors.primary])[1]} 
                 fillOpacity={0.1 + ratio * 0.9} 
               />
             );

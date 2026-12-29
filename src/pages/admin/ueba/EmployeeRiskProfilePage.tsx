@@ -244,7 +244,7 @@ export const EmployeeRiskProfilePage = () => {
                       })}{" "}
                       n={b.sample_size}
                       {b.insufficient_data && (
-                        <Badge variant="outline" className="ml-1 text-[10px]">
+                        <Badge variant="outline" className="ml-1 text-xs">
                           low data
                         </Badge>
                       )}

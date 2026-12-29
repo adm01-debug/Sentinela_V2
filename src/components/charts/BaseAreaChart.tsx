@@ -48,7 +48,7 @@ export function BaseAreaChart({
   stacked = false,
 }: BaseAreaChartProps) {
   const chartColors = useChartColors();
-  const colors = chartColors;
+  const colors = chartColors.series;
 
   if (!data.length) {
     return <ChartEmptyState icon={TrendingUp} title={emptyTitle} description={emptyDescription} height={height} />;
@@ -59,7 +59,7 @@ export function BaseAreaChart({
       <AreaChart data={data} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
         <defs>
           {series.map((s, i) => {
-            const color = s.color || chartColors.series[i % chartColors.series.length];
+            const color = s.color || colors[i % colors.length];
             return (
               <linearGradient key={`gradient-${s.dataKey}`} id={`color-${s.dataKey}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor={color} stopOpacity={0.3} />
@@ -87,7 +87,7 @@ export function BaseAreaChart({
             type="monotone"
             dataKey={s.dataKey}
             name={s.label}
-            stroke={s.color || chartColors.series[i % chartColors.series.length]}
+            stroke={s.color || colors[i % colors.length]}
             fill={`url(#color-${s.dataKey})`}
             strokeWidth={s.strokeWidth ?? 2}
             strokeDasharray={s.dashed ? '5 5' : undefined}

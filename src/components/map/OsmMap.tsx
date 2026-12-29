@@ -443,7 +443,7 @@ export function OsmMap({
             title={marker.description ? `${marker.label} - ${marker.description}` : marker.label}
             data-testid="osm-map-marker"
             className={cn(
-              "absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white text-[10px] font-medium shadow-md transition-transform",
+              "absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white text-xs font-medium shadow-md transition-transform",
               "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
               isSelected ? "ring-primary scale-125 ring-2 ring-offset-1" : "hover:scale-110",
               TONE_CLASS[marker.tone ?? "default"],
@@ -487,7 +487,7 @@ export function OsmMap({
         target="_blank"
         rel="noreferrer"
         data-testid="osm-map-attribution"
-        className="bg-background/80 text-muted-foreground absolute right-1 bottom-1 rounded px-1 text-[10px] hover:underline"
+        className="bg-background/80 text-muted-foreground absolute right-1 bottom-1 rounded px-1 text-xs hover:underline"
       >
         {attribution.label}
       </a>

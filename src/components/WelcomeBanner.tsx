@@ -61,7 +61,7 @@ export const WelcomeBanner = memo(function WelcomeBanner() {
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-warning/10 border border-warning/20 text-xs">
               <AlertTriangle className="h-3.5 w-3.5 text-warning" />
               <span className="font-semibold text-warning">{alertsCount}</span>
-              <span className="text-warning/80">alertas</span>
+              <span className="text-warning">alertas</span>
             </div>
           )}
         </div>

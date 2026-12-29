@@ -149,7 +149,7 @@ function ActivityHeatmapComponent({
         <div className="w-12" /> {/* Spacer for day labels */}
         <div className="grid flex-1 grid-cols-8 gap-1">
           {hourLabels.map((label) => (
-            <span key={label} className="text-muted-foreground text-center text-[10px]">
+            <span key={label} className="text-muted-foreground text-center text-xs">
               {label}
             </span>
           ))}
@@ -164,7 +164,7 @@ function ActivityHeatmapComponent({
       >
         {dayLabels.map((dayLabel, dayIndex) => (
           <div key={dayLabel} className="flex items-center gap-2">
-            <span className="text-muted-foreground w-10 text-[10px]">{dayLabel}</span>
+            <span className="text-muted-foreground w-10 text-xs">{dayLabel}</span>
             <div className="grid flex-1 grid-cols-24 gap-[2px]">
               {matrix[dayIndex].map((value, hourIndex) => (
                 <HeatmapCell
@@ -183,7 +183,7 @@ function ActivityHeatmapComponent({
       </div>
 
       {/* Legend */}
-      <div className="text-muted-foreground mt-4 flex items-center justify-end gap-2 text-[10px]">
+      <div className="text-muted-foreground mt-4 flex items-center justify-end gap-2 text-xs">
         <span>Menos</span>
         <div className="flex gap-[2px]">
           {colorScales[colorScale].map((color, index) => (
@@ -268,7 +268,7 @@ function CalendarHeatmapComponent({
   return (
     <div className={cn("bg-card overflow-x-auto rounded-xl border p-4", className)}>
       {/* Month labels */}
-      <div className="text-muted-foreground mb-2 flex text-[10px]">
+      <div className="text-muted-foreground mb-2 flex text-xs">
         {monthLabels.map(({ month, weekIndex }, index) => (
           <div
             key={`${month}-${index}`}
@@ -286,7 +286,7 @@ function CalendarHeatmapComponent({
       {/* Grid */}
       <div className="flex">
         {/* Day labels */}
-        <div className="text-muted-foreground mr-2 flex flex-col gap-[2px] text-[10px]">
+        <div className="text-muted-foreground mr-2 flex flex-col gap-[2px] text-xs">
           <div className="h-3" />
           <div className="h-3">Seg</div>
           <div className="h-3" />
@@ -351,7 +351,7 @@ function CalendarHeatmapComponent({
       </div>
 
       {/* Legend */}
-      <div className="text-muted-foreground mt-4 flex items-center justify-end gap-2 text-[10px]">
+      <div className="text-muted-foreground mt-4 flex items-center justify-end gap-2 text-xs">
         <span>Menos</span>
         <div className="flex gap-[2px]">
           {colorScales[colorScale].map((color, index) => (

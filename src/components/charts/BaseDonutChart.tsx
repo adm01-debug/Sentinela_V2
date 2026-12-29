@@ -27,12 +27,13 @@ export function BaseDonutChart({
   innerRadius = 60,
   outerRadius = 90,
   showLabel = true,
-  colors,
+  colors: colorsProp,
   valueFormatter,
   emptyTitle,
   emptyDescription,
 }: BaseDonutChartProps) {
   const chartColors = useChartColors();
+  const colors = colorsProp ?? chartColors.series;
 
   if (!data.length) {
     return <ChartEmptyState icon={PieIcon} title={emptyTitle} description={emptyDescription} height={height} />;

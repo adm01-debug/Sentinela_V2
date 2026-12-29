@@ -46,12 +46,13 @@ export function BaseBarChart({
   showGrid = true,
   showLegend = false,
   colorByIndex = false,
-  colors,
+  colors: colorsProp,
   valueFormatter,
   emptyTitle,
   emptyDescription,
 }: BaseBarChartProps) {
   const chartColors = useChartColors();
+  const colors = colorsProp ?? chartColors.series;
 
   if (!data.length) {
     return <ChartEmptyState icon={BarChart3} title={emptyTitle} description={emptyDescription} height={height} />;
