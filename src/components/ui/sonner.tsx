@@ -1,4 +1,4 @@
-const useTheme = () => ({ theme: "system" as string });
+import { useTheme } from "@/providers/ThemeProvider";
 import { Toaster as Sonner, toast as sonnerToast } from "sonner";
 
 const announce = (message: unknown, priority: "polite" | "assertive") => {
