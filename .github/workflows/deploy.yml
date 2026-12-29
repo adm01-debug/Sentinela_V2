@@ -69,7 +69,18 @@ jobs:
           # e, sem terminal, aborta com "Confirmation required ... Nothing was
           # changed". O job ficava vermelho e a migration nao era aplicada
           # (aconteceu no deploy de 261122, run 45052256730).
-          bash scripts/lib/supabase-retry.sh supabase db push --remote --include-all --yes
+          #
+          # --include-all foi REMOVIDO (issue #851): ele faz o db push aplicar
+          # toda migration local, inclusive as que existem so em branch nao
+          # mergeada e ja estao no checkout do runner. Medido no run
+          # 51161078756 (deploy de 3a26ec7e8): o job aplicou
+          # 20261222190000_prova_do_aceite_de_gravacao.sql, que so existia na
+          # branch da PR #849. Qualquer DDL empurrada ao remoto entrava em
+          # producao no deploy seguinte, sem revisao e sem a PR mergeada.
+          # As migrations com timestamp fora de ordem que motivaram a flag ja
+          # estao no ledger de producao; se uma nova precisar disso, ela entra
+          # na main antes do deploy.
+          bash scripts/lib/supabase-retry.sh supabase db push --remote --yes
 
   # Publica em producao TODAS as edge functions versionadas em supabase/functions.
   # Antes disto o workflow so aplicava migrations: uma correcao de edge function
@@ -126,12 +137,6 @@ jobs:
     needs: [migrate, deploy-functions]
     runs-on: ubuntu-latest
     steps:
-      # Necessario para saber se o commit tocou algo que a Vercel compila:
-      # `git show --name-only` precisa do commit no repositorio local.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-          fetch-depth: 2
       - name: Confirma deployment de producao para o commit
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -140,16 +145,6 @@ jobs:
         run: |
           set -euo pipefail
           echo "Commit: $SHA"
-          # Commit que nao toca nada do que a Vercel compila nao gera deployment
-          # (a Vercel marca como "Deployment Ignored" no dashboard). Nao gerar
-          # deployment nesse caso e o comportamento correto, nao falha: sem esta
-          # saida, todo merge so-de-docs deixa a main com o Deploy vermelho
-          # (run 51411296517, commit 96a5d79b9, que mudou apenas um .md).
-          if [ -z "$(git show --pretty="" --name-only "$SHA" \
-              | grep -vE '^(docs/|.*\.md$|LICENSE$|\.github/|supabase/migrations/)' || true)" ]; then
-            echo "::notice::$SHA nao altera nada que a Vercel compila — nenhum deployment esperado."
-            exit 0
-          fi
           # A integracao Vercel <-> GitHub registra o deployment alguns segundos
           # depois do push. Este job espera ate ~6 min antes de declarar ausencia,
           # para nao falhar por corrida com a Vercel.
