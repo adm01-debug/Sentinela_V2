@@ -72,6 +72,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { useUIStore } from "@/stores";
 import { useAuth } from "@/hooks/useAuth";
+import { useFeatureFlags } from "@/lib/feature-flags/provider";
 import { cn } from "@/utils/cn";
 import { ROUTES, APP_NAME } from "@/constants";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -84,6 +85,8 @@ interface NavItem {
   icon: React.ComponentType<{ className?: string }>;
   labelKey: string;
   path: string;
+  /** Flag de /admin/feature-flags que precisa estar ligada para o item aparecer. */
+  feature?: string;
 }
 
 interface NavSection {
@@ -140,8 +143,18 @@ const navSections: NavSection[] = [
       { icon: Monitor, labelKey: "Aplicativos", path: ROUTES.ANALYTICS_APPLICATIONS },
       { icon: BarChart, labelKey: "Tendencias de Uso", path: ROUTES.ANALYTICS_TRENDS },
       { icon: FileText, labelKey: "nav.reports", path: ROUTES.REPORTS },
-      { icon: FileText, labelKey: "Relatórios Agendados", path: "/reports/scheduled" },
-      { icon: BarChart3, labelKey: "Métricas Personalizadas", path: "/reports/metrics" },
+      {
+        icon: FileText,
+        labelKey: "Relatórios Agendados",
+        path: "/reports/scheduled",
+        feature: "advanced_reports",
+      },
+      {
+        icon: BarChart3,
+        labelKey: "Métricas Personalizadas",
+        path: "/reports/metrics",
+        feature: "advanced_reports",
+      },
       { icon: Brain, labelKey: "nav.aiAnalysis", path: "/ai-analysis" },
       { icon: Brain, labelKey: "Recomendações IA", path: ROUTES.AI_RECOMMENDATIONS },
       { icon: BarChart3, labelKey: "Previsão de Tendências", path: ROUTES.AI_TRENDS },
@@ -235,7 +248,12 @@ const navSections: NavSection[] = [
         path: "/admin/message-templates",
       },
       { icon: Gauge, labelKey: "Rate Limiting", path: "/admin/rate-limits" },
-      { icon: Smartphone, labelKey: "Monitoramento Mobile", path: "/admin/mobile-monitoring" },
+      {
+        icon: Smartphone,
+        labelKey: "Monitoramento Mobile",
+        path: "/admin/mobile-monitoring",
+        feature: "mobile_app",
+      },
       {
         icon: Camera,
         labelKey: "Políticas de Monitoramento",
@@ -288,6 +306,7 @@ export const AppSidebar = memo(function AppSidebar({
   const { user } = useAuth();
   const location = useLocation();
   const { t } = useTranslation();
+  const { isEnabled: featureEnabled } = useFeatureFlags();
 
   const displayName = useMemo(() => {
     if (!user) return "Usuário";
@@ -373,6 +392,13 @@ export const AppSidebar = memo(function AppSidebar({
         <ScrollArea className="flex-1 py-2">
           <nav className="space-y-0.5 px-2" aria-label={t("header.mainNavigation")}>
             {navSections.map((section, sectionIndex) => {
+              // Item marcado com `feature` so aparece com a flag ligada em
+              // /admin/feature-flags. Sem isso a flag existia no painel e nao
+              // governava nada: ligar/desligar nao mudava a tela.
+              const itensVisiveis = section.items.filter(
+                (item) => !item.feature || featureEnabled(item.feature)
+              );
+              if (itensVisiveis.length === 0) return null;
               const isOpen = openSections.has(section.id);
               const hasActiveItem = section.items.some(
                 (item) =>
@@ -420,7 +446,7 @@ export const AppSidebar = memo(function AppSidebar({
                         transition={{ duration: 0.15 }}
                         className="overflow-hidden"
                       >
-                        {section.items.map((item) => {
+                        {itensVisiveis.map((item) => {
                           const isActive =
                             location.pathname === item.path ||
                             location.pathname.startsWith(item.path + "/");
