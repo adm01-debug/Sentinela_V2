@@ -31,14 +31,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { WelcomeBanner } from "@/components/WelcomeBanner";
+import { OnboardingChecklist } from "@/components/onboarding/OnboardingChecklist";
 
 import { PresentationMode } from "@/components/dashboard/PresentationMode";
 import { useDashboardLayout } from "@/hooks/useDashboardLayout";
 import { AIInsights } from "@/components/dashboard/AIInsights";
 import { TopApplicationsCard } from "@/components/dashboard/TopApplicationsCard";
-import { OnboardingChecklist } from "@/components/onboarding/OnboardingChecklist";
 import { SecurityPostureCard } from "@/components/dashboard/SecurityPostureCard";
 import {
   DashboardDeadlines,
@@ -256,7 +256,7 @@ export const DashboardPage = () => {
   const alertsCount = stats?.alertsCount ?? 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <WelcomeBanner />
       <OnboardingChecklist />
 
@@ -286,7 +286,7 @@ export const DashboardPage = () => {
                   aria-selected={period === p}
                   variant={period === p ? "default" : "outline"}
                   onClick={() => setPeriod(p)}
-                  className="min-h-11 min-w-11 px-3"
+                  className="min-h-11 min-w-11 px-3 sm:min-h-9 sm:min-w-9"
                 >
                   {p === "day" ? "Dia" : p === "week" ? "Semana" : "Mês"}
                 </Button>
@@ -295,11 +295,11 @@ export const DashboardPage = () => {
             <Button
               variant="outline"
               onClick={() => setShowFilters(!showFilters)}
-              className="min-h-11 min-w-11"
+              className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
               aria-label={departmentFilter !== ALL_DEPARTMENTS ? "Filtros (1 ativo)" : "Filtros"}
               aria-expanded={showFilters}
             >
-              <Filter className=".5 h-4 w-4" />
+              <Filter className="mr-1.5 h-4 w-4" />
               Filtros
               {departmentFilter !== ALL_DEPARTMENTS && (
                 <Badge
@@ -376,7 +376,7 @@ export const DashboardPage = () => {
           </Select>
           {departmentFilter !== ALL_DEPARTMENTS && (
             <Button variant="ghost" size="sm" onClick={() => setDepartmentFilter(ALL_DEPARTMENTS)}>
-              <X className="h-4 w-4" />
+              <X className="mr-1 h-4 w-4" />
               Limpar
             </Button>
           )}

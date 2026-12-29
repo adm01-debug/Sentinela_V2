@@ -73,7 +73,7 @@ export function SsoLoginButton() {
         className="border-muted-foreground/20 hover:bg-muted/50 w-full text-base font-medium"
         onClick={() => setOpen(true)}
       >
-        <Building2 className="h-5 w-5" />
+        <Building2 className="mr-2 h-5 w-5" />
         Entrar com SSO empresarial
       </Button>
     );

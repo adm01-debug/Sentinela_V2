@@ -82,7 +82,7 @@ export default function ApiDocsPage() {
         </div>
         <Button variant="outline" asChild>
           <a href="/openapi.yaml" target="_blank" rel="noreferrer">
-            <ExternalLink className="h-4 w-4" /> OpenAPI YAML
+            <ExternalLink className="mr-2 h-4 w-4" /> OpenAPI YAML
           </a>
         </Button>
       </div>

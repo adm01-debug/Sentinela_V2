@@ -115,8 +115,8 @@ export default function GeofenceViolationsPage() {
       {/* Filtros em uma linha, sem cartao: o rotulo vive no aria-label */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative">
+          <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
           <Input
-            leftIcon={<Search className="h-4 w-4" />}
             placeholder="Funcionário"
             aria-label="Funcionário"
             className="h-9 w-[200px] pl-8"

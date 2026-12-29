@@ -332,9 +332,9 @@ export default function DisputeEscalationAuditPage() {
           <div className="flex flex-wrap gap-2">
             <Button size="sm" onClick={handleManualTrigger} disabled={invoking}>
               {invoking ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (
-                <PlayCircle className="h-4 w-4" />
+                <PlayCircle className="mr-2 h-4 w-4" />
               )}
               Executar agora
             </Button>
@@ -344,7 +344,7 @@ export default function DisputeEscalationAuditPage() {
               onClick={handleExportCsv}
               disabled={rows.length === 0}
             >
-              <Download className="h-4 w-4" />
+              <Download className="mr-2 h-4 w-4" />
               Exportar CSV
             </Button>
             <Button
@@ -353,7 +353,7 @@ export default function DisputeEscalationAuditPage() {
               onClick={handleExportPdf}
               disabled={rows.length === 0}
             >
-              <FileText className="h-4 w-4" />
+              <FileText className="mr-2 h-4 w-4" />
               Exportar PDF
             </Button>
           </div>

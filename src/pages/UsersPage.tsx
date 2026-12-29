@@ -115,8 +115,8 @@ export default function UsersPage() {
       />
 
       <div className="relative max-w-md">
+        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
         <Input
-          leftIcon={<Search className="h-4 w-4" />}
           placeholder="Buscar usuários..."
           className="pl-9"
           value={search}
@@ -159,12 +159,12 @@ export default function UsersPage() {
                         window.location.href = `mailto:${user.email}`;
                       }}
                     >
-                      <Mail className="h-4 w-4" />
+                      <Mail className="mr-2 h-4 w-4" />
                       Enviar email
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to={generateRoute.adminUser(user.id)}>
-                        <Shield className="h-4 w-4" />
+                        <Shield className="mr-2 h-4 w-4" />
                         Gerenciar permissões
                       </Link>
                     </DropdownMenuItem>
@@ -172,7 +172,7 @@ export default function UsersPage() {
                       className="text-destructive"
                       onClick={() => setDeletingUserId(user.id)}
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Trash2 className="mr-2 h-4 w-4" />
                       Remover
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -213,7 +213,7 @@ export default function UsersPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              variant="destructive"
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={handleDelete}
               disabled={deleteUser.isPending}
             >

@@ -234,7 +234,7 @@ export default function ViolationsPage() {
               onClick={() => void atualizarLista()}
               disabled={isLoading}
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
+              <RefreshCw className={`mr-1 h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
               Atualizar
             </Button>
             <h1 className="text-2xl font-bold">Violações de Segurança</h1>
@@ -263,7 +263,7 @@ export default function ViolationsPage() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" disabled={violations.length === 0}>
-                  <FileDown className="h-4 w-4" /> Exportar PDF
+                  <FileDown className="mr-2 h-4 w-4" /> Exportar PDF
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -285,7 +285,7 @@ export default function ViolationsPage() {
                     });
                   }}
                 >
-                  <FileDown className="h-4 w-4" /> Lista completa
+                  <FileDown className="mr-2 h-4 w-4" /> Lista completa
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
@@ -306,7 +306,7 @@ export default function ViolationsPage() {
                     });
                   }}
                 >
-                  <Users className="h-4 w-4" /> Agrupado por funcionário
+                  <Users className="mr-2 h-4 w-4" /> Agrupado por funcionário
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -528,8 +528,8 @@ export default function ViolationsPage() {
         {/* Filters */}
         <div className="flex flex-wrap gap-4">
           <div className="relative min-w-[200px] flex-1">
+            <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
             <Input
-              leftIcon={<Search className="h-4 w-4" />}
               placeholder="Buscar por funcionário ou descrição..."
               className="pl-9"
               value={searchTerm}
@@ -612,7 +612,7 @@ export default function ViolationsPage() {
                     onClick={() => setIsBulkResolveOpen(true)}
                     disabled={isBulkResolving}
                   >
-                    {isBulkResolving && <Loader2 className="h-4 w-4 animate-spin" />}
+                    {isBulkResolving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     Resolver em lote
                   </Button>
                 </div>

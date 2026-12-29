@@ -207,7 +207,7 @@ export default function AgentOnboardingPage() {
             </Alert>
             <div className="flex justify-end">
               <Button onClick={() => createMutation.mutate()} disabled={createMutation.isPending}>
-                {createMutation.isPending && <Spinner size="sm" className="" />}
+                {createMutation.isPending && <Spinner size="sm" className="mr-2" />}
                 Gerar chave e avançar
               </Button>
             </div>
@@ -315,7 +315,7 @@ export default function AgentOnboardingPage() {
                   toast({ title: 'Comando copiado' });
                 }}
               >
-                <Copy className=" h-4 w-4" />
+                <Copy className="mr-2 h-4 w-4" />
                 Copiar comando
               </Button>
             </div>

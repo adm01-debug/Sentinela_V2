@@ -309,7 +309,7 @@ export function FeedbackDialog({
       <DialogTrigger asChild>
         {trigger || (
           <Button variant="outline" size="sm">
-            <MessageSquare className="h-4 w-4" />
+            <MessageSquare className="h-4 w-4 mr-2" />
             Feedback
           </Button>
         )}

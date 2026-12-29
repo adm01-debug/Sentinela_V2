@@ -39,7 +39,7 @@ export default function ScreenshotDetailPage() {
         actions={
           <a href={screenshot.url} download>
             <Button>
-              <Download className="h-4 w-4" />
+              <Download className="mr-2 h-4 w-4" />
               Baixar
             </Button>
           </a>

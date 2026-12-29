@@ -94,11 +94,13 @@ export default function MitreMappingPage() {
         actions={
           <div className="flex gap-2">
             <Button variant="outline" onClick={page.refetchAll} disabled={page.isLoading}>
-              <RefreshCw className={page.isLoading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
+              <RefreshCw
+                className={page.isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"}
+              />
               Atualizar
             </Button>
             <Button onClick={page.openCreate}>
-              <Plus className="h-4 w-4" />
+              <Plus className="mr-2 h-4 w-4" />
               Classificar incidente
             </Button>
           </div>
@@ -227,8 +229,8 @@ export default function MitreMappingPage() {
                 </CardDescription>
               </div>
               <div className="relative">
+                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <Input
-                  leftIcon={<Search className="h-4 w-4" />}
                   className="w-[280px] pl-9"
                   placeholder="Buscar por incidente, técnica ou observação"
                   value={page.term}
@@ -346,8 +348,8 @@ export default function MitreMappingPage() {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative">
+                  <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                   <Input
-                    leftIcon={<Search className="h-4 w-4" />}
                     className="w-[220px] pl-9"
                     placeholder="Buscar técnica ou tática"
                     value={page.techniqueTerm}
@@ -574,7 +576,7 @@ export default function MitreMappingPage() {
               Cancelar
             </Button>
             <Button onClick={page.handleSubmit} disabled={page.isSaving}>
-              {page.isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
+              {page.isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {page.editing ? "Salvar alterações" : "Classificar incidente"}
             </Button>
           </DialogFooter>
@@ -589,9 +591,7 @@ export default function MitreMappingPage() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              {`Remover ${page.techniqueById(page.removing?.technique_id ?? "")?.name ?? page.removing?.technique_id ?? ""} de ${page.removing ? page.incidentLabel(page.removing) : ""}?`}
-            </AlertDialogTitle>
+            <AlertDialogTitle>Remover classificação?</AlertDialogTitle>
             <AlertDialogDescription>
               A técnica deixa de contar para este incidente e a cobertura por tática é recalculada.
               O incidente em si não é alterado.
@@ -599,7 +599,10 @@ export default function MitreMappingPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={page.handleRemove} variant="destructive">
+            <AlertDialogAction
+              onClick={page.handleRemove}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>
