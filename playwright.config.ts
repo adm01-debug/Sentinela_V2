@@ -26,10 +26,15 @@ export default defineConfig({
       use: { ...devices["Desktop Safari"] },
     },
   ],
+  // O servidor de desenvolvimento compila cada tela na primeira visita e
+  // nao aguenta a suite inteira: com 41 paginas ele para de responder e o
+  // teste reprova por lentidao, nao por layout (E147). Compilar uma vez e
+  // servir o build de producao resolve o problema e ainda mede a tela que a
+  // pessoa realmente recebe, e nao a versao de desenvolvimento.
   webServer: {
-    command: "npm run dev",
+    command: "npm run build:dev && npm run preview -- --port 8081 --strictPort",
     url: "http://localhost:8081",
     reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+    timeout: 300_000,
   },
 });

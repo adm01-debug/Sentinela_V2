@@ -193,6 +193,8 @@ const SEM_LINK_COM_MOTIVO: Record<string, string> = {
   "/dev/live-view-simulator": "simulador de desenvolvimento",
   "/dev/verify-simulator": "simulador de desenvolvimento",
   "/dev/design-system": "pagina de referencia visual (E148), uso de quem cria tela, nao do app",
+  "/dev/layout-table":
+    "vitrine de lista com 20 registros (E147), medida pelo teste de layout, nao pelo app",
   "/register": "redirect de compatibilidade para /auth (AppRoutes.tsx)",
   "/reset-password": "aberto por link de e-mail do Supabase, nao pelo app",
   "/alerts/rules": "redirect de compatibilidade para /admin/violation-rules",
