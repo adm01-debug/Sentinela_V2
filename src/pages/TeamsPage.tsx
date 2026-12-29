@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Plus, Search, Users, MoreVertical, Edit, Trash2, AlertCircle } from "lucide-react";
+import { Plus, Users, MoreVertical, Edit, Trash2, AlertCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PageTransition } from "@/components/PageTransition";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -37,6 +37,7 @@ import { BaseBarChart } from "@/components/charts";
 import { NoDataEmptyState, NoResultsEmptyState } from "@/components/EmptyStates";
 import { generateRoute } from "@/constants/routes";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 export default function TeamsPage() {
   const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -157,16 +158,7 @@ export default function TeamsPage() {
           }
         />
 
-        <div className="relative max-w-md">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
-            placeholder={t("common.search")}
-            className="h-10 pl-9"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            aria-label={t("common.search")}
-          />
-        </div>
+        <SearchInput className="max-w-md" value={search} onChange={(v) => setSearch(v)} />
 
         {isError && (
           <Card className="border-destructive/50 bg-destructive/5">

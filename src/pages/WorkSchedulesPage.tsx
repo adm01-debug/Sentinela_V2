@@ -6,7 +6,6 @@ import {
   Trash2,
   Users,
   Calendar,
-  Search,
   CheckCircle,
   XCircle,
   Loader2,
@@ -47,6 +46,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkSchedulesPage, formatWorkDays, WEEKDAYS } from "@/hooks/useWorkSchedulesPage";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const rotuloSituacao: Record<string, string> = {
   vigente: "Vigente nesta data",
   substituida: "Fora de vigência",
@@ -170,15 +170,12 @@ export default function WorkSchedulesPage() {
         </Card>
       </div>
 
-      <div className="relative max-w-md">
-        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-        <Input
-          placeholder="Buscar escalas..."
-          className="pl-9"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-      </div>
+      <SearchInput
+        className="max-w-md"
+        value={searchTerm}
+        onChange={(v) => setSearchTerm(v)}
+        placeholder="Buscar escalas..."
+      />
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>

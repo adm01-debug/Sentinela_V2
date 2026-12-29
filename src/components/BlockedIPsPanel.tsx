@@ -2,6 +2,7 @@ import { memo, useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/ui/SearchInput";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Ban, Plus, Unlock, Trash2, Clock, Shield, RefreshCw, Search } from "lucide-react";
+import { Ban, Plus, Unlock, Trash2, Clock, Shield, RefreshCw } from "lucide-react";
 import { useBlockedIPs, BlockIPInput } from "@/hooks/useBlockedIPs";
 import { format, addHours, addDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -257,17 +258,13 @@ export const BlockedIPsPanel = memo(() => {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-              <Input
-                type="search"
-                placeholder="Buscar IP, motivo ou endpoint..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="pl-8 md:w-64"
-                aria-label="Buscar IPs bloqueados"
-              />
-            </div>
+            <SearchInput
+              placeholder="Buscar IP, motivo ou endpoint..."
+              value={search}
+              onChange={setSearch}
+              className="md:w-64"
+              aria-label="Buscar IPs bloqueados"
+            />
             <Button onClick={() => setDialogOpen(true)}>
               <Plus className="h-4 w-4 mr-2" aria-hidden="true" />
               Bloquear IP

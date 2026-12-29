@@ -6,7 +6,6 @@ import {
   FileText,
   Copy,
   Check,
-  Search,
   X,
   Clock,
   AlertTriangle,
@@ -17,7 +16,7 @@ import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+
 import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -28,6 +27,7 @@ import { resolveDisplayUrls } from "@/hooks/useScreenshots";
 import { useRateLimit } from "@/hooks/useRateLimit";
 import { severityLabel } from "@/lib/severity";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 interface ScreenCapture {
   id: string;
   employee_name: string;
@@ -345,12 +345,10 @@ function ScreenCapturesCardBase() {
               Capturas de Tela
             </CardTitle>
             <div className="relative max-w-xs flex-1">
-              <Search className="text-muted-foreground absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2" />
-              <Input
-                placeholder="Buscar por texto OCR..."
+              <SearchInput
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-8 pr-8 pl-8 text-base md:text-sm"
+                onChange={(v) => setSearchQuery(v)}
+                placeholder="Buscar por texto OCR..."
               />
               {searchQuery && (
                 <button

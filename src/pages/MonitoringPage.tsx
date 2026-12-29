@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import {
-  Search,
   Monitor,
   Wifi,
   WifiOff,
@@ -28,7 +27,7 @@ import {
 } from "recharts";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorEmptyState } from "@/components/EmptyStates";
-import { Input } from "@/components/ui/input";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -54,6 +53,7 @@ import { LiveViewCard } from "@/components/LiveViewCard";
 import { ScreenCapturesCard } from "@/components/ScreenCapturesCard";
 import { OcrTelemetriaCard } from "@/components/OcrTelemetriaCard";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const statusColors: Record<string, string> = {
   online: "bg-success",
   idle: "bg-warning",
@@ -225,15 +225,12 @@ export default function MonitoringPage() {
       <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
         {/* Filters */}
         <div className="flex flex-wrap gap-2">
-          <div className="relative min-w-[200px] flex-1">
-            <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-            <Input
-              placeholder="Buscar funcionário..."
-              className="h-9 pl-9"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
+          <SearchInput
+            className="min-w-[200px] flex-1"
+            value={searchTerm}
+            onChange={(v) => setSearchTerm(v)}
+            placeholder="Buscar funcionário..."
+          />
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="h-9 w-[140px]">
               <SelectValue placeholder="Status" />

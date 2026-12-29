@@ -1,4 +1,4 @@
-import { Plus, Clock, Calendar, Mail, Play, Pencil, Trash2, Search, History } from "lucide-react";
+import { Plus, Clock, Calendar, Mail, Play, Pencil, Trash2, History } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -37,6 +37,7 @@ import {
 import { useScheduledReportsPage, REPORT_TYPES } from "@/hooks/useScheduledReportsPage";
 import { label, REPORT_STATUS } from "@/constants/labels";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const scheduleLabels: Record<string, string> = {
   daily: "Diário",
   weekly: "Semanal",
@@ -139,15 +140,12 @@ export default function ScheduledReportsPage() {
 
       {/* Filters */}
       <div className="flex flex-wrap gap-4">
-        <div className="relative min-w-[200px] flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
-            placeholder="Buscar relatório..."
-            className="pl-9"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
+        <SearchInput
+          className="min-w-[200px] flex-1"
+          value={searchTerm}
+          onChange={(v) => setSearchTerm(v)}
+          placeholder="Buscar relatório..."
+        />
         <Select value={typeFilter} onValueChange={setTypeFilter}>
           <SelectTrigger className="w-[180px]">
             <SelectValue placeholder="Tipo" />
