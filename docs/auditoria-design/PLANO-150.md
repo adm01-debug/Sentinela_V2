@@ -226,7 +226,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E147 — Testar sozinho se as telas principais cabem na largura e mostram 8 linhas (A/M)
 - [x] E148 — Criar a página de referência visual com cores, textos e componentes (M/M)
 - [ ] E149 — Criar trava automática contra texto novo sem acento ou em inglês (M/M)
-- [ ] E150 — Limpar do estilo as classes, animações e variáveis que nenhuma tela usa (B/P)
+- [x] E150 — Limpar do estilo as classes, animações e variáveis que nenhuma tela usa (B/P)
 
 ## Onda 1 — Quebras (37 etapas)
 
@@ -2347,7 +2347,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `for c in glass-heavy text-gradient-secondary glow-sm glow-lg elevation-1 elevation-2 elevation-3 elevation-4 elevation-5 hover-lift bg-gradient-secondary animate-pulse-slow animate-float interactive skeleton overlay dot-pattern pb-safe touch-target touch-target-lg mobile-full-width mobile-hidden mobile-only text-responsive-xs text-responsive-sm text-responsive-base text-responsive-lg text-responsive-xl text-responsive-2xl gap-responsive p-responsive px-responsive py-responsive pull-indicator swipe-container swipe-action swipe-action-left swipe-action-right table-responsive card-stack scroll-horizontal bottom-sheet-content fab mobile-header mobile-content table-row-hover page-enter bg-stripes stat-number nav-active-pill no-print focus-ring glass glow; do grep -qE "^ *(\.|@utility )$c( |:|\.|$)" src/index.css && echo $c; done | wc -l` → 0 (hoje 54). `grep -cE '^ *--(neutral-[0-9]+|gradient-(glow|shine|subtle|sidebar|secondary)|space-[0-9]+|spacing-(page|section|card)|transition-[a-z]+|touch-target(-lg)?|radius-(card|pill|full)|font-(normal|medium|semibold|bold)|animate-[a-z-]+|shadow-(card-hover|elevated|inner|elevation-[125])):' src/index.css` → 0 (hoje 72). `grep -cE '^ *--radius-(md|lg):' src/index.css` → 2 (hoje 4). `grep -cE '^@keyframes (page-fade-in|accordion-down|accordion-up|progress-stripes|shake|ripple|float|slide-up|slide-down|scale-in|spin-slow|bounce-in|slide-in-bottom|slide-out-bottom) ' src/index.css` → 0 (hoje 14). Print idêntico antes e depois em /dashboard, /violations e /auth, em claro e escuro, em 375 e 1366 px; repetir a busca de uso de cada classe no dia da PR.
 - Impacto: B · Esforço: P · Risco: M
 - Depende de: E045, E050, E140, E142
-- Status: [ ]
+- Status: [x]
 
 ## Backlog além das 150
 
