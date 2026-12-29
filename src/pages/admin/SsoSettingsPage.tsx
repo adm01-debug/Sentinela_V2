@@ -358,7 +358,7 @@ export default function SsoSettingsPage() {
                   </code>
                   <Button size="icon" variant="ghost" onClick={() => copiar(item.value, item.key)}>
                     {copiado === item.key ? (
-                      <Check className="h-4 w-4 text-emerald-600" />
+                      <Check className="text-success-text h-4 w-4" />
                     ) : (
                       <Copy className="h-4 w-4" />
                     )}
@@ -393,8 +393,8 @@ export default function SsoSettingsPage() {
                 Gerar token
               </Button>
               {novoToken && (
-                <div className="flex w-full items-center gap-2 rounded-sm border border-amber-500/40 bg-amber-500/10 p-2">
-                  <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+                <div className="border-warning/40 bg-warning/10 flex w-full items-center gap-2 rounded border p-2">
+                  <AlertTriangle className="text-warning-text h-4 w-4 shrink-0" />
                   <code className="flex-1 truncate text-xs">{novoToken}</code>
                   <Button size="sm" variant="outline" onClick={() => copiar(novoToken, "novo")}>
                     {copiado === "novo" ? "Copiado" : "Copiar"}

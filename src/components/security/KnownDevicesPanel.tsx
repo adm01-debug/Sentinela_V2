@@ -150,7 +150,7 @@ export function KnownDevicesPanel() {
                 return (
                   <li
                     key={device.id}
-                    className="flex items-center justify-between p-4 border rounded-md bg-card hover:bg-accent/50 transition-colors gap-3 flex-wrap"
+                    className="flex items-center justify-between p-4 border rounded-lg bg-card hover:bg-muted/50 transition-colors gap-3 flex-wrap"
                   >
                     <div className="flex items-center gap-4 min-w-0">
                       <div className="p-2 bg-primary/10 rounded-lg shrink-0">

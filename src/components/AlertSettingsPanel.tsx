@@ -75,7 +75,7 @@ export function AlertSettingsPanel() {
               onCheckedChange={(checked) => updateSettings({ notify_high: checked })}
             />
             <Label htmlFor="notify-high" className="flex items-center gap-2">
-              <Badge className="bg-orange-500 text-xs">Alta</Badge>
+              <Badge variant="warning" className="text-xs">Alta</Badge>
             </Label>
           </div>
           <div className="flex items-center gap-2">

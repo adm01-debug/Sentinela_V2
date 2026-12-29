@@ -26,7 +26,7 @@ export const NetworkStatusBanner = memo(function NetworkStatusBanner() {
       role="alert"
       aria-live="assertive"
       className={cn(
-        'fixed top-0 left-0 right-0 z-toast flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium transition-all duration-300',
+        'fixed top-0 left-0 right-0 z-toast flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium transition-all duration-200',
         !isOnline
           ? 'bg-destructive text-destructive-foreground'
           : 'bg-primary text-primary-foreground'

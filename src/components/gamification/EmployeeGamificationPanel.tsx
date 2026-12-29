@@ -117,9 +117,9 @@ export function EmployeeGamificationPanel() {
             {PERIODOS.map((opcao) => (
               <Button
                 key={opcao.valor}
-                size="sm"
+                size="icon-sm"
                 variant={periodo === opcao.valor ? "secondary" : "ghost"}
-                className="h-7 px-2 text-xs"
+                className="px-2 text-xs"
                 onClick={() => setPeriodo(opcao.valor)}
                 aria-pressed={periodo === opcao.valor}
               >
@@ -216,8 +216,8 @@ export function EmployeeGamificationPanel() {
                         </div>
                         <Button
                           variant="ghost"
-                          size="sm"
-                          className="text-destructive h-8"
+                          size="xs"
+                          className="text-destructive"
                           disabled={isSaving}
                           onClick={() =>
                             setConquistaARemover({
@@ -257,7 +257,8 @@ export function EmployeeGamificationPanel() {
                     </SelectContent>
                   </Select>
                   <Button
-                    className="h-9 gap-2"
+                    size="sm"
+                    className="gap-2"
                     disabled={!badgeSelecionado || badgeSelecionado === "__vazio" || isSaving}
                     onClick={() => {
                       handleConceder(badgeSelecionado);

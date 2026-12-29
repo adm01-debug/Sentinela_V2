@@ -70,9 +70,9 @@ export function ProductivityCard() {
   };
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return "text-green-500";
-    if (score >= 60) return "text-yellow-500";
-    return "text-red-500";
+    if (score >= 80) return "text-success";
+    if (score >= 60) return "text-warning";
+    return "text-destructive";
   };
 
   if (loading) {
@@ -129,15 +129,15 @@ export function ProductivityCard() {
                   <Progress value={score} className="mb-2 h-2" />
                   <div className="text-muted-foreground flex gap-4 text-xs">
                     <span className="flex items-center gap-1">
-                      <span className="h-2 w-2 rounded-full bg-green-500" />
+                      <span className="bg-success h-2 w-2 rounded-full" />
                       Produtivo: {formatTime(log.productive_time_seconds)}
                     </span>
                     <span className="flex items-center gap-1">
-                      <span className="h-2 w-2 rounded-full bg-red-500" />
+                      <span className="bg-destructive h-2 w-2 rounded-full" />
                       Improdutivo: {formatTime(log.unproductive_time_seconds)}
                     </span>
                     <span className="flex items-center gap-1">
-                      <span className="h-2 w-2 rounded-full bg-gray-500" />
+                      <span className="bg-muted-foreground h-2 w-2 rounded-full" />
                       Neutro: {formatTime(log.neutral_time_seconds)}
                     </span>
                   </div>

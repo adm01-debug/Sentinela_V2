@@ -158,7 +158,7 @@ function WhitelistForm({ value, onChange, errors }: WhitelistFormProps) {
           aria-describedby={expiresInvalid ? "wl-expires-warn" : undefined}
         />
         {expiresInvalid && (
-          <p id="wl-expires-warn" className="text-xs text-amber-600 dark:text-amber-500">
+          <p id="wl-expires-warn" className="text-warning-text text-xs">
             Data no passado — o IP será considerado expirado.
           </p>
         )}

@@ -87,7 +87,7 @@ export default function ApiDocsPage() {
         </Button>
       </div>
 
-      <div className="rounded-md border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
+      <div className="border-warning/40 bg-warning/10 rounded-md border p-4 text-sm">
         <p className="flex items-center gap-2 font-medium">
           <AlertTriangle className="h-4 w-4" /> API pública v1: especificação planejada, ainda não
           publicada

@@ -143,8 +143,8 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
       {/* Mobile menu: em todas as telas, sempre na primeira posicao */}
       <Button
         variant="ghost"
-        size="icon"
-        className="h-8 w-8 shrink-0 max-md:min-h-11 max-md:min-w-11 md:hidden"
+        size="icon-sm"
+        className="shrink-0 max-md:min-h-11 max-md:min-w-11 md:hidden"
         onClick={handleMenuClick}
         aria-label={t("header.openNavMenu")}
       >
@@ -155,8 +155,8 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
       {temVoltar && (
         <Button
           variant="ghost"
-          size="icon"
-          className="h-8 w-8 shrink-0 max-md:min-h-11 max-md:min-w-11 md:hidden"
+          size="icon-sm"
+          className="shrink-0 max-md:min-h-11 max-md:min-w-11 md:hidden"
           onClick={() => navigate(-1)}
           aria-label={t("common.back")}
         >
@@ -167,8 +167,8 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
       {/* Desktop sidebar toggle */}
       <Button
         variant="ghost"
-        size="icon"
-        className="hidden h-8 w-8 shrink-0 md:inline-flex"
+        size="icon-sm"
+        className="hidden shrink-0 md:inline-flex"
         onClick={toggleSidebarCollapse}
         aria-label={t("header.toggleSidebar")}
       >
@@ -251,9 +251,9 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
-              size="icon"
+              size="icon-sm"
               aria-label={t("header.changeTheme")}
-              className="h-8 w-8 shrink-0 max-md:min-h-11 max-md:min-w-11"
+              className="shrink-0 max-md:min-h-11 max-md:min-w-11"
             >
               <ThemeIcon className="h-3.5 w-3.5" />
             </Button>
@@ -279,8 +279,8 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
           <PopoverTrigger asChild>
             <Button
               variant="ghost"
-              size="icon"
-              className="relative h-8 w-8 shrink-0 max-md:min-h-11 max-md:min-w-11"
+              size="icon-sm"
+              className="relative shrink-0 max-md:min-h-11 max-md:min-w-11"
               aria-label={
                 unreadCount > 0
                   ? t("header.notificationsWithCount", { count: unreadCount })
@@ -301,8 +301,8 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
               {unreadCount > 0 && (
                 <Button
                   variant="ghost"
-                  size="sm"
-                  className="h-6 gap-1 px-2 text-xs"
+                  size="xs"
+                  className="gap-1 px-2 text-xs"
                   onClick={handleMarkAllRead}
                 >
                   <CheckCircle2 className="h-3 w-3" />
@@ -357,8 +357,8 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
             <div className="border-t px-4 py-1.5">
               <Button
                 variant="ghost"
-                size="sm"
-                className="h-7 w-full text-base md:text-xs"
+                size="xs"
+                className="w-full text-base md:text-xs"
                 onClick={() => navigate("/alerts")}
               >
                 Ver todas as notificações
@@ -373,8 +373,9 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
+              size="icon-sm"
               variant="ghost"
-              className="relative h-8 w-8 rounded-full p-0 max-md:min-h-11 max-md:min-w-11"
+              className="relative rounded-full p-0 max-md:min-h-11 max-md:min-w-11"
               aria-label={t("header.userMenuWithInitials", { initials })}
             >
               <Avatar className="ring-primary/10 hover:ring-primary/30 h-7 w-7 ring-2 transition-shadow">

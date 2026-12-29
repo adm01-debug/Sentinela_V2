@@ -133,7 +133,7 @@ const EdgeFunctionDashboard = () => {
                 os logos permitem medir e a taxa de sucesso das ultimas 100
                 requisicoes — nao uptime —, entao o rotulo tambem mudou. */}
             <CardTitle className="text-sm font-medium">Taxa de Sucesso</CardTitle>
-            <Zap className="h-4 w-4 text-green-500" />
+            <Zap className="text-success h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
@@ -162,7 +162,7 @@ const EdgeFunctionDashboard = () => {
                     />
                   }
                 />
-                <Bar dataKey="duration_ms" fill="#8884d8" name="Duração (ms)" />
+                <Bar dataKey="duration_ms" fill={colors.primary} name="Duração (ms)" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -185,7 +185,7 @@ const EdgeFunctionDashboard = () => {
                     />
                   }
                 />
-                <Line type="monotone" dataKey="duration_ms" stroke="#82ca9d" name="ms" />
+                <Line type="monotone" dataKey="duration_ms" stroke={colors.info} name="ms" />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>
