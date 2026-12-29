@@ -265,10 +265,7 @@ export default function CalendarPage() {
                       {r.actual_end ? ` – ${format(new Date(r.actual_end), "HH:mm")}` : ""}
                     </span>
                   )}
-                  <Badge
-                    variant="outline"
-                    className={`text-xs ${STATUS_COLORS[r.status] ?? ""}`}
-                  >
+                  <Badge variant="outline" className={`text-xs ${STATUS_COLORS[r.status] ?? ""}`}>
                     {ATTENDANCE_STATUS[r.status] ?? "Outro"}
                   </Badge>
                 </div>
