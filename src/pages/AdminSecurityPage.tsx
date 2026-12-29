@@ -11,6 +11,7 @@ import { UnifiedSecurityPanel } from "@/components/security/UnifiedSecurityPanel
 import { SecurityPostureCard } from "@/components/security/SecurityPostureCard";
 import { PasswordResetApprovalPanel } from "@/components/auth/PasswordResetApprovalPanel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 type AdminSecurityTab = "security" | "password-resets";
 
@@ -19,13 +20,10 @@ export default function AdminSecurityPage() {
 
   return (
     <div className="container mx-auto py-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold">Segurança</h1>
-        <p className="text-muted-foreground">
-          Score de segurança, MFA, dispositivos confiáveis, sessões, IPs bloqueados, geolocalização
-          e aprovação de redefinição de senha.
-        </p>
-      </div>
+      <PageHeader
+        title="Segurança"
+        description="Score de segurança, MFA, dispositivos confiáveis, sessões, IPs bloqueados, geolocalização e aprovação de redefinição de senha."
+      />
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as AdminSecurityTab)}>
         <TabsList className="mb-4">
