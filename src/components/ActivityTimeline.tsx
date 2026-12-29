@@ -74,7 +74,7 @@ export const ActivityTimeline = ({
   if (error) {
     return (
       <p role="alert" className="text-destructive text-sm">
-        Nao foi possivel carregar o historico do funcionário.
+        Não foi possível carregar o histórico do funcionário.
       </p>
     );
   }

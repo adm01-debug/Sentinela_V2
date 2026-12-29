@@ -625,7 +625,7 @@ export default function DevicesPage() {
             <AlertDialogDescription>
               {pendingAction?.action === "delete"
                 ? "O cadastro do dispositivo e removido em definitivo. O computador para de aparecer na lista e o agente precisa ser cadastrado de novo para voltar a reportar."
-                : "O dispositivo fica inativo e deixa de receber politicas ate ser reativado. Voce pode reativar depois pelo mesmo menu."}
+                : "O dispositivo fica inativo e deixa de receber políticas até ser reativado. Você pode reativar depois pelo mesmo menu."}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

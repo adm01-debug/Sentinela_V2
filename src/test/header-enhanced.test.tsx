@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
+import { FeatureFlagsProvider } from "@/lib/feature-flags/provider";
 import { Header } from "@/components/Header";
 
 // Mock dependencies
@@ -57,7 +58,11 @@ vi.mock("@/hooks/useNotifications", () => ({
 
 function renderWithProviders(ui: React.ReactElement) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(<QueryClientProvider client={qc}>{ui}</QueryClientProvider>);
+  return render(
+    <QueryClientProvider client={qc}>
+      <FeatureFlagsProvider>{ui}</FeatureFlagsProvider>
+    </QueryClientProvider>
+  );
 }
 
 vi.mock("react-i18next", () => ({
