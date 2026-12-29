@@ -1,5 +1,5 @@
 import { useState, useEffect, ReactNode } from "react";
-import { Shield, AlertTriangle, Lock } from "lucide-react";
+import { Shield, ShieldCheck, AlertTriangle } from "lucide-react";
 import { PolicyAcknowledgmentDialog } from "./PolicyAcknowledgmentDialog";
 import { EmployeeMonitoringWidget } from "./MonitoringNotice";
 import { Card, CardContent } from "@/components/ui/card";
@@ -95,13 +95,13 @@ export function PolicyGate({ children }: PolicyGateProps) {
     return (
       <div className="bg-background flex min-h-screen items-center justify-center p-4">
         <div className="w-full max-w-lg">
-          <Card className="border-destructive/50 bg-destructive/5">
+          <Card>
             <CardContent className="pt-8 pb-8">
               <div className="mb-6 text-center">
-                <div className="bg-destructive/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
-                  <Lock className="text-destructive h-8 w-8" />
+                <div className="bg-primary/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
+                  <ShieldCheck className="text-primary h-8 w-8" />
                 </div>
-                <h1 className="mb-2 text-2xl font-bold">Acesso Bloqueado</h1>
+                <h1 className="mb-2 text-2xl font-bold">Confirme a política de hoje para entrar</h1>
                 <p className="text-muted-foreground">
                   Você precisa confirmar as políticas de monitoramento diariamente para acessar o
                   sistema.
@@ -112,7 +112,9 @@ export function PolicyGate({ children }: PolicyGateProps) {
                 <div className="flex items-start gap-3">
                   <AlertTriangle className="text-warning mt-0.5 h-5 w-5 shrink-0" />
                   <div className="text-sm">
-                    <p className="text-foreground mb-1 font-medium">Confirmação Obrigatória</p>
+                    <p className="text-foreground mb-1 font-medium">
+                      Vamos pedir uma foto e sua localização
+                    </p>
                     <p className="text-muted-foreground">
                       Esta confirmação inclui captura de foto em tempo real e sua localização atual.
                       Esses dados são necessários para validar sua identidade e registrar o aceite

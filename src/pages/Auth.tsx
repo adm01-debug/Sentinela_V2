@@ -438,8 +438,9 @@ const AuthContent = React.memo(function AuthContent() {
             </motion.div>
 
             <Button
+              size="icon"
               type="submit"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 group h-12 w-full text-base font-semibold transition-colors"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 group w-full text-base font-semibold transition-colors"
               disabled={isLoading}
             >
               {isLoading ? (
@@ -466,9 +467,10 @@ const AuthContent = React.memo(function AuthContent() {
                 </div>
 
                 <Button
+                  size="default"
                   type="button"
                   variant="outline"
-                  className="border-muted-foreground/20 hover:bg-muted/50 h-12 w-full text-base font-medium"
+                  className="border-muted-foreground/20 hover:bg-muted/50 w-full text-base font-medium"
                   onClick={async () => {
                     const { error } = await lovable.auth.signInWithOAuth("google", {
                       redirect_uri: window.location.origin,

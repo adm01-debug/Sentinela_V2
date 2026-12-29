@@ -81,8 +81,8 @@ export function NotificationsWidget({
                     {!n.read && (
                       <Button
                         variant="ghost"
-                        size="icon"
-                        className="h-6 w-6"
+                        size="icon-sm"
+                        className=""
                         onClick={() => onMarkRead?.(n.id)}
                       >
                         <Check className="h-3 w-3" />
@@ -90,8 +90,8 @@ export function NotificationsWidget({
                     )}
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-6 w-6"
+                      size="icon-sm"
+                      className=""
                       onClick={() => onDismiss?.(n.id)}
                     >
                       <X className="h-3 w-3" />

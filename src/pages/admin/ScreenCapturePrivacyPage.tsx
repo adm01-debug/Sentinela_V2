@@ -94,7 +94,7 @@ export default function ScreenCapturePrivacyPage() {
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-emerald-500" />
+              <ShieldCheck className="text-success h-5 w-5" />
               <span className="text-2xl font-semibold">Sempre ativa</span>
             </div>
             <p className="text-muted-foreground mt-1 text-xs">
@@ -155,8 +155,8 @@ export default function ScreenCapturePrivacyPage() {
           </div>
 
           {!blurSensitive && (
-            <div className="flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-500/5 p-3">
-              <AlertTriangle className="mt-0.5 h-4 w-4 text-amber-500" />
+            <div className="border-warning/40 bg-warning/10 flex items-start gap-2 rounded-md border p-3">
+              <AlertTriangle className="text-warning mt-0.5 h-4 w-4" />
               <p className="text-muted-foreground text-sm">
                 Com o modo desligado a captura sobe a tela inteira, sem redação, apenas com a marca
                 d&apos;água de procedência.

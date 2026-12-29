@@ -32,11 +32,11 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 
 const statusConfig: Record<string, { label: string; color: string }> = {
-  open: { label: "Aberto", color: "bg-yellow-500 text-white" },
-  acknowledged: { label: "Reconhecido", color: "bg-blue-500 text-white" },
-  investigating: { label: "Em Investigação", color: "bg-purple-500 text-white" },
-  resolved: { label: "Resolvido", color: "bg-green-500 text-white" },
-  dismissed: { label: "Dispensado", color: "bg-gray-500 text-white" },
+  open: { label: "Aberto", color: "bg-destructive/10 text-destructive" },
+  acknowledged: { label: "Reconhecido", color: "bg-info/10 text-info-text" },
+  investigating: { label: "Em Investigação", color: "bg-warning/10 text-warning-text" },
+  resolved: { label: "Resolvido", color: "bg-success/10 text-success-text" },
+  dismissed: { label: "Dispensado", color: "bg-muted text-muted-foreground" },
 };
 
 interface ViolationCommentsPanelProps {
@@ -164,8 +164,8 @@ function ViolationCommentsPanelBase({
                     <DropdownMenuTrigger asChild>
                       <Button
                         variant="ghost"
-                        size="icon"
-                        className="h-6 w-6"
+                        size="icon-sm"
+                        className=""
                         aria-label="Ações do comentário"
                         title="Ações do comentário"
                       >

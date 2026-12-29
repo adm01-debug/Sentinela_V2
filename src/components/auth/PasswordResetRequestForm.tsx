@@ -54,8 +54,8 @@ export function PasswordResetRequestForm() {
       <Card className="max-w-md mx-auto">
         <CardContent className="pt-4">
           <div className="text-center space-y-4">
-            <div className="mx-auto w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-              <CheckCircle2 className="h-8 w-8 text-green-600 dark:text-green-400" />
+            <div className="mx-auto w-16 h-16 rounded-full bg-success/10 flex items-center justify-center">
+              <CheckCircle2 className="h-8 w-8 text-success-text" />
             </div>
             <h3 className="text-lg font-semibold">Solicitação Enviada!</h3>
             <p className="text-muted-foreground">

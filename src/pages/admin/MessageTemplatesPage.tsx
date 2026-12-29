@@ -429,9 +429,9 @@ export default function MessageTemplatesPage() {
                     key={variable.key}
                     type="button"
                     variant="outline"
-                    size="sm"
+                    size="xs"
                     title={variable.description}
-                    className="h-7 font-mono text-xs"
+                    className="font-mono text-xs"
                     onClick={() => {
                       setForm((current) => {
                         const nextBody = `${current.body}${current.body ? " " : ""}${variable.key}`;

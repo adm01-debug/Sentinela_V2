@@ -60,7 +60,7 @@ export function StarRating({
             <Star
               className={cn(
                 sizeStyles[size],
-                isFilled ? 'fill-yellow-400 text-yellow-400' : 'text-muted-foreground'
+                isFilled ? 'fill-warning text-warning' : 'text-muted-foreground'
               )}
             />
           </button>
@@ -115,7 +115,7 @@ export function ThumbsRating({
       <Button
         variant={value === 'up' ? 'default' : 'ghost'}
         size="sm"
-        className={cn(value === 'up' && 'bg-green-600 hover:bg-green-700')}
+        className={cn(value === 'up' && 'bg-success hover:bg-success-hover text-success-foreground')}
         onClick={() => handleClick('up')}
       >
         <ThumbsUp className={sizeStyles[size]} />
@@ -124,7 +124,7 @@ export function ThumbsRating({
       <Button
         variant={value === 'down' ? 'default' : 'ghost'}
         size="sm"
-        className={cn(value === 'down' && 'bg-red-600 hover:bg-red-700')}
+        className={cn(value === 'down' && 'bg-destructive hover:bg-destructive/90')}
         onClick={() => handleClick('down')}
       >
         <ThumbsDown className={sizeStyles[size]} />
@@ -219,7 +219,7 @@ export function LikeButton({
         className={cn(
           sizeStyles[size],
           'transition-all',
-          liked && 'fill-red-500 text-red-500 animate-scale-in'
+          liked && 'fill-destructive text-destructive'
         )}
       />
       {count !== undefined && <span>{count}</span>}

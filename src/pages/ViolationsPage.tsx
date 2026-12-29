@@ -229,8 +229,8 @@ export default function ViolationsPage() {
           <div>
             <Button
               variant="ghost"
-              size="sm"
-              className="text-muted-foreground mb-1 -ml-2 h-7 px-2"
+              size="xs"
+              className="text-muted-foreground mb-1 -ml-2 px-2"
               onClick={() => void atualizarLista()}
               disabled={isLoading}
             >
@@ -366,8 +366,8 @@ export default function ViolationsPage() {
         <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
           <div className="flex justify-end">
             <CollapsibleTrigger asChild>
-              <Button variant="outline" size="sm" className="h-9">
-                <BarChart3 className="h-4 w-4" /> Gráficos
+              <Button variant="outline" size="sm" className="">
+                <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
               </Button>
             </CollapsibleTrigger>
           </div>

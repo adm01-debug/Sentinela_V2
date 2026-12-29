@@ -154,16 +154,16 @@ export default function MonitoringPage() {
             <div className="bg-muted/50 flex gap-1 rounded-md p-1">
               <Button
                 variant={viewMode === "grid" ? "secondary" : "ghost"}
-                size="icon"
-                className="h-7 w-7"
+                size="icon-sm"
+                className=""
                 onClick={() => setViewMode("grid")}
               >
                 <Grid className="h-3.5 w-3.5" />
               </Button>
               <Button
                 variant={viewMode === "list" ? "secondary" : "ghost"}
-                size="icon"
-                className="h-7 w-7"
+                size="icon-sm"
+                className=""
                 onClick={() => setViewMode("list")}
               >
                 <List className="h-3.5 w-3.5" />
@@ -260,8 +260,8 @@ export default function MonitoringPage() {
             </SelectContent>
           </Select>
           <CollapsibleTrigger asChild>
-            <Button variant="outline" size="sm" className="h-9">
-              <BarChart3 className="h-4 w-4" /> Gráficos
+            <Button variant="outline" size="sm" className="">
+              <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
             </Button>
           </CollapsibleTrigger>
         </div>
@@ -431,7 +431,7 @@ export default function MonitoringPage() {
                 key={emp.id}
                 role="button"
                 tabIndex={0}
-                className="hover:bg-accent/50 focus-visible:ring-ring flex cursor-pointer items-center justify-between p-4 focus-visible:ring-2 focus-visible:outline-none"
+                className="hover:bg-muted/50 focus-visible:ring-ring flex cursor-pointer items-center justify-between p-4 focus-visible:ring-2 focus-visible:outline-none"
                 onClick={() => handleSelectEmployee(emp)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {

@@ -63,8 +63,8 @@ const STATUS_ICON = {
 
 function statusPercentClass(percent: number | null) {
   if (percent === null) return "text-muted-foreground";
-  if (percent >= 80) return "text-emerald-600 dark:text-emerald-400";
-  if (percent >= 50) return "text-amber-600 dark:text-amber-400";
+  if (percent >= 80) return "text-success-text";
+  if (percent >= 50) return "text-warning-text";
   return "text-destructive";
 }
 
@@ -222,9 +222,7 @@ export default function ComplianceFrameworksPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Controles atendidos</CardDescription>
-            <CardTitle className="text-3xl text-emerald-600 dark:text-emerald-400">
-              {resumo.met}
-            </CardTitle>
+            <CardTitle className="text-success-text text-3xl">{resumo.met}</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
             {resumo.notApplicable} marcados como não aplicáveis

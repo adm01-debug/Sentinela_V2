@@ -208,8 +208,8 @@ export default function FeatureFlagsPage() {
                       <div className="flex justify-end gap-1">
                         <Button
                           variant="ghost"
-                          size="sm"
-                          className="h-8 w-8 p-0"
+                          size="xs"
+                          className="w-8 p-0"
                           onClick={() => page.openEdit(flag)}
                         >
                           <Pencil className="h-4 w-4" />
@@ -217,8 +217,8 @@ export default function FeatureFlagsPage() {
                         </Button>
                         <Button
                           variant="ghost"
-                          size="sm"
-                          className="h-8 w-8 p-0"
+                          size="xs"
+                          className="w-8 p-0"
                           onClick={() => page.setRemoving(flag)}
                         >
                           <Trash2 className="h-4 w-4" />

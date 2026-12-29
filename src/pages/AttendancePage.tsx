@@ -489,8 +489,8 @@ function AttendancePage() {
           </Select>
         </div>
         <CollapsibleTrigger asChild>
-          <Button variant="outline" className="h-9">
-            <BarChart3 className="h-4 w-4" /> Gráficos
+          <Button size="sm" variant="outline" className="">
+            <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
           </Button>
         </CollapsibleTrigger>
       </Collapsible>

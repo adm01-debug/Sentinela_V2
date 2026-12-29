@@ -1,13 +1,4 @@
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  Cell,
-} from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { useMemo } from "react";
 import { SecurityViolation } from "@/hooks/useSecurityViolations";
 import { useChartColors } from "@/hooks/useChartColors";
@@ -15,14 +6,6 @@ import { useChartColors } from "@/hooks/useChartColors";
 interface ViolationsByEmployeeChartProps {
   violations: SecurityViolation[];
 }
-
-const COLORS = [
-  "hsl(0, 84%, 60%)",
-  "hsl(25, 95%, 53%)",
-  "hsl(38, 92%, 50%)",
-  "hsl(217, 91%, 60%)",
-  "hsl(262, 83%, 58%)",
-];
 
 export function ViolationsByEmployeeChart({ violations }: ViolationsByEmployeeChartProps) {
   const c = useChartColors();
@@ -73,11 +56,7 @@ export function ViolationsByEmployeeChart({ violations }: ViolationsByEmployeeCh
             borderRadius: "8px",
           }}
         />
-        <Bar dataKey="count" radius={[0, 4, 4, 0]}>
-          {data.map((_, index) => (
-            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-          ))}
-        </Bar>
+        <Bar dataKey="count" radius={[0, 4, 4, 0]} fill={c.destructive} />
       </BarChart>
     </ResponsiveContainer>
   );

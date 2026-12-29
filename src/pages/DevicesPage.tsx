@@ -165,8 +165,14 @@ export default function DevicesPage() {
         description="Gerencie dispositivos monitorados"
         showBackButton={false}
         actions={
-          <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing} className="h-9">
-            <RefreshCw className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={handleRefresh}
+            disabled={isRefreshing}
+            className=""
+          >
+            <RefreshCw className={`mr-2 h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
             Atualizar
           </Button>
         }
@@ -380,8 +386,8 @@ export default function DevicesPage() {
             </SelectContent>
           </Select>
           <CollapsibleTrigger asChild>
-            <Button variant="outline" className="h-9">
-              <BarChart3 className="h-4 w-4" /> Gráficos
+            <Button size="sm" variant="outline" className="">
+              <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
             </Button>
           </CollapsibleTrigger>
         </div>
@@ -414,7 +420,7 @@ export default function DevicesPage() {
             {devices.map((device) => (
               <div
                 key={device.id}
-                className="hover:bg-accent/50 flex items-center justify-between px-4 py-2"
+                className="hover:bg-muted/50 flex items-center justify-between px-4 py-2"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-3">
                   <div className="bg-muted shrink-0 rounded-md p-1.5">
