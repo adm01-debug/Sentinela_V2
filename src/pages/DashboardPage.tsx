@@ -265,7 +265,7 @@ export const DashboardPage = () => {
         description={`${t("dashboard.subtitle")} — ${new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}`}
         showBackButton={false}
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div
               className="text-muted-foreground mr-2 hidden items-center gap-1.5 text-xs sm:flex"
               aria-live="polite"
@@ -278,7 +278,7 @@ export const DashboardPage = () => {
                 Ao vivo · {now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
               </span>
             </div>
-            <div role="tablist" aria-label="Período" className="mr-2 flex gap-1">
+            <div role="tablist" aria-label="Período" className="flex gap-1 sm:mr-2">
               {(["day", "week", "month"] as Period[]).map((p) => (
                 <Button
                   key={p}

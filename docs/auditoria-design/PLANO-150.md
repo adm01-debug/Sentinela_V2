@@ -312,7 +312,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'className="flex flex-1 items-center gap-4"' src/pages/UsersPage.tsx | wc -l` → 0 (hoje 1); `rg -n '<div className="space-y-1">' src/pages/UserDetailPage.tsx | wc -l` → 0 (hoje 1). /admin/users em 375 px: sobra lateral 0 com nomes comuns e com nome de 80 caracteres (hoje 38 e 192); /admin/users/:id com nome longo: 0 (hoje 6).
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E007 — Fazer a linha do ranking e os totais de Gamificação caberem no celular
 
@@ -354,7 +354,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n '<div className="flex items-center gap-2">' src/pages/DashboardPage.tsx | wc -l` → 0 (hoje 1). Em /dashboard a 375 px a sobra lateral é 0 (hoje 130) e os 6 botões podem ser tocados; em 1366 continuam em uma linha.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E010 — Trocar "Reda??es" e "S? alerta" pelas palavras corretas no Dashboard
 
@@ -368,7 +368,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'Reda\?\?es|S\? alerta' src | wc -l` → 0 (hoje 2); `rg -n 'text-muted-foreground mt-1 text-\[10px\] uppercase' src/components/dashboard/SecurityPostureCard.tsx | wc -l` → 0 (hoje 3). Em /dashboard o quadro mostra "Bloqueios", "Redações" e "Só alerta" em 375 e 1366, em uma linha cada.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E011 — Mostrar o número exato no cartão de indicador, sem contagem animada
 
