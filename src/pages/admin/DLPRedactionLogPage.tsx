@@ -66,7 +66,7 @@ export default function DLPRedactionLogPage() {
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Eventos no período</CardDescription>
@@ -105,7 +105,7 @@ export default function DLPRedactionLogPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="space-y-1">
               <Label htmlFor="redaction-period" className="text-muted-foreground text-xs">
                 Período

@@ -100,7 +100,7 @@ export default function ThreatIntelPage() {
     return (
       <div className="space-y-4 p-6">
         <Skeleton className="h-8 w-64" />
-        <div className="grid gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {[0, 1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-28" />
           ))}
@@ -154,7 +154,7 @@ export default function ThreatIntelPage() {
         </TabsList>
 
         <TabsContent value="painel" className="space-y-6">
-          <div className="grid gap-4 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             <Cartao
               titulo="Violações no período"
               valor={resumo?.violacoes ?? 0}

@@ -84,7 +84,7 @@ export default function GeofenceViolationsPage() {
       />
 
       {/* Indicadores em faixa: numero e legenda lado a lado, 72 px de altura */}
-      <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
         <div className="bg-card flex items-center gap-3 rounded-lg border p-3">
           <AlertTriangle className="text-destructive h-5 w-5 shrink-0" />
           <div className="min-w-0">

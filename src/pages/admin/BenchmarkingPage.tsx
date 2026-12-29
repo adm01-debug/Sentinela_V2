@@ -197,7 +197,7 @@ export default function BenchmarkingPage() {
 
       {salvo && <p className="text-muted-foreground text-sm">{salvo}</p>}
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Colaboradores medidos</CardDescription>
           <CardTitle className="text-xl">

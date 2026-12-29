@@ -190,7 +190,7 @@ export default function SentimentPage() {
         />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
             <CartaoTom titulo="Colaboradores com sinal" valor={resumo.total} tom="neutro" />
             <CartaoTom titulo="Leitura confiavel" valor={resumo.confiaveis} tom="positivo" />
             <CartaoTom titulo="Tensionados" valor={resumo.tensionadas} tom="tensionado" />

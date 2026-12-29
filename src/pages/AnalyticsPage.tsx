@@ -77,41 +77,45 @@ export default function AnalyticsPage() {
           }
         />
 
-        <div className="grid gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
               <div className="flex items-center gap-2">
                 <TrendingUp className="text-success h-4 w-4" />
                 <span className="text-muted-foreground text-sm">Produtividade</span>
               </div>
-              <p className="mt-2 text-2xl font-bold">{indicador(data?.productivity, "%")}</p>
+              <p className="mt-2 truncate text-2xl font-bold">
+                {indicador(data?.productivity, "%")}
+              </p>
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
               <div className="flex items-center gap-2">
                 <Clock className="text-info h-4 w-4" />
                 <span className="text-muted-foreground text-sm">Horas Ativas</span>
               </div>
-              <p className="mt-2 text-2xl font-bold">{indicador(data?.activeHours, "h")}</p>
+              <p className="mt-2 truncate text-2xl font-bold">
+                {indicador(data?.activeHours, "h")}
+              </p>
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
               <div className="flex items-center gap-2">
                 <Users className="text-accent-foreground h-4 w-4" />
                 <span className="text-muted-foreground text-sm">Usuários Ativos</span>
               </div>
-              <p className="mt-2 text-2xl font-bold">{indicador(data?.activeUsers)}</p>
+              <p className="mt-2 truncate text-2xl font-bold">{indicador(data?.activeUsers)}</p>
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
               <div className="flex items-center gap-2">
                 <BarChart3 className="text-warning h-4 w-4" />
                 <span className="text-muted-foreground text-sm">Apps Usados</span>
               </div>
-              <p className="mt-2 text-2xl font-bold">{indicador(data?.appsUsed)}</p>
+              <p className="mt-2 truncate text-2xl font-bold">{indicador(data?.appsUsed)}</p>
             </CardContent>
           </Card>
         </div>
