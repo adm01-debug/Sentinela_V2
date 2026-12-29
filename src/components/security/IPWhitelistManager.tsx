@@ -1,17 +1,17 @@
 import { useMemo, useState } from "react";
 import {
-  Shield,
-  Plus,
-  Edit2,
-  Trash2,
   CheckCircle,
-  XCircle,
   Clock,
+  Edit2,
   Globe,
-  Zap,
-  Lock,
-  Search,
   Loader2,
+  Lock,
+  Plus,
+  Search,
+  Shield,
+  Trash2,
+  XCircle,
+  Zap,
 } from "lucide-react";
 import { formatDistanceToNow, isPast } from "date-fns";
 import { ptBR } from "date-fns/locale";
