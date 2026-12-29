@@ -74,7 +74,7 @@ export const useAcknowledgeAlert = () => {
       toast.success("Alerta reconhecido");
     },
     onError: (error: Error) =>
-      toast.error(`Nao foi possivel reconhecer o alerta: ${error.message}`),
+      toast.error(`Não foi possível reconhecer o alerta: ${error.message}`),
   });
 };
 
@@ -93,7 +93,7 @@ export const useAcknowledgeAllAlerts = () => {
       queryClient.invalidateQueries({ queryKey: ["alert"] });
       toast.success("Todos os alertas pendentes foram reconhecidos");
     },
-    onError: (error: Error) => toast.error(`Nao foi possivel reconhecer todos: ${error.message}`),
+    onError: (error: Error) => toast.error(`Não foi possível reconhecer todos: ${error.message}`),
   });
 };
 

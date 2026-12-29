@@ -142,7 +142,7 @@ export const AlertsPage = () => {
           <AlertDialogHeader>
             <AlertDialogTitle>Reconhecer todos os alertas pendentes?</AlertDialogTitle>
             <AlertDialogDescription>
-              Inclui os que nao aparecem nesta lista. Nao da para desfazer.
+              Inclui os que não aparecem nesta lista. Não dá para desfazer.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

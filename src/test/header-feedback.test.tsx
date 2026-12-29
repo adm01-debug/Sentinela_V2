@@ -3,6 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
+import { FeatureFlagsProvider } from "@/lib/feature-flags/provider";
 import { Header } from "@/components/Header";
 
 const mockMutateAsync = vi.fn();
@@ -73,7 +74,11 @@ vi.mock("react-i18next", () => ({
 
 function renderComProviders(ui: React.ReactElement) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(<QueryClientProvider client={qc}>{ui}</QueryClientProvider>);
+  return render(
+    <QueryClientProvider client={qc}>
+      <FeatureFlagsProvider>{ui}</FeatureFlagsProvider>
+    </QueryClientProvider>
+  );
 }
 
 describe("Header - feedback", () => {
