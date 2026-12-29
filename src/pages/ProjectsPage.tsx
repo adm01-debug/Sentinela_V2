@@ -739,7 +739,7 @@ function ProjectsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => deletingProjectId && deleteProject.mutate(deletingProjectId)}
             >
               Excluir
@@ -765,7 +765,7 @@ function ProjectsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => deletingTaskId && deleteTask.mutate(deletingTaskId)}
             >
               Excluir

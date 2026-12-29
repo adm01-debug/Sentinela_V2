@@ -276,7 +276,7 @@ export function ReportRunsPanel() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
+            <AlertDialogAction variant="destructive"
               onClick={() => {
                 if (confirmarExclusao) handleDelete(confirmarExclusao.id);
                 setConfirmarExclusao(null);

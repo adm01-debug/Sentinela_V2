@@ -121,10 +121,10 @@ export function ApplicationRuleRow({ rule, onStatusChange, onDelete, onEdit }: A
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                <AlertDialogAction 
+                <AlertDialogAction
+              variant="destructive" 
                   onClick={handleDelete}
                   disabled={deleting}
-                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 >
                   {deleting ? 'Excluindo...' : 'Excluir'}
                 </AlertDialogAction>

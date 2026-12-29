@@ -392,7 +392,7 @@ export default function PolicyExemptionsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
+            <AlertDialogAction variant="destructive" onClick={handleDelete} disabled={isDeleting}>
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

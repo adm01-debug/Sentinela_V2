@@ -360,7 +360,7 @@ export default function RetentionPoliciesPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
+            <AlertDialogAction variant="destructive"
               disabled={isDeleting}
               onClick={() => {
                 if (deleting) void deletePolicy(deleting.id);

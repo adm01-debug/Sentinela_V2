@@ -458,9 +458,9 @@ export function GeoBlockingManager() {
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isRemoving}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               onClick={handleConfirmDelete}
               disabled={isRemoving}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               {isRemoving && (
                 <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />

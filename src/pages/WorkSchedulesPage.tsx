@@ -573,7 +573,7 @@ export default function WorkSchedulesPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeleteSchedule} disabled={isDeletingSchedule}>
+            <AlertDialogAction variant="destructive" onClick={handleDeleteSchedule} disabled={isDeletingSchedule}>
               Excluir
             </AlertDialogAction>
           </AlertDialogFooter>
