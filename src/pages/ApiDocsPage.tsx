@@ -93,8 +93,8 @@ export default function ApiDocsPage() {
           publicada
         </p>
         <p className="text-muted-foreground mt-1">
-          Nenhum endpoint <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">/api/v1/*</code>{" "}
-          está no ar e{" "}
+          Nenhum endpoint{" "}
+          <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">/api/v1/*</code> está no ar e{" "}
           <code className="bg-muted rounded-sm px-1.5 py-0.5 text-xs">api.sentinela.app</code> ainda
           não aponta para o Sentinela. O conteúdo abaixo é o contrato previsto para a v1; o que já
           funciona hoje está em <strong>Integração disponível hoje</strong>.

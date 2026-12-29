@@ -14,7 +14,7 @@ function Skeleton({
   const variants = {
     default: "rounded-md",
     circular: "rounded-full",
-    text: "rounded h-4 w-full",
+    text: "rounded-sm h-4 w-full",
     rectangular: "rounded-none",
   };
 
