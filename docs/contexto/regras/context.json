@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2c1704da34958133650fe374b67caec06704b22e",
+  "sha": "427b78859737a23e2128b829e77dafb00483022f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 08:22 UTC",
+  "generated_at": "2026-12-29 08:38 UTC",
   "files_total": 2498,
   "code_files": 1843,
   "code_lines": 280151
@@ -141008,10 +141008,24 @@
   }
  },
  "git": {
-  "sha": "2c1704da34958133650fe374b67caec06704b22e",
+  "sha": "427b78859737a23e2128b829e77dafb00483022f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "427b78859",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): E049 titulo de card em 16px e ordem de titulos (#1004)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/DashboardCustomizer.tsx",
+     "src/components/ui/alert-dialog.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/pages/MonitoringPage.tsx"
+    ]
+   },
    {
     "sha": "2c1704da3",
     "date": "2026-12-29",
@@ -141780,34 +141794,12 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "ba2b9a247",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "E128: filtros, busca e aba da norma no endereco das telas de violacoes e normas (#970)",
-    "files": [
-     "scripts/ci/prettier-baseline.json",
-     "src/hooks/useDsarRequests.ts",
-     "src/hooks/useMonitoringPoliciesPage.ts",
-     "src/hooks/usePolicyExemptionsPage.ts",
-     "src/hooks/useViolationRulesPage.ts",
-     "src/hooks/useViolationsPage.ts",
-     "src/pages/AlertsPage.tsx",
-     "src/pages/admin/AcknowledgmentReportPage.tsx",
-     "src/pages/admin/ComplianceFrameworksPage.tsx",
-     "src/pages/admin/DisputeEscalationAuditPage.tsx",
-     "src/pages/admin/DisputeMetricsPage.tsx",
-     "src/test/dsar-requests.test.tsx",
-     "src/test/policy-exemptions.test.tsx",
-     "src/test/violations-bulk-resolve.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    23
+    24
    ],
    [
     "src/pages/ViolationsPage.tsx",
@@ -141818,12 +141810,12 @@
     5
    ],
    [
-    "src/pages/admin/ComplianceFrameworksPage.tsx",
-    5
+    "src/components/ui/dialog.tsx",
+    4
    ],
    [
-    "src/pages/admin/DisputeEscalationAuditPage.tsx",
-    5
+    "src/components/ui/sheet.tsx",
+    4
    ],
    [
     "src/components/Header.tsx",
@@ -141842,6 +141834,14 @@
     4
    ],
    [
+    "src/pages/admin/ComplianceFrameworksPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/DisputeEscalationAuditPage.tsx",
+    4
+   ],
+   [
     "src/pages/admin/FinopsPage.tsx",
     4
    ],
@@ -141850,15 +141850,7 @@
     4
    ],
    [
-    "src/pages/admin/DisputeMetricsPage.tsx",
-    4
-   ],
-   [
     "src/components/ui/input.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/AcknowledgmentReportPage.tsx",
     4
    ],
    [
@@ -141870,6 +141862,10 @@
     4
    ],
    [
+    "src/components/ui/alert-dialog.tsx",
+    3
+   ],
+   [
     "src/components/AppSidebar.tsx",
     3
    ],
@@ -141879,10 +141875,6 @@
    ],
    [
     "src/components/ScreenCapturesCard.tsx",
-    3
-   ],
-   [
-    "src/components/dashboard/SecurityPostureCard.tsx",
     3
    ]
   ]
