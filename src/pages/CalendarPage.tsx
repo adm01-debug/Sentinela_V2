@@ -149,18 +149,18 @@ export default function CalendarPage() {
               {format(currentDate, "MMMM yyyy", { locale: ptBR })}
             </CardTitle>
             <div className="flex items-center gap-1">
-              <Button variant="outline" size="icon" className="h-7 w-7" onClick={prevMonth}>
+              <Button variant="outline" size="icon-sm" className="" onClick={prevMonth}>
                 <ChevronLeft className="h-4 w-4" />
               </Button>
               <Button
                 variant="outline"
-                size="sm"
-                className="h-7"
+                size="xs"
+                className=""
                 onClick={() => goToDate(new Date())}
               >
                 Hoje
               </Button>
-              <Button variant="outline" size="icon" className="h-7 w-7" onClick={nextMonth}>
+              <Button variant="outline" size="icon-sm" className="" onClick={nextMonth}>
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>

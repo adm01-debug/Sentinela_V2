@@ -100,9 +100,9 @@ const AlertListBase = ({
           </div>
           {!alert.acknowledged && (
             <Button
-              size="sm"
+              size="icon-sm"
               variant="outline"
-              className="h-8 flex-shrink-0 gap-2"
+              className="flex-shrink-0 gap-2"
               onClick={() => onAcknowledge(alert.id)}
               disabled={acknowledgingId === alert.id}
             >

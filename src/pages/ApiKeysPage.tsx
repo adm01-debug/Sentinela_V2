@@ -67,7 +67,7 @@ function BotaoAoVivo({
 
   if (motivo) {
     return (
-      <Button variant="outline" size="sm" className="h-8 gap-1" disabled title={motivo}>
+      <Button variant="outline" size="xs" className="gap-1" disabled title={motivo}>
         <Video className="h-3.5 w-3.5" />
         Ao vivo
       </Button>
@@ -75,7 +75,7 @@ function BotaoAoVivo({
   }
 
   return (
-    <Button variant="outline" size="sm" className="h-8 gap-1" asChild>
+    <Button variant="outline" size="xs" className="gap-1" asChild>
       <Link to={caminhoAoVivo(agente.id)} title="Abrir sessão ao vivo deste agente">
         <Video className="h-3.5 w-3.5" />
         Ao vivo
@@ -158,11 +158,11 @@ export default function ApiKeysPage() {
         description="Gerencie as chaves de autenticação do desktop agent"
         showBackButton={false}
         actions={
-          <Button
+          <Button size="sm"
             onClick={handleOpenCreateDialog}
             disabled={isError}
             title={isError ? "Corrija a carga das chaves antes de criar outra" : undefined}
-            className="h-9 gap-2"
+            className="gap-2"
           >
             <Plus className="h-4 w-4" />
             Nova Chave
@@ -247,8 +247,8 @@ export default function ApiKeysPage() {
                       {podeVerAoVivo ? <BotaoAoVivo agente={k} /> : null}
                       <Button
                         variant="outline"
-                        size="sm"
-                        className="h-8 gap-1"
+                        size="xs"
+                        className="gap-1"
                         onClick={() => handleViewDetails(k)}
                       >
                         <Eye className="h-3.5 w-3.5" />
@@ -354,8 +354,8 @@ export default function ApiKeysPage() {
                       {selectedKey.agent_key.slice(0, 8)}...{" "}
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-6 px-1"
+                        size="icon-sm"
+                        className="px-1"
                         onClick={() => handleCopyKey(selectedKey.agent_key)}
                       >
                         <Copy className="h-3 w-3" />

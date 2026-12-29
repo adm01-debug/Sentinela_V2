@@ -119,9 +119,9 @@ export default function ScreenshotsPage() {
           className="h-9 w-full sm:w-[220px]"
         />
         {(termo || employeeId || date) && (
-          <Button
+          <Button size="sm"
             variant="ghost"
-            className="h-9"
+            className=""
             onClick={() => {
               setSearch("");
               setEmployeeId("");

@@ -540,11 +540,11 @@ function TimelineItem({
           )}
           {cap.capture_url && (
             <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => onOpenCapture(cap)}
-              className="mt-1 h-6 px-2 text-xs"
-            >
+ variant="ghost"
+ size="icon-sm"
+ onClick={() => onOpenCapture(cap)}
+ className="mt-1 px-2 text-xs"
+ >
               Ampliar
             </Button>
           )}

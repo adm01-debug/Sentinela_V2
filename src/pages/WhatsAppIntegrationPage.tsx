@@ -86,8 +86,8 @@ export default function WhatsAppIntegrationPage() {
         description="Configure credenciais, envie mensagens e sincronize templates do WhatsApp Business"
         showBackButton={false}
         actions={
-          <Button
-            className="h-9 gap-2"
+          <Button size="icon"
+            className="gap-2"
             onClick={handleSyncTemplates}
             disabled={isSyncingTemplates}
             variant={isSyncingTemplates ? "secondary" : "default"}
@@ -205,10 +205,10 @@ export default function WhatsAppIntegrationPage() {
                   placeholder="Token de acesso permanente da Meta"
                   className="flex-1"
                 />
-                <Button
+                <Button size="icon"
                   type="button"
                   variant="outline"
-                  className="h-9 shrink-0"
+                  className="shrink-0"
                   onClick={() => setShowSecret((v) => !v)}
                 >
                   {showSecret ? "Ocultar" : "Mostrar"}
@@ -255,10 +255,10 @@ export default function WhatsAppIntegrationPage() {
                       placeholder="Token da instância PRINCIPAL"
                       className="flex-1"
                     />
-                    <Button
+                    <Button size="icon"
                       type="button"
                       variant="outline"
-                      className="h-9 shrink-0"
+                      className="shrink-0"
                       onClick={() => setShowSecret((v) => !v)}
                     >
                       {showSecret ? "Ocultar" : "Mostrar"}
