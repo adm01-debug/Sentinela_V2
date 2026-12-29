@@ -429,7 +429,7 @@ export default function MessageTemplatesPage() {
                     key={variable.key}
                     type="button"
                     variant="outline"
-                    size="icon-sm"
+                    size="xs"
                     title={variable.description}
                     className="font-mono text-xs"
                     onClick={() => {

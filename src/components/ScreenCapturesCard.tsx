@@ -193,10 +193,12 @@ function ScreenCapturesCardBase() {
       if (matchedKeyword) {
         const severityColor =
           matchedKeyword.severity === "critical"
-            ? "bg-red-500/30 border-red-500"
+            ? "bg-destructive/30 border-destructive"
             : matchedKeyword.severity === "high"
-              ? "bg-orange-500/30 border-orange-500"
-              : "bg-yellow-500/30 border-yellow-500";
+              ? "bg-warning/30 border-warning"
+              : matchedKeyword.severity === "medium"
+                ? "bg-info/30 border-info"
+                : "bg-muted border-muted-foreground/40";
 
         return (
           <TooltipProvider key={i}>
@@ -234,7 +236,7 @@ function ScreenCapturesCardBase() {
     const parts = text.split(regex);
     return parts.map((part, i) =>
       regex.test(part) ? (
-        <mark key={i} className="text-foreground rounded bg-yellow-500/30 px-0.5">
+        <mark key={i} className="text-foreground bg-warning/30 rounded px-0.5">
           {part}
         </mark>
       ) : (
@@ -403,7 +405,7 @@ function ScreenCapturesCardBase() {
                     />
                     <div className="absolute inset-0 flex items-center justify-center gap-2 bg-black/60 opacity-0 transition-opacity group-hover:opacity-100">
                       <Maximize2 className="h-5 w-5 text-white" />
-                      {capture.extracted_text && <FileText className="h-5 w-5 text-green-400" />}
+                      {capture.extracted_text && <FileText className="text-success h-5 w-5" />}
                     </div>
                     {/* OCR Status Badge */}
                     <div className="absolute top-1 left-1 flex flex-col gap-1">
@@ -413,7 +415,7 @@ function ScreenCapturesCardBase() {
                             <TooltipTrigger asChild>
                               <Badge
                                 variant="secondary"
-                                className="gap-1 bg-purple-600/85 px-1 text-xs text-white"
+                                className="bg-accent text-accent-foreground gap-1 px-1 text-xs"
                               >
                                 <EyeOff className="h-2.5 w-2.5" />
                                 Redigida
@@ -439,7 +441,7 @@ function ScreenCapturesCardBase() {
                       {capture.watermark_id && !capture.redacted && (
                         <Badge
                           variant="secondary"
-                          className="gap-1 bg-slate-700/70 px-1 text-xs text-white"
+                          className="bg-muted text-muted-foreground gap-1 px-1 text-xs"
                           title={`Marca d'água ${capture.watermark_id}`}
                         >
                           <ShieldCheck className="h-2.5 w-2.5" />
@@ -454,7 +456,7 @@ function ScreenCapturesCardBase() {
                           return (
                             <Badge
                               variant="secondary"
-                              className="bg-green-500/80 px-1 text-xs text-white"
+                              className="bg-success text-success-foreground px-1 text-xs"
                             >
                               OCR
                             </Badge>
@@ -464,7 +466,7 @@ function ScreenCapturesCardBase() {
                           return (
                             <Badge
                               variant="secondary"
-                              className="flex items-center gap-1 bg-blue-500/80 px-1 text-xs text-white"
+                              className="bg-info text-info-foreground flex items-center gap-1 px-1 text-xs"
                             >
                               <Loader2 className="h-2.5 w-2.5 animate-spin" />
                               OCR
@@ -475,7 +477,7 @@ function ScreenCapturesCardBase() {
                           return (
                             <Badge
                               variant="secondary"
-                              className="bg-purple-600/85 px-1 text-xs text-white"
+                              className="bg-accent text-accent-foreground px-1 text-xs"
                             >
                               Redigida
                             </Badge>
@@ -485,7 +487,7 @@ function ScreenCapturesCardBase() {
                           return (
                             <Badge
                               variant="secondary"
-                              className="bg-gray-500/80 px-1 text-xs text-white"
+                              className="bg-muted text-muted-foreground px-1 text-xs"
                             >
                               Sem texto
                             </Badge>
@@ -494,7 +496,7 @@ function ScreenCapturesCardBase() {
                         return (
                           <Badge
                             variant="secondary"
-                            className="flex items-center gap-1 bg-amber-500/80 px-1 text-xs text-white"
+                            className="bg-warning text-warning-foreground flex items-center gap-1 px-1 text-xs"
                           >
                             <Clock className="h-2.5 w-2.5" />
                             Pendente
@@ -518,7 +520,7 @@ function ScreenCapturesCardBase() {
                     </p>
                     {searchQuery &&
                       capture.extracted_text?.toLowerCase().includes(searchQuery.toLowerCase()) && (
-                        <p className="mt-1 truncate text-xs text-green-600 dark:text-green-400">
+                        <p className="text-success-text mt-1 truncate text-xs">
                           <FileText className="mr-1 inline h-3 w-3" />
                           Texto OCR contém &quot;{searchQuery}&quot;
                         </p>
@@ -547,7 +549,7 @@ function ScreenCapturesCardBase() {
                 </div>
                 <div className="flex items-center gap-2">
                   {selectedCapture.redacted && (
-                    <Badge variant="secondary" className="gap-1 bg-purple-600/85 text-white">
+                    <Badge variant="secondary" className="bg-accent text-accent-foreground gap-1">
                       <EyeOff className="h-3 w-3" />
                       Redigida
                     </Badge>

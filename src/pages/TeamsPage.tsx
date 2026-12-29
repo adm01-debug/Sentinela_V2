@@ -229,7 +229,7 @@ export default function TeamsPage() {
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                        className=" "
+                        className=""
                         aria-label={t("teams.actions", "Ações da equipe") + " " + team.name}
                       >
                         <MoreVertical className="h-4 w-4" />

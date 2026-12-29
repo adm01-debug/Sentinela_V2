@@ -146,7 +146,7 @@ export function GeofencePositionCheck({ areas = [] }: GeofencePositionCheckProps
                     >
                       <span className="flex items-center gap-2">
                         {row.is_inside ? (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                          <CheckCircle2 className="text-success-text h-4 w-4" />
                         ) : (
                           <XCircle className="text-destructive h-4 w-4" />
                         )}

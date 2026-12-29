@@ -334,7 +334,7 @@ export const AppSidebar = memo(function AppSidebar({
         className={cn(
           embedded
             ? "relative flex h-full w-full flex-col"
-            : "z-sticky fixed top-0 left-0 flex h-full flex-col transition-all duration-300",
+            : "z-sticky fixed top-0 left-0 flex h-full flex-col transition-all duration-200",
           "border-r border-[hsl(var(--sidebar-border))] bg-[hsl(var(--sidebar-background))]",
           !embedded && (collapsed ? "w-[60px]" : "w-[252px]")
         )}

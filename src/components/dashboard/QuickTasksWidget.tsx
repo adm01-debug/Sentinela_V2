@@ -26,7 +26,7 @@ export function QuickTasksWidget({ initialTasks = [], onTasksChange, className }
             <div key={task.id} className="flex items-center gap-2 p-2 rounded-lg hover:bg-muted/50 group">
               <Checkbox checked={task.completed} onCheckedChange={() => toggleTask(task.id)} />
               <span className={task.completed ? 'line-through text-muted-foreground flex-1' : 'flex-1'}>{task.text}</span>
-              <Button variant="ghost" size="icon-sm" className="opacity-0 group-hover:opacity-100 " onClick={() => deleteTask(task.id)}><Trash2 className="h-3 w-3" /></Button>
+              <Button variant="ghost" size="icon-sm" className="opacity-0 group-hover:opacity-100" onClick={() => deleteTask(task.id)}><Trash2 className="h-3 w-3" /></Button>
             </div>
           ))}
           {tasks.length === 0 && <p className="text-sm text-muted-foreground text-center py-4">Nenhuma tarefa ainda</p>}

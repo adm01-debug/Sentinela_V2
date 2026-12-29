@@ -222,7 +222,7 @@ export default function ScheduledReportsPage() {
                   <Button
                     variant="outline"
                     size="icon-sm"
-                    className=" "
+                    className=""
                     disabled={isRunning}
                     onClick={() => handleRunNow(r.id)}
                     title="Executar agora"
@@ -232,7 +232,7 @@ export default function ScheduledReportsPage() {
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    className=" "
+                    className=""
                     onClick={() => handleOpenEdit(r)}
                   >
                     <Pencil className="h-3.5 w-3.5" />

@@ -300,10 +300,7 @@ export default function GamificationPage() {
             </Card>
           ) : (
             leaderboard.map((entry, i) => (
-              <Card
-                key={entry.id}
-                className={i < 3 ? "border-yellow-200 bg-yellow-50/30 dark:bg-yellow-500/5" : ""}
-              >
+              <Card key={entry.id} className={i < 3 ? "border-warning/40 bg-warning/10" : ""}>
                 <CardContent className="flex flex-wrap items-center gap-x-4 gap-y-3 p-4 sm:flex-nowrap">
                   <div className="text-muted-foreground w-8 text-center text-2xl font-bold">
                     {i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${entry.rank}`}

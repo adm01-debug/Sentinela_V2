@@ -357,7 +357,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
             <div className="border-t px-4 py-1.5">
               <Button
                 variant="ghost"
-                size="icon-sm"
+                size="xs"
                 className="w-full text-base md:text-xs"
                 onClick={() => navigate("/alerts")}
               >

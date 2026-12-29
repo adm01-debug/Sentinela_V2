@@ -106,12 +106,12 @@ export function PresentationMode({ slides, intervalMs = 8000 }: PresentationMode
         </div>
         <div className="flex items-center gap-2">
           <Button
- variant="ghost"
- size="icon"
- onClick={prev}
- className=" "
- aria-label="Slide anterior"
- >
+            variant="ghost"
+            size="icon"
+            onClick={prev}
+            className=""
+            aria-label="Slide anterior"
+          >
             <ChevronLeft className="h-5 w-5" />
           </Button>
           <Button
@@ -124,21 +124,21 @@ export function PresentationMode({ slides, intervalMs = 8000 }: PresentationMode
             {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
           </Button>
           <Button
- variant="ghost"
- size="icon"
- onClick={next}
- className=" "
- aria-label="Próximo slide"
- >
+            variant="ghost"
+            size="icon"
+            onClick={next}
+            className=""
+            aria-label="Próximo slide"
+          >
             <ChevronRight className="h-5 w-5" />
           </Button>
           <Button
- variant="outline"
- size="icon"
- onClick={close}
- className=" "
- aria-label="Sair da apresentação (ESC)"
- >
+            variant="outline"
+            size="icon"
+            onClick={close}
+            className=""
+            aria-label="Sair da apresentação (ESC)"
+          >
             <X className="h-5 w-5" />
           </Button>
         </div>

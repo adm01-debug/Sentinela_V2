@@ -256,7 +256,7 @@ function EmployeeTableComponent({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    className=" "
+                    className=""
                     onClick={(e) => {
                       e.stopPropagation();
                       onAssignDevice(employee);
@@ -275,7 +275,7 @@ function EmployeeTableComponent({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    className=" "
+                    className=""
                     onClick={(e) => {
                       e.stopPropagation();
                       onEdit(employee);
@@ -294,7 +294,7 @@ function EmployeeTableComponent({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    className=" "
+                    className=""
                     onClick={(e) => {
                       e.stopPropagation();
                       onDelete(employee);

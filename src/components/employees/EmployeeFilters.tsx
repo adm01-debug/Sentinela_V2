@@ -91,7 +91,7 @@ function EmployeeFiltersComponent({
         <Button
           variant="ghost"
           size="icon"
-          className=" "
+          className=""
           onClick={onClearFilters}
           aria-label="Limpar todos os filtros"
         >
