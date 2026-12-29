@@ -175,7 +175,7 @@ export default function AnalyticsProductivityPage() {
             />
             {hasFilters && (
               <Button variant="ghost" size="sm" className="h-9" onClick={clearFilters}>
-                <X className="mr-1 h-3.5 w-3.5" /> Limpar
+                <X className="h-3.5 w-3.5" /> Limpar
               </Button>
             )}
             <Button
@@ -207,7 +207,7 @@ export default function AnalyticsProductivityPage() {
               }}
               disabled={isLoadingUsage}
             >
-              <FileDown className="mr-2 h-4 w-4" /> Exportar PDF
+              <FileDown className="h-4 w-4" /> Exportar PDF
             </Button>
           </div>
 

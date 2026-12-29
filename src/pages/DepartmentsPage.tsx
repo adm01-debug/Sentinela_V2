@@ -68,7 +68,7 @@ export default function DepartmentsPage() {
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Departamentos</h1>
           <Button onClick={() => setOpen(true)}>
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="h-4 w-4" />
             Novo
           </Button>
         </div>
@@ -115,7 +115,7 @@ export default function DepartmentsPage() {
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem asChild>
                       <Link to={`/admin/departments/${dept.id}`}>
-                        <Edit className="mr-2 h-4 w-4" />
+                        <Edit className="h-4 w-4" />
                         Editar
                       </Link>
                     </DropdownMenuItem>
@@ -123,7 +123,7 @@ export default function DepartmentsPage() {
                       className="text-destructive"
                       onClick={() => setDeletingDepartment(dept)}
                     >
-                      <Trash2 className="mr-2 h-4 w-4" />
+                      <Trash2 className="h-4 w-4" />
                       Excluir
                     </DropdownMenuItem>
                   </DropdownMenuContent>

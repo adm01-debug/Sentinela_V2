@@ -95,18 +95,18 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           <>
             <Loader2 className="animate-spin" aria-hidden="true" />
             <span className="sr-only">Carregando...</span>
-            <span className={cn(children ? "ml-2" : "hidden")}>{children}</span>
+            <span className={cn(children ? "" : "hidden")}>{children}</span>
           </>
         ) : (
           <>
             {leftIcon && (
-              <span className="mr-1 flex items-center justify-center" aria-hidden="true">
+              <span className="flex items-center justify-center" aria-hidden="true">
                 {leftIcon}
               </span>
             )}
             {children}
             {rightIcon && (
-              <span className="ml-1 flex items-center justify-center" aria-hidden="true">
+              <span className="flex items-center justify-center" aria-hidden="true">
                 {rightIcon}
               </span>
             )}

@@ -120,7 +120,7 @@ export function OnboardingChecklist() {
                 </div>
                 <Button asChild variant="ghost" size="sm">
                   <Link to={step.to} aria-label={`Ir para ${step.title}`}>
-                    Ir <ChevronRight className="ml-1 h-4 w-4" />
+                    Ir <ChevronRight className="h-4 w-4" />
                   </Link>
                 </Button>
               </li>

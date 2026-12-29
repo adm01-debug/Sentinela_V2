@@ -198,7 +198,7 @@ function UnifiedMFAPanelBase() {
                 className="w-full"
                 aria-label="Adicionar novo fator MFA"
               >
-                <Plus className="h-4 w-4 mr-2" aria-hidden="true" />
+                <Plus className="h-4 w-4" aria-hidden="true" />
                 Adicionar novo fator
               </Button>
             </>

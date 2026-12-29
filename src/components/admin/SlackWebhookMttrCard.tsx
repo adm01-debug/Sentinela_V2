@@ -109,9 +109,9 @@ export function SlackWebhookMttrCard() {
             disabled={sendDigest.isPending}
           >
             {sendDigest.isPending ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <CalendarClock className="mr-2 h-4 w-4" />
+              <CalendarClock className="h-4 w-4" />
             )}
             Enviar digest
           </Button>
@@ -122,9 +122,9 @@ export function SlackWebhookMttrCard() {
             disabled={runMonitor.isPending}
           >
             {runMonitor.isPending ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <Siren className="mr-2 h-4 w-4" />
+              <Siren className="h-4 w-4" />
             )}
             Verificar agora
           </Button>
@@ -133,7 +133,7 @@ export function SlackWebhookMttrCard() {
       <CardContent>
         {isLoading ? (
           <div className="text-muted-foreground flex items-center justify-center py-6">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Calculando…
+            <Loader2 className="h-4 w-4 animate-spin" /> Calculando…
           </div>
         ) : isError ? (
           <ErrorEmptyState

@@ -91,7 +91,7 @@ export const SecurityScoreCard = React.memo(function SecurityScoreCard({
             disabled={isLoading}
             aria-label={isLoading ? 'Atualizando painel de segurança' : 'Atualizar painel de segurança'}
           >
-            <RefreshCw className={`h-4 w-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
+            <RefreshCw className={`h-4 w-4 ${isLoading ?'animate-spin' :''}`} aria-hidden="true" />
             Atualizar
           </Button>
         </div>

@@ -244,7 +244,7 @@ export function PasswordResetApprovalPanel() {
               </div>
             </div>
             <Button variant="outline" size="sm" onClick={() => refetch()}>
-              <RefreshCw className="h-4 w-4 mr-2" />
+              <RefreshCw className="h-4 w-4" />
               Atualizar
             </Button>
           </div>
@@ -375,7 +375,7 @@ export function PasswordResetApprovalPanel() {
               onClick={handleAction}
               disabled={isApproving || isRejecting}
             >
-              {(isApproving || isRejecting) && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+              {(isApproving || isRejecting) && <Loader2 className="h-4 w-4 animate-spin" />}
               {actionType === 'approve' ? 'Aprovar e Enviar Email' : 'Rejeitar'}
             </Button>
           </DialogFooter>
@@ -397,7 +397,7 @@ export function PasswordResetApprovalPanel() {
               onClick={() => deleteTarget && handleDelete(deleteTarget)}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {isDeleting && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+              {isDeleting && <Loader2 className="h-4 w-4 animate-spin" />}
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

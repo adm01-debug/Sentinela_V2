@@ -301,7 +301,7 @@ function ProjectsPage() {
           <Dialog open={showNewProject} onOpenChange={setShowNewProject}>
             <DialogTrigger asChild>
               <Button>
-                <Plus className="mr-2 h-4 w-4" /> Novo Projeto
+                <Plus className="h-4 w-4" /> Novo Projeto
               </Button>
             </DialogTrigger>
             <DialogContent>
@@ -472,7 +472,7 @@ function ProjectsPage() {
                 <Dialog open={showNewTask} onOpenChange={setShowNewTask}>
                   <DialogTrigger asChild>
                     <Button size="sm">
-                      <Plus className="mr-1 h-4 w-4" /> Nova Tarefa
+                      <Plus className="h-4 w-4" /> Nova Tarefa
                     </Button>
                   </DialogTrigger>
                   <DialogContent>
