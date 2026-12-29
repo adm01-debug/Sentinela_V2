@@ -348,7 +348,7 @@ function ScreenCapturesCardBase() {
                 placeholder="Buscar por texto OCR..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-8 pr-8 pl-8 text-sm"
+                className="h-8 pr-8 pl-8 text-base md:text-sm"
               />
               {searchQuery && (
                 <button
@@ -646,7 +646,7 @@ function ScreenCapturesCardBase() {
                         </Button>
                       </div>
                       <ScrollArea className="bg-muted/30 h-[400px] rounded-lg border p-4">
-                        <pre className="font-mono text-sm whitespace-pre-wrap">
+                        <pre className="font-mono text-base whitespace-pre-wrap md:text-sm">
                           {highlightSensitiveText(selectedCapture.extracted_text)}
                         </pre>
                       </ScrollArea>

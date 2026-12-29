@@ -316,7 +316,7 @@ export default function WhatsAppIntegrationPage() {
               <Label htmlFor="template_select">Template (opcional)</Label>
               <select
                 id="template_select"
-                className="border-input bg-background flex h-9 w-full rounded-md border px-3 py-1 text-sm"
+                className="border-input bg-background flex h-9 w-full rounded-md border px-3 py-1 text-base md:text-sm"
                 value={selectedTemplate}
                 onChange={(e) => setSelectedTemplate(e.target.value)}
               >

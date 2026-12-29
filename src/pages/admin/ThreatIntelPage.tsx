@@ -141,7 +141,7 @@ export default function ThreatIntelPage() {
           <Share2 className="h-6 w-6" />
           Inteligência de Ameaças (STIX/TAXII)
         </h1>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-base md:text-sm">
           As violações de compliance viram indicadores no formato que SIEM, MISP e EDR já leem. O
           nome do colaborador nunca sai: só o ativo observado (IP ou máquina).
         </p>
@@ -176,7 +176,7 @@ export default function ThreatIntelPage() {
           {resumo && resumo.sem_observavel > 0 ? (
             <div className="border-warning/40 bg-warning/5 flex items-start gap-3 rounded-lg border p-4">
               <AlertTriangle className="text-warning mt-0.5 h-5 w-5 shrink-0" />
-              <div className="text-sm">
+              <div className="text-base md:text-sm">
                 <p className="font-medium">
                   {resumo.sem_observavel} violação(ões) ficam de fora do compartilhamento
                 </p>
@@ -240,7 +240,7 @@ export default function ThreatIntelPage() {
                     id="taxii-url"
                     readOnly
                     value={urlCollection ?? ""}
-                    className="font-mono text-xs"
+                    className="font-mono text-base md:text-xs"
                   />
                   <Button variant="outline" onClick={copiar} disabled={!urlCollection}>
                     {copiado ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}

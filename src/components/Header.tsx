@@ -182,7 +182,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
           <Input
             type="search"
             placeholder={t("header.searchPlaceholder")}
-            className="bg-muted/40 hover:border-border focus:border-primary h-8 w-full cursor-pointer border-transparent pl-7 text-sm transition-colors"
+            className="bg-muted/40 hover:border-border focus:border-primary h-8 w-full cursor-pointer border-transparent pl-7 text-base transition-colors md:text-sm"
             aria-label={t("header.searchLabel")}
             readOnly
             onClick={handleSearchFocus}
@@ -358,7 +358,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 w-full text-xs"
+                className="h-7 w-full text-base md:text-xs"
                 onClick={() => navigate("/alerts")}
               >
                 Ver todas as notificações

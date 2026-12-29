@@ -682,7 +682,7 @@ export default function SsoSettingsPage() {
                   <Label>Certificado do IdP (PEM)</Label>
                   <Textarea
                     rows={4}
-                    className="font-mono text-xs"
+                    className="font-mono text-base md:text-xs"
                     value={form.idp_certificate}
                     onChange={(e) => setForm((f) => ({ ...f, idp_certificate: e.target.value }))}
                     placeholder="-----BEGIN CERTIFICATE-----"

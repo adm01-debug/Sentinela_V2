@@ -434,7 +434,7 @@ export default function GamificationPage() {
             ) : (
               <select
                 id="badge-select"
-                className="border-input bg-background h-10 w-full rounded-md border px-3 text-sm"
+                className="border-input bg-background h-10 w-full rounded-md border px-3 text-base md:text-sm"
                 value={selectedBadgeId}
                 onChange={(e) => setSelectedBadgeId(e.target.value)}
               >

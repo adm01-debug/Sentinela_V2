@@ -76,7 +76,7 @@ export const MainLayout = () => {
           <main
             id="main-content"
             role="main"
-            className="flex-1 overflow-auto scroll-smooth px-4 py-4 pb-20 sm:px-5 sm:py-5 md:pb-5"
+            className="safe-area-pl safe-area-pr flex-1 overflow-auto scroll-smooth px-4 py-4 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-5 sm:py-5 md:pb-5"
           >
             <div className="mx-auto w-full max-w-[1600px]">
               <Breadcrumbs className="mb-4" />
