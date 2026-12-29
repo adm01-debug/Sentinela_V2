@@ -258,8 +258,7 @@ export const BlockedIPsPanel = memo(() => {
           </div>
           <div className="flex items-center gap-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-              <Input
+              <Input leftIcon={<Search className="h-4 w-4" />}
                 type="search"
                 placeholder="Buscar IP, motivo ou endpoint..."
                 value={search}
@@ -269,7 +268,7 @@ export const BlockedIPsPanel = memo(() => {
               />
             </div>
             <Button onClick={() => setDialogOpen(true)}>
-              <Plus className="h-4 w-4 mr-2" aria-hidden="true" />
+              <Plus className="h-4 w-4" aria-hidden="true" />
               Bloquear IP
             </Button>
           </div>
@@ -324,7 +323,7 @@ export const BlockedIPsPanel = memo(() => {
                             size="sm"
                             aria-label={`Desbloquear IP ${block.ip_address}`}
                           >
-                            <Unlock className="h-4 w-4 mr-1" aria-hidden="true" />
+                            <Unlock className="h-4 w-4" aria-hidden="true" />
                             Desbloquear
                           </Button>
                         </AlertDialogTrigger>
@@ -410,7 +409,7 @@ export const BlockedIPsPanel = memo(() => {
                               <AlertDialogCancel>Cancelar</AlertDialogCancel>
                               <AlertDialogAction
                                 onClick={() => deleteBlock(block.id)}
-                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                variant="destructive"
                               >
                                 Remover
                               </AlertDialogAction>

@@ -133,7 +133,7 @@ export function SessionDevicesPanel() {
                             void revokeSession(session.id);
                           }}
                         >
-                          <Trash2 className="mr-1 h-4 w-4" />
+                          <Trash2 className="h-4 w-4" />
                           Encerrar
                         </Button>
                       )}
@@ -146,14 +146,14 @@ export function SessionDevicesPanel() {
 
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="outline" onClick={() => void refresh()} disabled={isRefreshing}>
-              <RefreshCw className={`mr-2 h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
               Atualizar lista
             </Button>
 
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button variant="outline" disabled={others.length === 0 || isRevoking}>
-                  <LogOut className="mr-2 h-4 w-4" />
+                  <LogOut className="h-4 w-4" />
                   Encerrar os outros ({others.length})
                 </Button>
               </AlertDialogTrigger>
@@ -167,7 +167,10 @@ export function SessionDevicesPanel() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={() => void revokeAllOtherSessions()}>
+                  <AlertDialogAction
+                    variant="destructive"
+                    onClick={() => void revokeAllOtherSessions()}
+                  >
                     Encerrar
                   </AlertDialogAction>
                 </AlertDialogFooter>

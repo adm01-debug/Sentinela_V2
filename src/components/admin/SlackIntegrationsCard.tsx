@@ -348,7 +348,7 @@ export function SlackIntegrationsCard() {
         {/* List */}
         {isLoading ? (
           <div className="text-muted-foreground flex items-center justify-center py-6">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando integrações…
+            <Loader2 className="h-4 w-4 animate-spin" /> Carregando integrações…
           </div>
         ) : isError ? (
           <ErrorEmptyState
@@ -510,7 +510,7 @@ export function SlackIntegrationsCard() {
             <AlertDialogCancel disabled={deleteMutation.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               disabled={deleteMutation.isPending}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (!remover) return;
                 deleteMutation.mutate(remover.id, {

@@ -157,11 +157,11 @@ export default function SIEMPage() {
         actions={
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => refetchAll()} disabled={isLoading}>
-              <RefreshCw className={isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"} />
+              <RefreshCw className={isLoading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
               Atualizar
             </Button>
             <Button onClick={handleOpenCreate}>
-              <Plus className="mr-2 h-4 w-4" />
+              <Plus className="h-4 w-4" />
               Novo conector
             </Button>
           </div>
@@ -267,8 +267,8 @@ export default function SIEMPage() {
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <div className="relative">
-                  <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                   <Input
+                    leftIcon={<Search className="h-4 w-4" />}
                     className="w-[220px] pl-9"
                     placeholder="Buscar por nome, tipo ou endereço"
                     value={term}
@@ -682,7 +682,7 @@ export default function SIEMPage() {
               Cancelar
             </Button>
             <Button onClick={handleSubmit} disabled={isSaving}>
-              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               {editing ? "Salvar" : "Criar conector"}
             </Button>
           </DialogFooter>
@@ -700,7 +700,7 @@ export default function SIEMPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleRemove} disabled={isRemoving}>
+            <AlertDialogAction variant="destructive" onClick={handleRemove} disabled={isRemoving}>
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

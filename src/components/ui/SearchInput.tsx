@@ -1,16 +1,12 @@
 import { memo, forwardRef } from "react";
 import { Search, X } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Input, type InputProps } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-interface SearchInputProps {
+interface SearchInputProps extends Omit<InputProps, "value" | "onChange" | "type"> {
   value: string;
   onChange: (value: string) => void;
-  placeholder?: string;
-  className?: string;
-  onClear?: () => void;
-  "aria-label"?: string;
 }
 
 const SearchInputComponent = forwardRef<HTMLInputElement, SearchInputProps>(

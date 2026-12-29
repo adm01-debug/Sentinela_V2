@@ -245,7 +245,7 @@ export function AppCategoryManager() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (removing) remove.mutate(removing.id);
                 setRemoving(null);

@@ -26,7 +26,7 @@ export const ErrorFallback = ({
     <p className="text-muted-foreground text-sm">{message}</p>
     {onRetry && (
       <Button variant="outline" size="sm" onClick={onRetry}>
-        <RefreshCw className="mr-2 h-4 w-4" aria-hidden="true" />
+        <RefreshCw className="h-4 w-4" aria-hidden="true" />
         Tentar novamente
       </Button>
     )}

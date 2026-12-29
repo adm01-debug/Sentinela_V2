@@ -205,7 +205,7 @@ export function SlackDlqCard() {
 
         {isLoading ? (
           <div className="text-muted-foreground flex items-center justify-center py-6">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando fila…
+            <Loader2 className="h-4 w-4 animate-spin" /> Carregando fila…
           </div>
         ) : isError ? (
           <ErrorEmptyState
@@ -296,7 +296,7 @@ export function SlackDlqCard() {
             <AlertDialogCancel disabled={deleteMutation.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               disabled={deleteMutation.isPending}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (!descartar) return;
                 deleteMutation.mutate(descartar.id, {

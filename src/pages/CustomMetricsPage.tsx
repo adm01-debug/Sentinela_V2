@@ -159,7 +159,7 @@ export default function CustomMetricsPage() {
               variant="outline"
               onClick={() => setDefinicoes((prev) => [...prev, novoMetric()])}
             >
-              <Plus className="mr-2 h-4 w-4" />
+              <Plus className="h-4 w-4" />
               Adicionar indicador
             </Button>
           </div>

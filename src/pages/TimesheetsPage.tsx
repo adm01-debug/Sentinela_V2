@@ -172,6 +172,7 @@ function TimesheetsPage() {
 
   return (
     <div className="space-y-6">
+<<<<<<< HEAD
       <PageHeader
         title="Folhas de Ponto"
         description="Timesheets gerados automaticamente dos registros de ponto"
@@ -197,6 +198,31 @@ function TimesheetsPage() {
           </div>
         }
       />
+=======
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Folhas de Ponto</h1>
+          <p className="text-muted-foreground">
+            Timesheets gerados automaticamente dos registros de ponto
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            onClick={() => generateTimesheets.mutate("weekly")}
+            disabled={generateTimesheets.isPending}
+          >
+            <Calendar className="h-4 w-4" /> Gerar Semanal
+          </Button>
+          <Button
+            onClick={() => generateTimesheets.mutate("monthly")}
+            disabled={generateTimesheets.isPending}
+          >
+            <Calendar className="h-4 w-4" /> Gerar Mensal
+          </Button>
+        </div>
+      </div>
+>>>>>>> origin/main
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
@@ -229,8 +255,8 @@ function TimesheetsPage() {
       {/* Filters */}
       <div className="flex gap-4">
         <div className="relative max-w-md flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <Input
+            leftIcon={<Search className="h-4 w-4" />}
             placeholder="Buscar funcionário..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}

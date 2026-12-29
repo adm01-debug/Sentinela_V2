@@ -264,7 +264,7 @@ export default function GeofencingPage() {
                         {geo.is_active ? "Ativa" : "Inativa"}
                       </Badge>
                       <Badge variant="outline">
-                        <Users className="mr-1 h-3 w-3" />
+                        <Users className="h-3 w-3" />
                         {geo.employees_count || 0}
                       </Badge>
                       <Badge variant="outline">{geo.radius}m</Badge>
@@ -495,7 +495,7 @@ export default function GeofencingPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
+            <AlertDialogAction variant="destructive" onClick={handleDelete} disabled={isDeleting}>
               {isDeleting ? "Excluindo..." : "Excluir"}
             </AlertDialogAction>
           </AlertDialogFooter>

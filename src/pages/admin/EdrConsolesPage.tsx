@@ -307,7 +307,7 @@ export default function EdrConsolesPage() {
                             onClick={() => importar.mutate(c.id)}
                             disabled={importar.isPending}
                           >
-                            <Download className="mr-1 h-3 w-3" />
+                            <Download className="h-3 w-3" />
                             Importar
                           </Button>
                         </TableCell>
@@ -605,7 +605,7 @@ export default function EdrConsolesPage() {
                 );
               }}
             >
-              <Boxes className="mr-1 h-4 w-4" />
+              <Boxes className="h-4 w-4" />
               Isolar host
             </Button>
           </DialogFooter>
