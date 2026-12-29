@@ -100,7 +100,7 @@ export default function CompliancePage() {
       )}
 
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="pt-4">
           <div className="flex items-center gap-4">
             <div className="flex-1">
               <div className="mb-2 flex justify-between">
@@ -123,7 +123,7 @@ export default function CompliancePage() {
       </Card>
 
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="pt-4">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-medium">Termo de ciência das políticas de monitoramento</p>
