@@ -149,18 +149,13 @@ export default function CalendarPage() {
               {format(currentDate, "MMMM yyyy", { locale: ptBR })}
             </CardTitle>
             <div className="flex items-center gap-1">
-              <Button variant="outline" size="icon-sm" className=" " onClick={prevMonth}>
+              <Button variant="outline" size="icon-sm" className="" onClick={prevMonth}>
                 <ChevronLeft className="h-4 w-4" />
               </Button>
-              <Button
-                variant="outline"
-                size="icon-sm"
-                className=""
-                onClick={() => goToDate(new Date())}
-              >
+              <Button variant="outline" size="xs" className="" onClick={() => goToDate(new Date())}>
                 Hoje
               </Button>
-              <Button variant="outline" size="icon-sm" className=" " onClick={nextMonth}>
+              <Button variant="outline" size="icon-sm" className="" onClick={nextMonth}>
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>
@@ -201,7 +196,7 @@ export default function CalendarPage() {
                       <div
                         key={dateKey}
                         className={cn(
-                          "hover:bg-accent/50 min-h-[60px] min-w-0 overflow-hidden rounded-lg border p-1.5 text-xs transition-colors",
+                          "hover:bg-muted/50 min-h-[60px] min-w-0 overflow-hidden rounded-lg border p-1.5 text-xs transition-colors",
                           dominant
                             ? (STATUS_COLORS[dominant] ?? "border-transparent")
                             : "border-transparent",

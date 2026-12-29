@@ -431,7 +431,7 @@ function ProjectsPage() {
                           <Button
                             variant="ghost"
                             size="icon-sm"
-                            className=" "
+                            className=""
                             onClick={() =>
                               setEditingProject({
                                 ...project,

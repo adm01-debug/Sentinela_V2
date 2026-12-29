@@ -277,12 +277,7 @@ export default function WebhooksPage() {
                       )}
                       Entregas
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      className=" "
-                      onClick={() => openEdit(w)}
-                    >
+                    <Button variant="ghost" size="icon-sm" className="" onClick={() => openEdit(w)}>
                       <Pencil className="h-4 w-4" />
                     </Button>
                     <Button

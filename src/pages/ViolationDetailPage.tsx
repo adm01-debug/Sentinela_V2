@@ -90,7 +90,7 @@ export default function ViolationDetailPage() {
               )}
               <Button
                 variant="outline"
-                size="icon"
+                size="sm"
                 className=""
                 onClick={() => setTimelineOpen(true)}
               >

@@ -82,7 +82,7 @@ export function NotificationsWidget({
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                        className=" "
+                        className=""
                         onClick={() => onMarkRead?.(n.id)}
                       >
                         <Check className="h-3 w-3" />
@@ -91,7 +91,7 @@ export function NotificationsWidget({
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      className=" "
+                      className=""
                       onClick={() => onDismiss?.(n.id)}
                     >
                       <X className="h-3 w-3" />

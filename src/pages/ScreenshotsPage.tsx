@@ -120,7 +120,7 @@ export default function ScreenshotsPage() {
         />
         {(termo || employeeId || date) && (
           <Button
-            size="icon"
+            size="sm"
             variant="ghost"
             className=""
             onClick={() => {

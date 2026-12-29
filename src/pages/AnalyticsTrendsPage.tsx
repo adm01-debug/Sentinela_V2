@@ -48,7 +48,7 @@ export default function AnalyticsTrendsPage() {
       <div className="grid gap-4 md:grid-cols-3">
         {data?.insights?.map((insight: TrendInsight) => (
           <Card key={insight.id}>
-            <CardContent className="pt-6">
+            <CardContent className="pt-4">
               <div className="flex items-center gap-2">
                 {insight.trend === "up" ? (
                   <TrendingUp className="text-success h-5 w-5" />

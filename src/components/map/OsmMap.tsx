@@ -82,9 +82,9 @@ interface OsmMapProps {
 
 const TONE_CLASS: Record<NonNullable<OsmMapMarker["tone"]>, string> = {
   default: "bg-primary text-primary-foreground",
-  online: "bg-emerald-600 text-white",
+  online: "bg-success text-success-foreground",
   offline: "bg-muted-foreground text-white",
-  activity: "bg-amber-500 text-white",
+  activity: "bg-warning text-warning-foreground",
 };
 
 function clamp(value: number, min: number, max: number) {
@@ -462,7 +462,7 @@ export function OsmMap({
           type="button"
           size="icon-sm"
           variant="secondary"
-          className=" "
+          className=""
           onClick={() => zoomBy(1)}
           disabled={zoom >= MAX_ZOOM}
           aria-label="Aproximar"
@@ -473,7 +473,7 @@ export function OsmMap({
           type="button"
           size="icon-sm"
           variant="secondary"
-          className=" "
+          className=""
           onClick={() => zoomBy(-1)}
           disabled={zoom <= MIN_ZOOM}
           aria-label="Afastar"

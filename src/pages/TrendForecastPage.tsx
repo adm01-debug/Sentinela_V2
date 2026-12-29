@@ -25,8 +25,8 @@ import { useChartColors } from "@/hooks/useChartColors";
 import { formatPercent } from "@/lib/utils/number";
 
 function DirectionIcon({ direction }: { direction: TrendForecast["direction"] }) {
-  if (direction === "up") return <TrendingUp className="h-5 w-5 text-orange-500" />;
-  if (direction === "down") return <TrendingDown className="h-5 w-5 text-green-500" />;
+  if (direction === "up") return <TrendingUp className="text-warning h-5 w-5" />;
+  if (direction === "down") return <TrendingDown className="text-success h-5 w-5" />;
   return <Minus className="text-muted-foreground h-5 w-5" />;
 }
 
@@ -143,8 +143,8 @@ export default function TrendForecastPage() {
                   <p
                     className={
                       forecast.percentChange >= 0
-                        ? "text-lg font-semibold text-orange-500"
-                        : "text-lg font-semibold text-green-500"
+                        ? "text-foreground text-lg font-semibold"
+                        : "text-foreground text-lg font-semibold"
                     }
                   >
                     {forecast.percentChange >= 0 ? "+" : ""}

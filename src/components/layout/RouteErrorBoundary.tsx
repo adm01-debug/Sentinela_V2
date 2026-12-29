@@ -50,7 +50,7 @@ export class RouteErrorBoundary extends Component<Props, State> {
       return (
         <div className="flex min-h-[60vh] items-center justify-center p-6">
           <Card className="w-full max-w-lg">
-            <CardContent className="pt-6">
+            <CardContent className="pt-4">
               <div className="flex flex-col items-center gap-4 text-center">
                 <div className="bg-destructive/10 rounded-full p-4">
                   <AlertTriangle className="text-destructive h-8 w-8" />

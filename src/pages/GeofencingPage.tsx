@@ -232,7 +232,7 @@ export default function GeofencingPage() {
                         <Button
                           variant="ghost"
                           size="icon-sm"
-                          className=" "
+                          className=""
                           onClick={(e) => {
                             e.stopPropagation();
                             handleOpenEdit(geo);
@@ -243,7 +243,7 @@ export default function GeofencingPage() {
                         <Button
                           variant="ghost"
                           size="icon-sm"
-                          className=" "
+                          className=""
                           onClick={(e) => {
                             e.stopPropagation();
                             setSelectedGeofence(geo);
