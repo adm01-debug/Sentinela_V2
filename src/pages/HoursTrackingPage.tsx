@@ -40,6 +40,7 @@ import { formatHours } from "@/lib/utils/number";
 
 function HoursTrackingPage() {
   const colors = useChartColors();
+  const mutedColor = colors.muted;
   const [period, setPeriod] = useState("week");
   const [search, setSearch] = useState("");
 
@@ -124,7 +125,7 @@ function HoursTrackingPage() {
       if (!byProject[e.project_id])
         byProject[e.project_id] = {
           name: e.projects?.name || "Sem projeto",
-          color: e.projects?.color || colors.muted,
+          color: e.projects?.color || mutedColor,
           minutes: 0,
         };
       byProject[e.project_id].minutes += e.duration_minutes || 0;

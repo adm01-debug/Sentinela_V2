@@ -1,7 +1,7 @@
 import React from 'react';
+import { TrendingUp, TrendingDown, Minus, ArrowUp, ArrowDown, ArrowRight } from 'lucide-react';
 import { useChartColors } from '@/hooks/useChartColors';
 import { cn } from '@/lib/utils';
-import { TrendingUp, TrendingDown, Minus, ArrowUp, ArrowDown, ArrowRight } from 'lucide-react';
 
 // ============================================
 // TREND INDICATOR
