@@ -359,14 +359,14 @@ export default function AppConfigPage() {
           <div className="flex items-center gap-3">
             <Button onClick={submit} disabled={isSaving}>
               {isSaving ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (
-                <Save className="h-4 w-4" />
+                <Save className="mr-2 h-4 w-4" />
               )}
               Salvar configurações
             </Button>
             <Button variant="outline" onClick={reset} disabled={isSaving || !dirty} type="button">
-              <RefreshCw className="h-4 w-4" />
+              <RefreshCw className="mr-2 h-4 w-4" />
               Descartar rascunho
             </Button>
             {dirty && <Badge variant="secondary">alterações não salvas</Badge>}

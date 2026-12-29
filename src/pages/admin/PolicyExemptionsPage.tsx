@@ -110,7 +110,7 @@ export default function PolicyExemptionsPage() {
         showBackButton={false}
         actions={
           <Button onClick={handleOpenCreate}>
-            <Plus className="h-4 w-4" />
+            <Plus className="mr-2 h-4 w-4" />
             Nova isenção
           </Button>
         }
@@ -141,8 +141,8 @@ export default function PolicyExemptionsPage() {
           </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
+              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
-                leftIcon={<Search className="h-4 w-4" />}
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Buscar por funcionário ou motivo"
@@ -368,7 +368,7 @@ export default function PolicyExemptionsPage() {
               Cancelar
             </Button>
             <Button onClick={handleSubmit} disabled={isSaving}>
-              {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               {editingExemption ? "Salvar" : "Registrar"}
             </Button>
           </DialogFooter>
@@ -392,7 +392,7 @@ export default function PolicyExemptionsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={handleDelete} disabled={isDeleting}>
+            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

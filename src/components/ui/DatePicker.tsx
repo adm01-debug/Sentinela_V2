@@ -20,7 +20,7 @@ export function DatePicker({ date, onDateChange, placeholder = 'Selecionar data'
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="outline" className={cn('w-full justify-start text-left font-normal', !date && 'text-muted-foreground', className)} disabled={disabled}>
-          <CalendarIcon className=" h-4 w-4" />
+          <CalendarIcon className="mr-2 h-4 w-4" />
           {date ? format(date, 'PPP', { locale: ptBR }) : placeholder}
         </Button>
       </PopoverTrigger>

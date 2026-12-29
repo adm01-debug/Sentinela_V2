@@ -258,7 +258,7 @@ export default function BillingSettingsPage() {
                   "Solicitação em aberto"
                 ) : (
                   <>
-                    <Mail className="h-4 w-4" />
+                    <Mail className="mr-2 h-4 w-4" />
                     Solicitar contato
                   </>
                 )}
