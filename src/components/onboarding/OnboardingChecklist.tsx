@@ -90,7 +90,7 @@ export function OnboardingChecklist() {
             return (
               <li
                 key={step.id}
-                className="hover:bg-muted/50 flex items-center gap-3 rounded-lg border p-3 transition-colors"
+                className="hover:bg-muted/50 flex items-center gap-3 rounded-md border p-3 transition-colors"
               >
                 <button
                   type="button"

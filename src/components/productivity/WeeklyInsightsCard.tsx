@@ -54,7 +54,7 @@ function InsightRow({ insight }: { insight: ProductivityInsight }) {
   const meta = SEVERITY_META[insight.severity];
   const Icon = meta.icon;
   return (
-    <div className="border-border bg-card/50 hover:bg-accent/40 flex gap-3 rounded-lg border p-4 transition-colors">
+    <div className="border-border bg-card/50 hover:bg-accent/40 flex gap-3 rounded-md border p-4 transition-colors">
       <div className={`mt-0.5 shrink-0 ${meta.iconClass}`}>
         <Icon className="h-5 w-5" aria-hidden />
       </div>

@@ -54,7 +54,7 @@ function SkeletonText({ lines = 3, className }: { lines?: number; className?: st
 
 function SkeletonCard({ className }: { className?: string }) {
   return (
-    <div className={cn("rounded-lg border bg-card p-6 space-y-4", className)}>
+    <div className={cn("rounded-md border bg-card p-6 space-y-4", className)}>
       <div className="flex items-center gap-4">
         <Skeleton variant="circular" className="h-12 w-12" />
         <div className="space-y-2 flex-1">

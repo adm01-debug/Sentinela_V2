@@ -150,7 +150,7 @@ export function AIInsights({
               return (
                 <li
                   key={insight.id}
-                  className="bg-card hover:bg-accent/30 rounded-lg border p-4 motion-safe:transition-colors"
+                  className="bg-card hover:bg-accent/30 rounded-md border p-4 motion-safe:transition-colors"
                 >
                   <div className="flex items-start gap-3">
                     <span

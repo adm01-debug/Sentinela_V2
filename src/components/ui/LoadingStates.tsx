@@ -106,10 +106,10 @@ export const SkeletonCard = memo(function SkeletonCard({
   switch (variant) {
     case 'stat':
       return (
-        <div className={cn('p-5 rounded-xl bg-card border space-y-3', className)}>
+        <div className={cn('p-5 rounded-md bg-card border space-y-3', className)}>
           <div className="flex justify-between items-start">
             <Shimmer className="h-4 w-24" />
-            <Shimmer className="h-10 w-10 rounded-xl" />
+            <Shimmer className="h-10 w-10 rounded-md" />
           </div>
           <Shimmer className="h-8 w-20" />
           <Shimmer className="h-3 w-32" />
@@ -118,7 +118,7 @@ export const SkeletonCard = memo(function SkeletonCard({
 
     case 'chart':
       return (
-        <div className={cn('p-6 rounded-xl bg-card border space-y-4', className)}>
+        <div className={cn('p-6 rounded-md bg-card border space-y-4', className)}>
           <div className="flex justify-between items-center">
             <div className="space-y-2">
               <Shimmer className="h-5 w-32" />
@@ -141,7 +141,7 @@ export const SkeletonCard = memo(function SkeletonCard({
 
     case 'list':
       return (
-        <div className={cn('p-4 rounded-xl bg-card border space-y-3', className)}>
+        <div className={cn('p-4 rounded-md bg-card border space-y-3', className)}>
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="flex items-center gap-3 p-2">
               <Shimmer className="h-10 w-10 rounded-full" rounded="full" />
@@ -157,7 +157,7 @@ export const SkeletonCard = memo(function SkeletonCard({
 
     case 'table':
       return (
-        <div className={cn('rounded-xl bg-card border overflow-hidden', className)}>
+        <div className={cn('rounded-md bg-card border overflow-hidden', className)}>
           {/* Header */}
           <div className="flex gap-4 p-4 border-b bg-muted/30">
             {Array.from({ length: 5 }).map((_, i) => (

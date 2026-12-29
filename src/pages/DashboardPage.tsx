@@ -360,7 +360,7 @@ export const DashboardPage = () => {
       />
 
       {showFilters && (
-        <div className="bg-muted/30 flex items-center gap-4 rounded-lg border p-3">
+        <div className="bg-muted/30 flex items-center gap-4 rounded-md border p-3">
           <Select value={departmentFilter} onValueChange={setDepartmentFilter}>
             <SelectTrigger className="w-[180px]">
               <SelectValue placeholder="Departamento" />

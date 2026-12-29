@@ -29,14 +29,14 @@ export const WelcomeBanner = memo(function WelcomeBanner() {
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-      className="relative overflow-hidden rounded-xl border bg-gradient-to-r from-primary/10 via-accent/5 to-transparent p-5"
+      className="relative overflow-hidden rounded-md border bg-gradient-to-r from-primary/10 via-accent/5 to-transparent p-5"
     >
       {/* Decorative glow */}
       <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-primary/10 blur-3xl" />
       <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-accent/10 blur-3xl" />
 
       <div className="relative flex items-center gap-4">
-        <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/15 shrink-0">
+        <div className="flex items-center justify-center w-12 h-12 rounded-md bg-primary/15 shrink-0">
           <Shield className="h-6 w-6 text-primary" />
         </div>
         <div className="flex-1">
@@ -52,13 +52,13 @@ export const WelcomeBanner = memo(function WelcomeBanner() {
 
         {/* Mini stats pills */}
         <div className="hidden md:flex items-center gap-2">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-background/60 border border-border/40 text-xs">
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-background/60 border border-border/40 text-xs">
             <Users className="h-3.5 w-3.5 text-success" />
             <span className="font-semibold text-foreground">{activeEmployees}</span>
             <span className="text-muted-foreground">ativos</span>
           </div>
           {alertsCount > 0 && (
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-warning/10 border border-warning/20 text-xs">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-warning/10 border border-warning/20 text-xs">
               <AlertTriangle className="h-3.5 w-3.5 text-warning" />
               <span className="font-semibold text-warning">{alertsCount}</span>
               <span className="text-warning">alertas</span>

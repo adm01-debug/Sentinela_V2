@@ -133,7 +133,7 @@ export function PolygonUpload({ isOpen, onClose, onUpload }: PolygonUploadProps)
 
         <div className="grid gap-4 py-4">
           <div 
-            className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+            className={`border-2 border-dashed rounded-md p-8 text-center transition-colors ${
               dragActive ? 'border-primary bg-primary/5' : 'border-muted'
             }`}
             onDragEnter={handleDrag}

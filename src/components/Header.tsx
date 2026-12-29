@@ -187,7 +187,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
             readOnly
             onClick={handleSearchFocus}
           />
-          <kbd className="bg-muted text-muted-foreground absolute top-1/2 right-2 hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded border px-1.5 text-xs font-medium sm:inline-flex">
+          <kbd className="bg-muted text-muted-foreground absolute top-1/2 right-2 hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded-sm border px-1.5 text-xs font-medium sm:inline-flex">
             ⌘K
           </kbd>
         </div>

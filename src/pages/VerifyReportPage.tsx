@@ -257,7 +257,7 @@ export default function VerifyReportPage() {
                 <div className="text-muted-foreground mb-1 text-xs">
                   SHA-256 informado, confirmado pelo registro:
                 </div>
-                <div className="bg-muted rounded p-2 font-mono text-xs break-all">
+                <div className="bg-muted rounded-sm p-2 font-mono text-xs break-all">
                   {expected.trim().toLowerCase()}
                 </div>
               </div>
