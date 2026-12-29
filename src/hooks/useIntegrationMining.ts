@@ -15,7 +15,7 @@ export interface ColaboracaoPar {
   ultima_interacao: string;
 }
 
-/** Linha do perfil: quantas pessoas e canais um colaborador toca no periodo. */
+/** Linha do perfil: quantas pessoas e canais um funcionário toca no periodo. */
 export interface ColaboracaoPessoa {
   pessoa: string;
   eventos: number;

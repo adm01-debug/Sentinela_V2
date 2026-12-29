@@ -148,7 +148,7 @@ export const SecurityAlertsTab = React.memo(function SecurityAlertsTab({
                         {alert.employee_name && (
                           <span className="flex items-center gap-1">
                             <Users className="h-3 w-3" aria-hidden="true" />
-                            <span className="sr-only">Colaborador: </span>
+                            <span className="sr-only">Funcionário: </span>
                             {alert.employee_name}
                           </span>
                         )}

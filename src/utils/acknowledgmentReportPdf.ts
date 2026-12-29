@@ -1,5 +1,5 @@
 /**
- * Exportadores (CSV + PDF) do Relatório de Ciência (LGPD) por colaborador.
+ * Exportadores (CSV + PDF) do Relatório de Ciência (LGPD) por funcionário.
  */
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -41,7 +41,7 @@ function download(blob: Blob, name: string) {
 
 export function exportAcknowledgmentCsv(data: AckReportData, filenamePrefix = 'ciencia'): void {
   const headers = [
-    'colaborador',
+    'funcionário',
     'politica',
     'tipo',
     'severidade',
@@ -144,7 +144,7 @@ export function exportAcknowledgmentPdf(
     startY: y + 30,
     head: [
       [
-        'Colaborador',
+        'Funcionário',
         'Total',
         'Notificadas',
         'Ciência',
@@ -189,7 +189,7 @@ export function exportAcknowledgmentPdf(
   autoTable(doc, {
     startY: 22,
     head: [
-      ['Colaborador', 'Política', 'Severidade', 'Criada', 'Notificada', 'Ciente em', 'Justificativa'],
+      ['Funcionário', 'Política', 'Severidade', 'Criada', 'Notificada', 'Ciente em', 'Justificativa'],
     ],
     body: data.rows.map((r: AckViolationRow) => [
       r.employee_name,

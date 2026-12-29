@@ -2,15 +2,15 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 /**
- * Historico de alteracoes de um colaborador, lido de `settings_audit_log`
+ * Historico de alteracoes de um funcionário, lido de `settings_audit_log`
  * (a trilha oficial, alimentada por trigger em employees/teams/user_roles etc.).
  *
  * A versao anterior devolvia `[]` fixo com o comentario "table may not exist":
- * a aba Timeline do detalhe do colaborador ficava sempre vazia. A tabela que o
+ * a aba Timeline do detalhe do funcionário ficava sempre vazia. A tabela que o
  * nome sugeria (`activity_logs`) e trilha obsoleta - ver o COMMENT registrado na
  * migration 20261127090000 e usar `audit_logs`/`settings_audit_log`.
  *
- * `date` e opcional: sem data devolve o historico recente do colaborador;
+ * `date` e opcional: sem data devolve o historico recente do funcionário;
  * com data, filtra aquele dia (fuso de Sao Paulo, como o resto do app).
  */
 export interface TimelineEntry {

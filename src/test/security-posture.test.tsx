@@ -152,7 +152,7 @@ describe("useTopRiskEmployees", () => {
 
     const { result } = renderHook(() => useTopRiskEmployees(5), { wrapper });
     await waitFor(() => expect(result.current.data).toBeDefined());
-    expect(result.current.data!.employees[0].name).toBe("Colaborador removido");
+    expect(result.current.data!.employees[0].name).toBe("Funcionário removido");
     expect(result.current.data!.employees[0].mitreTechniques).toEqual([]);
   });
 

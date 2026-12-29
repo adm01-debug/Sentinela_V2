@@ -166,8 +166,8 @@ export default function RolesPage() {
         <Card>
           <CardContent>
             <ErrorEmptyState
-              title="Não foi possível carregar as funções"
-              errorMessage="A lista de funções e permissões não respondeu."
+              title="Não foi possível carregar os papéis"
+              errorMessage="A lista de papéis e permissões não respondeu."
               onRetry={() => void refetchRoles()}
               className="py-10"
             />
@@ -205,7 +205,7 @@ export default function RolesPage() {
                   {role.is_system && (
                     <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
                       <Lock className="h-3 w-3" />
-                      Função do sistema
+                      Papel do sistema
                     </div>
                   )}
 

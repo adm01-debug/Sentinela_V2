@@ -139,8 +139,13 @@ export default function SentimentPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+<<<<<<< HEAD
         title="Sentimento das comunicações"
         description="Tom das conversas por colaborador, lido de sinais estruturados do conector (reação, prazo, bloqueio). O conteúdo das mensagens não e coletado."
+=======
+        title="Sentimento das comunicacoes"
+        description="Tom das conversas por funcionário, lido de sinais estruturados do conector (reacao, prazo, bloqueio). O conteudo das mensagens nao e coletado."
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
       />
 
       <div className="flex flex-wrap items-center gap-3">
@@ -190,9 +195,15 @@ export default function SentimentPage() {
         />
       ) : (
         <>
+<<<<<<< HEAD
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
             <CartaoTom titulo="Colaboradores com sinal" valor={resumo.total} tom="neutro" />
             <CartaoTom titulo="Leitura confiável" valor={resumo.confiaveis} tom="positivo" />
+=======
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <CartaoTom titulo="Funcionários com sinal" valor={resumo.total} tom="neutro" />
+            <CartaoTom titulo="Leitura confiavel" valor={resumo.confiaveis} tom="positivo" />
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
             <CartaoTom titulo="Tensionados" valor={resumo.tensionadas} tom="tensionado" />
             <CartaoTom titulo="Críticos" valor={resumo.criticas} tom="crítico" />
           </div>
@@ -202,7 +213,11 @@ export default function SentimentPage() {
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <AlertTriangle className="text-destructive h-4 w-4" />
+<<<<<<< HEAD
                   Atencao: {resumo.criticas} colaborador(es) com tom crítico
+=======
+                  Atencao: {resumo.criticas} funcionários com tom critico
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
                 </CardTitle>
                 <CardDescription>
                   Média abaixo de -5 em eventos com bloqueio ou prazo estourado. Vale uma conversa
@@ -214,15 +229,20 @@ export default function SentimentPage() {
 
           <Tabs defaultValue="pessoas">
             <TabsList>
+<<<<<<< HEAD
               <TabsTrigger value="pessoas">Por colaborador</TabsTrigger>
               <TabsTrigger value="série">Evolução diária</TabsTrigger>
+=======
+              <TabsTrigger value="pessoas">Por funcionário</TabsTrigger>
+              <TabsTrigger value="serie">Evolucao diaria</TabsTrigger>
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
               <TabsTrigger value="como">Como funciona</TabsTrigger>
             </TabsList>
 
             <TabsContent value="pessoas" className="space-y-4">
               <Card>
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-base">Leitura por colaborador</CardTitle>
+                  <CardTitle className="text-base">Leitura por funcionário</CardTitle>
                   <CardDescription>
                     Ordenado do mais tensionado para o mais positivo. “Sinais” e quantos eventos do
                     período carregavam tom; abaixo de 50% a leitura aparece como não confiável.
@@ -232,8 +252,13 @@ export default function SentimentPage() {
                   <Table>
                     <TableHeader>
                       <TableRow>
+<<<<<<< HEAD
                         <TableHead>Colaborador</TableHead>
                         <TableHead>Média</TableHead>
+=======
+                        <TableHead>Funcionário</TableHead>
+                        <TableHead>Media</TableHead>
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
                         <TableHead>Tom</TableHead>
                         <TableHead>Sinais</TableHead>
                         <TableHead>Cobertura</TableHead>
@@ -255,9 +280,15 @@ export default function SentimentPage() {
                   <CardContent className="flex items-start gap-3 py-4 text-sm">
                     <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                     <p>
+<<<<<<< HEAD
                       Nenhum colaborador tem sinal em metade dos eventos do período. Os conectores
                       provavelmente publicam reação só em parte das interações. Nesse caso o número
                       descreve uma minoria, então a tela não trata nenhum tom como conclusão.
+=======
+                      Nenhum funcionário tem sinal em metade dos eventos do periodo. Os conectores
+                      provavelmente publicam reacao so em parte das interacoes. Nesse caso o numero
+                      descreve uma minoria, entao a tela nao trata nenhum tom como conclusao.
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
                     </p>
                   </CardContent>
                 </Card>

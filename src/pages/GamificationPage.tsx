@@ -119,7 +119,7 @@ export default function GamificationPage() {
     <div className="space-y-6">
       <PageHeader
         title="Gamificação"
-        description="Rankings, badges e recompensas"
+        description="Rankings, medalhas e recompensas"
         showBackButton={false}
         actions={
           <div className="flex gap-2">
@@ -158,7 +158,7 @@ export default function GamificationPage() {
           <CardContent className="pt-4 text-center">
             <Medal className="text-info mx-auto h-5 w-5" />
             <p className="mt-1 text-2xl font-bold">{stats.topScore}</p>
-            <p className="text-muted-foreground text-xs">Maior Score</p>
+            <p className="text-muted-foreground text-xs">Maior pontuação</p>
           </CardContent>
         </Card>
         <Card>
@@ -423,8 +423,13 @@ export default function GamificationPage() {
           <DialogHeader>
             <DialogTitle>Conceder medalha</DialogTitle>
             <DialogDescription>
+<<<<<<< HEAD
               Escolha a medalha para {badgeTarget?.name}. Cada colaborador recebe a mesma medalha
               uma única vez.
+=======
+              Escolha a medalha para {badgeTarget?.name}. Cada funcionário recebe a mesma medalha
+              uma unica vez.
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">

@@ -316,7 +316,7 @@ export default function IntegrationMiningPage() {
                 <Skeleton className="h-32 w-full" />
               ) : isolados.length === 0 ? (
                 <p className="text-muted-foreground text-sm">
-                  Ninguém isolado no período. Todo colaborador toca pelo menos dois colegas.
+                  Ninguém isolado no período. Todo funcionário toca pelo menos dois colegas.
                 </p>
               ) : (
                 <Table>
@@ -362,7 +362,7 @@ export default function IntegrationMiningPage() {
                 <Skeleton className="h-20 w-full" />
               ) : foraExpediente.length === 0 ? (
                 <p className="text-muted-foreground text-sm">
-                  Nenhum colaborador acima de 30% de interação fora do expediente.
+                  Nenhum funcionário acima de 30% de interação fora do expediente.
                 </p>
               ) : (
                 <Table>

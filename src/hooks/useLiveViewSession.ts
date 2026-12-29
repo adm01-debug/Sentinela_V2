@@ -250,7 +250,7 @@ export function useLiveViewSession(agentId: string | undefined): UseLiveViewSess
             setError('consent_timeout');
             setStatus('ended');
             cleanup();
-            return { state: 'timeout', reason: 'Colaborador não respondeu em 45s', decidedAt };
+            return { state: 'timeout', reason: 'Funcionário não respondeu em 45s', decidedAt };
           });
         }, 45_000);
       });

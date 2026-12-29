@@ -74,7 +74,11 @@ export const ActivityTimeline = ({
   if (error) {
     return (
       <p role="alert" className="text-destructive text-sm">
+<<<<<<< HEAD
         Não foi possível carregar o histórico do colaborador.
+=======
+        Nao foi possivel carregar o historico do funcionário.
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
       </p>
     );
   }
@@ -87,7 +91,11 @@ export const ActivityTimeline = ({
         <Activity className="text-muted-foreground h-8 w-8" aria-hidden="true" />
         <p className="text-sm font-medium">Nenhuma atividade registrada</p>
         <p className="text-muted-foreground text-xs">
+<<<<<<< HEAD
           Criações e alterações deste colaborador aparecem aqui.
+=======
+          Criacoes e alteracoes deste funcionário aparecem aqui.
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
         </p>
       </div>
     );

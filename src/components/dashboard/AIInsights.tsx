@@ -59,7 +59,7 @@ export function AIInsights({
       list.push({
         id: "activation-high",
         title: `Alta ativação: ${activationRate.toFixed(0)}% online agora`,
-        detail: `${activeEmployees} de ${totalEmployees} colaboradores estão ativos — indicador saudável de engajamento em tempo real.`,
+        detail: `${activeEmployees} de ${totalEmployees} funcionários estão ativos — indicador saudável de engajamento em tempo real.`,
         tone: "positive",
       });
     } else if (activationRate < 20 && totalEmployees > 10) {

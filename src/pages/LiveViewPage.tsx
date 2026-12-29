@@ -24,7 +24,7 @@ import { MonitoringNotice } from "@/components/MonitoringNotice";
 const STATUS_LABEL: Record<string, string> = {
   idle: "Aguardando início",
   authorizing: "Autorizando…",
-  waiting_consent: "Aguardando consentimento do colaborador",
+  waiting_consent: "Aguardando consentimento do funcionário",
   waiting_agent: "Aguardando agente",
   connecting: "Negociando conexão",
   live: "AO VIVO",
@@ -97,7 +97,7 @@ export default function LiveViewPage() {
       />
 
       {/* Aviso de modo administrador: esta tela exibe dados de monitoramento
-          de colaboradores. O componente ja existia (MonitoringNotice) mas nunca
+          de funcionários. O componente ja existia (MonitoringNotice) mas nunca
           foi montado em lugar nenhum. */}
       <MonitoringNotice variant="admin" className="mb-4" />
 
@@ -185,7 +185,7 @@ export default function LiveViewPage() {
             <div className="text-muted-foreground text-xs uppercase">Motivo informado</div>
             <div className="mt-1 font-medium">
               {consent.reason ??
-                (consent.state === "pending" ? "Aguardando decisão do colaborador…" : "—")}
+                (consent.state === "pending" ? "Aguardando decisão do funcionário…" : "—")}
             </div>
           </div>
           <div>

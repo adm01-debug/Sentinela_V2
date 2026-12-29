@@ -64,7 +64,7 @@ export default function ActivityTimelinePage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader showBackButton={false} title="Timeline de Atividades" />
+      <PageHeader showBackButton={false} title="Linha do tempo de atividades" />
 
       <div className="flex flex-wrap items-center gap-3">
         <Select value={employeeId} onValueChange={setEmployeeId}>

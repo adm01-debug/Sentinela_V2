@@ -29,7 +29,7 @@ export default function ScreenshotDetailPage() {
         onRetry={() => void refetch()}
       />
     );
-  if (!screenshot) return <div>Screenshot não encontrado</div>;
+  if (!screenshot) return <div>Captura de tela não encontrada</div>;
 
   return (
     <div className="space-y-6">

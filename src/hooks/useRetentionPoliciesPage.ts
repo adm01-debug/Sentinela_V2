@@ -59,8 +59,13 @@ export const RETENTION_DATA_TYPE_META: Record<RetentionDataType, DataTypeMeta> =
     appliedBy: "upload-recording-chunk + expire-recordings",
   },
   screenshots: {
+<<<<<<< HEAD
     label: "Screenshots",
     description: "Capturas periódicas de tela enviadas pelo agente.",
+=======
+    label: "Capturas de tela",
+    description: "Capturas periodicas de tela enviadas pelo agente.",
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
     fallbackDays: null,
     appliedBy: null,
   },

@@ -40,7 +40,7 @@ interface UseCompanyAppUsageOptions {
 /**
  * Agrega o uso de aplicações da empresa nos últimos `days` dias
  * a partir de `productivity_logs.apps_used`. Aceita filtros opcionais
- * por colaborador (nome exato) ou por dispositivo.
+ * por funcionário (nome exato) ou por dispositivo.
  */
 export function useCompanyAppUsage(days: number = 7, options: UseCompanyAppUsageOptions = {}) {
   const { user } = useAuth();

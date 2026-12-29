@@ -262,7 +262,7 @@ export default function MobileMonitoringPage() {
             <Input
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="Buscar por colaborador, modelo ou identificador"
+              placeholder="Buscar por funcionário, modelo ou identificador"
               className="sm:flex-1"
             />
             <Select value={statusFilter} onValueChange={setStatusFilter}>
@@ -303,7 +303,7 @@ export default function MobileMonitoringPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Colaborador</TableHead>
+                  <TableHead>Funcionário</TableHead>
                   <TableHead>Aparelho</TableHead>
                   <TableHead className="hidden md:table-cell">Versão do app</TableHead>
                   <TableHead>Localização</TableHead>
@@ -541,13 +541,13 @@ export default function MobileMonitoringPage() {
           <DialogHeader>
             <DialogTitle>Editar cadastro do aparelho</DialogTitle>
             <DialogDescription>
-              Corrigir o colaborador ou o modelo nao altera o historico ja registrado por este
+              Corrigir o funcionário ou o modelo nao altera o historico ja registrado por este
               aparelho.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-1.5">
-              <Label htmlFor="device-employee">Colaborador</Label>
+              <Label htmlFor="device-employee">Funcionário</Label>
               <Input
                 id="device-employee"
                 value={editName}

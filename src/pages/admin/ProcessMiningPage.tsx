@@ -41,8 +41,8 @@ import {
 
 const ETAPA_LABEL: Record<string, string> = {
   detectado: "Detectado",
-  notificado: "Empregado notificado",
-  reconhecido: "Ciência do empregado",
+  notificado: "Funcionário notificado",
+  reconhecido: "Ciência do funcionário",
   resolvido: "Resolvido",
 };
 

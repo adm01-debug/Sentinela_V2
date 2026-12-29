@@ -251,7 +251,7 @@ export default function ViolationRulesPage() {
                       </TableCell>
                       <TableCell className="whitespace-nowrap">
                         <div className="flex flex-wrap gap-1">
-                          {rule.notify_employee && <Badge variant="outline">Colaborador</Badge>}
+                          {rule.notify_employee && <Badge variant="outline">Funcionário</Badge>}
                           {rule.notify_admin && <Badge variant="outline">Admin</Badge>}
                           {!rule.notify_employee && !rule.notify_admin && (
                             <span className="text-muted-foreground text-xs">Sem aviso</span>
@@ -387,9 +387,13 @@ export default function ViolationRulesPage() {
 
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
-                <Label htmlFor="rule-notify-employee">Avisar o colaborador</Label>
+                <Label htmlFor="rule-notify-employee">Avisar o funcionário</Label>
                 <p className="text-muted-foreground text-xs">
+<<<<<<< HEAD
                   O colaborador recebe uma notificação quando a regra e violada.
+=======
+                  O funcionário recebe uma notificacao quando a regra e violada.
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
                 </p>
               </div>
               <Switch

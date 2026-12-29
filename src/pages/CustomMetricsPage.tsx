@@ -24,11 +24,19 @@ import { useMetrics } from "@/hooks/useMetrics";
 
 // Somente tabelas com policy de SELECT para `authenticated` nas migrations.
 const TABLES = [
+<<<<<<< HEAD
   { table: "security_violations", label: "Violações de segurança", column: "severity" },
   { table: "employees", label: "Colaboradores", column: "name" },
   { table: "devices", label: "Dispositivos", column: "device_name" },
   { table: "file_transfers", label: "Transferências de arquivo", column: "file_size" },
   { table: "employee_status", label: "Status dos colaboradores", column: "status" },
+=======
+  { table: "security_violations", label: "Violacoes de seguranca", column: "severity" },
+  { table: "employees", label: "Funcionários", column: "name" },
+  { table: "devices", label: "Dispositivos", column: "device_name" },
+  { table: "file_transfers", label: "Transferencias de arquivo", column: "file_size" },
+  { table: "employee_status", label: "Status dos funcionários", column: "status" },
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
   { table: "geofences", label: "Geofences", column: "name" },
   { table: "timesheets", label: "Timesheets", column: "status" },
   { table: "tasks", label: "Tarefas", column: "status" },

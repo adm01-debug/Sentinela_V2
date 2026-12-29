@@ -256,7 +256,7 @@ export default function DisputeMetricsPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <CheckCircle2 className="text-success h-4 w-4" />
-                  Timeline (aberto vs julgado)
+                  Linha do tempo (aberto vs julgado)
                 </CardTitle>
               </CardHeader>
               <CardContent className="h-64">

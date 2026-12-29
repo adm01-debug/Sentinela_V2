@@ -33,8 +33,13 @@ const sections: HelpSection[] = [
     description: "Cadastro de quem e monitorado e como o trabalho e organizado.",
     links: [
       {
+<<<<<<< HEAD
         label: "Funcionários",
         description: "Lista com produtividade, departamento e equipe de cada colaborador.",
+=======
+        label: "Funcionarios",
+        description: "Lista com produtividade, departamento e equipe de cada funcionário.",
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
         to: ROUTES.EMPLOYEES,
       },
       {
@@ -55,8 +60,13 @@ const sections: HelpSection[] = [
     description: "O que e coletado, com que finalidade e por quanto tempo.",
     links: [
       {
+<<<<<<< HEAD
         label: "Política de monitoramento",
         description: "Declaração de transparência exigida no aceite do colaborador.",
+=======
+        label: "Politica de monitoramento",
+        description: "Declaracao de transparencia exigida no aceite do funcionário.",
+>>>>>>> f3ed77c4e6 (fix(i18n): um so nome para cada coisa em telas, textos e testes (E144))
         to: "/monitoring-policies",
       },
       {

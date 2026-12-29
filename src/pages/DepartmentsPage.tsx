@@ -163,7 +163,7 @@ export default function DepartmentsPage() {
             <AlertDialogHeader>
               <AlertDialogTitle>Excluir {deletingDepartment?.name}?</AlertDialogTitle>
               <AlertDialogDescription>
-                Esta ação não pode ser desfeita. O departamento será removido dos colaboradores
+                Esta ação não pode ser desfeita. O departamento será removido dos funcionários
                 vinculados a ele.
               </AlertDialogDescription>
             </AlertDialogHeader>

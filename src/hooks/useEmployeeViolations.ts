@@ -2,11 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 /**
- * Infracoes de seguranca registradas para um colaborador.
+ * Infracoes de seguranca registradas para um funcionário.
  *
- * `security_violations` nao guarda o id do colaborador: o vinculo e feito pelo
+ * `security_violations` nao guarda o id do funcionário: o vinculo e feito pelo
  * nome (`employee_name`). O hook devolve a lista para a aba de infracoes do
- * detalhe do colaborador; o detalhe de cada uma continua no
+ * detalhe do funcionário; o detalhe de cada uma continua no
  * `ViolationDetailDialog` (mesma tela usada na jornada do dia).
  */
 export interface EmployeeViolation {

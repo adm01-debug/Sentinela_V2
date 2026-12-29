@@ -108,7 +108,7 @@ export const EmployeeHeader = ({ employee }: Props) => {
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir {displayName}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação não pode ser desfeita. O cadastro do colaborador será removido, junto com os
+              Esta ação não pode ser desfeita. O cadastro do funcionário será removido, junto com os
               vínculos de equipe e as métricas ligadas a ele.
             </AlertDialogDescription>
           </AlertDialogHeader>

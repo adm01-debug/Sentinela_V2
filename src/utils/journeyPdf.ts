@@ -92,7 +92,7 @@ export const generateJourneyPdf = ({
       startY: yPos,
       head: [["Métrica", "Valor"]],
       body: [
-        ["Score de produtividade", `${summary.productivityScore}%`],
+        ["Pontuação de produtividade", `${summary.productivityScore}%`],
         ["Tempo produtivo", `${Math.round(summary.productiveSeconds / 60)} min`],
         ["Tempo neutro", `${Math.round(summary.neutralSeconds / 60)} min`],
         ["Tempo improdutivo", `${Math.round(summary.unproductiveSeconds / 60)} min`],

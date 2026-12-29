@@ -217,7 +217,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E141 — Colocar os cartões de número em duas colunas no celular em 20 telas (M/M)
 - [x] E142 — Dar área de toque de 44 px a botões, campos, abas e menu no celular (M/M)
 - [ ] E143 — Pôr acentos nas telas de configuração, limites, modelos e integrações (A/M)
-- [ ] E144 — Usar um só nome para cada coisa: Funcionário, Violação, Papel, Pontuação (M/M)
+- [x] E144 — Usar um só nome para cada coisa: Funcionário, Violação, Papel, Pontuação (M/M)
 - [ ] E145 — Usar vírgula nos decimais e dia/mês/ano nas datas, sem errar o prazo do caso forense (A/M)
 
 **Onda 10 — Blindagem**
@@ -2261,7 +2261,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Pessoa: `rg -ni 'colaborador' src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' -g '!**/test/**' -g '!**/integrations/**' | grep -viE ':[0-9]+: *([*]|//|/[*])|colaborador(es)?Espelho|buscaColaborador|(filtros|fonteKeys|p)[.:].*colaborador|colaboradores?([.:_]| =)|"colaboradores"|nao conseguiria' | wc -l` → 0 (hoje 105). Outros termos: `rg -nP '[>"](Timeline|Infrações|Screenshots|Score)[<"]|Infraç|infraç|Score (médio|coletivo|subiu|caiu|atual|de [Pp]rodutividade)|Maior Score|(?<![a-z])Score:|Rankings, badges|Timeline de (Atividades|Risk)|[Ee]mpregado|: "Score de risco' src/pages src/components src/hooks src/utils -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | grep -vE ':[0-9]+: *([*]|//|/[*])' | wc -l` → 0 (hoje 34). Alertas de cerca: `rg -n '>Ação<|>Ações<|^ *Exportar$' src/pages/GeofenceViolationsPage.tsx | wc -l` → 0 (hoje 3). Em /employees, na ficha do funcionário, em /violations e no PDF de violações, só aparecem os termos do padrão; os testes que procuram os textos antigos são ajustados na mesma PR.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E125, E138
-- Status: [ ]
+- Status: [x]
 
 ### E145 — Usar vírgula nos decimais e dia/mês/ano nas datas, sem errar o prazo do caso forense
 

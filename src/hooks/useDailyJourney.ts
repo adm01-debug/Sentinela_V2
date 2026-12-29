@@ -42,7 +42,7 @@ export interface DailyJourneyClick {
 /**
  * Combina presença (time_entries), violações (security_violations),
  * resumo diário de produtividade (productivity_logs) e os cliques
- * individuais (click_logs) para um colaborador em um dia específico.
+ * individuais (click_logs) para um funcionário em um dia específico.
  */
 export function useDailyJourney(employeeId: string, date: string) {
   return useQuery({
@@ -186,7 +186,7 @@ export function useDailyJourney(employeeId: string, date: string) {
         });
       }
 
-      // Resumo diário agregando todos os dispositivos daquele colaborador.
+      // Resumo diário agregando todos os dispositivos daquele funcionário.
       let productiveSeconds = 0;
       let neutralSeconds = 0;
       let unproductiveSeconds = 0;
