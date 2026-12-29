@@ -279,7 +279,7 @@ export default function EdrConsolesPage() {
                             <Badge variant="outline">nunca sincronizado</Badge>
                           )}
                           {c.pausado_ate && new Date(c.pausado_ate) > new Date() && (
-                            <div className="mt-1 flex items-center gap-1 text-xs text-warning">
+                            <div className="text-warning mt-1 flex items-center gap-1 text-xs">
                               <AlertTriangle className="h-3 w-3" /> pausado ate{" "}
                               {format(new Date(c.pausado_ate), "HH:mm")}
                             </div>
