@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import UsersPage from "../UsersPage";
+import { FeatureFlagsProvider } from "@/lib/feature-flags/provider";
 import * as useUsersHook from "@/hooks/useUsers";
 
 // Mocks
@@ -36,9 +37,11 @@ describe("UsersPage", () => {
   const renderUsers = () => {
     return render(
       <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
-          <UsersPage />
-        </BrowserRouter>
+        <FeatureFlagsProvider>
+          <BrowserRouter>
+            <UsersPage />
+          </BrowserRouter>
+        </FeatureFlagsProvider>
       </QueryClientProvider>
     );
   };
