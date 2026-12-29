@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "93bbb4c7539a1b22fe65a10a29b0eca968901f0f",
+  "sha": "42606f7938103adfc98124c5dd50c4a59f9e58ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 05:12 UTC",
+  "generated_at": "2026-12-29 05:19 UTC",
   "files_total": 2498,
   "code_files": 1843,
-  "code_lines": 279878
+  "code_lines": 279975
  },
  "version": "1.3.2",
- "facts_hash": "b384ab1ebd9d504c",
+ "facts_hash": "13bd35bb7b59b017",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39635,7 +39635,7 @@
   {
    "module": "src/components",
    "files": 262,
-   "lines": 37657,
+   "lines": 37709,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40399,7 +40399,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 43175,
+   "lines": 43220,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -47108,6 +47108,11 @@
     "file": "src/components/EmptyStates.tsx",
     "name": "EmptyStateType",
     "values": "no-data | no-results | no-users | no-files | no-activity | no-violations | no-reports | no-settings | error | offline | no-permission | coming-soon | no-database | no-filters | no-schedule | custom"
+   },
+   {
+    "file": "src/components/dashboard/heatmaps.tsx",
+    "name": "HeatmapColorScale",
+    "values": "info | success | warning"
    },
    {
     "file": "src/components/dashboard/chart/ChartTypeSwitcher.tsx",
@@ -70168,10 +70173,6 @@
    {
     "file": "src/components/charts/BaseHeatmap.tsx",
     "line": "fillOpacity={0.1 + ratio * 0.9}"
-   },
-   {
-    "file": "src/components/dashboard/heatmaps.tsx",
-    "line": "transition={{ delay: weekIndex * 0.01 }}"
    },
    {
     "file": "src/components/map/OsmMap.tsx",
@@ -105172,8 +105173,9 @@
   },
   "src/components/dashboard/heatmaps.tsx": {
    "path": "src/components/dashboard/heatmaps.tsx",
-   "lines": 316,
+   "lines": 368,
    "exports": [
+    "type HeatmapColorScale",
     "interface ActivityHeatmapData",
     "interface ActivityHeatmapProps",
     "const ActivityHeatmap",
@@ -105181,8 +105183,11 @@
     "interface CalendarHeatmapProps",
     "const CalendarHeatmap"
    ],
-   "percents": [
-    "transition={{ delay: weekIndex * 0.01 }}"
+   "enums": [
+    {
+     "name": "HeatmapColorScale",
+     "values": "info | success | warning"
+    }
    ]
   },
   "src/components/dashboard/chart/ChartControls.tsx": {
@@ -118786,7 +118791,7 @@
   },
   "src/pages/ActivityTimelinePage.tsx": {
    "path": "src/pages/ActivityTimelinePage.tsx",
-   "lines": 142,
+   "lines": 144,
    "exports": [
     "function ActivityTimelinePage"
    ]
@@ -121797,7 +121802,7 @@
   },
   "src/pages/admin/TelemetryComponents.tsx": {
    "path": "src/pages/admin/TelemetryComponents.tsx",
-   "lines": 93,
+   "lines": 136,
    "exports": [
     "function TelemetryStatsCards",
     "function TopOffendersCard",
@@ -141003,10 +141008,38 @@
   }
  },
  "git": {
-  "sha": "93bbb4c7539a1b22fe65a10a29b0eca968901f0f",
+  "sha": "42606f7938103adfc98124c5dd50c4a59f9e58ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "42606f793",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(mobile): topo, botoes e filtros de 8 telas cabem no celular (E020) (#996)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/pages/ActivityTimelinePage.tsx",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/ProjectsPage.tsx",
+     "src/pages/TimesheetsPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/WebhooksPage.tsx",
+     "src/pages/admin/ComplianceFrameworksPage.tsx",
+     "src/pages/admin/DisputeEscalationAuditPage.tsx",
+     "src/pages/admin/TelemetryComponents.tsx"
+    ]
+   },
+   {
+    "sha": "2c4466e0d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): mapas de calor com cores do tema e menos de 500 botoes vazios (E013) (#995)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/dashboard/heatmaps.tsx"
+    ]
+   },
    {
     "sha": "93bbb4c75",
     "date": "2026-12-29",
@@ -141669,41 +141702,6 @@
      "src/components/layout/Breadcrumbs.tsx",
      "src/test/breadcrumbs.test.tsx"
     ]
-   },
-   {
-    "sha": "a47af665f",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(e121): avisar quem nao tem acesso a tela antes de mandar ao dashboard (#952)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/guards/index.tsx",
-     "src/test/permission-guard.test.tsx",
-     "src/test/supervisor-guard.test.tsx"
-    ]
-   },
-   {
-    "sha": "8cb898d4c",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(e119): mostrar erro de carga em vez de vazio ou tudo bem em 8 telas (#951)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/hooks/useFinops.ts",
-     "src/hooks/useRateLimitDashboardPage.ts",
-     "src/hooks/useScreenCapturePrivacy.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/FontesSincronizacaoPage.tsx",
-     "src/pages/admin/DisasterRecoveryPage.tsx",
-     "src/pages/admin/EdgeFunctionDashboard.tsx",
-     "src/pages/admin/FinopsPage.tsx",
-     "src/pages/admin/IntegrationsHealthPage.tsx",
-     "src/pages/admin/RateLimitDashboardPage.tsx",
-     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
-     "src/pages/admin/TelemetryTable.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141713,18 +141711,22 @@
    ],
    [
     "src/pages/ViolationsPage.tsx",
-    6
+    7
    ],
    [
-    "scripts/ci/prettier-baseline.json",
-    6
+    "src/pages/admin/ComplianceFrameworksPage.tsx",
+    5
    ],
    [
     "src/pages/GamificationPage.tsx",
     5
    ],
    [
-    "src/pages/admin/ComplianceFrameworksPage.tsx",
+    "scripts/ci/prettier-baseline.json",
+    5
+   ],
+   [
+    "src/pages/admin/DisputeEscalationAuditPage.tsx",
     4
    ],
    [
@@ -141742,6 +141744,10 @@
    [
     "src/pages/admin/SentimentPage.tsx",
     4
+   ],
+   [
+    "src/pages/TimesheetsPage.tsx",
+    3
    ],
    [
     "src/pages/UserDetailPage.tsx",
@@ -141777,14 +141783,6 @@
    ],
    [
     "src/pages/admin/MonitoringPoliciesPage.tsx",
-    3
-   ],
-   [
-    "src/pages/admin/ThreatIntelPage.tsx",
-    3
-   ],
-   [
-    "src/pages/admin/ViolationRulesPage.tsx",
     3
    ]
   ]

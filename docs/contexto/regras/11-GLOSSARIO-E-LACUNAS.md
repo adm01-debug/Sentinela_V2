@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `93bbb4c753` · branch `main` · 2026-12-29 05:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `42606f7938` · branch `main` · 2026-12-29 05:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -266,6 +266,7 @@
 | `PermissionKind` (TS) | screen \| accessibility |  | `desktop-agent/src/services/permissions.ts` |
 | `PermissionStatus` (TS) | granted \| denied \| not-applicable \| unknown |  | `desktop-agent/src/services/permissions.ts` |
 | `EmptyStateType` (TS) | no-data \| no-results \| no-users \| no-files \| no-activity \| no-violations \| no-reports \| no-settings \| error \| offline \| no-permission \| coming-soon \| no-database \| no-filters \| no-schedule \| custom |  | `src/components/EmptyStates.tsx` |
+| `HeatmapColorScale` (TS) | info \| success \| warning |  | `src/components/dashboard/heatmaps.tsx` |
 | `ChartType` (TS) | line \| bar \| area \| pie |  | `src/components/dashboard/chart/ChartTypeSwitcher.tsx` |
 | `AlertSeverity` (TS) | critical \| high \| medium \| low |  | `src/components/security/SecurityAlertsTab.tsx` |
 | `LoginEventType` (TS) | login_success \| login_failed \| new_device \| logout |  | `src/components/security/SessionHistoryTab.tsx` |
@@ -306,8 +307,7 @@
 | `TransferVerdict` (TS) | allowed \| blocked \| flagged |  | `src/hooks/useFileTransfers.ts` |
 | `TransferSensitivity` (TS) | unclassified \| public \| internal \| confidential \| restricted |  | `src/hooks/useFileTransfers.ts` |
 | `TRANSFER_CHANNELS` (TS) | "usb", "browser_upload", "browser_download", "cloud_sync", "email_attach", "network_share", "print", |  | `src/hooks/useFileTransfers.ts` |
-| `PapelEmpresa` (TS) | cliente \| fornecedor \| transportadora |  | `src/hooks/useFontesEspelho.ts` |
-| … +207 linhas — lista completa em `context.json` | | | |
+| … +208 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

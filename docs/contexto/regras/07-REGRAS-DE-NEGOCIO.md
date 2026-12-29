@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `93bbb4c753` · branch `main` · 2026-12-29 05:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `42606f7938` · branch `main` · 2026-12-29 05:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1089,6 +1089,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | PermissionKind | screen \| accessibility | `desktop-agent/src/services/permissions.ts` |
 | PermissionStatus | granted \| denied \| not-applicable \| unknown | `desktop-agent/src/services/permissions.ts` |
 | EmptyStateType | no-data \| no-results \| no-users \| no-files \| no-activity \| no-violations \| no-reports \| no-settings \| error \| offline \| no-permission \| coming-soon \| no-database \| no-filters \| no-schedule \| custom | `src/components/EmptyStates.tsx` |
+| HeatmapColorScale | info \| success \| warning | `src/components/dashboard/heatmaps.tsx` |
 | ChartType | line \| bar \| area \| pie | `src/components/dashboard/chart/ChartTypeSwitcher.tsx` |
 | AlertSeverity | critical \| high \| medium \| low | `src/components/security/SecurityAlertsTab.tsx` |
 | LoginEventType | login_success \| login_failed \| new_device \| logout | `src/components/security/SessionHistoryTab.tsx` |
@@ -2403,7 +2404,6 @@ _nenhum item encontrado_
 | `/** null = dia sem envio; nao vira 100%. */` | `src/components/admin/SlackUptimeHistoryCard.tsx` |
 | `/** null quando nao ha envio no periodo: uptime sem dado nao e 100%. */` | `src/components/admin/SlackUptimeHistoryCard.tsx` |
 | `fillOpacity={0.1 + ratio * 0.9}` | `src/components/charts/BaseHeatmap.tsx` |
-| `transition={{ delay: weekIndex * 0.01 }}` | `src/components/dashboard/heatmaps.tsx` |
 | `const fitsHeight = bottomRight.y - topLeft.y <= VIEW_HEIGHT * 0.8;` | `src/components/map/OsmMap.tsx` |
 | `const fitsWidth = bottomRight.x - topLeft.x <= VIEW_WIDTH * 0.8;` | `src/components/map/OsmMap.tsx` |
 | `return Math.round(((productive + neutral * 0.5) / total) * 100);` | `src/components/productivity/ProductivityScoreCard.tsx` |
