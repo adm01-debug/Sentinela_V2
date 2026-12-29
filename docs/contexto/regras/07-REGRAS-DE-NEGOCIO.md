@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `17f8cd38fe` · branch `main` · 2026-12-29 13:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b5756ec18a` · branch `main` · 2026-12-29 13:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1990,7 +1990,7 @@ _nenhum item encontrado_
   ```
 - **FeedbackDialog({ onSubmit, trigger, title = 'Enviar feedback', }: FeedbackDialogProps)** — `src/components/ui/Feedback.tsx`
   ```
-  const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant="outline" size="sm"> <MessageSquare className="h-4 w-4 mr-2" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </D …
+  const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant="outline" size="sm"> <MessageSquare className="h-4 w-4" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </Dialog …
   ```
 - **validateAppConfigForm(form: AppConfigForm)** — `src/hooks/useAppConfigPage.ts`
   ```
