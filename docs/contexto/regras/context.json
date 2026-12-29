@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7802c8a8d42cd168fe370247b51bf213252f6eda",
+  "sha": "60d6e22bda4738bc5f6aac40163b5e1728f8523e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 04:32 UTC",
+  "generated_at": "2026-12-29 04:54 UTC",
   "files_total": 2498,
   "code_files": 1843,
   "code_lines": 279846
@@ -141003,10 +141003,20 @@
   }
  },
  "git": {
-  "sha": "7802c8a8d42cd168fe370247b51bf213252f6eda",
+  "sha": "60d6e22bda4738bc5f6aac40163b5e1728f8523e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "60d6e22bd",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(estilo): removidas do CSS as classes, animacoes e variaveis sem uso (E150) + reconciliacao do plano (#992)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/index.css"
+    ]
+   },
    {
     "sha": "7802c8a8d",
     "date": "2026-12-29",
@@ -141692,27 +141702,6 @@
      "src/pages/admin/IntegrationMiningPage.tsx",
      "src/pages/admin/SentimentPage.tsx"
     ]
-   },
-   {
-    "sha": "e2f726183",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(e117): confirmar exclusao com o nome do item (#949)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/EmployeeHeader.tsx",
-     "src/components/ViolationCommentsPanel.tsx",
-     "src/components/admin/SlackDlqCard.tsx",
-     "src/components/admin/SlackIntegrationsCard.tsx",
-     "src/components/gamification/EmployeeGamificationPanel.tsx",
-     "src/pages/DepartmentsPage.tsx",
-     "src/pages/ProjectsPage.tsx",
-     "src/pages/RolesPage.tsx",
-     "src/pages/TeamsPage.tsx",
-     "src/pages/WorkSchedulesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141722,7 +141711,7 @@
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    7
+    6
    ],
    [
     "src/pages/ViolationsPage.tsx",
@@ -141741,10 +141730,6 @@
     4
    ],
    [
-    "src/pages/RolesPage.tsx",
-    4
-   ],
-   [
     "src/pages/admin/AcknowledgmentReportPage.tsx",
     4
    ],
@@ -141757,15 +141742,7 @@
     4
    ],
    [
-    "scripts/ci/eslint-baseline.json",
-    4
-   ],
-   [
     "src/components/ui/select.tsx",
-    3
-   ],
-   [
-    "src/components/EmployeeHeader.tsx",
     3
    ],
    [
@@ -141777,15 +141754,11 @@
     3
    ],
    [
-    "src/pages/DepartmentsPage.tsx",
-    3
-   ],
-   [
     "src/pages/EmployeeDetailPage.tsx",
     3
    ],
    [
-    "src/pages/WorkSchedulesPage.tsx",
+    "src/pages/RolesPage.tsx",
     3
    ],
    [
@@ -141794,6 +141767,22 @@
    ],
    [
     "src/pages/admin/DisputeMetricsPage.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/MonitoringPoliciesPage.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/ThreatIntelPage.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/ViolationRulesPage.tsx",
+    3
+   ],
+   [
+    "src/test/breadcrumbs.test.tsx",
     3
    ]
   ]
