@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-29 06:39 UTC · HEAD `6a59f631e2` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-29 06:50 UTC · HEAD `6a59f631e2` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -9,8 +9,8 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
 | Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 0 min atrás |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | ok · 4 min atrás |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | desatualizado · 496h atrás · ⚠️ desatualizado há 496h25; gerado no commit `2205b0d`, HEAD é `6a59f63` |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | parcial · 2 min atrás · ⚠️ 34 erro(s) de coleta no manifest (erros); seções reaproveitadas da coleta anterior; 34 seção(ões) com erro em errors.md |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | desatualizado · 496h atrás · ⚠️ desatualizado há 496h35; gerado no commit `2205b0d`, HEAD é `6a59f63` |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
@@ -34,69 +34,6 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/cron-runs.md`
 - `docs/contexto/supabase/cron.md`
 - `docs/contexto/supabase/edge-functions.md`
-- `docs/contexto/supabase/edge-functions/acknowledge-violation/README.md`
-- `docs/contexto/supabase/edge-functions/admin-invite-user/README.md`
-- `docs/contexto/supabase/edge-functions/admin-remove-user/README.md`
-- `docs/contexto/supabase/edge-functions/agent-collector/README.md`
-- `docs/contexto/supabase/edge-functions/analyze-activity/README.md`
-- `docs/contexto/supabase/edge-functions/award-gamification-points/README.md`
-- `docs/contexto/supabase/edge-functions/behavior-pattern/README.md`
-- `docs/contexto/supabase/edge-functions/behavioral-baseline-builder/README.md`
-- `docs/contexto/supabase/edge-functions/check-geofence/README.md`
-- `docs/contexto/supabase/edge-functions/coaching-nudge/README.md`
-- `docs/contexto/supabase/edge-functions/data-retention-enforcer/README.md`
-- `docs/contexto/supabase/edge-functions/delete-user-data/README.md`
-- `docs/contexto/supabase/edge-functions/dlp-incident-report/README.md`
-- `docs/contexto/supabase/edge-functions/dlp-policy-sync/README.md`
-- `docs/contexto/supabase/edge-functions/edr-sync/README.md`
-- `docs/contexto/supabase/edge-functions/escalate-dispute-sla/README.md`
-- `docs/contexto/supabase/edge-functions/expire-recordings/README.md`
-- `docs/contexto/supabase/edge-functions/export-data/README.md`
-- `docs/contexto/supabase/edge-functions/generate-insights/README.md`
-- `docs/contexto/supabase/edge-functions/generate-report/README.md`
-- `docs/contexto/supabase/edge-functions/get-mapbox-token/README.md`
-- `docs/contexto/supabase/edge-functions/health-check/README.md`
-- `docs/contexto/supabase/edge-functions/ingest-collaboration-event/README.md`
-- `docs/contexto/supabase/edge-functions/ingest-file-transfer/README.md`
-- `docs/contexto/supabase/edge-functions/live-view-agent/README.md`
-- `docs/contexto/supabase/edge-functions/live-view-authorize/README.md`
-- `docs/contexto/supabase/edge-functions/mcp-query/README.md`
-- `docs/contexto/supabase/edge-functions/mobile-collector/README.md`
-- `docs/contexto/supabase/edge-functions/natural-language-query/README.md`
-- `docs/contexto/supabase/edge-functions/notify-dispute-decision/README.md`
-- `docs/contexto/supabase/edge-functions/notify-new-device/README.md`
-- `docs/contexto/supabase/edge-functions/ocr-screenshot/README.md`
-- `docs/contexto/supabase/edge-functions/pending-employee-violations/README.md`
-- `docs/contexto/supabase/edge-functions/predict-anomaly/README.md`
-- `docs/contexto/supabase/edge-functions/process-violation-alert/README.md`
-- `docs/contexto/supabase/edge-functions/rate-limit-logs/README.md`
-- `docs/contexto/supabase/edge-functions/risk-score-calculator/README.md`
-- `docs/contexto/supabase/edge-functions/scim-v2/README.md`
-- `docs/contexto/supabase/edge-functions/send-email-notification/README.md`
-- `docs/contexto/supabase/edge-functions/send-password-reset/README.md`
-- `docs/contexto/supabase/edge-functions/send-push-notification/README.md`
-- `docs/contexto/supabase/edge-functions/send-scheduled-report/README.md`
-- `docs/contexto/supabase/edge-functions/send-slack-notification/README.md`
-- `docs/contexto/supabase/edge-functions/send-webhook/README.md`
-- `docs/contexto/supabase/edge-functions/send-whatsapp/README.md`
-- `docs/contexto/supabase/edge-functions/siem-forwarder/README.md`
-- `docs/contexto/supabase/edge-functions/slack-dlq-bulk-replay/README.md`
-- `docs/contexto/supabase/edge-functions/slack-dlq-replay/README.md`
-- `docs/contexto/supabase/edge-functions/slack-fallback-test/README.md`
-- `docs/contexto/supabase/edge-functions/slack-mttr-monitor/README.md`
-- `docs/contexto/supabase/edge-functions/slack-notify/README.md`
-- `docs/contexto/supabase/edge-functions/slack-weekly-digest/README.md`
-- `docs/contexto/supabase/edge-functions/smart-recommendations/README.md`
-- `docs/contexto/supabase/edge-functions/sso-provision/README.md`
-- `docs/contexto/supabase/edge-functions/stix-taxii/README.md`
-- `docs/contexto/supabase/edge-functions/summarize-activity/README.md`
-- `docs/contexto/supabase/edge-functions/sync-fonte-externa/README.md`
-- `docs/contexto/supabase/edge-functions/sync-whatsapp-templates/README.md`
-- `docs/contexto/supabase/edge-functions/trend-forecasting/README.md`
-- `docs/contexto/supabase/edge-functions/upload-recording-chunk/README.md`
-- `docs/contexto/supabase/edge-functions/validate-agent-key/README.md`
-- `docs/contexto/supabase/edge-functions/verify-report/README.md`
-- `docs/contexto/supabase/edge-functions/webrtc-ice-config/README.md`
 - `docs/contexto/supabase/errors.md`
 - `docs/contexto/supabase/extensions.md`
 - `docs/contexto/supabase/foreign-servers.md`
@@ -108,7 +45,70 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/migrations.md`
 - `docs/contexto/supabase/policies.md`
 - `docs/contexto/supabase/project-config.md`
-- … +184
+- `docs/contexto/supabase/queues.md`
+- `docs/contexto/supabase/realtime.md`
+- `docs/contexto/supabase/relationships.md`
+- `docs/contexto/supabase/roles.md`
+- `docs/contexto/supabase/schemas.md`
+- `docs/contexto/supabase/sequences.md`
+- `docs/contexto/supabase/snapshot.json`
+- `docs/contexto/supabase/stats.json`
+- `docs/contexto/supabase/stats.md`
+- `docs/contexto/supabase/storage.md`
+- `docs/contexto/supabase/tables.md`
+- `docs/contexto/supabase/tables/_supabase_internal_triggers.md`
+- `docs/contexto/supabase/tables/public/achievements.md`
+- `docs/contexto/supabase/tables/public/activity_logs.md`
+- `docs/contexto/supabase/tables/public/agent_keys.md`
+- `docs/contexto/supabase/tables/public/ai_analysis_reports.md`
+- `docs/contexto/supabase/tables/public/alert_notification_settings.md`
+- `docs/contexto/supabase/tables/public/app_categories.md`
+- `docs/contexto/supabase/tables/public/app_config.md`
+- `docs/contexto/supabase/tables/public/application_rules.md`
+- `docs/contexto/supabase/tables/public/arquivo_gamification_leaderboard.md`
+- `docs/contexto/supabase/tables/public/arquivo_productivity_metrics.md`
+- `docs/contexto/supabase/tables/public/attendance_records.md`
+- `docs/contexto/supabase/tables/public/attrition_risk_snapshots.md`
+- `docs/contexto/supabase/tables/public/audit_logs.md`
+- `docs/contexto/supabase/tables/public/backup_probes.md`
+- `docs/contexto/supabase/tables/public/badges.md`
+- `docs/contexto/supabase/tables/public/behavioral_baselines.md`
+- `docs/contexto/supabase/tables/public/benchmark_settings.md`
+- `docs/contexto/supabase/tables/public/blocked_ips.md`
+- `docs/contexto/supabase/tables/public/click_logs.md`
+- `docs/contexto/supabase/tables/public/coaching_nudges.md`
+- `docs/contexto/supabase/tables/public/colaboradores_espelho.md`
+- `docs/contexto/supabase/tables/public/collaboration_connectors.md`
+- `docs/contexto/supabase/tables/public/collaboration_events.md`
+- `docs/contexto/supabase/tables/public/collaboration_settings.md`
+- `docs/contexto/supabase/tables/public/companies.md`
+- `docs/contexto/supabase/tables/public/company_rate_limit_overrides.md`
+- `docs/contexto/supabase/tables/public/company_region_history.md`
+- `docs/contexto/supabase/tables/public/company_regions.md`
+- `docs/contexto/supabase/tables/public/compliance_controls.md`
+- `docs/contexto/supabase/tables/public/compliance_evidence.md`
+- `docs/contexto/supabase/tables/public/compliance_frameworks.md`
+- `docs/contexto/supabase/tables/public/contatos_empresa_espelho.md`
+- `docs/contexto/supabase/tables/public/cost_rates.md`
+- `docs/contexto/supabase/tables/public/cron_secrets.md`
+- `docs/contexto/supabase/tables/public/dashboard_layouts.md`
+- `docs/contexto/supabase/tables/public/data_regions.md`
+- `docs/contexto/supabase/tables/public/data_retention_policies.md`
+- `docs/contexto/supabase/tables/public/departments.md`
+- `docs/contexto/supabase/tables/public/devices.md`
+- `docs/contexto/supabase/tables/public/dlp_classifiers.md`
+- `docs/contexto/supabase/tables/public/dlp_fingerprints.md`
+- `docs/contexto/supabase/tables/public/dlp_incidents.md`
+- `docs/contexto/supabase/tables/public/dlp_policies.md`
+- `docs/contexto/supabase/tables/public/dlp_redaction_log.md`
+- `docs/contexto/supabase/tables/public/dr_drills.md`
+- `docs/contexto/supabase/tables/public/dr_objectives.md`
+- `docs/contexto/supabase/tables/public/dsar_requests.md`
+- `docs/contexto/supabase/tables/public/edge_function_logs.md`
+- `docs/contexto/supabase/tables/public/edr_acoes.md`
+- `docs/contexto/supabase/tables/public/edr_consoles.md`
+- `docs/contexto/supabase/tables/public/edr_deteccoes.md`
+- … +121
 
 </details>
 
