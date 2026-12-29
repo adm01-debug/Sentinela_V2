@@ -124,7 +124,7 @@ function HoursTrackingPage() {
       if (!byProject[e.project_id])
         byProject[e.project_id] = {
           name: e.projects?.name || "Sem projeto",
-          color: e.projects?.color || "#94a3b8",
+          color: e.projects?.color || colors.muted,
           minutes: 0,
         };
       byProject[e.project_id].minutes += e.duration_minutes || 0;
@@ -132,7 +132,7 @@ function HoursTrackingPage() {
     return Object.entries(byProject)
       .map(([id, data]) => ({ id, ...data, hours: Math.round((data.minutes / 60) * 10) / 10 }))
       .sort((a, b) => b.hours - a.hours);
-  }, [timeEntries]);
+  }, [timeEntries, colors.muted]);
 
   const totalHours = Math.round(
     timeEntries.reduce(
@@ -180,7 +180,7 @@ function HoursTrackingPage() {
         </Card>
         <Card>
           <CardContent className="flex items-center gap-3 p-3 md:p-4">
-            <Users className="h-8 w-8 text-blue-600" />
+            <Users className="text-info-text h-8 w-8" />
             <div>
               <p className="text-muted-foreground text-sm">Funcionários Ativos</p>
               <p className="text-2xl font-bold">{isError ? "—" : uniqueEmployees}</p>
@@ -189,7 +189,7 @@ function HoursTrackingPage() {
         </Card>
         <Card>
           <CardContent className="flex items-center gap-3 p-3 md:p-4">
-            <TrendingUp className="h-8 w-8 text-green-600" />
+            <TrendingUp className="text-success-text h-8 w-8" />
             <div>
               <p className="text-muted-foreground text-sm">Média por Funcionário</p>
               <p className="text-2xl font-bold">{isError ? "—" : `${avgPerEmployee}h`}</p>
@@ -198,7 +198,7 @@ function HoursTrackingPage() {
         </Card>
         <Card>
           <CardContent className="flex items-center gap-3 p-3 md:p-4">
-            <Target className="h-8 w-8 text-orange-600" />
+            <Target className="text-warning-text h-8 w-8" />
             <div>
               <p className="text-muted-foreground text-sm">Projetos Ativos</p>
               <p className="text-2xl font-bold">{isError ? "—" : projectHours.length}</p>

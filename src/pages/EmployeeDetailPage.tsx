@@ -95,7 +95,7 @@ export default function EmployeeDetailPage() {
       <div className="bg-card flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border p-4">
         <div className="flex items-center gap-2">
           {escalaAtribuicao ? (
-            <CheckCircle className="h-4 w-4 text-green-600" />
+            <CheckCircle className="text-success-text h-4 w-4" />
           ) : (
             <Calendar className="text-muted-foreground h-4 w-4" />
           )}
