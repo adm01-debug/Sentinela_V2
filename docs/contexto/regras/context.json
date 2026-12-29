@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0374bf30af7954790fd688b54b5f9d81a965c61f",
+  "sha": "15e710be748cd1bdaf1762492f94142d8b7ff494",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 19:46 UTC",
-  "files_total": 2502,
-  "code_files": 1846,
-  "code_lines": 281491
+  "generated_at": "2026-12-29 19:58 UTC",
+  "files_total": 2503,
+  "code_files": 1847,
+  "code_lines": 281520
  },
  "version": "1.3.2",
- "facts_hash": "449d9d2fc00adecf",
+ "facts_hash": "51b32b48e4010cd8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 795,
+   ".ts": 796,
    ".tsx": 508,
    ".sql": 486,
    ".mjs": 43,
@@ -40299,8 +40299,8 @@
   },
   {
    "module": "src/lib",
-   "files": 49,
-   "lines": 4870,
+   "files": 50,
+   "lines": 4899,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -40394,6 +40394,7 @@
     "src/lib/__tests__/sentry-envio.test.ts",
     "src/lib/__tests__/sentry-itens.test.ts",
     "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "src/lib/__tests__/uebaLevels.test.ts",
     "src/lib/__tests__/webVitals.rating.test.ts",
     "src/lib/error-handling/boundary.tsx",
     "src/lib/error-handling/handler.ts",
@@ -71926,6 +71927,26 @@
    {
     "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
     "name": "limpa todos os campos do evento"
+   },
+   {
+    "file": "src/lib/__tests__/uebaLevels.test.ts",
+    "name": "uebaLevels - cada nivel de risco tem cor propria"
+   },
+   {
+    "file": "src/lib/__tests__/uebaLevels.test.ts",
+    "name": "medium e high nao compartilham a mesma cor (E085: fonte unica de severidade)"
+   },
+   {
+    "file": "src/lib/__tests__/uebaLevels.test.ts",
+    "name": "low usa o tom neutro e nao o verde, igual a fonte unica de severidade"
+   },
+   {
+    "file": "src/lib/__tests__/uebaLevels.test.ts",
+    "name": "as quatro cores sao distintas entre si"
+   },
+   {
+    "file": "src/lib/__tests__/uebaLevels.test.ts",
+    "name": "levelFromScore respeita as faixas 25/26 e 50/51 e 75/76"
    },
    {
     "file": "src/lib/__tests__/webVitals.rating.test.ts",
@@ -118341,6 +118362,18 @@
     "limpa todos os campos do evento"
    ]
   },
+  "src/lib/__tests__/uebaLevels.test.ts": {
+   "path": "src/lib/__tests__/uebaLevels.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "uebaLevels - cada nivel de risco tem cor propria",
+    "medium e high nao compartilham a mesma cor (E085: fonte unica de severidade)",
+    "low usa o tom neutro e nao o verde, igual a fonte unica de severidade",
+    "as quatro cores sao distintas entre si",
+    "levelFromScore respeita as faixas 25/26 e 50/51 e 75/76"
+   ]
+  },
   "src/lib/__tests__/webVitals.rating.test.ts": {
    "path": "src/lib/__tests__/webVitals.rating.test.ts",
    "lines": 91,
@@ -141114,10 +141147,20 @@
   }
  },
  "git": {
-  "sha": "0374bf30af7954790fd688b54b5f9d81a965c61f",
+  "sha": "15e710be748cd1bdaf1762492f94142d8b7ff494",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "15e710be7",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(ueba): risco medio e alto deixam de usar a mesma cor (#1028)",
+    "files": [
+     "src/lib/__tests__/uebaLevels.test.ts",
+     "src/lib/uebaLevels.ts"
+    ]
+   },
    {
     "sha": "0374bf30a",
     "date": "2026-12-29",
@@ -142128,46 +142171,19 @@
      "src/pages/admin/IntegrationsHealthPage.tsx",
      "src/pages/admin/SIEMPage.tsx"
     ]
-   },
-   {
-    "sha": "6a59f631e",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(design): contraste e comportamento das etapas E015 a E028 (#999)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/ApplicationBreakdown.tsx",
-     "src/components/MonitoringNotice.tsx",
-     "src/components/PolicyGate.tsx",
-     "src/components/productivity/WeeklyRankingCard.tsx",
-     "src/components/ui/RichTextEditor.tsx",
-     "src/components/ui/scroll-area.tsx",
-     "src/constants/labels.ts",
-     "src/pages/AnalyticsApplicationsPage.tsx",
-     "src/pages/AnalyticsPage.tsx",
-     "src/pages/AnalyticsProductivityPage.tsx",
-     "src/pages/AnalyticsTrendsPage.tsx",
-     "src/pages/CalendarPage.tsx",
-     "src/pages/DevicesPage.tsx",
-     "src/pages/ReportDetailPage.tsx",
-     "src/pages/TrendForecastPage.tsx",
-     "src/pages/admin/EdgeFunctionDashboard.tsx",
-     "src/pages/admin/FinopsPage.tsx",
-     "src/pages/admin/SessionRecordingsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    12
-   ],
-   [
-    "src/pages/DevicesPage.tsx",
-    8
+    11
    ],
    [
     "src/pages/UsersPage.tsx",
+    7
+   ],
+   [
+    "src/pages/DevicesPage.tsx",
     7
    ],
    [

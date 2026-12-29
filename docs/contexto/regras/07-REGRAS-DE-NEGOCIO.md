@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0374bf30af` · branch `main` · 2026-12-29 19:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15e710be74` · branch `main` · 2026-12-29 19:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3323,7 +3323,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2714 testes em 235 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2719 testes em 236 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3472,6 +3472,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useForensicTimeline.test.tsx` | 5 | useForensicTimeline · junta as cinco fontes em ordem cronologica decrescente · devolve as falhas das fontes quando todas negam acesso · sem nome do colaborador consulta so a trilha de cadastro … |
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 5 | useLocalStorage · usa o valor inicial quando a chave nao existe · le o valor ja gravado no localStorage · grava no localStorage e atualiza o estado … |
 | `src/lib/__tests__/sentry-itens.test.ts` | 5 | Sentry: o que sai pela rede · código de link, Referer e query não saem · rótulo de elemento não sai no clique nem no span; usuário só com id · objeto lançado, linha do banco, arquivo e campos de segredo … |
+| `src/lib/__tests__/uebaLevels.test.ts` | 5 | uebaLevels - cada nivel de risco tem cor propria · medium e high nao compartilham a mesma cor (E085: fonte unica de severidade) · low usa o tom neutro e nao o verde, igual a fonte unica de severidade · as quatro cores sao distintas entre si … |
 | `src/lib/__tests__/webVitals.rating.test.ts` | 5 | webVitals — faixas de nota · LCP: 2500ms e bom, 2501 pede melhoria, 4001 e ruim · FID: 100ms e bom, 101 pede melhoria, 301 e ruim · CLS: 0.05 e bom, 0.2 pede melhoria, 0.3 e ruim … |
 | `src/pages/__tests__/Monitoring.test.tsx` | 5 | MonitoringPage · renders correctly · renders stats · renders employee grid … |
 | `src/services/__tests__/analyticsService.test.ts` | 5 | analyticsService · calcula produtividade a partir dos tempos produtivo e improdutivo · retorna zeros quando não há registros · agrupa top performers por colaborador … |
