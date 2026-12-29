@@ -185,6 +185,7 @@ export default function EdrConsolesPage() {
         title="Integração EDR/XDR"
         description="Detecção de endpoint do CrowdStrike, SentinelOne e Defender correlacionada com as violações de política do Sentinela."
         actions={<Button onClick={abrirNovo}>Novo console</Button>}
+        showBackButton={false}
       />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
@@ -278,7 +279,7 @@ export default function EdrConsolesPage() {
                             <Badge variant="outline">nunca sincronizado</Badge>
                           )}
                           {c.pausado_ate && new Date(c.pausado_ate) > new Date() && (
-                            <div className="mt-1 flex items-center gap-1 text-xs text-amber-600">
+                            <div className="text-warning mt-1 flex items-center gap-1 text-xs">
                               <AlertTriangle className="h-3 w-3" /> pausado ate{" "}
                               {format(new Date(c.pausado_ate), "HH:mm")}
                             </div>
