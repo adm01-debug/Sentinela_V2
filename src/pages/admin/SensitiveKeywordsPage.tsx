@@ -1,4 +1,4 @@
-import { AlertCircle, Loader2, Pencil, Plus, Search, ShieldAlert, Trash2 } from "lucide-react";
+import { AlertCircle, Loader2, Pencil, Plus, ShieldAlert, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,6 +42,7 @@ import {
 import { EmptyState } from "@/components/EmptyStates";
 import { useSensitiveKeywordsPage } from "@/hooks/useSensitiveKeywordsPage";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 export default function SensitiveKeywordsPage() {
   const {
     searchTerm,
@@ -115,15 +116,12 @@ export default function SensitiveKeywordsPage() {
             A comparação ignora maiúsculas e minúsculas. Termos repetidos são bloqueados pelo banco.
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
-            <div className="relative flex-1">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-              <Input
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Buscar palavra-chave"
-                className="pl-9"
-              />
-            </div>
+            <SearchInput
+              className="flex-1"
+              value={searchTerm}
+              onChange={(v) => setSearchTerm(v)}
+              placeholder="Buscar palavra-chave"
+            />
             <Select
               value={statusFilter}
               onValueChange={(value) => setStatusFilter(value as "all" | "active" | "inactive")}

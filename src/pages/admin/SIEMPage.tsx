@@ -9,7 +9,6 @@ import {
   Plus,
   Power,
   RefreshCw,
-  Search,
   Trash2,
 } from "lucide-react";
 import { format } from "date-fns";
@@ -58,6 +57,7 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   CONNECTOR_TYPE_LABEL,
   DELIVERY_LIMIT,
@@ -266,15 +266,11 @@ export default function SIEMPage() {
                 </CardDescription>
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <div className="relative">
-                  <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                  <Input
-                    className="w-[220px] pl-9"
-                    placeholder="Buscar por nome, tipo ou endereço"
-                    value={term}
-                    onChange={(event) => setTerm(event.target.value)}
-                  />
-                </div>
+                <SearchInput
+                  value={term}
+                  onChange={(v) => setTerm(v)}
+                  placeholder="Buscar por nome, tipo ou endereço"
+                />
                 <div className="flex items-center gap-2">
                   <Switch
                     id="siem-only-active"
