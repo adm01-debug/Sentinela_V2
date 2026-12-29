@@ -8,7 +8,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/com
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Input } from "@/components/ui/input";
+
 import {
   Dialog,
   DialogContent,
@@ -250,7 +250,7 @@ export default function TeamDetailPage() {
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-3">
-              <SearchInput value={addSearch} onChange={(v) => setAddSearch(v)} aria-label="Buscar funcionário disponível" placeholder="Buscar funcionário disponível" autoFocus />
+              <SearchInput value={addSearch} onChange={(v) => setAddSearch(v)} aria-label="Buscar funcionário disponível" placeholder="Buscar funcionário disponível" />
               <div className="max-h-72 overflow-y-auto rounded-md border">
                 {filteredAvailable.length === 0 ? (
                   <p className="text-muted-foreground p-6 text-center text-sm">

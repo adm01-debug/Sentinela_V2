@@ -1,9 +1,25 @@
 import React, { useState } from 'react';
+import {
+  KeyRound,
+  Check,
+  X,
+  Trash2,
+  Clock,
+  CheckCircle2,
+  XCircle,
+  Loader2,
+  Mail,
+  User,
+  MessageSquare,
+  RefreshCw,
+  Shield,
+} from 'lucide-react';
+import { formatDistanceToNow } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 import { usePasswordResetRequests, PasswordResetRequest } from '@/hooks/usePasswordResetRequests';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -25,24 +41,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import {
-  KeyRound,
-  Check,
-  X,
-  Trash2,
-  Search,
-  Clock,
-  CheckCircle2,
-  XCircle,
-  Loader2,
-  Mail,
-  User,
-  MessageSquare,
-  RefreshCw,
-  Shield,
-} from 'lucide-react';
-import { formatDistanceToNow, format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 
 import { SearchInput } from "@/components/ui/SearchInput";
 function getStatusBadge(status: string) {
@@ -60,7 +58,6 @@ function getStatusBadge(status: string) {
 
 export function PasswordResetApprovalPanel() {
   const {
-    requests,
     pendingRequests,
     approvedRequests,
     rejectedRequests,

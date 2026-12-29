@@ -23,7 +23,7 @@ import { ViolationTimelineDialog } from "@/components/violations/ViolationTimeli
 import { ViolationsByEmployeeChart } from "@/components/ViolationsByEmployeeChart";
 import { EmployeeViolationsRanking } from "@/components/EmployeeViolationsRanking";
 import { EmptyState } from "@/components/EmptyState";
-import { Input } from "@/components/ui/input";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

@@ -5,7 +5,7 @@ import { Shield, AppWindow, Bell, BellRing, UserCog } from "lucide-react";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PolicyToggle } from "@/components/PolicyToggle";
 import { ApplicationRuleRow } from "@/components/ApplicationRuleRow";
