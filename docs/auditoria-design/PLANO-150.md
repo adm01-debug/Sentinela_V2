@@ -216,7 +216,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E140 — Afastar a barra do celular da faixa do iPhone e aumentar a letra dos atalhos (M/P)
 - [x] E141 — Colocar os cartões de número em duas colunas no celular em 20 telas (M/M)
 - [x] E142 — Dar área de toque de 44 px a botões, campos, abas e menu no celular (M/M)
-- [ ] E143 — Pôr acentos nas telas de configuração, limites, modelos e integrações (A/M)
+- [x] E143 — Pôr acentos nas telas de configuração, limites, modelos e integrações (A/M)
 - [ ] E144 — Usar um só nome para cada coisa: Funcionário, Violação, Papel, Pontuação (M/M)
 - [ ] E145 — Usar vírgula nos decimais e dia/mês/ano nas datas, sem errar o prazo do caso forense (A/M)
 

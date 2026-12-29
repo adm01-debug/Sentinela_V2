@@ -21,8 +21,8 @@ import {
 } from "@/hooks/useAppConfigPage";
 
 const LANGUAGE_LABELS: Record<string, string> = {
-  "pt-BR": "Portugues (Brasil)",
-  en: "Ingles",
+  "pt-BR": "Português (Brasil)",
+  en: "Inglês",
   es: "Espanhol",
 };
 
@@ -63,19 +63,19 @@ export default function AppConfigPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Configuracoes Globais"
-        description="Modo de manutencao, seguranca de sessao, limites de upload, IPs permitidos, idiomas e tema desta empresa."
+        title="Configurações Globais"
+        description="Modo de manutenção, segurança de sessão, limites de upload, IPs permitidos, idiomas e tema desta empresa."
       />
 
       <Alert>
         <ShieldCheck className="h-4 w-4" />
-        <AlertTitle>Onde esta configuracao e aplicada</AlertTitle>
+        <AlertTitle>Onde esta configuração e aplicada</AlertTitle>
         <AlertDescription>
-          A leitura desta configuracao e restrita a administradores pelo proprio banco (RLS); a
-          escrita tambem. Os valores ficam guardados por empresa (uma linha por tenant) e sao a
-          fonte oficial para o modo de manutencao, o tempo de sessao, o limite de upload e o MFA
-          obrigatorio. Hoje nenhuma tela do produto le estes campos automaticamente: esta tela e o
-          cadastro oficial, e a aplicacao em runtime depende de ligar cada consumidor.
+          A leitura desta configuração e restrita a administradores pelo proprio banco (RLS); a
+          escrita também. Os valores ficam guardados por empresa (uma linha por tenant) e são a
+          fonte oficial para o modo de manutenção, o tempo de sessão, o limite de upload e o MFA
+          obrigatório. Hoje nenhuma tela do produto le estes campos automaticamente: esta tela e o
+          cadastro oficial, e a aplicação em runtime depende de ligar cada consumidor.
         </AlertDescription>
       </Alert>
 
@@ -87,7 +87,7 @@ export default function AppConfigPage() {
       ) : isError ? (
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
-          <AlertTitle>Falha ao carregar as configuracoes</AlertTitle>
+          <AlertTitle>Falha ao carregar as configurações</AlertTitle>
           <AlertDescription>{errorMessage ?? "Erro desconhecido"}</AlertDescription>
         </Alert>
       ) : (
@@ -95,27 +95,27 @@ export default function AppConfigPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Card>
               <CardHeader className="pb-2">
-                <CardDescription>Modo de manutencao</CardDescription>
+                <CardDescription>Modo de manutenção</CardDescription>
                 <CardTitle className="text-2xl">
                   {summary?.maintenanceActive ? "Ativo" : "Desligado"}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <Badge variant={summary?.maintenanceActive ? "destructive" : "secondary"}>
-                  {summary?.maintenanceActive ? "usuarios bloqueados" : "operacao normal"}
+                  {summary?.maintenanceActive ? "usuários bloqueados" : "operação normal"}
                 </Badge>
               </CardContent>
             </Card>
             <Card>
               <CardHeader className="pb-2">
-                <CardDescription>MFA obrigatorio</CardDescription>
+                <CardDescription>MFA obrigatório</CardDescription>
                 <CardTitle className="text-2xl">
                   {summary?.mfaRequired ? "Exigido" : "Opcional"}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <Badge variant={summary?.mfaRequired ? "default" : "secondary"}>
-                  {summary?.mfaRequired ? "protecao extra" : "sem exigencia"}
+                  {summary?.mfaRequired ? "proteção extra" : "sem exigência"}
                 </Badge>
               </CardContent>
             </Card>
@@ -125,7 +125,7 @@ export default function AppConfigPage() {
                 <CardTitle className="text-2xl">{summary?.uploadMb ?? 0} MB</CardTitle>
               </CardHeader>
               <CardContent className="text-muted-foreground text-sm">
-                Sessao de {summary?.sessionMinutes ?? 0} min
+                Sessão de {summary?.sessionMinutes ?? 0} min
               </CardContent>
             </Card>
             <Card>
@@ -134,7 +134,7 @@ export default function AppConfigPage() {
                 <CardTitle className="text-2xl">{companyId ? "Empresa" : "Global"}</CardTitle>
               </CardHeader>
               <CardContent className="text-muted-foreground text-sm">
-                {companyId ? "uma linha para esta empresa" : "sem empresa vinculada ao seu usuario"}
+                {companyId ? "uma linha para esta empresa" : "sem empresa vinculada ao seu usuário"}
               </CardContent>
             </Card>
           </div>
@@ -142,9 +142,9 @@ export default function AppConfigPage() {
           {!hasRow && (
             <Alert>
               <Wrench className="h-4 w-4" />
-              <AlertTitle>Nenhuma linha de configuracao existe ainda</AlertTitle>
+              <AlertTitle>Nenhuma linha de configuração existe ainda</AlertTitle>
               <AlertDescription>
-                Os valores mostrados sao os padroes do sistema. Ao salvar, a primeira configuracao
+                Os valores mostrados são os padrões do sistema. Ao salvar, a primeira configuração
                 deste escopo e criada.
               </AlertDescription>
             </Alert>
@@ -152,17 +152,17 @@ export default function AppConfigPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Manutencao e seguranca</CardTitle>
+              <CardTitle>Manutenção e segurança</CardTitle>
               <CardDescription>
-                Bloqueio de acesso e exigencia de segundo fator para todos os usuarios deste escopo.
+                Bloqueio de acesso e exigência de segundo fator para todos os usuários deste escopo.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <Label htmlFor="maintenance-mode">Modo de manutencao</Label>
+                  <Label htmlFor="maintenance-mode">Modo de manutenção</Label>
                   <p className="text-muted-foreground text-sm">
-                    Quando ligado, o sistema deve entrar em manutencao para os usuarios desta
+                    Quando ligado, o sistema deve entrar em manutenção para os usuários desta
                     empresa.
                   </p>
                 </div>
@@ -174,7 +174,7 @@ export default function AppConfigPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="maintenance-message">Mensagem de manutencao</Label>
+                <Label htmlFor="maintenance-message">Mensagem de manutenção</Label>
                 <Textarea
                   id="maintenance-message"
                   value={form.maintenanceMessage}
@@ -192,7 +192,7 @@ export default function AppConfigPage() {
                 <div>
                   <Label htmlFor="mfa-required">Exigir MFA</Label>
                   <p className="text-muted-foreground text-sm">
-                    Obriga o uso de segundo fator de autenticacao.
+                    Obriga o uso de segundo fator de autenticação.
                   </p>
                 </div>
                 <Switch
@@ -208,7 +208,7 @@ export default function AppConfigPage() {
             <CardHeader>
               <CardTitle>Limites e IPs permitidos</CardTitle>
               <CardDescription>
-                Tamanho maximo de arquivo, tempo de inatividade da sessao e origens de rede
+                Tamanho máximo de arquivo, tempo de inatividade da sessão e origens de rede
                 autorizadas.
               </CardDescription>
             </CardHeader>
@@ -228,7 +228,7 @@ export default function AppConfigPage() {
                   <FieldError message={visibleErrors.maxUploadMb} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="session-timeout">Timeout de sessao (min)</Label>
+                  <Label htmlFor="session-timeout">Timeout de sessão (min)</Label>
                   <Input
                     id="session-timeout"
                     inputMode="numeric"
@@ -251,7 +251,7 @@ export default function AppConfigPage() {
                   placeholder={"200.10.20.30\n177.40.0.1"}
                 />
                 <p className="text-muted-foreground text-xs">
-                  Um IP por linha. Deixe vazio para nao restringir por origem.
+                  Um IP por linha. Deixe vazio para não restringir por origem.
                 </p>
                 <FieldError message={visibleErrors.allowedIps} />
               </div>
@@ -260,9 +260,9 @@ export default function AppConfigPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Idiomas e aparencia</CardTitle>
+              <CardTitle>Idiomas e aparência</CardTitle>
               <CardDescription>
-                Idioma padrao da interface e cores usadas pelo tema.
+                Idioma padrão da interface e cores usadas pelo tema.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -289,7 +289,7 @@ export default function AppConfigPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="default-language">Idioma padrao</Label>
+                <Label htmlFor="default-language">Idioma padrão</Label>
                 <div className="flex flex-wrap gap-2">
                   {form.supportedLanguages.map((language) => (
                     <Button
@@ -309,7 +309,7 @@ export default function AppConfigPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="primary-color">Cor primaria</Label>
+                  <Label htmlFor="primary-color">Cor primária</Label>
                   <div className="flex items-center gap-3">
                     <Input
                       id="primary-color"
@@ -351,7 +351,7 @@ export default function AppConfigPage() {
               <AlertTriangle className="h-4 w-4" />
               <AlertTitle>Corrija os campos destacados antes de salvar</AlertTitle>
               <AlertDescription>
-                Nenhuma alteracao foi enviada ao banco; o rascunho continua aqui.
+                Nenhuma alteração foi enviada ao banco; o rascunho continua aqui.
               </AlertDescription>
             </Alert>
           )}
@@ -363,13 +363,13 @@ export default function AppConfigPage() {
               ) : (
                 <Save className="mr-2 h-4 w-4" />
               )}
-              Salvar configuracoes
+              Salvar configurações
             </Button>
             <Button variant="outline" onClick={reset} disabled={isSaving || !dirty} type="button">
               <RefreshCw className="mr-2 h-4 w-4" />
               Descartar rascunho
             </Button>
-            {dirty && <Badge variant="secondary">alteracoes nao salvas</Badge>}
+            {dirty && <Badge variant="secondary">alterações não salvas</Badge>}
           </div>
         </>
       )}

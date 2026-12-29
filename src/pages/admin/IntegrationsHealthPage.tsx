@@ -281,7 +281,7 @@ async function loadFcmHealth(): Promise<ChannelHealth> {
   let headline = "Push notifications operacionais";
   if (missing.length > 0) {
     level = "down";
-    headline = `${missing.length} funcao(oes) de push fora do ar: ${missing.join(", ")}`;
+    headline = `${missing.length} função(oes) de push fora do ar: ${missing.join(", ")}`;
   } else if (withToken === 0) {
     level = "off";
     headline = "Nenhum dispositivo registrado com token FCM";
@@ -305,7 +305,7 @@ async function loadFcmHealth(): Promise<ChannelHealth> {
         : (lastError ?? undefined),
     metrics: [
       {
-        label: "Funcoes publicadas",
+        label: "Funções publicadas",
         value: `${PUSH_FUNCTIONS.length - missing.length}/${PUSH_FUNCTIONS.length}`,
         tone: missing.length > 0 ? "danger" : "success",
       },
@@ -338,17 +338,17 @@ async function loadEdgesHealth(): Promise<ChannelHealth> {
   const unknown = probes.filter((p) => p === null).length;
 
   let level: HealthLevel = "ok";
-  let headline = "Todas as funcoes essenciais publicadas";
+  let headline = "Todas as funções essenciais publicadas";
   if (down.length > 0) {
     level = "down";
-    headline = `${down.length} funcao(oes) essencial(is) fora do ar`;
+    headline = `${down.length} função(oes) essencial(is) fora do ar`;
   } else if (unknown === CORE_FUNCTIONS.length) {
     level = "warn";
-    headline = "Nao foi possivel verificar as funcoes";
+    headline = "Não foi possível verificar as funções";
   }
 
   return {
-    label: "Funcoes essenciais",
+    label: "Funções essenciais",
     icon: Activity,
     level,
     headline,
@@ -364,7 +364,7 @@ async function loadEdgesHealth(): Promise<ChannelHealth> {
         tone: down.length > 0 ? "danger" : "success",
       },
       { label: "Fora do ar", value: down.length, tone: down.length > 0 ? "danger" : "default" },
-      { label: "Sem verificacao", value: unknown, tone: unknown > 0 ? "warning" : "default" },
+      { label: "Sem verificação", value: unknown, tone: unknown > 0 ? "warning" : "default" },
     ],
   };
 }
@@ -394,17 +394,17 @@ async function loadCatalogHealth(): Promise<ChannelHealth> {
   const published = EDGE_FUNCTIONS.length - down.length - unknown;
 
   let level: HealthLevel = "ok";
-  let headline = `Todas as ${EDGE_FUNCTIONS.length} funcoes publicadas`;
+  let headline = `Todas as ${EDGE_FUNCTIONS.length} funções publicadas`;
   if (down.length > 0) {
     level = "down";
-    headline = `${down.length} de ${EDGE_FUNCTIONS.length} funcoes fora do ar`;
+    headline = `${down.length} de ${EDGE_FUNCTIONS.length} funções fora do ar`;
   } else if (unknown === EDGE_FUNCTIONS.length) {
     level = "warn";
-    headline = "Nao foi possivel verificar as funcoes";
+    headline = "Não foi possível verificar as funções";
   }
 
   return {
-    label: "Todas as funcoes",
+    label: "Todas as funções",
     icon: Activity,
     level,
     headline,
@@ -420,7 +420,7 @@ async function loadCatalogHealth(): Promise<ChannelHealth> {
         tone: down.length > 0 ? "danger" : "success",
       },
       { label: "Fora do ar", value: down.length, tone: down.length > 0 ? "danger" : "default" },
-      { label: "Sem verificacao", value: unknown, tone: unknown > 0 ? "warning" : "default" },
+      { label: "Sem verificação", value: unknown, tone: unknown > 0 ? "warning" : "default" },
     ],
   };
 }
