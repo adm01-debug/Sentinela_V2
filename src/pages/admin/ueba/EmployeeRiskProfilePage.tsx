@@ -110,7 +110,7 @@ export const EmployeeRiskProfilePage = () => {
                       }}
                     />
                     <ReferenceLine y={26} stroke={colors.warning} strokeDasharray="3 3" />
-                    <ReferenceLine y={51} stroke="#f97316" strokeDasharray="3 3" />
+                    <ReferenceLine y={51} stroke={colors.warning} strokeDasharray="3 3" />
                     <ReferenceLine y={76} stroke={colors.destructive} strokeDasharray="3 3" />
                     <Line
                       type="monotone"
