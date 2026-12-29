@@ -115,7 +115,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E054 — Ficar com 3 alturas de botão (32, 36 e 40 px) e tirar as escritas à mão (A/M)
 - [x] E055 — Ficar com 2 alturas de campo (36 e 40 px) e dar foco visível aos botões de dentro (A/M)
 - [ ] E056 — Usar um só campo de busca e trazer de volta a lupa e os ícones escondidos (A/M)
-- [ ] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
+- [x] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
 - [x] E058 — Mostrar todos os avisos rápidos no mesmo lugar e no tema escolhido (A/M)
 - [ ] E059 — Tirar o roxo ao passar o mouse em botões, menus e linhas de lista (M/P)
 - [ ] E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE (M/P)
@@ -1032,7 +1032,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Cópias do cartão: `rg -n '^(export )?function (StatCard|StatsCard|MetricCard)\(' src -g '*.tsx' -g '!src/components/StatCard.tsx' | wc -l` → 0 (hoje 6); Efeito de clique: `rg -n 'hover:-translate-y|group-hover:scale-110' src/components/StatCard.tsx | wc -l` → 0 (hoje 2); Números de largura fixa: `rg -n 'tabular-nums' src/components/StatCard.tsx | wc -l` → ≥ 1 (hoje 0); Funcionários usa o principal: `rg -n 'components/StatCard' src/components/employees/EmployeeStatsCards.tsx | wc -l` → ≥ 1 (hoje 0). Os 4 cartões do Dashboard têm a mesma altura em 1366 px (hoje "Ativos Agora" é mais baixo) e o cursor não vira mãozinha.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E011, E053
-- Status: [ ]
+- Status: [x]
 
 ### E058 — Mostrar todos os avisos rápidos no mesmo lugar e no tema escolhido
 
