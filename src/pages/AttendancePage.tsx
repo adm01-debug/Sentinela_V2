@@ -235,7 +235,7 @@ function AttendancePage() {
       />
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-6">
         <Card>
           <CardContent className="flex items-center gap-2 p-3">
             <UserCheck className="text-success h-5 w-5 shrink-0" />

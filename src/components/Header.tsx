@@ -139,12 +139,12 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
   const temVoltar = ROTAS_DE_DETALHE.some((rota) => matchPath(rota, location.pathname));
 
   return (
-    <header className="border-border/60 bg-background/95 sticky top-0 z-30 flex h-12 items-center gap-2 border-b px-3 backdrop-blur-sm sm:px-4">
+    <header className="border-border/60 bg-background/95 sticky top-0 z-30 flex h-14 items-center gap-2 border-b px-3 backdrop-blur-sm sm:px-4 md:h-12">
       {/* Mobile menu: em todas as telas, sempre na primeira posicao */}
       <Button
         variant="ghost"
         size="icon"
-        className="h-8 w-8 shrink-0 md:hidden"
+        className="h-8 w-8 shrink-0 max-md:min-h-11 max-md:min-w-11 md:hidden"
         onClick={handleMenuClick}
         aria-label={t("header.openNavMenu")}
       >
@@ -156,7 +156,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 shrink-0 md:hidden"
+          className="h-8 w-8 shrink-0 max-md:min-h-11 max-md:min-w-11 md:hidden"
           onClick={() => navigate(-1)}
           aria-label={t("common.back")}
         >
@@ -253,7 +253,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
               variant="ghost"
               size="icon"
               aria-label={t("header.changeTheme")}
-              className="h-8 w-8 shrink-0"
+              className="h-8 w-8 shrink-0 max-md:min-h-11 max-md:min-w-11"
             >
               <ThemeIcon className="h-3.5 w-3.5" />
             </Button>
@@ -280,7 +280,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
             <Button
               variant="ghost"
               size="icon"
-              className="relative h-8 w-8 shrink-0"
+              className="relative h-8 w-8 shrink-0 max-md:min-h-11 max-md:min-w-11"
               aria-label={
                 unreadCount > 0
                   ? t("header.notificationsWithCount", { count: unreadCount })
@@ -374,7 +374,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
-              className="relative h-8 w-8 rounded-full p-0"
+              className="relative h-8 w-8 rounded-full p-0 max-md:min-h-11 max-md:min-w-11"
               aria-label={t("header.userMenuWithInitials", { initials })}
             >
               <Avatar className="ring-primary/10 hover:ring-primary/30 h-7 w-7 ring-2 transition-shadow">

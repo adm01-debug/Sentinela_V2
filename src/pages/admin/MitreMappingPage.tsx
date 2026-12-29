@@ -447,7 +447,7 @@ export default function MitreMappingPage() {
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4">
               <div className="space-y-2">
                 <Label htmlFor="mitre-incident-type">Tipo de incidente</Label>
                 <Select

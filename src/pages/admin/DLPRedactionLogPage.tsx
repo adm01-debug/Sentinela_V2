@@ -105,7 +105,7 @@ export default function DLPRedactionLogPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="space-y-1">
               <Label htmlFor="redaction-period" className="text-muted-foreground text-xs">
                 Período

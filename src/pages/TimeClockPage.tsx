@@ -71,10 +71,10 @@ function TimeClockSkeleton() {
         <Skeleton className="h-9 w-48" />
         <Skeleton className="mt-1 h-5 w-72" />
       </div>
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <Card key={i}>
-            <CardContent className="flex items-center gap-3 p-4">
+            <CardContent className="flex items-center gap-3 p-3 md:p-4">
               <Skeleton className="h-3 w-3 rounded-full" />
               <div>
                 <Skeleton className="h-4 w-16" />
@@ -295,7 +295,7 @@ function TimeClockPage() {
       />
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         {(Object.entries(statusConfig) as [StatusKey, (typeof statusConfig)[StatusKey]][]).map(
           ([key, cfg]) => (
             <Card
@@ -313,7 +313,7 @@ function TimeClockPage() {
                 }
               }}
             >
-              <CardContent className="flex items-center gap-3 p-4">
+              <CardContent className="flex items-center gap-3 p-3 md:p-4">
                 <div className={`h-3 w-3 rounded-full ${cfg.dotClass}`} aria-hidden="true" />
                 <div>
                   <p className="text-muted-foreground text-sm">{cfg.label}</p>

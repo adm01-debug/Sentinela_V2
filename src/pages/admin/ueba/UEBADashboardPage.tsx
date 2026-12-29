@@ -91,7 +91,7 @@ export const UEBADashboardPage = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
           {RISK_LEVEL_ORDER.map((lvl) => {
             const meta = getLevelMeta(lvl);
             const count = users.filter((u) => u.level === lvl).length;

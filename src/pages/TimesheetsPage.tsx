@@ -195,27 +195,27 @@ function TimesheetsPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="p-3 md:p-4">
             <p className="text-muted-foreground text-sm">Total</p>
             <p className="text-2xl font-bold">{stats.total}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="p-3 md:p-4">
             <p className="text-muted-foreground text-sm">Pendentes</p>
             <p className="text-warning text-2xl font-bold">{stats.pending}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="p-3 md:p-4">
             <p className="text-muted-foreground text-sm">Aprovadas</p>
             <p className="text-success text-2xl font-bold">{stats.approved}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="p-3 md:p-4">
             <p className="text-muted-foreground text-sm">Horas Totais</p>
             <p className="text-2xl font-bold">{Math.round(stats.totalHours)}h</p>
           </CardContent>
