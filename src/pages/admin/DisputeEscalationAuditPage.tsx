@@ -367,7 +367,7 @@ export default function DisputeEscalationAuditPage() {
           onRetry={() => void refetch()}
         />
       )}
-      <div className="mb-6 grid gap-4 md:grid-cols-2">
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="flex items-center gap-2 text-sm font-medium">
@@ -445,7 +445,7 @@ export default function DisputeEscalationAuditPage() {
         </Card>
       </div>
 
-      <div className="mb-6 grid gap-4 md:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">SLAs Violados</CardTitle>
@@ -520,7 +520,7 @@ export default function DisputeEscalationAuditPage() {
         </CardContent>
       </Card>
 
-      <div className="mb-6 grid gap-4 lg:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-sm font-medium">
@@ -612,7 +612,7 @@ export default function DisputeEscalationAuditPage() {
         </Card>
       </div>
 
-      <div className="mb-6 grid gap-6 lg:grid-cols-2">
+      <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <SlackIntegrationsCard />
         <SlackDlqCard />
         <SlackWebhookMttrCard />

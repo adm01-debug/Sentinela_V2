@@ -78,19 +78,19 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E026 — Desligar o "carregando" eterno do resultado de Métricas (A/P)
 - [x] E027 — Deixar legíveis no tema escuro o conteúdo do relatório e as notas de resolução (A/P)
 - [x] E028 — Impedir que os cartões da Análise de produtividade estourem a tela no celular (A/P)
-- [ ] E029 — Conter em 6 telas os cartões que passam da largura do celular (A/M)
-- [ ] E030 — Parar de sobrepor as linhas do histórico de auditoria no celular (A/P)
+- [x] E029 — Conter em 6 telas os cartões que passam da largura do celular (A/M)
+- [x] E030 — Parar de sobrepor as linhas do histórico de auditoria no celular (A/P)
 - [x] E031 — Impedir que texto longo empurre os cartões de Segurança e Digitação para fora do celular (A/P)
-- [ ] E032 — Trocar por acentos os códigos que aparecem no texto de Chaves de API (A/P)
-- [ ] E033 — Mostrar o nome da chave de API no celular (A/P)
+- [x] E032 — Trocar por acentos os códigos que aparecem no texto de Chaves de API (A/P)
+- [x] E033 — Mostrar o nome da chave de API no celular (A/P)
 - [x] E034 — Mostrar "Criar", "Salvando" e "Excluindo" nos botões da tela Equipes (A/P)
-- [ ] E035 — Impedir texto sobreposto e coluna Ações cortada com mais de 50 funcionários (A/M)
-- [ ] E036 — Impedir que um clique no crachá do dispositivo o desvincule sem confirmação (A/M)
-- [ ] E037 — Mostrar inteiros os rótulos dos gráficos de contestação, tendências e do mapa anual (A/M)
+- [x] E035 — Impedir texto sobreposto e coluna Ações cortada com mais de 50 funcionários (A/M)
+- [x] E036 — Impedir que um clique no crachá do dispositivo o desvincule sem confirmação (A/M)
+- [x] E037 — Mostrar inteiros os rótulos dos gráficos de contestação, tendências e do mapa anual (A/M)
 
 **Onda 2 — Fundação**
 
-- [ ] E038 — Subir o corpo do texto para 14 px e o título de card para 16 px (A/P)
+- [x] E038 — Subir o corpo do texto para 14 px e o título de card para 16 px (A/P)
 - [ ] E039 — Criar tons de leitura para verde, âmbar, azul, vermelho e índigo (A/P)
 - [ ] E040 — Clarear textos apagados e o item ativo do menu lateral (A/P)
 - [ ] E041 — Parar de enfraquecer texto e ícone com opacidade (A/P)
@@ -648,7 +648,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -n 'flex items-center gap-2 flex-wrap' src/pages/AuditLogPage.tsx | wc -l` deve dar 0 (hoje 1). `grep -n 'text-\[10px\]' src/pages/AuditLogPage.tsx | wc -l` deve dar 0 (hoje 1). Em 375px, cada registro ocupa no máximo 2 linhas de texto e nenhum texto passa da divisória, mesmo com nome de tipo longo.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E031 — Impedir que texto longo empurre os cartões de Segurança e Digitação para fora do celular
 
@@ -676,7 +676,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -nF '\u00' src/pages/ApiKeysPage.tsx | wc -l` deve dar 0 (hoje 14). Na tela, na janela Nova Chave e nos Detalhes, todos os textos aparecem com acento e nenhum mostra uma barra seguida de números.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E033 — Mostrar o nome da chave de API no celular
 
@@ -690,7 +690,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -n 'flex items-center justify-between gap-3 p-4' src/pages/ApiKeysPage.tsx | wc -l` deve dar 0 (hoje 1). Em 375px, o nome da chave ocupa a largura do cartão e o selo e os botões ficam embaixo, inteiros; em 1366px a linha continua como hoje.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E034 — Mostrar "Criar", "Salvando" e "Excluindo" nos botões da tela Equipes
 
@@ -718,7 +718,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c "px-4 py-2 flex items-center'" src/components/VirtualizedTable.tsx` deve dar 0 (hoje 1); `grep -cE 'width: "(250|200|150|120|100)px"' src/components/employees/EmployeeTable.tsx` deve dar 0 (hoje 7). Na tela: em Funcionários com mais de 50 pessoas, a 1366 e a 1920 px, nenhum texto encosta na coluna vizinha, os 3 botões de Ações aparecem inteiros e a página não rola para o lado; a 375 px só a tabela rola.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E036 — Impedir que um clique no crachá do dispositivo o desvincule sem confirmação
 
@@ -732,7 +732,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'flex cursor-pointer items-center gap-1 text-xs' src/components/employees/EmployeeTable.tsx` deve dar 0 (hoje 1); `grep -c 'AlertDialogContent' src/components/employees/EmployeeTable.tsx` deve dar >=1 (hoje 0). Na tela: clicar no crachá não grava nada; o X abre a confirmação com os dois nomes; Cancelar e Esc mantêm o vínculo e devolvem o foco ao X.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E037 — Mostrar inteiros os rótulos dos gráficos de contestação, tendências e do mapa anual
 
@@ -746,7 +746,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -hE '<[XY]Axis .*/>' src/pages/admin/DisputeMetricsPage.tsx src/pages/AnalyticsTrendsPage.tsx src/pages/AnalyticsApplicationsPage.tsx | grep -vE 'fontSize|axisTick' | wc -l` deve dar 0 (hoje 12); `grep -cE 'new Date\((date|d|firstDateOfWeek)\)' src/components/dashboard/heatmaps.tsx` deve dar 0 (hoje 4). Na tela: a 1366 e 1920 px, "Classificação incorreta", "Política pouco clara" e o último mês aparecem inteiros; no mapa anual nenhum mês encosta em outro e a dica do dia mostra a mesma data do registro (testar no fuso de São Paulo).
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 2 — Fundação (8 etapas)
 
@@ -762,7 +762,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE -e '--text-sm: 0.8125rem|--text-base: 0.875rem|--text-lg: 1rem' src/index.css` deve dar 0 (hoje 3); `grep -cE -e '--text-(lg|2xl)--line-height:' src/index.css` deve dar >=2 (hoje 0). Na tela: em Funcionários o texto da tabela mede 14 px e o título de um card com text-base mede 16 px; a 1366 px nenhuma das telas principais ganha rolagem lateral nova.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E039 — Criar tons de leitura para verde, âmbar, azul, vermelho e índigo
 
@@ -776,7 +776,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE -e '--text-color-(success|warning|info|destructive|primary):' src/index.css` deve dar 5 (hoje 0); `grep -cE -e '--normal-text: hsl\(var\(--(success|destructive|warning|info)\)\)' src/index.css` deve dar 0 (hoje 4). Na tela: os 5 tons medem 4,5:1 ou mais sobre o fundo da página, sobre o card e sobre a própria cor a 10% dentro do card, nos dois temas; botões, bordas e gráficos mantêm a cor atual.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E040 — Clarear textos apagados e o item ativo do menu lateral
 

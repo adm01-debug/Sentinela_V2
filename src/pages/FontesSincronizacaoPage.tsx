@@ -221,7 +221,7 @@ export default function FontesSincronizacaoPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {[
           {
             fonte: "singu" as const,

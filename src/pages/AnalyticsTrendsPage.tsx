@@ -13,6 +13,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Badge } from "@/components/ui/badge";
 import { useTrendsAnalytics } from "@/hooks/useAnalytics";
+import { useChartColors } from "@/hooks/useChartColors";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 interface TrendInsight {
@@ -38,6 +39,7 @@ interface MonthlyTrendData {
 
 export default function AnalyticsTrendsPage() {
   const { data } = useTrendsAnalytics();
+  const colors = useChartColors();
 
   return (
     <div className="space-y-6">
@@ -69,12 +71,23 @@ export default function AnalyticsTrendsPage() {
         <CardContent>
           <div className="h-80">
             <ResponsiveContainer>
-              <LineChart data={data?.monthlyData as MonthlyTrendData[] | undefined}>
+              <LineChart
+                data={data?.monthlyData as MonthlyTrendData[] | undefined}
+                margin={{ right: 32 }}
+              >
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="label" />
-                <YAxis />
+                <XAxis
+                  dataKey="label"
+                  stroke={colors.muted}
+                  tick={{ fill: colors.muted, fontSize: 12 }}
+                />
+                <YAxis
+                  stroke={colors.muted}
+                  tick={{ fill: colors.muted, fontSize: 12 }}
+                  width={56}
+                />
                 <Tooltip content={<ChartTooltipContent />} />
-                <Legend />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Line
                   type="monotone"
                   dataKey="productivity"
