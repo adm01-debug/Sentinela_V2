@@ -95,7 +95,7 @@ export function PresentationMode({ slides, intervalMs = 8000 }: PresentationMode
       role="dialog"
       aria-modal="true"
       aria-label="Modo apresentação"
-      className="fixed inset-0 z-[100] bg-background flex flex-col motion-safe:animate-in motion-safe:fade-in"
+      className="fixed inset-0 z-toast bg-background flex flex-col motion-safe:animate-in motion-safe:fade-in"
     >
       <header className="flex items-center justify-between px-8 py-5 border-b">
         <div>

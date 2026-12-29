@@ -163,7 +163,7 @@ const AuthContent = React.memo(function AuthContent() {
         >
           <div className="relative">
             <div className="bg-primary/20 absolute inset-0 rounded-full blur-xl" />
-            <Shield className="text-primary relative z-10 h-12 w-12" />
+            <Shield className="text-primary relative z-dropdown h-12 w-12" />
           </div>
           <Loader2 className="text-primary h-6 w-6 animate-spin" />
         </motion.div>
@@ -201,7 +201,7 @@ const AuthContent = React.memo(function AuthContent() {
         <div className="grid-pattern absolute inset-0 opacity-10" />
 
         {/* Content */}
-        <div className="relative z-10 flex min-h-full w-full flex-col justify-center gap-10 p-12 xl:p-16">
+        <div className="relative z-dropdown flex min-h-full w-full flex-col justify-center gap-10 p-12 xl:p-16">
           {/* Logo */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}

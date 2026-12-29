@@ -30,18 +30,17 @@ interface BaseHeatmapProps {
   emptyDescription?: string;
 }
 
-const DEFAULT_COLOR_RANGE: [string, string] = ['#eff6ff', '#1e40af'];
-
 export function BaseHeatmap({
   data,
   xAxisKey = 'x',
   yAxisKey = 'y',
   height = 400,
-  colorRange = DEFAULT_COLOR_RANGE,
+  colorRange,
   emptyTitle,
   emptyDescription,
 }: BaseHeatmapProps) {
-  const colors = useChartColors();
+  const chartColors = useChartColors();
+  const colors = chartColors;
 
   if (!data.length) {
     return <ChartEmptyState icon={Grid} title={emptyTitle} description={emptyDescription} height={height} />;
@@ -60,16 +59,16 @@ export function BaseHeatmap({
           type="category"
           dataKey={xAxisKey}
           name={xAxisKey}
-          stroke={colors.muted}
-          tick={{ fill: colors.muted, fontSize: 12 }}
+          stroke={chartColors.muted}
+          tick={{ fill: chartColors.muted, fontSize: 12 }}
           interval={0}
         />
         <YAxis
           type="category"
           dataKey={yAxisKey}
           name={yAxisKey}
-          stroke={colors.muted}
-          tick={{ fill: colors.muted, fontSize: 12 }}
+          stroke={chartColors.muted}
+          tick={{ fill: chartColors.muted, fontSize: 12 }}
         />
         <ZAxis type="number" dataKey="value" range={[400, 400]} />
         <Tooltip content={<ChartTooltipContent />} />

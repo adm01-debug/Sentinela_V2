@@ -139,7 +139,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
   const temVoltar = ROTAS_DE_DETALHE.some((rota) => matchPath(rota, location.pathname));
 
   return (
-    <header className="border-border/60 bg-background/95 sticky top-0 z-30 flex h-14 items-center gap-2 border-b px-3 backdrop-blur-sm sm:px-4 md:h-12">
+    <header className="border-border/60 bg-background/95 sticky top-0 z-sticky flex h-14 items-center gap-2 border-b px-3 backdrop-blur-sm sm:px-4 md:h-12">
       {/* Mobile menu: em todas as telas, sempre na primeira posicao */}
       <Button
         variant="ghost"

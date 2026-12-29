@@ -21,22 +21,13 @@ interface BasePieChartProps {
   emptyDescription?: string;
 }
 
-const DEFAULT_COLORS = [
-  'hsl(0, 84%, 60%)',
-  'hsl(38, 92%, 50%)',
-  'hsl(217, 91%, 60%)',
-  'hsl(142, 76%, 36%)',
-  'hsl(262, 83%, 58%)',
-  'hsl(330, 81%, 60%)',
-];
-
 export function BasePieChart({
   data,
   height = 250,
   outerRadius = 90,
   showLabel = true,
   showLegend = true,
-  colors = DEFAULT_COLORS,
+  colors,
   valueFormatter,
   emptyTitle,
   emptyDescription,
