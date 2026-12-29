@@ -108,7 +108,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 **Onda 4 — Componentes base**
 
 - [ ] E049 — Baixar o título padrão do card de 22 para 16 px e corrigir a ordem dos títulos (A/P)
-- [x] E050 — Fazer janelas e painel lateral caberem e rolarem em tela baixa ou celular (A/P)
+- [ ] E050 — Fazer janelas e painel lateral caberem e rolarem em tela baixa ou celular (A/P)
 - [ ] E051 — Compactar as tabelas, prender o cabeçalho e alinhar os números à direita (A/M)
 - [x] E052 — Ficar com um só cabeçalho de página e alinhar 12 telas à margem das demais (A/P)
 - [ ] E053 — Igualar as folgas internas dos cartões com e sem título (A/M)
@@ -934,7 +934,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -LE 'max-h-\[85dvh\]' src/components/ui/dialog.tsx src/components/ui/alert-dialog.tsx | wc -l` deve dar 0 (hoje 2); `grep -h 'sm:space-x-2' src/components/ui/dialog.tsx src/components/ui/alert-dialog.tsx src/components/ui/sheet.tsx | wc -l` deve dar 0 (hoje 3); `grep -hF 'w-[400px] sm:w-[540px]' src/components/DashboardCustomizer.tsx src/pages/MonitoringPage.tsx | wc -l` deve dar 0 (hoje 2). Na tela: a 375×667, a janela de funcionário rola até Salvar, com 16 px de borda de cada lado e botões separados por 8 px; o painel de Monitoramento ocupa a largura do celular e rola; o menu do celular continua com 252 px.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [x]
+- Status: [ ]
 
 ### E051 — Compactar as tabelas, prender o cabeçalho e alinhar os números à direita
 
