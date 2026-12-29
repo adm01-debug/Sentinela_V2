@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b57fd9e5c2eb7836a02492b0f83a811c967f2011",
+  "sha": "60674b00e03ca3603cb6b9b0fd5d5df77bcea217",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-28 22:33 UTC",
-  "files_total": 2496,
-  "code_files": 1841,
-  "code_lines": 279402
+  "generated_at": "2026-12-29 00:30 UTC",
+  "files_total": 2500,
+  "code_files": 1845,
+  "code_lines": 279999
  },
  "version": "1.3.2",
- "facts_hash": "600e1b3478719b21",
+ "facts_hash": "c4c262fbcb962b5d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 793,
-   ".tsx": 507,
+   ".ts": 796,
+   ".tsx": 508,
    ".sql": 486,
    ".mjs": 41,
    ".py": 6,
@@ -33652,7 +33652,7 @@
     "rpc_transitive": [
      "get_ip_whitelist_info"
     ],
-    "deps_count": 61
+    "deps_count": 64
    },
    {
     "path": "",
@@ -33661,7 +33661,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -33681,7 +33681,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 30
    },
    {
     "path": "",
@@ -33710,7 +33710,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -33753,7 +33753,7 @@
      "get-mapbox-token"
     ],
     "rpc_transitive": [],
-    "deps_count": 63
+    "deps_count": 65
    },
    {
     "path": "",
@@ -33769,7 +33769,7 @@
      "admin-remove-user"
     ],
     "rpc_transitive": [],
-    "deps_count": 55
+    "deps_count": 56
    },
    {
     "path": "",
@@ -33807,7 +33807,7 @@
      "get_user_permissions",
      "has_permission"
     ],
-    "deps_count": 28
+    "deps_count": 30
    },
    {
     "path": "",
@@ -33821,7 +33821,7 @@
      "send-scheduled-report"
     ],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 30
    },
    {
     "path": "",
@@ -33840,7 +33840,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "",
@@ -33852,7 +33852,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 42
+    "deps_count": 43
    },
    {
     "path": "",
@@ -33868,7 +33868,7 @@
      "admin-remove-user"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -33884,7 +33884,7 @@
      "admin-remove-user"
     ],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 29
    },
    {
     "path": "*",
@@ -33947,7 +33947,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "/attendance",
@@ -33965,7 +33965,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "/compliance",
@@ -33983,7 +33983,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "/departments/:id, ROUTES.DEPARTMENT_DETAIL",
@@ -33997,7 +33997,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "/devices",
@@ -34008,7 +34008,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 36
    },
    {
     "path": "/docs/api",
@@ -34044,7 +34044,7 @@
      "award-gamification-points"
     ],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "/hours-tracking",
@@ -34080,7 +34080,7 @@
      "send-webhook"
     ],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "/integrations/whatsapp",
@@ -34096,7 +34096,7 @@
      "sync-whatsapp-templates"
     ],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "/internet-access",
@@ -34107,7 +34107,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "/monitoring",
@@ -34129,7 +34129,7 @@
      "consume_rate_limit",
      "get_user_company_id"
     ],
-    "deps_count": 44
+    "deps_count": 46
    },
    {
     "path": "/organization/chart",
@@ -34147,7 +34147,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 27
    },
    {
     "path": "/reports/:id",
@@ -34158,7 +34158,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "/reports/custom",
@@ -34167,7 +34167,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 55
+    "deps_count": 57
    },
    {
     "path": "/reports/metrics",
@@ -34188,7 +34188,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "/time-clock",
@@ -34215,7 +34215,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "/violations",
@@ -34231,7 +34231,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 50
+    "deps_count": 52
    },
    {
     "path": "/violations/:id",
@@ -34252,7 +34252,7 @@
      "notify-dispute-decision"
     ],
     "rpc_transitive": [],
-    "deps_count": 44
+    "deps_count": 46
    },
    {
     "path": "/work-schedules",
@@ -34271,7 +34271,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "ROUTES.ACTIVITIES",
@@ -34299,7 +34299,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "ROUTES.AI_RECOMMENDATIONS",
@@ -34335,7 +34335,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 97
+    "deps_count": 99
    },
    {
     "path": "ROUTES.ANALYTICS",
@@ -34379,7 +34379,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 63
+    "deps_count": 64
    },
    {
     "path": "ROUTES.ANALYTICS_TRENDS",
@@ -34412,7 +34412,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 73
+    "deps_count": 76
    },
    {
     "path": "ROUTES.EMPLOYEES",
@@ -34428,7 +34428,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "ROUTES.EMPLOYEE_CREATE",
@@ -34476,7 +34476,7 @@
      "notify-dispute-decision"
     ],
     "rpc_transitive": [],
-    "deps_count": 128
+    "deps_count": 131
    },
    {
     "path": "ROUTES.HELP",
@@ -34500,7 +34500,7 @@
      "generate-report"
     ],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 36
    },
    {
     "path": "ROUTES.RESET_PASSWORD",
@@ -34527,7 +34527,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "ROUTES.SETTINGS",
@@ -34546,7 +34546,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "ROUTES.SETTINGS_API",
@@ -34558,7 +34558,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "ROUTES.SETTINGS_BILLING",
@@ -34572,7 +34572,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "ROUTES.SETTINGS_INTEGRATIONS",
@@ -34596,7 +34596,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "ROUTES.SETTINGS_PROFILE",
@@ -34607,7 +34607,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "ROUTES.SETTINGS_SECURITY",
@@ -34619,7 +34619,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "ROUTES.TEAM_DETAIL",
@@ -34631,7 +34631,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    }
   ],
   "edge_functions": [
@@ -37577,7 +37577,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 261,
+  "components_count": 262,
   "hooks": [
    {
     "name": "useContacts",
@@ -38672,6 +38672,14 @@
     "file": "src/hooks/useRetentionPoliciesPage.ts"
    },
    {
+    "name": "useOpenerTracking",
+    "file": "src/hooks/useReturnFocus.ts"
+   },
+   {
+    "name": "useReturnFocus",
+    "file": "src/hooks/useReturnFocus.ts"
+   },
+   {
     "name": "useRiskScores",
     "file": "src/hooks/useRiskScores.ts"
    },
@@ -39599,7 +39607,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 54,
+   "lines": 57,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -39615,6 +39623,7 @@
    "imports_modules": [
     "src/App",
     "src/components",
+    "src/hooks",
     "src/i18n",
     "src/index.css",
     "src/lib",
@@ -39629,8 +39638,8 @@
   },
   {
    "module": "src/components",
-   "files": 261,
-   "lines": 37511,
+   "files": 262,
+   "lines": 37689,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -39838,22 +39847,25 @@
   },
   {
    "module": "src/constants",
-   "files": 3,
-   "lines": 250,
+   "files": 4,
+   "lines": 510,
    "tables": [],
    "exports": [
     "index.ts: APP_NAME, APP_VERSION, PAGINATION, DATE_FORMATS, STATUS_COLORS, SEVERITY_COLORS",
+    "labels.ts: label, PROJECT_STATUS, TASK_PRIORITY, ATTENDANCE_STATUS, EMPLOYEE_STATUS, GEOFENCE_EVENT",
     "permissions.ts: PERMISSIONS, ROLE_PERMISSIONS, Permission, Role",
     "routes.ts: ROUTES, generateRoute, PUBLIC_ROUTES, ADMIN_ROUTES, SETTINGS_ROUTES"
    ],
    "docs": [
     "index.ts: ============================================================ CONSTANTS BARREL FILE - SENTINELA v20 ============================================================",
+    "labels.ts: Dicionários de rótulos por assunto. Regra da casa: nenhuma tela mostra o código do banco. Quando o valor não está no dicionário, `label` devolve \"Outro\" em vez de vazar o código.",
     "routes.ts: ============================================================ ROUTES CONSTANTS - SENTINELA v20 Rotas da aplicação centralizadas ============================================================"
    ],
    "deps": [],
    "imports_modules": [],
    "file_list": [
     "src/constants/index.ts",
+    "src/constants/labels.ts",
     "src/constants/permissions.ts",
     "src/constants/routes.ts"
    ]
@@ -39904,8 +39916,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 193,
-   "lines": 32963,
+   "files": 194,
+   "lines": 33036,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40268,8 +40280,8 @@
   },
   {
    "module": "src/lib",
-   "files": 48,
-   "lines": 4782,
+   "files": 49,
+   "lines": 4845,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -40292,6 +40304,7 @@
     "structuredData.ts: injectStructuredData",
     "uebaLevels.ts: RiskLevel, RiskLevelMeta, levelFromScore, getLevelMeta, RISK_LEVEL_ORDER",
     "utils.ts: cn",
+    "violation-labels.ts: humanizeCode, violationStatusLabel, violationTypeLabel",
     "webVitals.ts: initWebVitals, getNavigationTiming",
     "boundary.tsx: ErrorBoundary",
     "handler.ts: AppError, handleError, isNetworkError, isAuthError, createError",
@@ -40354,6 +40367,7 @@
     "src/lib/supabase.ts",
     "src/lib/uebaLevels.ts",
     "src/lib/utils.ts",
+    "src/lib/violation-labels.ts",
     "src/lib/webVitals.ts",
     "src/lib/__tests__/error-boundary.test.tsx",
     "src/lib/__tests__/pacotePericial.test.ts",
@@ -40389,7 +40403,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 43088,
+   "lines": 43103,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40717,7 +40731,7 @@
   {
    "module": "src/test",
    "files": 155,
-   "lines": 25147,
+   "lines": 25151,
    "tables": [
     "application_rules",
     "badges",
@@ -40982,7 +40996,7 @@
   {
    "module": "src/utils",
    "files": 16,
-   "lines": 2383,
+   "lines": 2384,
    "tables": [
     "report_signatures",
     "screen_captures"
@@ -51216,6 +51230,10 @@
    {
     "file": "src/components/security/NotificationSettings.tsx",
     "text": "Permission Request Button */}"
+   },
+   {
+    "file": "src/constants/labels.ts",
+    "text": "* Regra da casa: nenhuma tela mostra o código do banco. Quando o valor não"
    },
    {
     "file": "src/guards/index.tsx",
@@ -62282,6 +62300,21 @@
     "value": "\"session-recordings\""
    },
    {
+    "file": "src/hooks/useReturnFocus.ts",
+    "name": "FOCUSABLE_SELECTOR",
+    "value": "\"button, [role='"
+   },
+   {
+    "file": "src/hooks/useReturnFocus.ts",
+    "name": "WINDOW_SELECTOR",
+    "value": "\"[role='"
+   },
+   {
+    "file": "src/hooks/useReturnFocus.ts",
+    "name": "OPENER_WINDOW_MS",
+    "value": "1000"
+   },
+   {
     "file": "src/hooks/useSIEMPage.ts",
     "name": "OUTBOX_LIMIT",
     "value": "200"
@@ -64011,6 +64044,12 @@
     "field": "status",
     "value": "under_review",
     "kind": "compara"
+   },
+   {
+    "file": "src/constants/labels.ts",
+    "field": "role",
+    "value": "Papéis",
+    "kind": "escreve"
    },
    {
     "file": "src/data/settingsData.ts",
@@ -66233,12 +66272,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/pages/ScheduledReportsPage.tsx",
-    "field": "status",
-    "value": "success",
-    "kind": "compara"
-   },
-   {
     "file": "src/pages/Settings.tsx",
     "field": "status",
     "value": "allowed",
@@ -66333,12 +66366,6 @@
     "field": "status",
     "value": "completed",
     "kind": "filtra"
-   },
-   {
-    "file": "src/pages/UsersPage.tsx",
-    "field": "role",
-    "value": "object",
-    "kind": "compara"
    },
    {
     "file": "src/pages/UsersPage.tsx",
@@ -71307,6 +71334,22 @@
    {
     "file": "src/components/ui/__tests__/loading-exports.test.tsx",
     "name": "SegmentedProgress pinta os segmentos concluidos"
+   },
+   {
+    "file": "src/components/ui/__tests__/return-focus.test.tsx",
+    "name": "foco devolvido ao botão que abriu a janela"
+   },
+   {
+    "file": "src/components/ui/__tests__/return-focus.test.tsx",
+    "name": "volta ao gatilho ao fechar o Dialog com Esc"
+   },
+   {
+    "file": "src/components/ui/__tests__/return-focus.test.tsx",
+    "name": "volta ao gatilho ao fechar o Sheet com Esc"
+   },
+   {
+    "file": "src/components/ui/__tests__/return-focus.test.tsx",
+    "name": "volta ao gatilho ao confirmar a exclusão no AlertDialog"
    },
    {
     "file": "src/components/ui/__tests__/search-input.test.tsx",
@@ -90583,6 +90626,9 @@
       "filtra:supabase/functions/slack-weekly-digest/index.ts",
       "filtra:supabase/functions/sync-whatsapp-templates/index.ts"
      ],
+     "Papéis": [
+      "escreve:src/constants/labels.ts"
+     ],
      "object": [
       "compara:src/pages/UsersPage.tsx"
      ],
@@ -103431,7 +103477,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 19,
+   "lines": 22,
    "exports": [
     "function App"
    ],
@@ -103495,7 +103541,7 @@
   },
   "src/components/ActivityTable.tsx": {
    "path": "src/components/ActivityTable.tsx",
-   "lines": 87,
+   "lines": 89,
    "exports": [
     "const ActivityTable"
    ]
@@ -103554,7 +103600,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 513,
+   "lines": 517,
    "exports": [
     "const AppSidebar"
    ],
@@ -103636,7 +103682,7 @@
   },
   "src/components/DashboardCustomizer.tsx": {
    "path": "src/components/DashboardCustomizer.tsx",
-   "lines": 153,
+   "lines": 154,
    "exports": [
     "function DashboardCustomizer"
    ]
@@ -103678,7 +103724,7 @@
   },
   "src/components/EmployeeHeader.tsx": {
    "path": "src/components/EmployeeHeader.tsx",
-   "lines": 129,
+   "lines": 130,
    "exports": [
     "const EmployeeHeader"
    ],
@@ -103738,7 +103784,7 @@
   },
   "src/components/Header.tsx": {
    "path": "src/components/Header.tsx",
-   "lines": 450,
+   "lines": 454,
    "exports": [
     "const Header"
    ],
@@ -104129,7 +104175,7 @@
   },
   "src/components/ScreenCapturesCard.tsx": {
    "path": "src/components/ScreenCapturesCard.tsx",
-   "lines": 666,
+   "lines": 667,
    "exports": [
     "const ScreenCapturesCard"
    ],
@@ -104273,14 +104319,14 @@
   },
   "src/components/ViolationsByTypeChart.tsx": {
    "path": "src/components/ViolationsByTypeChart.tsx",
-   "lines": 106,
+   "lines": 109,
    "exports": [
     "function ViolationsByTypeChart"
    ]
   },
   "src/components/ViolationsDrilldownDialog.tsx": {
    "path": "src/components/ViolationsDrilldownDialog.tsx",
-   "lines": 302,
+   "lines": 303,
    "exports": [
     "interface DrilldownDateRange",
     "function ViolationsDrilldownDialog"
@@ -104447,7 +104493,7 @@
   },
   "src/components/admin/SlackDlqCard.tsx": {
    "path": "src/components/admin/SlackDlqCard.tsx",
-   "lines": 312,
+   "lines": 315,
    "exports": [
     "function SlackDlqCard"
    ],
@@ -105229,7 +105275,7 @@
   },
   "src/components/disputes/DisputeSlaAlertsCard.tsx": {
    "path": "src/components/disputes/DisputeSlaAlertsCard.tsx",
-   "lines": 82,
+   "lines": 83,
    "exports": [
     "function DisputeSlaAlertsCard"
    ]
@@ -105311,7 +105357,7 @@
   },
   "src/components/employees/EmployeeViolationsTab.tsx": {
    "path": "src/components/employees/EmployeeViolationsTab.tsx",
-   "lines": 130,
+   "lines": 132,
    "exports": [
     "function EmployeeViolationsTab"
    ]
@@ -105442,7 +105488,7 @@
   },
   "src/components/geofence/GeofencePositionCheck.tsx": {
    "path": "src/components/geofence/GeofencePositionCheck.tsx",
-   "lines": 177,
+   "lines": 178,
    "exports": [
     "function GeofencePositionCheck"
    ],
@@ -105558,7 +105604,7 @@
   },
   "src/components/layout/BottomNav.tsx": {
    "path": "src/components/layout/BottomNav.tsx",
-   "lines": 78,
+   "lines": 80,
    "exports": [
     "const BottomNav"
    ]
@@ -105777,7 +105823,7 @@
   },
   "src/components/recordings/RecordingEventTimeline.tsx": {
    "path": "src/components/recordings/RecordingEventTimeline.tsx",
-   "lines": 117,
+   "lines": 118,
    "exports": [
     "const RecordingEventTimeline"
    ]
@@ -106054,7 +106100,7 @@
   },
   "src/components/security/SecurityAlertsTab.tsx": {
    "path": "src/components/security/SecurityAlertsTab.tsx",
-   "lines": 192,
+   "lines": 193,
    "exports": [
     "type AlertSeverity",
     "const SecurityAlertsTab"
@@ -106273,7 +106319,7 @@
   },
   "src/components/security/WebAuthnSettings.tsx": {
    "path": "src/components/security/WebAuthnSettings.tsx",
-   "lines": 384,
+   "lines": 386,
    "exports": [
     "const WebAuthnSettings"
    ]
@@ -106559,7 +106605,7 @@
   },
   "src/components/ui/alert-dialog.tsx": {
    "path": "src/components/ui/alert-dialog.tsx",
-   "lines": 105
+   "lines": 113
   },
   "src/components/ui/alert.tsx": {
    "path": "src/components/ui/alert.tsx",
@@ -106647,7 +106693,7 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 145,
+   "lines": 153,
    "exports": [
     "interface DialogContentProps"
    ]
@@ -106770,7 +106816,7 @@
   },
   "src/components/ui/sheet.tsx": {
    "path": "src/components/ui/sheet.tsx",
-   "lines": 108
+   "lines": 120
   },
   "src/components/ui/skeleton.tsx": {
    "path": "src/components/ui/skeleton.tsx",
@@ -106874,6 +106920,17 @@
     "SegmentedProgress pinta os segmentos concluidos"
    ]
   },
+  "src/components/ui/__tests__/return-focus.test.tsx": {
+   "path": "src/components/ui/__tests__/return-focus.test.tsx",
+   "lines": 116,
+   "is_test": true,
+   "tests": [
+    "foco devolvido ao botão que abriu a janela",
+    "volta ao gatilho ao fechar o Dialog com Esc",
+    "volta ao gatilho ao fechar o Sheet com Esc",
+    "volta ao gatilho ao confirmar a exclusão no AlertDialog"
+   ]
+  },
   "src/components/ui/__tests__/search-input.test.tsx": {
    "path": "src/components/ui/__tests__/search-input.test.tsx",
    "lines": 24,
@@ -106956,7 +107013,7 @@
   },
   "src/components/violations/ViolationDetailDialog.tsx": {
    "path": "src/components/violations/ViolationDetailDialog.tsx",
-   "lines": 289,
+   "lines": 290,
    "exports": [
     "function ViolationDetailDialog"
    ],
@@ -107025,7 +107082,7 @@
   },
   "src/components/violations/ViolationTimelineDialog.tsx": {
    "path": "src/components/violations/ViolationTimelineDialog.tsx",
-   "lines": 548,
+   "lines": 551,
    "exports": [
     "function ViolationTimelineDialog"
    ],
@@ -107114,6 +107171,41 @@
     "REFRESH_THRESHOLD: 5 * 60 * 1000, // 5 minutes before expiry",
     "TIMEOUT: 30 * 60 * 1000, // 30 minutes"
    ]
+  },
+  "src/constants/labels.ts": {
+   "path": "src/constants/labels.ts",
+   "lines": 260,
+   "exports": [
+    "function label",
+    "const PROJECT_STATUS",
+    "const TASK_PRIORITY",
+    "const ATTENDANCE_STATUS",
+    "const EMPLOYEE_STATUS",
+    "const GEOFENCE_EVENT",
+    "const PLAN",
+    "const ROLE",
+    "const PERMISSION_ACTION",
+    "const PERMISSION_MODULE",
+    "const REPORT_TYPE",
+    "const REPORT_STATUS",
+    "const DEVICE_TYPE",
+    "const MESSAGE_STATUS",
+    "const DRILL_KIND",
+    "const WORKSPACE_STATUS",
+    "const DASHBOARD_WIDGET_TYPE",
+    "const AUDIT_EVENT"
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "Papéis",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Regra da casa: nenhuma tela mostra o código do banco. Quando o valor não"
+   ],
+   "doc": "Dicionários de rótulos por assunto. Regra da casa: nenhuma tela mostra o código do banco. Quando o valor não está no dicionário, `label` devolve \"Outro\" em vez de vazar o código."
   },
   "src/constants/permissions.ts": {
    "path": "src/constants/permissions.ts",
@@ -107711,7 +107803,7 @@
   },
   "src/hooks/useAlerts.ts": {
    "path": "src/hooks/useAlerts.ts",
-   "lines": 112,
+   "lines": 113,
    "exports": [
     "const useAlerts",
     "const useAlert",
@@ -109387,7 +109479,7 @@
   },
   "src/hooks/useDailyJourney.ts": {
    "path": "src/hooks/useDailyJourney.ts",
-   "lines": 242,
+   "lines": 244,
    "exports": [
     "interface DailyJourneySummary",
     "interface DailyJourneyResult",
@@ -109473,7 +109565,7 @@
   },
   "src/hooks/useDashboard.ts": {
    "path": "src/hooks/useDashboard.ts",
-   "lines": 474,
+   "lines": 475,
    "exports": [
     "const chartDays",
     "const localDateISO",
@@ -109748,7 +109840,7 @@
   },
   "src/hooks/useDashboardWidgets.ts": {
    "path": "src/hooks/useDashboardWidgets.ts",
-   "lines": 269,
+   "lines": 270,
    "exports": [
     "interface DashboardTask",
     "function useDashboardTasks",
@@ -113444,7 +113536,7 @@
   },
   "src/hooks/useNotifications.ts": {
    "path": "src/hooks/useNotifications.ts",
-   "lines": 144,
+   "lines": 145,
    "exports": [
     "interface HeaderNotification",
     "function useHeaderNotifications",
@@ -114658,7 +114750,7 @@
   },
   "src/hooks/useRecordingSessions.ts": {
    "path": "src/hooks/useRecordingSessions.ts",
-   "lines": 247,
+   "lines": 248,
    "exports": [
     "const RECORDINGS_BUCKET",
     "type RecordingStatus",
@@ -114983,6 +115075,32 @@
    ],
    "hooks": [
     "useRetentionPoliciesPage"
+   ]
+  },
+  "src/hooks/useReturnFocus.ts": {
+   "path": "src/hooks/useReturnFocus.ts",
+   "lines": 65,
+   "exports": [
+    "function useOpenerTracking",
+    "function useReturnFocus"
+   ],
+   "params": [
+    {
+     "name": "FOCUSABLE_SELECTOR",
+     "value": "\"button, [role='"
+    },
+    {
+     "name": "WINDOW_SELECTOR",
+     "value": "\"[role='"
+    },
+    {
+     "name": "OPENER_WINDOW_MS",
+     "value": "1000"
+    }
+   ],
+   "hooks": [
+    "useOpenerTracking",
+    "useReturnFocus"
    ]
   },
   "src/hooks/useRiskScores.ts": {
@@ -115503,7 +115621,7 @@
   },
   "src/hooks/useSecurityNotifications.ts": {
    "path": "src/hooks/useSecurityNotifications.ts",
-   "lines": 192,
+   "lines": 193,
    "exports": [
     "function useSecurityNotifications"
    ],
@@ -118095,6 +118213,16 @@
    ],
    "doc": "Barrel export for all utility functions. Individual modules can be imported directly for tree-shaking: import { formatDate } from '@/lib/utils/date'; Or use the barrel export for convenience: import { cn, formatDate, capitalize } from '@/lib/utils';"
   },
+  "src/lib/violation-labels.ts": {
+   "path": "src/lib/violation-labels.ts",
+   "lines": 63,
+   "exports": [
+    "function humanizeCode",
+    "function violationStatusLabel",
+    "function violationTypeLabel"
+   ],
+   "doc": "Vocabulario unico de status e tipo de violacao (E134). Antes desta fonte as telas mostravam o codigo cru do banco (\"investigating\", \"usb_device\"). Aqui o codigo conhecido vira nome em portugues, o desconhecido ganha a primeira letra maiuscula e espaco no lugar do sublinhado, e o texto que ja vem esc …"
+  },
   "src/lib/webVitals.ts": {
    "path": "src/lib/webVitals.ts",
    "lines": 109,
@@ -118944,7 +119072,7 @@
   },
   "src/pages/AuditLogPage.tsx": {
    "path": "src/pages/AuditLogPage.tsx",
-   "lines": 270,
+   "lines": 271,
    "exports": [
     "function AuditLogPage"
    ],
@@ -119012,7 +119140,7 @@
   },
   "src/pages/CalendarPage.tsx": {
    "path": "src/pages/CalendarPage.tsx",
-   "lines": 256,
+   "lines": 249,
    "exports": [
     "function CalendarPage"
    ],
@@ -119119,7 +119247,7 @@
   },
   "src/pages/CustomReportsPage.tsx": {
    "path": "src/pages/CustomReportsPage.tsx",
-   "lines": 168,
+   "lines": 169,
    "exports": [
     "function CustomReportsPage"
    ],
@@ -119194,7 +119322,7 @@
   },
   "src/pages/DevicesPage.tsx": {
    "path": "src/pages/DevicesPage.tsx",
-   "lines": 645,
+   "lines": 646,
    "exports": [
     "function DevicesPage"
    ],
@@ -119741,7 +119869,7 @@
   },
   "src/pages/ProjectsPage.tsx": {
    "path": "src/pages/ProjectsPage.tsx",
-   "lines": 782,
+   "lines": 783,
    "exports": [
     "default ProjectsPage"
    ],
@@ -119809,7 +119937,7 @@
   },
   "src/pages/ReportDetailPage.tsx": {
    "path": "src/pages/ReportDetailPage.tsx",
-   "lines": 128,
+   "lines": 129,
    "exports": [
     "function ReportDetailPage"
    ],
@@ -119864,7 +119992,7 @@
   },
   "src/pages/RolesPage.tsx": {
    "path": "src/pages/RolesPage.tsx",
-   "lines": 375,
+   "lines": 376,
    "exports": [
     "function RolesPage"
    ],
@@ -119885,16 +120013,11 @@
   },
   "src/pages/ScheduledReportsPage.tsx": {
    "path": "src/pages/ScheduledReportsPage.tsx",
-   "lines": 472,
+   "lines": 473,
    "exports": [
     "function ScheduledReportsPage"
    ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "success",
-     "kind": "compara"
-    },
     {
      "field": "status",
      "value": "success",
@@ -120174,7 +120297,7 @@
   },
   "src/pages/UserDetailPage.tsx": {
    "path": "src/pages/UserDetailPage.tsx",
-   "lines": 154,
+   "lines": 155,
    "exports": [
     "function UserDetailPage"
    ],
@@ -120185,16 +120308,11 @@
   },
   "src/pages/UsersPage.tsx": {
    "path": "src/pages/UsersPage.tsx",
-   "lines": 218,
+   "lines": 223,
    "exports": [
     "function UsersPage"
    ],
    "status_values": [
-    {
-     "field": "role",
-     "value": "object",
-     "kind": "compara"
-    },
     {
      "field": "role",
      "value": "object",
@@ -120207,7 +120325,7 @@
   },
   "src/pages/VerifyReportPage.tsx": {
    "path": "src/pages/VerifyReportPage.tsx",
-   "lines": 270,
+   "lines": 271,
    "exports": [
     "function VerifyReportPage"
    ],
@@ -120270,7 +120388,7 @@
   },
   "src/pages/ViolationDetailPage.tsx": {
    "path": "src/pages/ViolationDetailPage.tsx",
-   "lines": 299,
+   "lines": 302,
    "exports": [
     "function ViolationDetailPage"
    ],
@@ -120304,7 +120422,7 @@
   },
   "src/pages/ViolationsPage.tsx": {
    "path": "src/pages/ViolationsPage.tsx",
-   "lines": 908,
+   "lines": 906,
    "exports": [
     "function ViolationsPage"
    ],
@@ -120348,7 +120466,7 @@
   },
   "src/pages/WhatsAppIntegrationPage.tsx": {
    "path": "src/pages/WhatsAppIntegrationPage.tsx",
-   "lines": 408,
+   "lines": 409,
    "exports": [
     "function WhatsAppIntegrationPage"
    ],
@@ -120674,7 +120792,7 @@
   },
   "src/pages/admin/DLPIncidentsPage.tsx": {
    "path": "src/pages/admin/DLPIncidentsPage.tsx",
-   "lines": 157,
+   "lines": 158,
    "exports": [
     "function DLPIncidentsPage"
    ],
@@ -120707,7 +120825,7 @@
   },
   "src/pages/admin/DLPPoliciesPage.tsx": {
    "path": "src/pages/admin/DLPPoliciesPage.tsx",
-   "lines": 457,
+   "lines": 458,
    "exports": [
     "function DLPPoliciesPage"
    ],
@@ -120770,7 +120888,7 @@
   },
   "src/pages/admin/DisasterRecoveryPage.tsx": {
    "path": "src/pages/admin/DisasterRecoveryPage.tsx",
-   "lines": 448,
+   "lines": 449,
    "exports": [
     "function DisasterRecoveryPage"
    ],
@@ -121488,7 +121606,7 @@
   },
   "src/pages/admin/PlanRequestsPage.tsx": {
    "path": "src/pages/admin/PlanRequestsPage.tsx",
-   "lines": 215,
+   "lines": 218,
    "exports": [
     "function PlanRequestsPage"
    ],
@@ -124998,7 +125116,7 @@
   },
   "src/test/header-enhanced.test.tsx": {
    "path": "src/test/header-enhanced.test.tsx",
-   "lines": 273,
+   "lines": 275,
    "is_test": true,
    "tests": [
     "Header Enhanced Features",
@@ -125027,7 +125145,7 @@
   },
   "src/test/header-feedback.test.tsx": {
    "path": "src/test/header-feedback.test.tsx",
-   "lines": 136,
+   "lines": 137,
    "is_test": true,
    "tests": [
     "Header - feedback",
@@ -125038,7 +125156,7 @@
   },
   "src/test/header-help-center.test.tsx": {
    "path": "src/test/header-help-center.test.tsx",
-   "lines": 94,
+   "lines": 95,
    "is_test": true,
    "tests": [
     "Header - central de ajuda alcancavel",
@@ -129184,7 +129302,7 @@
   },
   "src/utils/violationsPdf.ts": {
    "path": "src/utils/violationsPdf.ts",
-   "lines": 728,
+   "lines": 729,
    "exports": [
     "interface ViolationsPdfPayload",
     "const generateViolationsPdf"
@@ -140958,10 +141076,150 @@
   }
  },
  "git": {
-  "sha": "b57fd9e5c2eb7836a02492b0f83a811c967f2011",
+  "sha": "60674b00e03ca3603cb6b9b0fd5d5df77bcea217",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "60674b00e",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(i18n): mostrar status, plano, papel, permissão e tipo em português nas demais telas (E135) (#980)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/DashboardCustomizer.tsx",
+     "src/components/EmployeeHeader.tsx",
+     "src/components/geofence/GeofencePositionCheck.tsx",
+     "src/components/security/WebAuthnSettings.tsx",
+     "src/constants/labels.ts",
+     "src/pages/AuditLogPage.tsx",
+     "src/pages/BillingSettingsPage.tsx",
+     "src/pages/CalendarPage.tsx",
+     "src/pages/CustomReportsPage.tsx",
+     "src/pages/DevicesPage.tsx",
+     "src/pages/ProjectsPage.tsx",
+     "src/pages/ReportDetailPage.tsx",
+     "src/pages/ReportsPage.tsx",
+     "src/pages/RolesPage.tsx",
+     "src/pages/ScheduledReportsPage.tsx",
+     "src/pages/UserDetailPage.tsx",
+     "src/pages/UsersPage.tsx",
+     "src/pages/VerifyReportPage.tsx",
+     "src/pages/WhatsAppIntegrationPage.tsx",
+     "src/pages/admin/DisasterRecoveryPage.tsx",
+     "src/pages/admin/PlanRequestsPage.tsx"
+    ]
+   },
+   {
+    "sha": "e9319c621",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(a11y): um só atalho para o conteúdo e nomes claros nas áreas de navegação (E130) (#975)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "index.html",
+     "src/components/AppSidebar.tsx",
+     "src/components/Header.tsx",
+     "src/components/layout/BottomNav.tsx",
+     "src/i18n/locales/de.json",
+     "src/i18n/locales/en.json",
+     "src/i18n/locales/es.json",
+     "src/i18n/locales/fr.json",
+     "src/i18n/locales/it.json",
+     "src/i18n/locales/pt.json",
+     "src/layouts/MainLayout.tsx",
+     "src/test/header-enhanced.test.tsx",
+     "src/test/header-feedback.test.tsx",
+     "src/test/header-help-center.test.tsx"
+    ]
+   },
+   {
+    "sha": "6e6aa6ceb",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(i18n): traduzir filtros, selo, botão e data da lista de Alertas (E133) (#978)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/AlertFilters.tsx",
+     "src/components/AlertList.tsx"
+    ]
+   },
+   {
+    "sha": "2c54d1c98",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(i18n): mostrar severidade, status e tipo das violações em português (E134) (#979)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/ScreenCapturesCard.tsx",
+     "src/components/ViolationsByTypeChart.tsx",
+     "src/components/ViolationsDrilldownDialog.tsx",
+     "src/components/admin/SlackDlqCard.tsx",
+     "src/components/admin/SlackFallbackHistoryCard.tsx",
+     "src/components/disputes/DisputeSlaAlertsCard.tsx",
+     "src/components/employees/EmployeeViolationsTab.tsx",
+     "src/components/recordings/RecordingEventTimeline.tsx",
+     "src/components/security/SecurityAlertsTab.tsx",
+     "src/components/violations/ViolationDetailDialog.tsx",
+     "src/components/violations/ViolationTimelineDialog.tsx",
+     "src/hooks/useAlerts.ts",
+     "src/hooks/useDailyJourney.ts",
+     "src/hooks/useDashboard.ts",
+     "src/hooks/useDashboardWidgets.ts",
+     "src/hooks/useNotifications.ts",
+     "src/hooks/useRecordingSessions.ts",
+     "src/hooks/useSecurityNotifications.ts",
+     "src/lib/violation-labels.ts",
+     "src/pages/ViolationDetailPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/admin/DLPIncidentsPage.tsx",
+     "src/pages/admin/DLPPoliciesPage.tsx",
+     "src/utils/violationsPdf.ts"
+    ]
+   },
+   {
+    "sha": "3abcb1e71",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(i18n): traduzir filtros, tabela e gráfico da tela Atividades (E132) (#977)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/ActivityFilters.tsx",
+     "src/components/ActivityTable.tsx",
+     "src/components/ApplicationBreakdown.tsx"
+    ]
+   },
+   {
+    "sha": "8042a13ed",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(a11y): traduzir os textos em inglês dos componentes base (E131) (#976)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/ui/breadcrumb.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/input.tsx",
+     "src/components/ui/pagination.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/hooks/useSkipLinks.ts",
+     "src/test/breadcrumbs.test.tsx"
+    ]
+   },
+   {
+    "sha": "fde404d1d",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(a11y): devolver o foco ao botão que abriu a janela (E129) (#974)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/App.tsx",
+     "src/components/ui/__tests__/return-focus.test.tsx",
+     "src/components/ui/alert-dialog.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/hooks/useReturnFocus.ts"
+    ]
+   },
    {
     "sha": "b57fd9e5c",
     "date": "2026-12-28",
@@ -141361,111 +141619,6 @@
      "src/pages/DashboardPage.tsx",
      "src/pages/dashboard/DashboardCards.tsx"
     ]
-   },
-   {
-    "sha": "d0851d773",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(form): campo, lista e area de texto mostram borda vermelha quando ha erro (#936)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/forms/index.tsx",
-     "src/components/security/IPWhitelistManager.tsx",
-     "src/components/ui/input.tsx",
-     "src/components/ui/select.tsx",
-     "src/components/ui/textarea.tsx"
-    ]
-   },
-   {
-    "sha": "d001a74ce",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(ux): um aviso por acao, sem repetir a mensagem tecnica do banco (#935)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/EmployeeEditDialog.tsx",
-     "src/components/EmployeeHeader.tsx",
-     "src/hooks/useAppCategories.ts",
-     "src/hooks/useDeleteSubjectData.ts",
-     "src/hooks/useEmployeesPage.ts",
-     "src/hooks/useEvidenceExports.ts",
-     "src/hooks/useFeedback.ts",
-     "src/hooks/useFocusTime.ts",
-     "src/hooks/useUsers.ts",
-     "src/hooks/useViolationDisputes.ts",
-     "src/lib/queryClient.ts",
-     "src/pages/ProjectsPage.tsx",
-     "src/pages/TimesheetsPage.tsx"
-    ]
-   },
-   {
-    "sha": "d785fbf97",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(exclusoes): pedir confirmacao citando o item em 9 acoes destrutivas (E105) (#934)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/SavedFiltersBar.tsx",
-     "src/components/productivity/AppCategoryManager.tsx",
-     "src/components/reports/ReportRunsPanel.tsx",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/admin/FinopsPage.tsx",
-     "src/pages/admin/SsoSettingsPage.tsx"
-    ]
-   },
-   {
-    "sha": "c844cc959",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(dispositivos): confirmar antes de remover ou desativar (E104) (#933)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/DevicesPage.tsx"
-    ]
-   },
-   {
-    "sha": "142a31fa6",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(time-clock,timesheets,schedules): travar botoes durante a gravacao (#932)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/prettier-baseline.json",
-     "src/hooks/useWorkSchedulesPage.ts",
-     "src/pages/TimeClockPage.tsx",
-     "src/pages/TimesheetsPage.tsx",
-     "src/pages/WorkSchedulesPage.tsx"
-    ]
-   },
-   {
-    "sha": "d31912746",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(funcionarios): esqueleto durante a carga e botao de criar que funciona (E102) (#931)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/employees/EmployeeTable.tsx",
-     "src/pages/EmployeesPage.tsx"
-    ]
-   },
-   {
-    "sha": "cf074c1bf",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(alertas): estados de vazio e erro, confirmacao e Cancelar (E098-E101) (#930)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/AlertList.tsx",
-     "src/hooks/useAlerts.ts",
-     "src/pages/AlertsPage.tsx",
-     "src/pages/ViolationsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141475,11 +141628,31 @@
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    19
+    15
    ],
    [
     "scripts/ci/eslint-baseline.json",
-    14
+    11
+   ],
+   [
+    "src/pages/ProjectsPage.tsx",
+    3
+   ],
+   [
+    "src/pages/RolesPage.tsx",
+    3
+   ],
+   [
+    "src/pages/UsersPage.tsx",
+    3
+   ],
+   [
+    "src/components/admin/SlackDlqCard.tsx",
+    3
+   ],
+   [
+    "src/pages/ViolationsPage.tsx",
+    3
    ],
    [
     "package-lock.json",
@@ -141487,10 +141660,6 @@
    ],
    [
     "src/pages/admin/DisputeEscalationAuditPage.tsx",
-    3
-   ],
-   [
-    "src/hooks/useEmployeesPage.ts",
     3
    ],
    [
@@ -141506,47 +141675,31 @@
     3
    ],
    [
-    "src/pages/ViolationsPage.tsx",
-    3
-   ],
-   [
-    "src/pages/ProjectsPage.tsx",
-    3
-   ],
-   [
-    "src/pages/WorkSchedulesPage.tsx",
-    3
-   ],
-   [
-    "src/pages/TimesheetsPage.tsx",
-    3
-   ],
-   [
-    "package.json",
+    "src/components/EmployeeHeader.tsx",
     2
    ],
    [
-    "src/hooks/useMonitoringPoliciesPage.ts",
+    "src/pages/CalendarPage.tsx",
     2
    ],
    [
-    "src/hooks/useViolationRulesPage.ts",
+    "src/pages/CustomReportsPage.tsx",
     2
    ],
    [
-    "src/pages/AlertsPage.tsx",
+    "src/pages/DevicesPage.tsx",
     2
    ],
    [
-    "src/pages/admin/AcknowledgmentReportPage.tsx",
+    "src/pages/ReportDetailPage.tsx",
     2
    ],
    [
-    "src/pages/admin/ComplianceFrameworksPage.tsx",
+    "src/pages/ReportsPage.tsx",
     2
    ],
    [
-    "src/pages/admin/DisputeMetricsPage.tsx",
+    "src/pages/ScheduledReportsPage.tsx",
     2
    ]
   ]

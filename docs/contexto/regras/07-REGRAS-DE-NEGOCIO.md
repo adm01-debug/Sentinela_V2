@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b57fd9e5c2` · branch `main` · 2026-12-28 22:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `60674b00e0` · branch `main` · 2026-12-29 00:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1025,6 +1025,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `step` | `verify` | compara | `src/components/security/MFAPhoneEnroll.tsx` |
 | `role` | `Admin` | compara | `src/providers/AuthProvider.tsx`<br>`supabase/functions/delete-user-data/index.ts` |
 | `role` | `Analyst` | escreve | `supabase/functions/admin-invite-user/behavior_test.ts` |
+| `role` | `Papéis` | escreve | `src/constants/labels.ts` |
 | `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +16 |
 | `role` | `inactive` | compara, escreve | `supabase/functions/scim-v2/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
 | `role` | `object` | compara | `src/pages/UsersPage.tsx` |
@@ -2542,6 +2543,9 @@ _nenhum item encontrado_
 | `STABLE_BAND` | `2` | `src/hooks/useProductivityComparison.ts` |
 | `REAUTH_TIMEOUT_MS` | `5` | `src/hooks/useReauthentication.ts` |
 | `RECORDINGS_BUCKET` | `"session-recordings"` | `src/hooks/useRecordingSessions.ts` |
+| `FOCUSABLE_SELECTOR` | `"button, [role='` | `src/hooks/useReturnFocus.ts` |
+| `WINDOW_SELECTOR` | `"[role='` | `src/hooks/useReturnFocus.ts` |
+| `OPENER_WINDOW_MS` | `1000` | `src/hooks/useReturnFocus.ts` |
 | `OUTBOX_LIMIT` | `200` | `src/hooks/useSIEMPage.ts` |
 | `DELIVERY_LIMIT` | `100` | `src/hooks/useSIEMPage.ts` |
 | `PAUSE_MINUTES` | `15` | `src/hooks/useSIEMPage.ts` |
@@ -2739,10 +2743,7 @@ _nenhum item encontrado_
 | `MEDIA_TAXII` | `"application/stix+json;version=2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
 | `TAXII_VERSAO` | `"2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
 | `EMPRESA` | `"aaaaaaaa-0000-0000-0000-000000000001"` | `supabase/functions/stix-taxii/taxiiRules_test.ts` |
-| `PAGINA_FONTE` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
-| `LOTE_ESCRITA` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
-| `TEMPLATES_POR_PAGINA` | `100` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
-| … +10 linhas — lista completa em `context.json` | | |
+| … +13 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3320,7 +3321,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2719 testes em 234 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2723 testes em 235 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3492,6 +3493,7 @@ _nenhum item encontrado_
 | `e2e/auth.spec.ts` | 4 | deve exibir o formulario de login · deve barrar o envio com campos vazios · deve rejeitar email com formato invalido · deve alternar a visibilidade da senha |
 | `e2e/verify-report.spec.ts` | 4 | exibe o formulario de verificacao sem exigir login · botao de verificar so habilita com ID preenchido · ID so com espacos mantem o botao desabilitado · a assinatura SHA-256 e opcional |
 | `src/components/skeletons/__tests__/table-skeletons.test.tsx` | 4 | skeletons de tabela · TableSkeleton desenha a grade de colunas pedida · TableSkeleton cresce com o numero de linhas · ListSkeleton nao mostra texto de carregamento |
+| `src/components/ui/__tests__/return-focus.test.tsx` | 4 | foco devolvido ao botão que abriu a janela · volta ao gatilho ao fechar o Dialog com Esc · volta ao gatilho ao fechar o Sheet com Esc · volta ao gatilho ao confirmar a exclusão no AlertDialog |
 | `src/components/ui/__tests__/search-input.test.tsx` | 4 | SearchInput · expõe o campo com nome acessível · limpa o texto pelo botão quando há conteúdo · não mostra botão de limpar com o campo vazio |
 | `src/hooks/__tests__/activity-trilha-oficial.test.ts` | 4 | trilha de auditoria oficial · useRealtimeActivity nao le a tabela obsoleta activity_logs · useEmployeeActivity nao le a tabela obsoleta activity_logs · useEmployeeDetailPage usa entity_type plural como o trigger grava |
 | `src/hooks/__tests__/useDebounce.test.ts` | 4 | useDebounce · devolve o valor inicial imediatamente · so propaga o valor depois do atraso · cancelar o timer anterior evita propagar valor intermediario |
@@ -3775,6 +3777,7 @@ _nenhum item encontrado_
 | Closure validation | `src/components/geofence/PolygonUpload.tsx` |
 | * Offset (em segundos desde o início) para o qual o player deve saltar. */ | `src/components/recordings/RecordingPlayer.tsx` |
 | Permission Request Button */} | `src/components/security/NotificationSettings.tsx` |
+| * Regra da casa: nenhuma tela mostra o código do banco. Quando o valor não | `src/constants/labels.ts` |
 | * Exige uma permissao da matriz granular (role_permissions -> permissions). | `src/guards/index.tsx` |
 | /admin/roles, que e o que o negocio realmente controla. | `src/guards/index.tsx` |
 | * O RLS de `settings_audit_log` libera SELECT apenas para admin (policy | `src/hooks/useActivityHeatmap.ts` |
@@ -4029,5 +4032,4 @@ _nenhum item encontrado_
 | (mapa) precisa saber que o token nao expira na validade informada. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | Token publico do Mapbox nao expira; `expires_at` aqui e a validade da | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | RESPOSTA (quando o cliente deve pedir outro), nao do token. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
-| saude. Parametro desconhecido deve ser ignorado, nao derrubar o check. | `supabase/functions/health-check/healthRules.ts` |
-| … +140 linhas — lista completa em `context.json` | |
+| … +141 linhas — lista completa em `context.json` | |
