@@ -634,7 +634,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -nE 'grid gap-[46] (md|lg):grid-cols-[23]' src/pages/admin/SIEMPage.tsx src/pages/admin/IntegrationsHealthPage.tsx src/pages/admin/FinopsPage.tsx src/pages/admin/DisputeEscalationAuditPage.tsx src/pages/FontesSincronizacaoPage.tsx | wc -l` deve dar 0 (hoje 11). `grep -n 'flex flex-col gap-2 sm:flex-row' src/components/admin/SlackWebhookMttrCard.tsx | wc -l` deve dar 0 (hoje 1). `grep -n 'className="h-64"' src/pages/admin/FinopsPage.tsx | wc -l` deve dar 0 (hoje 1). `grep -n 'run?.erro &&' src/pages/FontesSincronizacaoPage.tsx | grep -v 'break-words' | wc -l` deve dar 0 (hoje 1). `grep -n 'flex items-center gap-3 rounded-md border px-3 py-2' src/pages/admin/SentimentPage.tsx | wc -l` deve dar 0 (hoje 1). Em 375px, nas 6 telas, nenhum cartão passa da tela e as tabelas rolam para o lado dentro do próprio cartão.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E030 — Parar de sobrepor as linhas do histórico de auditoria no celular
 

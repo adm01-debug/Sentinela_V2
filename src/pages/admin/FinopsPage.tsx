@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { BarChart, Bar, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { CheckCircle2, Coins, Globe2, History, Trash2, UserRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -411,7 +412,9 @@ export default function FinopsPage() {
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="nome" />
                       <YAxis />
-                      <Tooltip formatter={(v) => usd(Number(v))} />
+                      <Tooltip
+                        content={<ChartTooltipContent valueFormatter={(v) => usd(Number(v))} />}
+                      />
                       <Bar dataKey="valor" fill={colors.primary} radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
