@@ -66,20 +66,22 @@ export default function ActivityTimelinePage() {
     <div className="space-y-6">
       <PageHeader showBackButton={false} title="Linha do tempo de atividades" />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <Select value={employeeId} onValueChange={setEmployeeId}>
-          <SelectTrigger className="w-[200px]">
-            <SelectValue placeholder="Funcionário" />
-          </SelectTrigger>
-          <SelectContent>
-            {employees?.map((e) => (
-              <SelectItem key={e.id} value={e.id}>
-                {e.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <DatePicker date={date} onDateChange={(d: Date | undefined) => d && setDate(d)} />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <Select value={employeeId} onValueChange={setEmployeeId}>
+            <SelectTrigger className="w-full sm:w-[200px]">
+              <SelectValue placeholder="Funcionário" />
+            </SelectTrigger>
+            <SelectContent>
+              {employees?.map((e) => (
+                <SelectItem key={e.id} value={e.id}>
+                  {e.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <DatePicker date={date} onDateChange={(d: Date | undefined) => d && setDate(d)} />
+        </div>
       </div>
 
       <Card>
@@ -114,7 +116,7 @@ export default function ActivityTimelinePage() {
                   <div key={index} className="relative pl-10">
                     <div className="bg-primary border-background absolute left-2.5 h-3 w-3 rounded-full border-2" />
                     <div className="bg-card hover:bg-accent/50 flex items-start gap-4 rounded-lg border p-4 transition-colors">
-                      <div className="flex-1">
+                      <div className="min-w-0 flex-1 break-words">
                         <div className="flex items-center gap-2">
                           <Monitor className="text-muted-foreground h-4 w-4" />
                           <span className="font-medium">{activity.application}</span>

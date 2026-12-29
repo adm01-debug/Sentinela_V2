@@ -69,7 +69,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E017 — Dar a caixa de detalhes do tema aos 7 gráficos que mostram a caixa branca padrão (A/P)
 - [ ] E018 — Conter legendas e gráfico que saem do cartão em Violações, Gamificação e Funcionários (A/P)
 - [ ] E019 — Manter os botões da violação visíveis com descrição longa e no celular (A/P)
-- [ ] E020 — Empilhar no celular os títulos, botões e filtros que saem da tela em 8 telas (A/M)
+- [x] E020 — Empilhar no celular os títulos, botões e filtros que saem da tela em 8 telas (A/M)
 - [ ] E021 — Impedir que as abas das normas cubram o conteúdo da tela (A/P)
 - [ ] E022 — Impedir que a versão e o menu de ações saiam da tela em Dispositivos (A/P)
 - [ ] E023 — Mostrar sem corte a borda e a situação das sessões gravadas (A/P)
@@ -508,7 +508,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -lE 'flex-col gap-3 sm:flex-row' src/pages/ViolationsPage.tsx src/pages/TimesheetsPage.tsx src/pages/ProjectsPage.tsx src/pages/AdminTelemetriaPage.tsx src/pages/WebhooksPage.tsx src/pages/ActivityTimelinePage.tsx | wc -l` deve dar 6 ou mais (hoje 0). `grep -n 'className="flex gap-2">' src/pages/admin/DisputeEscalationAuditPage.tsx | wc -l` deve dar 0 (hoje 1). `grep -n '"w-\[220px\]"' src/pages/admin/ComplianceFrameworksPage.tsx | wc -l` deve dar 0 (hoje 1). Em 375px, nas 8 telas, todos os botões e filtros do topo e os botões de cada webhook aparecem inteiros, sem rolar para o lado; em 1366px nada muda de lugar.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E021 — Impedir que as abas das normas cubram o conteúdo da tela
 
