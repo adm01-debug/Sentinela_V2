@@ -147,7 +147,9 @@ export const AlertsPage = () => {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={reconhecerTodos}>Reconhecer todos</AlertDialogAction>
+            <AlertDialogAction variant="destructive" onClick={reconhecerTodos}>
+              Reconhecer todos
+            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

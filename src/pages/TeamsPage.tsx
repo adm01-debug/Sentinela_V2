@@ -386,7 +386,7 @@ export default function TeamsPage() {
               <AlertDialogAction
                 onClick={handleConfirmDelete}
                 disabled={deleteTeam.isPending}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                variant="destructive"
               >
                 {deleteTeam.isPending ? t("common.saving") : t("common.delete")}
               </AlertDialogAction>

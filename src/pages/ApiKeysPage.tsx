@@ -454,10 +454,8 @@ export default function ApiKeysPage() {
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
                 <AlertDialogAction
+                  variant={confirmAction === "delete" ? "destructive" : "default"}
                   onClick={runConfirmAction}
-                  className={
-                    confirmAction === "delete" ? "bg-destructive text-destructive-foreground" : ""
-                  }
                 >
                   Confirmar
                 </AlertDialogAction>

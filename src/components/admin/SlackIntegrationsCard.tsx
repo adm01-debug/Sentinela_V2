@@ -510,7 +510,7 @@ export function SlackIntegrationsCard() {
             <AlertDialogCancel disabled={deleteMutation.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               disabled={deleteMutation.isPending}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (!remover) return;
                 deleteMutation.mutate(remover.id, {

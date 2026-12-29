@@ -143,7 +143,7 @@ const PasskeyItem = React.memo(function PasskeyItem({ credential, onDelete, onRe
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                <AlertDialogAction onClick={() => onDelete(credential.id)} className="bg-destructive text-destructive-foreground">
+                <AlertDialogAction variant="destructive" onClick={() => onDelete(credential.id)}>
                   Remover
                 </AlertDialogAction>
               </AlertDialogFooter>

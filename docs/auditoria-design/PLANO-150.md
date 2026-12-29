@@ -118,7 +118,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
 - [x] E058 — Mostrar todos os avisos rápidos no mesmo lugar e no tema escolhido (A/M)
 - [ ] E059 — Tirar o roxo ao passar o mouse em botões, menus e linhas de lista (M/P)
-- [ ] E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE (M/P)
+- [x] E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE (M/P)
 - [ ] E061 — Encurtar para até 250 ms as animações que hoje passam disso (M/P)
 - [x] E062 — Tirar a margem extra entre o ícone e o texto dos botões (M/M)
 - [x] E063 — Ficar com um só aviso de lista vazia, com ícone de até 48 px (M/M)
@@ -1074,7 +1074,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Vermelho copiado à mão: `rg -nU -g '*.tsx' '<AlertDialogAction[^<]*bg-destructive' src | rg 'bg-destructive' | wc -l` → 0 (hoje 20); Perigosos em azul: `rg -l '<AlertDialogAction' src -g '*.tsx' -g '!*.test.tsx' -g '!BlockedIPsPanel.tsx' -g '!SessionTimeoutWarning.tsx' -g '!alert-dialog.tsx' | xargs perl -0777 -ne 'while(/<AlertDialogAction\b(.*?)<\/AlertDialogAction>/gs){print "x\n" unless $1=~/destructive/}' | wc -l` → 0 (hoje 13); Pergunta sem o item: `rg -n 'Remover classificação\?' src/pages/admin/MitreMappingPage.tsx | wc -l` → 0 (hoje 1). Em Palavras sensíveis e em Funcionários, o botão Excluir da confirmação é vermelho.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E061 — Encurtar para até 250 ms as animações que hoje passam disso
 
