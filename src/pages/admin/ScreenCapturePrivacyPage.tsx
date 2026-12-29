@@ -169,7 +169,7 @@ export default function ScreenCapturePrivacyPage() {
               onClick={() => save({ enabled: true, blurSensitive, intervalMinutes })}
               disabled={isSaving}
             >
-              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Salvar política
             </Button>
             {blurSensitive && (

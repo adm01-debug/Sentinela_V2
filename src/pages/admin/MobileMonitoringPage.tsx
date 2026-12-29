@@ -138,7 +138,7 @@ export default function MobileMonitoringPage() {
               onClick={() => handleSelectDevice(null)}
               disabled={!selectedDevice}
             >
-              <RefreshCw className="h-4 w-4" />
+              <RefreshCw className="mr-2 h-4 w-4" />
               Limpar seleção
             </Button>
           </div>
@@ -584,7 +584,7 @@ export default function MobileMonitoringPage() {
                 );
               }}
             >
-              {isUpdatingDevice ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {isUpdatingDevice ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               Salvar
             </Button>
           </div>
@@ -645,7 +645,7 @@ export default function MobileMonitoringPage() {
                 );
               }}
             >
-              {isSendingPush ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {isSendingPush ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               Enviar
             </Button>
           </div>

@@ -76,11 +76,11 @@ function CartaoNudge({
         >
           {resolvido ? (
             <>
-              <RotateCcw className="h-3 w-3" aria-hidden /> Reabrir
+              <RotateCcw className="mr-1 h-3 w-3" aria-hidden /> Reabrir
             </>
           ) : (
             <>
-              <CheckCheck className="h-3 w-3" aria-hidden /> Marcar como tratado
+              <CheckCheck className="mr-1 h-3 w-3" aria-hidden /> Marcar como tratado
             </>
           )}
         </Button>
@@ -116,7 +116,7 @@ export default function CoachingNudgesPage() {
             onClick={() => void nudges.refetch()}
             disabled={nudges.isFetching}
           >
-            <RefreshCw className={`h-4 w-4 ${nudges.isFetching ? "animate-spin" : ""}`} />
+            <RefreshCw className={`mr-2 h-4 w-4 ${nudges.isFetching ? "animate-spin" : ""}`} />
             Atualizar
           </Button>
         }

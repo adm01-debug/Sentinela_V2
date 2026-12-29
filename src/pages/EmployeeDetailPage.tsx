@@ -85,7 +85,7 @@ export default function EmployeeDetailPage() {
         description={`Detalhes e histórico de atividades de ${displayName}.`}
         actions={
           <Button variant="outline" size="sm" onClick={() => setDeleteDataOpen(true)}>
-            <Trash2 className="h-4 w-4" /> Excluir dados (LGPD)
+            <Trash2 className="mr-2 h-4 w-4" /> Excluir dados (LGPD)
           </Button>
         }
       />
@@ -200,7 +200,7 @@ export default function EmployeeDetailPage() {
               }
               disabled={journeyLoading}
             >
-              <FileDown className="h-4 w-4" /> Exportar PDF
+              <FileDown className="mr-2 h-4 w-4" /> Exportar PDF
             </Button>
             <div className="text-muted-foreground ml-auto text-sm">
               {journeyLoading ? "Carregando…" : `${journeyEvents.length} eventos`}

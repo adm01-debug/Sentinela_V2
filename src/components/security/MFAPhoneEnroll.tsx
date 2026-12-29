@@ -143,7 +143,7 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
                 Cancelar
               </Button>
               <Button type="submit" disabled={!canSubmitPhone} className="flex-1">
-                {isEnrolling && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                {isEnrolling && <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />}
                 Enviar código
               </Button>
             </div>
@@ -206,7 +206,7 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
                 : 'Reenviar código'
             }
           >
-            <RefreshCw className="h-4 w-4" aria-hidden="true" />
+            <RefreshCw className="h-4 w-4 mr-2" aria-hidden="true" />
             {resendCooldown > 0
               ? `Reenviar em ${resendCooldown}s`
               : 'Reenviar código'}
@@ -214,11 +214,11 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
 
           <div className="flex gap-3 pt-4">
             <Button type="button" variant="outline" onClick={handleBack} className="flex-1">
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4 mr-2" aria-hidden="true" />
               Voltar
             </Button>
             <Button type="submit" disabled={!canSubmitCode} className="flex-1">
-              {isVerifying && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+              {isVerifying && <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />}
               Ativar SMS MFA
             </Button>
           </div>

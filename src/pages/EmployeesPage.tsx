@@ -119,7 +119,7 @@ export const EmployeesPage = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <PageHeader
         title={t("employees.title")}
         description={t("employees.subtitle")}
@@ -128,6 +128,7 @@ export const EmployeesPage = () => {
         actions={
           <div className="flex gap-2">
             <XlsxExportButton
+              size="sm"
               filename="funcionarios"
               sheets={[
                 {
@@ -146,7 +147,7 @@ export const EmployeesPage = () => {
               ]}
               disabled={filteredEmployees.length === 0}
             />
-            <Button size="icon" onClick={() => navigate("/employees/new")} className="gap-2">
+            <Button size="sm" onClick={() => navigate("/employees/new")} className="gap-2">
               <Plus className="h-4 w-4" />
               {t("employees.addEmployee")}
             </Button>
@@ -156,16 +157,25 @@ export const EmployeesPage = () => {
 
       <EmployeeStatsCards stats={stats} isLoading={loading} />
 
-      <Collapsible defaultOpen={false}>
-        <div className="flex justify-end">
-          <CollapsibleTrigger asChild>
-            <Button variant="outline" size="sm" className="gap-2">
-              <BarChart3 className="h-4 w-4" />
-              Graficos
-            </Button>
-          </CollapsibleTrigger>
-        </div>
-        <CollapsibleContent>
+      <Collapsible defaultOpen={false} className="space-y-3">
+        <EmployeeFilters
+          filters={filters}
+          teams={safeTeams}
+          onSearchChange={setSearchTerm}
+          onStatusChange={setStatusFilter}
+          onTeamChange={setTeamFilter}
+          onClearFilters={clearFilters}
+          graficos={
+            <CollapsibleTrigger asChild>
+              <Button variant="outline" size="sm" className="gap-2">
+                <BarChart3 className="h-4 w-4" />
+                Graficos
+              </Button>
+            </CollapsibleTrigger>
+          }
+        />
+
+        <CollapsibleContent className="space-y-3">
           {/* Charts Row */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
             <Card className="lg:col-span-3">
@@ -216,15 +226,6 @@ export const EmployeesPage = () => {
           </div>
         </CollapsibleContent>
       </Collapsible>
-
-      <EmployeeFilters
-        filters={filters}
-        teams={safeTeams}
-        onSearchChange={setSearchTerm}
-        onStatusChange={setStatusFilter}
-        onTeamChange={setTeamFilter}
-        onClearFilters={clearFilters}
-      />
 
       {isError && employees.length === 0 && (
         <ErrorEmptyState
@@ -294,7 +295,7 @@ export const EmployeesPage = () => {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={handleDelete} disabled={isDeleting}>
+            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
               Excluir
             </AlertDialogAction>
           </AlertDialogFooter>

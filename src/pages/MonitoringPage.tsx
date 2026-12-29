@@ -226,8 +226,8 @@ export default function MonitoringPage() {
         {/* Filters */}
         <div className="flex flex-wrap gap-2">
           <div className="relative min-w-[200px] flex-1">
+            <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
             <Input
-              leftIcon={<Search className="h-4 w-4" />}
               placeholder="Buscar funcionário..."
               className="h-9 pl-9"
               value={searchTerm}

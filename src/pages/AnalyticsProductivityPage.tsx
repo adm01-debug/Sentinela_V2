@@ -207,7 +207,7 @@ export default function AnalyticsProductivityPage() {
               }}
               disabled={isLoadingUsage}
             >
-              <FileDown className="h-4 w-4" /> Exportar PDF
+              <FileDown className="mr-2 h-4 w-4" /> Exportar PDF
             </Button>
           </div>
 

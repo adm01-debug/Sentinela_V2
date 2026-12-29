@@ -430,7 +430,7 @@ export default function WebhooksPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              variant="destructive"
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={() => deletingId && removerWebhook.mutate(deletingId)}
             >
               Excluir

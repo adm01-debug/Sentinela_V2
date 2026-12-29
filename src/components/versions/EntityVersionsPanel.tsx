@@ -177,7 +177,7 @@ export function EntityVersionsPanel({
                 }
               }}
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw className="mr-2 h-4 w-4" />
               {isRestoring ? "Restaurando..." : "Restaurar"}
             </Button>
           </DialogFooter>
@@ -215,10 +215,10 @@ export function EntityVersionsPanel({
         </div>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => setDiffTarget(version)}>
-            <GitCompareArrows className="h-4 w-4" /> Comparar
+            <GitCompareArrows className="mr-2 h-4 w-4" /> Comparar
           </Button>
           <Button variant="outline" size="sm" onClick={onRestore} disabled={isLatest}>
-            <RotateCcw className={cn("h-4 w-4", isLatest && "opacity-40")} /> Restaurar
+            <RotateCcw className={cn("mr-2 h-4 w-4", isLatest && "opacity-40")} /> Restaurar
           </Button>
         </div>
       </div>
