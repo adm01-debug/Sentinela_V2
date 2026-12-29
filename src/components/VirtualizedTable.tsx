@@ -60,7 +60,19 @@ function VirtualizedTableInner<T>({
             onRowClick && "cursor-pointer",
             rowClass
           )}
-          onClick={() => onRowClick?.(item, index)}
+          onClick={onRowClick ? () => onRowClick(item, index) : undefined}
+          onKeyDown={
+            onRowClick
+              ? (event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    onRowClick(item, index);
+                  }
+                }
+              : undefined
+          }
+          role={onRowClick ? "button" : undefined}
+          tabIndex={onRowClick ? 0 : undefined}
           style={{ height: rowHeight }}
         >
           {columns.map((column) => (
