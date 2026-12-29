@@ -13,6 +13,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Badge } from "@/components/ui/badge";
 import { useTrendsAnalytics } from "@/hooks/useAnalytics";
+import { useChartColors } from "@/hooks/useChartColors";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 interface TrendInsight {

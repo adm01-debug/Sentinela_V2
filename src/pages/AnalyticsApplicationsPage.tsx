@@ -14,6 +14,7 @@ import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { useApplicationAnalytics } from "@/hooks/useAnalytics";
+import { useChartColors } from "@/hooks/useChartColors";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 const COLORS = [
