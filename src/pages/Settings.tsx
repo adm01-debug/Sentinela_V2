@@ -1,11 +1,11 @@
 import React, { Suspense, memo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { Shield, AppWindow, Bell, BellRing, UserCog, Search } from "lucide-react";
+import { Shield, AppWindow, Bell, BellRing, UserCog } from "lucide-react";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PolicyToggle } from "@/components/PolicyToggle";
 import { ApplicationRuleRow } from "@/components/ApplicationRuleRow";
@@ -22,6 +22,7 @@ import { useApplicationRules } from "@/hooks/useApplicationRules";
 import { type SecurityPolicy, categoryLabels } from "@/data/settingsData";
 import { SettingsSkeleton } from "@/components/skeletons/SettingsSkeleton";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const SettingsContent = memo(function SettingsContent() {
   const { t } = useTranslation();
 
@@ -166,15 +167,12 @@ const SettingsContent = memo(function SettingsContent() {
 
           <TabsContent value="apps" className="space-y-6">
             <div className="flex flex-col gap-4 sm:flex-row">
-              <div className="relative flex-1">
-                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                <Input
-                  placeholder={t("common.search")}
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
+              <SearchInput
+                className="flex-1"
+                value={searchTerm}
+                onChange={(v) => setSearchTerm(v)}
+                placeholder={t("common.search")}
+              />
               <div className="flex flex-wrap gap-2">
                 {appCategories.map((cat) => (
                   <Button

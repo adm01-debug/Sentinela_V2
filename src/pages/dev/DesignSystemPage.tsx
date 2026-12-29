@@ -1,10 +1,11 @@
-import { memo } from "react";
-import { Plus, Search } from "lucide-react";
+import { memo, useState } from "react";
+import { Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataEmpty, DataError, DataLoading } from "@/components/ui/DataState";
 import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/ui/SearchInput";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -126,6 +127,7 @@ function Section({
 }
 
 export function DesignSystemPage() {
+  const [buscaEstado, setBuscaEstado] = useState("");
   const chartColors = useChartColors();
 
   return (
@@ -235,10 +237,11 @@ export function DesignSystemPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="ds-busca">Busca</Label>
-            <div className="relative">
-              <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-              <Input id="ds-busca" className="pl-9" placeholder="Buscar por nome" />
-            </div>
+            <SearchInput
+              value={buscaEstado}
+              onChange={setBuscaEstado}
+              placeholder="Buscar por nome"
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="ds-erro">Campo com erro</Label>
