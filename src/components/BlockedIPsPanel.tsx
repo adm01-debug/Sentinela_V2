@@ -1,4 +1,7 @@
 import { memo, useEffect, useMemo, useState } from "react";
+import { Ban, Plus, Unlock, Trash2, Clock, Shield, RefreshCw, Search } from "lucide-react";
+import { format, addHours, addDays } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,10 +42,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Ban, Plus, Unlock, Trash2, Clock, Shield, RefreshCw, Search } from "lucide-react";
 import { useBlockedIPs, BlockIPInput } from "@/hooks/useBlockedIPs";
-import { format, addHours, addDays } from "date-fns";
-import { ptBR } from "date-fns/locale";
 
 // IPv4 (com opção de CIDR /0-32) e IPv6 (simplificado, aceita formas comuns e CIDR /0-128)
 const IPV4_REGEX =
