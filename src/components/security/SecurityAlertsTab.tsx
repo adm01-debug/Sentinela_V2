@@ -169,8 +169,8 @@ export const SecurityAlertsTab = React.memo(function SecurityAlertsTab({
                         {!alert.read && onMarkAsRead && (
                           <Button
                             variant="ghost"
-                            size="sm"
-                            className="ml-auto h-7 gap-1 text-xs"
+                            size="xs"
+                            className="ml-auto gap-1 text-xs"
                             disabled={isMarkingAsRead}
                             onClick={() => onMarkAsRead(alert.id)}
                           >

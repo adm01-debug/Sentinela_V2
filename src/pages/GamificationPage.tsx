@@ -127,9 +127,9 @@ export default function GamificationPage() {
               <Button
                 key={p}
                 variant={period === p ? "default" : "outline"}
-                size="sm"
+                size="icon"
                 onClick={() => handlePeriodChange(p)}
-                className="h-9"
+                className=""
               >
                 {p === "week" ? "Semana" : p === "month" ? "Mês" : "Geral"}
               </Button>
@@ -300,10 +300,7 @@ export default function GamificationPage() {
             </Card>
           ) : (
             leaderboard.map((entry, i) => (
-              <Card
-                key={entry.id}
-                className={i < 3 ? "border-yellow-200 bg-yellow-50/30 dark:bg-yellow-500/5" : ""}
-              >
+              <Card key={entry.id} className={i < 3 ? "border-warning/40 bg-warning/10" : ""}>
                 <CardContent className="flex flex-wrap items-center gap-x-4 gap-y-3 p-4 sm:flex-nowrap">
                   <div className="text-muted-foreground w-8 text-center text-2xl font-bold">
                     {i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${entry.rank}`}
@@ -332,7 +329,7 @@ export default function GamificationPage() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-9 gap-1"
+                        className="gap-1"
                         onClick={() => {
                           setAwardTarget({ id: entry.employee_id, name: entry.employee_name });
                           setPointsValue("10");
@@ -343,7 +340,7 @@ export default function GamificationPage() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-9 gap-1"
+                        className="gap-1"
                         onClick={() =>
                           setBadgeTarget({ id: entry.employee_id, name: entry.employee_name })
                         }

@@ -73,7 +73,7 @@ export const ActivitiesPage = () => {
       <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
         <div className="flex justify-end">
           <CollapsibleTrigger asChild>
-            <Button variant="outline" size="sm" className="h-9">
+            <Button variant="outline" size="sm" className="">
               <BarChart3 className="mr-2 h-4 w-4" /> Gráficos e anomalias
             </Button>
           </CollapsibleTrigger>

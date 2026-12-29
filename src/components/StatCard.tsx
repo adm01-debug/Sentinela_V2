@@ -29,7 +29,7 @@ interface StatCardProps {
   iconColor?: string;
   trend?: { value: number; label?: string; isPositive?: boolean };
   description?: string;
-  variant?: "default" | "gradient";
+  variant?: "default" | "gradient" | "elevated" | "outline";
   valueClassName?: string;
   isLoading?: boolean;
   accentColor?: AccentColor;
@@ -135,7 +135,7 @@ export function StatCard({
   return (
     <Card
       // "interactive" so quando ha clique; cartao parado nao finge ser botao.
-      variant={onClick ? "interactive" : variant === "gradient" ? "default" : "interactive"}
+      variant={onClick ? "interactive" : variant}
       onClick={onClick}
       className={cn("h-full", accentColor && `border-l-4 ${accentBorderMap[accentColor]}`)}
       aria-label={`${title}: ${value}`}

@@ -132,8 +132,8 @@ export default function AnalyticsProductivityPage() {
             {QUICK_PRESETS.map((p) => (
               <Button
                 key={p.days}
-                size="sm"
-                className="h-9"
+                size="icon"
+                className=""
                 variant={days === p.days ? "default" : "outline"}
                 onClick={() => setDays(p.days)}
               >
@@ -174,14 +174,14 @@ export default function AnalyticsProductivityPage() {
               onApplyFilter={handleApplySavedFilter}
             />
             {hasFilters && (
-              <Button variant="ghost" size="sm" className="h-9" onClick={clearFilters}>
+              <Button variant="ghost" size="sm" className="" onClick={clearFilters}>
                 <X className="mr-1 h-3.5 w-3.5" /> Limpar
               </Button>
             )}
             <Button
               variant="outline"
               size="sm"
-              className="ml-auto h-9"
+              className="ml-auto"
               onClick={() => {
                 const produtivo = usage
                   .filter((u) => (u.app ?? "").toLowerCase().length > 0)

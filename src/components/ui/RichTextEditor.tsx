@@ -44,8 +44,8 @@ const ToolbarButton = ({ icon, onClick, active, disabled, title }: ToolbarButton
   <Button
     type="button"
     variant={active ? "secondary" : "ghost"}
-    size="icon"
-    className="h-8 w-8"
+    size="icon-sm"
+    className=""
     onClick={onClick}
     disabled={disabled}
     title={title}
@@ -246,7 +246,7 @@ export function RichTextEditor({
         dangerouslySetInnerHTML={{ __html: value }}
         data-placeholder={placeholder}
       />
-      <style>{`[data-placeholder]:empty:before { content: attr(data-placeholder); color: #9ca3af; pointer-events: none; }`}</style>
+      <style>{`[data-placeholder]:empty:before { content: attr(data-placeholder); color: hsl(var(--muted-foreground)); pointer-events: none; }`}</style>
     </div>
   );
 }

@@ -280,10 +280,10 @@ export default function ProcessMiningPage() {
       </div>
 
       {riscosAbertos.length > 0 && (
-        <Card className="border-amber-500/40">
+        <Card className="border-warning/40">
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-base">
-              <AlertTriangle className="h-4 w-4 text-amber-500" />
+              <AlertTriangle className="text-warning h-4 w-4" />
               Riscos de processo
             </CardTitle>
           </CardHeader>

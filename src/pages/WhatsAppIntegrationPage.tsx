@@ -87,7 +87,8 @@ export default function WhatsAppIntegrationPage() {
         showBackButton={false}
         actions={
           <Button
-            className="h-9 gap-2"
+            size="icon"
+            className="gap-2"
             onClick={handleSyncTemplates}
             disabled={isSyncingTemplates}
             variant={isSyncingTemplates ? "secondary" : "default"}
@@ -206,9 +207,10 @@ export default function WhatsAppIntegrationPage() {
                   className="flex-1"
                 />
                 <Button
+                  size="icon"
                   type="button"
                   variant="outline"
-                  className="h-9 shrink-0"
+                  className="shrink-0"
                   onClick={() => setShowSecret((v) => !v)}
                 >
                   {showSecret ? "Ocultar" : "Mostrar"}
@@ -256,9 +258,10 @@ export default function WhatsAppIntegrationPage() {
                       className="flex-1"
                     />
                     <Button
+                      size="icon"
                       type="button"
                       variant="outline"
-                      className="h-9 shrink-0"
+                      className="shrink-0"
                       onClick={() => setShowSecret((v) => !v)}
                     >
                       {showSecret ? "Ocultar" : "Mostrar"}
