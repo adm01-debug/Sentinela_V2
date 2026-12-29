@@ -9,10 +9,6 @@
       "sha256": "fa8afa29c64b15b273922a3ba2ebdac425105efdc27ed13e027e58ef61ac035b"
     },
     {
-      "path": "dbg2.mjs",
-      "sha256": "c8765f891a81a46d9b2bdaba9d11ce7c5ce07e573bbdf0ebe309feec2dfde734"
-    },
-    {
       "path": "desktop-agent/src/services/usbBlocker.ts",
       "sha256": "c599b26515382b0b796d41ac1f6c7bca048fe19b4aadb680fb5b01b6707ddec2"
     },
@@ -943,20 +939,6 @@
       "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
       "lineHash": "3102955bb06132a6bbf85d75702d6d0bc79db622ada4adceaf0b7cd01de0ef2b",
       "contextHash": "a7e8b7baed4b8367f945329d4c9e30c78353f852fb8bf4a563f65175a16eca72"
-    },
-    {
-      "file": "dbg2.mjs",
-      "line": 1,
-      "column": 10,
-      "endLine": 1,
-      "endColumn": 20,
-      "severity": 2,
-      "ruleId": "no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'RuleTester' is defined but never used.",
-      "spanHash": "aec84019a1a18553f2cb4376f5112fa2c759a00e07f772a6eded8b103fe9b93c",
-      "lineHash": "66707dfeb26732dcf5f10e56cff322835772ab198af8cae3a417b1cfb0ae045f",
-      "contextHash": "26b887e4e51e2c7ae521bae659c11e4a2bacf038728eb860e759c5fc48207a15"
     },
     {
       "file": "desktop-agent/src/services/usbBlocker.ts",
