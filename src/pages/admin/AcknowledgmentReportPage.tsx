@@ -224,7 +224,7 @@ export default function AcknowledgmentReportPage() {
             </div>
           ) : pendingError ? (
             <p className="text-destructive py-8 text-center text-sm">
-              Nao foi possivel carregar as pendencias. Atualize a pagina.
+              Não foi possível carregar as pendências. Atualize a página.
             </p>
           ) : !pending || pending.rows.length === 0 ? (
             <p className="text-muted-foreground py-8 text-center text-sm">
@@ -277,9 +277,9 @@ export default function AcknowledgmentReportPage() {
 
       <Card>
         <CardHeader>
-          <span className="text-base leading-none font-semibold">Aceite por politica</span>
+          <span className="text-base leading-none font-semibold">Aceite por política</span>
           <p className="text-muted-foreground mt-1 text-sm">
-            Abra uma politica para ver quem ja assinou. Aceites antigos, sem vinculo com a politica,
+            Abra uma política para ver quem já assinou. Aceites antigos, sem vínculo com a política,
             aparecem em todas.
           </p>
         </CardHeader>
@@ -288,7 +288,7 @@ export default function AcknowledgmentReportPage() {
             <Skeleton className="h-24 w-full" />
           ) : coverage.length === 0 ? (
             <p className="text-muted-foreground py-6 text-center text-sm">
-              Nenhuma politica ativa no momento.
+              Nenhuma política ativa no momento.
             </p>
           ) : (
             <div className="space-y-2">
@@ -316,7 +316,7 @@ export default function AcknowledgmentReportPage() {
                   <CollapsibleContent className="px-4 pb-3">
                     {item.signed.length === 0 ? (
                       <p className="text-muted-foreground text-sm">
-                        Nenhum aceite registrado para esta politica ainda.
+                        Nenhum aceite registrado para esta política ainda.
                       </p>
                     ) : (
                       <ul className="divide-border divide-y text-sm">

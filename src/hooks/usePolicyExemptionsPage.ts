@@ -227,7 +227,7 @@ export function usePolicyExemptionsPage() {
         title: fallback,
         description:
           error.code === "23505"
-            ? "Esse funcionario ja tem isencao registrada. Edite a existente."
+            ? "Esse funcionário já tem isenção registrada. Edite a existente."
             : error.message,
         variant: "destructive",
       });
@@ -251,11 +251,11 @@ export function usePolicyExemptionsPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Isencao registrada" });
+      toast({ title: "Isenção registrada" });
       invalidate();
     },
     onError: (error: { code?: string; message: string }) =>
-      fail(error, "Erro ao registrar isencao"),
+      fail(error, "Erro ao registrar isenção"),
   });
 
   const updateMutation = useMutation({
@@ -275,11 +275,11 @@ export function usePolicyExemptionsPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Isencao atualizada" });
+      toast({ title: "Isenção atualizada" });
       invalidate();
     },
     onError: (error: { code?: string; message: string }) =>
-      fail(error, "Erro ao atualizar isencao"),
+      fail(error, "Erro ao atualizar isenção"),
   });
 
   const deleteMutation = useMutation({
@@ -288,10 +288,10 @@ export function usePolicyExemptionsPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Isencao removida" });
+      toast({ title: "Isenção removida" });
       invalidate();
     },
-    onError: (error: { code?: string; message: string }) => fail(error, "Erro ao remover isencao"),
+    onError: (error: { code?: string; message: string }) => fail(error, "Erro ao remover isenção"),
   });
 
   const exemptions = useMemo(() => exemptionsQuery.data ?? [], [exemptionsQuery.data]);
@@ -329,7 +329,7 @@ export function usePolicyExemptionsPage() {
   const handleSubmit = useCallback(() => {
     const key = formData.employeeKey.trim();
     if (!key) {
-      toast({ title: "Selecione o funcionario", variant: "destructive" });
+      toast({ title: "Selecione o funcionário", variant: "destructive" });
       return;
     }
     const expiresAt = expiresAtFromInput(formData.expiresAt);

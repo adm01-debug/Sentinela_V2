@@ -112,37 +112,37 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
     const { count, error } = await supabase
       .from("policy_acknowledgments")
       .select("id", { count: "exact", head: true });
-    if (error) return { state: "unknown", detail: "policy_acknowledgments indisponivel" };
+    if (error) return { state: "unknown", detail: "policy_acknowledgments indisponível" };
     const n = count ?? 0;
     // Um aceite prova consentimento; zero aceites prova que o fluxo nunca foi
     // exercitado. Chamar isso de "conforme" seria atestar o que nao aconteceu.
     return n > 0
       ? { state: "met", detail: plural(n, "aceite registrado", "aceites registrados") }
-      : { state: "not_met", detail: "nenhum aceite de politica registrado" };
+      : { state: "not_met", detail: "nenhum aceite de política registrado" };
   },
   policy_published: async () => {
     const { count, error } = await supabase
       .from("security_policies")
       .select("id", { count: "exact", head: true })
       .eq("enabled", true);
-    if (error) return { state: "unknown", detail: "security_policies indisponivel" };
+    if (error) return { state: "unknown", detail: "security_policies indisponível" };
     const total = await supabase
       .from("security_policies")
       .select("id", { count: "exact", head: true });
-    if (total.error) return { state: "unknown", detail: "security_policies indisponivel" };
+    if (total.error) return { state: "unknown", detail: "security_policies indisponível" };
     const on = count ?? 0;
     return on > 0
       ? {
           state: "met",
-          detail: `${on} de ${total.count ?? on} politicas habilitadas`,
+          detail: `${on} de ${total.count ?? on} políticas habilitadas`,
         }
-      : { state: "not_met", detail: "nenhuma politica habilitada" };
+      : { state: "not_met", detail: "nenhuma política habilitada" };
   },
   retention_active: async () => {
     const { data, error } = await supabase
       .from("data_retention_policies")
       .select("data_type, retention_days, is_active");
-    if (error) return { state: "unknown", detail: "data_retention_policies indisponivel" };
+    if (error) return { state: "unknown", detail: "data_retention_policies indisponível" };
     const rows = (data ?? []) as Array<{
       data_type: string | null;
       retention_days: number | null;
@@ -153,8 +153,8 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
       return {
         state: "not_met",
         detail: rows.length
-          ? `nenhuma das ${rows.length} politicas esta ativa`
-          : "nenhuma politica de retencao cadastrada",
+          ? `nenhuma das ${rows.length} políticas está ativa`
+          : "nenhuma política de retenção cadastrada",
       };
     return {
       state: "met",
@@ -166,7 +166,7 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
       .from("dsar_requests")
       .select("due_at, status")
       .in("status", ["pending", "in_progress"]);
-    if (error) return { state: "unknown", detail: "dsar_requests indisponivel" };
+    if (error) return { state: "unknown", detail: "dsar_requests indisponível" };
     const rows = (data ?? []) as Array<{ due_at: string | null }>;
     const agora = Date.now();
     const vencidos = rows.filter((r) => r.due_at && new Date(r.due_at).getTime() < agora);
@@ -187,7 +187,7 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
   },
   erasure_available: async () => {
     const published = await checkEdgePublished("delete-user-data");
-    if (published === null) return { state: "unknown", detail: "gateway nao respondeu" };
+    if (published === null) return { state: "unknown", detail: "gateway não respondeu" };
     return published
       ? { state: "met", detail: "edge delete-user-data responde no gateway" }
       : { state: "not_met", detail: "edge delete-user-data responde 404: canal fora do ar" };
@@ -212,25 +212,25 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
     const { count, error } = await supabase
       .from("user_roles")
       .select("id", { count: "exact", head: true });
-    if (error) return { state: "unknown", detail: "user_roles indisponivel" };
+    if (error) return { state: "unknown", detail: "user_roles indisponível" };
     return (count ?? 0) > 0
-      ? { state: "met", detail: plural(count ?? 0, "papel atribuido", "papeis atribuidos") }
-      : { state: "not_met", detail: "nenhum papel atribuido" };
+      ? { state: "met", detail: plural(count ?? 0, "papel atribuído", "papéis atribuídos") }
+      : { state: "not_met", detail: "nenhum papel atribuído" };
   },
   crypto_platform: async () => ({
     // Nao ha o que medir no banco: quem garante TLS em transito e criptografia
     // em repouso e a plataforma, nao uma tabela do app.
     state: "met",
-    detail: "garantia da plataforma (Supabase): TLS obrigatorio e volume criptografado",
+    detail: "garantia da plataforma (Supabase): TLS obrigatório e volume criptografado",
   }),
   geo_blocking_enabled: async () => {
     const { data, error } = await supabase
       .from("geo_blocking_settings")
       .select("enabled, mode")
       .maybeSingle();
-    if (error) return { state: "unknown", detail: "geo_blocking_settings indisponivel" };
+    if (error) return { state: "unknown", detail: "geo_blocking_settings indisponível" };
     const row = data as { enabled: boolean | null; mode: string | null } | null;
-    if (!row) return { state: "not_met", detail: "geobloqueio sem configuracao" };
+    if (!row) return { state: "not_met", detail: "geobloqueio sem configuração" };
     return row.enabled
       ? { state: "met", detail: `geobloqueio ativo (modo ${row.mode ?? "?"})` }
       : { state: "not_met", detail: "geobloqueio desligado" };
@@ -239,27 +239,27 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
     const { count, error } = await db
       .from("incident_mitre_mapping")
       .select("id", { count: "exact", head: true });
-    if (error) return { state: "unknown", detail: "incident_mitre_mapping indisponivel" };
+    if (error) return { state: "unknown", detail: "incident_mitre_mapping indisponível" };
     return (count ?? 0) > 0
       ? {
           state: "met",
           detail: plural(count ?? 0, "incidente classificado", "incidentes classificados"),
         }
-      : { state: "not_met", detail: "nenhum incidente classificado por tecnica ATT&CK" };
+      : { state: "not_met", detail: "nenhum incidente classificado por técnica ATT&CK" };
   },
   siem_configured: async () => {
     const { count, error } = await db
       .from("siem_connectors")
       .select("id", { count: "exact", head: true })
       .eq("is_active", true);
-    if (error) return { state: "unknown", detail: "siem_connectors indisponivel" };
+    if (error) return { state: "unknown", detail: "siem_connectors indisponível" };
     // Mesmo raciocinio da geobloqueio: conector desligado nao e monitoramento.
     return (count ?? 0) > 0
       ? {
           state: "met",
           detail: plural(count ?? 0, "conector SIEM ativo", "conectores SIEM ativos"),
         }
-      : { state: "not_met", detail: "nenhum conector SIEM ativo: eventos nao saem do sistema" };
+      : { state: "not_met", detail: "nenhum conector SIEM ativo: eventos não saem do sistema" };
   },
   device_alerts: async () => {
     // `user_known_devices` nao tem `company_id` (o dispositivo e do usuario), e
@@ -268,7 +268,7 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
     const { data, error } = await supabase
       .from("security_violations")
       .select("id, violation_type, policy_name, company_id");
-    if (error) return { state: "unknown", detail: "security_violations indisponivel" };
+    if (error) return { state: "unknown", detail: "security_violations indisponível" };
     const rows = (data ?? []) as Array<{
       violation_type: string | null;
       policy_name: string | null;
@@ -281,36 +281,36 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
     const { data: known, error: knownError } = await supabase
       .from("user_known_devices")
       .select("id", { count: "exact", head: true });
-    if (knownError) return { state: "unknown", detail: "user_known_devices indisponivel" };
+    if (knownError) return { state: "unknown", detail: "user_known_devices indisponível" };
     return deDispositivo > 0
       ? {
           state: "met",
-          detail: `${plural(deDispositivo, "alerta de dispositivo", "alertas de dispositivo")} ja registrado(s)`,
+          detail: `${plural(deDispositivo, "alerta de dispositivo", "alertas de dispositivo")} já registrado(s)`,
         }
       : {
           state: "not_met",
-          detail: `deteccao configurada (${plural(known.length, "dispositivo conhecido", "dispositivos conhecidos")}), nunca disparou`,
+          detail: `detecção configurada (${plural(known.length, "dispositivo conhecido", "dispositivos conhecidos")}), nunca disparou`,
         };
   },
   incident_response: async () => {
     const { data, error } = await supabase.from("security_violations").select("id, status");
-    if (error) return { state: "unknown", detail: "security_violations indisponivel" };
+    if (error) return { state: "unknown", detail: "security_violations indisponível" };
     const rows = (data ?? []) as Array<{ status: string | null }>;
     if (rows.length === 0)
-      return { state: "not_met", detail: "nenhuma violacao registrada: resposta nao exercitada" };
+      return { state: "not_met", detail: "nenhuma violação registrada: resposta não exercitada" };
     const tratadas = rows.filter((r) => r.status && r.status !== "open").length;
     return tratadas > 0
       ? {
           state: "met",
-          detail: `${tratadas} de ${rows.length} violacoes com tratamento registrado`,
+          detail: `${tratadas} de ${rows.length} violações com tratamento registrado`,
         }
-      : { state: "not_met", detail: `${rows.length} violacoes, nenhuma tratada` };
+      : { state: "not_met", detail: `${rows.length} violações, nenhuma tratada` };
   },
   risk_scoring_active: async () => {
     const { count, error } = await supabase
       .from("risk_score_factors")
       .select("id", { count: "exact", head: true });
-    if (error) return { state: "unknown", detail: "risk_score_factors indisponivel" };
+    if (error) return { state: "unknown", detail: "risk_score_factors indisponível" };
     return (count ?? 0) > 0
       ? { state: "met", detail: `motor de risco com ${plural(count ?? 0, "fator", "fatores")}` }
       : { state: "not_met", detail: "nenhum fator de risco configurado" };
@@ -320,7 +320,7 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
       .from("dlp_classifiers")
       .select("id", { count: "exact", head: true })
       .eq("is_active", true);
-    if (error) return { state: "unknown", detail: "dlp_classifiers indisponivel" };
+    if (error) return { state: "unknown", detail: "dlp_classifiers indisponível" };
     return (count ?? 0) > 0
       ? {
           state: "met",
@@ -332,12 +332,12 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
     const { count, error } = await db
       .from("dlp_redaction_log")
       .select("id", { count: "exact", head: true });
-    if (error) return { state: "unknown", detail: "dlp_redaction_log indisponivel" };
+    if (error) return { state: "unknown", detail: "dlp_redaction_log indisponível" };
     return (count ?? 0) > 0
-      ? { state: "met", detail: plural(count ?? 0, "redacao registrada", "redacoes registradas") }
+      ? { state: "met", detail: plural(count ?? 0, "redação registrada", "redações registradas") }
       : {
           state: "not_met",
-          detail: "nenhuma redacao registrada: o mascaramento nao foi exercitado",
+          detail: "nenhuma redação registrada: o mascaramento não foi exercitado",
         };
   },
 };
@@ -466,7 +466,7 @@ export function useComplianceFrameworks(companyId: string | null) {
               })
             : {
                 state: "not_met",
-                detail: "controle documental: depende de evidencia anexada",
+                detail: "controle documental: depende de evidência anexada",
               };
 
           const expired = !!(evidence?.expires_at && new Date(evidence.expires_at).getTime() < now);
@@ -482,9 +482,9 @@ export function useComplianceFrameworks(companyId: string | null) {
                 : "pending";
 
           const detail = expired
-            ? `evidencia vencida em ${evidence?.expires_at}`
+            ? `evidência vencida em ${evidence?.expires_at}`
             : evidence
-              ? (evidence.notes ?? evidence.evidence_ref ?? "evidencia anexada pelo administrador")
+              ? (evidence.notes ?? evidence.evidence_ref ?? "evidência anexada pelo administrador")
               : check.detail;
 
           return {
@@ -540,11 +540,11 @@ export function useComplianceFrameworks(companyId: string | null) {
 
   const saveEvidence = useMutation({
     mutationFn: async (input: EvidenceInput) => {
-      if (!companyId) throw new Error("Selecione a empresa antes de registrar evidencia.");
+      if (!companyId) throw new Error("Selecione a empresa antes de registrar evidência.");
       const notes = (input.notes ?? "").trim();
       if (input.status === "not_applicable" && notes.length < 10) {
         throw new Error(
-          "Marcar como 'nao aplicavel' exige justificativa com pelo menos 10 caracteres."
+          "Marcar como 'não aplicável' exige justificativa com pelo menos 10 caracteres."
         );
       }
       const payload = {
@@ -575,12 +575,12 @@ export function useComplianceFrameworks(companyId: string | null) {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Evidencia registrada" });
+      toast({ title: "Evidência registrada" });
       queryClient.invalidateQueries({ queryKey: keys.all });
     },
     onError: (error: Error) =>
       toast({
-        title: "Nao foi possivel registrar a evidencia",
+        title: "Não foi possível registrar a evidência",
         description: error.message,
         variant: "destructive",
       }),
@@ -592,12 +592,12 @@ export function useComplianceFrameworks(companyId: string | null) {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Evidencia removida: o controle volta para a medicao automatica" });
+      toast({ title: "Evidência removida: o controle volta para a medição automática" });
       queryClient.invalidateQueries({ queryKey: keys.all });
     },
     onError: (error: Error) =>
       toast({
-        title: "Nao foi possivel remover",
+        title: "Não foi possível remover",
         description: error.message,
         variant: "destructive",
       }),
@@ -625,10 +625,10 @@ export function useComplianceFrameworks(companyId: string | null) {
 
 export const EVIDENCE_STATUS_LABEL: Record<EvidenceStatus | "unknown", string> = {
   met: "Atendido",
-  not_met: "Nao atendido",
-  not_applicable: "Nao aplicavel",
+  not_met: "Não atendido",
+  not_applicable: "Não aplicável",
   pending: "Pendente",
-  unknown: "Nao medido",
+  unknown: "Não medido",
 };
 
 export const EVIDENCE_STATUS_VARIANT: Record<
