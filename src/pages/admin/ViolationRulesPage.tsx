@@ -51,9 +51,9 @@ const SEVERITIES: Array<{
   label: string;
   variant: "outline" | "secondary" | "default" | "destructive";
 }> = [
-  { value: "critical", label: "Critica", variant: "destructive" },
+  { value: "critical", label: "Crítica", variant: "destructive" },
   { value: "high", label: "Alta", variant: "default" },
-  { value: "medium", label: "Media", variant: "secondary" },
+  { value: "medium", label: "Média", variant: "secondary" },
   { value: "low", label: "Baixa", variant: "outline" },
 ];
 
@@ -108,8 +108,8 @@ export default function ViolationRulesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Regras de violacao"
-        description="Define o que conta como violacao: sites, palavras-chave, aplicativos, extensoes de arquivo e horario de trabalho."
+        title="Regras de violação"
+        description="Define o que conta como violação: sites, palavras-chave, aplicativos, extensões de arquivo e horário de trabalho."
         showBackButton={false}
         actions={
           <Button onClick={handleOpenCreate}>
@@ -124,7 +124,7 @@ export default function ViolationRulesPage() {
         <StatCard compact title="Ativas" value={stats.active} icon={Power} />
         <StatCard
           compact
-          title="Criticas"
+          title="Críticas"
           value={stats.bySeverity.critical}
           icon={AlertTriangle}
           iconColor="destructive"
@@ -142,14 +142,14 @@ export default function ViolationRulesPage() {
         <CardHeader>
           <CardTitle>Regras cadastradas</CardTitle>
           <CardDescription>
-            Cada regra e avaliada pelo motor de violacoes junto com os eventos coletados dos
+            Cada regra e avaliada pelo motor de violações junto com os eventos coletados dos
             aparelhos.
           </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
               <Input
-                placeholder="Buscar por valor ou descricao"
+                placeholder="Buscar por valor ou descrição"
                 className="h-9 pl-8"
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
@@ -211,7 +211,7 @@ export default function ViolationRulesPage() {
               severityFilter !== "all" ||
               statusFilter !== "all"
                 ? "Nenhuma regra encontrada com esses filtros."
-                : "Nenhuma regra cadastrada. Crie a primeira para o sistema saber o que e violacao."}
+                : "Nenhuma regra cadastrada. Crie a primeira para o sistema saber o que e violação."}
             </div>
           ) : (
             <Table>
@@ -222,7 +222,7 @@ export default function ViolationRulesPage() {
                   <TableHead>Severidade</TableHead>
                   <TableHead>Avisos</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Acoes</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -313,9 +313,9 @@ export default function ViolationRulesPage() {
       <Dialog open={isDialogOpen} onOpenChange={(open) => !open && handleCloseDialog()}>
         <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{editingRule ? "Editar regra" : "Nova regra de violacao"}</DialogTitle>
+            <DialogTitle>{editingRule ? "Editar regra" : "Nova regra de violação"}</DialogTitle>
             <DialogDescription>
-              A regra entra em vigor na proxima avaliacao dos eventos coletados.
+              A regra entra em vigor na próxima avaliação dos eventos coletados.
             </DialogDescription>
           </DialogHeader>
 
@@ -350,12 +350,12 @@ export default function ViolationRulesPage() {
                 placeholder={valuePlaceholder[formData.type] ?? "valor"}
               />
               <p className="text-muted-foreground text-xs">
-                Para horario de trabalho, use o intervalo no formato 08:00-18:00.
+                Para horário de trabalho, use o intervalo no formato 08:00-18:00.
               </p>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="rule-description">Descricao</Label>
+              <Label htmlFor="rule-description">Descrição</Label>
               <Textarea
                 id="rule-description"
                 value={formData.description}
@@ -389,7 +389,7 @@ export default function ViolationRulesPage() {
               <div>
                 <Label htmlFor="rule-notify-employee">Avisar o colaborador</Label>
                 <p className="text-muted-foreground text-xs">
-                  O colaborador recebe uma notificacao quando a regra e violada.
+                  O colaborador recebe uma notificação quando a regra e violada.
                 </p>
               </div>
               <Switch
@@ -417,9 +417,9 @@ export default function ViolationRulesPage() {
 
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
-                <Label htmlFor="rule-active">Regra ativa</Label>
+                <Label htmlFor="rule-active">regra ativa</Label>
                 <p className="text-muted-foreground text-xs">
-                  Regras inativas ficam guardadas mas nao geram violacoes.
+                  Regras inativas ficam guardadas mas não geram violações.
                 </p>
               </div>
               <Switch
@@ -453,8 +453,8 @@ export default function ViolationRulesPage() {
           <DialogHeader>
             <DialogTitle>Excluir regra</DialogTitle>
             <DialogDescription>
-              A regra &quot;{deletingRule?.name}&quot; sera apagada e deixa de gerar violacoes.
-              Violacoes ja registradas sao preservadas.
+              A regra &quot;{deletingRule?.name}&quot; será apagada e deixa de gerar violações.
+              Violações já registradas são preservadas.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

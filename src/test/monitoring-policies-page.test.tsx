@@ -82,7 +82,7 @@ describe("MonitoringPoliciesPage", () => {
     mockStats = emptyStats;
     mockLoading = false;
     renderPage();
-    expect(screen.getByText(/Nenhuma politica cadastrada/i)).toBeInTheDocument();
+    expect(screen.getByText(/Nenhuma política cadastrada/i)).toBeInTheDocument();
   });
 
   it("lista as politicas com captura, aplicacao e coleta", () => {
@@ -94,7 +94,7 @@ describe("MonitoringPoliciesPage", () => {
     expect(screen.getByText("a cada 300s")).toBeInTheDocument();
     expect(screen.getByText("Todos")).toBeInTheDocument();
     expect(screen.getByText("Apps")).toBeInTheDocument();
-    expect(screen.queryByText(/Nenhuma politica cadastrada/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Nenhuma política cadastrada/i)).not.toBeInTheDocument();
   });
 
   it("mostra loading enquanto carrega", () => {

@@ -88,12 +88,12 @@ export function useScreenCapturePrivacy() {
       queryClient.invalidateQueries({ queryKey: ["screen-capture-privacy"] });
       queryClient.invalidateQueries({ queryKey: ["monitoring-policies"] });
       toast({
-        title: "Politica salva",
-        description: "Os agentes aplicam a mudanca na proxima sincronizacao (ate 15 min).",
+        title: "Política salva",
+        description: "Os agentes aplicam a mudança na próxima sincronização (até 15 min).",
       });
     },
     onError: (error: Error) => {
-      logger.error("Erro ao salvar politica de captura:", error);
+      logger.error("Erro ao salvar política de captura:", error);
       toast({
         title: "Erro ao salvar",
         description: error.message,

@@ -82,29 +82,29 @@ export default function MonitoringPoliciesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Politicas de monitoramento"
-        description="Define o que e coletado dos aparelhos: capturas de tela, aplicativos, sites, localizacao e deteccao de inatividade."
+        title="Políticas de monitoramento"
+        description="Define o que e coletado dos aparelhos: capturas de tela, aplicativos, sites, localização e detecção de inatividade."
         showBackButton={false}
         actions={
           <Button onClick={handleOpenCreate}>
             <Plus className="mr-2 h-4 w-4" />
-            Nova politica
+            Nova política
           </Button>
         }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard compact title="Politicas" value={stats.total} icon={Sliders} />
+        <StatCard compact title="Políticas" value={stats.total} icon={Sliders} />
         <StatCard compact title="Ativas" value={stats.active} icon={ShieldCheck} />
         <StatCard compact title="Com captura de tela" value={stats.withScreenshots} icon={Camera} />
-        <StatCard compact title="Com localizacao" value={stats.withLocation} icon={MapPin} />
+        <StatCard compact title="Com localização" value={stats.withLocation} icon={MapPin} />
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Configuracoes cadastradas</CardTitle>
+          <CardTitle>Configurações cadastradas</CardTitle>
           <CardDescription>
-            Cada politica e uma entrada de configuracao lida pelo agente instalado no aparelho.
+            Cada política e uma entrada de configuração lida pelo agente instalado no aparelho.
           </CardDescription>
           <div className="relative max-w-sm">
             <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
@@ -131,19 +131,19 @@ export default function MonitoringPoliciesPage() {
           ) : policies.length === 0 ? (
             <div className="text-muted-foreground py-12 text-center text-sm">
               {searchTerm
-                ? "Nenhuma politica encontrada para essa busca."
-                : "Nenhuma politica cadastrada. Crie a primeira para definir o que os aparelhos coletam."}
+                ? "Nenhuma política encontrada para essa busca."
+                : "Nenhuma política cadastrada. Crie a primeira para definir o que os aparelhos coletam."}
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Politica</TableHead>
+                  <TableHead>Política</TableHead>
                   <TableHead>Captura</TableHead>
-                  <TableHead>Aplicacao</TableHead>
+                  <TableHead>Aplicação</TableHead>
                   <TableHead>Coleta</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Acoes</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -226,9 +226,9 @@ export default function MonitoringPoliciesPage() {
       <Dialog open={isDialogOpen} onOpenChange={(open) => !open && handleCloseDialog()}>
         <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{editingPolicy ? "Editar politica" : "Nova politica"}</DialogTitle>
+            <DialogTitle>{editingPolicy ? "Editar política" : "Nova política"}</DialogTitle>
             <DialogDescription>
-              O agente instalado no aparelho aplica esta configuracao na proxima sincronizacao.
+              O agente instalado no aparelho aplica esta configuração na próxima sincronização.
             </DialogDescription>
           </DialogHeader>
 
@@ -244,12 +244,12 @@ export default function MonitoringPoliciesPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="policy-description">Descricao</Label>
+              <Label htmlFor="policy-description">Descrição</Label>
               <Textarea
                 id="policy-description"
                 value={formData.description}
                 onChange={(event) => setFormData({ ...formData, description: event.target.value })}
-                placeholder="Para quem esta politica se aplica"
+                placeholder="Para quem esta política se aplica"
               />
             </div>
 
@@ -286,7 +286,7 @@ export default function MonitoringPoliciesPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="policy-applies-to">Aplicacao</Label>
+              <Label htmlFor="policy-applies-to">Aplicação</Label>
               <Select
                 value={formData.applies_to}
                 onValueChange={(value) =>
@@ -311,11 +311,11 @@ export default function MonitoringPoliciesPage() {
                   ["activity_tracking", "Atividade geral"],
                   ["app_tracking", "Aplicativos abertos"],
                   ["url_tracking", "Sites visitados"],
-                  ["keystroke_tracking", "Digitacao"],
-                  ["location_tracking", "Localizacao"],
-                  ["idle_detection", "Deteccao de inatividade"],
-                  ["work_hours_only", "Somente no horario de trabalho"],
-                  ["is_active", "Politica ativa"],
+                  ["keystroke_tracking", "Digitação"],
+                  ["location_tracking", "Localização"],
+                  ["idle_detection", "Detecção de inatividade"],
+                  ["work_hours_only", "Somente no horário de trabalho"],
+                  ["is_active", "Política ativa"],
                 ] as const
               ).map(([field, label]) => (
                 <div key={field} className="flex items-center justify-between gap-4">
@@ -338,7 +338,7 @@ export default function MonitoringPoliciesPage() {
             </Button>
             <Button onClick={handleSubmit} disabled={isSaving || formData.name.trim().length === 0}>
               {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {editingPolicy ? "Salvar" : "Criar politica"}
+              {editingPolicy ? "Salvar" : "Criar política"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -353,10 +353,10 @@ export default function MonitoringPoliciesPage() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Desativar politica</DialogTitle>
+            <DialogTitle>Desativar política</DialogTitle>
             <DialogDescription>
-              A politica &quot;{deletingPolicy?.name}&quot; sera marcada como inativa e deixa de ser
-              aplicada aos aparelhos. A configuracao e preservada e pode ser reativada depois.
+              A política &quot;{deletingPolicy?.name}&quot; será marcada como inativa e deixa de ser
+              aplicada aos aparelhos. A configuração e preservada e pode ser reativada depois.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

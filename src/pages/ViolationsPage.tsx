@@ -200,7 +200,7 @@ export default function ViolationsPage() {
     return (
       <div className="p-6">
         <DataError
-          title="Nao foi possivel carregar as violacoes"
+          title="Não foi possível carregar as violações"
           error={error}
           onRetry={() => void atualizarLista()}
         />
@@ -244,7 +244,7 @@ export default function ViolationsPage() {
           </div>
           <div className="flex gap-2">
             <XlsxExportButton
-              filename="violacoes"
+              filename="violações"
               sheets={[
                 {
                   name: "Violações",
@@ -510,7 +510,7 @@ export default function ViolationsPage() {
 
               <Card>
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium">Por Funcionario</CardTitle>
+                  <CardTitle className="text-sm font-medium">Por Funcionário</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="h-[180px]">
@@ -591,7 +591,7 @@ export default function ViolationsPage() {
                   id="select-all-violations"
                   checked={areAllViolationsSelected}
                   onCheckedChange={() => toggleSelectAllViolations(violations.map((v) => v.id))}
-                  aria-label="Selecionar todas as violacoes da lista"
+                  aria-label="Selecionar todas as violações da lista"
                 />
                 <label htmlFor="select-all-violations" className="cursor-pointer text-sm">
                   {hasViolationSelection
@@ -625,7 +625,7 @@ export default function ViolationsPage() {
                     <Checkbox
                       checked={isViolationSelected(violation.id)}
                       onCheckedChange={() => toggleViolationSelection(violation.id)}
-                      aria-label={`Selecionar violacao de ${violation.employee_name}`}
+                      aria-label={`Selecionar violação de ${violation.employee_name}`}
                     />
                     {statusIcons[violation.status]}
                     <div className="min-w-0 flex-1">
@@ -802,7 +802,7 @@ export default function ViolationsPage() {
                 </label>
                 <RichTextEditor
                   id="resolution-notes"
-                  placeholder="Descreva as acoes tomadas..."
+                  placeholder="Descreva as ações tomadas..."
                   value={resolutionNotes}
                   onChange={setResolutionNotes}
                   minHeight={120}

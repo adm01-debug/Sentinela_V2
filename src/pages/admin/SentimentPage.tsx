@@ -52,7 +52,7 @@ function CartaoTom({
 }: {
   titulo: string;
   valor: number;
-  tom: "positivo" | "tensionado" | "critico" | "neutro";
+  tom: "positivo" | "tensionado" | "crítico" | "neutro";
 }) {
   return (
     <Card>
@@ -93,7 +93,7 @@ function LinhaPessoa({ pessoa }: { pessoa: SentimentoPessoa }) {
       <TableCell>
         {pessoa.confiavel ? (
           <span className="inline-flex items-center gap-1 text-xs text-emerald-600">
-            <ShieldCheck className="h-3.5 w-3.5" /> Leitura confiavel
+            <ShieldCheck className="h-3.5 w-3.5" /> Leitura confiável
           </span>
         ) : (
           <span className="inline-flex items-center gap-1 text-xs text-amber-600">
@@ -109,12 +109,12 @@ function LinhaPessoa({ pessoa }: { pessoa: SentimentoPessoa }) {
 }
 
 /**
- * Sentimento das comunicacoes.
+ * Sentimento das comunicações.
  *
- * Nao ha analise de texto: a edge de ingestao recusa o conteudo da conversa.
- * O tom vem do metadado estruturado (reacao, tom declarado, prazo, bloqueio).
+ * Não há análise de texto: a edge de ingestão recusa o conteúdo da conversa.
+ * O tom vem do metadado estruturado (reação, tom declarado, prazo, bloqueio).
  * Quando menos da metade dos eventos traz sinal, a tela marca a leitura como
- * NAO confiavel em vez de mostrar media de minoria como se fosse da equipe.
+ * NÃO confiável em vez de mostrar média de minoria como se fosse da equipe.
  */
 export default function SentimentPage() {
   const empresaQuery = useEmpresaDoUsuario();
@@ -139,8 +139,8 @@ export default function SentimentPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Sentimento das comunicacoes"
-        description="Tom das conversas por colaborador, lido de sinais estruturados do conector (reacao, prazo, bloqueio). O conteudo das mensagens nao e coletado."
+        title="Sentimento das comunicações"
+        description="Tom das conversas por colaborador, lido de sinais estruturados do conector (reação, prazo, bloqueio). O conteúdo das mensagens não e coletado."
       />
 
       <div className="flex flex-wrap items-center gap-3">
@@ -151,7 +151,7 @@ export default function SentimentPage() {
           <SelectContent>
             {DIAS.map((d) => (
               <SelectItem key={d} value={String(d)}>
-                Ultimos {d} dias
+                Últimos {d} dias
               </SelectItem>
             ))}
           </SelectContent>
@@ -170,7 +170,7 @@ export default function SentimentPage() {
       ) : semConexao ? (
         <EmptyState
           title="Sem empresa vinculada"
-          description="Seu usuario nao esta ligado a uma empresa. Fale com o administrador do Sentinela."
+          description="Seu usuário não esta ligado a uma empresa. Fale com o administrador do Sentinela."
         />
       ) : sentimentosQuery.isError ? (
         <ErrorEmptyState
@@ -185,16 +185,16 @@ export default function SentimentPage() {
         </Card>
       ) : pessoas.length === 0 ? (
         <EmptyState
-          title="Nenhum sinal de sentimento no periodo"
-          description="Os conectores ligados nao publicaram reacao, tom declarado, prazo ou bloqueio nos eventos deste periodo. Sem sinal nao ha leitura — o Sentinela nao inventa tom."
+          title="Nenhum sinal de sentimento no período"
+          description="Os conectores ligados não publicaram reação, tom declarado, prazo ou bloqueio nos eventos deste período. Sem sinal não ha leitura — o Sentinela não inventa tom."
         />
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <CartaoTom titulo="Colaboradores com sinal" valor={resumo.total} tom="neutro" />
-            <CartaoTom titulo="Leitura confiavel" valor={resumo.confiaveis} tom="positivo" />
+            <CartaoTom titulo="Leitura confiável" valor={resumo.confiaveis} tom="positivo" />
             <CartaoTom titulo="Tensionados" valor={resumo.tensionadas} tom="tensionado" />
-            <CartaoTom titulo="Criticos" valor={resumo.criticas} tom="critico" />
+            <CartaoTom titulo="Críticos" valor={resumo.criticas} tom="crítico" />
           </div>
 
           {resumo.criticas > 0 && (
@@ -202,11 +202,11 @@ export default function SentimentPage() {
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <AlertTriangle className="text-destructive h-4 w-4" />
-                  Atencao: {resumo.criticas} colaborador(es) com tom critico
+                  Atencao: {resumo.criticas} colaborador(es) com tom crítico
                 </CardTitle>
                 <CardDescription>
-                  Media abaixo de -5 em eventos com bloqueio ou prazo estourado. Vale uma conversa
-                  antes do proximo 1:1 — o dado mostra o padrao, nao a causa.
+                  Média abaixo de -5 em eventos com bloqueio ou prazo estourado. Vale uma conversa
+                  antes do próximo 1:1 — o dado mostra o padrão, não a causa.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -215,7 +215,7 @@ export default function SentimentPage() {
           <Tabs defaultValue="pessoas">
             <TabsList>
               <TabsTrigger value="pessoas">Por colaborador</TabsTrigger>
-              <TabsTrigger value="serie">Evolucao diaria</TabsTrigger>
+              <TabsTrigger value="série">Evolução diária</TabsTrigger>
               <TabsTrigger value="como">Como funciona</TabsTrigger>
             </TabsList>
 
@@ -225,7 +225,7 @@ export default function SentimentPage() {
                   <CardTitle className="text-base">Leitura por colaborador</CardTitle>
                   <CardDescription>
                     Ordenado do mais tensionado para o mais positivo. “Sinais” e quantos eventos do
-                    periodo carregavam tom; abaixo de 50% a leitura aparece como nao confiavel.
+                    período carregavam tom; abaixo de 50% a leitura aparece como não confiável.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -233,11 +233,11 @@ export default function SentimentPage() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Colaborador</TableHead>
-                        <TableHead>Media</TableHead>
+                        <TableHead>Média</TableHead>
                         <TableHead>Tom</TableHead>
                         <TableHead>Sinais</TableHead>
                         <TableHead>Cobertura</TableHead>
-                        <TableHead>Situacao</TableHead>
+                        <TableHead>Situação</TableHead>
                         <TableHead>Pior evento</TableHead>
                       </TableRow>
                     </TableHeader>
@@ -255,20 +255,20 @@ export default function SentimentPage() {
                   <CardContent className="flex items-start gap-3 py-4 text-sm">
                     <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                     <p>
-                      Nenhum colaborador tem sinal em metade dos eventos do periodo. Os conectores
-                      provavelmente publicam reacao so em parte das interacoes. Nesse caso o numero
-                      descreve uma minoria, entao a tela nao trata nenhum tom como conclusao.
+                      Nenhum colaborador tem sinal em metade dos eventos do período. Os conectores
+                      provavelmente publicam reação só em parte das interações. Nesse caso o número
+                      descreve uma minoria, então a tela não trata nenhum tom como conclusão.
                     </p>
                   </CardContent>
                 </Card>
               )}
             </TabsContent>
 
-            <TabsContent value="serie" className="space-y-4">
+            <TabsContent value="série" className="space-y-4">
               {diarioQuery.isError ? (
                 <ErrorEmptyState
                   errorMessage={
-                    (diarioQuery.error as Error)?.message ?? "Falha ao ler a evolucao diaria."
+                    (diarioQuery.error as Error)?.message ?? "Falha ao ler a evolução diaria."
                   }
                   onRetry={() => void diarioQuery.refetch()}
                 />
@@ -280,15 +280,15 @@ export default function SentimentPage() {
                 </div>
               ) : diasSerie.length === 0 ? (
                 <EmptyState
-                  title="Sem serie no periodo"
-                  description="Nao houve evento com sinal de tom nos dias selecionados."
+                  title="Sem série no período"
+                  description="Não houve evento com sinal de tom nos dias selecionados."
                 />
               ) : (
                 <Card>
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-base">Evolucao do tom da equipe</CardTitle>
+                    <CardTitle className="text-base">Evolução do tom da equipe</CardTitle>
                     <CardDescription>
-                      Media diaria e quantos eventos caíram em tensao ou critico.
+                      Média diária e quantos eventos caíram em tensão ou crítico.
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -325,7 +325,7 @@ export default function SentimentPage() {
                               </Badge>
                             )}
                             {d.criticos > 0 && (
-                              <Badge variant="destructive">{d.criticos} critico(s)</Badge>
+                              <Badge variant="destructive">{d.criticos} crítico(s)</Badge>
                             )}
                           </div>
                         );
@@ -346,16 +346,16 @@ export default function SentimentPage() {
                     <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                     <span>
                       <strong>Nenhum texto de conversa e lido.</strong> A entrada de eventos recusa
-                      qualquer payload que traga o conteudo da mensagem. O tom sai do que a
-                      ferramenta publica como metadado: reacao, tom declarado, prazo estourado,
+                      qualquer payload que traga o conteúdo da mensagem. O tom sai do que a
+                      ferramenta publica como metadado: reação, tom declarado, prazo estourado,
                       bloqueio e conversa longa.
                     </span>
                   </p>
                   <p className="flex items-start gap-2">
                     <TrendingDown className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                     <span>
-                      <strong>Ausencia nao e neutralidade.</strong> Evento sem sinal nao entra na
-                      media. Se poucos eventos trazem sinal, a leitura aparece como nao confiavel em
+                      <strong>Ausência não é neutralidade.</strong> Evento sem sinal não entra na
+                      média. Se poucos eventos trazem sinal, a leitura aparece como não confiável em
                       vez de virar um “neutro” que ninguem pode defender.
                     </span>
                   </p>
@@ -363,21 +363,21 @@ export default function SentimentPage() {
                     <Info className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       <strong>Peso dos sinais:</strong> bloqueio -3, prazo estourado -2, tom
-                      declarado +-3, cada reacao +-2, conversa com mais de 8 idas e voltas -1. A
-                      nota de um evento e limitada a -10..+10 para um caso isolado nao dominar o
-                      periodo.
+                      declarado +-3, cada reação +-2, conversa com mais de 8 idas e voltas -1. A
+                      nota de um evento e limitada a -10..+10 para um caso isolado não dominar o
+                      período.
                     </span>
                   </p>
                   <p className="flex items-start gap-2">
                     <Info className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
                     <span>
-                      <strong>Retencao:</strong> evento vencido pela politica de retencao da empresa
-                      nao entra em nenhuma media.
+                      <strong>Retenção:</strong> evento vencido pela política de retenção da empresa
+                      não entra em nenhuma média.
                     </span>
                   </p>
                   <p className="text-muted-foreground text-xs">
-                    Este numero orienta uma conversa; nao mede desempenho nem serve de base para
-                    avaliacao formal.
+                    Este número orienta uma conversa; não mede desempenho nem serve de base para
+                    avaliação formal.
                   </p>
                 </CardContent>
               </Card>

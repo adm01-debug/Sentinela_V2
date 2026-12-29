@@ -23,7 +23,7 @@ export type IncidentType = "dlp_incident" | "security_violation";
 
 export const INCIDENT_TYPE_LABEL: Record<IncidentType, string> = {
   dlp_incident: "Incidente DLP",
-  security_violation: "Violacao de politica",
+  security_violation: "Violação de política",
 };
 
 export const INCIDENT_TYPES: IncidentType[] = ["dlp_incident", "security_violation"];
@@ -111,16 +111,16 @@ export function validateMappingForm(form: MappingFormData): MappingFormErrors {
   if (form.incidentId.trim() === "") {
     errors.incidentId = "Selecione o incidente.";
   } else if (!isUuid(form.incidentId)) {
-    errors.incidentId = "Identificador de incidente invalido.";
+    errors.incidentId = "Identificador de incidente inválido.";
   }
   if (form.techniqueId.trim() === "") {
-    errors.techniqueId = "Selecione a tecnica MITRE.";
+    errors.techniqueId = "Selecione a técnica MITRE.";
   }
   if (parseConfidence(form.confidence) === null) {
-    errors.confidence = "Confianca deve ser um numero entre 0 e 1.";
+    errors.confidence = "Confiança deve ser um numero entre 0 e 1.";
   }
   if (form.notes.trim().length > NOTES_MAX_LENGTH) {
-    errors.notes = `Observacao acima de ${NOTES_MAX_LENGTH} caracteres.`;
+    errors.notes = `Observação acima de ${NOTES_MAX_LENGTH} caracteres.`;
   }
 
   return errors;
@@ -342,10 +342,10 @@ export function useMitreMappingPage(techniques: MitreTechnique[]) {
           type: "dlp_incident",
           companyId: record.company_id,
           severity: record.severity ?? "medium",
-          label: `${record.employee_name ?? "Colaborador nao identificado"} · ${
+          label: `${record.employee_name ?? "Colaborador não identificado"} · ${
             record.source_type ?? "origem desconhecida"
           }`,
-          detail: record.match_summary ?? record.classifier_code ?? "Sem resumo de deteccao",
+          detail: record.match_summary ?? record.classifier_code ?? "Sem resumo de detecção",
           occurredAt: record.detected_at ?? new Date(0).toISOString(),
         });
       });
@@ -364,10 +364,10 @@ export function useMitreMappingPage(techniques: MitreTechnique[]) {
           type: "security_violation",
           companyId: null,
           severity: record.severity ?? "medium",
-          label: `${record.employee_name ?? "Colaborador nao identificado"} · ${
+          label: `${record.employee_name ?? "Colaborador não identificado"} · ${
             record.violation_type ?? "violacao"
           }`,
-          detail: record.policy_name ?? "Politica nao informada",
+          detail: record.policy_name ?? "Política não informada",
           occurredAt: record.created_at ?? new Date(0).toISOString(),
         });
       });
@@ -470,7 +470,7 @@ export function useMitreMappingPage(techniques: MitreTechnique[]) {
         techniqueId: form.techniqueId,
       };
       if (mappingExists(mappings, candidate, id)) {
-        throw new Error("Essa tecnica ja esta vinculada a este incidente.");
+        throw new Error("Essa técnica já esta vinculada a este incidente.");
       }
 
       const payload = buildPayload(form);
@@ -491,13 +491,13 @@ export function useMitreMappingPage(techniques: MitreTechnique[]) {
       setEditing(null);
       setFormData(EMPTY_MAPPING_FORM);
       toast({
-        title: variables.id ? "Classificacao atualizada" : "Classificacao criada",
-        description: "O incidente passa a contar na cobertura de tecnicas MITRE.",
+        title: variables.id ? "Classificação atualizada" : "Classificação criada",
+        description: "O incidente passa a contar na cobertura de técnicas MITRE.",
       });
     },
     onError: (error: Error) => {
       toast({
-        title: "Erro ao salvar classificacao",
+        title: "Erro ao salvar classificação",
         description: error.message,
         variant: "destructive",
       });
@@ -513,13 +513,13 @@ export function useMitreMappingPage(techniques: MitreTechnique[]) {
       invalidate();
       setRemoving(null);
       toast({
-        title: "Classificacao removida",
-        description: "A tecnica deixa de contar para esse incidente.",
+        title: "Classificação removida",
+        description: "A técnica deixa de contar para esse incidente.",
       });
     },
     onError: (error: Error) => {
       toast({
-        title: "Erro ao remover classificacao",
+        title: "Erro ao remover classificação",
         description: error.message,
         variant: "destructive",
       });
