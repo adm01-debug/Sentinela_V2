@@ -179,14 +179,14 @@ function ViolationCommentsPanelBase({
                           setEditContent(comment.content);
                         }}
                       >
-                        <Pencil className="h-4 w-4" />
+                        <Pencil className="mr-2 h-4 w-4" />
                         Editar
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="text-destructive"
                         onClick={() => setComentarioARemover(comment.id)}
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="mr-2 h-4 w-4" />
                         Excluir
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -242,7 +242,7 @@ function ViolationCommentsPanelBase({
             <AlertDialogCancel disabled={deleteComment.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               disabled={deleteComment.isPending}
-              variant="destructive"
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={() => {
                 if (!comentarioARemover) return;
                 deleteComment.mutate(

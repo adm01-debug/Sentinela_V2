@@ -108,7 +108,7 @@ export const MFAStatusTab = React.memo(function MFAStatusTab({ isEnrolled, facto
             onClick={() => navigate('/settings?tab=security')}
             aria-label="Configurar autenticação multi-fator"
           >
-            <Key className="h-4 w-4" aria-hidden="true" />
+            <Key className="h-4 w-4 mr-2" aria-hidden="true" />
             Configurar MFA
           </Button>
         )}

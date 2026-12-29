@@ -192,7 +192,7 @@ export default function EmployeeDetailPage() {
               }
               disabled={journeyLoading}
             >
-              <FileDown className="h-4 w-4" /> Exportar PDF
+              <FileDown className="mr-2 h-4 w-4" /> Exportar PDF
             </Button>
             <div className="text-muted-foreground ml-auto text-sm">
               {journeyLoading ? "Carregando…" : `${journeyEvents.length} eventos`}

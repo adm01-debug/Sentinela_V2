@@ -85,7 +85,7 @@ export default function CompliancePage() {
         showBackButton={false}
         actions={
           <Button variant="outline" onClick={() => navigate(ROUTES.EMPLOYEES)}>
-            <Trash2 className="h-4 w-4" />
+            <Trash2 className="mr-2 h-4 w-4" />
             Excluir dados de um titular
           </Button>
         }

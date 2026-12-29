@@ -158,8 +158,8 @@ export default function TeamsPage() {
         />
 
         <div className="relative max-w-md">
+          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <Input
-            leftIcon={<Search className="h-4 w-4" />}
             placeholder={t("common.search")}
             className="h-10 pl-9"
             value={search}
@@ -238,19 +238,19 @@ export default function TeamsPage() {
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem asChild>
                         <Link to={generateRoute.team(team.id)}>
-                          <Users className="h-4 w-4" />
+                          <Users className="mr-2 h-4 w-4" />
                           {t("teams.manageMembers", "Gerenciar membros")}
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => openRename(team)}>
-                        <Edit className="h-4 w-4" />
+                        <Edit className="mr-2 h-4 w-4" />
                         {t("teams.rename", "Renomear")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="text-destructive focus:text-destructive"
                         onClick={() => setConfirmDeleteId(team.id)}
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="mr-2 h-4 w-4" />
                         {t("common.delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -386,7 +386,7 @@ export default function TeamsPage() {
               <AlertDialogAction
                 onClick={handleConfirmDelete}
                 disabled={deleteTeam.isPending}
-                variant="destructive"
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               >
                 {deleteTeam.isPending ? t("common.saving") : t("common.delete")}
               </AlertDialogAction>

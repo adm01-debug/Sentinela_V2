@@ -79,9 +79,9 @@ export default function PlanRequestsPage() {
             onClick={() => void requestsQuery.refetch()}
           >
             {requestsQuery.isFetching ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
-              <RefreshCw className="h-4 w-4" />
+              <RefreshCw className="mr-2 h-4 w-4" />
             )}
             Atualizar
           </Button>
@@ -188,7 +188,7 @@ export default function PlanRequestsPage() {
                                 disabled={review.isPending}
                                 onClick={() => submitReview(r.id, "approved")}
                               >
-                                <CheckCircle2 className="h-4 w-4" /> Aprovar
+                                <CheckCircle2 className="mr-1 h-4 w-4" /> Aprovar
                               </Button>
                             )}
                             {editable && (
@@ -198,7 +198,7 @@ export default function PlanRequestsPage() {
                                 disabled={review.isPending}
                                 onClick={() => submitReview(r.id, "rejected")}
                               >
-                                <XCircle className="h-4 w-4" /> Recusar
+                                <XCircle className="mr-1 h-4 w-4" /> Recusar
                               </Button>
                             )}
                           </div>

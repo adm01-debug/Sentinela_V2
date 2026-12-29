@@ -356,7 +356,7 @@ function EmployeeTableComponent({
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
           <AlertDialogAction
-            variant="destructive"
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             onClick={() => {
               if (desvincular) {
                 onUnassignDevice(desvincular.employeeId, desvincular.deviceId);

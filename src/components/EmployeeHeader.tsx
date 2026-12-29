@@ -139,7 +139,7 @@ export const EmployeeHeader = ({ employee, onDeleteData }: Props) => {
             <AlertDialogCancel disabled={deleteEmployee.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               disabled={deleteEmployee.isPending}
-              variant="destructive"
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={() => void handleDelete()}
             >
               {deleteEmployee.isPending ? "Excluindo..." : "Excluir"}

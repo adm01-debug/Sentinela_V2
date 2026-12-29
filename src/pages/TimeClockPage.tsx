@@ -327,8 +327,11 @@ function TimeClockPage() {
 
       {/* Search */}
       <div className="relative max-w-md">
+        <Search
+          className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
+          aria-hidden="true"
+        />
         <Input
-          leftIcon={<Search className="h-4 w-4" />}
           placeholder="Buscar funcionário..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -417,7 +420,7 @@ function TimeClockPage() {
                       </p>
                       {emp.isClockedIn && emp.clockInAt && (
                         <p className="text-success mt-0.5 text-xs">
-                          <Clock className="inline h-3 w-3" aria-hidden="true" />
+                          <Clock className="mr-1 inline h-3 w-3" aria-hidden="true" />
                           Desde {format(new Date(emp.clockInAt), "HH:mm", { locale: ptBR })}
                         </p>
                       )}

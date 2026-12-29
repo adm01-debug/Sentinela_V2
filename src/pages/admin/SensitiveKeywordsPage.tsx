@@ -78,7 +78,7 @@ export default function SensitiveKeywordsPage() {
         description="Termos que o monitoramento procura no texto capturado das telas. Uma detecção gera alerta de vazamento."
         actions={
           <Button onClick={handleOpenCreate}>
-            <Plus className="h-4 w-4" />
+            <Plus className="mr-2 h-4 w-4" />
             Nova palavra
           </Button>
         }
@@ -116,8 +116,8 @@ export default function SensitiveKeywordsPage() {
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
             <div className="relative flex-1">
+              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
-                leftIcon={<Search className="h-4 w-4" />}
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Buscar palavra-chave"
@@ -255,7 +255,7 @@ export default function SensitiveKeywordsPage() {
               Cancelar
             </Button>
             <Button onClick={handleSubmit} disabled={isSaving}>
-              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {editingKeyword ? "Salvar" : "Adicionar"}
             </Button>
           </DialogFooter>
@@ -276,7 +276,7 @@ export default function SensitiveKeywordsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={handleDelete} disabled={isDeleting}>
+            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

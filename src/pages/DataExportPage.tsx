@@ -117,7 +117,7 @@ export default function DataExportPage() {
             <div><Label>Data Fim</Label><Input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} /></div>
           </div>
           <Button onClick={handleExport} disabled={isExporting} className="w-full">
-            {isExporting ? <Loader2 className=" h-4 w-4 animate-spin" /> : <Download className=" h-4 w-4" />}
+            {isExporting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
             {isExporting ? 'Exportando...' : 'Exportar'}
           </Button>
         </CardContent>

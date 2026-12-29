@@ -90,7 +90,7 @@ export default function LiveViewPage() {
         actions={
           <Button variant="outline" size="sm" asChild>
             <Link to="/agents/onboarding">
-              <ArrowLeft className="size-4" /> Voltar
+              <ArrowLeft className="mr-2 size-4" /> Voltar
             </Link>
           </Button>
         }
@@ -117,14 +117,14 @@ export default function LiveViewPage() {
                 variant={isLive ? "destructive" : "secondary"}
                 className="pointer-events-auto tracking-wide uppercase"
               >
-                <Radio className="size-3 animate-pulse" />
+                <Radio className="mr-1 size-3 animate-pulse" />
                 {STATUS_LABEL[status] ?? status}
               </Badge>
               <Badge
                 variant={consentMeta.variant}
                 className="pointer-events-auto tracking-wide uppercase"
               >
-                <ConsentIcon className="size-3" />
+                <ConsentIcon className="mr-1 size-3" />
                 LGPD · {consentMeta.label}
               </Badge>
               {isLive && (
@@ -150,18 +150,18 @@ export default function LiveViewPage() {
               status !== "connecting" &&
               status !== "waiting_consent" && (
                 <Button onClick={() => void start()} disabled={!agentId}>
-                  <Play className="size-4" /> Iniciar sessão
+                  <Play className="mr-2 size-4" /> Iniciar sessão
                 </Button>
               )}
             <Button variant="outline" onClick={handleSnapshot} disabled={!isLive}>
-              <Camera className="size-4" /> Snapshot
+              <Camera className="mr-2 size-4" /> Snapshot
             </Button>
             <Button
               variant="destructive"
               onClick={() => void stop("user_stopped")}
               disabled={status === "idle" || status === "ended"}
             >
-              <Power className="size-4" /> Encerrar
+              <Power className="mr-2 size-4" /> Encerrar
             </Button>
           </div>
         </CardContent>

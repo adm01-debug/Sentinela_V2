@@ -60,7 +60,7 @@ export default function DLPRedactionLogPage() {
         description="Registro append-only do que o agente fez com cada incidente de DLP: alertou, redigiu ou bloqueou. Alimentado pela edge dlp-incident-report; não pode ser editado pela tela."
         actions={
           <Button variant="outline" onClick={() => void refetch()} disabled={isLoading}>
-            <RefreshCw className="h-4 w-4" />
+            <RefreshCw className="mr-2 h-4 w-4" />
             Atualizar
           </Button>
         }
@@ -165,7 +165,7 @@ export default function DLPRedactionLogPage() {
 
           {isLoading ? (
             <div className="text-muted-foreground flex items-center justify-center py-10">
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               Carregando eventos...
             </div>
           ) : isError ? (

@@ -102,7 +102,7 @@ export function NotificationsWidget({
                   <span className="text-xs opacity-60">{formatTime(n.timestamp)}</span>
                   {n.link && (
                     <Button variant="link" size="sm" className="h-auto p-0 text-xs">
-                      <ExternalLink className="h-3 w-3" />
+                      <ExternalLink className="mr-1 h-3 w-3" />
                       Ver
                     </Button>
                   )}
