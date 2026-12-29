@@ -87,7 +87,9 @@ describe("PolicyGate", () => {
       error: null,
     });
     renderGate();
-    await waitFor(() => expect(screen.getByText(/Acesso Bloqueado/i)).toBeTruthy());
+    await waitFor(() =>
+      expect(screen.getByText(/Confirme a política de hoje para entrar/i)).toBeTruthy()
+    );
   });
 
   it("libera quando o usuario e isento", async () => {
@@ -103,7 +105,7 @@ describe("PolicyGate", () => {
     rpc.mockResolvedValue({ data: null, error: new Error("permission denied") });
     renderGate();
     await waitFor(() => expect(screen.getByText("conteudo-protegido")).toBeTruthy());
-    expect(screen.queryByText(/Acesso Bloqueado/i)).toBeNull();
+    expect(screen.queryByText(/Confirme a política de hoje para entrar/i)).toBeNull();
   });
 
   it("e fail-open: excecao na RPC nunca tranca o sistema", async () => {
