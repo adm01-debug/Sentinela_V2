@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { format } from "date-fns";
+import { endOfDay, format, parseISO } from "date-fns";
 import { AlertTriangle, CalendarClock, FolderPlus, UserRound } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -87,7 +87,7 @@ export function ForensicCasesTab() {
       summary: form.summary.trim() || null,
       employee_name: form.employee_name.trim() || null,
       severity: form.severity,
-      due_at: form.due_at ? new Date(form.due_at).toISOString() : null,
+      due_at: form.due_at ? endOfDay(parseISO(form.due_at)).toISOString() : null,
       event:
         form.source && form.sourceId.trim()
           ? { source: form.source, source_id: form.sourceId.trim() }

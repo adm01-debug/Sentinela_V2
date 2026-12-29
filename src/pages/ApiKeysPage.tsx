@@ -37,6 +37,7 @@ import {
 import { useAgentKeysPage } from "@/hooks/useAgentKeysPage";
 import { useAuth } from "@/hooks/useAuth";
 import { caminhoAoVivo, motivoIndisponivel } from "@/utils/agenteAoVivo";
+import { formatDateTime } from "@/lib/utils/date";
 
 interface CreateForm {
   key_name: string;
@@ -232,8 +233,7 @@ export default function ApiKeysPage() {
                         <p className="text-muted-foreground truncate text-sm">
                           {k.employee_name || k.device_name || "Sem v\u00ednculo"}
                           {k.last_seen_at
-                            ? " \u00b7 \u00faltima atividade " +
-                              new Date(k.last_seen_at).toLocaleString()
+                            ? " \u00b7 \u00faltima atividade " + formatDateTime(k.last_seen_at)
                             : ""}
                         </p>
                       </div>
@@ -376,13 +376,13 @@ export default function ApiKeysPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Criada em</span>
-                    <span>{new Date(selectedKey.created_at).toLocaleString()}</span>
+                    <span>{formatDateTime(selectedKey.created_at)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">\u00daltima atividade</span>
                     <span>
                       {selectedKey.last_seen_at
-                        ? new Date(selectedKey.last_seen_at).toLocaleString()
+                        ? formatDateTime(selectedKey.last_seen_at)
                         : "Nunca"}
                     </span>
                   </div>

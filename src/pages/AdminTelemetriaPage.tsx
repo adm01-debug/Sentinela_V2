@@ -29,6 +29,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { formatSeconds } from "@/lib/utils/number";
+import { formatDateTime } from "@/lib/utils/date";
 
 interface TelemetryRow {
   id: string;
@@ -49,15 +51,8 @@ interface TelemetryRow {
 type SeverityFilter = "all" | "slow" | "very_slow" | "error";
 type TimeFilter = "1h" | "6h" | "24h" | "7d" | "custom";
 
-const formatDuration = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${ms}ms`);
-const formatTime = (iso: string) =>
-  new Date(iso).toLocaleString("pt-BR", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    day: "2-digit",
-    month: "2-digit",
-  });
+const formatDuration = (ms: number) => (ms >= 1000 ? formatSeconds(ms / 1000) : `${ms}ms`);
+const formatTime = (iso: string) => formatDateTime(iso);
 
 export default function AdminTelemetriaPage() {
   const [confirmarLimpeza, setConfirmarLimpeza] = useState(false);

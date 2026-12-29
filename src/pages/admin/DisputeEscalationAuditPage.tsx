@@ -598,7 +598,7 @@ export default function DisputeEscalationAuditPage() {
                 recentErrors.map((e) => (
                   <div key={e.id} className="border-destructive/60 border-l-2 pl-2 text-xs">
                     <div className="text-muted-foreground">
-                      {format(new Date(e.created_at), "dd/MM HH:mm", { locale: ptBR })} · HTTP{" "}
+                      {format(new Date(e.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })} · HTTP{" "}
                       {e.status ?? "?"}
                     </div>
                     <div className="text-foreground truncate">

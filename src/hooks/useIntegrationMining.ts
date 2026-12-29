@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { formatHours } from "@/lib/utils/number";
 
 export type CollaborationProvider = "slack" | "teams" | "jira" | "salesforce" | "o365";
 
@@ -265,6 +266,6 @@ export function formatarMinutos(min: number | null): string {
   const abs = Math.abs(min);
   if (abs < 60) return `${Math.round(abs)}min`;
   const h = abs / 60;
-  if (h < 48) return `${h.toFixed(1).replace(".0", "")}h`;
-  return `${(h / 24).toFixed(1).replace(".0", "")}d`;
+  if (h < 48) return formatHours(h);
+  return formatHours(h);
 }

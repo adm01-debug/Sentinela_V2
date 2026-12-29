@@ -330,7 +330,7 @@ export const generateViolationsPdf = async (payload: ViolationsPdfPayload): Prom
         startY: y,
         head: [["Data", "Tipo", "Severidade", "Status", "Descrição"]],
         body: list.map((v) => [
-          format(new Date(v.created_at), "dd/MM HH:mm", { locale: ptBR }),
+          format(new Date(v.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR }),
           violationTypeLabel(v.violation_type),
           SEVERITY_LABEL[v.severity] || v.severity,
           STATUS_LABEL[v.status] || v.status,
@@ -365,7 +365,7 @@ export const generateViolationsPdf = async (payload: ViolationsPdfPayload): Prom
       startY: y,
       head: [["Data", "Colaborador", "Tipo", "Sev.", "Status", "Descrição"]],
       body: violations.map((v) => [
-        format(new Date(v.created_at), "dd/MM HH:mm", { locale: ptBR }),
+        format(new Date(v.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR }),
         v.employee_name,
         violationTypeLabel(v.violation_type),
         SEVERITY_LABEL[v.severity] || v.severity,

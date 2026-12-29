@@ -40,6 +40,7 @@ import { ChartContainer } from "@/components/ui/chart";
 import { useCompanyFinops, useCompanyRegions } from "@/hooks/useFinops";
 import { RecordingStorageCostCard } from "@/components/recordings/RecordingStorageCostCard";
 import { useChartColors } from "@/hooks/useChartColors";
+import { formatBytes } from "@/lib/utils/number";
 
 const DEFAULT_BUCKETS = [
   { id: "session-recordings", label: "Gravações de sessão" },
@@ -67,9 +68,7 @@ function usd(value: number): string {
 }
 
 function bytes(value: number): string {
-  if (value >= 1024 ** 3) return `${(value / 1024 ** 3).toFixed(2)} GB`;
-  if (value >= 1024 ** 2) return `${(value / 1024 ** 2).toFixed(1)} MB`;
-  return `${value} B`;
+  return formatBytes(value, 2);
 }
 
 export default function FinopsPage() {

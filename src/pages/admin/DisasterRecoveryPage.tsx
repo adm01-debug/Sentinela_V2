@@ -32,6 +32,7 @@ import {
   type DrObjective,
 } from "@/hooks/useDisasterRecovery";
 import { label, DRILL_KIND } from "@/constants/labels";
+import { formatNumber } from "@/lib/utils/number";
 
 const TOM_BADGE: Record<
   DrObjective["conformance"],
@@ -46,7 +47,7 @@ const TOM_BADGE: Record<
 function minutos(valor: number | null): string {
   if (valor === null || valor === undefined) return "—";
   if (valor < 60) return `${valor.toFixed(0)} min`;
-  return `${(valor / 60).toFixed(1)} h`;
+  return `${formatNumber(valor / 60, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} h`;
 }
 
 function dataHora(iso: string | null): string {

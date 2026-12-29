@@ -23,7 +23,7 @@ describe("EmployeeStatsPanel", () => {
     // aria-label carrega o valor final e e o que o leitor de tela anuncia.
     expect(screen.getByLabelText("Produtividade: 73%")).toBeInTheDocument();
     expect(screen.getByLabelText("Dias com atividade: 5")).toBeInTheDocument();
-    expect(screen.getByLabelText("Média de horas por dia: 7.4h")).toBeInTheDocument();
+    expect(screen.getByLabelText("Média de horas por dia: 7 h 24 min")).toBeInTheDocument();
     expect(screen.getByLabelText("Dias presentes: 4")).toBeInTheDocument();
     expect(screen.getByLabelText("Teclas registradas: 12345")).toBeInTheDocument();
     expect(screen.getByLabelText("Violações: 2")).toBeInTheDocument();
