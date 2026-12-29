@@ -256,7 +256,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n '<div className="flex items-center gap-0.5">' src/components/Header.tsx | wc -l` → 0 (hoje 1); `rg -n 'ml-auto flex shrink-0 items-center' src/components/Header.tsx | wc -l` → >=1 (hoje 0). Em 1366 e 1920 o avatar termina a 16 px da borda direita; em 375 busca e botões continuam em uma linha, sem corte.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E003 — Consertar a tela de Configurações que quebra enquanto carrega
 

@@ -87,7 +87,6 @@ html {
   --radius-xl: 1rem;
   --radius-2xl: 1.25rem;
 
-
   --shadow-card: var(--shadow-card);
   --shadow-glow: var(--shadow-glow);
   --shadow-glow-lg: 0 0 60px hsl(var(--primary) / 0.2);
@@ -95,7 +94,6 @@ html {
 
   --shadow-elevation-3: var(--elevation-3);
   --shadow-elevation-4: var(--elevation-4);
-
 
   /* Motion tokens do Design System */
   --duration-fast: 150ms;
@@ -170,7 +168,6 @@ html {
 @layer utilities {
   /* Glass Effect */
 
-
   /* Text Gradient */
   .text-gradient {
     -webkit-background-clip: text;
@@ -179,10 +176,7 @@ html {
     background-image: var(--gradient-primary);
   }
 
-
   /* Glow Effects */
-
-
 
   /* Elevation Classes */
 
@@ -195,7 +189,6 @@ html {
     background: var(--gradient-primary);
   }
 
-
   .bg-gradient-card {
     background: var(--gradient-card);
   }
@@ -205,7 +198,6 @@ html {
   }
 
   /* Animations */
-
 
   .animate-shimmer {
     animation: shimmer 2s linear infinite;
@@ -583,7 +575,6 @@ html {
 
 /* Smooth page transitions */
 
-
 /* Gradient text utility (non-layer winning version) */
 @utility text-gradient {
   background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
@@ -614,11 +605,6 @@ html {
 
 /* Keyframes */
 
-
-
-
-
-
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -637,13 +623,6 @@ html {
     box-shadow: 0 0 40px hsl(var(--primary) / 0.4);
   }
 }
-
-
-
-
-
-
-
 
 /* ============================================================
  * SONNER TOAST — Premium branded styling
