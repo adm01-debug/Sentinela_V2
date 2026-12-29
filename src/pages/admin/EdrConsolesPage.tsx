@@ -243,7 +243,7 @@ export default function EdrConsolesPage() {
             />
           ) : (
             <Card>
-              <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
+              <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -331,7 +331,7 @@ export default function EdrConsolesPage() {
             />
           ) : (
             <Card>
-              <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
+              <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -429,7 +429,7 @@ export default function EdrConsolesPage() {
             />
           ) : (
             <Card>
-              <CardContent className="p-3 pt-4 md:p-6 md:pt-6">
+              <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
                 <Table>
                   <TableHeader>
                     <TableRow>

@@ -32,7 +32,7 @@ export const ScrollToTopButton = memo(function ScrollToTopButton() {
         'bg-card/90 backdrop-blur-md border-border/60',
         'hover:bg-primary hover:text-primary-foreground hover:border-primary',
         'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        'transition-all duration-300',
+        'transition-all duration-200',
         visible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-4 pointer-events-none'
