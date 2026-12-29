@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b5756ec18ae0b3e92734c7dcd03a919175525031",
+  "sha": "a9a9059ca1ca30c4ecbb7a568339be53a4aeda2f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 13:40 UTC",
+  "generated_at": "2026-12-29 14:54 UTC",
   "files_total": 2496,
   "code_files": 1841,
-  "code_lines": 279789
+  "code_lines": 279793
  },
  "version": "1.3.2",
- "facts_hash": "2651cf3dd347fcca",
+ "facts_hash": "beef98b44adb4570",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -40403,7 +40403,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 43360,
+   "lines": 43364,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -120003,7 +120003,7 @@
   },
   "src/pages/TimesheetsPage.tsx": {
    "path": "src/pages/TimesheetsPage.tsx",
-   "lines": 350,
+   "lines": 360,
    "exports": [
     "default TimesheetsPage"
    ],
@@ -120619,7 +120619,7 @@
   },
   "src/pages/admin/DLPPoliciesPage.tsx": {
    "path": "src/pages/admin/DLPPoliciesPage.tsx",
-   "lines": 456,
+   "lines": 450,
    "exports": [
     "function DLPPoliciesPage"
    ],
@@ -140851,10 +140851,142 @@
   }
  },
  "git": {
-  "sha": "b5756ec18ae0b3e92734c7dcd03a919175525031",
+  "sha": "a9a9059ca1ca30c4ecbb7a568339be53a4aeda2f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "a9a9059ca",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: mais folhas de ponto visiveis na primeira tela (E068) (#1019)",
+    "files": [
+     "src/pages/TimesheetsPage.tsx"
+    ]
+   },
+   {
+    "sha": "1898a7af0",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): lista de politicas DLP sobe e mostra 8 sem rolar (E089) (#1023)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/pages/admin/DLPPoliciesPage.tsx"
+    ]
+   },
+   {
+    "sha": "078983346",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): E064 unifica o arredondamento dos cantos em 6, 10 e 12 px (#1015)",
+    "files": [
+     "src/components/AIInsightsPanel.tsx",
+     "src/components/ActivityChart.tsx",
+     "src/components/ActivityTimeline.tsx",
+     "src/components/AlertSettingsPanel.tsx",
+     "src/components/AnomalyDetectionPanel.tsx",
+     "src/components/ApplicationRuleRow.tsx",
+     "src/components/AttritionRiskCard.tsx",
+     "src/components/BehaviorPatternsPanel.tsx",
+     "src/components/BurnoutCard.tsx",
+     "src/components/DashboardCustomizer.tsx",
+     "src/components/DashboardSkeleton.tsx",
+     "src/components/EmptyState.tsx",
+     "src/components/Header.tsx",
+     "src/components/KeyboardShortcutsDialog.tsx",
+     "src/components/LiveViewCard.tsx",
+     "src/components/MFAEnroll.tsx",
+     "src/components/PolicyToggle.tsx",
+     "src/components/ScreenCapturesCard.tsx",
+     "src/components/ServiceWorkerUpdateNotice.tsx",
+     "src/components/SettingsAuditLog.tsx",
+     "src/components/StatCard.tsx",
+     "src/components/ViolationsTrendChart.tsx",
+     "src/components/WelcomeBanner.tsx",
+     "src/components/auth/PasswordResetApprovalPanel.tsx",
+     "src/components/auth/SsoLoginButton.tsx",
+     "src/components/charts/ChartTooltip.tsx",
+     "src/components/compliance/DeleteSubjectDataDialog.tsx",
+     "src/components/compliance/MyDsarRequestsCard.tsx",
+     "src/components/dashboard/DashboardSkeleton.tsx",
+     "src/components/dashboard/NotificationsWidget.tsx",
+     "src/components/dashboard/SecurityPostureCard.tsx",
+     "src/components/dashboard/chart/ChartWrapper.tsx",
+     "src/components/dashboard/heatmaps.tsx",
+     "src/components/employees/EmployeeStatsPanel.tsx",
+     "src/components/employees/EmployeeTable.tsx",
+     "src/components/employees/EmployeeViolationsTab.tsx",
+     "src/components/gamification/EmployeeGamificationPanel.tsx",
+     "src/components/geofence/GeofenceEventsPanel.tsx",
+     "src/components/geofence/PolygonUpload.tsx",
+     "src/components/layout/BottomNav.tsx",
+     "src/components/layout/PageLayout.tsx",
+     "src/components/map/OsmMap.tsx",
+     "src/components/onboarding/OnboardingChecklist.tsx",
+     "src/components/recordings/RecordingEventTimeline.tsx",
+     "src/components/recordings/RecordingPlayer.tsx",
+     "src/components/recordings/RecordingSessionList.tsx",
+     "src/components/recordings/RecordingStorageCostCard.tsx",
+     "src/components/reports/ReportRunsPanel.tsx",
+     "src/components/security/GeoBlockingManager.tsx",
+     "src/components/security/IPWhitelistManager.tsx",
+     "src/components/security/KnownDevicesPanel.tsx",
+     "src/components/security/MFAStatusTab.tsx",
+     "src/components/security/NotificationSettings.tsx",
+     "src/components/security/SecurityAlertsTab.tsx",
+     "src/components/security/SessionDevicesPanel.tsx",
+     "src/components/security/SessionHistoryTab.tsx",
+     "src/components/security/UnifiedMFAPanel.tsx",
+     "src/components/security/WebAuthnSettings.tsx",
+     "src/components/timeline/DailyJourneyTimeline.tsx",
+     "src/components/timeline/ScreenshotViewerDialog.tsx",
+     "src/components/timeline/TeamComparisonCard.tsx",
+     "src/components/ui/LoadingSpinner.tsx",
+     "src/components/ui/LoadingStates.tsx",
+     "src/components/ui/RichTextEditor.tsx",
+     "src/components/ui/alert-dialog.tsx",
+     "src/components/ui/chart.tsx",
+     "src/components/ui/skeleton.tsx",
+     "src/components/versions/EntityVersionsPanel.tsx",
+     "src/components/violations/ViolationDetailDialog.tsx",
+     "src/components/violations/ViolationDisputeDialog.tsx",
+     "src/components/violations/ViolationTimelineDialog.tsx",
+     "src/pages/AgentOnboardingPage.tsx",
+     "src/pages/AnalyticsProductivityPage.tsx",
+     "src/pages/AnalyticsTrendsPage.tsx",
+     "src/pages/ApiDocsPage.tsx",
+     "src/pages/ApiKeysPage.tsx",
+     "src/pages/CustomMetricsPage.tsx",
+     "src/pages/DashboardPage.tsx",
+     "src/pages/EmployeeDetailPage.tsx",
+     "src/pages/GeofenceViolationsPage.tsx",
+     "src/pages/HelpPage.tsx",
+     "src/pages/LiveViewPage.tsx",
+     "src/pages/MonitoringPoliciesPage.tsx",
+     "src/pages/OrgChartPage.tsx",
+     "src/pages/Settings.tsx",
+     "src/pages/TimeClockPage.tsx",
+     "src/pages/VerifyReportPage.tsx",
+     "src/pages/ViolationDetailPage.tsx",
+     "src/pages/WhatsAppIntegrationPage.tsx",
+     "src/pages/admin/DLPPoliciesPage.tsx",
+     "src/pages/admin/FocusTimePage.tsx",
+     "src/pages/admin/IceDiagnosticsPage.tsx",
+     "src/pages/admin/KeystrokeDetailsPage.tsx",
+     "src/pages/admin/MobileMonitoringPage.tsx",
+     "src/pages/admin/MonitoringPoliciesPage.tsx",
+     "src/pages/admin/RetentionPoliciesPage.tsx",
+     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
+     "src/pages/admin/SsoSettingsPage.tsx",
+     "src/pages/admin/TelemetryComponents.tsx",
+     "src/pages/admin/ThreatIntelPage.tsx",
+     "src/pages/admin/ViolationRulesPage.tsx",
+     "src/pages/dashboard/DashboardCards.tsx",
+     "src/pages/dev/ChartSimulationPage.tsx",
+     "src/pages/dev/LiveViewSimulatorPage.tsx",
+     "src/test/chart-tooltip.test.tsx"
+    ]
+   },
    {
     "sha": "b5756ec18",
     "date": "2026-12-29",
@@ -141750,95 +141882,12 @@
      "src/test/integrations-health-edges.test.tsx",
      "src/test/osm-map.test.tsx"
     ]
-   },
-   {
-    "sha": "f1fd27753",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(ui): campo com 16 px no celular e barra inferior acima da faixa do iPhone (E139, E140) (#984)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "index.html",
-     "src/components/Header.tsx",
-     "src/components/ScreenCapturesCard.tsx",
-     "src/components/ScrollToTopButton.tsx",
-     "src/components/geofence/PolygonUpload.tsx",
-     "src/components/layout/BottomNav.tsx",
-     "src/components/ui/command.tsx",
-     "src/components/ui/input.tsx",
-     "src/components/ui/select.tsx",
-     "src/components/ui/textarea.tsx",
-     "src/layouts/MainLayout.tsx",
-     "src/pages/EmployeeCreatePage.tsx",
-     "src/pages/GamificationPage.tsx",
-     "src/pages/VerifyReportPage.tsx",
-     "src/pages/WhatsAppIntegrationPage.tsx",
-     "src/pages/admin/FeatureFlagsPage.tsx",
-     "src/pages/admin/SsoSettingsPage.tsx",
-     "src/pages/admin/ThreatIntelPage.tsx"
-    ]
-   },
-   {
-    "sha": "771f4e7af",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(ui): acentuar as telas de LGPD, normas, retencao e ciencia das politicas (E137) (#982)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/PolicyAcknowledgmentDialog.tsx",
-     "src/components/compliance/DeleteSubjectDataDialog.tsx",
-     "src/hooks/useCompliance.ts",
-     "src/hooks/useComplianceFrameworks.ts",
-     "src/hooks/useDeleteSubjectData.ts",
-     "src/hooks/usePolicyExemptionsPage.ts",
-     "src/hooks/useRetentionPoliciesPage.ts",
-     "src/pages/admin/AcknowledgmentReportPage.tsx",
-     "src/pages/admin/ComplianceFrameworksPage.tsx",
-     "src/pages/admin/RetentionPoliciesPage.tsx",
-     "src/test/compliance-evidencia.test.tsx",
-     "src/test/policy-exemptions.test.tsx"
-    ]
-   },
-   {
-    "sha": "64ecec2fa",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(ui): cartoes em duas colunas e area de toque de 44 px no celular (E141, E142) (#985)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/AppSidebar.tsx",
-     "src/components/Header.tsx",
-     "src/components/ui/button.tsx",
-     "src/components/ui/input.tsx",
-     "src/components/ui/select.tsx",
-     "src/components/ui/tabs.tsx",
-     "src/pages/AIAnalysisPage.tsx",
-     "src/pages/AnalyticsPage.tsx",
-     "src/pages/AttendancePage.tsx",
-     "src/pages/GeofenceViolationsPage.tsx",
-     "src/pages/HoursTrackingPage.tsx",
-     "src/pages/SmartRecommendationsPage.tsx",
-     "src/pages/TimeClockPage.tsx",
-     "src/pages/TimesheetsPage.tsx",
-     "src/pages/admin/BenchmarkingPage.tsx",
-     "src/pages/admin/CoachingNudgesPage.tsx",
-     "src/pages/admin/DLPRedactionLogPage.tsx",
-     "src/pages/admin/DlpFingerprintsPage.tsx",
-     "src/pages/admin/EdrConsolesPage.tsx",
-     "src/pages/admin/FocusTimePage.tsx",
-     "src/pages/admin/MitreMappingPage.tsx",
-     "src/pages/admin/SIEMPage.tsx",
-     "src/pages/admin/SensitiveKeywordsPage.tsx",
-     "src/pages/admin/SentimentPage.tsx",
-     "src/pages/admin/ThreatIntelPage.tsx",
-     "src/pages/admin/ueba/UEBADashboardPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    22
+    20
    ],
    [
     "src/pages/ViolationsPage.tsx",
@@ -141849,8 +141898,12 @@
     7
    ],
    [
-    "src/pages/admin/SIEMPage.tsx",
-    7
+    "src/components/auth/PasswordResetApprovalPanel.tsx",
+    6
+   ],
+   [
+    "src/pages/ApiKeysPage.tsx",
+    6
    ],
    [
     "src/pages/DevicesPage.tsx",
@@ -141865,31 +141918,27 @@
     6
    ],
    [
-    "src/pages/admin/ComplianceFrameworksPage.tsx",
+    "src/pages/admin/SIEMPage.tsx",
     6
    ],
    [
-    "src/pages/admin/FeatureFlagsPage.tsx",
-    6
+    "src/pages/TimesheetsPage.tsx",
+    5
    ],
    [
-    "src/pages/GamificationPage.tsx",
-    6
+    "src/pages/admin/DLPPoliciesPage.tsx",
+    5
    ],
    [
     "src/components/ScreenCapturesCard.tsx",
     5
    ],
    [
-    "src/components/auth/PasswordResetApprovalPanel.tsx",
+    "src/components/security/IPWhitelistManager.tsx",
     5
    ],
    [
-    "src/pages/AIAnalysisPage.tsx",
-    5
-   ],
-   [
-    "src/pages/TimesheetsPage.tsx",
+    "src/pages/EmployeeDetailPage.tsx",
     5
    ],
    [
@@ -141897,7 +141946,15 @@
     5
    ],
    [
+    "src/pages/admin/ComplianceFrameworksPage.tsx",
+    5
+   ],
+   [
     "src/pages/admin/DisputeEscalationAuditPage.tsx",
+    5
+   ],
+   [
+    "src/pages/admin/FeatureFlagsPage.tsx",
     5
    ],
    [
@@ -141905,15 +141962,7 @@
     5
    ],
    [
-    "src/pages/ApiKeysPage.tsx",
-    5
-   ],
-   [
     "src/pages/admin/FinopsPage.tsx",
-    5
-   ],
-   [
-    "src/components/Header.tsx",
     5
    ]
   ]
