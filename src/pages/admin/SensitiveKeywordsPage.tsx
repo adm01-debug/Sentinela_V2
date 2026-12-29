@@ -78,6 +78,7 @@ export default function SensitiveKeywordsPage() {
         description="Termos que o monitoramento procura no texto capturado das telas. Uma detecção gera alerta de vazamento."
         actions={
           <Button onClick={handleOpenCreate}>
+            showBackButton={false}
             <Plus className="mr-2 h-4 w-4" />
             Nova palavra
           </Button>
