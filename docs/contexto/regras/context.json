@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "60674b00e03ca3603cb6b9b0fd5d5df77bcea217",
+  "sha": "771f4e7af64c34de6429caf4c9c9d9db220d2437",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 01:11 UTC",
+  "generated_at": "2026-12-29 01:34 UTC",
   "files_total": 2500,
   "code_files": 1845,
-  "code_lines": 279999
+  "code_lines": 280003
  },
  "version": "1.3.2",
- "facts_hash": "c4c262fbcb962b5d",
+ "facts_hash": "b582b45aa42a7234",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -40403,7 +40403,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 43103,
+   "lines": 43107,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -48773,7 +48773,7 @@
    },
    {
     "file": "src/components/PolicyAcknowledgmentDialog.tsx",
-    "msg": "Sessao sem usuario para registrar o aceite"
+    "msg": "Sessão sem usuário para registrar o aceite"
    },
    {
     "file": "src/components/ScreenCapturesCard.tsx",
@@ -48841,7 +48841,7 @@
    },
    {
     "file": "src/components/compliance/DeleteSubjectDataDialog.tsx",
-    "msg": "Nao foi possivel excluir os dados"
+    "msg": "Não foi possível excluir os dados"
    },
    {
     "file": "src/components/compliance/MyDsarRequestsCard.tsx",
@@ -49117,7 +49117,7 @@
    },
    {
     "file": "src/hooks/useCoachingNudges.ts",
-    "msg": "Nao foi possivel atualizar: ${e.message}"
+    "msg": "Não foi possível atualizar: ${e.message}"
    },
    {
     "file": "src/hooks/useComplianceFrameworks.ts",
@@ -49125,15 +49125,15 @@
    },
    {
     "file": "src/hooks/useComplianceFrameworks.ts",
-    "msg": "Nao foi possivel registrar a evidencia"
+    "msg": "Não foi possível registrar a evidência"
    },
    {
     "file": "src/hooks/useComplianceFrameworks.ts",
-    "msg": "Nao foi possivel remover"
+    "msg": "Não foi possível remover"
    },
    {
     "file": "src/hooks/useComplianceFrameworks.ts",
-    "msg": "Selecione a empresa antes de registrar evidencia."
+    "msg": "Selecione a empresa antes de registrar evidência."
    },
    {
     "file": "src/hooks/useDashboardLayout.ts",
@@ -49141,7 +49141,7 @@
    },
    {
     "file": "src/hooks/useDashboardWidgets.ts",
-    "msg": "Nenhum projeto disponivel para receber a tarefa"
+    "msg": "Nenhum projeto disponível para receber a tarefa"
    },
    {
     "file": "src/hooks/useDevicesPage.ts",
@@ -49173,11 +49173,11 @@
    },
    {
     "file": "src/hooks/useDlpFingerprintsPage.ts",
-    "msg": "Formato nao suportado nesta tela"
+    "msg": "Formato não suportado nesta tela"
    },
    {
     "file": "src/hooks/useDlpFingerprintsPage.ts",
-    "msg": "Ja existe um documento com esse nome."
+    "msg": "Já existe um documento com esse nome."
    },
    {
     "file": "src/hooks/useDlpFingerprintsPage.ts",
@@ -49185,7 +49185,7 @@
    },
    {
     "file": "src/hooks/useDlpFingerprintsPage.ts",
-    "msg": "Web Crypto indisponivel neste navegador"
+    "msg": "Web Crypto indisponível neste navegador"
    },
    {
     "file": "src/hooks/useDsarRequests.ts",
@@ -49213,11 +49213,11 @@
    },
    {
     "file": "src/hooks/useEdrConsole.ts",
-    "msg": "Console nao respondeu"
+    "msg": "Console não respondeu"
    },
    {
     "file": "src/hooks/useEdrConsole.ts",
-    "msg": "Console recusou a acao"
+    "msg": "Console recusou a ação"
    },
    {
     "file": "src/hooks/useEdrConsole.ts",
@@ -49225,7 +49225,7 @@
    },
    {
     "file": "src/hooks/useEdrConsole.ts",
-    "msg": "Falha na importacao"
+    "msg": "Falha na importação"
    },
    {
     "file": "src/hooks/useEdrConsole.ts",
@@ -49313,11 +49313,11 @@
    },
    {
     "file": "src/hooks/useFeedback.ts",
-    "msg": "Nao foi possivel identificar sua empresa."
+    "msg": "Não foi possível identificar sua empresa."
    },
    {
     "file": "src/hooks/useFeedback.ts",
-    "msg": "Sessao expirada. Entre novamente para enviar o feedback."
+    "msg": "Sessão expirada. Entre novamente para enviar o feedback."
    },
    {
     "file": "src/hooks/useFinops.ts",
@@ -49341,27 +49341,27 @@
    },
    {
     "file": "src/hooks/useForensicCases.ts",
-    "msg": "Caso nao encontrado"
+    "msg": "Caso não encontrado"
    },
    {
     "file": "src/hooks/useForensicCases.ts",
-    "msg": "Nao foi possivel abrir o caso"
+    "msg": "Não foi possível abrir o caso"
    },
    {
     "file": "src/hooks/useForensicCases.ts",
-    "msg": "Nao foi possivel atualizar o caso"
+    "msg": "Não foi possível atualizar o caso"
    },
    {
     "file": "src/hooks/useForensicCases.ts",
-    "msg": "Nao foi possivel vincular o evento"
+    "msg": "Não foi possível vincular o evento"
    },
    {
     "file": "src/hooks/useForensicCases.ts",
-    "msg": "Usuario nao autenticado"
+    "msg": "Usuário não autenticado"
    },
    {
     "file": "src/hooks/useForensicCases.ts",
-    "msg": "Usuario sem empresa vinculada"
+    "msg": "Usuário sem empresa vinculada"
    },
    {
     "file": "src/hooks/useForensicTimeline.ts",
@@ -49489,15 +49489,15 @@
    },
    {
     "file": "src/hooks/useMitreMappingPage.ts",
-    "msg": "Erro ao remover classificacao"
+    "msg": "Erro ao remover classificação"
    },
    {
     "file": "src/hooks/useMitreMappingPage.ts",
-    "msg": "Erro ao salvar classificacao"
+    "msg": "Erro ao salvar classificação"
    },
    {
     "file": "src/hooks/useMitreMappingPage.ts",
-    "msg": "Essa tecnica ja esta vinculada a este incidente."
+    "msg": "Essa técnica já esta vinculada a este incidente."
    },
    {
     "file": "src/hooks/useMobileDevices.ts",
@@ -49545,23 +49545,23 @@
    },
    {
     "file": "src/hooks/usePlanChangeRequests.ts",
-    "msg": "Entre na sua conta para solicitar mudanca de plano."
+    "msg": "Entre na sua conta para solicitar mudança de plano."
    },
    {
     "file": "src/hooks/usePlanChangeRequests.ts",
-    "msg": "Este pedido nao esta mais em aberto."
+    "msg": "Este pedido não está mais em aberto."
    },
    {
     "file": "src/hooks/usePlanChangeRequests.ts",
-    "msg": "Nao foi possivel atualizar"
+    "msg": "Não foi possível atualizar"
    },
    {
     "file": "src/hooks/usePlanChangeRequests.ts",
-    "msg": "Nao foi possivel cancelar"
+    "msg": "Não foi possível cancelar"
    },
    {
     "file": "src/hooks/usePlanChangeRequests.ts",
-    "msg": "Nao foi possivel registrar a solicitacao"
+    "msg": "Não foi possível registrar a solicitação"
    },
    {
     "file": "src/hooks/usePolicies.ts",
@@ -49593,7 +49593,7 @@
    },
    {
     "file": "src/hooks/usePolicyExemptionsPage.ts",
-    "msg": "Selecione o funcionario"
+    "msg": "Selecione o funcionário"
    },
    {
     "file": "src/hooks/useRateLimitDashboardPage.ts",
@@ -49709,15 +49709,15 @@
    },
    {
     "file": "src/hooks/useSessionManager.ts",
-    "msg": "Nao foi possivel identificar o dispositivo atual"
+    "msg": "Não foi possível identificar o dispositivo atual"
    },
    {
     "file": "src/hooks/useSessionManager.ts",
-    "msg": "O dispositivo atual nao pode ser encerrado"
+    "msg": "O dispositivo atual não pode ser encerrado"
    },
    {
     "file": "src/hooks/useSessionManager.ts",
-    "msg": "Sessao expirada"
+    "msg": "Sessão expirada"
    },
    {
     "file": "src/hooks/useSsoProviders.ts",
@@ -49773,7 +49773,7 @@
    },
    {
     "file": "src/hooks/useUsers.ts",
-    "msg": "Usuario nao encontrado"
+    "msg": "Usuário não encontrado"
    },
    {
     "file": "src/hooks/useVersions.ts",
@@ -50017,7 +50017,7 @@
    },
    {
     "file": "src/pages/ResetPasswordPage.tsx",
-    "msg": "As senhas nao coincidem"
+    "msg": "As senhas não coincidem"
    },
    {
     "file": "src/pages/ResetPasswordPage.tsx",
@@ -50145,7 +50145,7 @@
    },
    {
     "file": "src/pages/admin/ForensicsPage.tsx",
-    "msg": "${r.missing} registro(s) do pacote nao conferem com a trilha."
+    "msg": "${r.missing} registro(s) do pacote não conferem com a trilha."
    },
    {
     "file": "src/pages/admin/ForensicsPage.tsx",
@@ -50153,15 +50153,15 @@
    },
    {
     "file": "src/pages/admin/ForensicsPage.tsx",
-    "msg": "Falha na verificacao"
+    "msg": "Falha na verificação"
    },
    {
     "file": "src/pages/admin/ForensicsPage.tsx",
-    "msg": "Intervalo invalido"
+    "msg": "Intervalo inválido"
    },
    {
     "file": "src/pages/admin/ForensicsPage.tsx",
-    "msg": "Nao foi possivel criar o pacote"
+    "msg": "Não foi possível criar o pacote"
    },
    {
     "file": "src/pages/admin/IceDiagnosticsPage.tsx",
@@ -51189,7 +51189,7 @@
    },
    {
     "file": "src/components/admin/ForensicCasesTab.tsx",
-    "text": "prazo e conclusao. A timeline diz o que aconteceu; o caso diz quem respondeu,"
+    "text": "prazo e conclusão. A timeline diz o que aconteceu; o caso diz quem respondeu,"
    },
    {
     "file": "src/components/charts/Sparkline.tsx",
@@ -51313,11 +51313,11 @@
    },
    {
     "file": "src/hooks/useForensicCases.ts",
-    "text": "a tela nao pode forjar nem apagar historico."
+    "text": "a tela não pode forjar nem apagar histórico."
    },
    {
     "file": "src/hooks/useForensicCases.ts",
-    "text": "* Filtros da lista. `atrasados` usa o prazo vencido, nao a data de criacao. */"
+    "text": "* Filtros da lista. `atrasados` usa o prazo vencido, não a data de criação. */"
    },
    {
     "file": "src/hooks/useForensicTimeline.ts",
@@ -51585,7 +51585,7 @@
    },
    {
     "file": "src/pages/admin/SentimentPage.tsx",
-    "text": "O tom vem do metadado estruturado (reacao, tom declarado, prazo, bloqueio)."
+    "text": "O tom vem do metadado estruturado (reação, tom declarado, prazo, bloqueio)."
    },
    {
     "file": "src/pages/dev/VerifyReportSimulatorPage.tsx",
@@ -69163,7 +69163,7 @@
     "file": "src/hooks/useDlpFingerprintsPage.ts",
     "name": "validateDocumentForm",
     "params": "form: DocumentFormData, existingNames: string[] = []",
-    "body": "const errors: DocumentFormErrors = {}; const name = form.documentName.trim(); if (name.length < 3) { errors.documentName = \"Informe um nome de documento com pelo menos 3 caracteres.\"; } else if (existingNames.some((existing) => existing.toLowerCase() === name.toLowerCase())) { errors.documentName = \"Ja existe um documento com esse nome. Remova o anterior antes.\"; } if (normalizeText(form.text).length < MIN_CHUNK_CHARS) { errors.text = `O texto precisa ter pelo menos ${MIN_CHUNK_CHARS} caracteres …"
+    "body": "const errors: DocumentFormErrors = {}; const name = form.documentName.trim(); if (name.length < 3) { errors.documentName = \"Informe um nome de documento com pelo menos 3 caracteres.\"; } else if (existingNames.some((existing) => existing.toLowerCase() === name.toLowerCase())) { errors.documentName = \"Já existe um documento com esse nome. Remova o anterior antes.\"; } if (normalizeText(form.text).length < MIN_CHUNK_CHARS) { errors.text = `O texto precisa ter pelo menos ${MIN_CHUNK_CHARS} caracteres …"
    },
    {
     "file": "src/hooks/useExport.ts",
@@ -69193,7 +69193,7 @@
     "file": "src/hooks/useMitreMappingPage.ts",
     "name": "validateMappingForm",
     "params": "form: MappingFormData",
-    "body": "const errors: MappingFormErrors = {}; if (!INCIDENT_TYPES.includes(form.incidentType)) { errors.incidentType = \"Selecione o tipo do incidente.\"; } if (form.incidentId.trim() === \"\") { errors.incidentId = \"Selecione o incidente.\"; } else if (!isUuid(form.incidentId)) { errors.incidentId = \"Identificador de incidente invalido.\"; } if (form.techniqueId.trim() === \"\") { errors.techniqueId = \"Selecione a tecnica MITRE.\"; } if (parseConfidence(form.confidence) === null) { errors.confidence = \"Confianc …"
+    "body": "const errors: MappingFormErrors = {}; if (!INCIDENT_TYPES.includes(form.incidentType)) { errors.incidentType = \"Selecione o tipo do incidente.\"; } if (form.incidentId.trim() === \"\") { errors.incidentId = \"Selecione o incidente.\"; } else if (!isUuid(form.incidentId)) { errors.incidentId = \"Identificador de incidente inválido.\"; } if (form.techniqueId.trim() === \"\") { errors.techniqueId = \"Selecione a técnica MITRE.\"; } if (parseConfidence(form.confidence) === null) { errors.confidence = \"Confianç …"
    },
    {
     "file": "src/hooks/useOcrTelemetria.ts",
@@ -69385,7 +69385,7 @@
     "file": "src/utils/analysisReportPdf.ts",
     "name": "analysisReportPdf",
     "params": "data: AnalysisReportPdfData",
-    "body": "const doc = new jsPDF({ orientation: \"portrait\", unit: \"mm\", format: \"a4\" }); const pageW = doc.internal.pageSize.getWidth(); const margin = 14; doc.setFillColor(colors.primary[0], colors.primary[1], colors.primary[2]); doc.rect(0, 0, pageW, 24, \"F\"); doc.setTextColor(255, 255, 255); doc.setFontSize(16); doc.setFont(\"helvetica\", \"bold\"); doc.text(\"SecureWatch - Relatorio de Analise\", margin, 13); doc.setFontSize(9); doc.setFont(\"helvetica\", \"normal\"); doc.text(`Emitido em ${format(new Date(), \"d …"
+    "body": "const doc = new jsPDF({ orientation: \"portrait\", unit: \"mm\", format: \"a4\" }); const pageW = doc.internal.pageSize.getWidth(); const margin = 14; doc.setFillColor(colors.primary[0], colors.primary[1], colors.primary[2]); doc.rect(0, 0, pageW, 24, \"F\"); doc.setTextColor(255, 255, 255); doc.setFontSize(16); doc.setFont(\"helvetica\", \"bold\"); doc.text(\"SecureWatch - Relatório de Análise\", margin, 13); doc.setFontSize(9); doc.setFont(\"helvetica\", \"normal\"); doc.text(`Emitido em ${format(new Date(), \"d …"
    },
    {
     "file": "src/utils/analyticsPdf.ts",
@@ -70235,7 +70235,7 @@
    },
    {
     "file": "src/pages/admin/SentimentPage.tsx",
-    "line": "periodo carregavam tom; abaixo de 50% a leitura aparece como nao confiavel."
+    "line": "período carregavam tom; abaixo de 50% a leitura aparece como não confiável."
    },
    {
     "file": "src/utils/pdf/pdfHelpers.ts",
@@ -104074,7 +104074,7 @@
    "errors": [
     "Dados incompletos",
     "Erro ao registrar",
-    "Sessao sem usuario para registrar o aceite"
+    "Sessão sem usuário para registrar o aceite"
    ],
    "status_values": [
     {
@@ -104488,7 +104488,7 @@
    ],
    "rule_comments": [
     "* Prazo vencido sem conclusao: o caso esta atrasado. */",
-    "prazo e conclusao. A timeline diz o que aconteceu; o caso diz quem respondeu,"
+    "prazo e conclusão. A timeline diz o que aconteceu; o caso diz quem respondeu,"
    ]
   },
   "src/components/admin/SlackDlqCard.tsx": {
@@ -105066,7 +105066,7 @@
     "function DeleteSubjectDataDialog"
    ],
    "errors": [
-    "Nao foi possivel excluir os dados"
+    "Não foi possível excluir os dados"
    ]
   },
   "src/components/compliance/MyDsarRequestsCard.tsx": {
@@ -108546,7 +108546,7 @@
     ]
    },
    "errors": [
-    "Nao foi possivel atualizar: ${e.message}"
+    "Não foi possível atualizar: ${e.message}"
    ],
    "enums": [
     {
@@ -108997,9 +108997,9 @@
    ],
    "errors": [
     "Marcar como ",
-    "Nao foi possivel registrar a evidencia",
-    "Nao foi possivel remover",
-    "Selecione a empresa antes de registrar evidencia."
+    "Não foi possível registrar a evidência",
+    "Não foi possível remover",
+    "Selecione a empresa antes de registrar evidência."
    ],
    "enums": [
     {
@@ -109889,7 +109889,7 @@
     "VITE_SUPABASE_URL"
    ],
    "errors": [
-    "Nenhum projeto disponivel para receber a tarefa"
+    "Nenhum projeto disponível para receber a tarefa"
    ],
    "params": [
     {
@@ -110403,10 +110403,10 @@
     "Erro ao atualizar documento",
     "Erro ao registrar documento",
     "Erro ao remover documento",
-    "Formato nao suportado nesta tela",
-    "Ja existe um documento com esse nome.",
+    "Formato não suportado nesta tela",
+    "Já existe um documento com esse nome.",
     "O texto do documento esta vazio",
-    "Web Crypto indisponivel neste navegador"
+    "Web Crypto indisponível neste navegador"
    ],
    "enums": [
     {
@@ -110446,7 +110446,7 @@
     {
      "name": "validateDocumentForm",
      "params": "form: DocumentFormData, existingNames: string[] = []",
-     "body": "const errors: DocumentFormErrors = {}; const name = form.documentName.trim(); if (name.length < 3) { errors.documentName = \"Informe um nome de documento com pelo menos 3 caracteres.\"; } else if (existingNames.some((existing) => existing.toLowerCase() === name.toLowerCase())) { errors.documentName = \"Ja existe um documento com esse nome. Remova o anterior antes.\"; } if (normalizeText(form.text).length < MIN_CHUNK_CHARS) { errors.text = `O texto precisa ter pelo menos ${MIN_CHUNK_CHARS} caracteres …"
+     "body": "const errors: DocumentFormErrors = {}; const name = form.documentName.trim(); if (name.length < 3) { errors.documentName = \"Informe um nome de documento com pelo menos 3 caracteres.\"; } else if (existingNames.some((existing) => existing.toLowerCase() === name.toLowerCase())) { errors.documentName = \"Já existe um documento com esse nome. Remova o anterior antes.\"; } if (normalizeText(form.text).length < MIN_CHUNK_CHARS) { errors.text = `O texto precisa ter pelo menos ${MIN_CHUNK_CHARS} caracteres …"
     }
    ]
   },
@@ -110645,10 +110645,10 @@
     "VITE_SUPABASE_URL"
    ],
    "errors": [
-    "Console nao respondeu",
-    "Console recusou a acao",
+    "Console não respondeu",
+    "Console recusou a ação",
     "Falha ao salvar",
-    "Falha na importacao",
+    "Falha na importação",
     "sem_empresa"
    ],
    "enums": [
@@ -111145,8 +111145,8 @@
    },
    "errors": [
     "Escolha uma nota de 1 a 5 estrelas.",
-    "Nao foi possivel identificar sua empresa.",
-    "Sessao expirada. Entre novamente para enviar o feedback."
+    "Não foi possível identificar sua empresa.",
+    "Sessão expirada. Entre novamente para enviar o feedback."
    ],
    "enums": [
     {
@@ -111536,12 +111536,12 @@
     ]
    },
    "errors": [
-    "Caso nao encontrado",
-    "Nao foi possivel abrir o caso",
-    "Nao foi possivel atualizar o caso",
-    "Nao foi possivel vincular o evento",
-    "Usuario nao autenticado",
-    "Usuario sem empresa vinculada"
+    "Caso não encontrado",
+    "Não foi possível abrir o caso",
+    "Não foi possível atualizar o caso",
+    "Não foi possível vincular o evento",
+    "Usuário não autenticado",
+    "Usuário sem empresa vinculada"
    ],
    "enums": [
     {
@@ -111571,8 +111571,8 @@
     }
    ],
    "rule_comments": [
-    "a tela nao pode forjar nem apagar historico.",
-    "* Filtros da lista. `atrasados` usa o prazo vencido, nao a data de criacao. */"
+    "a tela não pode forjar nem apagar histórico.",
+    "* Filtros da lista. `atrasados` usa o prazo vencido, não a data de criação. */"
    ],
    "hooks": [
     "useForensicCases",
@@ -113219,9 +113219,9 @@
     ]
    },
    "errors": [
-    "Erro ao remover classificacao",
-    "Erro ao salvar classificacao",
-    "Essa tecnica ja esta vinculada a este incidente."
+    "Erro ao remover classificação",
+    "Erro ao salvar classificação",
+    "Essa técnica já esta vinculada a este incidente."
    ],
    "enums": [
     {
@@ -113258,7 +113258,7 @@
     {
      "name": "validateMappingForm",
      "params": "form: MappingFormData",
-     "body": "const errors: MappingFormErrors = {}; if (!INCIDENT_TYPES.includes(form.incidentType)) { errors.incidentType = \"Selecione o tipo do incidente.\"; } if (form.incidentId.trim() === \"\") { errors.incidentId = \"Selecione o incidente.\"; } else if (!isUuid(form.incidentId)) { errors.incidentId = \"Identificador de incidente invalido.\"; } if (form.techniqueId.trim() === \"\") { errors.techniqueId = \"Selecione a tecnica MITRE.\"; } if (parseConfidence(form.confidence) === null) { errors.confidence = \"Confianc …"
+     "body": "const errors: MappingFormErrors = {}; if (!INCIDENT_TYPES.includes(form.incidentType)) { errors.incidentType = \"Selecione o tipo do incidente.\"; } if (form.incidentId.trim() === \"\") { errors.incidentId = \"Selecione o incidente.\"; } else if (!isUuid(form.incidentId)) { errors.incidentId = \"Identificador de incidente inválido.\"; } if (form.techniqueId.trim() === \"\") { errors.techniqueId = \"Selecione a técnica MITRE.\"; } if (parseConfidence(form.confidence) === null) { errors.confidence = \"Confianç …"
     }
    ]
   },
@@ -113938,11 +113938,11 @@
     ]
    },
    "errors": [
-    "Entre na sua conta para solicitar mudanca de plano.",
-    "Este pedido nao esta mais em aberto.",
-    "Nao foi possivel atualizar",
-    "Nao foi possivel cancelar",
-    "Nao foi possivel registrar a solicitacao"
+    "Entre na sua conta para solicitar mudança de plano.",
+    "Este pedido não está mais em aberto.",
+    "Não foi possível atualizar",
+    "Não foi possível cancelar",
+    "Não foi possível registrar a solicitação"
    ],
    "enums": [
     {
@@ -114323,7 +114323,7 @@
     ]
    },
    "errors": [
-    "Selecione o funcionario"
+    "Selecione o funcionário"
    ],
    "enums": [
     {
@@ -116030,9 +116030,9 @@
     ]
    },
    "errors": [
-    "Nao foi possivel identificar o dispositivo atual",
-    "O dispositivo atual nao pode ser encerrado",
-    "Sessao expirada"
+    "Não foi possível identificar o dispositivo atual",
+    "O dispositivo atual não pode ser encerrado",
+    "Sessão expirada"
    ],
    "params": [
     {
@@ -116558,7 +116558,7 @@
     "admin-remove-user"
    ],
    "errors": [
-    "Usuario nao encontrado"
+    "Usuário não encontrado"
    ],
    "rule_comments": [
     "A mensagem util vem no corpo da resposta (ex.: \"Apenas admin pode"
@@ -118942,7 +118942,7 @@
   },
   "src/pages/AnalyticsPage.tsx": {
    "path": "src/pages/AnalyticsPage.tsx",
-   "lines": 161,
+   "lines": 165,
    "exports": [
     "function AnalyticsPage"
    ],
@@ -119974,7 +119974,7 @@
    ],
    "errors": [
     ";\nimport { ROUTES } from ",
-    "As senhas nao coincidem",
+    "As senhas não coincidem",
     "Erro ao redefinir senha",
     "Senha fraca"
    ],
@@ -121244,11 +121244,11 @@
     "function ForensicsPage"
    ],
    "errors": [
-    "${r.missing} registro(s) do pacote nao conferem com a trilha.",
+    "${r.missing} registro(s) do pacote não conferem com a trilha.",
     "Falha ao baixar o manifesto",
-    "Falha na verificacao",
-    "Intervalo invalido",
-    "Nao foi possivel criar o pacote"
+    "Falha na verificação",
+    "Intervalo inválido",
+    "Não foi possível criar o pacote"
    ],
    "html_constraints": [
     {
@@ -121779,10 +121779,10 @@
     "function SentimentPage"
    ],
    "rule_comments": [
-    "O tom vem do metadado estruturado (reacao, tom declarado, prazo, bloqueio)."
+    "O tom vem do metadado estruturado (reação, tom declarado, prazo, bloqueio)."
    ],
    "percents": [
-    "periodo carregavam tom; abaixo de 50% a leitura aparece como nao confiavel."
+    "período carregavam tom; abaixo de 50% a leitura aparece como não confiável."
    ]
   },
   "src/pages/admin/SessionRecordingsPage.tsx": {
@@ -129141,7 +129141,7 @@
     {
      "name": "analysisReportPdf",
      "params": "data: AnalysisReportPdfData",
-     "body": "const doc = new jsPDF({ orientation: \"portrait\", unit: \"mm\", format: \"a4\" }); const pageW = doc.internal.pageSize.getWidth(); const margin = 14; doc.setFillColor(colors.primary[0], colors.primary[1], colors.primary[2]); doc.rect(0, 0, pageW, 24, \"F\"); doc.setTextColor(255, 255, 255); doc.setFontSize(16); doc.setFont(\"helvetica\", \"bold\"); doc.text(\"SecureWatch - Relatorio de Analise\", margin, 13); doc.setFontSize(9); doc.setFont(\"helvetica\", \"normal\"); doc.text(`Emitido em ${format(new Date(), \"d …"
+     "body": "const doc = new jsPDF({ orientation: \"portrait\", unit: \"mm\", format: \"a4\" }); const pageW = doc.internal.pageSize.getWidth(); const margin = 14; doc.setFillColor(colors.primary[0], colors.primary[1], colors.primary[2]); doc.rect(0, 0, pageW, 24, \"F\"); doc.setTextColor(255, 255, 255); doc.setFontSize(16); doc.setFont(\"helvetica\", \"bold\"); doc.text(\"SecureWatch - Relatório de Análise\", margin, 13); doc.setFontSize(9); doc.setFont(\"helvetica\", \"normal\"); doc.text(`Emitido em ${format(new Date(), \"d …"
     }
    ]
   },
@@ -141076,10 +141076,154 @@
   }
  },
  "git": {
-  "sha": "60674b00e03ca3603cb6b9b0fd5d5df77bcea217",
+  "sha": "771f4e7af64c34de6429caf4c9c9d9db220d2437",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "771f4e7af",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(ui): acentuar as telas de LGPD, normas, retencao e ciencia das politicas (E137) (#982)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/PolicyAcknowledgmentDialog.tsx",
+     "src/components/compliance/DeleteSubjectDataDialog.tsx",
+     "src/hooks/useCompliance.ts",
+     "src/hooks/useComplianceFrameworks.ts",
+     "src/hooks/useDeleteSubjectData.ts",
+     "src/hooks/usePolicyExemptionsPage.ts",
+     "src/hooks/useRetentionPoliciesPage.ts",
+     "src/pages/admin/AcknowledgmentReportPage.tsx",
+     "src/pages/admin/ComplianceFrameworksPage.tsx",
+     "src/pages/admin/RetentionPoliciesPage.tsx",
+     "src/test/compliance-evidencia.test.tsx",
+     "src/test/policy-exemptions.test.tsx"
+    ]
+   },
+   {
+    "sha": "64ecec2fa",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(ui): cartoes em duas colunas e area de toque de 44 px no celular (E141, E142) (#985)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/AppSidebar.tsx",
+     "src/components/Header.tsx",
+     "src/components/ui/button.tsx",
+     "src/components/ui/input.tsx",
+     "src/components/ui/select.tsx",
+     "src/components/ui/tabs.tsx",
+     "src/pages/AIAnalysisPage.tsx",
+     "src/pages/AnalyticsPage.tsx",
+     "src/pages/AttendancePage.tsx",
+     "src/pages/GeofenceViolationsPage.tsx",
+     "src/pages/HoursTrackingPage.tsx",
+     "src/pages/SmartRecommendationsPage.tsx",
+     "src/pages/TimeClockPage.tsx",
+     "src/pages/TimesheetsPage.tsx",
+     "src/pages/admin/BenchmarkingPage.tsx",
+     "src/pages/admin/CoachingNudgesPage.tsx",
+     "src/pages/admin/DLPRedactionLogPage.tsx",
+     "src/pages/admin/DlpFingerprintsPage.tsx",
+     "src/pages/admin/EdrConsolesPage.tsx",
+     "src/pages/admin/FocusTimePage.tsx",
+     "src/pages/admin/MitreMappingPage.tsx",
+     "src/pages/admin/SIEMPage.tsx",
+     "src/pages/admin/SensitiveKeywordsPage.tsx",
+     "src/pages/admin/SentimentPage.tsx",
+     "src/pages/admin/ThreatIntelPage.tsx",
+     "src/pages/admin/ueba/UEBADashboardPage.tsx"
+    ]
+   },
+   {
+    "sha": "4e5af4aa9",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(ui): acentuar as telas de uso diario (ajuda, papeis, conta, painel, metricas e relatorios) (E138) (#983)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/ActivityTimeline.tsx",
+     "src/components/ServiceWorkerUpdateNotice.tsx",
+     "src/components/geofence/GeofenceOccupancyMap.tsx",
+     "src/components/map/OsmMap.tsx",
+     "src/components/security/ColorBlindModePanel.tsx",
+     "src/components/security/SessionDevicesPanel.tsx",
+     "src/components/ui/ErrorFallback.tsx",
+     "src/components/ui/RichTextEditor.tsx",
+     "src/components/versions/EntityVersionsPanel.tsx",
+     "src/hooks/useAIAnalysisPage.ts",
+     "src/hooks/useDashboardLayout.ts",
+     "src/hooks/useDashboardWidgets.ts",
+     "src/hooks/useFeedback.ts",
+     "src/hooks/useInternetAccessPage.ts",
+     "src/hooks/usePWAPushNotifications.ts",
+     "src/hooks/usePlanChangeRequests.ts",
+     "src/hooks/usePolicyAckPendings.ts",
+     "src/hooks/useScheduledReportsPage.ts",
+     "src/hooks/useSessionManager.ts",
+     "src/hooks/useUsers.ts",
+     "src/pages/ApiKeysPage.tsx",
+     "src/pages/CustomMetricsPage.tsx",
+     "src/pages/DashboardPage.tsx",
+     "src/pages/GamificationPage.tsx",
+     "src/pages/HelpPage.tsx",
+     "src/pages/InternetAccessPage.tsx",
+     "src/pages/InviteUserPage.tsx",
+     "src/pages/ResetPasswordPage.tsx",
+     "src/pages/RolesPage.tsx",
+     "src/pages/UserDetailPage.tsx",
+     "src/pages/dashboard/DashboardCharts.tsx",
+     "src/test/custom-metrics-page.test.tsx",
+     "src/test/dashboard-dados-reais.test.tsx",
+     "src/test/geofence-occupancy-map.test.tsx",
+     "src/test/plan-change-requests.test.tsx",
+     "src/test/reset-password-page.test.tsx",
+     "src/test/roles-crud.test.tsx",
+     "src/test/session-devices.test.tsx",
+     "src/utils/agenteAoVivo.ts",
+     "src/utils/analysisReportPdf.ts"
+    ]
+   },
+   {
+    "sha": "f4fbb9a05",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(ui): acentos nas telas de seguranca (E136) (#981)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/admin/ForensicCasesTab.tsx",
+     "src/hooks/useCoachingNudges.ts",
+     "src/hooks/useDlpFingerprintsPage.ts",
+     "src/hooks/useEdrConsole.ts",
+     "src/hooks/useForensicCases.ts",
+     "src/hooks/useForensicTimeline.ts",
+     "src/hooks/useMitreMappingPage.ts",
+     "src/hooks/useMonitoringPoliciesPage.ts",
+     "src/hooks/useScreenCapturePrivacy.ts",
+     "src/hooks/useSecurityPosture.ts",
+     "src/hooks/useSensitiveKeywordsPage.ts",
+     "src/hooks/useViolationRulesPage.ts",
+     "src/hooks/useViolationsPage.ts",
+     "src/pages/AdminSecurityPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/__tests__/Violations.test.tsx",
+     "src/pages/admin/CoachingNudgesPage.tsx",
+     "src/pages/admin/DLPRedactionLogPage.tsx",
+     "src/pages/admin/EdrConsolesPage.tsx",
+     "src/pages/admin/ForensicsPage.tsx",
+     "src/pages/admin/MonitoringPoliciesPage.tsx",
+     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
+     "src/pages/admin/SensitiveKeywordsPage.tsx",
+     "src/pages/admin/SentimentPage.tsx",
+     "src/pages/admin/ViolationRulesPage.tsx",
+     "src/test/dlp-fingerprints.test.tsx",
+     "src/test/mitre-mapping.test.tsx",
+     "src/test/monitoring-policies-page.test.tsx",
+     "src/test/sentiment-wiring.test.ts",
+     "src/test/violation-rules-page.test.tsx"
+    ]
+   },
    {
     "sha": "60674b00e",
     "date": "2026-12-28",
@@ -141527,98 +141671,6 @@
      "src/pages/TimesheetsPage.tsx",
      "src/pages/WorkSchedulesPage.tsx"
     ]
-   },
-   {
-    "sha": "305b5ed40",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(e111): diferenciar erro de vazio em regras, disputas, ciencia, conformidade e cartoes Slack (#942)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/admin/SlackDlqCard.tsx",
-     "src/components/admin/SlackFallbackHistoryCard.tsx",
-     "src/components/admin/SlackFallbackSettingsCard.tsx",
-     "src/components/admin/SlackIntegrationsCard.tsx",
-     "src/components/admin/SlackUptimeHistoryCard.tsx",
-     "src/components/admin/SlackWebhookMttrCard.tsx",
-     "src/hooks/useMonitoringPoliciesPage.ts",
-     "src/hooks/useViolationRulesPage.ts",
-     "src/pages/CompliancePage.tsx",
-     "src/pages/admin/AcknowledgmentReportPage.tsx",
-     "src/pages/admin/DisputeEscalationAuditPage.tsx",
-     "src/pages/admin/DisputeMetricsPage.tsx",
-     "src/pages/admin/MonitoringPoliciesPage.tsx",
-     "src/pages/admin/ViolationRulesPage.tsx"
-    ]
-   },
-   {
-    "sha": "a57b57fa9",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(e110): erro com tentar novamente em monitoramento e dispositivos (#941)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/ActivityTable.tsx",
-     "src/components/KeystrokeActivityCard.tsx",
-     "src/components/LiveViewCard.tsx",
-     "src/components/OcrTelemetriaCard.tsx",
-     "src/components/ProductivityCard.tsx",
-     "src/components/file-transfers/FileTransferTable.tsx",
-     "src/hooks/useDevicesPage.ts",
-     "src/hooks/useFileTransfers.ts",
-     "src/hooks/useInternetAccessPage.ts",
-     "src/hooks/useMonitoringPage.ts",
-     "src/hooks/useRecordingSessions.ts",
-     "src/pages/ActivitiesPage.tsx",
-     "src/pages/ActivityDetailPage.tsx",
-     "src/pages/ActivityTimelinePage.tsx",
-     "src/pages/DevicesPage.tsx",
-     "src/pages/InternetAccessPage.tsx",
-     "src/pages/MonitoringPage.tsx",
-     "src/pages/ScreenshotDetailPage.tsx",
-     "src/pages/admin/FileTransfersPage.tsx",
-     "src/pages/admin/LiveViewReportPage.tsx",
-     "src/pages/admin/SessionRecordingsPage.tsx"
-    ]
-   },
-   {
-    "sha": "f7824844c",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(e109): erro com tentar novamente em pessoas, equipes e papeis (#939)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/hooks/useEmployeesPage.ts",
-     "src/hooks/useGamificationPage.ts",
-     "src/pages/DepartmentsPage.tsx",
-     "src/pages/EmployeesPage.tsx",
-     "src/pages/GamificationPage.tsx",
-     "src/pages/OrgChartPage.tsx",
-     "src/pages/RolesPage.tsx",
-     "src/pages/UsersPage.tsx"
-    ]
-   },
-   {
-    "sha": "0616be979",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): avisar quando os indicadores nao carregam (#937)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/StatCard.tsx",
-     "src/components/dashboard/AIInsights.tsx",
-     "src/components/dashboard/TopApplicationsCard.tsx",
-     "src/pages/DashboardPage.tsx",
-     "src/pages/dashboard/DashboardCards.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141628,14 +141680,34 @@
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    15
-   ],
-   [
-    "scripts/ci/eslint-baseline.json",
     11
    ],
    [
-    "src/pages/ProjectsPage.tsx",
+    "scripts/ci/eslint-baseline.json",
+    7
+   ],
+   [
+    "src/pages/ViolationsPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/ComplianceFrameworksPage.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/BenchmarkingPage.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/CoachingNudgesPage.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/EdrConsolesPage.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/SentimentPage.tsx",
     3
    ],
    [
@@ -141643,15 +141715,7 @@
     3
    ],
    [
-    "src/pages/UsersPage.tsx",
-    3
-   ],
-   [
-    "src/components/admin/SlackDlqCard.tsx",
-    3
-   ],
-   [
-    "src/pages/ViolationsPage.tsx",
+    "src/pages/ProjectsPage.tsx",
     3
    ],
    [
@@ -141659,47 +141723,35 @@
     3
    ],
    [
-    "src/pages/admin/DisputeEscalationAuditPage.tsx",
-    3
-   ],
-   [
-    "src/pages/DepartmentsPage.tsx",
-    3
-   ],
-   [
     "src/components/ViolationCommentsPanel.tsx",
     3
    ],
    [
-    "src/components/admin/SlackIntegrationsCard.tsx",
-    3
-   ],
-   [
-    "src/components/EmployeeHeader.tsx",
+    "src/hooks/usePolicyExemptionsPage.ts",
     2
    ],
    [
-    "src/pages/CalendarPage.tsx",
+    "src/pages/admin/AcknowledgmentReportPage.tsx",
     2
    ],
    [
-    "src/pages/CustomReportsPage.tsx",
+    "src/test/policy-exemptions.test.tsx",
     2
    ],
    [
-    "src/pages/DevicesPage.tsx",
+    "src/components/AppSidebar.tsx",
     2
    ],
    [
-    "src/pages/ReportDetailPage.tsx",
+    "src/components/Header.tsx",
     2
    ],
    [
-    "src/pages/ReportsPage.tsx",
+    "src/components/ui/input.tsx",
     2
    ],
    [
-    "src/pages/ScheduledReportsPage.tsx",
+    "src/pages/AIAnalysisPage.tsx",
     2
    ]
   ]

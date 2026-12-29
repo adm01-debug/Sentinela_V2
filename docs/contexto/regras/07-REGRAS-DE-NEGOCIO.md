@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `60674b00e0` · branch `main` · 2026-12-29 01:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `771f4e7af6` · branch `main` · 2026-12-29 01:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2024,7 +2024,7 @@ _nenhum item encontrado_
   ```
 - **validateDocumentForm(form: DocumentFormData, existingNames: string[] = [])** — `src/hooks/useDlpFingerprintsPage.ts`
   ```
-  const errors: DocumentFormErrors = {}; const name = form.documentName.trim(); if (name.length < 3) { errors.documentName = "Informe um nome de documento com pelo menos 3 caracteres."; } else if (existingNames.some((existing) => existing.toLowerCase() === name.toLowerCase())) { errors.documentName = "Ja existe um documento com esse nome. Remova o anterior antes."; } if (normalizeText(form.text).length < MIN_CHUNK_CHARS) { errors.text = `O texto precisa ter pelo menos ${MIN_CHUNK_CHARS} caracteres …
+  const errors: DocumentFormErrors = {}; const name = form.documentName.trim(); if (name.length < 3) { errors.documentName = "Informe um nome de documento com pelo menos 3 caracteres."; } else if (existingNames.some((existing) => existing.toLowerCase() === name.toLowerCase())) { errors.documentName = "Já existe um documento com esse nome. Remova o anterior antes."; } if (normalizeText(form.text).length < MIN_CHUNK_CHARS) { errors.text = `O texto precisa ter pelo menos ${MIN_CHUNK_CHARS} caracteres …
   ```
 - **generateFilename(base: string, format: ExportFormat, includeTimestamp: boolean)** — `src/hooks/useExport.ts`
   ```
@@ -2044,7 +2044,7 @@ _nenhum item encontrado_
   ```
 - **validateMappingForm(form: MappingFormData)** — `src/hooks/useMitreMappingPage.ts`
   ```
-  const errors: MappingFormErrors = {}; if (!INCIDENT_TYPES.includes(form.incidentType)) { errors.incidentType = "Selecione o tipo do incidente."; } if (form.incidentId.trim() === "") { errors.incidentId = "Selecione o incidente."; } else if (!isUuid(form.incidentId)) { errors.incidentId = "Identificador de incidente invalido."; } if (form.techniqueId.trim() === "") { errors.techniqueId = "Selecione a tecnica MITRE."; } if (parseConfidence(form.confidence) === null) { errors.confidence = "Confianc …
+  const errors: MappingFormErrors = {}; if (!INCIDENT_TYPES.includes(form.incidentType)) { errors.incidentType = "Selecione o tipo do incidente."; } if (form.incidentId.trim() === "") { errors.incidentId = "Selecione o incidente."; } else if (!isUuid(form.incidentId)) { errors.incidentId = "Identificador de incidente inválido."; } if (form.techniqueId.trim() === "") { errors.techniqueId = "Selecione a técnica MITRE."; } if (parseConfidence(form.confidence) === null) { errors.confidence = "Confianç …
   ```
 - **calcularOcrTelemetria(linhas: Array<{ ocr_ms: number | null; ocr_cloud_ms: number | null; ocr_cloud_reason: string | null; dlp_unverified: boo)** — `src/hooks/useOcrTelemetria.ts`
   ```
@@ -2172,7 +2172,7 @@ _nenhum item encontrado_
   ```
 - **analysisReportPdf(data: AnalysisReportPdfData)** — `src/utils/analysisReportPdf.ts`
   ```
-  const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" }); const pageW = doc.internal.pageSize.getWidth(); const margin = 14; doc.setFillColor(colors.primary[0], colors.primary[1], colors.primary[2]); doc.rect(0, 0, pageW, 24, "F"); doc.setTextColor(255, 255, 255); doc.setFontSize(16); doc.setFont("helvetica", "bold"); doc.text("SecureWatch - Relatorio de Analise", margin, 13); doc.setFontSize(9); doc.setFont("helvetica", "normal"); doc.text(`Emitido em ${format(new Date(), "d …
+  const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" }); const pageW = doc.internal.pageSize.getWidth(); const margin = 14; doc.setFillColor(colors.primary[0], colors.primary[1], colors.primary[2]); doc.rect(0, 0, pageW, 24, "F"); doc.setTextColor(255, 255, 255); doc.setFontSize(16); doc.setFont("helvetica", "bold"); doc.text("SecureWatch - Relatório de Análise", margin, 13); doc.setFontSize(9); doc.setFont("helvetica", "normal"); doc.text(`Emitido em ${format(new Date(), "d …
   ```
 - **generateAnalyticsPdf(payload: AnalyticsPdfPayload)** — `src/utils/analyticsPdf.ts`
   ```
@@ -2419,7 +2419,7 @@ _nenhum item encontrado_
 | `// null quando nao ha base de comparacao - melhor nao mostrar do que mostrar +100% de nada.` | `src/pages/ViolationsPage.tsx` |
 | `Nenhum colaborador acima de 30% de interação fora do expediente.` | `src/pages/admin/IntegrationMiningPage.tsx` |
 | `aparece quem passa de 30% do tempo fora do expediente.` | `src/pages/admin/IntegrationMiningPage.tsx` |
-| `periodo carregavam tom; abaixo de 50% a leitura aparece como nao confiavel.` | `src/pages/admin/SentimentPage.tsx` |
+| `período carregavam tom; abaixo de 50% a leitura aparece como não confiável.` | `src/pages/admin/SentimentPage.tsx` |
 | `doc.circle(centerX, centerY, radius * 0.5, 'F');` | `src/utils/pdf/pdfHelpers.ts` |
 | `* Pesos: queda de engajamento >= 15% (45), sobrecarga - jornada longa ou fim` | `supabase/functions/_shared/attrition.ts` |
 | `* reacao em 10% dos eventos, a media descreve esses 10%, nao a equipe. A tela` | `supabase/functions/_shared/sentiment.ts` |
@@ -3075,7 +3075,7 @@ _nenhum item encontrado_
 |        aria-live= | `src/components/NetworkStatusBanner.tsx` |
 | Dados incompletos | `src/components/PolicyAcknowledgmentDialog.tsx` |
 | Erro ao registrar | `src/components/PolicyAcknowledgmentDialog.tsx` |
-| Sessao sem usuario para registrar o aceite | `src/components/PolicyAcknowledgmentDialog.tsx` |
+| Sessão sem usuário para registrar o aceite | `src/components/PolicyAcknowledgmentDialog.tsx` |
 | Erro ao extrair texto da imagem | `src/components/ScreenCapturesCard.tsx` |
 | Limite do plano ${limite.plan} atingido (${limite.maxRequests} por janela).  | `src/components/ScreenCapturesCard.tsx` |
 | Falha no lote: ${e.message} | `src/components/admin/SlackDlqCard.tsx` |
@@ -3092,7 +3092,7 @@ _nenhum item encontrado_
 | Falha ao enviar digest: ${err.message} | `src/components/admin/SlackWebhookMttrCard.tsx` |
 | Falha na verificação: ${err.message} | `src/components/admin/SlackWebhookMttrCard.tsx` |
 |  className= | `src/components/auth/SsoLoginButton.tsx` |
-| Nao foi possivel excluir os dados | `src/components/compliance/DeleteSubjectDataDialog.tsx` |
+| Não foi possível excluir os dados | `src/components/compliance/DeleteSubjectDataDialog.tsx` |
 |              className= | `src/components/compliance/MyDsarRequestsCard.tsx` |
 |        className= | `src/components/dashboard/SecurityPostureCard.tsx` |
 |          className= | `src/components/employees/EmployeeStatsPanel.tsx` |
@@ -3161,13 +3161,13 @@ _nenhum item encontrado_
 | Erro ao duplicar itens | `src/hooks/useBulkActions.ts` |
 | Erro ao remover itens | `src/hooks/useBulkActions.ts` |
 | Erro ao restaurar itens | `src/hooks/useBulkActions.ts` |
-| Nao foi possivel atualizar: ${e.message} | `src/hooks/useCoachingNudges.ts` |
+| Não foi possível atualizar: ${e.message} | `src/hooks/useCoachingNudges.ts` |
 | Marcar como  | `src/hooks/useComplianceFrameworks.ts` |
-| Nao foi possivel registrar a evidencia | `src/hooks/useComplianceFrameworks.ts` |
-| Nao foi possivel remover | `src/hooks/useComplianceFrameworks.ts` |
-| Selecione a empresa antes de registrar evidencia. | `src/hooks/useComplianceFrameworks.ts` |
+| Não foi possível registrar a evidência | `src/hooks/useComplianceFrameworks.ts` |
+| Não foi possível remover | `src/hooks/useComplianceFrameworks.ts` |
+| Selecione a empresa antes de registrar evidência. | `src/hooks/useComplianceFrameworks.ts` |
 | User not authenticated | `src/hooks/useDashboardLayout.ts` |
-| Nenhum projeto disponivel para receber a tarefa | `src/hooks/useDashboardWidgets.ts` |
+| Nenhum projeto disponível para receber a tarefa | `src/hooks/useDashboardWidgets.ts` |
 | Erro ao desativar dispositivo | `src/hooks/useDevicesPage.ts` |
 | Erro ao reativar dispositivo | `src/hooks/useDevicesPage.ts` |
 | Erro ao remover dispositivo | `src/hooks/useDevicesPage.ts` |
@@ -3175,20 +3175,20 @@ _nenhum item encontrado_
 | Erro ao atualizar documento | `src/hooks/useDlpFingerprintsPage.ts` |
 | Erro ao registrar documento | `src/hooks/useDlpFingerprintsPage.ts` |
 | Erro ao remover documento | `src/hooks/useDlpFingerprintsPage.ts` |
-| Formato nao suportado nesta tela | `src/hooks/useDlpFingerprintsPage.ts` |
-| Ja existe um documento com esse nome. | `src/hooks/useDlpFingerprintsPage.ts` |
+| Formato não suportado nesta tela | `src/hooks/useDlpFingerprintsPage.ts` |
+| Já existe um documento com esse nome. | `src/hooks/useDlpFingerprintsPage.ts` |
 | O texto do documento esta vazio | `src/hooks/useDlpFingerprintsPage.ts` |
-| Web Crypto indisponivel neste navegador | `src/hooks/useDlpFingerprintsPage.ts` |
+| Web Crypto indisponível neste navegador | `src/hooks/useDlpFingerprintsPage.ts` |
 | Não foi possível atualizar | `src/hooks/useDsarRequests.ts` |
 | Não foi possível cancelar | `src/hooks/useDsarRequests.ts` |
 | Não foi possível registrar o pedido | `src/hooks/useDsarRequests.ts` |
 | Recusa exige justificativa: o titular tem direito a saber o motivo. | `src/hooks/useDsarRequests.ts` |
 | Sessão expirada: entre novamente. | `src/hooks/useDsarRequests.ts` |
 | Sua conta não tem e-mail: fale com o administrador. | `src/hooks/useDsarRequests.ts` |
-| Console nao respondeu | `src/hooks/useEdrConsole.ts` |
-| Console recusou a acao | `src/hooks/useEdrConsole.ts` |
+| Console não respondeu | `src/hooks/useEdrConsole.ts` |
+| Console recusou a ação | `src/hooks/useEdrConsole.ts` |
 | Falha ao salvar | `src/hooks/useEdrConsole.ts` |
-| Falha na importacao | `src/hooks/useEdrConsole.ts` |
+| Falha na importação | `src/hooks/useEdrConsole.ts` |
 | sem_empresa | `src/hooks/useEdrConsole.ts` |
 | Employee ID required | `src/hooks/useEmployeeDetailPage.ts` |
 | Erro ao atualizar | `src/hooks/useEmployeeDetailPage.ts` |
@@ -3210,19 +3210,19 @@ _nenhum item encontrado_
 | Nao foi possivel remover | `src/hooks/useFeatureFlagsPage.ts` |
 | Nao foi possivel salvar | `src/hooks/useFeatureFlagsPage.ts` |
 | Escolha uma nota de 1 a 5 estrelas. | `src/hooks/useFeedback.ts` |
-| Nao foi possivel identificar sua empresa. | `src/hooks/useFeedback.ts` |
-| Sessao expirada. Entre novamente para enviar o feedback. | `src/hooks/useFeedback.ts` |
+| Não foi possível identificar sua empresa. | `src/hooks/useFeedback.ts` |
+| Sessão expirada. Entre novamente para enviar o feedback. | `src/hooks/useFeedback.ts` |
 | Nao foi possivel fechar o mes | `src/hooks/useFinops.ts` |
 | Nao foi possivel remover | `src/hooks/useFinops.ts` |
 | Nao foi possivel salvar a regiao | `src/hooks/useFinops.ts` |
 | Selecione a empresa antes de definir a regiao. | `src/hooks/useFinops.ts` |
 | Selecione a empresa antes de fechar o mes. | `src/hooks/useFinops.ts` |
-| Caso nao encontrado | `src/hooks/useForensicCases.ts` |
-| Nao foi possivel abrir o caso | `src/hooks/useForensicCases.ts` |
-| Nao foi possivel atualizar o caso | `src/hooks/useForensicCases.ts` |
-| Nao foi possivel vincular o evento | `src/hooks/useForensicCases.ts` |
-| Usuario nao autenticado | `src/hooks/useForensicCases.ts` |
-| Usuario sem empresa vinculada | `src/hooks/useForensicCases.ts` |
+| Caso não encontrado | `src/hooks/useForensicCases.ts` |
+| Não foi possível abrir o caso | `src/hooks/useForensicCases.ts` |
+| Não foi possível atualizar o caso | `src/hooks/useForensicCases.ts` |
+| Não foi possível vincular o evento | `src/hooks/useForensicCases.ts` |
+| Usuário não autenticado | `src/hooks/useForensicCases.ts` |
+| Usuário sem empresa vinculada | `src/hooks/useForensicCases.ts` |
 | Colaborador sem id | `src/hooks/useForensicTimeline.ts` |
 | Erro ao conceder badge | `src/hooks/useGamification.ts` |
 | Erro ao conceder pontos | `src/hooks/useGamification.ts` |
@@ -3254,9 +3254,9 @@ _nenhum item encontrado_
 | Erro ao criar template | `src/hooks/useMessageTemplates.ts` |
 | Erro ao duplicar template | `src/hooks/useMessageTemplates.ts` |
 | Erro ao excluir template | `src/hooks/useMessageTemplates.ts` |
-| Erro ao remover classificacao | `src/hooks/useMitreMappingPage.ts` |
-| Erro ao salvar classificacao | `src/hooks/useMitreMappingPage.ts` |
-| Essa tecnica ja esta vinculada a este incidente. | `src/hooks/useMitreMappingPage.ts` |
+| Erro ao remover classificação | `src/hooks/useMitreMappingPage.ts` |
+| Erro ao salvar classificação | `src/hooks/useMitreMappingPage.ts` |
+| Essa técnica já esta vinculada a este incidente. | `src/hooks/useMitreMappingPage.ts` |
 | Erro ao atualizar dispositivo | `src/hooks/useMobileDevices.ts` |
 | Erro ao enviar notificação | `src/hooks/useMobileDevices.ts` |
 | Erro ao remover dispositivo | `src/hooks/useMobileDevices.ts` |
@@ -3268,9 +3268,9 @@ _nenhum item encontrado_
 | Erro ao rejeitar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Request not found | `src/hooks/usePasswordResetRequests.ts` |
-| Entre na sua conta para solicitar mudanca de plano. | `src/hooks/usePlanChangeRequests.ts` |
-| Este pedido nao esta mais em aberto. | `src/hooks/usePlanChangeRequests.ts` |
-| Nao foi possivel atualizar | `src/hooks/usePlanChangeRequests.ts` |
+| Entre na sua conta para solicitar mudança de plano. | `src/hooks/usePlanChangeRequests.ts` |
+| Este pedido não está mais em aberto. | `src/hooks/usePlanChangeRequests.ts` |
+| Não foi possível atualizar | `src/hooks/usePlanChangeRequests.ts` |
 | … +330 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
@@ -3766,7 +3766,7 @@ _nenhum item encontrado_
 | chamada impura (regra react-hooks/purity). | `src/components/ScreenCapturesCard.tsx` |
 | * Etiqueta curta no canto do rotulo (ex.: prazo do pedido). */ | `src/components/StatCard.tsx` |
 | * Prazo vencido sem conclusao: o caso esta atrasado. */ | `src/components/admin/ForensicCasesTab.tsx` |
-| prazo e conclusao. A timeline diz o que aconteceu; o caso diz quem respondeu, | `src/components/admin/ForensicCasesTab.tsx` |
+| prazo e conclusão. A timeline diz o que aconteceu; o caso diz quem respondeu, | `src/components/admin/ForensicCasesTab.tsx` |
 | `useId` nao pode ficar depois do return condicional, entao o id do | `src/components/charts/Sparkline.tsx` |
 | prazo. Aqui o proprio titular abre o pedido e acompanha. | `src/components/compliance/MyDsarRequestsCard.tsx` |
 | Deterministic, rule-based insights generated from current KPIs. | `src/components/dashboard/AIInsights.tsx` |
@@ -3797,8 +3797,8 @@ _nenhum item encontrado_
 | mesmo endereco nao pode ser apagado ao gravar outro. | `src/hooks/useDsarRequests.ts` |
 | "open" junta os dois status em que o prazo corre: e a fila de trabalho. | `src/hooks/useDsarRequests.ts` |
 | `ingest-file-transfer`; o front apenas lê e reclassifica. | `src/hooks/useFileTransfers.ts` |
-| a tela nao pode forjar nem apagar historico. | `src/hooks/useForensicCases.ts` |
-| * Filtros da lista. `atrasados` usa o prazo vencido, nao a data de criacao. */ | `src/hooks/useForensicCases.ts` |
+| a tela não pode forjar nem apagar histórico. | `src/hooks/useForensicCases.ts` |
+| * Filtros da lista. `atrasados` usa o prazo vencido, não a data de criação. */ | `src/hooks/useForensicCases.ts` |
 | `last_activity`). A RLS de cada tabela continua valendo: fonte sem permissao | `src/hooks/useForensicTimeline.ts` |
 | Allowlist ligada sem nenhuma entrada 'allow' nao protege nada: a regra | `src/hooks/useGeoBlocking.ts` |
 | , permission:permissions(*)") | `src/hooks/useGranularPermissions.ts` |
@@ -3865,7 +3865,7 @@ _nenhum item encontrado_
 | * Ordenada por prazo, nao por data de criacao: o que importa aqui e o que vence | `src/pages/admin/DsarRequestsPage.tsx` |
 | Valor do Select para o limite global: o Radix nao aceita string vazia. | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | A unicidade e por (endpoint, empresa): o limite global e o da empresa A convivem. | `src/pages/admin/RateLimitDashboardPage.tsx` |
-| O tom vem do metadado estruturado (reacao, tom declarado, prazo, bloqueio). | `src/pages/admin/SentimentPage.tsx` |
+| O tom vem do metadado estruturado (reação, tom declarado, prazo, bloqueio). | `src/pages/admin/SentimentPage.tsx` |
 | Recomputar em nova serialização deve gerar mesmo hash (JSON estável no mesmo objeto). | `src/pages/dev/VerifyReportSimulatorPage.tsx` |
 | Simular validação como o portal /verify-report faria: | `src/pages/dev/VerifyReportSimulatorPage.tsx` |
 | `order('role').limit(1)` mantem 1 linha quando o usuario acumula mais de | `src/providers/AuthProvider.tsx` |
