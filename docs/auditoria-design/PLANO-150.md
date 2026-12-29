@@ -218,7 +218,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E142 — Dar área de toque de 44 px a botões, campos, abas e menu no celular (M/M)
 - [ ] E143 — Pôr acentos nas telas de configuração, limites, modelos e integrações (A/M)
 - [ ] E144 — Usar um só nome para cada coisa: Funcionário, Violação, Papel, Pontuação (M/M)
-- [ ] E145 — Usar vírgula nos decimais e dia/mês/ano nas datas, sem errar o prazo do caso forense (A/M)
+- [x] E145 — Usar vírgula nos decimais e dia/mês/ano nas datas, sem errar o prazo do caso forense (A/M)
 
 **Onda 10 — Blindagem**
 
@@ -2275,7 +2275,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Decimais: `rg -nP '\.toFixed\([1-9]\)' src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' -g '!**/test/**' | grep -vE 'lat|lng|itude|passo|Number\(\(|Number\(u\.|useProductivityComparison|PolygonPreview' | wc -l` → 0 (hoje 43). Datas sem ano: `rg -nP "[\"'](MM/dd|dd/MM HH:mm)" src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | wc -l` → 0 (hoje 13). Datas do banco: `rg -nP 'vigente em \{|Vale em \{|effective_(from|until)\.slice\(0, 10\)\}|partir de \{es\.|até \$\{es\.' src/pages/EmployeeDetailPage.tsx src/pages/WorkSchedulesPage.tsx | wc -l` → 0 (hoje 7). Sem idioma: `rg -nP 'toLocale(Date|Time)?String\(\)' src -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | wc -l` → 0 (hoje 7). Contador sem uso: `ls src/hooks/useCountUp.ts 2>/dev/null | wc -l` → 0 (hoje 1). Horas com ponto: `rg -n '(regular_hours|total_hours|workedHours|(emp|proj)\.hours|(active|idle)_time_hours)\}h|overtime_hours\}h|\* 10\) / 10\}h' src/pages src/components -g '*.tsx' -g '!*.test.*' | wc -l` → 0 (hoje 9). Em /admin/focus-time aparece 87,5%; na ficha do funcionário, a escala de 23/12/2026 não vira 22/12/2026; os PDFs de contestações e de ciência usam vírgula. Prazo: `rg -n 'new Date\(form.due_at\)' src/components/admin/ForensicCasesTab.tsx | wc -l` → 0 (hoje 1); digitar 30/12/2026 mostra 30/12/2026 na lista de casos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E057, E133
-- Status: [ ]
+- Status: [x]
 
 ## Onda 10 — Blindagem (5 etapas)
 
