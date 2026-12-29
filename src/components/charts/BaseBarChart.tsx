@@ -70,7 +70,7 @@ export function BaseBarChart({
         {showGrid && <CartesianGrid strokeDasharray="3 3" stroke={chartColors.border} />}
         {isVertical ? (
           <>
-            <XAxis type="number" stroke={chartColors.muted} />
+            <XAxis type="number" tick={chartColors.axisTick} stroke={chartColors.border} />
             <YAxis
               type="category"
               dataKey={xAxisKey}
@@ -86,7 +86,7 @@ export function BaseBarChart({
           </>
         )}
         <Tooltip content={<ChartTooltipContent valueFormatter={valueFormatter} />} />
-        {showLegend && <Legend wrapperStyle={{ paddingTop: 16 }} />}
+        {showLegend && <Legend wrapperStyle={{ paddingTop: 16, fontSize: 12 }} />}
         {series.map((s, si) => (
           <Bar
             key={s.dataKey}
