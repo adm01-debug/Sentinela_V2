@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8dda972beb2fb8894623208991c461f5f05f3718",
+  "sha": "17f8cd38feae03b39f423d466bd30c51baa69893",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 12:52 UTC",
+  "generated_at": "2026-12-29 13:10 UTC",
   "files_total": 2496,
   "code_files": 1841,
-  "code_lines": 279857
+  "code_lines": 279792
  },
  "version": "1.3.2",
- "facts_hash": "08c233b13fb340cf",
+ "facts_hash": "b126e7cc1af3047e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39639,7 +39639,7 @@
   {
    "module": "src/components",
    "files": 260,
-   "lines": 37539,
+   "lines": 37492,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40403,7 +40403,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 43384,
+   "lines": 43366,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -63945,24 +63945,6 @@
     "file": "src/components/ui/input.tsx",
     "field": "type",
     "value": "password",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/input.tsx",
-    "field": "status",
-    "value": "success",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/input.tsx",
-    "field": "status",
-    "value": "error",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/input.tsx",
-    "field": "status",
-    "value": "warning",
     "kind": "compara"
    },
    {
@@ -103533,7 +103515,7 @@
   },
   "src/components/BlockedIPsPanel.tsx": {
    "path": "src/components/BlockedIPsPanel.tsx",
-   "lines": 460,
+   "lines": 459,
    "exports": [
     "const BlockedIPsPanel"
    ],
@@ -104699,7 +104681,7 @@
   },
   "src/components/auth/PasswordResetApprovalPanel.tsx": {
    "path": "src/components/auth/PasswordResetApprovalPanel.tsx",
-   "lines": 409,
+   "lines": 408,
    "exports": [
     "function PasswordResetApprovalPanel"
    ],
@@ -105182,7 +105164,7 @@
   },
   "src/components/employees/EmployeeFilters.tsx": {
    "path": "src/components/employees/EmployeeFilters.tsx",
-   "lines": 109,
+   "lines": 106,
    "exports": [
     "const EmployeeFilters"
    ]
@@ -105613,7 +105595,7 @@
   },
   "src/components/navigation/BackButton.tsx": {
    "path": "src/components/navigation/BackButton.tsx",
-   "lines": 56,
+   "lines": 57,
    "exports": [
     "function BackButton"
    ],
@@ -105825,14 +105807,14 @@
   },
   "src/components/security/GeoBlockingManager.tsx": {
    "path": "src/components/security/GeoBlockingManager.tsx",
-   "lines": 476,
+   "lines": 472,
    "exports": [
     "function GeoBlockingManager"
    ]
   },
   "src/components/security/IPWhitelistManager.tsx": {
    "path": "src/components/security/IPWhitelistManager.tsx",
-   "lines": 588,
+   "lines": 585,
    "exports": [
     "function IPWhitelistManager"
    ],
@@ -106426,7 +106408,7 @@
   },
   "src/components/ui/SearchInput.tsx": {
    "path": "src/components/ui/SearchInput.tsx",
-   "lines": 56,
+   "lines": 52,
    "exports": [
     "const SearchInput"
    ]
@@ -106609,7 +106591,7 @@
   },
   "src/components/ui/input.tsx": {
    "path": "src/components/ui/input.tsx",
-   "lines": 206,
+   "lines": 174,
    "exports": [
     "interface InputProps"
    ],
@@ -106617,21 +106599,6 @@
     {
      "field": "type",
      "value": "password",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "success",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "error",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "warning",
      "kind": "compara"
     },
     {
@@ -119159,7 +119126,7 @@
   },
   "src/pages/EmployeeCreatePage.tsx": {
    "path": "src/pages/EmployeeCreatePage.tsx",
-   "lines": 201,
+   "lines": 186,
    "exports": [
     "function EmployeeCreatePage"
    ],
@@ -119945,7 +119912,7 @@
   },
   "src/pages/TimeClockPage.tsx": {
    "path": "src/pages/TimeClockPage.tsx",
-   "lines": 481,
+   "lines": 478,
    "exports": [
     "default TimeClockPage"
    ],
@@ -140884,10 +140851,58 @@
   }
  },
  "git": {
-  "sha": "8dda972beb2fb8894623208991c461f5f05f3718",
+  "sha": "17f8cd38feae03b39f423d466bd30c51baa69893",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "17f8cd38f",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ui): padroniza altura de botões e campos e unifica o campo de busca (E054-E056) (#1008)",
+    "files": [
+     "src/components/BlockedIPsPanel.tsx",
+     "src/components/Header.tsx",
+     "src/components/ScreenCapturesCard.tsx",
+     "src/components/audit/AuditTrailPanel.tsx",
+     "src/components/auth/PasswordResetApprovalPanel.tsx",
+     "src/components/employees/EmployeeFilters.tsx",
+     "src/components/navigation/BackButton.tsx",
+     "src/components/security/GeoBlockingManager.tsx",
+     "src/components/security/IPWhitelistManager.tsx",
+     "src/components/ui/SearchInput.tsx",
+     "src/components/ui/__tests__/search-input.test.tsx",
+     "src/components/ui/index.ts",
+     "src/components/ui/input.tsx",
+     "src/pages/ApiKeysPage.tsx",
+     "src/pages/EmployeeCreatePage.tsx",
+     "src/pages/FontesSincronizacaoPage.tsx",
+     "src/pages/GeofenceViolationsPage.tsx",
+     "src/pages/MonitoringPage.tsx",
+     "src/pages/OrgChartPage.tsx",
+     "src/pages/ProjectsPage.tsx",
+     "src/pages/ScheduledReportsPage.tsx",
+     "src/pages/ScreenshotsPage.tsx",
+     "src/pages/Settings.tsx",
+     "src/pages/TeamDetailPage.tsx",
+     "src/pages/TeamsPage.tsx",
+     "src/pages/TimeClockPage.tsx",
+     "src/pages/TimesheetsPage.tsx",
+     "src/pages/UsersPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/WorkSchedulesPage.tsx",
+     "src/pages/admin/DlpFingerprintsPage.tsx",
+     "src/pages/admin/FeatureFlagsPage.tsx",
+     "src/pages/admin/KeystrokeDetailsPage.tsx",
+     "src/pages/admin/MessageTemplatesPage.tsx",
+     "src/pages/admin/MitreMappingPage.tsx",
+     "src/pages/admin/MonitoringPoliciesPage.tsx",
+     "src/pages/admin/PolicyExemptionsPage.tsx",
+     "src/pages/admin/SIEMPage.tsx",
+     "src/pages/admin/SensitiveKeywordsPage.tsx",
+     "src/pages/admin/ViolationRulesPage.tsx"
+    ]
+   },
    {
     "sha": "8dda972be",
     "date": "2026-12-29",
@@ -141725,57 +141740,43 @@
      "src/test/sentiment-wiring.test.ts",
      "src/test/violation-rules-page.test.tsx"
     ]
-   },
-   {
-    "sha": "60674b00e",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(i18n): mostrar status, plano, papel, permissão e tipo em português nas demais telas (E135) (#980)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/DashboardCustomizer.tsx",
-     "src/components/EmployeeHeader.tsx",
-     "src/components/geofence/GeofencePositionCheck.tsx",
-     "src/components/security/WebAuthnSettings.tsx",
-     "src/constants/labels.ts",
-     "src/pages/AuditLogPage.tsx",
-     "src/pages/BillingSettingsPage.tsx",
-     "src/pages/CalendarPage.tsx",
-     "src/pages/CustomReportsPage.tsx",
-     "src/pages/DevicesPage.tsx",
-     "src/pages/ProjectsPage.tsx",
-     "src/pages/ReportDetailPage.tsx",
-     "src/pages/ReportsPage.tsx",
-     "src/pages/RolesPage.tsx",
-     "src/pages/ScheduledReportsPage.tsx",
-     "src/pages/UserDetailPage.tsx",
-     "src/pages/UsersPage.tsx",
-     "src/pages/VerifyReportPage.tsx",
-     "src/pages/WhatsAppIntegrationPage.tsx",
-     "src/pages/admin/DisasterRecoveryPage.tsx",
-     "src/pages/admin/PlanRequestsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    25
+    24
+   ],
+   [
+    "src/pages/ViolationsPage.tsx",
+    8
    ],
    [
     "src/pages/GamificationPage.tsx",
     7
    ],
    [
-    "src/pages/ViolationsPage.tsx",
-    7
+    "src/components/Header.tsx",
+    5
+   ],
+   [
+    "src/pages/ApiKeysPage.tsx",
+    5
+   ],
+   [
+    "src/pages/MonitoringPage.tsx",
+    5
+   ],
+   [
+    "src/pages/WorkSchedulesPage.tsx",
+    5
+   ],
+   [
+    "src/pages/admin/SIEMPage.tsx",
+    5
    ],
    [
     "src/pages/CalendarPage.tsx",
-    6
-   ],
-   [
-    "src/pages/DevicesPage.tsx",
     5
    ],
    [
@@ -141795,31 +141796,15 @@
     5
    ],
    [
-    "src/components/Header.tsx",
+    "src/components/ScreenCapturesCard.tsx",
     4
    ],
    [
-    "src/components/ScrollToTopButton.tsx",
+    "src/components/ui/input.tsx",
     4
    ],
    [
-    "src/components/map/OsmMap.tsx",
-    4
-   ],
-   [
-    "src/components/ui/RichTextEditor.tsx",
-    4
-   ],
-   [
-    "src/pages/ApiKeysPage.tsx",
-    4
-   ],
-   [
-    "src/pages/AttendancePage.tsx",
-    4
-   ],
-   [
-    "src/pages/MonitoringPage.tsx",
+    "src/pages/FontesSincronizacaoPage.tsx",
     4
    ],
    [
@@ -141827,7 +141812,7 @@
     4
    ],
    [
-    "src/pages/ReportDetailPage.tsx",
+    "src/pages/TimesheetsPage.tsx",
     4
    ],
    [
@@ -141835,7 +141820,7 @@
     4
    ],
    [
-    "src/pages/WorkSchedulesPage.tsx",
+    "src/pages/admin/FeatureFlagsPage.tsx",
     4
    ]
   ]
