@@ -62,8 +62,8 @@ export function MobileDevicesMap<T extends MobileDevicesMapDevice>({
       />
       <p className="text-muted-foreground text-xs">
         {withLocation.length === 0
-          ? "Nenhum aparelho enviou localizacao ainda."
-          : `${withLocation.length} de ${devices.length} aparelho(s) com localizacao conhecida.`}
+          ? "Nenhum aparelho enviou localização ainda."
+          : `${withLocation.length} de ${devices.length} aparelho(s) com localização conhecida.`}
         {missing > 0 && withLocation.length > 0
           ? " Clique em um ponto para abrir as atividades do aparelho."
           : ""}

@@ -96,12 +96,12 @@ describe("IntegrationsHealthPage", () => {
     );
     renderPage();
     await waitFor(() =>
-      expect(screen.getByText(/funcao\(oes\) essencial\(is\) fora do ar/)).toBeTruthy()
+      expect(screen.getByText(/função\(oes\) essencial\(is\) fora do ar/)).toBeTruthy()
     );
     // O nome aparece no canal essencial e, por consequencia, no canal completo.
     expect(screen.getAllByText(/delete-user-data/).length).toBeGreaterThan(0);
   });
-  it("confere no gateway todas as funcoes publicadas do catalogo", async () => {
+  it("confere no gateway todas as funções publicadas do catálogo", async () => {
     // Derivado de EDGE_FUNCTIONS: o numero estava escrito a mao (51) e
     // quebrava a cada edge nova, sem apontar nada de errado no produto.
     const total = EDGE_FUNCTIONS.length;
@@ -115,6 +115,6 @@ describe("IntegrationsHealthPage", () => {
       (nome) => !alvos.some((url) => url.endsWith(`/functions/v1/${nome}`))
     );
     expect(faltando).toEqual([]);
-    expect(screen.getByText(`Todas as ${EDGE_FUNCTIONS.length} funcoes publicadas`)).toBeTruthy();
+    expect(screen.getByText(`Todas as ${EDGE_FUNCTIONS.length} funções publicadas`)).toBeTruthy();
   });
 });

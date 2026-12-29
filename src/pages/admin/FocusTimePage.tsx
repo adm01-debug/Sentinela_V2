@@ -69,10 +69,10 @@ export default function FocusTimePage() {
   const handleSave = async (minBlock: number, minBreak: number) => {
     try {
       await saveSettings.mutateAsync({ minBlock, minBreak });
-      toast({ title: "Limiares salvos", description: "O recalculo usa os novos valores." });
+      toast({ title: "Limiares salvos", description: "O recálculo usa os novos valores." });
     } catch (e) {
       toast({
-        title: "Nao foi possivel salvar",
+        title: "Não foi possível salvar",
         description: e instanceof Error ? e.message : String(e),
         variant: "destructive",
       });
@@ -116,7 +116,7 @@ export default function FocusTimePage() {
           />
         </div>
         <div className="space-y-1">
-          <Label>Bloco minimo (min)</Label>
+          <Label>Bloco mínimo (min)</Label>
           <Input
             id="ft-block"
             type="number"
@@ -169,7 +169,7 @@ export default function FocusTimePage() {
           </span>
         </div>
         <div className="flex items-baseline gap-2">
-          <span className="text-muted-foreground text-xs">Proporcao do tempo ativo</span>
+          <span className="text-muted-foreground text-xs">Proporção do tempo ativo</span>
           <span className="text-2xl leading-7 font-semibold tabular-nums">
             {mediaRatio.toFixed(1)}%
           </span>
@@ -201,7 +201,7 @@ export default function FocusTimePage() {
             </div>
           ) : error ? (
             <p className="text-destructive text-sm">
-              Nao foi possivel carregar: {error instanceof Error ? error.message : String(error)}
+              Não foi possível carregar: {error instanceof Error ? error.message : String(error)}
             </p>
           ) : summary.length === 0 ? (
             <EmptyState
@@ -218,7 +218,7 @@ export default function FocusTimePage() {
                   <TableHead>Ativo</TableHead>
                   <TableHead>Blocos</TableHead>
                   <TableHead>Maior bloco</TableHead>
-                  <TableHead>Interrupcoes</TableHead>
+                  <TableHead>Interrupções</TableHead>
                   <TableHead numeric>% em foco</TableHead>
                 </TableRow>
               </TableHeader>
@@ -258,13 +258,13 @@ export default function FocusTimePage() {
             <CardDescription>
               {blocksError
                 ? `Erro: ${blocksError instanceof Error ? blocksError.message : String(blocksError)}`
-                : "Periodos continuos com interrupcao menor que a pausa configurada."}
+                : "Períodos contínuos com interrupção menor que a pausa configurada."}
             </CardDescription>
           </CardHeader>
           <CardContent>
             {!blocks?.length ? (
               <p className="text-muted-foreground text-sm">
-                Nenhum bloco acima do minimo neste dia.
+                Nenhum bloco acima do mínimo neste dia.
               </p>
             ) : (
               <div className="space-y-2">

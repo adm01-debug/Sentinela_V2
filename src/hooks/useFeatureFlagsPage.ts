@@ -50,11 +50,11 @@ export function parseConditions(
   try {
     const parsed = JSON.parse(trimmed);
     if (parsed === null || typeof parsed !== "object") {
-      return { ok: false, error: "As condicoes precisam ser um objeto JSON" };
+      return { ok: false, error: "As condições precisam ser um objeto JSON" };
     }
     return { ok: true, value: parsed };
   } catch {
-    return { ok: false, error: "JSON invalido nas condicoes" };
+    return { ok: false, error: "JSON inválido nas condições" };
   }
 }
 
@@ -77,13 +77,13 @@ export function validateFlagForm(
   if (form.name.trim() === "") {
     errors.name = "Informe o nome da flag";
   } else if (!NAME_PATTERN.test(name)) {
-    errors.name = "Use de 3 a 50 caracteres: letras minusculas, numeros e _ (comecando por letra)";
+    errors.name = "Use de 3 a 50 caracteres: letras minúsculas, números e _ (começando por letra)";
   } else if (existing.some((flag) => flag.name === name && flag.id !== ignoreId)) {
-    errors.name = "Ja existe uma flag com esse nome";
+    errors.name = "Já existe uma flag com esse nome";
   }
 
   if (form.description.length > DESCRIPTION_MAX_LENGTH) {
-    errors.description = `A descricao aceita no maximo ${DESCRIPTION_MAX_LENGTH} caracteres`;
+    errors.description = `A descrição aceita no máximo ${DESCRIPTION_MAX_LENGTH} caracteres`;
   }
 
   const conditions = parseConditions(form.conditions);
@@ -179,7 +179,7 @@ export function useFeatureFlagsPage() {
     },
     onError: (error: Error) => {
       toast({
-        title: "Nao foi possivel salvar",
+        title: "Não foi possível salvar",
         description: error.message,
         variant: "destructive",
       });
@@ -201,7 +201,7 @@ export function useFeatureFlagsPage() {
     },
     onError: (error: Error) => {
       toast({
-        title: "Nao foi possivel alterar a flag",
+        title: "Não foi possível alterar a flag",
         description: error.message,
         variant: "destructive",
       });
@@ -220,7 +220,7 @@ export function useFeatureFlagsPage() {
     },
     onError: (error: Error) => {
       toast({
-        title: "Nao foi possivel remover",
+        title: "Não foi possível remover",
         description: error.message,
         variant: "destructive",
       });
