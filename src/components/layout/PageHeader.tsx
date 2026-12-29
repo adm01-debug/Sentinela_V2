@@ -18,7 +18,6 @@ interface PageHeaderProps {
 /** `useLocation` fora de um <Router> derruba a tela; o nome da rota e opcional. */
 function useOptionalPathname(): string {
   try {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     return useLocation().pathname;
   } catch {
     return "";

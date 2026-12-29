@@ -117,25 +117,6 @@ export const ROUTE_NAMES: Record<string, RouteName> = {
 };
 
 /** Uma rota conhecida? */
-let ptNav: Record<string, string> | undefined;
-
-/**
- * Rótulo em português, sem depender do i18n estar inicializado.
- * Usado como reserva e pelos testes: na tela, `t()` sempre vem antes.
- */
-function nomeEmPortugues(key: string): string | undefined {
-  if (!ptNav) {
-    try {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      ptNav = (require("@/i18n/locales/pt.json").default?.nav ??
-        require("@/i18n/locales/pt.json").nav) as Record<string, string>;
-    } catch {
-      return undefined;
-    }
-  }
-  return ptNav?.[key.replace(/^nav\./, "")];
-}
-
 export function hasRouteName(path: string): boolean {
   return Object.prototype.hasOwnProperty.call(ROUTE_NAMES, path);
 }
@@ -155,12 +136,10 @@ export function getRouteName(
     const traduzido = translate(entry.key);
     // i18n nao inicializado devolve a chave crua: cai no portugues.
     if (traduzido && traduzido !== entry.key) return traduzido;
-    return entry.name ?? nomeEmPortugues(entry.key) ?? entry.key;
+    return entry.name ?? entry.key;
   }
   return entry.name;
-}
-
-/** Nome da rota ancestral direta, para montar a trilha. */
+}/** Nome da rota ancestral direta, para montar a trilha. */
 export const ROUTE_PARENTS: Record<string, string> = {
   "/employees": "/",
   "/teams": "/employees",

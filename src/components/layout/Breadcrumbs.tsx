@@ -11,7 +11,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { ROUTE_NAMES, ROUTE_PARENTS, getRouteName } from "@/constants/route-names";
+import { ROUTE_PARENTS, getRouteName } from "@/constants/route-names";
 
 interface BreadcrumbsProps {
   className?: string;
