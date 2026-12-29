@@ -32,13 +32,16 @@ const defaultHookState = () => ({
   employees: [employeeFixture],
   filteredEmployees: [employeeFixture],
   teams: [{ id: '1', name: 'Team Alpha' }],
-  stats: { total: 1, active: 1, inactive: 0 },
+  stats: { total: 1, active: 1, inactive: 0, withTeam: 0, withDevices: 0 },
+  isError: false,
+  refetch: vi.fn(),
   loading: false,
-  filters: { search: '', status: 'all', team: 'all' },
+  filters: { searchTerm: '', statusFilter: 'all', teamFilter: 'all' },
   setSearchTerm: vi.fn(),
   setStatusFilter: vi.fn(),
   setTeamFilter: vi.fn(),
   clearFilters: vi.fn(),
+  isCreateOpen: false,
   openEditDialog: vi.fn(),
   openDeleteDialog: vi.fn(),
   openDeviceDialog: vi.fn(),
@@ -58,6 +61,13 @@ const defaultHookState = () => ({
   isDeleting: false,
   isAssigningDevice: false,
   handleUpdate: vi.fn(),
+  handleCreate: vi.fn(),
+  handleDelete: vi.fn(),
+  handleAssignDevice: vi.fn(),
+  setIsCreateOpen: vi.fn(),
+  closeEditDialog: vi.fn(),
+  closeDeleteDialog: vi.fn(),
+  closeDeviceDialog: vi.fn(),
   handleDelete: vi.fn(),
   handleAssignDevice: vi.fn(),
   closeEditDialog: vi.fn(),
@@ -105,7 +115,11 @@ vi.mock('@/components/employees/EmployeeStatsCards', () => ({
 }));
 
 vi.mock('@/components/employees/EmployeeFilters', () => ({
-  EmployeeFilters: () => <div data-testid="employee-filters" />,
+  // O mock precisa repassar `graficos`: e ali que o EmployeeFilters real coloca
+  // o botao que abre os graficos. Sem repassar, o botao some da pagina (E070).
+  EmployeeFilters: ({ graficos }: { graficos?: React.ReactNode }) => (
+    <div data-testid="employee-filters">{graficos}</div>
+  ),
 }));
 
 vi.mock('@/components/employees/EmployeeTable', () => ({
@@ -145,7 +159,7 @@ describe('EmployeesPage', () => {
     expect(screen.getByTestId('employee-table')).toBeInTheDocument();
     // Os graficos comecam recolhidos para a lista aparecer na primeira tela (E070).
     expect(screen.queryByTestId('bar-chart')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /graficos/i }));
+    fireEvent.click(screen.getByRole('button', { name: /gr[aá]ficos/i }));
     expect(await screen.findByTestId('bar-chart')).toBeInTheDocument();
     expect(screen.getByTestId('pie-chart')).toBeInTheDocument();
   });
