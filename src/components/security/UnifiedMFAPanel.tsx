@@ -227,7 +227,6 @@ function UnifiedMFAPanelBase() {
                 void confirmRemove();
               }}
               disabled={removing}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               {removing ? 'Removendo…' : 'Remover'}
             </AlertDialogAction>
