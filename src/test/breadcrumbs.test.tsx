@@ -61,10 +61,11 @@ describe("Breadcrumbs Component", () => {
 
   it("nao transforma em link o trecho que nao tem pagina propria", () => {
     renderBreadcrumbs("/admin/dlp/incidents");
-    // /admin e /admin/dlp nao existem: texto simples, sem link.
+    // A trilha segue o mapa de pais (E125): grupo -> DLP -> tela.
     expect(screen.queryByRole("link", { name: "Admin" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Dlp" })).toBeNull();
-    expect(screen.getByText("Admin")).toBeInTheDocument();
+    expect(screen.getByText("Monitoramento")).toBeInTheDocument();
+    expect(screen.getByText("Prevenção de vazamento (DLP)")).toBeInTheDocument();
   });
 
   it("mantem o link do caminho pai que existe de verdade", () => {

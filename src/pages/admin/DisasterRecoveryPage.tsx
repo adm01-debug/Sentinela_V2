@@ -110,7 +110,7 @@ export default function DisasterRecoveryPage() {
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-semibold">
             <ShieldAlert className="h-6 w-6" />
-            Alta Disponibilidade e Failover
+            Alta disponibilidade
           </h1>
           <p className="text-muted-foreground text-sm">
             RTO e RPO medidos do último drill — não é checklist em papel.

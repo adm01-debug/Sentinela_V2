@@ -1,33 +1,9 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { getRouteName } from "@/constants/route-names";
 
-const ROUTE_TITLES: Record<string, string> = {
-  '/dashboard': 'Dashboard',
-  '/employees': 'Funcionários',
-  '/activities': 'Atividades',
-  '/analytics': 'Análises',
-  '/reports': 'Relatórios',
-  '/alerts': 'Alertas',
-  '/monitoring': 'Monitoramento',
-  '/violations': 'Violações',
-  '/settings': 'Configurações',
-  '/devices': 'Dispositivos',
-  '/teams': 'Equipes',
-  '/departments': 'Departamentos',
-  '/screenshots': 'Capturas de Tela',
-  '/geofencing': 'Geofencing',
-  '/work-schedules': 'Horários de Trabalho',
-  '/compliance': 'Conformidade',
-  '/ai-analysis': 'Análise IA',
-  '/gamification': 'Gamificação',
-  '/time-clock': 'Ponto Eletrônico',
-  '/projects': 'Projetos',
-  '/timesheets': 'Planilhas de Horas',
-  '/attendance': 'Frequência',
-  '/hours-tracking': 'Controle de Horas',
-};
-
-const BASE_TITLE = 'Sentinela';
+const BASE_TITLE = "Sentinela";
 
 /**
  * Auto-sets document title based on current route.
@@ -35,9 +11,10 @@ const BASE_TITLE = 'Sentinela';
  */
 export function useDocumentTitle(customTitle?: string): void {
   const location = useLocation();
+  const { t } = useTranslation();
 
   useEffect(() => {
-    const routeTitle = customTitle ?? ROUTE_TITLES[location.pathname];
+    const routeTitle = customTitle ?? getRouteName(location.pathname, t);
     document.title = routeTitle ? `${routeTitle} | ${BASE_TITLE}` : BASE_TITLE;
-  }, [location.pathname, customTitle]);
+  }, [location.pathname, customTitle, t]);
 }
