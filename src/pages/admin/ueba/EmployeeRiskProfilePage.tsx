@@ -94,12 +94,12 @@ export const EmployeeRiskProfilePage = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                     <XAxis
                       dataKey="date"
-                      tick={{ fill: colors.muted, fontSize: 10 }}
+                      tick={{ fill: colors.muted, fontSize: 12 }}
                       stroke={colors.border}
                     />
                     <YAxis
                       domain={[0, 100]}
-                      tick={{ fill: colors.muted, fontSize: 11 }}
+                      tick={{ fill: colors.muted, fontSize: 12 }}
                       stroke={colors.border}
                     />
                     <Tooltip

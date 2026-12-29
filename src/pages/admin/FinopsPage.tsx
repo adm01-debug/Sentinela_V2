@@ -409,9 +409,9 @@ export default function FinopsPage() {
                 >
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="nome" />
-                      <YAxis />
+                      <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
+                      <XAxis dataKey="nome" tick={colors.axisTick} stroke={colors.border} />
+                      <YAxis tick={colors.axisTick} stroke={colors.border} />
                       <Tooltip
                         content={<ChartTooltipContent valueFormatter={(v) => usd(Number(v))} />}
                       />

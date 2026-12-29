@@ -103,7 +103,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - [x] E046 — Trocar letras miúdas e tamanhos avulsos pela escala, com mínimo de 12 px (A/M)
 - [x] E047 — Carregar só a fonte usada e dar a ela uma reserva (M/P)
-- [ ] E048 — Pôr eixos, legendas e grades dos gráficos em 12 px e na cor do tema (M/M)
+- [x] E048 — Pôr eixos, legendas e grades dos gráficos em 12 px e na cor do tema (M/M)
 
 **Onda 4 — Componentes base**
 
@@ -904,7 +904,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -ohE 'fontSize: ?(9|10|11)\b' src/pages/AttendancePage.tsx src/pages/ViolationsPage.tsx src/pages/GamificationPage.tsx src/pages/MonitoringPage.tsx src/pages/AlertsPage.tsx src/pages/CompliancePage.tsx src/pages/DevicesPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/admin/ueba/EmployeeRiskProfilePage.tsx src/pages/admin/DisputeEscalationAuditPage.tsx src/components/admin/telemetry/TelemetryCharts.tsx src/components/admin/SlackUptimeHistoryCard.tsx src/components/ViolationsByEmployeeChart.tsx src/components/charts/BaseRadarChart.tsx | wc -l` deve dar 0 (hoje 36); `grep -hE '<[XY]Axis .*/>' src/components/ViolationsByEmployeeChart.tsx src/components/ViolationsBySeverityChart.tsx src/components/charts/BaseBarChart.tsx src/pages/admin/EdgeFunctionDashboard.tsx src/pages/HoursTrackingPage.tsx | grep -vE 'fontSize|axisTick|tick=.false.' | wc -l` deve dar 0 (hoje 7); `grep -rnE '<Legend.*/>' src --include=*.tsx --exclude=*.test.tsx | grep -vE 'fontSize|DisputeMetricsPage|AnalyticsTrendsPage' | wc -l` deve dar 0 (hoje 9); `grep -c '<CartesianGrid strokeDasharray="3 3" />' src/pages/admin/EdgeFunctionDashboard.tsx` deve dar 0 (hoje 2). Na tela: os textos dos eixos e das legendas medem 12 px nos dois temas; a 1366 px nenhum rótulo encosta no vizinho; no escuro a grade fica mais fraca que os dados.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E042
-- Status: [ ]
+- Status: [x]
 
 ## Onda 4 — Componentes base (18 etapas)
 

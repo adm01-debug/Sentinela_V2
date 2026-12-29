@@ -59,10 +59,10 @@ export function BaseRadarChart({
         <PolarRadiusAxis
           angle={30}
           domain={[0, 'auto']}
-          tick={{ fill: chartColors.muted, fontSize: 10 }}
+          tick={{ fill: chartColors.muted, fontSize: 12 }}
         />
         <Tooltip content={<ChartTooltipContent valueFormatter={valueFormatter} />} />
-        {showLegend && <Legend wrapperStyle={{ paddingTop: 16 }} />}
+        {showLegend && <Legend wrapperStyle={{ paddingTop: 16, fontSize: 12 }} />}
         {series.map((s, i) => {
           const color = s.color || colors[i % colors.length];
           return (

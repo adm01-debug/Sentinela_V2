@@ -45,7 +45,7 @@ export const ApplicationBreakdown = ({ data }: Props) => {
               <Tooltip
                 content={<ChartTooltipContent valueFormatter={(v) => `${Math.round(v)}%`} />}
               />
-              <Legend />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
             </PieChart>
           </ResponsiveContainer>
         </div>

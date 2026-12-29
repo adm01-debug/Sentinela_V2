@@ -179,11 +179,11 @@ export const AlertsPage = () => {
                         <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                         <XAxis
                           dataKey="name"
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                         />
                         <YAxis
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                           allowDecimals={false}
                         />
