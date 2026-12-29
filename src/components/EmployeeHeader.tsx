@@ -1,4 +1,4 @@
-import { Edit, Trash2, Mail, Phone } from "lucide-react";
+import { Edit, Trash2, Mail, Phone, MoreHorizontal, ShieldOff } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { EmployeeEditDialog } from "./EmployeeEditDialog";
@@ -6,6 +6,12 @@ import { EmployeeWithDetails } from "@/hooks/useEmployees";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -21,9 +27,11 @@ import { label, EMPLOYEE_STATUS } from "@/constants/labels";
 
 interface Props {
   employee: EmployeeWithDetails;
+  /** Abre a confirmacao de exclusao dos dados pessoais (LGPD). */
+  onDeleteData?: () => void;
 }
 
-export const EmployeeHeader = ({ employee }: Props) => {
+export const EmployeeHeader = ({ employee, onDeleteData }: Props) => {
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const deleteEmployee = useDeleteEmployee();
