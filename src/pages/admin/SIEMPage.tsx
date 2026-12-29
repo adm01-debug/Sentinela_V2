@@ -157,11 +157,11 @@ export default function SIEMPage() {
         actions={
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => refetchAll()} disabled={isLoading}>
-              <RefreshCw className={isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"} />
+              <RefreshCw className={isLoading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
               Atualizar
             </Button>
             <Button onClick={handleOpenCreate}>
-              <Plus className="mr-2 h-4 w-4" />
+              <Plus className="h-4 w-4" />
               Novo conector
             </Button>
           </div>
@@ -682,7 +682,7 @@ export default function SIEMPage() {
               Cancelar
             </Button>
             <Button onClick={handleSubmit} disabled={isSaving}>
-              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               {editing ? "Salvar" : "Criar conector"}
             </Button>
           </DialogFooter>

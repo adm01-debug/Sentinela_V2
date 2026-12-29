@@ -145,7 +145,7 @@ export const NotificationSettings = React.memo(function NotificationSettings() {
               </div>
             ) : (
               <Button onClick={requestPermission} className="w-full" size="lg">
-                <BellRing className="h-4 w-4 mr-2" aria-hidden="true" />
+                <BellRing className="h-4 w-4" aria-hidden="true" />
                 Ativar Notificações Push
               </Button>
             )}

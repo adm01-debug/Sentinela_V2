@@ -278,19 +278,19 @@ export default function AdminTelemetriaPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" onClick={handleExportCSV}>
-            <Download className="mr-1.5 h-3.5 w-3.5" />
+            <Download className=".5 h-3.5 w-3.5" />
             CSV
           </Button>
           <Button variant="outline" size="sm" onClick={handleExportPDF}>
-            <FileText className="mr-1.5 h-3.5 w-3.5" />
+            <FileText className=".5 h-3.5 w-3.5" />
             PDF
           </Button>
           <Button variant="outline" size="sm" onClick={() => setConfirmarLimpeza(true)}>
-            <Trash2 className="mr-1.5 h-3.5 w-3.5" />
+            <Trash2 className=".5 h-3.5 w-3.5" />
             Limpar +7d
           </Button>
           <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
-            <RefreshCw className={`mr-1.5 h-3.5 w-3.5 ${isRefetching ? "animate-spin" : ""}`} />
+            <RefreshCw className={`.5 h-3.5 w-3.5 ${isRefetching ? "animate-spin" : ""}`} />
             Atualizar
           </Button>
         </div>
@@ -345,7 +345,7 @@ export default function AdminTelemetriaPage() {
                     !customDateFrom && "text-muted-foreground"
                   )}
                 >
-                  <CalendarIcon className="mr-2 h-3.5 w-3.5" />
+                  <CalendarIcon className="h-3.5 w-3.5" />
                   {customDateFrom ? format(customDateFrom, "dd/MM/yyyy") : "De"}
                 </Button>
               </PopoverTrigger>
@@ -371,7 +371,7 @@ export default function AdminTelemetriaPage() {
                     !customDateTo && "text-muted-foreground"
                   )}
                 >
-                  <CalendarIcon className="mr-2 h-3.5 w-3.5" />
+                  <CalendarIcon className="h-3.5 w-3.5" />
                   {customDateTo ? format(customDateTo, "dd/MM/yyyy") : "Até"}
                 </Button>
               </PopoverTrigger>

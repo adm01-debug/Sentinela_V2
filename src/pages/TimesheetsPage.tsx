@@ -184,13 +184,13 @@ function TimesheetsPage() {
             onClick={() => generateTimesheets.mutate("weekly")}
             disabled={generateTimesheets.isPending}
           >
-            <Calendar className="mr-2 h-4 w-4" /> Gerar Semanal
+            <Calendar className="h-4 w-4" /> Gerar Semanal
           </Button>
           <Button
             onClick={() => generateTimesheets.mutate("monthly")}
             disabled={generateTimesheets.isPending}
           >
-            <Calendar className="mr-2 h-4 w-4" /> Gerar Mensal
+            <Calendar className="h-4 w-4" /> Gerar Mensal
           </Button>
         </div>
       </div>

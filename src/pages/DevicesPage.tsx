@@ -166,7 +166,7 @@ export default function DevicesPage() {
         showBackButton={false}
         actions={
           <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing} className="h-9">
-            <RefreshCw className={`mr-2 h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
             Atualizar
           </Button>
         }
@@ -381,7 +381,7 @@ export default function DevicesPage() {
           </Select>
           <CollapsibleTrigger asChild>
             <Button variant="outline" className="h-9">
-              <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
+              <BarChart3 className="h-4 w-4" /> Gráficos
             </Button>
           </CollapsibleTrigger>
         </div>
@@ -463,11 +463,11 @@ export default function DevicesPage() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => handleViewDetails(device)}>
-                        <Eye className="mr-2 h-4 w-4" />
+                        <Eye className="h-4 w-4" />
                         Detalhes
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => navigate(`/agents/${device.id}/live`)}>
-                        <Radio className="mr-2 h-4 w-4" />
+                        <Radio className="h-4 w-4" />
                         Visualização remota
                       </DropdownMenuItem>
                       {device.is_active ? (
@@ -480,12 +480,12 @@ export default function DevicesPage() {
                             })
                           }
                         >
-                          <PowerOff className="mr-2 h-4 w-4" />
+                          <PowerOff className="h-4 w-4" />
                           Desativar
                         </DropdownMenuItem>
                       ) : (
                         <DropdownMenuItem onClick={() => handleReactivate(device.id)}>
-                          <Power className="mr-2 h-4 w-4" />
+                          <Power className="h-4 w-4" />
                           Reativar
                         </DropdownMenuItem>
                       )}
@@ -499,7 +499,7 @@ export default function DevicesPage() {
                           })
                         }
                       >
-                        <Trash2 className="mr-2 h-4 w-4" />
+                        <Trash2 className="h-4 w-4" />
                         Remover
                       </DropdownMenuItem>
                     </DropdownMenuContent>

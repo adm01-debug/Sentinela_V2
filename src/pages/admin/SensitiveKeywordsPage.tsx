@@ -78,7 +78,7 @@ export default function SensitiveKeywordsPage() {
         description="Termos que o monitoramento procura no texto capturado das telas. Uma detecção gera alerta de vazamento."
         actions={
           <Button onClick={handleOpenCreate}>
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="h-4 w-4" />
             Nova palavra
           </Button>
         }
@@ -255,7 +255,7 @@ export default function SensitiveKeywordsPage() {
               Cancelar
             </Button>
             <Button onClick={handleSubmit} disabled={isSaving}>
-              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               {editingKeyword ? "Salvar" : "Adicionar"}
             </Button>
           </DialogFooter>

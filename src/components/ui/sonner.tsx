@@ -1,5 +1,6 @@
-import { useTheme } from "@/providers/ThemeProvider";
 import { Toaster as Sonner, toast as sonnerToast } from "sonner";
+
+import { useTheme } from "@/providers/ThemeProvider";
 
 const announce = (message: unknown, priority: "polite" | "assertive") => {
   if (typeof document === "undefined" || typeof message !== "string") return;

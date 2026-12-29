@@ -213,7 +213,7 @@ function CustodiaTab() {
                 createExport.isPending || !form.title.trim() || !form.reason.trim() || !form.toSeq
               }
             >
-              <ShieldCheck className="mr-2 h-4 w-4" />
+              <ShieldCheck className="h-4 w-4" />
               {createExport.isPending ? "Selando…" : "Selar pacote"}
             </Button>
           </div>

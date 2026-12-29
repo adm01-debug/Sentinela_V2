@@ -72,7 +72,7 @@ export default function ViolationDetailPage() {
                   onClick={() => setAckOpen(true)}
                   disabled={acknowledging}
                 >
-                  {acknowledging ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  {acknowledging ? <Loader2 className=" h-4 w-4 animate-spin" /> : null}
                   Reconhecer
                 </Button>
               )}
@@ -84,7 +84,7 @@ export default function ViolationDetailPage() {
                   onClick={handleResolve}
                   disabled={resolving}
                 >
-                  {resolving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  {resolving ? <Loader2 className=" h-4 w-4 animate-spin" /> : null}
                   Resolver
                 </Button>
               )}
@@ -229,7 +229,7 @@ export default function ViolationDetailPage() {
                 {violation.resolved_at && (
                   <div className="border-success/30 bg-success/5 rounded-md border p-3">
                     <div className="text-success text-xs font-medium">
-                      <CheckCircle2 className="mr-1 inline h-3 w-3" />
+                      <CheckCircle2 className="inline h-3 w-3" />
                       Resolvida em{" "}
                       {format(new Date(violation.resolved_at), "dd/MM/yyyy 'às' HH:mm", {
                         locale: ptBR,

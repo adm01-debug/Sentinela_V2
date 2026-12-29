@@ -202,7 +202,7 @@ export default function MessageTemplatesPage() {
         description="Textos usados nos avisos automáticos por WhatsApp, e-mail, SMS e push. Variáveis entre chaves duplas são preenchidas no envio."
         actions={
           <Button onClick={openCreate}>
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="h-4 w-4" />
             Novo modelo
           </Button>
         }
@@ -477,7 +477,7 @@ export default function MessageTemplatesPage() {
               Cancelar
             </Button>
             <Button onClick={handleSubmit} disabled={!canSubmit || isSaving}>
-              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               {editing ? "Salvar" : "Criar"}
             </Button>
           </DialogFooter>

@@ -38,7 +38,7 @@ export function XlsxExportButton<T extends Record<string, unknown>>({
 
   return (
     <Button onClick={handleClick} disabled={disabled} variant={variant} size={size}>
-      <FileSpreadsheet className="h-4 w-4 mr-2" />
+      <FileSpreadsheet className="h-4 w-4" />
       {label}
     </Button>
   );

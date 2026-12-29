@@ -74,7 +74,7 @@ export const ActivitiesPage = () => {
         <div className="flex justify-end">
           <CollapsibleTrigger asChild>
             <Button variant="outline" size="sm" className="h-9">
-              <BarChart3 className="mr-2 h-4 w-4" /> Gráficos e anomalias
+              <BarChart3 className="h-4 w-4" /> Gráficos e anomalias
             </Button>
           </CollapsibleTrigger>
         </div>
