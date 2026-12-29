@@ -199,13 +199,8 @@ export default function EmployeeDetailPage() {
             </div>
           </div>
           {journeySummary && journeySummary.totalSeconds > 0 && (
-<<<<<<< HEAD
             <div className="grid gap-4 md:grid-cols-4">
               <div className="bg-card rounded-lg border p-4">
-=======
-            <div className="grid gap-3 md:grid-cols-4">
-              <div className="bg-card rounded-md border p-4">
->>>>>>> origin/main
                 <div className="text-muted-foreground text-xs">Pontuação de produtividade</div>
                 <div className="text-success text-2xl font-bold">
                   {journeySummary.productivityScore}%
