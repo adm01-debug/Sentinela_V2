@@ -15,7 +15,7 @@ import { ErrorEmptyState } from "@/components/EmptyStates";
 import { StatCard } from "@/components/StatCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -141,10 +141,6 @@ export default function ViolationRulesPage() {
       <Card>
         <CardHeader>
           <CardTitle>Regras cadastradas</CardTitle>
-          <CardDescription>
-            Cada regra e avaliada pelo motor de violações junto com os eventos coletados dos
-            aparelhos.
-          </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
@@ -230,7 +226,9 @@ export default function ViolationRulesPage() {
                   const meta = severityMeta[rule.severity];
                   return (
                     <TableRow key={rule.id}>
-                      <TableCell className="whitespace-nowrap">{typeLabel(rule.type)}</TableCell>
+                      <TableCell className="py-1 whitespace-nowrap">
+                        {typeLabel(rule.type)}
+                      </TableCell>
                       <TableCell>
                         <div className="max-w-[280px] truncate font-medium" title={rule.name}>
                           {rule.name}
@@ -244,13 +242,13 @@ export default function ViolationRulesPage() {
                           </div>
                         ) : null}
                       </TableCell>
-                      <TableCell className="whitespace-nowrap">
+                      <TableCell className="py-1 whitespace-nowrap">
                         <Badge variant={meta?.variant ?? "secondary"}>
                           {meta?.label ?? rule.severity}
                         </Badge>
                       </TableCell>
-                      <TableCell className="whitespace-nowrap">
-                        <div className="flex flex-wrap gap-1">
+                      <TableCell className="py-1 whitespace-nowrap">
+                        <div className="flex flex-nowrap gap-1">
                           {rule.notify_employee && <Badge variant="outline">Funcionário</Badge>}
                           {rule.notify_admin && <Badge variant="outline">Admin</Badge>}
                           {!rule.notify_employee && !rule.notify_admin && (
@@ -258,16 +256,17 @@ export default function ViolationRulesPage() {
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="whitespace-nowrap">
+                      <TableCell className="py-1 whitespace-nowrap">
                         <Badge variant={rule.is_active ? "default" : "outline"}>
                           {rule.is_active ? "Ativa" : "Inativa"}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="py-1 text-right">
                         <div className="flex justify-end gap-2">
                           <Button
                             variant="ghost"
                             size="sm"
+                            className="h-8"
                             onClick={() => handleOpenEdit(rule)}
                             aria-label={`Editar ${rule.name}`}
                             title={`Editar ${rule.name}`}
@@ -277,6 +276,7 @@ export default function ViolationRulesPage() {
                           <Button
                             variant="ghost"
                             size="sm"
+                            className="h-8"
                             onClick={() => handleToggle(rule)}
                             aria-label={`${rule.is_active ? "Desativar" : "Ativar"} ${rule.name}`}
                             title={`${rule.is_active ? "Desativar" : "Ativar"} ${rule.name}`}
@@ -290,6 +290,7 @@ export default function ViolationRulesPage() {
                           <Button
                             variant="ghost"
                             size="sm"
+                            className="h-8"
                             onClick={() => {
                               setDeletingRule(rule);
                               setIsDeleteDialogOpen(true);
