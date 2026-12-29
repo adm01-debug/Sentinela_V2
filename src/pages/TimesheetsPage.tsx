@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle, Search, Calendar, Loader2 } from "lucide-react";
+import { CheckCircle, Calendar, Loader2 } from "lucide-react";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, subWeeks } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
@@ -28,6 +28,7 @@ import { TableSkeleton } from "@/components/skeletons";
 import { useToast } from "@/hooks/use-toast";
 import { formatHours } from "@/lib/utils/number";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const statusConfig: Record<
   string,
   { label: string; variant: "default" | "secondary" | "outline" | "destructive" }
@@ -225,16 +226,7 @@ function TimesheetsPage() {
 
       {/* Filters */}
       <div className="flex gap-4">
-        <div className="relative max-w-md flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
-            placeholder="Buscar funcionário..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            inputSize="sm"
-            className="pl-9"
-          />
-        </div>
+        <SearchInput className="max-w-md flex-1" value={search} onChange={(v) => setSearch(v)} placeholder="Buscar funcionário..." />
         <Select value={periodFilter} onValueChange={setPeriodFilter}>
           <SelectTrigger className="h-9 w-40">
             <SelectValue />

@@ -1,17 +1,5 @@
 import { useMemo } from "react";
-import {
-  AlertTriangle,
-  BookOpen,
-  Crosshair,
-  Loader2,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Search,
-  ShieldCheck,
-  Target,
-  Trash2,
-} from "lucide-react";
+import { AlertTriangle, BookOpen, Crosshair, Loader2, Pencil, Plus, RefreshCw, ShieldCheck, Target, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -57,6 +45,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
 import { useMitreTechniques } from "@/hooks/useMitreTechniques";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   INCIDENT_TYPES,
   INCIDENT_TYPE_LABEL,
@@ -228,15 +217,7 @@ export default function MitreMappingPage() {
                   {page.visibleMappings.length} de {page.mappings.length} classificações
                 </CardDescription>
               </div>
-              <div className="relative">
-                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                <Input
-                  className="w-[280px] pl-9"
-                  placeholder="Buscar por incidente, técnica ou observação"
-                  value={page.term}
-                  onChange={(event) => page.setTerm(event.target.value)}
-                />
-              </div>
+              <SearchInput value={page.term} onChange={(v) => page.setTerm(v)} placeholder="Buscar por incidente, técnica ou observação" />
             </CardHeader>
             <CardContent className="p-0">
               {page.visibleMappings.length === 0 ? (
@@ -347,15 +328,7 @@ export default function MitreMappingPage() {
                 </CardDescription>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <div className="relative">
-                  <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                  <Input
-                    className="w-[220px] pl-9"
-                    placeholder="Buscar técnica ou tática"
-                    value={page.techniqueTerm}
-                    onChange={(event) => page.setTechniqueTerm(event.target.value)}
-                  />
-                </div>
+                <SearchInput value={page.techniqueTerm} onChange={(v) => page.setTechniqueTerm(v)} placeholder="Buscar técnica ou tática" />
                 <Select
                   value={page.tactic || "all"}
                   onValueChange={(value) => page.setTactic(value === "all" ? "" : value)}

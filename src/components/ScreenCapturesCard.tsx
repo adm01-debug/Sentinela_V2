@@ -1,18 +1,5 @@
 import { useState, memo, useEffect, useMemo, ReactNode } from "react";
-import {
-  Monitor,
-  Loader2,
-  Maximize2,
-  FileText,
-  Copy,
-  Check,
-  Search,
-  X,
-  Clock,
-  AlertTriangle,
-  EyeOff,
-  ShieldCheck,
-} from "lucide-react";
+import { Monitor, Loader2, Maximize2, FileText, Copy, Check, X, Clock, AlertTriangle, EyeOff, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +15,7 @@ import { resolveDisplayUrls } from "@/hooks/useScreenshots";
 import { useRateLimit } from "@/hooks/useRateLimit";
 import { severityLabel } from "@/lib/severity";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 interface ScreenCapture {
   id: string;
   employee_name: string;
@@ -345,13 +333,7 @@ function ScreenCapturesCardBase() {
               Capturas de Tela
             </CardTitle>
             <div className="relative max-w-xs flex-1">
-              <Search className="text-muted-foreground absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2" />
-              <Input
-                placeholder="Buscar por texto OCR..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-8 pr-8 pl-8 text-base md:text-sm"
-              />
+              <SearchInput value={searchQuery} onChange={(v) => setSearchQuery(v)} placeholder="Buscar por texto OCR..." />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
-import { Users, Plus, Search, UserMinus, Mail, Building2 } from "lucide-react";
+import { Users, Plus, UserMinus, Mail, Building2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageTransition } from "@/components/PageTransition";
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { NoDataEmptyState, NoResultsEmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   useTeam,
   useTeamMembers,
@@ -165,16 +166,7 @@ export default function TeamDetailPage() {
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between gap-4">
               <CardTitle className="text-base">Membros</CardTitle>
-              <div className="relative w-full max-w-xs">
-                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                <Input
-                  className="h-9 pl-9"
-                  placeholder="Buscar por nome, e-mail ou departamento"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  aria-label="Buscar membros"
-                />
-              </div>
+              <SearchInput className="w-full max-w-xs" value={search} onChange={(v) => setSearch(v)} aria-label="Buscar membros" placeholder="Buscar por nome, e-mail ou departamento" />
             </div>
           </CardHeader>
           <CardContent>
@@ -258,17 +250,7 @@ export default function TeamDetailPage() {
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-3">
-              <div className="relative">
-                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                <Input
-                  className="pl-9"
-                  placeholder="Buscar funcionário disponível"
-                  value={addSearch}
-                  onChange={(e) => setAddSearch(e.target.value)}
-                  autoFocus
-                  aria-label="Buscar funcionário disponível"
-                />
-              </div>
+              <SearchInput value={addSearch} onChange={(v) => setAddSearch(v)} aria-label="Buscar funcionário disponível" placeholder="Buscar funcionário disponível" autoFocus />
               <div className="max-h-72 overflow-y-auto rounded-md border">
                 {filteredAvailable.length === 0 ? (
                   <p className="text-muted-foreground p-6 text-center text-sm">

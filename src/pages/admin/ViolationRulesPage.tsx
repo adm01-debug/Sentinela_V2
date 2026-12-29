@@ -1,15 +1,4 @@
-import {
-  AlertTriangle,
-  Layers,
-  Loader2,
-  Pencil,
-  Plus,
-  Power,
-  PowerOff,
-  Search,
-  ShieldAlert,
-  Trash2,
-} from "lucide-react";
+import { AlertTriangle, Layers, Loader2, Pencil, Plus, Power, PowerOff, ShieldAlert, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { StatCard } from "@/components/StatCard";
@@ -46,6 +35,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useViolationRulesPage } from "@/hooks/useViolationRulesPage";
 import type { RuleFormData, RuleSeverity } from "@/hooks/useViolationRulesPage";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const SEVERITIES: Array<{
   value: RuleSeverity;
   label: string;
@@ -146,15 +136,7 @@ export default function ViolationRulesPage() {
             aparelhos.
           </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
-              <Input
-                placeholder="Buscar por valor ou descrição"
-                className="h-9 pl-8"
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-              />
-            </div>
+            <SearchInput className="flex-1" value={searchTerm} onChange={(v) => setSearchTerm(v)} placeholder="Buscar por valor ou descrição" />
             <Select value={typeFilter} onValueChange={setTypeFilter}>
               <SelectTrigger className="h-9 w-full sm:w-52" aria-label="Filtrar por tipo">
                 <SelectValue placeholder="Tipo" />

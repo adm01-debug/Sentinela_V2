@@ -44,6 +44,7 @@ import {
 import { formatDistanceToNow, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
+import { SearchInput } from "@/components/ui/SearchInput";
 function getStatusBadge(status: string) {
   switch (status) {
     case 'pending':
@@ -280,15 +281,7 @@ export function PasswordResetApprovalPanel() {
       <Card>
         <CardContent className="pt-4">
           <div className="mb-4">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Buscar por email ou nome..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-9"
-              />
-            </div>
+            <SearchInput value={searchTerm} onChange={(v) => setSearchTerm(v)} placeholder="Buscar por email ou nome..." />
           </div>
 
           <Tabs value={activeTab} onValueChange={setActiveTab}>

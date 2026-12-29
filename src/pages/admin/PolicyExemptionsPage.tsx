@@ -1,16 +1,4 @@
-import {
-  AlertCircle,
-  CalendarPlus,
-  CalendarX,
-  ListChecks,
-  Loader2,
-  Pencil,
-  Plus,
-  Search,
-  Timer,
-  Trash2,
-  UserCheck,
-} from "lucide-react";
+import { AlertCircle, CalendarPlus, CalendarX, ListChecks, Loader2, Pencil, Plus, Timer, Trash2, UserCheck } from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { StatCard } from "@/components/StatCard";
@@ -55,6 +43,7 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   EXEMPTION_STATE_LABEL,
   exemptionKeyFor,
@@ -140,16 +129,7 @@ export default function PolicyExemptionsPage() {
             confirmar as políticas todos os dias.
           </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-              <Input
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Buscar por funcionário ou motivo"
-                className="h-9 pl-9"
-                aria-label="Buscar isenções"
-              />
-            </div>
+            <SearchInput className="flex-1" value={searchTerm} onChange={(v) => setSearchTerm(v)} aria-label="Buscar isenções" placeholder="Buscar por funcionário ou motivo" />
             <Select
               value={stateFilter}
               onValueChange={(value) => setStateFilter(value as typeof stateFilter)}

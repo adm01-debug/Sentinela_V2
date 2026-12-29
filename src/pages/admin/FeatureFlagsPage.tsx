@@ -1,14 +1,4 @@
-import {
-  AlertTriangle,
-  Flag,
-  Info,
-  Loader2,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Search,
-  Trash2,
-} from "lucide-react";
+import { AlertTriangle, Flag, Info, Loader2, Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
@@ -46,6 +36,7 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   DESCRIPTION_MAX_LENGTH,
   NAME_PATTERN,
@@ -131,15 +122,7 @@ export default function FeatureFlagsPage() {
       ) : (
         <>
           <div className="flex items-center gap-4">
-            <div className="relative flex-1 sm:max-w-[320px]">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-              <Input
-                className="pl-9"
-                placeholder="Buscar por nome ou descrição"
-                value={page.term}
-                onChange={(event) => page.setTerm(event.target.value)}
-              />
-            </div>
+            <SearchInput className="flex-1 sm:max-w-[320px]" value={page.term} onChange={(v) => page.setTerm(v)} placeholder="Buscar por nome ou descrição" />
             <span className="text-muted-foreground text-sm whitespace-nowrap">
               {page.visibleFlags.length} de {page.flags.length} flags
             </span>

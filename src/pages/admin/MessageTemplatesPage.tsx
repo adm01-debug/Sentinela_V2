@@ -1,14 +1,5 @@
 import { useMemo, useState } from "react";
-import {
-  AlertCircle,
-  Copy,
-  Loader2,
-  MessageSquare,
-  Pencil,
-  Plus,
-  Search,
-  Trash2,
-} from "lucide-react";
+import { AlertCircle, Copy, Loader2, MessageSquare, Pencil, Plus, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import {
   AlertDialog,
@@ -51,6 +42,7 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   MessageTemplate,
   useCreateMessageTemplate,
@@ -218,15 +210,7 @@ export default function MessageTemplatesPage() {
             Desativar um modelo o remove da seleção do envio sem apagar o texto.
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
-            <div className="relative flex-1">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-              <Input
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Buscar por nome, descrição ou texto"
-                className="pl-9"
-              />
-            </div>
+            <SearchInput className="flex-1" value={search} onChange={(v) => setSearch(v)} placeholder="Buscar por nome, descrição ou texto" />
             <Select value={channelFilter} onValueChange={setChannelFilter}>
               <SelectTrigger className="sm:w-52">
                 <SelectValue placeholder="Canal" />

@@ -3,16 +3,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Link } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  Search,
-  ShieldAlert,
-  AlertTriangle,
-  CheckCircle,
-  Clock,
-  Eye,
-  Loader2,
-  XCircle,
-} from "lucide-react";
+import { ShieldAlert, AlertTriangle, CheckCircle, Clock, Eye, Loader2, XCircle } from "lucide-react";
 import { BarChart3, FileDown, RefreshCw, Users } from "lucide-react";
 import {
   BarChart,
@@ -76,6 +67,7 @@ import { useChartColors } from "@/hooks/useChartColors";
 import { SEVERITY_CLASS, severityClass, severityLabel } from "@/lib/severity";
 import { violationStatusLabel, violationTypeLabel } from "@/lib/violation-labels";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const severityColors: Record<string, string> = SEVERITY_CLASS;
 const statusIcons: Record<string, React.ReactNode> = {
   open: <AlertTriangle className="text-destructive h-4 w-4" />,
@@ -527,15 +519,7 @@ export default function ViolationsPage() {
 
         {/* Filters */}
         <div className="flex flex-wrap gap-4">
-          <div className="relative min-w-[200px] flex-1">
-            <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-            <Input
-              placeholder="Buscar por funcionário ou descrição..."
-              className="pl-9"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
+          <SearchInput className="min-w-[200px] flex-1" value={searchTerm} onChange={(v) => setSearchTerm(v)} placeholder="Buscar por funcionário ou descrição..." />
           <Select value={severityFilter} onValueChange={setSeverityFilter}>
             <SelectTrigger className="w-[150px]" aria-label="Filtrar por severidade">
               <SelectValue placeholder="Severidade" />

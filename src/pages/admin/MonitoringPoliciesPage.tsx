@@ -1,14 +1,4 @@
-import {
-  Camera,
-  Loader2,
-  MapPin,
-  Pencil,
-  Plus,
-  PowerOff,
-  Search,
-  ShieldCheck,
-  Sliders,
-} from "lucide-react";
+import { Camera, Loader2, MapPin, Pencil, Plus, PowerOff, ShieldCheck, Sliders } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { StatCard } from "@/components/StatCard";
@@ -44,6 +34,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useMonitoringPoliciesPage } from "@/hooks/useMonitoringPoliciesPage";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const appliesToLabel: Record<string, string> = {
   all: "Todos",
   teams: "Equipes",
@@ -106,16 +97,7 @@ export default function MonitoringPoliciesPage() {
           <CardDescription>
             Cada política e uma entrada de configuração lida pelo agente instalado no aparelho.
           </CardDescription>
-          <div className="relative max-w-sm">
-            <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
-            <Input
-              placeholder="Buscar por nome"
-              aria-label="Buscar por nome"
-              className="h-9 pl-8"
-              value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
-            />
-          </div>
+          <SearchInput className="max-w-sm" value={searchTerm} onChange={(v) => setSearchTerm(v)} aria-label="Buscar por nome" placeholder="Buscar por nome" />
         </CardHeader>
         <CardContent>
           {isLoading ? (

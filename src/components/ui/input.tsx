@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Eye, EyeOff, X, Search, AlertCircle, CheckCircle } from "lucide-react";
+import { Eye, EyeOff, X, AlertCircle, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
@@ -187,19 +187,4 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 );
 Input.displayName = "Input";
 
-// Search Input variant
-const SearchInput = React.forwardRef<HTMLInputElement, Omit<InputProps, "leftIcon">>(
-  ({ className, ...props }, ref) => (
-    <Input
-      ref={ref}
-      leftIcon={<Search className="h-4 w-4" />}
-      clearable
-      placeholder="Buscar..."
-      className={className}
-      {...props}
-    />
-  )
-);
-SearchInput.displayName = "SearchInput";
-
-export { Input, SearchInput, inputVariants };
+export { Input, inputVariants };

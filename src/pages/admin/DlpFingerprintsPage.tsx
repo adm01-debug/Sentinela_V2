@@ -1,16 +1,4 @@
-import {
-  AlertTriangle,
-  FileKey,
-  Loader2,
-  Lock,
-  Plus,
-  RefreshCw,
-  Search,
-  SlidersHorizontal,
-  Trash2,
-  Upload,
-  Power,
-} from "lucide-react";
+import { AlertTriangle, FileKey, Loader2, Lock, Plus, RefreshCw, SlidersHorizontal, Trash2, Upload, Power } from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -56,6 +44,7 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   ACTIONS,
   ACTION_LABEL,
@@ -176,15 +165,7 @@ export default function DlpFingerprintsPage() {
                 {page.visibleDocuments.length} de {page.documents.length} documentos
               </CardDescription>
             </div>
-            <div className="relative">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-              <Input
-                className="w-[260px] pl-9"
-                placeholder="Buscar por nome, tipo ou ação"
-                value={page.term}
-                onChange={(event) => page.setTerm(event.target.value)}
-              />
-            </div>
+            <SearchInput value={page.term} onChange={(v) => page.setTerm(v)} placeholder="Buscar por nome, tipo ou ação" />
           </CardHeader>
           <CardContent className="p-0">
             {page.visibleDocuments.length === 0 ? (

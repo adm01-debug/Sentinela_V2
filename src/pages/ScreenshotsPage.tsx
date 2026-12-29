@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { format } from "date-fns";
-import { AlertTriangle, Grid, List, Search } from "lucide-react";
+import { AlertTriangle, Grid, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -19,6 +19,7 @@ import { useEmployees } from "@/hooks/useEmployees";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { getErrorMessage } from "@/utils/error";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 interface EmployeeItem {
   id: string;
   name: string;
@@ -87,15 +88,7 @@ export default function ScreenshotsPage() {
         }
       />
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-[180px] flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
-            placeholder="Buscar por aplicação..."
-            className="h-9 pl-9"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
+        <SearchInput className="min-w-[180px] flex-1" value={search} onChange={(v) => setSearch(v)} placeholder="Buscar por aplicação..." />
         <Select
           value={employeeId || TODOS}
           onValueChange={(v) => setEmployeeId(v === TODOS ? "" : v)}

@@ -1,16 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  Plus,
-  Clock,
-  ListTodo,
-  Search,
-  CheckCircle2,
-  Circle,
-  Timer,
-  Pencil,
-  Trash2,
-} from "lucide-react";
+import { Plus, Clock, ListTodo, CheckCircle2, Circle, Timer, Pencil, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { ErrorEmptyState } from "@/components/EmptyStates";
@@ -47,6 +37,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ListSkeleton } from "@/components/skeletons";
 import { label, PROJECT_STATUS, TASK_PRIORITY } from "@/constants/labels";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const statusColors: Record<string, string> = {
   active: "bg-success/10 text-success",
   completed: "bg-info/10 text-info",
@@ -365,15 +356,7 @@ function ProjectsPage() {
           </Dialog>
         </div>
 
-        <div className="relative max-w-md">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
-            placeholder="Buscar projeto..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
-          />
-        </div>
+        <SearchInput className="max-w-md" value={search} onChange={(v) => setSearch(v)} placeholder="Buscar projeto..." />
 
         <div className="grid gap-4 lg:grid-cols-3">
           {/* Projects list */}

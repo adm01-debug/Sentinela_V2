@@ -9,11 +9,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Ban, Plus, Unlock, Trash2, Clock, Shield, RefreshCw, Search } from "lucide-react";
+import { Ban, Plus, Unlock, Trash2, Clock, Shield, RefreshCw } from "lucide-react";
 import { useBlockedIPs, BlockIPInput } from "@/hooks/useBlockedIPs";
 import { format, addHours, addDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 // IPv4 (com opção de CIDR /0-32) e IPv6 (simplificado, aceita formas comuns e CIDR /0-128)
 const IPV4_REGEX = /^(25[0-5]|2[0-4]\d|[01]?\d\d?)(\.(25[0-5]|2[0-4]\d|[01]?\d\d?)){3}(\/([0-9]|[12]\d|3[0-2]))?$/;
 const IPV6_REGEX = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|::([0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{0,4}|([0-9a-fA-F]{1,4}:){1,6}(:[0-9a-fA-F]{1,4}){1,1}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5})(\/(1[01][0-9]|12[0-8]|[0-9]{1,2}))?$/;
@@ -257,17 +258,7 @@ export const BlockedIPsPanel = memo(() => {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-              <Input
-                type="search"
-                placeholder="Buscar IP, motivo ou endpoint..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="pl-8 md:w-64"
-                aria-label="Buscar IPs bloqueados"
-              />
-            </div>
+            <SearchInput value={search} onChange={(v) => setSearch(v)} aria-label="Buscar IPs bloqueados" placeholder="Buscar IP, motivo ou endpoint..." />
             <Button onClick={() => setDialogOpen(true)}>
               <Plus className="h-4 w-4 mr-2" aria-hidden="true" />
               Bloquear IP

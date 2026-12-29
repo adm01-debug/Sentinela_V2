@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Plus, Search, MoreVertical, Mail, Shield, Trash2, Download } from "lucide-react";
+import { Plus, MoreVertical, Mail, Shield, Trash2, Download } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -30,6 +30,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ROUTES, generateRoute } from "@/constants/routes";
 import { label, ROLE } from "@/constants/labels";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const roleNameOf = (user: { role?: unknown }) => {
   const papel = user.role;
   if (papel && typeof papel === "object") {
@@ -114,15 +115,7 @@ export default function UsersPage() {
         }
       />
 
-      <div className="relative max-w-md">
-        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-        <Input
-          placeholder="Buscar usuários..."
-          className="pl-9"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
+      <SearchInput className="max-w-md" value={search} onChange={(v) => setSearch(v)} placeholder="Buscar usuários..." />
 
       <Card>
         <CardContent className="divide-y p-0">
