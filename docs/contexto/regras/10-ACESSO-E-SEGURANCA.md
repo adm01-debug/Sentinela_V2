@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54e627b851` · branch `main` · 2026-12-30 00:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ff89a0d3d` · branch `main` · 2026-12-30 01:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -115,6 +115,7 @@
 | `geofence_violations` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: company_id IS NULL OR COALESCE(public.has_role(auth.uid(), 'admin'), false) OR COALESCE(public.user_in_company(auth.uid(), co | public: has_role(auth.uid(), 'admin'::app_role) | — | — |
 | `geofences` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>authenticated: company_id IS NULL OR company_id = public.get_user_company_id(auth.uid()) OR public.has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `incident_mitre_mapping` | enabled | public: has_role(auth.uid(), 'admin')<br>public: company_id IS NULL OR user_in_company(auth.uid(), company_id) | public: has_role(auth.uid(), 'admin') | public: has_role(auth.uid(), 'admin') | public: has_role(auth.uid(), 'admin') |
+| `indicadores_360_chaves` | enabled | — | — | — | — |
 | `internet_access_rules` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `internet_access_settings` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
 | `keystroke_details` | enabled | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | — | — |
@@ -474,6 +475,7 @@
 - `handle_new_user`
 - `has_permission`
 - `has_role`
+- `indicadores_360_sentinela`
 - `ip_bypasses_rate_limit`
 - `is_company_admin`
 - `is_country_blocked`
@@ -543,7 +545,7 @@ Middleware matcher (Next.js): nenhum
 | Ação | Para/De | Privilégios | Objetos |
 |---|---|---|---|
 | grant | anon | insert | `password_reset_requests`, `policy_acknowledgments` |
-| grant | anon, authenticated | execute | `resolve_sso_provider` |
+| grant | anon, authenticated | execute | `resolve_sso_provider`, `indicadores_360_sentinela` |
 | grant | authenticated | execute | `log_activity`, `has_role`, `has_permission`, `user_in_company`, `get_user_company_id`, `get_user_permissions`, `get_geo_blocking_info`, `get_ip_whitelist_info`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_blocked`, `ip_bypasses_rate_limit`, `has_permission`, `get_user_permissions`, `get_geo_blocking_info` … +29 |
 | grant | authenticated | select | `recent_activities`, `default_filters`, `latest_versions`, `slack_webhook_mttr`, `slack_delivery_events`, `latest_versions`, `latest_versions`, `geofence_events`, `geofence_states`, `departments`, `dlp_redaction_log`, `scim_tokens`, `sso_provider_domains`, `data_regions`, `company_region_history` … +15 |
 | grant | authenticated | select, insert | `activity_logs`, `entity_versions`, `report_signatures`, `live_view_audit`, `entity_versions`, `entity_versions`, `backup_probes`, `product_feedback` |
@@ -560,7 +562,7 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role | execute | `exec_sql`, `cleanup_expired_webauthn_challenges`, `cleanup_rate_limit_logs`, `create_monthly_partition`, `check_rate_limit`, `cleanup_expired_webauthn_challenges`, `cleanup_rate_limit_logs`, `create_monthly_partition`, `check_rate_limit`, `is_ip_blocked`, `is_ip_whitelisted`, `ip_bypasses_rate_limit`, `get_ip_whitelist_info`, `is_country_blocked`, `get_geo_blocking_info` … +8 |
 | grant | service_role | select | `slack_webhook_mttr`, `cron_secrets`, `rate_limit_buckets` |
 | grant | service_role, postgres | execute | `cleanup_slack_dlq_old_items` |
-| revoke | PUBLIC | all | `redact_audit_log_pii`, `verify_audit_chain`, `verify_audit_chain`, `audit_chain_status`, `resolve_sso_provider`, `assert_company_access` |
+| revoke | PUBLIC | all | `redact_audit_log_pii`, `verify_audit_chain`, `verify_audit_chain`, `audit_chain_status`, `resolve_sso_provider`, `assert_company_access`, `indicadores_360_sentinela` |
 | revoke | PUBLIC | execute | `is_company_admin` |
 | revoke | PUBLIC, anon | all | `create_scim_token`, `revoke_scim_token`, `resolve_storage_region`, `get_company_finops`, `snapshot_company_finops`, `edr_violacoes_correlacionaveis`, `edr_resumo` |
 | revoke | PUBLIC, anon | execute | `has_role`, `has_permission`, `user_in_company`, `get_user_company_id`, `get_user_permissions`, `get_geo_blocking_info`, `get_ip_whitelist_info`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_blocked`, `ip_bypasses_rate_limit`, `has_permission`, `get_user_permissions`, `preenche_company_id_do_chamador` |
@@ -570,7 +572,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | execute | `exec_sql`, `get_user_company_id`, `user_in_company`, `has_role`, `log_activity`, `record_violation_action`, `is_company_admin` |
 | revoke | anon | select | `session_recordings` |
 | revoke | anon, PUBLIC | execute | `get_geo_blocking_info`, `is_country_blocked` |
-| revoke | anon, authenticated | all | `entity_versions`, `cron_secrets`, `redact_audit_log_pii`, `collaboration_connectors`, `collaboration_events`, `collaboration_settings`, `collaboration_purge`, `coaching_nudges` |
+| revoke | anon, authenticated | all | `entity_versions`, `cron_secrets`, `redact_audit_log_pii`, `collaboration_connectors`, `collaboration_events`, `collaboration_settings`, `collaboration_purge`, `coaching_nudges`, `indicadores_360_chaves` |
 | revoke | anon, authenticated, PUBLIC | execute | `auto_log_activity`, `enqueue_siem_event`, `cleanup_old_activity_logs`, `create_entity_version`, `ensure_single_default_filter`, `handle_new_user`, `set_sensitive_keywords_updated_at`, `update_roles_updated_at`, `update_saved_filters_updated_at`, `update_violation_comment_updated_at` |
 | revoke | authenticated | execute | `exec_sql` |
 | revoke | authenticated | insert, update, delete | `sso_provider_domains` |
@@ -631,6 +633,7 @@ Middleware matcher (Next.js): nenhum
 | `colaboradores_espelho` | `ativo` |
 | `produtos_espelho` | `ativo` |
 | `edr_consoles` | `ativo` |
+| `indicadores_360_chaves` | `ativo` |
 | `achievements` | `is_active` |
 | `geo_blocks` | `is_active` |
 
@@ -775,6 +778,7 @@ Middleware matcher (Next.js): nenhum
 | `coaching_nudges` | `created_at`, `updated_at` |
 | `threat_intel_settings` | `atualizado_em` |
 | `edr_consoles` | `atualizado_em`, `criado_em`, `criado_por` |
+| `indicadores_360_chaves` | `criado_em` |
 | `_arquivo_gamification_leaderboard` | `updated_at` |
 | `_arquivo_productivity_metrics` | `created_at` |
 | `achievements` | `created_at` |

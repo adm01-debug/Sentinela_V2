@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "54e627b85146d0d96e0923532512dd5b6be823e2",
+  "sha": "3ff89a0d3dd834d64fa33f20df427aeaa834c13c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-30 00:58 UTC",
-  "files_total": 2507,
-  "code_files": 1851,
-  "code_lines": 281968
+  "generated_at": "2026-12-30 01:25 UTC",
+  "files_total": 2509,
+  "code_files": 1853,
+  "code_lines": 282357
  },
  "version": "1.3.2",
- "facts_hash": "ac587acbd09d422b",
+ "facts_hash": "db6bb45632519f1b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -271,7 +271,7 @@
   "languages": {
    ".ts": 798,
    ".tsx": 510,
-   ".sql": 486,
+   ".sql": 488,
    ".mjs": 43,
    ".py": 6,
    ".js": 5,
@@ -13848,6 +13848,63 @@
     "constraints": [],
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
     "comment": "",
+    "origin": "migration"
+   },
+   "indicadores_360_chaves": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+     },
+     {
+      "name": "nome",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+     },
+     {
+      "name": "empresa_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+     },
+     {
+      "name": "chave_hash",
+      "type": "text NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+     },
+     {
+      "name": "expira_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
+    "comment": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256.",
     "origin": "migration"
    },
    "_arquivo_gamification_leaderboard": {
@@ -27459,6 +27516,31 @@
      "edr_deteccoes"
     ]
    },
+   "indicadores_360_sentinela": {
+    "args": "p_chave text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_estreia constant date := DATE '2027-01-05'; c_agente_parado constant interval := interval '24 hours'; v_empresa text; v_nome text; v_itens jsonb := '[]'::jsonb; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_inicio_mes date := date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo'))::date; v_fim_mes date := (date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo')) + interval '1 month - 1 day')::date; v_n int; v_resp int; v_valor numeric; v_total int; v_rec record; v_recorte jsonb; BEGIN SELECT c.nome, c.empresa_id INTO v_nome, v_empresa FROM public.indicadores_360_chaves c WHERE c.chave_hash = encode(extensions.digest(p_chave, 'sha256'), 'hex') AND c.ati …",
+    "raises": [
+     "chave invalida para indicadores-360"
+    ],
+    "tables": [
+     "LATERAL",
+     "devices",
+     "dsar_requests",
+     "file_transfers",
+     "indicadores_360_chaves",
+     "security_violations",
+     "v_n",
+     "v_nome",
+     "v_resp",
+     "violation_actions",
+     "violation_disputes"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -30198,6 +30280,8 @@
    "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
    "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+   "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
+   "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -30381,7 +30465,8 @@
    "threat_intel_settings": "enabled",
    "edr_consoles": "enabled",
    "edr_deteccoes": "enabled",
-   "edr_acoes": "enabled"
+   "edr_acoes": "enabled",
+   "indicadores_360_chaves": "enabled"
   },
   "grants": [
    {
@@ -33423,6 +33508,30 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_chaves",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_sentinela",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_sentinela",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
    }
   ],
   "raises": [
@@ -33560,6 +33669,11 @@
     "function": "edr_expurgar_antigas",
     "msg": "janela_minima_30_dias",
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "function": "indicadores_360_sentinela",
+    "msg": "chave invalida para indicadores-360",
+    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
    }
   ],
   "seed": [],
@@ -33619,7 +33733,8 @@
    "table:forensic_case_events": "Evento vinculado a um caso forense. `source_id` e texto porque as fontes tem chaves de tipos diferentes.",
    "table:forensic_case_activity": "Trilha append-only do caso forense: quem abriu, atribuiu, mudou prazo, fechou.",
    "column:collaboration_connectors.secret_ref": "Nome do secret (Vault/edge env). O token em si nunca e gravado nesta tabela.",
-   "table:threat_intel_settings": "Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin."
+   "table:threat_intel_settings": "Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin.",
+   "table:indicadores_360_chaves": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -41329,8 +41444,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 199,
-   "lines": 18300,
+   "files": 200,
+   "lines": 18647,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41417,6 +41532,19 @@
     "supabase/migrations/20260715184443_aa4cd186-6f8a-45ce-ada4-7707b878b413.sql",
     "supabase/migrations/20260715185405_3c71c03b-8f5d-4fec-83ca-014b21f7a645.sql",
     "supabase/migrations/20260715190144_598eeb93-7d39-4b75-b12c-07d8e886c801.sql"
+   ]
+  },
+  {
+   "module": "supabase/rollbacks",
+   "files": 1,
+   "lines": 42,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql"
    ]
   }
  ],
@@ -45687,6 +45815,7 @@
    "dr_objectives",
    "employee_locations",
    "evidence_export_items",
+   "indicadores_360_chaves",
    "keystroke_logs_partitioned",
    "keystroke_logs_partitioned_2025_12",
    "keystroke_logs_partitioned_2026_01",
@@ -59265,6 +59394,31 @@
     "rule": "default now()"
    },
    {
+    "table": "indicadores_360_chaves",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "nome",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "chave_hash",
+    "rule": "obrigatório; único"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
     "table": "achievements",
     "column": "id",
     "rule": "obrigatório"
@@ -70163,6 +70317,10 @@
    {
     "file": "supabase/migrations/20261202080000_dsar_requests.sql",
     "line": "due_at timestamptz NOT NULL DEFAULT (now() + interval '15 days'),"
+   },
+   {
+    "file": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
+    "line": "c_agente_parado constant interval := interval '24 hours';"
    }
   ],
   "percents": [
@@ -88549,6 +88707,31 @@
      "edr_deteccoes"
     ]
    },
+   "indicadores_360_sentinela": {
+    "args": "p_chave text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_estreia constant date := DATE '2027-01-05'; c_agente_parado constant interval := interval '24 hours'; v_empresa text; v_nome text; v_itens jsonb := '[]'::jsonb; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_inicio_mes date := date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo'))::date; v_fim_mes date := (date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo')) + interval '1 month - 1 day')::date; v_n int; v_resp int; v_valor numeric; v_total int; v_rec record; v_recorte jsonb; BEGIN SELECT c.nome, c.empresa_id INTO v_nome, v_empresa FROM public.indicadores_360_chaves c WHERE c.chave_hash = encode(extensions.digest(p_chave, 'sha256'), 'hex') AND c.ati …",
+    "raises": [
+     "chave invalida para indicadores-360"
+    ],
+    "tables": [
+     "LATERAL",
+     "devices",
+     "dsar_requests",
+     "file_transfers",
+     "indicadores_360_chaves",
+     "security_violations",
+     "v_n",
+     "v_nome",
+     "v_resp",
+     "violation_actions",
+     "violation_disputes"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -88783,6 +88966,11 @@
     "function": "edr_expurgar_antigas",
     "msg": "janela_minima_30_dias",
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "function": "indicadores_360_sentinela",
+    "msg": "chave invalida para indicadores-360",
+    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
    }
   ],
   "db_generated": [],
@@ -92159,6 +92347,13 @@
      "public: has_role(auth.uid(), 'admin')"
     ]
    },
+   "indicadores_360_chaves": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "internet_access_rules": {
     "rls": "enabled",
     "SELECT": [
@@ -94131,6 +94326,7 @@
    "handle_new_user",
    "has_permission",
    "has_role",
+   "indicadores_360_sentinela",
    "ip_bypasses_rate_limit",
    "is_company_admin",
    "is_country_blocked",
@@ -97225,6 +97421,30 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_chaves",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_sentinela",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_sentinela",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
    }
   ],
   "guards": [
@@ -97459,6 +97679,10 @@
    ],
    [
     "edr_consoles",
+    "ativo"
+   ],
+   [
+    "indicadores_360_chaves",
     "ativo"
    ],
    [
@@ -97998,6 +98222,9 @@
    ],
    "edr_deteccoes": [],
    "edr_acoes": [],
+   "indicadores_360_chaves": [
+    "criado_em"
+   ],
    "_arquivo_gamification_leaderboard": [
     "updated_at"
    ],
@@ -99342,7 +99569,7 @@
    "`colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`forensic_cases.status` tem valores ['closed', 'investigating', 'open', 'pending_action'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`edr_acoes.status` tem valores ['enviada', 'falhou', 'pendente', 'recusada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "220/247 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
+   "220/248 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -141277,13 +141504,34 @@
   "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql": {
    "path": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "lines": 30
+  },
+  "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql": {
+   "path": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
+   "lines": 347,
+   "temporal": [
+    "c_agente_parado constant interval := interval '24 hours';"
+   ]
+  },
+  "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql": {
+   "path": "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
+   "lines": 42
   }
  },
  "git": {
-  "sha": "54e627b85146d0d96e0923532512dd5b6be823e2",
+  "sha": "3ff89a0d3dd834d64fa33f20df427aeaa834c13c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "3ff89a0d3",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(indicadores): porta indicadores-360 do Sentinela (E318) (#1038)",
+    "files": [
+     "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
+     "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql"
+    ]
+   },
    {
     "sha": "54e627b85",
     "date": "2026-12-29",
@@ -142201,59 +142449,11 @@
      "src/pages/admin/FeatureFlagsPage.tsx",
      "src/pages/admin/MessageTemplatesPage.tsx"
     ]
-   },
-   {
-    "sha": "1434d4f07",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ui): E066 resto das cores soltas passa a vir do tema (#1017)",
-    "files": [
-     "src/components/AlertSettingsPanel.tsx",
-     "src/components/EmployeeViolationsRanking.tsx",
-     "src/components/KeystrokeActivityCard.tsx",
-     "src/components/ProductivityCard.tsx",
-     "src/components/ViolationsByEmployeeChart.tsx",
-     "src/components/geofence/GeofencePositionCheck.tsx",
-     "src/components/map/OsmMap.tsx",
-     "src/components/security/IPWhitelistManager.tsx",
-     "src/components/security/SecurityPostureCard.tsx",
-     "src/components/ui/RichTextEditor.tsx",
-     "src/components/ui/TrendIndicators.tsx",
-     "src/hooks/useCollaborationSentiment.ts",
-     "src/hooks/useGamification.ts",
-     "src/lib/uebaLevels.ts",
-     "src/pages/AIAnalysisPage.tsx",
-     "src/pages/ApiDocsPage.tsx",
-     "src/pages/DepartmentDetailPage.tsx",
-     "src/pages/EmployeeDetailPage.tsx",
-     "src/pages/FontesSincronizacaoPage.tsx",
-     "src/pages/GamificationPage.tsx",
-     "src/pages/HoursTrackingPage.tsx",
-     "src/pages/InternetAccessPage.tsx",
-     "src/pages/TrendForecastPage.tsx",
-     "src/pages/WorkSchedulesPage.tsx",
-     "src/pages/admin/ComplianceFrameworksPage.tsx",
-     "src/pages/admin/DisasterRecoveryPage.tsx",
-     "src/pages/admin/EdgeFunctionDashboard.tsx",
-     "src/pages/admin/ProcessMiningPage.tsx",
-     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
-     "src/pages/admin/SentimentPage.tsx",
-     "src/pages/admin/SsoSettingsPage.tsx",
-     "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/components/security/IPWhitelistManager.tsx",
-    8
-   ],
-   [
     "src/pages/UsersPage.tsx",
-    8
-   ],
-   [
-    "src/pages/WorkSchedulesPage.tsx",
     8
    ],
    [
@@ -142262,6 +142462,10 @@
    ],
    [
     "src/components/auth/PasswordResetApprovalPanel.tsx",
+    7
+   ],
+   [
+    "src/components/security/IPWhitelistManager.tsx",
     7
    ],
    [
@@ -142278,6 +142482,10 @@
    ],
    [
     "src/pages/TeamsPage.tsx",
+    7
+   ],
+   [
+    "src/pages/WorkSchedulesPage.tsx",
     7
    ],
    [
