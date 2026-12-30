@@ -204,3 +204,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261223193000 | [edr_xdr_console_de_endpoint](migrations/20261223193000_edr_xdr_console_de_endpoint.sql) | 35 |
 | 20261226210000 | [pausa_rotinas_de_expurgo](migrations/20261226210000_pausa_rotinas_de_expurgo.sql) | 1 |
 | 20261230010000 | [porta_indicadores_360_sentinela](migrations/20261230010000_porta_indicadores_360_sentinela.sql) | 7 |
+| 20261230100000 | [porta_indicadores_360_chave_do_promo_360](migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql) | 1 |
