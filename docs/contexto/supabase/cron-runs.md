@@ -57,9 +57,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-30 14:42:00 | succeeded | 0.02 | 1 row |
+| 2026-12-30 14:37:00 | succeeded | 0.03 | 1 row |
 | 2026-12-30 14:32:00 | succeeded | 0.04 | 1 row |
-| 2026-12-30 14:27:00 | succeeded | 0.03 | 1 row |
-| 2026-12-30 14:22:00 | succeeded | 0.04 | 1 row |
 
 
 ## 43 · sync-singu-every-6h
