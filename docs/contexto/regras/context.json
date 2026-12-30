@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d13258fa12ea8bc21e3f8787fd63f9a2ec971c6b",
+  "sha": "32013ffbee139c8f2b1810c769e1577e345b2a77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-30 14:21 UTC",
+  "generated_at": "2026-12-30 14:38 UTC",
   "files_total": 2503,
   "code_files": 1847,
   "code_lines": 280921
@@ -141499,10 +141499,21 @@
   }
  },
  "git": {
-  "sha": "d13258fa12ea8bc21e3f8787fd63f9a2ec971c6b",
+  "sha": "32013ffbee139c8f2b1810c769e1577e345b2a77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "32013ffbe",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(estilo): tira o ultimo codigo morto da E150 e baixa o baseline de formatacao (#1046)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/prettier-baseline.json",
+     "src/index.css"
+    ]
+   },
    {
     "sha": "d13258fa1",
     "date": "2026-12-30",
@@ -142210,193 +142221,19 @@
      "src/pages/dev/LiveViewSimulatorPage.tsx",
      "src/test/chart-tooltip.test.tsx"
     ]
-   },
-   {
-    "sha": "b5756ec18",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(ui): E062 icone e texto do botao ficam a 8px (#1014)",
-    "files": [
-     "src/components/AIInsightsPanel.tsx",
-     "src/components/AnomalyDetectionPanel.tsx",
-     "src/components/BehaviorPatternsPanel.tsx",
-     "src/components/BlockedIPsPanel.tsx",
-     "src/components/DateRangePicker.tsx",
-     "src/components/EmployeeHeader.tsx",
-     "src/components/EmptyStates.tsx",
-     "src/components/LiveViewCard.tsx",
-     "src/components/MFAEnroll.tsx",
-     "src/components/MFASettings.tsx",
-     "src/components/MFAVerify.tsx",
-     "src/components/PWAInstallPrompt.tsx",
-     "src/components/SavedFiltersBar.tsx",
-     "src/components/ScreenCapturesCard.tsx",
-     "src/components/ViolationActionsTimeline.tsx",
-     "src/components/ViolationCommentsPanel.tsx",
-     "src/components/admin/ForensicCasesTab.tsx",
-     "src/components/admin/SlackDlqCard.tsx",
-     "src/components/admin/SlackIntegrationsCard.tsx",
-     "src/components/admin/SlackWebhookMttrCard.tsx",
-     "src/components/auth/PasswordResetApprovalPanel.tsx",
-     "src/components/auth/PasswordResetRequestForm.tsx",
-     "src/components/auth/SsoLoginButton.tsx",
-     "src/components/compliance/DeleteSubjectDataDialog.tsx",
-     "src/components/compliance/MyDsarRequestsCard.tsx",
-     "src/components/dashboard/NotificationsWidget.tsx",
-     "src/components/employees/DeviceAssignDialog.tsx",
-     "src/components/employees/EmployeeFormDialog.tsx",
-     "src/components/employees/ForensicTimelineTab.tsx",
-     "src/components/exports/XlsxExportButton.tsx",
-     "src/components/geofence/GeofencePositionCheck.tsx",
-     "src/components/onboarding/OnboardingChecklist.tsx",
-     "src/components/security/ChangePasswordForm.tsx",
-     "src/components/security/GeoBlockingManager.tsx",
-     "src/components/security/IPWhitelistManager.tsx",
-     "src/components/security/KnownDevicesPanel.tsx",
-     "src/components/security/MFAPhoneEnroll.tsx",
-     "src/components/security/MFAStatusTab.tsx",
-     "src/components/security/ReauthDialog.tsx",
-     "src/components/security/SecurityScoreCard.tsx",
-     "src/components/security/SessionDevicesPanel.tsx",
-     "src/components/security/UnifiedMFAPanel.tsx",
-     "src/components/security/WebAuthnSettings.tsx",
-     "src/components/settings/BrowserPushCard.tsx",
-     "src/components/ui/DatePicker.tsx",
-     "src/components/ui/ErrorFallback.tsx",
-     "src/components/ui/Feedback.tsx",
-     "src/components/ui/button.tsx",
-     "src/components/versions/EntityVersionsPanel.tsx",
-     "src/components/violations/ViolationAcknowledgeDialog.tsx",
-     "src/pages/AIAnalysisPage.tsx",
-     "src/pages/ActivityDetailPage.tsx",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/AgentOnboardingPage.tsx",
-     "src/pages/AnalyticsProductivityPage.tsx",
-     "src/pages/ApiDocsPage.tsx",
-     "src/pages/Auth.tsx",
-     "src/pages/BillingSettingsPage.tsx",
-     "src/pages/CompliancePage.tsx",
-     "src/pages/CustomMetricsPage.tsx",
-     "src/pages/CustomReportsPage.tsx",
-     "src/pages/DashboardPage.tsx",
-     "src/pages/DataExportPage.tsx",
-     "src/pages/DepartmentsPage.tsx",
-     "src/pages/DevicesPage.tsx",
-     "src/pages/EmployeeDetailPage.tsx",
-     "src/pages/GeofencingPage.tsx",
-     "src/pages/LiveViewPage.tsx",
-     "src/pages/MonitoringPoliciesPage.tsx",
-     "src/pages/NotificationSettingsPage.tsx",
-     "src/pages/ProfileSettingsPage.tsx",
-     "src/pages/ProjectsPage.tsx",
-     "src/pages/ResetPasswordPage.tsx",
-     "src/pages/RolesPage.tsx",
-     "src/pages/ScreenshotDetailPage.tsx",
-     "src/pages/SmartRecommendationsPage.tsx",
-     "src/pages/TeamDetailPage.tsx",
-     "src/pages/TeamsPage.tsx",
-     "src/pages/TimeClockPage.tsx",
-     "src/pages/TimesheetsPage.tsx",
-     "src/pages/TrendForecastPage.tsx",
-     "src/pages/UsersPage.tsx",
-     "src/pages/VerifyReportPage.tsx",
-     "src/pages/ViolationDetailPage.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/WorkSchedulesPage.tsx",
-     "src/pages/admin/AppConfigPage.tsx",
-     "src/pages/admin/CoachingNudgesPage.tsx",
-     "src/pages/admin/ComplianceFrameworksPage.tsx",
-     "src/pages/admin/DLPPoliciesPage.tsx",
-     "src/pages/admin/DLPRedactionLogPage.tsx",
-     "src/pages/admin/DisputeEscalationAuditPage.tsx",
-     "src/pages/admin/DisputeMetricsPage.tsx",
-     "src/pages/admin/DlpFingerprintsPage.tsx",
-     "src/pages/admin/DsarRequestsPage.tsx",
-     "src/pages/admin/EdrConsolesPage.tsx",
-     "src/pages/admin/FeatureFlagsPage.tsx",
-     "src/pages/admin/FileTransfersPage.tsx",
-     "src/pages/admin/ForensicsPage.tsx",
-     "src/pages/admin/IceDiagnosticsPage.tsx",
-     "src/pages/admin/KeystrokeDetailsPage.tsx",
-     "src/pages/admin/LiveViewReportPage.tsx",
-     "src/pages/admin/MessageTemplatesPage.tsx",
-     "src/pages/admin/MitreMappingPage.tsx",
-     "src/pages/admin/MobileMonitoringPage.tsx",
-     "src/pages/admin/MonitoringPoliciesPage.tsx",
-     "src/pages/admin/PlanRequestsPage.tsx",
-     "src/pages/admin/PolicyExemptionsPage.tsx",
-     "src/pages/admin/RateLimitDashboardPage.tsx",
-     "src/pages/admin/RetentionPoliciesPage.tsx",
-     "src/pages/admin/SIEMPage.tsx",
-     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
-     "src/pages/admin/SensitiveKeywordsPage.tsx",
-     "src/pages/admin/SessionRecordingsPage.tsx",
-     "src/pages/admin/SsoSettingsPage.tsx",
-     "src/pages/admin/ThreatIntelPage.tsx",
-     "src/pages/admin/ViolationRulesPage.tsx",
-     "src/pages/dev/VerifyReportSimulatorPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/admin/DLPPoliciesPage.tsx",
-    6
+    5
    ],
    [
     "src/pages/UsersPage.tsx",
-    6
+    5
    ],
    [
     "src/pages/admin/DlpFingerprintsPage.tsx",
-    6
-   ],
-   [
-    "src/pages/TimesheetsPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/ForensicsPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/ThreatIntelPage.tsx",
-    5
-   ],
-   [
-    "src/components/auth/PasswordResetApprovalPanel.tsx",
-    5
-   ],
-   [
-    "src/components/security/IPWhitelistManager.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/KeystrokeDetailsPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/MitreMappingPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/MonitoringPoliciesPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/PolicyExemptionsPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/SIEMPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/SensitiveKeywordsPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/ViolationRulesPage.tsx",
     5
    ],
    [
@@ -142408,16 +142245,64 @@
     4
    ],
    [
+    "src/pages/TimesheetsPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/ForensicsPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/ThreatIntelPage.tsx",
+    4
+   ],
+   [
+    "src/components/auth/PasswordResetApprovalPanel.tsx",
+    4
+   ],
+   [
+    "src/components/security/IPWhitelistManager.tsx",
+    4
+   ],
+   [
+    "src/pages/ApiKeysPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/KeystrokeDetailsPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/MitreMappingPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/MonitoringPoliciesPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/PolicyExemptionsPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/SIEMPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/SensitiveKeywordsPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/ViolationRulesPage.tsx",
+    4
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    3
+   ],
+   [
     "src/pages/admin/EdrConsolesPage.tsx",
-    4
-   ],
-   [
-    "src/pages/AdminTelemetriaPage.tsx",
-    4
-   ],
-   [
-    "src/pages/ViolationsPage.tsx",
-    4
+    3
    ]
   ]
  }
