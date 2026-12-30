@@ -136,10 +136,11 @@ export default function ThreatIntelPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <PageHeader
         title="Inteligência de Ameaças (STIX/TAXII)"
         description="As violações de compliance viram indicadores no formato que SIEM, MISP e EDR já leem. O nome do colaborador nunca sai: só o ativo observado (IP ou máquina)."
+        showBackButton={false}
       />
 
       <Tabs defaultValue="painel">

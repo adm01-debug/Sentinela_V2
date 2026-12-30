@@ -2,7 +2,6 @@ import { memo, useEffect, useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Bell,
-  Search,
   Menu,
   Sun,
   Moon,
@@ -186,16 +185,15 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
       {/* Search */}
       <div className="max-w-sm flex-1">
         <div className="relative">
-          <Search className="text-muted-foreground absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2" />
           <Input
             type="search"
             placeholder={t("header.searchPlaceholder")}
-            className="bg-muted/40 hover:border-border focus:border-primary h-8 w-full cursor-pointer border-transparent pl-7 text-base transition-colors md:text-sm"
+            className="bg-muted/40 hover:border-border focus:border-primary h-8 w-full cursor-pointer border-transparent pr-12 pl-2.5 text-base transition-colors md:text-sm"
             aria-label={t("header.searchLabel")}
             readOnly
             onClick={handleSearchFocus}
           />
-          <kbd className="bg-muted text-muted-foreground absolute top-1/2 right-2 hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded-sm border px-1.5 text-xs font-medium sm:inline-flex">
+          <kbd className="bg-muted text-muted-foreground pointer-events-none absolute top-1/2 right-2 hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded-sm border px-1.5 text-xs font-medium sm:inline-flex">
             ⌘K
           </kbd>
         </div>
