@@ -15,7 +15,9 @@ const API = "https://your-project.supabase.co";
 const CHAVE_SESSAO = "sb-your-project-auth-token";
 const ID_USUARIO = "00000000-0000-4000-8000-000000000001";
 // `type` e o nome exibido; o auth-js so separa totp/phone em `factor_type`.
-const FATOR_VERIFICADO = [{ id: "f1", factor_type: "totp", type: "totp", status: "verified", friendly_name: null }];
+const FATOR_VERIFICADO = [
+  { id: "f1", factor_type: "totp", type: "totp", status: "verified", friendly_name: null },
+];
 
 type Papel = "admin" | "comum";
 
@@ -68,13 +70,13 @@ async function entrarComo(page: Page, conta: ReturnType<typeof usuario>, papel: 
           expires_in: 3600,
           expires_at: Math.floor(Date.now() / 1000) + 3600,
           user: u,
-        }),
+        })
       );
     },
-    [CHAVE_SESSAO, tokenDeTeste(), conta] as const,
+    [CHAVE_SESSAO, tokenDeTeste(), conta] as const
   );
   await page.route(`${API}/auth/v1/user`, (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(conta) }),
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(conta) })
   );
   // O papel que vale e o de user_roles (o metadata e editavel pelo usuario).
   await page.route(`${API}/rest/v1/user_roles*`, (route) =>
@@ -82,12 +84,12 @@ async function entrarComo(page: Page, conta: ReturnType<typeof usuario>, papel: 
       status: 200,
       contentType: "application/json",
       body: JSON.stringify(papel === "admin" ? [{ role: "admin" }] : []),
-    }),
+    })
   );
   // Fora do Supabase nao ha `feature_flags`; sem isso o gate de features
   // segura a tela e o teste mediria a espera, nao o guard.
   await page.route(`${API}/rest/v1/feature_flags*`, (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
+    route.fulfill({ status: 200, contentType: "application/json", body: "[]" })
   );
 }
 
@@ -106,7 +108,7 @@ async function comSegundoFator(page: Page) {
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({ all: FATOR_VERIFICADO, totp: FATOR_VERIFICADO, phone: [] }),
-    }),
+    })
   );
 }
 
@@ -144,7 +146,9 @@ test.describe("telas de admin", () => {
     await page.goto("/admin/roles");
     // /admin/roles fica atras do PermissionGuard (matriz de role_permissions).
     await expect(page).toHaveURL(/\/dashboard/, { timeout: 25_000 });
-    await expect(page.getByText(/tem acesso a esta tela/i).first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/tem acesso a esta tela/i).first()).toBeVisible({
+      timeout: 20_000,
+    });
   });
 
   test("admin nao e barrado da tela de admin", async ({ page }) => {
