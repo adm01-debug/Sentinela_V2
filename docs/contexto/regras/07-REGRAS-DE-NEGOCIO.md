@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f73916eb7b` · branch `main` · 2026-12-30 12:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e58f05cf3c` · branch `main` · 2026-12-30 12:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2282,6 +2282,10 @@ _nenhum item encontrado_
   ```
   return new Date(agoraMs + duracaoEmMinutos(minutos) * 60_000).toISOString();
   ```
+- **desdeValido(desde: string | null)** — `supabase/functions/indicadores-360/index.ts`
+  ```
+  if (desde === null || desde === "") return true; return !Number.isNaN(Date.parse(desde));
+  ```
 - **validarEvento(payload: unknown, proibidos: string[])** — `supabase/functions/ingest-collaboration-event/collaborationEventRules.ts`
   ```
   const alvo = new Set(proibidos.map((c) => c.toLowerCase())); const pilha: { valor: unknown; caminho: string }[] = [{ valor: payload, caminho: "" }]; const vistos = new Set<unknown>(); while (pilha.length > 0) { const { valor, caminho } = pilha.pop()!; if (valor === null || typeof valor !== "object") continue; if (vistos.has(valor)) continue; vistos.add(valor); for (const [chave, filho] of Object.entries(valor as Record<string, unknown>)) { const aqui = caminho ? `${caminho}.${chave}` : chave; if …
@@ -2674,6 +2678,7 @@ _nenhum item encontrado_
 | `PRODUTIVIDADE_MINIMA` | `60` | `supabase/functions/generate-insights/insightRules.ts` |
 | `HORA` | `60` | `supabase/functions/generate-insights/insightRules_test.ts` |
 | `LATENCIA_LENTA_MS` | `2000` | `supabase/functions/health-check/healthRules.ts` |
+| `CABECALHO_DA_CHAVE` | `"x-indicadores-chave"` | `supabase/functions/indicadores-360/index.ts` |
 | `MAX_SESSOES_POR_ADMIN` | `3` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `MAX_SESSOES_POR_AGENTE` | `1` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `JANELA_ONLINE_MS` | `60` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
@@ -2741,8 +2746,7 @@ _nenhum item encontrado_
 | `MEDIA_TAXII` | `"application/stix+json;version=2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
 | `TAXII_VERSAO` | `"2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
 | `EMPRESA` | `"aaaaaaaa-0000-0000-0000-000000000001"` | `supabase/functions/stix-taxii/taxiiRules_test.ts` |
-| `PAGINA_FONTE` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
-| … +12 linhas — lista completa em `context.json` | | |
+| … +13 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3321,7 +3325,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2740 testes em 239 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2747 testes em 240 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3441,6 +3445,7 @@ _nenhum item encontrado_
 | `src/test/ha-failover-wiring.test.ts` | 7 | alta disponibilidade e failover · migration cria as tabelas e o cálculo que o front usa · RPCs do banco são as mesmas que o hook chama · as metas da migration batem com as prometidas no runbook … |
 | `src/test/multiregion-finops-wiring.test.ts` | 7 | residência de dados e FinOps · migration cria as tabelas que o front consulta · RPCs do banco são as mesmas que o hook chama · RLS exige admin da empresa nas tabelas de custo e região … |
 | `src/test/threat-intel-wiring.test.ts` | 7 | threat intel — fiacao · a tela existe, tem rota, guarda de admin e item de menu · a collection da tela e identica a collection servida pela edge · a leitura no banco nao devolve nome de pessoa em nenhum ponto … |
+| `supabase/functions/indicadores-360/index.test.ts` | 7 | sem o cabecalho da chave responde 401 e nao chama a funcao · chave recusada pela funcao (42501) vira 401, nao 500 · chave valida devolve o corpo do contrato e nao guarda em cache · falha inesperada do banco vira 503, nao 200 vazio … |
 | `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |
 | `desktop-agent/src/services/recordingConsent.test.ts` | 6 | consentimento da gravacao de tela · aceita quando o nome foi informado e a caixa marcada · nao grava aceite sem caixa marcada · nao grava aceite sem nome utilizavel … |
 | `src/components/ui/__tests__/button-loading.test.tsx` | 6 | ButtonLoading · mostra o texto de processamento junto com o spinner · usa  · paginas sem spinner montado a mao no botao … |
@@ -4036,4 +4041,4 @@ _nenhum item encontrado_
 | inicio do dia em UTC no limite superior, entao o dia final ficava de fora | `supabase/functions/generate-report/reportRules.ts` |
 | Devolve `null` quando nao ha calculo para o valor -- o chamador deve recusar | `supabase/functions/generate-report/reportRules.ts` |
 | `attendance_records`, e comparar com ISO completo empurra o limite superior | `supabase/functions/generate-report/reportRules.ts` |
-| … +146 linhas — lista completa em `context.json` | |
+| … +148 linhas — lista completa em `context.json` | |
