@@ -37,7 +37,7 @@ export function BrandedSplash() {
         <div className="absolute inset-0 rounded-lg bg-primary/25 blur-2xl animate-pulse scale-150" />
         <div className="absolute inset-0 rounded-lg bg-accent/20 blur-xl animate-pulse delay-700" />
         
-        <div className="relative flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-accent shadow-2xl border border-white/10 overflow-hidden group">
+        <div className="relative flex items-center justify-center w-20 h-20 rounded-lg bg-gradient-to-br from-primary to-accent shadow-2xl border border-white/10 overflow-hidden group">
           <Shield className="h-10 w-10 text-white animate-in zoom-in-50 duration-200" />
           <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
         </div>

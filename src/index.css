@@ -89,9 +89,6 @@ html {
   --shadow-glow-lg: 0 0 60px hsl(var(--primary) / 0.2);
   --shadow-focus: var(--shadow-focus);
 
-  --shadow-elevation-3: var(--elevation-3);
-  --shadow-elevation-4: var(--elevation-4);
-
   /* Motion tokens do Design System */
   --duration-fast: 150ms;
   --duration-base: 250ms;
@@ -392,11 +389,8 @@ html {
   --sidebar-group-label: 220 15% 55%;
 
   /* Elevation System */
-  --elevation-1: 0 1px 2px hsl(220 30% 10% / 0.04), 0 1px 3px hsl(220 30% 10% / 0.03);
   --elevation-2: 0 2px 4px hsl(220 30% 10% / 0.04), 0 4px 8px hsl(220 30% 10% / 0.04);
   --elevation-3: 0 4px 8px hsl(220 30% 10% / 0.06), 0 8px 16px hsl(220 30% 10% / 0.04);
-  --elevation-4: 0 8px 16px hsl(220 30% 10% / 0.08), 0 16px 32px hsl(220 30% 10% / 0.06);
-  --elevation-5: 0 16px 32px hsl(220 30% 10% / 0.12), 0 24px 48px hsl(220 30% 10% / 0.08);
 
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, hsl(243 75% 59%) 0%, hsl(262 83% 58%) 100%);
@@ -528,11 +522,8 @@ html {
   --sidebar-muted: 220 12% 55%;
   --sidebar-group-label: 220 12% 55%;
 
-  --elevation-1: 0 1px 2px hsl(0 0% 0% / 0.15), 0 1px 3px hsl(0 0% 0% / 0.1);
   --elevation-2: 0 2px 4px hsl(0 0% 0% / 0.15), 0 4px 8px hsl(0 0% 0% / 0.1);
   --elevation-3: 0 4px 8px hsl(0 0% 0% / 0.2), 0 8px 16px hsl(0 0% 0% / 0.12);
-  --elevation-4: 0 8px 16px hsl(0 0% 0% / 0.25), 0 16px 32px hsl(0 0% 0% / 0.15);
-  --elevation-5: 0 16px 32px hsl(0 0% 0% / 0.3), 0 24px 48px hsl(0 0% 0% / 0.2);
 
   --gradient-primary: linear-gradient(135deg, hsl(243 75% 68%) 0%, hsl(262 83% 68%) 100%);
   --gradient-card: linear-gradient(180deg, hsl(222 20% 13%) 0%, hsl(222 20% 11%) 100%);
@@ -579,14 +570,6 @@ html {
 /* Focus visible ring for accessibility */
 
 /* Smooth page transitions */
-
-/* Gradient text utility (non-layer winning version) */
-@utility text-gradient {
-  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
 
 /* Striped progress bar fill (LinearProgress striped variant) */
 

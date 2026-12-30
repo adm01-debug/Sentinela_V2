@@ -5,6 +5,7 @@ import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, subWeeks } fr
 import { ptBR } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -172,13 +173,11 @@ function TimesheetsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Folhas de Ponto</h1>
-          <p className="text-muted-foreground">
-            Timesheets gerados automaticamente dos registros de ponto
-          </p>
-        </div>
+      <PageHeader
+        title="Folhas de Ponto"
+        description="Timesheets gerados automaticamente dos registros de ponto"
+        showBackButton={false}
+      >
         <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
@@ -194,7 +193,7 @@ function TimesheetsPage() {
             <Calendar className="mr-2 h-4 w-4" /> Gerar Mensal
           </Button>
         </div>
-      </div>
+      </PageHeader>
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
