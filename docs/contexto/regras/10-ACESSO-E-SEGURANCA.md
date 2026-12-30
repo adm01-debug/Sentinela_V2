@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ff89a0d3d` · branch `main` · 2026-12-30 02:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f73916eb7b` · branch `main` · 2026-12-30 03:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`Admin`, `Analyst`, `Manager`, `User`, `admin`, `default`, `denied`, `granted`, `inactive`, `manager`, `media`, `object`, `owner`, `p`, `papel`, `permission`, `super_admin`, `supervisor`, `user`, `viewer`
+`Admin`, `Analyst`, `Manager`, `User`, `admin`, `default`, `denied`, `granted`, `inactive`, `manager`, `media`, `owner`, `p`, `papel`, `permission`, `super_admin`, `supervisor`, `user`, `viewer`
 
 - Tabelas de perfil/permissão: `permissions`, `user_roles`, `team_members`, `role_permissions`, `roles`, `sso_group_role_mappings`
 - Colunas de perfil: `user_roles.role` (TEXT NOT NULL DEFAULT 'user'), `team_members.role` (TEXT DEFAULT 'member'), `user_companies.role` (TEXT DEFAULT 'member'), `contatos_empresa_espelho.papel` (TEXT)

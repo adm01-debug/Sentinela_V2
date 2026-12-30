@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3ff89a0d3dd834d64fa33f20df427aeaa834c13c",
+  "sha": "f73916eb7b682b21f1d9504eaeee757bd976e2e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-30 02:50 UTC",
-  "files_total": 2509,
-  "code_files": 1853,
-  "code_lines": 282357
+  "generated_at": "2026-12-30 03:14 UTC",
+  "files_total": 2501,
+  "code_files": 1845,
+  "code_lines": 280699
  },
  "version": "1.3.2",
- "facts_hash": "db6bb45632519f1b",
+ "facts_hash": "c593a4f4f00540fd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 798,
-   ".tsx": 510,
+   ".ts": 793,
+   ".tsx": 507,
    ".sql": 488,
    ".mjs": 43,
    ".py": 6,
@@ -33776,7 +33776,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 25
    },
    {
     "path": "",
@@ -33990,7 +33990,6 @@
     "file": "src/pages/UsersPage.tsx",
     "component": "UsersPage",
     "tables_transitive": [
-     "feature_flags",
      "profiles",
      "user_companies",
      "user_roles"
@@ -34000,7 +33999,7 @@
      "admin-remove-user"
     ],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 31
    },
    {
     "path": "*",
@@ -34072,7 +34071,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 29
    },
    {
     "path": "/calendar",
@@ -34134,15 +34133,6 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 14
-   },
-   {
-    "path": "/export",
-    "file": "src/pages/DataExportPage.tsx",
-    "component": "DataExportPage",
-    "tables_transitive": [],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 23
    },
    {
     "path": "/gamification",
@@ -34340,14 +34330,13 @@
     "tables_transitive": [
      "employees",
      "profiles",
-     "report_signatures",
      "screen_captures",
      "security_violations",
      "violation_actions"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 53
+    "deps_count": 48
    },
    {
     "path": "/violations/:id",
@@ -34404,7 +34393,7 @@
      "summarize-activity"
     ],
     "rpc_transitive": [],
-    "deps_count": 99
+    "deps_count": 95
    },
    {
     "path": "ROUTES.ADMIN_DEPARTMENTS",
@@ -34463,7 +34452,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 45
+    "deps_count": 43
    },
    {
     "path": "ROUTES.ANALYTICS_APPLICATIONS",
@@ -34544,7 +34533,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 64
+    "deps_count": 62
    },
    {
     "path": "ROUTES.EMPLOYEE_CREATE",
@@ -34616,7 +34605,7 @@
      "generate-report"
     ],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 35
    },
    {
     "path": "ROUTES.RESET_PASSWORD",
@@ -35227,7 +35216,8 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
-     "cron_secrets"
+     "cron_secrets",
+     "dsar_requests"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -37082,13 +37072,6 @@
     "file": "src/routes/AppRoutes.tsx"
    },
    {
-    "path": "/export",
-    "component": "DataExportPage",
-    "guard": "",
-    "roles": [],
-    "file": "src/routes/AppRoutes.tsx"
-   },
-   {
     "path": "/falso",
     "component": "A",
     "guard": "",
@@ -37707,7 +37690,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 261,
+  "components_count": 259,
   "hooks": [
    {
     "name": "useContacts",
@@ -39772,8 +39755,8 @@
   },
   {
    "module": "src/components",
-   "files": 261,
-   "lines": 37726,
+   "files": 259,
+   "lines": 37640,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -39982,7 +39965,7 @@
   {
    "module": "src/constants",
    "files": 5,
-   "lines": 710,
+   "lines": 709,
    "tables": [],
    "exports": [
     "index.ts: APP_NAME, APP_VERSION, PAGINATION, DATE_FORMATS, STATUS_COLORS, SEVERITY_COLORS",
@@ -40418,8 +40401,8 @@
   },
   {
    "module": "src/lib",
-   "files": 50,
-   "lines": 4899,
+   "files": 49,
+   "lines": 4847,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -40446,7 +40429,6 @@
     "webVitals.ts: initWebVitals, getNavigationTiming",
     "boundary.tsx: ErrorBoundary",
     "handler.ts: AppError, handleError, isNetworkError, isAuthError, createError",
-    "xlsx.ts: XlsxSheet, exportToXlsx, exportSimpleXlsx",
     "index.ts: FeatureFlagName, normalizeFlagName, initFeatureFlags, isFeatureEnabled, getFeatureFlags, setFeatureFlag",
     "provider.tsx: FeatureFlagsProvider, useFeatureFlags, useFeature",
     "tileProvider.ts: TileSource, TileSourceOptions, resolveTileSource",
@@ -40480,7 +40462,6 @@
     "sonner",
     "tailwind-merge",
     "vitest",
-    "xlsx",
     "zod"
    ],
    "imports_modules": [
@@ -40518,7 +40499,6 @@
     "src/lib/error-handling/boundary.tsx",
     "src/lib/error-handling/handler.ts",
     "src/lib/error-handling/index.ts",
-    "src/lib/exporters/xlsx.ts",
     "src/lib/feature-flags/exports.ts",
     "src/lib/feature-flags/index.ts",
     "src/lib/feature-flags/provider.tsx",
@@ -40541,8 +40521,8 @@
   },
   {
    "module": "src/pages",
-   "files": 145,
-   "lines": 43727,
+   "files": 144,
+   "lines": 43184,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40597,7 +40577,6 @@
     "CustomMetricsPage.tsx: CustomMetricsPage",
     "CustomReportsPage.tsx: CustomReportsPage",
     "DashboardPage.tsx: DashboardPage",
-    "DataExportPage.tsx: DataExportPage",
     "DepartmentDetailPage.tsx: DepartmentDetailPage",
     "DepartmentsPage.tsx: DepartmentsPage",
     "DevicesPage.tsx: DevicesPage",
@@ -40612,7 +40591,8 @@
     "HelpPage.tsx: HelpPage",
     "HoursTrackingPage.tsx: HoursTrackingPage",
     "IntegrationSettingsPage.tsx: IntegrationSettingsPage",
-    "IntegrationsPage.tsx: IntegrationsPage"
+    "IntegrationsPage.tsx: IntegrationsPage",
+    "InternetAccessPage.tsx: InternetAccessPage"
    ],
    "docs": [
     "AdminSecurityPage.tsx: ============================================================ ADMIN SECURITY PAGE - Painel unificado de seguranca ============================================================ As queries do painel (monitoring_settings, security_violations, rate_limit_*, blocked_ips, whitelisted_ips, geo_*) exigem role …",
@@ -40677,7 +40657,6 @@
     "src/pages/CustomMetricsPage.tsx",
     "src/pages/CustomReportsPage.tsx",
     "src/pages/DashboardPage.tsx",
-    "src/pages/DataExportPage.tsx",
     "src/pages/DepartmentDetailPage.tsx",
     "src/pages/DepartmentsPage.tsx",
     "src/pages/DevicesPage.tsx",
@@ -40732,7 +40711,8 @@
     "src/pages/__tests__/AuditLog.test.tsx",
     "src/pages/__tests__/Auth.test.tsx",
     "src/pages/__tests__/Dashboard.test.tsx",
-    "src/pages/__tests__/Devices.test.tsx"
+    "src/pages/__tests__/Devices.test.tsx",
+    "src/pages/__tests__/Employees.test.tsx"
    ]
   },
   {
@@ -40780,7 +40760,7 @@
   {
    "module": "src/routes",
    "files": 1,
-   "lines": 821,
+   "lines": 819,
    "tables": [],
    "exports": [
     "AppRoutes.tsx: AppRoutes"
@@ -40870,7 +40850,7 @@
   {
    "module": "src/test",
    "files": 156,
-   "lines": 25346,
+   "lines": 25362,
    "tables": [
     "application_rules",
     "badges",
@@ -41134,14 +41114,10 @@
   },
   {
    "module": "src/utils",
-   "files": 16,
-   "lines": 2386,
-   "tables": [
-    "report_signatures",
-    "screen_captures"
-   ],
+   "files": 12,
+   "lines": 1107,
+   "tables": [],
    "exports": [
-    "acknowledgmentReportPdf.ts: exportAcknowledgmentCsv, exportAcknowledgmentPdf",
     "agenteAoVivo.ts: AGENTE_ONLINE_MS, agenteOnline, caminhoAoVivo, motivoIndisponivel",
     "analysisReportPdf.ts: AnalysisReportPdfData, analysisReportPdf, exportAnalysisReportPdf",
     "analyticsPdf.ts: AnalyticsPdfPayload, generateAnalyticsPdf",
@@ -41150,39 +41126,31 @@
     "cn.ts: cn",
     "disputeMetricsPdf.ts: exportDisputeMetricsPdf",
     "error.ts: AppError, isAppError, getErrorMessage, handleError",
-    "escalationAuditPdf.ts: EscalationAuditReport, exportEscalationAuditPdf",
     "geofenceReport.ts: generateGeofencePDFReport",
     "journeyPdf.ts: generateJourneyPdf",
-    "liveViewReportPdf.ts: exportLiveViewCsv, exportLiveViewPdf",
     "logger.ts: logger",
-    "violationsPdf.ts: ViolationsPdfPayload, generateViolationsPdf",
     "pdfHelpers.ts: RGB, colors, chartColors, drawRoundedRect, drawMetricCard, drawHorizontalBarChart"
    ],
    "docs": [
-    "acknowledgmentReportPdf.ts: Exportadores (CSV + PDF) do Relatório de Ciência (LGPD) por funcionário.",
     "analyticsPdf.ts: PDF export for the Analytics → Productivity page.",
     "disputeMetricsPdf.ts: Exportador PDF do Dashboard de Métricas de Contestação (LGPD/SLA 72h).",
-    "escalationAuditPdf.ts: Exportador PDF da Auditoria de Escalações de SLA. Snapshot executivo: saúde do cron, performance e erros recentes.",
     "journeyPdf.ts: PDF export for the \"Daily Journey\" tab of an employee. Uses jsPDF + autoTable, matching the SecureWatch report visual language.",
-    "liveViewReportPdf.ts: Exportadores (CSV + PDF) do relatório de Live View."
+    "pdfHelpers.ts: PDF drawing helpers built on top of jsPDF. Types are explicit — no @ts-nocheck."
    ],
    "deps": [
     "clsx",
     "date-fns",
     "jspdf",
     "jspdf-autotable",
-    "qrcode",
     "sonner",
     "tailwind-merge"
    ],
    "imports_modules": [
     "src/components",
     "src/hooks",
-    "src/integrations",
     "src/lib"
    ],
    "file_list": [
-    "src/utils/acknowledgmentReportPdf.ts",
     "src/utils/agenteAoVivo.ts",
     "src/utils/analysisReportPdf.ts",
     "src/utils/analyticsPdf.ts",
@@ -41191,12 +41159,9 @@
     "src/utils/cn.ts",
     "src/utils/disputeMetricsPdf.ts",
     "src/utils/error.ts",
-    "src/utils/escalationAuditPdf.ts",
     "src/utils/geofenceReport.ts",
     "src/utils/journeyPdf.ts",
-    "src/utils/liveViewReportPdf.ts",
     "src/utils/logger.ts",
-    "src/utils/violationsPdf.ts",
     "src/utils/pdf/pdfHelpers.ts"
    ]
   },
@@ -41222,7 +41187,7 @@
   {
    "module": "supabase/functions",
    "files": 331,
-   "lines": 50800,
+   "lines": 51089,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41244,6 +41209,7 @@
     "dlp_incidents",
     "dlp_policies",
     "dlp_redaction_log",
+    "dsar_requests",
     "edge_function_logs",
     "edr_acoes",
     "edr_consoles",
@@ -42022,7 +41988,8 @@
    "dsar_requests": {
     "select": [
      "src/hooks/useComplianceFrameworks.ts",
-     "src/hooks/useDsarRequests.ts"
+     "src/hooks/useDsarRequests.ts",
+     "supabase/functions/export-data/index.ts"
     ],
     "insert": [
      "src/hooks/useDsarRequests.ts"
@@ -42834,9 +42801,6 @@
     ]
    },
    "report_signatures": {
-    "insert": [
-     "src/utils/violationsPdf.ts"
-    ],
     "select": [
      "supabase/functions/verify-report/index.ts"
     ]
@@ -42955,7 +42919,6 @@
      "src/hooks/useOcrTelemetria.ts",
      "src/hooks/useRecordingSessions.ts",
      "src/hooks/useScreenshots.ts",
-     "src/utils/violationsPdf.ts",
      "supabase/functions/ocr-screenshot/index.ts"
     ],
     "insert": [
@@ -43840,9 +43803,14 @@
     "within_rto"
    ],
    "dsar_requests": [
+    "company_id",
     "due_at",
+    "employee_id",
     "id",
-    "status"
+    "request_type",
+    "status",
+    "subject_email",
+    "subject_name"
    ],
    "edge_function_logs": [
     "created_at",
@@ -45020,7 +44988,7 @@
     "src/hooks/useComplianceFrameworks.ts",
     "src/hooks/useDashboardWidgets.ts",
     "src/integrations/supabase/client.ts",
-    "src/pages/DataExportPage.tsx",
+    "src/pages/admin/DsarRequestsPage.tsx",
     "src/pages/admin/IntegrationsHealthPage.tsx"
    ],
    "VITE_SUPABASE_URL": [
@@ -45031,7 +44999,7 @@
     "src/hooks/useEdrConsole.ts",
     "src/hooks/useThreatIntel.ts",
     "src/integrations/supabase/client.ts",
-    "src/pages/DataExportPage.tsx",
+    "src/pages/admin/DsarRequestsPage.tsx",
     "src/pages/admin/IntegrationsHealthPage.tsx",
     "src/pages/admin/SsoSettingsPage.tsx",
     "src/test/compliance-evidencia.test.tsx"
@@ -45296,7 +45264,6 @@
     "src/pages/admin/DisputeEscalationAuditPage.tsx"
    ],
    "export-data": [
-    "src/test/dataexport-wiring.test.ts",
     "src/test/edge-functions.test.ts"
    ],
    "fixture-edge": [
@@ -45534,6 +45501,10 @@
    },
    {
     "file": "src/test/data-contract.test.ts",
+    "count": 1
+   },
+   {
+    "file": "src/test/dataexport-wiring.test.ts",
     "count": 1
    },
    {
@@ -48388,6 +48359,16 @@
     "values": "\"id\", \"agent_id\", \"device_id\", \"severity\", \"status\""
    },
    {
+    "file": "supabase/functions/export-data/exportRules.ts",
+    "name": "TIPOS_DE_PEDIDO_QUE_AUTORIZAM",
+    "values": "\"access\", \"portability\""
+   },
+   {
+    "file": "supabase/functions/export-data/exportRules.ts",
+    "name": "STATUS_DE_PEDIDO_ABERTO",
+    "values": "\"pending\", \"in_progress\""
+   },
+   {
     "file": "supabase/functions/generate-insights/insightRules.ts",
     "name": "InsightType",
     "values": "trend | anomaly | recommendation | prediction"
@@ -49018,14 +48999,6 @@
    {
     "file": "src/components/employees/EmployeeStatsPanel.tsx",
     "msg": "\n        className="
-   },
-   {
-    "file": "src/components/exports/XlsxExportButton.tsx",
-    "msg": "Erro ao exportar"
-   },
-   {
-    "file": "src/components/exports/XlsxExportButton.tsx",
-    "msg": "Sem dados"
    },
    {
     "file": "src/components/geofence/GeofenceEventsPanel.tsx",
@@ -50121,15 +50094,7 @@
    },
    {
     "file": "src/pages/AdminTelemetriaPage.tsx",
-    "msg": "Erro ao exportar PDF"
-   },
-   {
-    "file": "src/pages/AdminTelemetriaPage.tsx",
     "msg": "Erro ao limpar dados antigos"
-   },
-   {
-    "file": "src/pages/AdminTelemetriaPage.tsx",
-    "msg": "Nenhum dado para exportar"
    },
    {
     "file": "src/pages/AgentOnboardingPage.tsx",
@@ -50146,14 +50111,6 @@
    {
     "file": "src/pages/Auth.tsx",
     "msg": ";\nimport { PasswordStrengthChecker } from "
-   },
-   {
-    "file": "src/pages/DataExportPage.tsx",
-    "msg": "Erro na exportação"
-   },
-   {
-    "file": "src/pages/DataExportPage.tsx",
-    "msg": "Sessão expirada. Faça login novamente."
    },
    {
     "file": "src/pages/GeofenceViolationsPage.tsx",
@@ -50288,16 +50245,20 @@
     "msg": "Falha ao executar escalação"
    },
    {
-    "file": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-    "msg": "Falha ao gerar PDF"
-   },
-   {
     "file": "src/pages/admin/DlpFingerprintsPage.tsx",
     "msg": ";\nimport { Badge } from "
    },
    {
     "file": "src/pages/admin/DsarRequestsPage.tsx",
     "msg": "\n              className="
+   },
+   {
+    "file": "src/pages/admin/DsarRequestsPage.tsx",
+    "msg": "Não foi possível entregar a cópia"
+   },
+   {
+    "file": "src/pages/admin/DsarRequestsPage.tsx",
+    "msg": "Sessão expirada: entre de novo para entregar a cópia."
    },
    {
     "file": "src/pages/admin/EdrConsolesPage.tsx",
@@ -50334,10 +50295,6 @@
    {
     "file": "src/pages/admin/IntegrationsHealthPage.tsx",
     "msg": ", label: "
-   },
-   {
-    "file": "src/pages/admin/LiveViewReportPage.tsx",
-    "msg": "Sem dados para exportar."
    },
    {
     "file": "src/pages/admin/MessageTemplatesPage.tsx",
@@ -51130,10 +51087,6 @@
     "value": "true"
    },
    {
-    "file": "src/pages/UsersPage.tsx",
-    "value": "object"
-   },
-   {
     "file": "src/providers/AuthProvider.tsx",
     "value": "Admin"
    },
@@ -51155,6 +51108,10 @@
    },
    {
     "file": "supabase/functions/delete-user-data/index.ts",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/functions/export-data/index.ts",
     "value": "admin"
    },
    {
@@ -51750,6 +51707,10 @@
    {
     "file": "src/pages/admin/DsarRequestsPage.tsx",
     "text": "* Ordenada por prazo, nao por data de criacao: o que importa aqui e o que vence"
+   },
+   {
+    "file": "src/pages/admin/DsarRequestsPage.tsx",
+    "text": "A evidencia e o que fecha o prazo legal: sem ela o pedido fica sem prova."
    },
    {
     "file": "src/pages/admin/RateLimitDashboardPage.tsx",
@@ -52374,6 +52335,10 @@
    {
     "file": "supabase/functions/expire-recordings/retention.ts",
     "text": "longa teria dado apagado pela regra global mais curta."
+   },
+   {
+    "file": "supabase/functions/export-data/exportRules.ts",
+    "text": "e recusada — e a copia do titular deixa rastro na fila legal, com prazo."
    },
    {
     "file": "supabase/functions/export-data/index.ts",
@@ -63111,6 +63076,11 @@
     "value": "86"
    },
    {
+    "file": "supabase/functions/export-data/exportRules_test.ts",
+    "name": "EMPRESA",
+    "value": "\"11111111-1111-1111-1111-111111111111\""
+   },
+   {
     "file": "supabase/functions/generate-insights/insightRules.ts",
     "name": "TETO_AMOSTRAS",
     "value": "500"
@@ -66505,12 +66475,6 @@
     "kind": "filtra"
    },
    {
-    "file": "src/pages/UsersPage.tsx",
-    "field": "role",
-    "value": "object",
-    "kind": "compara"
-   },
-   {
     "file": "src/pages/VerifyReportPage.tsx",
     "field": "status",
     "value": "loading",
@@ -66668,9 +66632,27 @@
    },
    {
     "file": "src/pages/admin/DsarRequestsPage.tsx",
+    "field": "type",
+    "value": "employees",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/DsarRequestsPage.tsx",
     "field": "status",
     "value": "in_progress",
     "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/DsarRequestsPage.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/DsarRequestsPage.tsx",
+    "field": "status",
+    "value": "in_progress",
+    "kind": "compara"
    },
    {
     "file": "src/pages/admin/DsarRequestsPage.tsx",
@@ -67217,54 +67199,6 @@
     "field": "status",
     "value": "success",
     "kind": "escreve"
-   },
-   {
-    "file": "src/utils/escalationAuditPdf.ts",
-    "field": "status",
-    "value": "ok",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/escalationAuditPdf.ts",
-    "field": "status",
-    "value": "ok",
-    "kind": "compara"
-   },
-   {
-    "file": "src/utils/escalationAuditPdf.ts",
-    "field": "status",
-    "value": "warn",
-    "kind": "compara"
-   },
-   {
-    "file": "src/utils/liveViewReportPdf.ts",
-    "field": "consent_state",
-    "value": "denied",
-    "kind": "compara"
-   },
-   {
-    "file": "src/utils/liveViewReportPdf.ts",
-    "field": "consent_state",
-    "value": "granted",
-    "kind": "compara"
-   },
-   {
-    "file": "src/utils/liveViewReportPdf.ts",
-    "field": "consent_state",
-    "value": "not_required",
-    "kind": "compara"
-   },
-   {
-    "file": "src/utils/violationsPdf.ts",
-    "field": "status",
-    "value": "all",
-    "kind": "compara"
-   },
-   {
-    "file": "src/utils/violationsPdf.ts",
-    "field": "type",
-    "value": "all",
-    "kind": "compara"
    },
    {
     "file": "supabase/functions/_shared/agentEvents.ts",
@@ -67877,6 +67811,24 @@
     "field": "status",
     "value": "expired",
     "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/export-data/exportRules_test.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/export-data/exportRules_test.ts",
+    "field": "status",
+    "value": "fulfilled",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/export-data/exportRules_test.ts",
+    "field": "status",
+    "value": "in_progress",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/generate-insights/index.ts",
@@ -69571,12 +69523,6 @@
     "name": "generateJourneyPdf",
     "params": "{ employeeName, date, events, summary, }: JourneyPdfPayload",
     "body": "const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; const parsedDate = parseISO(date); // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, \"F\"); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont(\"helvetica\", \"bold\"); doc.text(\"Jornada Diária\", margin, 20); doc.setFontSize(10); doc.setFont(\"helve …"
-   },
-   {
-    "file": "src/utils/violationsPdf.ts",
-    "name": "generateViolationsPdf",
-    "params": "payload: ViolationsPdfPayload",
-    "body": "const { violations, periodLabel, filters, typeLabels, groupByEmployee } = payload; const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const margin = 14; // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, \"F\"); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont(\"helvetica\", \"bold\"); doc.text(\"Relatório de Violações\", margin, 20); doc.setFontSize(10); doc.setFont(\"hel …"
    },
    {
     "file": "src/utils/pdf/pdfHelpers.ts",
@@ -74296,19 +74242,23 @@
    },
    {
     "file": "src/test/dataexport-wiring.test.ts",
-    "name": "baixa o arquivo devolvido pela edge em vez de descartar o corpo"
+    "name": "a tela solta de exportacao nao existe mais"
    },
    {
     "file": "src/test/dataexport-wiring.test.ts",
-    "name": "envia o token da sessao e a apikey na chamada direta"
+    "name": "a extracao exige o pedido do titular antes de tocar no banco"
+   },
+   {
+    "file": "src/test/dataexport-wiring.test.ts",
+    "name": "nunca devolve linha sem o recorte do titular"
+   },
+   {
+    "file": "src/test/dataexport-wiring.test.ts",
+    "name": "so o administrador da empresa atende o pedido"
    },
    {
     "file": "src/test/dataexport-wiring.test.ts",
     "name": "so oferece formatos que a edge realmente produz"
-   },
-   {
-    "file": "src/test/dataexport-wiring.test.ts",
-    "name": "mostra o erro devolvido pela edge"
    },
    {
     "file": "src/test/department-detail-dados-reais.test.tsx",
@@ -74992,7 +74942,11 @@
    },
    {
     "file": "src/test/edge-functions.test.ts",
-    "name": "should export data in CSV format"
+    "name": "exports a titular request in CSV format when carrying the dsar_request_id"
+   },
+   {
+    "file": "src/test/edge-functions.test.ts",
+    "name": "refuses an export with no titular request behind it"
    },
    {
     "file": "src/test/edge-functions.test.ts",
@@ -89981,12 +89935,12 @@
       "escreve:src/hooks/useDashboardLayout.ts"
      ],
      "employees": [
-      "escreve:src/hooks/useDashboardLayout.ts"
+      "escreve:src/hooks/useDashboardLayout.ts",
+      "escreve:src/pages/admin/DsarRequestsPage.tsx"
      ],
      "all": [
       "compara:src/hooks/useDevicesPage.ts",
       "compara:src/pages/IntegrationSettingsPage.tsx",
-      "compara:src/utils/violationsPdf.ts",
       "escreve:src/hooks/useDevicesPage.ts",
       "escreve:src/pages/IntegrationSettingsPage.tsx"
      ],
@@ -90411,7 +90365,6 @@
       "compara:src/hooks/useForensicCases.ts",
       "compara:src/hooks/usePlanChangeRequests.ts",
       "compara:src/hooks/useRecordingSessions.ts",
-      "compara:src/utils/violationsPdf.ts",
       "escreve:src/components/admin/ForensicCasesTab.tsx",
       "escreve:src/hooks/useDevicesPage.ts",
       "escreve:src/hooks/usePlanChangeRequests.ts"
@@ -90462,6 +90415,7 @@
       "escreve:src/types/report.types.ts",
       "escreve:src/types/subscription.ts",
       "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
+      "escreve:supabase/functions/export-data/exportRules_test.ts",
       "escreve:supabase/functions/live-view-authorize/index.ts",
       "filtra:src/hooks/useComplianceFrameworks.ts",
       "filtra:src/hooks/useDisputeSlaAlerts.ts",
@@ -90578,7 +90532,8 @@
      "fulfilled": [
       "compara:src/hooks/useCompliance.ts",
       "compara:src/hooks/useComplianceFrameworks.ts",
-      "compara:supabase/functions/send-push-notification/index.ts"
+      "compara:supabase/functions/send-push-notification/index.ts",
+      "escreve:supabase/functions/export-data/exportRules_test.ts"
      ],
      "non-compliant": [
       "compara:src/hooks/useCompliance.ts",
@@ -90606,9 +90561,7 @@
      "ok": [
       "compara:src/pages/admin/DisasterRecoveryPage.tsx",
       "compara:src/pages/admin/IceDiagnosticsPage.tsx",
-      "compara:src/utils/escalationAuditPdf.ts",
-      "escreve:src/hooks/useDisasterRecovery.ts",
-      "escreve:src/utils/escalationAuditPdf.ts"
+      "escreve:src/hooks/useDisasterRecovery.ts"
      ],
      "cancelled": [
       "escreve:src/hooks/useDsarRequests.ts",
@@ -90617,7 +90570,8 @@
      "in_progress": [
       "compara:src/hooks/useDsarRequests.ts",
       "compara:src/pages/admin/DsarRequestsPage.tsx",
-      "escreve:src/pages/admin/DsarRequestsPage.tsx"
+      "escreve:src/pages/admin/DsarRequestsPage.tsx",
+      "escreve:supabase/functions/export-data/exportRules_test.ts"
      ],
      "present": [
       "compara:src/hooks/useEmployees.ts",
@@ -90795,9 +90749,6 @@
      "pass": [
       "escreve:src/types/api.types.ts"
      ],
-     "warn": [
-      "compara:src/utils/escalationAuditPdf.ts"
-     ],
      "denied": [
       "compara:supabase/functions/_shared/liveViewSessions.ts",
       "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
@@ -90879,9 +90830,6 @@
      "Papéis": [
       "escreve:src/constants/labels.ts"
      ],
-     "object": [
-      "compara:src/pages/UsersPage.tsx"
-     ],
      "Legenda": [
       "escreve:src/pages/dev/DesignSystemPage.tsx"
      ],
@@ -90914,16 +90862,13 @@
       "escreve:src/hooks/useLiveViewSession.ts"
      ],
      "granted": [
-      "compara:src/pages/admin/LiveViewReportPage.tsx",
-      "compara:src/utils/liveViewReportPdf.ts"
+      "compara:src/pages/admin/LiveViewReportPage.tsx"
      ],
      "not_required": [
-      "compara:src/pages/admin/LiveViewReportPage.tsx",
-      "compara:src/utils/liveViewReportPdf.ts"
+      "compara:src/pages/admin/LiveViewReportPage.tsx"
      ],
      "denied": [
-      "compara:src/pages/admin/LiveViewReportPage.tsx",
-      "compara:src/utils/liveViewReportPdf.ts"
+      "compara:src/pages/admin/LiveViewReportPage.tsx"
      ]
     },
     "siem_outbox_status": {
@@ -91107,7 +91052,6 @@
    "inactive",
    "manager",
    "media",
-   "object",
    "owner",
    "p",
    "papel",
@@ -99434,6 +99378,13 @@
     "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
+     "src/test/dataexport-wiring.test.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
      "supabase/functions/analyze-activity/index.ts"
     ]
    },
@@ -103986,7 +103937,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 498,
+   "lines": 496,
    "exports": [
     "const AppSidebar"
    ],
@@ -104061,7 +104012,7 @@
   },
   "src/components/CommandPalette.tsx": {
    "path": "src/components/CommandPalette.tsx",
-   "lines": 200,
+   "lines": 198,
    "exports": [
     "function CommandPalette"
    ]
@@ -105623,14 +105574,6 @@
     }
    ]
   },
-  "src/components/dashboard/chart/ChartControls.tsx": {
-   "path": "src/components/dashboard/chart/ChartControls.tsx",
-   "lines": 36,
-   "exports": [
-    "interface ChartControlsProps",
-    "const ChartControls"
-   ]
-  },
   "src/components/dashboard/chart/ChartLegend.tsx": {
    "path": "src/components/dashboard/chart/ChartLegend.tsx",
    "lines": 35,
@@ -105762,17 +105705,6 @@
   "src/components/employees/index.ts": {
    "path": "src/components/employees/index.ts",
    "lines": 6
-  },
-  "src/components/exports/XlsxExportButton.tsx": {
-   "path": "src/components/exports/XlsxExportButton.tsx",
-   "lines": 46,
-   "exports": [
-    "function XlsxExportButton"
-   ],
-   "errors": [
-    "Erro ao exportar",
-    "Sem dados"
-   ]
   },
   "src/components/file-transfers/FileTransferCharts.tsx": {
    "path": "src/components/file-transfers/FileTransferCharts.tsx",
@@ -107610,7 +107542,7 @@
   },
   "src/constants/route-names.ts": {
    "path": "src/constants/route-names.ts",
-   "lines": 199,
+   "lines": 198,
    "exports": [
     "interface RouteName",
     "const ROUTE_NAMES",
@@ -118751,15 +118683,6 @@
    "path": "src/lib/error-handling/index.ts",
    "lines": 4
   },
-  "src/lib/exporters/xlsx.ts": {
-   "path": "src/lib/exporters/xlsx.ts",
-   "lines": 52,
-   "exports": [
-    "interface XlsxSheet",
-    "function exportToXlsx",
-    "function exportSimpleXlsx"
-   ]
-  },
   "src/lib/feature-flags/exports.ts": {
    "path": "src/lib/feature-flags/exports.ts",
    "lines": 15,
@@ -119191,7 +119114,7 @@
   },
   "src/pages/ActivitiesPage.tsx": {
    "path": "src/pages/ActivitiesPage.tsx",
-   "lines": 118,
+   "lines": 105,
    "exports": [
     "const ActivitiesPage"
    ],
@@ -119223,7 +119146,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 435,
+   "lines": 308,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -119243,9 +119166,7 @@
     ]
    },
    "errors": [
-    "Erro ao exportar PDF",
-    "Erro ao limpar dados antigos",
-    "Nenhum dado para exportar"
+    "Erro ao limpar dados antigos"
    ],
    "temporal": [
     "const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();",
@@ -119310,7 +119231,7 @@
   },
   "src/pages/AnalyticsPage.tsx": {
    "path": "src/pages/AnalyticsPage.tsx",
-   "lines": 165,
+   "lines": 147,
    "exports": [
     "function AnalyticsPage"
    ],
@@ -119365,7 +119286,7 @@
   },
   "src/pages/AttendancePage.tsx": {
    "path": "src/pages/AttendancePage.tsx",
-   "lines": 587,
+   "lines": 561,
    "exports": [
     "default AttendancePage"
    ],
@@ -119659,21 +119580,6 @@
     "permissao — por isso o widget so existe para admin."
    ]
   },
-  "src/pages/DataExportPage.tsx": {
-   "path": "src/pages/DataExportPage.tsx",
-   "lines": 130,
-   "exports": [
-    "function DataExportPage"
-   ],
-   "env": [
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_URL"
-   ],
-   "errors": [
-    "Erro na exportação",
-    "Sessão expirada. Faça login novamente."
-   ]
-  },
   "src/pages/DepartmentDetailPage.tsx": {
    "path": "src/pages/DepartmentDetailPage.tsx",
    "lines": 38,
@@ -119752,7 +119658,7 @@
   },
   "src/pages/EmployeesPage.tsx": {
    "path": "src/pages/EmployeesPage.tsx",
-   "lines": 309,
+   "lines": 286,
    "exports": [
     "const EmployeesPage"
    ],
@@ -120319,7 +120225,7 @@
   },
   "src/pages/ReportsPage.tsx": {
    "path": "src/pages/ReportsPage.tsx",
-   "lines": 249,
+   "lines": 230,
    "exports": [
     "const ReportsPage"
    ],
@@ -120676,19 +120582,9 @@
   },
   "src/pages/UsersPage.tsx": {
    "path": "src/pages/UsersPage.tsx",
-   "lines": 252,
+   "lines": 199,
    "exports": [
     "function UsersPage"
-   ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "object",
-     "kind": "compara"
-    }
-   ],
-   "role_checks": [
-    "object"
    ]
   },
   "src/pages/VerifyReportPage.tsx": {
@@ -120790,7 +120686,7 @@
   },
   "src/pages/ViolationsPage.tsx": {
    "path": "src/pages/ViolationsPage.tsx",
-   "lines": 909,
+   "lines": 831,
    "exports": [
     "function ViolationsPage"
    ],
@@ -121045,7 +120941,7 @@
   },
   "src/pages/admin/AcknowledgmentReportPage.tsx": {
    "path": "src/pages/admin/AcknowledgmentReportPage.tsx",
-   "lines": 405,
+   "lines": 387,
    "exports": [
     "function AcknowledgmentReportPage"
    ],
@@ -121302,7 +121198,7 @@
   },
   "src/pages/admin/DisputeEscalationAuditPage.tsx": {
    "path": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-   "lines": 703,
+   "lines": 613,
    "exports": [
     "function DisputeEscalationAuditPage"
    ],
@@ -121333,8 +121229,7 @@
     " =\n    errorRate24h >= 15 ? ",
     "Cron de escalação atrasado",
     "Cron de escalação inativo há mais de 60 minutos",
-    "Falha ao executar escalação",
-    "Falha ao gerar PDF"
+    "Falha ao executar escalação"
    ],
    "temporal": [
     "const cutoff24h = subHours(new Date(), 24);"
@@ -121384,14 +121279,25 @@
   },
   "src/pages/admin/DsarRequestsPage.tsx": {
    "path": "src/pages/admin/DsarRequestsPage.tsx",
-   "lines": 314,
+   "lines": 410,
    "exports": [
     "function DsarRequestsPage"
    ],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
    "errors": [
-    "\n              className="
+    "\n              className=",
+    "Não foi possível entregar a cópia",
+    "Sessão expirada: entre de novo para entregar a cópia."
    ],
    "status_values": [
+    {
+     "field": "type",
+     "value": "employees",
+     "kind": "escreve"
+    },
     {
      "field": "status",
      "value": "in_progress",
@@ -121416,11 +121322,22 @@
      "field": "status",
      "value": "in_progress",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "in_progress",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
     "* Vermelho no prazo vencido: e o unico estado com consequencia legal. */",
-    "* Ordenada por prazo, nao por data de criacao: o que importa aqui e o que vence"
+    "* Ordenada por prazo, nao por data de criacao: o que importa aqui e o que vence",
+    "A evidencia e o que fecha o prazo legal: sem ela o pedido fica sem prova."
    ],
    "calc_fns": [
     {
@@ -121869,7 +121786,7 @@
   },
   "src/pages/admin/LiveViewReportPage.tsx": {
    "path": "src/pages/admin/LiveViewReportPage.tsx",
-   "lines": 331,
+   "lines": 287,
    "exports": [
     "function LiveViewReportPage"
    ],
@@ -121886,9 +121803,6 @@
      "key_name"
     ]
    },
-   "errors": [
-    "Sem dados para exportar."
-   ],
    "html_constraints": [
     {
      "field": "from",
@@ -122617,7 +122531,7 @@
   },
   "src/routes/AppRoutes.tsx": {
    "path": "src/routes/AppRoutes.tsx",
-   "lines": 821,
+   "lines": 819,
    "exports": [
     "const AppRoutes"
    ],
@@ -123006,12 +122920,6 @@
     {
      "path": "/work-schedules",
      "component": "WorkSchedulesPage",
-     "guard": "",
-     "roles": []
-    },
-    {
-     "path": "/export",
-     "component": "DataExportPage",
      "guard": "",
      "roles": []
     },
@@ -124614,20 +124522,16 @@
   },
   "src/test/dataexport-wiring.test.ts": {
    "path": "src/test/dataexport-wiring.test.ts",
-   "lines": 40,
+   "lines": 43,
    "is_test": true,
-   "invokes": [
-    "export-data"
-   ],
+   "dyn_from": 1,
    "tests": [
     "exportacao de dados (wiring)",
-    "baixa o arquivo devolvido pela edge em vez de descartar o corpo",
-    "envia o token da sessao e a apikey na chamada direta",
-    "so oferece formatos que a edge realmente produz",
-    "mostra o erro devolvido pela edge"
-   ],
-   "side_effects": [
-    "invoke("
+    "a tela solta de exportacao nao existe mais",
+    "a extracao exige o pedido do titular antes de tocar no banco",
+    "nunca devolve linha sem o recorte do titular",
+    "so o administrador da empresa atende o pedido",
+    "so oferece formatos que a edge realmente produz"
    ]
   },
   "src/test/department-detail-dados-reais.test.tsx": {
@@ -124901,7 +124805,7 @@
   },
   "src/test/edge-functions.test.ts": {
    "path": "src/test/edge-functions.test.ts",
-   "lines": 141,
+   "lines": 155,
    "is_test": true,
    "invokes": [
     "agent-collector",
@@ -124944,7 +124848,8 @@
     "health-check",
     "should return healthy status",
     "export-data",
-    "should export data in CSV format",
+    "exports a titular request in CSV format when carrying the dsar_request_id",
+    "refuses an export with no titular request behind it",
     "mobile-collector",
     "should collect mobile activity data",
     "agent-collector",
@@ -126589,7 +126494,7 @@
   },
   "src/test/route-names.test.ts": {
    "path": "src/test/route-names.test.ts",
-   "lines": 195,
+   "lines": 194,
    "is_test": true,
    "tests": [
     "route-names",
@@ -129532,15 +129437,6 @@
    ],
    "doc": "Webhook types for Sentinela v17"
   },
-  "src/utils/acknowledgmentReportPdf.ts": {
-   "path": "src/utils/acknowledgmentReportPdf.ts",
-   "lines": 226,
-   "exports": [
-    "function exportAcknowledgmentCsv",
-    "function exportAcknowledgmentPdf"
-   ],
-   "doc": "Exportadores (CSV + PDF) do Relatório de Ciência (LGPD) por funcionário."
-  },
   "src/utils/agenteAoVivo.ts": {
    "path": "src/utils/agenteAoVivo.ts",
    "lines": 52,
@@ -129643,32 +129539,6 @@
     "`Error`. Sem este ramo, uma falha de permissao na RLS virava"
    ]
   },
-  "src/utils/escalationAuditPdf.ts": {
-   "path": "src/utils/escalationAuditPdf.ts",
-   "lines": 146,
-   "exports": [
-    "interface EscalationAuditReport",
-    "function exportEscalationAuditPdf"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "ok",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "ok",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "warn",
-     "kind": "compara"
-    }
-   ],
-   "doc": "Exportador PDF da Auditoria de Escalações de SLA. Snapshot executivo: saúde do cron, performance e erros recentes."
-  },
   "src/utils/geofenceReport.ts": {
    "path": "src/utils/geofenceReport.ts",
    "lines": 69,
@@ -129698,81 +129568,11 @@
     }
    ]
   },
-  "src/utils/liveViewReportPdf.ts": {
-   "path": "src/utils/liveViewReportPdf.ts",
-   "lines": 178,
-   "exports": [
-    "function exportLiveViewCsv",
-    "function exportLiveViewPdf"
-   ],
-   "status_values": [
-    {
-     "field": "consent_state",
-     "value": "denied",
-     "kind": "compara"
-    },
-    {
-     "field": "consent_state",
-     "value": "granted",
-     "kind": "compara"
-    },
-    {
-     "field": "consent_state",
-     "value": "not_required",
-     "kind": "compara"
-    }
-   ],
-   "doc": "Exportadores (CSV + PDF) do relatório de Live View."
-  },
   "src/utils/logger.ts": {
    "path": "src/utils/logger.ts",
    "lines": 7,
    "exports": [
     "const logger"
-   ]
-  },
-  "src/utils/violationsPdf.ts": {
-   "path": "src/utils/violationsPdf.ts",
-   "lines": 729,
-   "exports": [
-    "interface ViolationsPdfPayload",
-    "const generateViolationsPdf"
-   ],
-   "tables": [
-    {
-     "table": "screen_captures",
-     "op": "select"
-    },
-    {
-     "table": "report_signatures",
-     "op": "insert"
-    }
-   ],
-   "table_cols": {
-    "screen_captures": [
-     "capture_url",
-     "extracted_text"
-    ]
-   },
-   "status_values": [
-    {
-     "field": "status",
-     "value": "all",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "all",
-     "kind": "compara"
-    }
-   ],
-   "doc": "PDF export for Violações de Segurança. Respeita filtros e intervalo selecionado, com opção de agrupar por funcionário.",
-   "calc_fns": [
-    {
-     "name": "generateViolationsPdf",
-     "params": "payload: ViolationsPdfPayload",
-     "body": "const { violations, periodLabel, filters, typeLabels, groupByEmployee } = payload; const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const margin = 14; // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, \"F\"); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont(\"helvetica\", \"bold\"); doc.text(\"Relatório de Violações\", margin, 20); doc.setFontSize(10); doc.setFont(\"hel …"
-    }
    ]
   },
   "src/utils/pdf/pdfHelpers.ts": {
@@ -134494,7 +134294,7 @@
   },
   "supabase/functions/export-data/exportRules.ts": {
    "path": "supabase/functions/export-data/exportRules.ts",
-   "lines": 83,
+   "lines": 209,
    "exports": [
     "const RECURSOS_PERMITIDOS",
     "type Recurso",
@@ -134503,6 +134303,14 @@
     "function formatoValido",
     "interface Filtro",
     "function filtrosPermitidos",
+    "const TIPOS_DE_PEDIDO_QUE_AUTORIZAM",
+    "const STATUS_DE_PEDIDO_ABERTO",
+    "interface PedidoDoTitular",
+    "type RecusaDoPedido",
+    "type ResultadoDoPortao",
+    "function portaoDoPedido",
+    "interface Recorte",
+    "function recorteDoTitular",
     "function csvEscape",
     "function toCsv",
     "function contentTypeDe"
@@ -134515,7 +134323,18 @@
     {
      "name": "COLUNAS_FILTRAVEIS",
      "values": "\"id\", \"agent_id\", \"device_id\", \"severity\", \"status\""
+    },
+    {
+     "name": "TIPOS_DE_PEDIDO_QUE_AUTORIZAM",
+     "values": "\"access\", \"portability\""
+    },
+    {
+     "name": "STATUS_DE_PEDIDO_ABERTO",
+     "values": "\"pending\", \"in_progress\""
     }
+   ],
+   "rule_comments": [
+    "e recusada — e a copia do titular deixa rastro na fila legal, com prazo."
    ],
    "doc": "Regras do export de dados. A edge roda com service_role, entao o escopo de tenant e o unico filtro entre o chamador e os dados das outras empresas: o que se decide aqui decide o que vaza. Dois furos que existiam antes deste modulo: 1. `filters` ia direto para `.eq(coluna, valor)`. Qualquer chave do …",
    "calc_fns": [
@@ -134529,16 +134348,59 @@
   },
   "supabase/functions/export-data/exportRules_test.ts": {
    "path": "supabase/functions/export-data/exportRules_test.ts",
-   "lines": 124
+   "lines": 243,
+   "params": [
+    {
+     "name": "EMPRESA",
+     "value": "\"11111111-1111-1111-1111-111111111111\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "fulfilled",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "in_progress",
+     "kind": "escreve"
+    }
+   ]
   },
   "supabase/functions/export-data/index.ts": {
    "path": "supabase/functions/export-data/index.ts",
-   "lines": 127,
+   "lines": 171,
+   "tables": [
+    {
+     "table": "dsar_requests",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "dsar_requests": [
+     "company_id",
+     "employee_id",
+     "id",
+     "request_type",
+     "status",
+     "subject_email",
+     "subject_name"
+    ]
+   },
    "dyn_from": 1,
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "role_checks": [
+    "admin"
    ],
    "rule_comments": [
     "exportaveis tem company_id; quem nao tem empresa ve apenas as linhas"
@@ -141518,10 +141380,50 @@
   }
  },
  "git": {
-  "sha": "3ff89a0d3dd834d64fa33f20df427aeaa834c13c",
+  "sha": "f73916eb7b682b21f1d9504eaeee757bd976e2e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "f73916eb7",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(e174): retira exportacoes de dados das telas e prende a extracao ao pedido do titular (#1039)",
+    "files": [
+     "deno.lock",
+     "scripts/ci/orphan-baseline.json",
+     "src/components/AppSidebar.tsx",
+     "src/components/CommandPalette.tsx",
+     "src/components/dashboard/chart/ChartControls.tsx",
+     "src/components/exports/XlsxExportButton.tsx",
+     "src/constants/route-names.ts",
+     "src/lib/exporters/xlsx.ts",
+     "src/pages/ActivitiesPage.tsx",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/AnalyticsPage.tsx",
+     "src/pages/AttendancePage.tsx",
+     "src/pages/DataExportPage.tsx",
+     "src/pages/EmployeesPage.tsx",
+     "src/pages/ReportsPage.tsx",
+     "src/pages/UsersPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/admin/AcknowledgmentReportPage.tsx",
+     "src/pages/admin/DisputeEscalationAuditPage.tsx",
+     "src/pages/admin/DsarRequestsPage.tsx",
+     "src/pages/admin/LiveViewReportPage.tsx",
+     "src/routes/AppRoutes.tsx",
+     "src/test/dataexport-wiring.test.ts",
+     "src/test/edge-functions.test.ts",
+     "src/test/route-names.test.ts",
+     "src/utils/acknowledgmentReportPdf.ts",
+     "src/utils/escalationAuditPdf.ts",
+     "src/utils/liveViewReportPdf.ts",
+     "src/utils/violationsPdf.ts",
+     "supabase/functions/export-data/exportRules.ts",
+     "supabase/functions/export-data/exportRules_test.ts",
+     "supabase/functions/export-data/index.ts"
+    ]
+   },
    {
     "sha": "3ff89a0d3",
     "date": "2026-12-29",
@@ -142387,68 +142289,6 @@
      "src/hooks/use-toast.ts",
      "src/providers/AppProviders.tsx"
     ]
-   },
-   {
-    "sha": "35d53505d",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ui): E054 botoes em 3 alturas e sem altura escrita a mao (#1007)",
-    "files": [
-     "src/components/AlertList.tsx",
-     "src/components/Header.tsx",
-     "src/components/PWAInstallPrompt.tsx",
-     "src/components/ScrollToTopButton.tsx",
-     "src/components/ViolationCommentsPanel.tsx",
-     "src/components/auth/SsoLoginButton.tsx",
-     "src/components/dashboard/NotificationsWidget.tsx",
-     "src/components/dashboard/PresentationMode.tsx",
-     "src/components/dashboard/QuickTasksWidget.tsx",
-     "src/components/employees/EmployeeFilters.tsx",
-     "src/components/employees/EmployeeTable.tsx",
-     "src/components/exports/XlsxExportButton.tsx",
-     "src/components/gamification/EmployeeGamificationPanel.tsx",
-     "src/components/geofence/GeofenceMapEditor.tsx",
-     "src/components/map/OsmMap.tsx",
-     "src/components/navigation/BackButton.tsx",
-     "src/components/reports/ReportRunsPanel.tsx",
-     "src/components/security/NotificationSettings.tsx",
-     "src/components/security/SecurityAlertsTab.tsx",
-     "src/components/ui/Lightbox.tsx",
-     "src/components/ui/RichTextEditor.tsx",
-     "src/components/ui/SearchInput.tsx",
-     "src/components/ui/button.tsx",
-     "src/components/violations/ViolationTimelineDialog.tsx",
-     "src/pages/ActivitiesPage.tsx",
-     "src/pages/AlertDetailPage.tsx",
-     "src/pages/AlertsPage.tsx",
-     "src/pages/AnalyticsProductivityPage.tsx",
-     "src/pages/ApiKeysPage.tsx",
-     "src/pages/AttendancePage.tsx",
-     "src/pages/Auth.tsx",
-     "src/pages/CalendarPage.tsx",
-     "src/pages/DevicesPage.tsx",
-     "src/pages/EmployeesPage.tsx",
-     "src/pages/GamificationPage.tsx",
-     "src/pages/GeofencingPage.tsx",
-     "src/pages/InternetAccessPage.tsx",
-     "src/pages/MonitoringPage.tsx",
-     "src/pages/ProjectsPage.tsx",
-     "src/pages/ReportDetailPage.tsx",
-     "src/pages/ReportsPage.tsx",
-     "src/pages/ScheduledReportsPage.tsx",
-     "src/pages/ScreenshotsPage.tsx",
-     "src/pages/TeamDetailPage.tsx",
-     "src/pages/TeamsPage.tsx",
-     "src/pages/UsersPage.tsx",
-     "src/pages/ViolationDetailPage.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/WebhooksPage.tsx",
-     "src/pages/WhatsAppIntegrationPage.tsx",
-     "src/pages/WorkSchedulesPage.tsx",
-     "src/pages/admin/BenchmarkingPage.tsx",
-     "src/pages/admin/FeatureFlagsPage.tsx",
-     "src/pages/admin/MessageTemplatesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -142466,34 +142306,6 @@
    ],
    [
     "src/components/security/IPWhitelistManager.tsx",
-    7
-   ],
-   [
-    "src/pages/ApiKeysPage.tsx",
-    7
-   ],
-   [
-    "src/pages/ProjectsPage.tsx",
-    7
-   ],
-   [
-    "src/pages/TeamDetailPage.tsx",
-    7
-   ],
-   [
-    "src/pages/TeamsPage.tsx",
-    7
-   ],
-   [
-    "src/pages/WorkSchedulesPage.tsx",
-    7
-   ],
-   [
-    "src/pages/admin/FeatureFlagsPage.tsx",
-    7
-   ],
-   [
-    "src/pages/admin/MessageTemplatesPage.tsx",
     7
    ],
    [
@@ -142517,11 +142329,35 @@
     6
    ],
    [
-    "src/pages/ScheduledReportsPage.tsx",
+    "src/pages/ApiKeysPage.tsx",
+    6
+   ],
+   [
+    "src/pages/ProjectsPage.tsx",
+    6
+   ],
+   [
+    "src/pages/TeamDetailPage.tsx",
+    6
+   ],
+   [
+    "src/pages/TeamsPage.tsx",
+    6
+   ],
+   [
+    "src/pages/WorkSchedulesPage.tsx",
+    6
+   ],
+   [
+    "src/pages/admin/FeatureFlagsPage.tsx",
     6
    ],
    [
     "src/pages/admin/KeystrokeDetailsPage.tsx",
+    6
+   ],
+   [
+    "src/pages/admin/MessageTemplatesPage.tsx",
     6
    ],
    [
@@ -142530,6 +142366,10 @@
    ],
    [
     "src/pages/admin/ViolationRulesPage.tsx",
+    6
+   ],
+   [
+    "src/components/security/GeoBlockingManager.tsx",
     6
    ]
   ]
