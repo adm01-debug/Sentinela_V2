@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 2 |
+| branches | 3 |
 
 ```json
 {
@@ -19,6 +19,14 @@
     "walg_enabled": true
   },
   "branches": [
+    {
+      "git_branch": "claude/feat-chave-promo-360-261230-1000",
+      "id": "eec2bb2f-a312-426a-aaa5-94db4da657f6",
+      "is_default": false,
+      "name": "claude/feat-chave-promo-360-261230-1000",
+      "persistent": false,
+      "status": "MIGRATIONS_FAILED"
+    },
     {
       "git_branch": "copilot/infra-deploy-nao-aplica-branch-221222-1840",
       "id": "30639580-c0c8-4e9e-bfb7-7ab72a3c4330",
@@ -33,7 +41,7 @@
       "is_default": true,
       "name": "main",
       "persistent": false,
-      "status": "CREATING_PROJECT"
+      "status": "FUNCTIONS_DEPLOYED"
     }
   ],
   "custom_hostname": null,
