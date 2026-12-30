@@ -1,13 +1,6 @@
 import { toast } from "sonner";
 import { useState } from "react";
-import {
-  AlertCircle,
-  AlertTriangle,
-  Clock,
-  Download,
-  Loader2,
-  ShieldCheck,
-} from "lucide-react";
+import { AlertCircle, AlertTriangle, Clock, Download, Loader2, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -342,7 +335,7 @@ export default function DsarRequestsPage() {
                               </div>
                             </div>
                             {pedeCopia(req) && (
-                              <div className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-background p-2">
+                              <div className="border-border bg-background flex flex-wrap items-center gap-2 rounded-md border p-2">
                                 <span className="text-muted-foreground text-xs">
                                   Entregar a cópia ao titular (só o dado desta pessoa):
                                 </span>

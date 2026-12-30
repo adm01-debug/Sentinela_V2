@@ -86,12 +86,9 @@ export interface PedidoDoTitular {
 }
 
 export type RecusaDoPedido =
-  | { ok: false; status: 403; motivo: string }
-  | { ok: false; status: 409; motivo: string };
+  { ok: false; status: 403; motivo: string } | { ok: false; status: 409; motivo: string };
 
-export type ResultadoDoPortao =
-  | { ok: true; pedido: PedidoDoTitular }
-  | RecusaDoPedido;
+export type ResultadoDoPortao = { ok: true; pedido: PedidoDoTitular } | RecusaDoPedido;
 
 function recusa(status: 403 | 409, motivo: string): RecusaDoPedido {
   return { ok: false, status, motivo };
@@ -123,10 +120,7 @@ export function portaoDoPedido(opts: {
 
   // Pedido de empresa alheia e tratado como inexistente: nao confirmamos nem
   // que ele existe para quem nao deveria enxerga-lo.
-  if (
-    opts.empresaDoChamador !== null &&
-    pedido.company_id !== opts.empresaDoChamador
-  ) {
+  if (opts.empresaDoChamador !== null && pedido.company_id !== opts.empresaDoChamador) {
     return recusa(409, "Pedido do titular não encontrado nesta empresa.");
   }
 
@@ -174,10 +168,7 @@ export interface Recorte {
   valor: string;
 }
 
-export function recorteDoTitular(
-  pedido: PedidoDoTitular,
-  recurso: Recurso
-): Recorte | null {
+export function recorteDoTitular(pedido: PedidoDoTitular, recurso: Recurso): Recorte | null {
   const coluna = COLUNA_DO_TITULAR[recurso];
   if (!coluna) return null;
 
