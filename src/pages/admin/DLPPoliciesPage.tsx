@@ -220,10 +220,11 @@ export default function DLPPoliciesPage() {
   const classifierName = (id: string | null) => classifiers.find((c) => c.id === id)?.name ?? "—";
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <PageHeader
         title="DLP — Políticas"
         description="Inspeção de dados sensíveis em clipboard e screenshots no agente desktop."
+        showBackButton={false}
         actions={
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
