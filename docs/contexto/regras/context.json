@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "32013ffbee139c8f2b1810c769e1577e345b2a77",
+  "sha": "373026c279ec13a733b6b4c62aff3f8f5f7c99c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-30 14:45 UTC",
-  "files_total": 2503,
-  "code_files": 1847,
-  "code_lines": 280921
+  "generated_at": "2026-12-30 15:09 UTC",
+  "files_total": 2505,
+  "code_files": 1849,
+  "code_lines": 280956
  },
  "version": "1.3.2",
- "facts_hash": "48812c0934d0a2f2",
+ "facts_hash": "b1f7e97e6c87d041",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -271,7 +271,7 @@
   "languages": {
    ".ts": 795,
    ".tsx": 507,
-   ".sql": 488,
+   ".sql": 490,
    ".mjs": 43,
    ".py": 6,
    ".js": 5,
@@ -30282,7 +30282,9 @@
    "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
+   "supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql",
    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
+   "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -41431,8 +41433,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 200,
-   "lines": 18647,
+   "files": 201,
+   "lines": 18673,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41523,15 +41525,16 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 1,
-   "lines": 42,
+   "files": 2,
+   "lines": 51,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
-    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql"
+    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
+    "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql"
    ]
   }
  ],
@@ -141493,16 +141496,34 @@
     "c_agente_parado constant interval := interval '24 hours';"
    ]
   },
+  "supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql": {
+   "path": "supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql",
+   "lines": 26
+  },
   "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql": {
    "path": "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "lines": 42
+  },
+  "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql": {
+   "path": "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
+   "lines": 9
   }
  },
  "git": {
-  "sha": "32013ffbee139c8f2b1810c769e1577e345b2a77",
+  "sha": "373026c279ec13a733b6b4c62aff3f8f5f7c99c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "373026c27",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(indicadores): cadastra a chave de leitura do Promo 360 (E318) (#1043)",
+    "files": [
+     "supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql",
+     "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql"
+    ]
+   },
    {
     "sha": "32013ffbe",
     "date": "2026-12-30",
@@ -142108,126 +142129,9 @@
      "docs/auditoria-design/PLANO-150.md",
      "src/pages/admin/DLPPoliciesPage.tsx"
     ]
-   },
-   {
-    "sha": "078983346",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ui): E064 unifica o arredondamento dos cantos em 6, 10 e 12 px (#1015)",
-    "files": [
-     "src/components/AIInsightsPanel.tsx",
-     "src/components/ActivityChart.tsx",
-     "src/components/ActivityTimeline.tsx",
-     "src/components/AlertSettingsPanel.tsx",
-     "src/components/AnomalyDetectionPanel.tsx",
-     "src/components/ApplicationRuleRow.tsx",
-     "src/components/AttritionRiskCard.tsx",
-     "src/components/BehaviorPatternsPanel.tsx",
-     "src/components/BurnoutCard.tsx",
-     "src/components/DashboardCustomizer.tsx",
-     "src/components/DashboardSkeleton.tsx",
-     "src/components/EmptyState.tsx",
-     "src/components/Header.tsx",
-     "src/components/KeyboardShortcutsDialog.tsx",
-     "src/components/LiveViewCard.tsx",
-     "src/components/MFAEnroll.tsx",
-     "src/components/PolicyToggle.tsx",
-     "src/components/ScreenCapturesCard.tsx",
-     "src/components/ServiceWorkerUpdateNotice.tsx",
-     "src/components/SettingsAuditLog.tsx",
-     "src/components/StatCard.tsx",
-     "src/components/ViolationsTrendChart.tsx",
-     "src/components/WelcomeBanner.tsx",
-     "src/components/auth/PasswordResetApprovalPanel.tsx",
-     "src/components/auth/SsoLoginButton.tsx",
-     "src/components/charts/ChartTooltip.tsx",
-     "src/components/compliance/DeleteSubjectDataDialog.tsx",
-     "src/components/compliance/MyDsarRequestsCard.tsx",
-     "src/components/dashboard/DashboardSkeleton.tsx",
-     "src/components/dashboard/NotificationsWidget.tsx",
-     "src/components/dashboard/SecurityPostureCard.tsx",
-     "src/components/dashboard/chart/ChartWrapper.tsx",
-     "src/components/dashboard/heatmaps.tsx",
-     "src/components/employees/EmployeeStatsPanel.tsx",
-     "src/components/employees/EmployeeTable.tsx",
-     "src/components/employees/EmployeeViolationsTab.tsx",
-     "src/components/gamification/EmployeeGamificationPanel.tsx",
-     "src/components/geofence/GeofenceEventsPanel.tsx",
-     "src/components/geofence/PolygonUpload.tsx",
-     "src/components/layout/BottomNav.tsx",
-     "src/components/layout/PageLayout.tsx",
-     "src/components/map/OsmMap.tsx",
-     "src/components/onboarding/OnboardingChecklist.tsx",
-     "src/components/recordings/RecordingEventTimeline.tsx",
-     "src/components/recordings/RecordingPlayer.tsx",
-     "src/components/recordings/RecordingSessionList.tsx",
-     "src/components/recordings/RecordingStorageCostCard.tsx",
-     "src/components/reports/ReportRunsPanel.tsx",
-     "src/components/security/GeoBlockingManager.tsx",
-     "src/components/security/IPWhitelistManager.tsx",
-     "src/components/security/KnownDevicesPanel.tsx",
-     "src/components/security/MFAStatusTab.tsx",
-     "src/components/security/NotificationSettings.tsx",
-     "src/components/security/SecurityAlertsTab.tsx",
-     "src/components/security/SessionDevicesPanel.tsx",
-     "src/components/security/SessionHistoryTab.tsx",
-     "src/components/security/UnifiedMFAPanel.tsx",
-     "src/components/security/WebAuthnSettings.tsx",
-     "src/components/timeline/DailyJourneyTimeline.tsx",
-     "src/components/timeline/ScreenshotViewerDialog.tsx",
-     "src/components/timeline/TeamComparisonCard.tsx",
-     "src/components/ui/LoadingSpinner.tsx",
-     "src/components/ui/LoadingStates.tsx",
-     "src/components/ui/RichTextEditor.tsx",
-     "src/components/ui/alert-dialog.tsx",
-     "src/components/ui/chart.tsx",
-     "src/components/ui/skeleton.tsx",
-     "src/components/versions/EntityVersionsPanel.tsx",
-     "src/components/violations/ViolationDetailDialog.tsx",
-     "src/components/violations/ViolationDisputeDialog.tsx",
-     "src/components/violations/ViolationTimelineDialog.tsx",
-     "src/pages/AgentOnboardingPage.tsx",
-     "src/pages/AnalyticsProductivityPage.tsx",
-     "src/pages/AnalyticsTrendsPage.tsx",
-     "src/pages/ApiDocsPage.tsx",
-     "src/pages/ApiKeysPage.tsx",
-     "src/pages/CustomMetricsPage.tsx",
-     "src/pages/DashboardPage.tsx",
-     "src/pages/EmployeeDetailPage.tsx",
-     "src/pages/GeofenceViolationsPage.tsx",
-     "src/pages/HelpPage.tsx",
-     "src/pages/LiveViewPage.tsx",
-     "src/pages/MonitoringPoliciesPage.tsx",
-     "src/pages/OrgChartPage.tsx",
-     "src/pages/Settings.tsx",
-     "src/pages/TimeClockPage.tsx",
-     "src/pages/VerifyReportPage.tsx",
-     "src/pages/ViolationDetailPage.tsx",
-     "src/pages/WhatsAppIntegrationPage.tsx",
-     "src/pages/admin/DLPPoliciesPage.tsx",
-     "src/pages/admin/FocusTimePage.tsx",
-     "src/pages/admin/IceDiagnosticsPage.tsx",
-     "src/pages/admin/KeystrokeDetailsPage.tsx",
-     "src/pages/admin/MobileMonitoringPage.tsx",
-     "src/pages/admin/MonitoringPoliciesPage.tsx",
-     "src/pages/admin/RetentionPoliciesPage.tsx",
-     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
-     "src/pages/admin/SsoSettingsPage.tsx",
-     "src/pages/admin/TelemetryComponents.tsx",
-     "src/pages/admin/ThreatIntelPage.tsx",
-     "src/pages/admin/ViolationRulesPage.tsx",
-     "src/pages/dashboard/DashboardCards.tsx",
-     "src/pages/dev/ChartSimulationPage.tsx",
-     "src/pages/dev/LiveViewSimulatorPage.tsx",
-     "src/test/chart-tooltip.test.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/pages/admin/DLPPoliciesPage.tsx",
-    5
-   ],
    [
     "src/pages/UsersPage.tsx",
     5
@@ -142237,15 +142141,11 @@
     5
    ],
    [
-    "src/components/Header.tsx",
-    4
-   ],
-   [
-    "src/components/WelcomeBanner.tsx",
-    4
-   ],
-   [
     "src/pages/TimesheetsPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/DLPPoliciesPage.tsx",
     4
    ],
    [
@@ -142253,31 +142153,7 @@
     4
    ],
    [
-    "src/pages/admin/ThreatIntelPage.tsx",
-    4
-   ],
-   [
-    "src/components/auth/PasswordResetApprovalPanel.tsx",
-    4
-   ],
-   [
-    "src/components/security/IPWhitelistManager.tsx",
-    4
-   ],
-   [
-    "src/pages/ApiKeysPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/KeystrokeDetailsPage.tsx",
-    4
-   ],
-   [
     "src/pages/admin/MitreMappingPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/MonitoringPoliciesPage.tsx",
     4
    ],
    [
@@ -142293,15 +142169,47 @@
     4
    ],
    [
-    "src/pages/admin/ViolationRulesPage.tsx",
-    4
-   ],
-   [
     "docs/auditoria-design/PLANO-150.md",
     3
    ],
    [
+    "src/components/Header.tsx",
+    3
+   ],
+   [
+    "src/components/WelcomeBanner.tsx",
+    3
+   ],
+   [
     "src/pages/admin/EdrConsolesPage.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/ThreatIntelPage.tsx",
+    3
+   ],
+   [
+    "src/components/AppSidebar.tsx",
+    3
+   ],
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
+    3
+   ],
+   [
+    "src/pages/EmployeesPage.tsx",
+    3
+   ],
+   [
+    "src/pages/ViolationsPage.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/DsarRequestsPage.tsx",
+    3
+   ],
+   [
+    "src/components/BlockedIPsPanel.tsx",
     3
    ]
   ]
