@@ -523,7 +523,11 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 ## Sequences (roles da API)
 
-_nenhum_
+| sequence | role | privilégios |
+|---|---|---|
+| public.indicadores_360_leituras_id_seq | anon | USAGE, SELECT, UPDATE |
+| public.indicadores_360_leituras_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.indicadores_360_leituras_id_seq | service_role | USAGE, SELECT, UPDATE |
 
 
 ## Default privileges (aplicam-se a objetos NOVOS)

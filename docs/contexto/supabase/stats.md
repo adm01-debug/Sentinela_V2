@@ -6,24 +6,24 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 124.5 MB |
-| schema public | 83.7 MB |
+| tamanho | 124.6 MB |
+| schema public | 83.8 MB |
 
 
 ## Tabelas (ordenadas por tamanho)
 
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
-| public.empresas_espelho | ~58.3k | 51.7 MB | 33.8 MB | 17.9 MB | 0 | 5 | ~174.9k | 2026-12-30 |
-| public.contatos_empresa_espelho | ~21.6k | 11.4 MB | 7.0 MB | 4.4 MB | 0 | 5 | ~61.7k | 2026-12-30 |
-| public.produtos_espelho | ~8.7k | 5.1 MB | 3.4 MB | 1.7 MB | 0 | 6 | ~26k | 2026-12-30 |
+| public.empresas_espelho | ~58.3k | 51.7 MB | 33.8 MB | 17.9 MB | 0 | 5 | ~233.1k | 2026-12-30 |
+| public.contatos_empresa_espelho | ~21.6k | 11.4 MB | 7.0 MB | 4.4 MB | 0 | 5 | ~82.3k | 2026-12-30 |
+| public.produtos_espelho | ~8.7k | 5.1 MB | 3.4 MB | 1.7 MB | 0 | 7 | ~34.7k | 2026-12-30 |
 | public.edge_function_logs | ~9.5k | 4.6 MB | 3.0 MB | 1.6 MB | 0 | 7 | 0 |  |
-| public.produto_tecnicas_espelho | ~3.8k | 2.2 MB | 1.2 MB | 976.0 KB | 0 | 8 | ~11.5k | 2026-12-30 |
+| public.produto_tecnicas_espelho | ~3.8k | 2.2 MB | 1.2 MB | 976.0 KB | 0 | 9 | ~15.3k | 2026-12-30 |
 | public.slack_delivery_events | ~500 | 1.2 MB | 560.0 KB | 600.0 KB | 0 | 5 | 0 |  |
 | public.whatsapp_message_logs | ~480 | 160.0 KB | 80.0 KB | 40.0 KB | 0 | 2 | 0 |  |
 | public.recording_sessions | 0 | 152.0 KB | 8.0 KB | 136.0 KB | 8 | ~10 | 0 |  |
 | public.security_violations | ~20 | 152.0 KB | 8.0 KB | 136.0 KB | 1 | ~20 | 7 |  |
-| public.fonte_sync_runs | ~200 | 136.0 KB | 48.0 KB | 56.0 KB | 4 | 2 | 9 |  |
+| public.fonte_sync_runs | ~200 | 136.0 KB | 48.0 KB | 56.0 KB | 7 | 2 | ~10 |  |
 | public.file_transfers | 0 | 128.0 KB | 8.0 KB | 112.0 KB | ~10 | ~20 | 0 |  |
 | public.audit_logs | 3 | 120.0 KB | 8.0 KB | 104.0 KB | 0 | 8 | 0 |  |
 | public.slack_integrations | 3 | 112.0 KB | 16.0 KB | 64.0 KB | ~40 | 6 | 0 |  |
@@ -46,7 +46,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.agent_keys | 5 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | 5 | 0 |  |
 | public.ai_analysis_reports | ~20 | 64.0 KB | 16.0 KB | 16.0 KB | 1 | 2 | 0 |  |
 | public.alert_notification_settings | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 4 | 0 |  |
-| public.colaboradores_espelho | ~20 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | 3 | ~50 |  |
+| public.colaboradores_espelho | ~20 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | 3 | ~60 |  |
 | public.data_retention_policies | 2 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | 4 | 0 |  |
 | public.employee_status | 6 | 64.0 KB | 8.0 KB | 48.0 KB | 6 | 4 | 0 |  |
 | public.geo_blocks | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | 4 | 0 |  |
@@ -79,6 +79,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.geofence_states | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 2 | 0 |  |
 | public.geofences | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 4 | 0 |  |
 | public.indicadores_360_chaves | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 8 | ~10 |  |
+| public.indicadores_360_leituras | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | 2 | 3 |  |
 | public.internet_access_settings | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 2 | 3 | 0 |  |
 | public.live_view_sessions | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | 8 | 0 |  |
 | public.login_security_events | ~10 | 48.0 KB | 8.0 KB | 32.0 KB | ~10 | 3 | 0 |  |
@@ -224,29 +225,30 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~50 | ~3.5M | 67097.61 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
-| postgres | ~50 | ~80.4k | 1546.39 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($1 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $2) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| service_role | ~360 | ~25.4k | 70.83 | `WITH pgrst_source AS (INSERT INTO "public"."empresas_espelho"("ativo", "cnpj", "fonte", "metadata_json", "nome_fantasia", "observacoes", "origem_atualizada_em", "origem_id", "origem_user_id", "papeis", "razao_social", "s` |
-| postgres | ~50 | ~11.8k | 227.19 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| postgres | ~50 | ~11.8k | 227.11 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| postgres | ~350 | ~7k | 19.76 | `select net.http_post(url:=$1, headers:=jsonb_build_object($2,$3,$4,(select secret from public.cron_secrets where name=$5),$6,(select secret from public.cron_secrets where name=$7)), timeout_milliseconds:=$8, body:=$9::js` |
-| postgres | ~50 | ~6.7k | 128.78 | `SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version -- source: POST /v1/projects/:ref/database/query -- user: pat:2696419 -- date: 2026-12-29T21:00:38.879Z` |
-| postgres | ~50 | ~5.2k | 100.45 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
-| service_role | ~130 | ~4.8k | 37.73 | `WITH pgrst_source AS (INSERT INTO "public"."contatos_empresa_espelho"("aniversario", "ativo", "cargo", "email", "empresa_origem_id", "fonte", "linkedin", "nome", "observacoes", "origem_id", "papel", "sincronizado_em", "s` |
-| postgres | ~50 | ~4.2k | 80.40 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
-| service_role | 3 | ~3.5k | 1176.24 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_fonte" FROM json_to_record(pgrst_payload.json_data) AS _("p_fonte" text) LIMIT $4) pgrst_body , LATERAL` |
-| postgres | ~50 | ~3.2k | 62.31 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
-| postgres | ~50 | ~3.2k | 61.14 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)` |
-| postgres | ~50 | ~2.9k | 55.56 | `SELECT n.nspname AS schema, t.relname AS "table", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth` |
-| postgres | ~50 | ~2.7k | 51.25 | `SELECT n.nspname AS schema, sum(pg_total_relation_size(c.oid)) AS bytes FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind IN ($1,$2,$3) AND n.nspname NOT IN ($4, $5, $6, $7, $8, $9, $10, $11, ` |
+| postgres | ~50 | ~3.6M | 67041.47 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
+| postgres | ~50 | ~81.9k | 1545.53 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($1 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $2) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| service_role | ~470 | ~30.5k | 65.11 | `WITH pgrst_source AS (INSERT INTO "public"."empresas_espelho"("ativo", "cnpj", "fonte", "metadata_json", "nome_fantasia", "observacoes", "origem_atualizada_em", "origem_id", "origem_user_id", "papeis", "razao_social", "s` |
+| postgres | ~50 | ~12.1k | 228.49 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~50 | ~12.1k | 228.05 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| postgres | ~360 | ~7.2k | 20.09 | `select net.http_post(url:=$1, headers:=jsonb_build_object($2,$3,$4,(select secret from public.cron_secrets where name=$5),$6,(select secret from public.cron_secrets where name=$7)), timeout_milliseconds:=$8, body:=$9::js` |
+| service_role | ~170 | ~6.7k | 40.01 | `WITH pgrst_source AS (INSERT INTO "public"."contatos_empresa_espelho"("aniversario", "ativo", "cargo", "email", "empresa_origem_id", "fonte", "linkedin", "nome", "observacoes", "origem_id", "papel", "sincronizado_em", "s` |
+| postgres | ~50 | ~6.7k | 126.76 | `SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version -- source: POST /v1/projects/:ref/database/query -- user: pat:2696419 -- date: 2026-12-29T21:00:38.879Z` |
+| service_role | 4 | ~6.3k | 1581.32 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_fonte" FROM json_to_record(pgrst_payload.json_data) AS _("p_fonte" text) LIMIT $4) pgrst_body , LATERAL` |
+| postgres | ~50 | ~5.3k | 100.81 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| postgres | ~50 | ~4.2k | 80.18 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
+| postgres | ~50 | ~3.3k | 62.04 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
+| postgres | ~50 | ~3.2k | 60.54 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)` |
+| postgres | ~50 | ~3k | 55.92 | `SELECT n.nspname AS schema, t.relname AS "table", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth` |
+| service_role | ~70 | ~2.9k | 40.69 | `WITH pgrst_source AS (INSERT INTO "public"."produtos_espelho"("ativo", "categoria", "fonte", "material", "nome", "origem_atualizada_em", "origem_id", "sincronizado_em", "sku") SELECT "pgrst_body"."ativo", "pgrst_body"."c` |
 
 
 ## Conexões
 | usuário | estado | n |
 |---|---|---|
-| authenticator | idle | 2 |
-| pgbouncer | idle | 1 |
-| postgres | active | 2 |
+| authenticator | idle | 1 |
+| pgbouncer | idle | 2 |
+| postgres | active | 1 |
+| postgres | idle | 2 |
 | supabase_admin | idle | 2 |
 | supabase_admin |  | 1 |
 
@@ -280,7 +282,7 @@ _nenhum_
       "connected_cluster": 0,
       "db_connected": false,
       "healthy": true,
-      "node": "realtime@2600:1f18:67fc:ac01:32db:299b:daa:411c",
+      "node": "realtime@2600:1f18:67fc:ac01:7f4:bfe0:1136:79ba",
       "region": "us-east-1",
       "replication_connected": false
     },

@@ -4,9 +4,9 @@
 |---|---|
 | nome | ocr-screenshot |
 | status | ACTIVE |
-| versão | 782 |
+| versão | 783 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_3554c303-6294-48f3-8db6-4d4d247799a1_782/source/supabase/functions/ocr-screenshot/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_3554c303-6294-48f3-8db6-4d4d247799a1_783/source/supabase/functions/ocr-screenshot/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/ocr-screenshot |
 | fonte no repo | `supabase/functions/ocr-screenshot/` |
