@@ -78,10 +78,10 @@ export const ReportsPage = () => {
         description="Gere e visualize relatórios detalhados de atividades e produtividade."
         showBackButton={false}
         actions={
-            <Button size="sm" onClick={() => navigate("/reports/custom")} className="gap-2">
-              <Plus className="h-4 w-4" />
-              Novo Relatório
-            </Button>
+          <Button size="sm" onClick={() => navigate("/reports/custom")} className="gap-2">
+            <Plus className="h-4 w-4" />
+            Novo Relatório
+          </Button>
         }
       />
 

@@ -147,7 +147,7 @@ function portao(
   pedido: unknown,
   ehAdminDaEmpresa = true,
   empresaDoChamador: string | null = EMPRESA,
-  pedidoId: unknown = "p1",
+  pedidoId: unknown = "p1"
 ) {
   return portaoDoPedido({
     pedidoId,
@@ -203,9 +203,15 @@ Deno.test("pedido aberto de acesso ou portabilidade passa", () => {
 // consulta quebraria em SQL ou, pior, traria a base inteira da empresa.
 
 Deno.test("atividades, acessos e violacoes sao recortados pelo titular", () => {
-  assertEquals(recorteDoTitular(pedidoAberto(), "activities"), { coluna: "employee_id", valor: "e1" });
+  assertEquals(recorteDoTitular(pedidoAberto(), "activities"), {
+    coluna: "employee_id",
+    valor: "e1",
+  });
   assertEquals(recorteDoTitular(pedidoAberto(), "devices"), { coluna: "employee_id", valor: "e1" });
-  assertEquals(recorteDoTitular(pedidoAberto(), "violations"), { coluna: "employee_name", valor: "Fulano" });
+  assertEquals(recorteDoTitular(pedidoAberto(), "violations"), {
+    coluna: "employee_name",
+    valor: "Fulano",
+  });
 });
 
 Deno.test("cadastro e recortado pelo e-mail do titular", () => {

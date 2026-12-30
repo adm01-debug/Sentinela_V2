@@ -1,12 +1,6 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import {
-  Download,
-  Filter,
-  ShieldCheck,
-  ShieldX,
-  Clock,
-} from "lucide-react";
+import { Download, Filter, ShieldCheck, ShieldX, Clock } from "lucide-react";
 import { StatCard } from "@/components/StatCard";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { PageLayout } from "@/components/layout/PageLayout";
@@ -87,7 +81,6 @@ export default function LiveViewReportPage() {
   const { data, isLoading, isError, refetch } = useLiveViewReport(filters);
   const sessions = data?.sessions ?? [];
   const audit = data?.audit ?? [];
-
 
   return (
     <PageLayout>
