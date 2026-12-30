@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e58f05cf3c8a3178d5117ef6c691cb3eb4e7be96",
+  "sha": "6c563960c14556a445a6469deec42083f0527705",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-30 12:51 UTC",
+  "generated_at": "2026-12-30 13:16 UTC",
   "files_total": 2503,
   "code_files": 1847,
   "code_lines": 280934
@@ -141505,10 +141505,29 @@
   }
  },
  "git": {
-  "sha": "e58f05cf3c8a3178d5117ef6c691cb3eb4e7be96",
+  "sha": "6c563960c14556a445a6469deec42083f0527705",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "6c563960c",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "ci: Performance e Preview cancelam a rodada antiga (#1042)",
+    "files": [
+     ".github/workflows/performance.yml",
+     ".github/workflows/preview.yml"
+    ]
+   },
+   {
+    "sha": "323a00206",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(vercel): para de publicar previa da Vercel em ramo de agente (#1041)",
+    "files": [
+     "vercel.json"
+    ]
+   },
    {
     "sha": "e58f05cf3",
     "date": "2026-12-30",
@@ -142355,148 +142374,88 @@
      "src/pages/admin/SensitiveKeywordsPage.tsx",
      "src/pages/admin/SsoSettingsPage.tsx"
     ]
-   },
-   {
-    "sha": "17f8cd38f",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ui): padroniza altura de botões e campos e unifica o campo de busca (E054-E056) (#1008)",
-    "files": [
-     "src/components/BlockedIPsPanel.tsx",
-     "src/components/Header.tsx",
-     "src/components/ScreenCapturesCard.tsx",
-     "src/components/audit/AuditTrailPanel.tsx",
-     "src/components/auth/PasswordResetApprovalPanel.tsx",
-     "src/components/employees/EmployeeFilters.tsx",
-     "src/components/navigation/BackButton.tsx",
-     "src/components/security/GeoBlockingManager.tsx",
-     "src/components/security/IPWhitelistManager.tsx",
-     "src/components/ui/SearchInput.tsx",
-     "src/components/ui/__tests__/search-input.test.tsx",
-     "src/components/ui/index.ts",
-     "src/components/ui/input.tsx",
-     "src/pages/ApiKeysPage.tsx",
-     "src/pages/EmployeeCreatePage.tsx",
-     "src/pages/FontesSincronizacaoPage.tsx",
-     "src/pages/GeofenceViolationsPage.tsx",
-     "src/pages/MonitoringPage.tsx",
-     "src/pages/OrgChartPage.tsx",
-     "src/pages/ProjectsPage.tsx",
-     "src/pages/ScheduledReportsPage.tsx",
-     "src/pages/ScreenshotsPage.tsx",
-     "src/pages/Settings.tsx",
-     "src/pages/TeamDetailPage.tsx",
-     "src/pages/TeamsPage.tsx",
-     "src/pages/TimeClockPage.tsx",
-     "src/pages/TimesheetsPage.tsx",
-     "src/pages/UsersPage.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/WorkSchedulesPage.tsx",
-     "src/pages/admin/DlpFingerprintsPage.tsx",
-     "src/pages/admin/FeatureFlagsPage.tsx",
-     "src/pages/admin/KeystrokeDetailsPage.tsx",
-     "src/pages/admin/MessageTemplatesPage.tsx",
-     "src/pages/admin/MitreMappingPage.tsx",
-     "src/pages/admin/MonitoringPoliciesPage.tsx",
-     "src/pages/admin/PolicyExemptionsPage.tsx",
-     "src/pages/admin/SIEMPage.tsx",
-     "src/pages/admin/SensitiveKeywordsPage.tsx",
-     "src/pages/admin/ViolationRulesPage.tsx"
-    ]
-   },
-   {
-    "sha": "8dda972be",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: troca Acesso Bloqueado por convite ao aceite e explica o botao da foto (E067) (#1018)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/PolicyAcknowledgmentDialog.tsx",
-     "src/components/PolicyGate.tsx",
-     "src/test/policy-gate.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/UsersPage.tsx",
-    8
+    7
    ],
    [
     "src/pages/admin/DlpFingerprintsPage.tsx",
-    8
+    7
    ],
    [
     "src/components/auth/PasswordResetApprovalPanel.tsx",
-    7
+    6
    ],
    [
     "src/components/security/IPWhitelistManager.tsx",
-    7
+    6
    ],
    [
     "src/pages/admin/MitreMappingPage.tsx",
-    7
+    6
    ],
    [
     "src/pages/admin/PolicyExemptionsPage.tsx",
-    7
+    6
    ],
    [
     "src/pages/admin/SIEMPage.tsx",
-    7
+    6
    ],
    [
     "src/pages/admin/SensitiveKeywordsPage.tsx",
-    7
+    6
+   ],
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
+    5
    ],
    [
     "src/components/BlockedIPsPanel.tsx",
-    6
+    5
    ],
    [
     "src/pages/ApiKeysPage.tsx",
-    6
+    5
    ],
    [
     "src/pages/ProjectsPage.tsx",
-    6
+    5
    ],
    [
     "src/pages/TeamDetailPage.tsx",
-    6
+    5
    ],
    [
     "src/pages/TeamsPage.tsx",
-    6
+    5
    ],
    [
     "src/pages/WorkSchedulesPage.tsx",
-    6
+    5
    ],
    [
     "src/pages/admin/FeatureFlagsPage.tsx",
-    6
+    5
    ],
    [
     "src/pages/admin/KeystrokeDetailsPage.tsx",
-    6
+    5
    ],
    [
     "src/pages/admin/MessageTemplatesPage.tsx",
-    6
+    5
    ],
    [
     "src/pages/admin/MonitoringPoliciesPage.tsx",
-    6
+    5
    ],
    [
     "src/pages/admin/ViolationRulesPage.tsx",
-    6
-   ],
-   [
-    "src/components/security/GeoBlockingManager.tsx",
-    6
+    5
    ]
   ]
  }
