@@ -245,7 +245,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: input.tsx sem `value !== undefined ? value : internalValue` (0); FocusTimePage sem defaultValue
 
-
 ### E002 — Encostar os botões do topo na borda direita
 
 - Onda: 1 Quebras
@@ -1080,7 +1079,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: Header.tsx: `flex items-center gap-0.5` = 0, `ml-auto flex shrink-0 items-center` = 1
 
-
 ### E061 — Encurtar para até 250 ms as animações que hoje passam disso
 
 - Onda: 4 Componentes base
@@ -1137,7 +1135,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: —
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: UsersPage: `flex flex-1 items-center gap-4` = 0 e `flex min-w-0 flex-1 items-center gap-4` = 1
-
 
 ### E065 — Trocar cores soltas pelas do tema em senha, capturas, comentários e feedback
 
@@ -1198,7 +1195,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: GamificationPage: `flex items-center gap-4 p-4` = 0, linha do ranking com `gap-x-4 gap-y-3 sm:flex-nowrap`
 
-
 ### E069 — Trazer os indicadores do Dashboard para a primeira tela
 
 - Onda: 5 Telas das tarefas frequentes
@@ -1213,7 +1209,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: E057
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: DashboardPage: `<div className="flex items-center gap-2">` = 0 e `flex flex-wrap items-center gap-2` = 1
-
 
 ### E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos
 
@@ -1300,7 +1295,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: `Reda??es` e `S? alerta` = 0 ocorrencias em src
 
-
 ### E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos
 
 - Onda: 5 Telas das tarefas frequentes
@@ -1315,7 +1309,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: E051
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: heatmaps.tsx sem nenhuma cor solta `bg/text/border/fill/ring-<cor>-NNN` (0)
-
 
 ### E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros
 
@@ -1332,7 +1325,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: sem `flex justify-center gap-3/4` em Violacoes, Gamificacao e Funcionarios (0); legenda com `flex-wrap`
 
-
 ### E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos
 
 - Onda: 5 Telas das tarefas frequentes
@@ -1348,7 +1340,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: 6 telas com `flex-col gap-3 sm:flex-row`; `className="flex gap-2"` e `w-[220px]` fora das telas alvo
 
-
 ### E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado
 
 - Onda: 5 Telas das tarefas frequentes
@@ -1363,7 +1354,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: —
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: ComplianceFrameworksPage: `<TabsList className="flex-wrap">` = 0 e a nova TabsList com `overflow-x-auto sm:flex-wrap` = 1
-
 
 ### E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica
 
@@ -1394,7 +1384,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: zero `<AlertDialogAction ... bg-destructive` escrito a mao em src
 
-
 ### E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido
 
 - Onda: 5 Telas das tarefas frequentes
@@ -1410,7 +1399,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: zero `rounded-xl/2xl/[2px]` fora de Auth e NotFound (medido 8 antes; corretos aqui: cartaо -> rounded-md, logo e janela -> rounded-lg, rounded-t-xl -> rounded-t-lg)
 
-
 ### E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto
 
 - Onda: 5 Telas das tarefas frequentes
@@ -1425,7 +1413,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: E051
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: TimesheetsPage: `text-3xl` = 0 (passou a usar PageHeader) e `tabular-nums` = 3
-
 
 ### E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px
 
@@ -1456,7 +1443,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: OnboardingChecklist sem `space-y-2`/`border p-3` antigos (0); WelcomeBanner sem `to-transparent p-5`
 
-
 ### E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital
 
 - Onda: 5 Telas das tarefas frequentes
@@ -1486,7 +1472,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: MonitoringPage: `pt-4 text-center|text-xl|mt-8` = 0 e `<CollapsibleTrigger` = 1
 
-
 ### E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu
 
 - Onda: 5 Telas das tarefas frequentes
@@ -1501,7 +1486,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: E005
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: DevicesPage: `pt-4 text-center|justify-between p-4|emoji pessoa` = 0 (medido em utf-8) e Collapsible
-
 
 ## Onda 6 — Demais telas (9 etapas)
 
@@ -1534,7 +1518,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: ImageGallery sem `aspect-square` e com identificacao de cada captura
 
-
 ### E091 — Compactar indicadores, filtros e linhas em 4 telas de administração
 
 - Onda: 6 Demais telas
@@ -1549,7 +1532,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: E049, E051, E057
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: AttendancePage: `p-4 text-center` = 0 e tabela com `Collapsible`
-
 
 ### E092 — Usar o mesmo cabeçalho e a mesma margem nas telas de análise e relatório
 
@@ -2032,7 +2014,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: ProjectsPage: `Selecione um projeto`/`projeto a esquerda` = 0 e `isSelected ? null` = 0
 
-
 ### E126 — Dar nome aos filtros e botões só de ícone em violações, alertas e Slack
 
 - Onda: 8 Navegação e acessibilidade
@@ -2075,7 +2056,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: —
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: FocusTimePage: `space-y-6 p-6|<h1` = 0 e `r.interruptions > 5` = 0
-
 
 ### E129 — Devolver o foco ao botão que abriu a janela ao fechar
 
@@ -2335,7 +2315,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: AnalyticsProductivityPage: `<WeeklyRankingCard` = 1 (era 2) e `prod-range` = 0
 
-
 ### E147 — Testar sozinho se as telas principais cabem na largura e mostram 8 linhas
 
 - Onda: 10 Blindagem
@@ -2392,7 +2371,6 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: E045, E050, E140, E142
 - Status: [x]
 - Fechada em: 2026-12-31 · medido na main: ReportsPage: `<TableRow` = 2 e paginacao presente
-
 
 ## Backlog além das 150
 
