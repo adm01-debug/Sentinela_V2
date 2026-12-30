@@ -2370,7 +2370,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Impacto: B · Esforço: P · Risco: M
 - Depende de: E045, E050, E140, E142
 - Status: [x]
-- Fechada em: 2026-12-31 · medido na main: ReportsPage: `<TableRow` = 2 e paginacao presente
+- Fechada em: 2026-12-31 · medido na main: as 54 classes do aceite = 0, as variaveis do aceite = 0, `--radius-(md|lg)` = 2 (so no `@theme`, com 0.625rem/0.75rem), os 14 keyframes = 0; ficam `safe-area-` (8), `--elevation-` (12), `--z-index-` (7), `--shadow-elevation-3/4` (1 cada). Nesta data saiu a ultima sobra: o `@utility text-gradient` era codigo morto (as duas regras caem no mesmo `@layer utilities` e a de baixo vencia) e sumiu do build sem mudar o resultado na tela
 
 ## Backlog além das 150
 
