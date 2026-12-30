@@ -91,7 +91,6 @@ const ROTAS_DO_MENU = [
   "/admin/violation-rules",
   "/admin/live-view-report",
   "/admin/ice-diagnostics",
-  "/export",
   "/integrations",
   "/integrations/webhooks",
   "/integrations/whatsapp",
