@@ -19,10 +19,11 @@ export default function AdminSecurityPage() {
   const [tab, setTab] = useState<AdminSecurityTab>("security");
 
   return (
-    <div className="container mx-auto py-6">
+    <div className="space-y-6">
       <PageHeader
         title="Segurança"
         description="Score de segurança, MFA, dispositivos confiáveis, sessões, IPs bloqueados, geolocalização e aprovação de redefinição de senha."
+        showBackButton={false}
       />
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as AdminSecurityTab)}>
