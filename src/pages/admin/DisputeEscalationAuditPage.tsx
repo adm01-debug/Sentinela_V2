@@ -8,13 +8,11 @@ import {
   ShieldAlert,
   Activity,
   Heart,
-  Download,
   PlayCircle,
   Gauge,
   Loader2,
   BarChart3,
   XCircle,
-  FileText,
   LineChart as LineChartIcon,
 } from "lucide-react";
 import {
@@ -53,7 +51,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useChartColors } from "@/hooks/useChartColors";
-import { exportEscalationAuditPdf } from "@/utils/escalationAuditPdf";
 import { SlackIntegrationsCard } from "@/components/admin/SlackIntegrationsCard";
 import { SlackDlqCard } from "@/components/admin/SlackDlqCard";
 import { SlackWebhookMttrCard } from "@/components/admin/SlackWebhookMttrCard";
@@ -188,7 +185,7 @@ export default function DisputeEscalationAuditPage() {
   const recentErrors = errors24h.slice(0, 5);
 
   // Timeline de execuções por hora (últimas 24h) — expõe gaps do cron.
-  const timeline = useMemo(() => {
+  const timeline = (() => {
     const bucketMap = new Map<number, { ok: number; fail: number }>();
     for (let i = 23; i >= 0; i -= 1) {
       const ts = startOfHour(subHours(new Date(), i)).getTime();
@@ -207,7 +204,7 @@ export default function DisputeEscalationAuditPage() {
       fail: v.fail,
       total: v.ok + v.fail,
     }));
-  }, [last24h]);
+  })();
 
   // Filtro de severidade aplicado à tabela.
   const filteredRows = useMemo(
@@ -254,74 +251,6 @@ export default function DisputeEscalationAuditPage() {
     }
   }
 
-  function handleExportCsv() {
-    const header = [
-      "created_at",
-      "severity",
-      "dispute_id",
-      "hours_until_breach",
-      "push_delivered",
-      "status",
-      "duration_ms",
-      "error_message",
-    ];
-    const escape = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const lines = [
-      header.join(","),
-      ...rows.map((r) =>
-        [
-          r.created_at,
-          r.payload_summary?.severity ?? "",
-          r.payload_summary?.dispute_id ?? "",
-          r.payload_summary?.hours_until_breach ?? "",
-          r.payload_summary?.push_delivered ?? 0,
-          r.status ?? "",
-          r.duration_ms ?? "",
-          r.error_message ?? r.payload_summary?.title ?? "",
-        ]
-          .map(escape)
-          .join(",")
-      ),
-    ];
-    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `escalacoes-sla-${format(new Date(), "yyyy-MM-dd-HHmm")}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function handleExportPdf() {
-    try {
-      exportEscalationAuditPdf({
-        generatedAt: new Date(),
-        heartbeat: {
-          status: heartbeatStatus,
-          lastRun,
-          minutesSinceLastRun,
-        },
-        performance: { p50, p95, successRate, sampleSize: durations.length },
-        counts: { breached, critical, warning, total: rows.length },
-        errors24h: {
-          errorRate: errorRate24h,
-          total: last24h.length,
-          failed: errors24h.length,
-          recent: recentErrors.map((e) => ({
-            created_at: e.created_at,
-            status: e.status,
-            message: e.error_message ?? e.payload_summary?.title ?? "Falha desconhecida",
-          })),
-        },
-        histogram: histogram.map((h) => ({ label: h.label, count: h.count })),
-      });
-      toast.success("PDF gerado com sucesso");
-    } catch (err) {
-      toast.error("Falha ao gerar PDF", {
-        description: err instanceof Error ? err.message : "Erro desconhecido",
-      });
-    }
-  }
 
   return (
     <PageLayout>
@@ -337,24 +266,6 @@ export default function DisputeEscalationAuditPage() {
                 <PlayCircle className="mr-2 h-4 w-4" />
               )}
               Executar agora
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportCsv}
-              disabled={rows.length === 0}
-            >
-              <Download className="mr-2 h-4 w-4" />
-              Exportar CSV
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportPdf}
-              disabled={rows.length === 0}
-            >
-              <FileText className="mr-2 h-4 w-4" />
-              Exportar PDF
             </Button>
           </div>
         }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Plus, MoreVertical, Mail, Shield, Trash2, Download, FileText } from "lucide-react";
+import { Plus, MoreVertical, Mail, Shield, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 
@@ -25,8 +25,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useUsers, useDeleteUser } from "@/hooks/useUsers";
 import { ErrorEmptyState } from "@/components/EmptyStates";
-import { useExport } from "@/hooks/useExport";
-import { useFeature } from "@/lib/feature-flags/provider";
 import { useToast } from "@/hooks/use-toast";
 import { ROUTES, generateRoute } from "@/constants/routes";
 import { label, ROLE } from "@/constants/labels";
@@ -61,32 +59,6 @@ export default function UsersPage() {
     (u) => !search || u.name?.toLowerCase().includes(search.toLowerCase())
   );
 
-  const { exportCSV: exportarCSV, exportPDF, isExporting } = useExport<Record<string, unknown>>();
-  // A flag `export_pdf` e quem libera o botao de PDF: enquanto estiver desligada
-  // (default do banco), a tela exporta so CSV, como antes.
-  const { enabled: exportPdfEnabled } = useFeature("export_pdf");
-  const linhasUsuarios = (linhas: typeof filtered) =>
-    linhas.map((u) => ({
-      nome: u.name ?? "",
-      email: u.email ?? "",
-      perfil:
-        typeof u.role === "object"
-          ? String((u.role as { name?: string })?.name ?? "")
-          : String(u.role ?? ""),
-    }));
-  const exportarUsuarios = (linhas: typeof filtered) =>
-    exportarCSV(linhasUsuarios(linhas), { filename: "usuarios" });
-  const exportarUsuariosPDF = (linhas: typeof filtered) =>
-    exportPDF(linhasUsuarios(linhas), {
-      filename: "usuarios",
-      title: "Usuários",
-      columns: [
-        { key: "nome", header: "Nome" },
-        { key: "email", header: "E-mail" },
-        { key: "perfil", header: "Perfil" },
-      ],
-    });
-
   const handleDelete = () => {
     if (!deletingUserId) return;
     deleteUser.mutate(deletingUserId, {
@@ -107,37 +79,12 @@ export default function UsersPage() {
         title="Usuários"
         showBackButton={false}
         actions={
-          <div className="flex gap-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="gap-2"
-                  disabled={filtered.length === 0 || isExporting}
-                >
-                  <Download className="h-4 w-4" />
-                  Exportar
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => exportarUsuarios(filtered)}>
-                  <Download className="h-4 w-4" /> CSV
-                </DropdownMenuItem>
-                {exportPdfEnabled && (
-                  <DropdownMenuItem onSelect={() => void exportarUsuariosPDF(filtered)}>
-                    <FileText className="h-4 w-4" /> PDF
-                  </DropdownMenuItem>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Link to={ROUTES.ADMIN_USER_INVITE}>
-              <Button size="sm" className="gap-2">
-                <Plus className="h-4 w-4" />
-                Convidar
-              </Button>
-            </Link>
-          </div>
+          <Link to={ROUTES.ADMIN_USER_INVITE}>
+            <Button size="sm" className="gap-2">
+              <Plus className="h-4 w-4" />
+              Convidar
+            </Button>
+          </Link>
         }
       />
 

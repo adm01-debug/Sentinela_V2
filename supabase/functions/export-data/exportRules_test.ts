@@ -1,6 +1,8 @@
 import { assert, assertEquals, assertFalse } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   COLUNAS_FILTRAVEIS,
+  portaoDoPedido,
+  recorteDoTitular,
   csvEscape,
   contentTypeDe,
   filtrosPermitidos,
@@ -120,4 +122,115 @@ Deno.test("toCsv aplica o escape em cada celula", () => {
 Deno.test("contentType diz o charset para o download nao sair com acento trocado", () => {
   assertEquals(contentTypeDe("csv"), "text/csv; charset=utf-8");
   assertEquals(contentTypeDe("json"), "application/json");
+});
+
+// ---------------------------------------------------------------- portao
+// A extracao deixou de ser "quem esta logado baixa tudo": so passa com pedido
+// do titular aberto, do mesmo tipo que autoriza, na empresa de quem pede.
+
+const EMPRESA = "11111111-1111-1111-1111-111111111111";
+
+function pedidoAberto(extra: Record<string, unknown> = {}) {
+  return {
+    id: "p1",
+    request_type: "portability",
+    status: "pending",
+    subject_email: "fulano@empresa.com",
+    subject_name: "Fulano",
+    employee_id: "e1",
+    company_id: EMPRESA,
+    ...extra,
+  };
+}
+
+function portao(
+  pedido: unknown,
+  ehAdminDaEmpresa = true,
+  empresaDoChamador: string | null = EMPRESA,
+  pedidoId: unknown = "p1",
+) {
+  return portaoDoPedido({
+    pedidoId,
+    pedido: pedido as never,
+    ehAdminDaEmpresa,
+    empresaDoChamador,
+  });
+}
+
+Deno.test("quem nao e admin da empresa nao extrai", () => {
+  const r = portao(pedidoAberto(), false);
+  assertEquals(r.ok, false);
+  if (!r.ok) assertEquals(r.status, 403);
+});
+
+Deno.test("admin sem pedido do titular nao extrai", () => {
+  const r = portao(null, true, EMPRESA, "");
+  assertEquals(r.ok, false);
+  if (!r.ok) assertEquals(r.status, 409);
+});
+
+Deno.test("id de pedido inexistente nao extrai", () => {
+  const r = portao(null);
+  assertEquals(r.ok, false);
+  if (!r.ok) assertEquals(r.status, 409);
+});
+
+Deno.test("pedido de outra empresa e tratado como inexistente", () => {
+  const r = portao(pedidoAberto({ company_id: "outra" }));
+  assertEquals(r.ok, false);
+  if (!r.ok) assertEquals(r.status, 409);
+});
+
+Deno.test("pedido de eliminacao nao autoriza copia de dado", () => {
+  const r = portao(pedidoAberto({ request_type: "erasure" }));
+  assertEquals(r.ok, false);
+  if (!r.ok) assertEquals(r.status, 409);
+});
+
+Deno.test("pedido ja encerrado nao extrai de novo", () => {
+  const r = portao(pedidoAberto({ status: "fulfilled" }));
+  assertEquals(r.ok, false);
+  if (!r.ok) assertEquals(r.status, 409);
+});
+
+Deno.test("pedido aberto de acesso ou portabilidade passa", () => {
+  assertEquals(portao(pedidoAberto()).ok, true);
+  assertEquals(portao(pedidoAberto({ request_type: "access", status: "in_progress" })).ok, true);
+});
+
+// --------------------------------------------------------------- recorte
+// Cada tabela amarra o titular por coluna propria; com a coluna errada a
+// consulta quebraria em SQL ou, pior, traria a base inteira da empresa.
+
+Deno.test("atividades, acessos e violacoes sao recortados pelo titular", () => {
+  assertEquals(recorteDoTitular(pedidoAberto(), "activities"), { coluna: "employee_id", valor: "e1" });
+  assertEquals(recorteDoTitular(pedidoAberto(), "devices"), { coluna: "employee_id", valor: "e1" });
+  assertEquals(recorteDoTitular(pedidoAberto(), "violations"), { coluna: "employee_name", valor: "Fulano" });
+});
+
+Deno.test("cadastro e recortado pelo e-mail do titular", () => {
+  assertEquals(recorteDoTitular(pedidoAberto(), "employees"), {
+    coluna: "email",
+    valor: "fulano@empresa.com",
+  });
+});
+
+Deno.test("captura de teclado e clique usam o nome, como estao na tabela", () => {
+  assertEquals(recorteDoTitular(pedidoAberto(), "keystroke_logs"), {
+    coluna: "employee_name",
+    valor: "Fulano",
+  });
+  assertEquals(recorteDoTitular(pedidoAberto(), "click_logs"), {
+    coluna: "employee_name",
+    valor: "Fulano",
+  });
+});
+
+Deno.test("sem o dado que amarra o titular o recorte falha fechado", () => {
+  assertEquals(recorteDoTitular(pedidoAberto({ subject_name: null }), "keystroke_logs"), null);
+  assertEquals(recorteDoTitular(pedidoAberto({ subject_email: null }), "employees"), null);
+  assertEquals(recorteDoTitular(pedidoAberto({ employee_id: null }), "activities"), null);
+  // Violacao e captura usam o nome; sem nome nao ha como recortar.
+  assertEquals(recorteDoTitular(pedidoAberto({ subject_name: null }), "violations"), null);
+  assertEquals(recorteDoTitular(pedidoAberto({ subject_name: null }), "click_logs"), null);
 });

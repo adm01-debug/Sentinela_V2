@@ -2,20 +2,16 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Download,
-  FileSpreadsheet,
-  FileText,
   Filter,
   ShieldCheck,
   ShieldX,
   Clock,
 } from "lucide-react";
-import { toast } from "sonner";
 import { StatCard } from "@/components/StatCard";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -36,7 +32,6 @@ import {
 } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { useLiveViewReport, formatDuration } from "@/hooks/useLiveViewReport";
-import { exportLiveViewCsv, exportLiveViewPdf } from "@/utils/liveViewReportPdf";
 
 const CONSENT_META: Record<
   string,
@@ -93,36 +88,12 @@ export default function LiveViewReportPage() {
   const sessions = data?.sessions ?? [];
   const audit = data?.audit ?? [];
 
-  const periodLabel = `${new Date(fromDate).toLocaleDateString("pt-BR")} — ${new Date(toDate).toLocaleDateString("pt-BR")}`;
-  const agentLabel =
-    agentId === "all"
-      ? "Todos"
-      : (agents?.find((a) => a.id === agentId)?.employee_name ??
-        agents?.find((a) => a.id === agentId)?.key_name ??
-        agentId.slice(0, 8));
-
-  const handleCsv = () => {
-    if (!sessions.length) {
-      toast.warning("Sem dados para exportar.");
-      return;
-    }
-    exportLiveViewCsv(sessions, audit, periodLabel);
-    toast.success("CSV exportado.");
-  };
-  const handlePdf = () => {
-    if (!sessions.length) {
-      toast.warning("Sem dados para exportar.");
-      return;
-    }
-    exportLiveViewPdf(sessions, audit, periodLabel, agentLabel);
-    toast.success("PDF exportado.");
-  };
 
   return (
     <PageLayout>
       <PageHeader
         title="Relatório de Live View"
-        description="Auditoria completa das sessões de visualização remota, filtráveis por período e agente. Exporte para CSV ou PDF."
+        description="Auditoria completa das sessões de visualização remota, filtráveis por período e agente."
       />
 
       <Card className="border-border/60">
@@ -160,14 +131,6 @@ export default function LiveViewReportPage() {
                 ))}
               </SelectContent>
             </Select>
-          </div>
-          <div className="flex items-end gap-2">
-            <Button variant="outline" className="flex-1" onClick={handleCsv} disabled={isLoading}>
-              <FileSpreadsheet className="mr-2 size-4" /> CSV
-            </Button>
-            <Button className="flex-1" onClick={handlePdf} disabled={isLoading}>
-              <FileText className="mr-2 size-4" /> PDF
-            </Button>
           </div>
         </CardContent>
       </Card>

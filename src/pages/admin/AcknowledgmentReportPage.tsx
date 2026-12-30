@@ -1,7 +1,7 @@
 import { useMemo, useState, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import { format, subDays } from "date-fns";
-import { Download, FileText, ShieldCheck, Clock, BellOff, TrendingUp } from "lucide-react";
+import { ShieldCheck, Clock, BellOff, TrendingUp } from "lucide-react";
 import { Send } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ErrorEmptyState } from "@/components/EmptyStates";
@@ -29,7 +29,6 @@ import {
 } from "@/hooks/usePolicyAckPendings";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useAcknowledgmentReport, formatAckDuration } from "@/hooks/useAcknowledgmentReport";
-import { exportAcknowledgmentCsv, exportAcknowledgmentPdf } from "@/utils/acknowledgmentReportPdf";
 import { formatPercent } from "@/lib/utils/number";
 
 export default function AcknowledgmentReportPage() {
@@ -134,23 +133,6 @@ export default function AcknowledgmentReportPage() {
               value={employee}
               onChange={(e) => setEmployee(e.target.value)}
             />
-          </div>
-          <div className="flex items-end gap-2">
-            <Button
-              variant="outline"
-              disabled={!data || data.rows.length === 0}
-              onClick={() => data && exportAcknowledgmentCsv(data)}
-              className="gap-2"
-            >
-              <Download className="h-4 w-4" /> CSV
-            </Button>
-            <Button
-              disabled={!data || data.rows.length === 0}
-              onClick={() => data && exportAcknowledgmentPdf(data, params)}
-              className="gap-2"
-            >
-              <FileText className="h-4 w-4" /> PDF
-            </Button>
           </div>
         </CardContent>
       </Card>
