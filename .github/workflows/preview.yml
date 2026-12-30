@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+# Envio novo na mesma PR cancela a rodada anterior.
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   preview:
     runs-on: ubuntu-latest
