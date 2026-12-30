@@ -8,11 +8,6 @@ import { test, expect, type Page } from "@playwright/test";
 // Nenhuma senha e nenhum e-mail real e usado: o teste nao autentica, so diz
 // ao app "a sessao desta pessoa e X" e confere o que a tela faz com isso.
 
-// O supabase-js monta a chave do localStorage como
-// `sb-<primeiro rotulo do host de VITE_SUPABASE_URL>-auth-token`.
-// O .env do repo aponta para https://your-project.supabase.co -> "your-project".
-const API = "https://your-project.supabase.co";
-const CHAVE_SESSAO = "sb-your-project-auth-token";
 const ID_USUARIO = "00000000-0000-4000-8000-000000000001";
 // `type` e o nome exibido; o auth-js so separa totp/phone em `factor_type`.
 const FATOR_VERIFICADO = [
@@ -57,12 +52,40 @@ function tokenDeTeste(): string {
   ].join(".");
 }
 
+/**
+ * Descobre o host do Supabase que o bundle em uso carrega.
+ *
+ * A CI builda sem `.env` e o `client.ts` cai no placeholder
+ * (`https://placeholder.supabase.co`); uma maquina com `.env` usa o projeto
+ * real. Fixar a URL no teste reprovava so na CI, por isso a primeira
+ * requisicao que o app faz e que revela o endereco.
+ */
+async function hostDoSupabase(page: Page): Promise<string> {
+  const achado = new Promise<string>((resolve, reject) => {
+    const prazo = setTimeout(() => reject(new Error("o app nao chamou o Supabase")), 60_000);
+    page.on("request", (r) => {
+      const m = r.url().match(/^(https:\/\/[^/]+)\/rest\/v1\//);
+      if (m) {
+        clearTimeout(prazo);
+        resolve(m[1]);
+      }
+    });
+  });
+  await page.goto("/auth");
+  return achado;
+}
+
 /** Poe a sessao no navegador do teste e responde as consultas da carga inicial. */
 async function entrarComo(page: Page, conta: ReturnType<typeof usuario>, papel: Papel) {
+  const api = await hostDoSupabase(page);
+  // O supabase-js deriva a chave do localStorage do host de VITE_SUPABASE_URL:
+  // `sb-<primeiro rotulo do host>-auth-token`.
+  const chave = `sb-${new URL(api).hostname.split(".")[0]}-auth-token`;
+
   await page.addInitScript(
-    ([chave, token, u]) => {
+    ([k, token, u]) => {
       localStorage.setItem(
-        chave,
+        k,
         JSON.stringify({
           access_token: token,
           refresh_token: "refresh-de-teste",
@@ -73,13 +96,13 @@ async function entrarComo(page: Page, conta: ReturnType<typeof usuario>, papel: 
         })
       );
     },
-    [CHAVE_SESSAO, tokenDeTeste(), conta] as const
+    [chave, tokenDeTeste(), conta] as const
   );
-  await page.route(`${API}/auth/v1/user`, (route) =>
+  await page.route(`${api}/auth/v1/user`, (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(conta) })
   );
   // O papel que vale e o de user_roles (o metadata e editavel pelo usuario).
-  await page.route(`${API}/rest/v1/user_roles*`, (route) =>
+  await page.route(`${api}/rest/v1/user_roles*`, (route) =>
     route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -88,7 +111,7 @@ async function entrarComo(page: Page, conta: ReturnType<typeof usuario>, papel: 
   );
   // Fora do Supabase nao ha `feature_flags`; sem isso o gate de features
   // segura a tela e o teste mediria a espera, nao o guard.
-  await page.route(`${API}/rest/v1/feature_flags*`, (route) =>
+  await page.route(`${api}/rest/v1/feature_flags*`, (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: "[]" })
   );
 }
@@ -101,15 +124,6 @@ async function comPapel(page: Page, papel: Papel) {
 /** Conta logada com fator TOTP verificado — tem que pedir o codigo antes de abrir. */
 async function comSegundoFator(page: Page) {
   await entrarComo(page, { ...usuario("admin"), factors: FATOR_VERIFICADO }, "admin");
-  // O MFAVerify recarrega a lista de fatores para saber qual id usar no desafio;
-  // sem resposta o `factorId` fica nulo e o botao de verificar nunca habilita.
-  await page.route(`${API}/auth/v1/factors`, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ all: FATOR_VERIFICADO, totp: FATOR_VERIFICADO, phone: [] }),
-    })
-  );
 }
 
 const codigo = (page: Page) => page.locator("#mfa-code");
