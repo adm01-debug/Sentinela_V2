@@ -6,7 +6,7 @@
 | status | ACTIVE |
 | versão | 589 |
 | verify_jwt | sim |
-| entrypoint | file:///app/supabase/functions/admin-remove-user/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_015aa254-e151-430e-9fbf-89999a936f93_589/source/supabase/functions/admin-remove-user/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/admin-remove-user |
 | fonte no repo | `supabase/functions/admin-remove-user/` |

@@ -6,7 +6,7 @@
 | status | ACTIVE |
 | versão | 746 |
 | verify_jwt | não |
-| entrypoint | file:///app/supabase/functions/acknowledge-violation/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f9925d13-9d16-446d-bfbb-8295f2385458_746/source/supabase/functions/acknowledge-violation/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/acknowledge-violation |
 | fonte no repo | `supabase/functions/acknowledge-violation/` |
