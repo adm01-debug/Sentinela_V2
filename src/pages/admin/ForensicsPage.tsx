@@ -320,10 +320,11 @@ function CustodiaTab() {
  */
 export default function ForensicsPage() {
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <PageHeader
         title="Investigação Forense"
         description="Envelope auditável sobre a trilha imutável e o caso que agrupa os eventos de um incidente sob um responsável e um prazo. O hash é calculado pelo banco a partir dos registros reais — quem recebe o pacote consegue reconferir sem acesso ao sistema."
+        showBackButton={false}
       />
 
       <Tabs defaultValue="custódia" className="space-y-4">

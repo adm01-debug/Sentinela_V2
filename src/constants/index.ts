@@ -32,14 +32,6 @@ export const STATUS_COLORS = {
   pending: 'yellow',
 } as const;
 
-// Severity colors
-export const SEVERITY_COLORS = {
-  low: 'green',
-  medium: 'yellow',
-  high: 'orange',
-  critical: 'red',
-} as const;
-
 // File upload limits
 export const FILE_LIMITS = {
   MAX_SIZE: 10 * 1024 * 1024, // 10MB

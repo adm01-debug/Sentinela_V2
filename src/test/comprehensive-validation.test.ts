@@ -226,13 +226,6 @@ describe('App Constants', () => {
     expect(STATUS_COLORS).toHaveProperty('pending');
   });
 
-  it('SEVERITY_COLORS covers all levels', async () => {
-    const { SEVERITY_COLORS } = await import('@/constants');
-    expect(SEVERITY_COLORS).toHaveProperty('low');
-    expect(SEVERITY_COLORS).toHaveProperty('medium');
-    expect(SEVERITY_COLORS).toHaveProperty('high');
-    expect(SEVERITY_COLORS).toHaveProperty('critical');
-  });
 });
 
 // ---- 4. ERROR BOUNDARY ----
