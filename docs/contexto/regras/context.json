@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c9095cbb72449b4fb701f16469530bb0321365c9",
+  "sha": "71d084f110c58eadc73425f130de9887e1b7f8bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-30 18:20 UTC",
-  "files_total": 2506,
-  "code_files": 1850,
-  "code_lines": 281131
+  "generated_at": "2026-12-30 18:40 UTC",
+  "files_total": 2507,
+  "code_files": 1851,
+  "code_lines": 281780
  },
  "version": "1.3.2",
- "facts_hash": "7087d54485baa071",
+ "facts_hash": "683c351b89979220",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -271,7 +271,7 @@
   "languages": {
    ".ts": 796,
    ".tsx": 507,
-   ".sql": 490,
+   ".sql": 491,
    ".mjs": 43,
    ".py": 6,
    ".js": 5,
@@ -3988,27 +3988,27 @@
       "type": "text primary key",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261123220000_cron_secrets_auth_jobs.sql"
+      "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
      },
      {
       "name": "secret",
       "type": "text not null default replace(gen_random_uuid()::text, '-', '')",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261123220000_cron_secrets_auth_jobs.sql"
+      "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
      },
      {
       "name": "created_at",
       "type": "timestamptz not null default now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261123220000_cron_secrets_auth_jobs.sql"
+      "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
      }
     ],
     "constraints": [
      "constraint cron_secrets_secret_len check (length(secret) >= 32)"
     ],
-    "src": "supabase/migrations/20261123220000_cron_secrets_auth_jobs.sql",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
     "comment": "Segredos de cron: RLS ligada sem policy. Acesso somente por service_role.",
     "origin": "migration"
    },
@@ -13906,6 +13906,63 @@
     "constraints": [],
     "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
     "comment": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256.",
+    "origin": "migration"
+   },
+   "indicadores_360_leituras": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigserial PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+     },
+     {
+      "name": "lido_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+     },
+     {
+      "name": "consumidor",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+     },
+     {
+      "name": "ok",
+      "type": "boolean NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+     },
+     {
+      "name": "itens",
+      "type": "int",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+     },
+     {
+      "name": "contrato_versao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+     },
+     {
+      "name": "erro",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+    "comment": "Uma linha por chamada da porta indicadores-360. Prova da vigilia de 1 dia exigida pela E318.",
     "origin": "migration"
    },
    "_arquivo_gamification_leaderboard": {
@@ -27521,7 +27578,7 @@
     "args": "p_chave text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_estreia constant date := DATE '2027-01-05'; c_agente_parado constant interval := interval '24 hours'; v_empresa text; v_nome text; v_itens jsonb := '[]'::jsonb; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_inicio_mes date := date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo'))::date; v_fim_mes date := (date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo')) + interval '1 month - 1 day')::date; v_n int; v_resp int; v_valor numeric; v_total int; v_rec record; v_recorte jsonb; BEGIN SELECT c.nome, c.empresa_id INTO v_nome, v_empresa FROM public.indicadores_360_chaves c WHERE c.chave_hash = encode(extensions.digest(p_chave, 'sha256'), 'hex') AND c.ati …",
@@ -27534,12 +27591,43 @@
      "dsar_requests",
      "file_transfers",
      "indicadores_360_chaves",
+     "indicadores_360_leituras",
      "security_violations",
      "v_n",
      "v_nome",
      "v_resp",
      "violation_actions",
      "violation_disputes"
+    ]
+   },
+   "indicadores_360_vigia": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH l AS ( SELECT * FROM public.indicadores_360_leituras WHERE lido_em >= now() - interval '7 days' ), janela AS ( SELECT * FROM l WHERE lido_em >= now() - interval '24 hours' ) SELECT jsonb_build_object( 'contrato_versao', '1', 'iniciada_em', (SELECT to_char(min(lido_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD\"T\"HH24:MI:SS') || '-03:00' FROM l), 'ultima_leitura_em', (SELECT to_char(max(lido_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD\"T\"HH24:MI:SS') || '-03:00' FROM l), 'ultima_com_sucesso',(SELECT to_char(max(lido_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD\"T\"HH24:MI:SS') FROM l WHERE ok), 'leituras_24h', (SELECT count(*) FROM janela), 'falhas_24h', (SELECT count(*) FROM …",
+    "raises": [],
+    "tables": [
+     "indicadores_360_leituras",
+     "janela",
+     "l",
+     "now"
+    ]
+   },
+   "registrar_vigia_indicadores_360": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_minutos int; BEGIN SELECT (public.indicadores_360_vigia()->>'minutos_desde_a_ultima_leitura')::int INTO v_minutos; IF v_minutos IS NULL OR v_minutos >= 1440 THEN INSERT INTO public.indicadores_360_leituras (consumidor, ok, erro) VALUES (NULL, false, 'sem_leitura_24h'); END IF; END;",
+    "raises": [],
+    "tables": [
+     "indicadores_360_leituras",
+     "v_minutos"
     ]
    },
    "Args": {
@@ -29841,6 +29929,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "indicadores_360_leituras_lido_em_idx",
+    "table": "indicadores_360_leituras",
+    "columns": "lido_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
    }
   ],
   "cron_jobs": [],
@@ -30283,6 +30379,7 @@
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
    "supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql",
+   "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
    "src/integrations/supabase/types.ts"
@@ -30469,7 +30566,8 @@
    "edr_consoles": "enabled",
    "edr_deteccoes": "enabled",
    "edr_acoes": "enabled",
-   "indicadores_360_chaves": "enabled"
+   "indicadores_360_chaves": "enabled",
+   "indicadores_360_leituras": "enabled"
   },
   "grants": [
    {
@@ -33535,6 +33633,70 @@
     "objkind": "function",
     "roles": "anon, authenticated",
     "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_leituras",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "indicadores_360_leituras",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_sentinela",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_sentinela",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_vigia",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_vigia",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_vigia_indicadores_360",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_vigia_indicadores_360",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
    }
   ],
   "raises": [
@@ -33676,7 +33838,7 @@
    {
     "function": "indicadores_360_sentinela",
     "msg": "chave invalida para indicadores-360",
-    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
    }
   ],
   "seed": [],
@@ -33737,7 +33899,8 @@
    "table:forensic_case_activity": "Trilha append-only do caso forense: quem abriu, atribuiu, mudou prazo, fechou.",
    "column:collaboration_connectors.secret_ref": "Nome do secret (Vault/edge env). O token em si nunca e gravado nesta tabela.",
    "table:threat_intel_settings": "Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin.",
-   "table:indicadores_360_chaves": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256."
+   "table:indicadores_360_chaves": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256.",
+   "table:indicadores_360_leituras": "Uma linha por chamada da porta indicadores-360. Prova da vigilia de 1 dia exigida pela E318."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -41434,8 +41597,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 201,
-   "lines": 18673,
+   "files": 202,
+   "lines": 19322,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -45817,6 +45980,7 @@
    "employee_locations",
    "evidence_export_items",
    "indicadores_360_chaves",
+   "indicadores_360_leituras",
    "keystroke_logs_partitioned",
    "keystroke_logs_partitioned_2025_12",
    "keystroke_logs_partitioned_2026_01",
@@ -59422,6 +59586,21 @@
     "rule": "default now()"
    },
    {
+    "table": "indicadores_360_leituras",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "indicadores_360_leituras",
+    "column": "lido_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "indicadores_360_leituras",
+    "column": "ok",
+    "rule": "obrigatório"
+   },
+   {
     "table": "achievements",
     "column": "id",
     "rule": "obrigatório"
@@ -70315,6 +70494,22 @@
    },
    {
     "file": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
+    "line": "c_agente_parado constant interval := interval '24 hours';"
+   },
+   {
+    "file": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+    "line": "'dbname=%s host=%s port=%s user=%s password=%s connect_timeout=3',"
+   },
+   {
+    "file": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+    "line": "WHERE lido_em >= now() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+    "line": "WHERE lido_em >= now() - interval '7 days'"
+   },
+   {
+    "file": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
     "line": "c_agente_parado constant interval := interval '24 hours';"
    }
   ],
@@ -88766,7 +88961,7 @@
     "args": "p_chave text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_estreia constant date := DATE '2027-01-05'; c_agente_parado constant interval := interval '24 hours'; v_empresa text; v_nome text; v_itens jsonb := '[]'::jsonb; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_inicio_mes date := date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo'))::date; v_fim_mes date := (date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo')) + interval '1 month - 1 day')::date; v_n int; v_resp int; v_valor numeric; v_total int; v_rec record; v_recorte jsonb; BEGIN SELECT c.nome, c.empresa_id INTO v_nome, v_empresa FROM public.indicadores_360_chaves c WHERE c.chave_hash = encode(extensions.digest(p_chave, 'sha256'), 'hex') AND c.ati …",
@@ -88779,12 +88974,43 @@
      "dsar_requests",
      "file_transfers",
      "indicadores_360_chaves",
+     "indicadores_360_leituras",
      "security_violations",
      "v_n",
      "v_nome",
      "v_resp",
      "violation_actions",
      "violation_disputes"
+    ]
+   },
+   "indicadores_360_vigia": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH l AS ( SELECT * FROM public.indicadores_360_leituras WHERE lido_em >= now() - interval '7 days' ), janela AS ( SELECT * FROM l WHERE lido_em >= now() - interval '24 hours' ) SELECT jsonb_build_object( 'contrato_versao', '1', 'iniciada_em', (SELECT to_char(min(lido_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD\"T\"HH24:MI:SS') || '-03:00' FROM l), 'ultima_leitura_em', (SELECT to_char(max(lido_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD\"T\"HH24:MI:SS') || '-03:00' FROM l), 'ultima_com_sucesso',(SELECT to_char(max(lido_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD\"T\"HH24:MI:SS') FROM l WHERE ok), 'leituras_24h', (SELECT count(*) FROM janela), 'falhas_24h', (SELECT count(*) FROM …",
+    "raises": [],
+    "tables": [
+     "indicadores_360_leituras",
+     "janela",
+     "l",
+     "now"
+    ]
+   },
+   "registrar_vigia_indicadores_360": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_minutos int; BEGIN SELECT (public.indicadores_360_vigia()->>'minutos_desde_a_ultima_leitura')::int INTO v_minutos; IF v_minutos IS NULL OR v_minutos >= 1440 THEN INSERT INTO public.indicadores_360_leituras (consumidor, ok, erro) VALUES (NULL, false, 'sem_leitura_24h'); END IF; END;",
+    "raises": [],
+    "tables": [
+     "indicadores_360_leituras",
+     "v_minutos"
     ]
    },
    "Args": {
@@ -89025,7 +89251,7 @@
    {
     "function": "indicadores_360_sentinela",
     "msg": "chave invalida para indicadores-360",
-    "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
    }
   ],
   "db_generated": [],
@@ -92399,6 +92625,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "indicadores_360_leituras": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "internet_access_rules": {
     "rls": "enabled",
     "SELECT": [
@@ -94317,7 +94550,8 @@
    "supabase/migrations/20261223140000_integration_mining.sql",
    "supabase/migrations/20261223160000_coaching_nudges.sql",
    "supabase/migrations/20261223180000_sentimento_colaboracao.sql",
-   "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
+   "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
   ],
   "security_definer_fns": [
    "add_employee_points",
@@ -94373,6 +94607,7 @@
    "has_permission",
    "has_role",
    "indicadores_360_sentinela",
+   "indicadores_360_vigia",
    "ip_bypasses_rate_limit",
    "is_company_admin",
    "is_country_blocked",
@@ -94392,6 +94627,7 @@
    "process_roi",
    "record_backup_probe",
    "redact_audit_log_pii",
+   "registrar_vigia_indicadores_360",
    "resolve_rate_limit",
    "resolve_sso_provider",
    "resolve_storage_region",
@@ -97492,6 +97728,70 @@
     "objkind": "function",
     "roles": "anon, authenticated",
     "src": "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_leituras",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "indicadores_360_leituras",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_sentinela",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_sentinela",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_vigia",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_vigia",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_vigia_indicadores_360",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_vigia_indicadores_360",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
    }
   ],
   "guards": [
@@ -98272,6 +98572,7 @@
    "indicadores_360_chaves": [
     "criado_em"
    ],
+   "indicadores_360_leituras": [],
    "_arquivo_gamification_leaderboard": [
     "updated_at"
    ],
@@ -99623,7 +99924,7 @@
    "`colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`forensic_cases.status` tem valores ['closed', 'investigating', 'open', 'pending_action'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`edr_acoes.status` tem valores ['enviada', 'falhou', 'pendente', 'recusada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "220/248 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
+   "220/249 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -141560,6 +141861,17 @@
    "path": "supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql",
    "lines": 26
   },
+  "supabase/migrations/20261230120000_vigia_indicadores_360.sql": {
+   "path": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+   "lines": 649,
+   "temporal": [
+    "'dbname=%s host=%s port=%s user=%s password=%s connect_timeout=3',",
+    "WHERE lido_em >= now() - interval '24 hours'",
+    "WHERE lido_em >= now() - interval '7 days'",
+    "c_agente_parado constant interval := interval '24 hours';"
+   ],
+   "uses_service_role": true
+  },
   "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql": {
    "path": "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "lines": 42
@@ -141570,10 +141882,28 @@
   }
  },
  "git": {
-  "sha": "c9095cbb72449b4fb701f16469530bb0321365c9",
+  "sha": "71d084f110c58eadc73425f130de9887e1b7f8bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "71d084f11",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(sentinela): vigia de 1 dia da porta indicadores-360 (E318) (#1047)",
+    "files": [
+     "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+    ]
+   },
+   {
+    "sha": "61d002481",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(infra): deploy deixa de aplicar migrations de branch nao mergeada (#1048)",
+    "files": [
+     ".github/workflows/deploy.yml"
+    ]
+   },
    {
     "sha": "c9095cbb7",
     "date": "2026-12-30",
@@ -142023,200 +142353,15 @@
     "author": "adm01-debug",
     "subject": "feat(ui): 8 funcionarios visiveis na primeira tela e graficos recolhidos (E070) (#1021)",
     "files": []
-   },
-   {
-    "sha": "4f388634e",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ui): 8 alertas na primeira tela e graficos recolhidos (E071) (#1022)",
-    "files": [
-     "src/components/AIInsightsPanel.tsx",
-     "src/components/AlertFilters.tsx",
-     "src/components/AnomalyDetectionPanel.tsx",
-     "src/components/ApplicationRuleRow.tsx",
-     "src/components/BehaviorPatternsPanel.tsx",
-     "src/components/BlockedIPsPanel.tsx",
-     "src/components/DateRangePicker.tsx",
-     "src/components/EmployeeHeader.tsx",
-     "src/components/EmptyStates.tsx",
-     "src/components/Header.tsx",
-     "src/components/LiveViewCard.tsx",
-     "src/components/MFAEnroll.tsx",
-     "src/components/MFASettings.tsx",
-     "src/components/MFAVerify.tsx",
-     "src/components/PWAInstallPrompt.tsx",
-     "src/components/SavedFiltersBar.tsx",
-     "src/components/ScreenCapturesCard.tsx",
-     "src/components/ViolationActionsTimeline.tsx",
-     "src/components/ViolationCommentsPanel.tsx",
-     "src/components/WelcomeBanner.tsx",
-     "src/components/admin/ForensicCasesTab.tsx",
-     "src/components/admin/SlackDlqCard.tsx",
-     "src/components/admin/SlackIntegrationsCard.tsx",
-     "src/components/admin/SlackWebhookMttrCard.tsx",
-     "src/components/audit/AuditTrailPanel.tsx",
-     "src/components/auth/PasswordResetApprovalPanel.tsx",
-     "src/components/auth/PasswordResetRequestForm.tsx",
-     "src/components/auth/SsoLoginButton.tsx",
-     "src/components/compliance/DeleteSubjectDataDialog.tsx",
-     "src/components/compliance/MyDsarRequestsCard.tsx",
-     "src/components/dashboard/NotificationsWidget.tsx",
-     "src/components/dashboard/PresentationMode.tsx",
-     "src/components/employees/DeviceAssignDialog.tsx",
-     "src/components/employees/EmployeeFilters.tsx",
-     "src/components/employees/EmployeeFormDialog.tsx",
-     "src/components/employees/EmployeeTable.tsx",
-     "src/components/employees/ForensicTimelineTab.tsx",
-     "src/components/exports/XlsxExportButton.tsx",
-     "src/components/gamification/EmployeeGamificationPanel.tsx",
-     "src/components/geofence/GeofencePositionCheck.tsx",
-     "src/components/navigation/BackButton.tsx",
-     "src/components/onboarding/OnboardingChecklist.tsx",
-     "src/components/productivity/AppCategoryManager.tsx",
-     "src/components/reports/ReportRunsPanel.tsx",
-     "src/components/security/ChangePasswordForm.tsx",
-     "src/components/security/GeoBlockingManager.tsx",
-     "src/components/security/IPWhitelistManager.tsx",
-     "src/components/security/KnownDevicesPanel.tsx",
-     "src/components/security/MFAPhoneEnroll.tsx",
-     "src/components/security/MFAStatusTab.tsx",
-     "src/components/security/ReauthDialog.tsx",
-     "src/components/security/SecurityScoreCard.tsx",
-     "src/components/security/SessionDevicesPanel.tsx",
-     "src/components/security/UnifiedMFAPanel.tsx",
-     "src/components/security/WebAuthnSettings.tsx",
-     "src/components/settings/BrowserPushCard.tsx",
-     "src/components/ui/DatePicker.tsx",
-     "src/components/ui/ErrorFallback.tsx",
-     "src/components/ui/Feedback.tsx",
-     "src/components/ui/SearchInput.tsx",
-     "src/components/ui/__tests__/search-input.test.tsx",
-     "src/components/ui/alert-dialog.tsx",
-     "src/components/ui/button.tsx",
-     "src/components/ui/index.ts",
-     "src/components/ui/input.tsx",
-     "src/components/versions/EntityVersionsPanel.tsx",
-     "src/components/violations/ViolationAcknowledgeDialog.tsx",
-     "src/pages/AIAnalysisPage.tsx",
-     "src/pages/ActivityDetailPage.tsx",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/AgentOnboardingPage.tsx",
-     "src/pages/AlertsPage.tsx",
-     "src/pages/AnalyticsProductivityPage.tsx",
-     "src/pages/ApiDocsPage.tsx",
-     "src/pages/ApiKeysPage.tsx",
-     "src/pages/Auth.tsx",
-     "src/pages/BillingSettingsPage.tsx",
-     "src/pages/CompliancePage.tsx",
-     "src/pages/CustomMetricsPage.tsx",
-     "src/pages/CustomReportsPage.tsx",
-     "src/pages/DashboardPage.tsx",
-     "src/pages/DataExportPage.tsx",
-     "src/pages/DepartmentsPage.tsx",
-     "src/pages/DevicesPage.tsx",
-     "src/pages/EmployeeCreatePage.tsx",
-     "src/pages/EmployeeDetailPage.tsx",
-     "src/pages/EmployeesPage.tsx",
-     "src/pages/FontesSincronizacaoPage.tsx",
-     "src/pages/GeofenceViolationsPage.tsx",
-     "src/pages/GeofencingPage.tsx",
-     "src/pages/InternetAccessPage.tsx",
-     "src/pages/LiveViewPage.tsx",
-     "src/pages/MonitoringPage.tsx",
-     "src/pages/MonitoringPoliciesPage.tsx",
-     "src/pages/NotificationSettingsPage.tsx",
-     "src/pages/OrgChartPage.tsx",
-     "src/pages/ProfileSettingsPage.tsx",
-     "src/pages/ProjectsPage.tsx",
-     "src/pages/ResetPasswordPage.tsx",
-     "src/pages/RolesPage.tsx",
-     "src/pages/ScheduledReportsPage.tsx",
-     "src/pages/ScreenshotDetailPage.tsx",
-     "src/pages/ScreenshotsPage.tsx",
-     "src/pages/Settings.tsx",
-     "src/pages/SmartRecommendationsPage.tsx",
-     "src/pages/TeamDetailPage.tsx",
-     "src/pages/TeamsPage.tsx",
-     "src/pages/TimeClockPage.tsx",
-     "src/pages/TimesheetsPage.tsx",
-     "src/pages/TrendForecastPage.tsx",
-     "src/pages/UsersPage.tsx",
-     "src/pages/VerifyReportPage.tsx",
-     "src/pages/ViolationDetailPage.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/WebhooksPage.tsx",
-     "src/pages/WorkSchedulesPage.tsx",
-     "src/pages/__tests__/Employees.test.tsx",
-     "src/pages/admin/AppConfigPage.tsx",
-     "src/pages/admin/CoachingNudgesPage.tsx",
-     "src/pages/admin/ComplianceFrameworksPage.tsx",
-     "src/pages/admin/DLPPoliciesPage.tsx",
-     "src/pages/admin/DLPRedactionLogPage.tsx",
-     "src/pages/admin/DisputeEscalationAuditPage.tsx",
-     "src/pages/admin/DisputeMetricsPage.tsx",
-     "src/pages/admin/DlpFingerprintsPage.tsx",
-     "src/pages/admin/DsarRequestsPage.tsx",
-     "src/pages/admin/EdrConsolesPage.tsx",
-     "src/pages/admin/FeatureFlagsPage.tsx",
-     "src/pages/admin/FileTransfersPage.tsx",
-     "src/pages/admin/FinopsPage.tsx",
-     "src/pages/admin/ForensicsPage.tsx",
-     "src/pages/admin/IceDiagnosticsPage.tsx",
-     "src/pages/admin/KeystrokeDetailsPage.tsx",
-     "src/pages/admin/LiveViewReportPage.tsx",
-     "src/pages/admin/MessageTemplatesPage.tsx",
-     "src/pages/admin/MitreMappingPage.tsx",
-     "src/pages/admin/MobileMonitoringPage.tsx",
-     "src/pages/admin/MonitoringPoliciesPage.tsx",
-     "src/pages/admin/PlanRequestsPage.tsx",
-     "src/pages/admin/PolicyExemptionsPage.tsx",
-     "src/pages/admin/RateLimitDashboardPage.tsx",
-     "src/pages/admin/RetentionPoliciesPage.tsx",
-     "src/pages/admin/SIEMPage.tsx",
-     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
-     "src/pages/admin/SensitiveKeywordsPage.tsx",
-     "src/pages/admin/SessionRecordingsPage.tsx",
-     "src/pages/admin/SsoSettingsPage.tsx",
-     "src/pages/admin/ThreatIntelPage.tsx",
-     "src/pages/admin/ViolationRulesPage.tsx",
-     "src/pages/dev/VerifyReportSimulatorPage.tsx"
-    ]
-   },
-   {
-    "sha": "ca1d1c55d",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "docs: marca no PLANO-150 as 30 etapas que ja estao implementadas na main (#1025)",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "src/pages/UsersPage.tsx",
-    5
+    4
    ],
    [
     "src/pages/admin/DlpFingerprintsPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/ForensicsPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/MitreMappingPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/PolicyExemptionsPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/SIEMPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/SensitiveKeywordsPage.tsx",
     4
    ],
    [
@@ -142224,27 +142369,7 @@
     3
    ],
    [
-    "src/components/Header.tsx",
-    3
-   ],
-   [
-    "src/components/WelcomeBanner.tsx",
-    3
-   ],
-   [
-    "src/pages/TimesheetsPage.tsx",
-    3
-   ],
-   [
-    "src/pages/admin/DLPPoliciesPage.tsx",
-    3
-   ],
-   [
-    "src/pages/admin/EdrConsolesPage.tsx",
-    3
-   ],
-   [
-    "src/pages/admin/ThreatIntelPage.tsx",
+    "src/pages/admin/ForensicsPage.tsx",
     3
    ],
    [
@@ -142252,24 +142377,64 @@
     3
    ],
    [
-    "src/pages/AdminTelemetriaPage.tsx",
+    "src/pages/admin/MitreMappingPage.tsx",
     3
    ],
    [
-    "src/pages/EmployeesPage.tsx",
+    "src/pages/admin/PolicyExemptionsPage.tsx",
     3
    ],
    [
-    "src/pages/ViolationsPage.tsx",
+    "src/pages/admin/SIEMPage.tsx",
     3
    ],
    [
-    "src/pages/admin/DsarRequestsPage.tsx",
+    "src/pages/admin/SensitiveKeywordsPage.tsx",
     3
    ],
    [
-    "src/components/BlockedIPsPanel.tsx",
+    "src/pages/dev/DesignSystemPage.tsx",
     3
+   ],
+   [
+    ".github/workflows/deploy.yml",
+    2
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    2
+   ],
+   [
+    "src/components/Header.tsx",
+    2
+   ],
+   [
+    "src/components/WelcomeBanner.tsx",
+    2
+   ],
+   [
+    "src/pages/AdminSecurityPage.tsx",
+    2
+   ],
+   [
+    "src/pages/TimesheetsPage.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/DLPIncidentsPage.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/DLPPoliciesPage.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/EdrConsolesPage.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/ThreatIntelPage.tsx",
+    2
    ]
   ]
  }

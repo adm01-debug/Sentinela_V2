@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9095cbb72` · branch `main` · 2026-12-30 18:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71d084f110` · branch `main` · 2026-12-30 18:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -107,6 +107,7 @@
 | `geofences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `incident_mitre_mapping` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `indicadores_360_chaves` | Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256. | 7 colunas | migration |
+| `indicadores_360_leituras` | Uma linha por chamada da porta indicadores-360. Prova da vigilia de 1 dia exigida pela E318. | 7 colunas | migration |
 | `internet_access_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `internet_access_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `keystroke_details` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -306,8 +307,7 @@
 | `SEVERIDADES_VIOLACAO` (TS) | "critical", "high", "medium", "low" |  | `src/hooks/useEmployeeViolations.ts` |
 | `ExportFormat` (TS) | csv \| excel \| pdf \| json |  | `src/hooks/useExport.ts` |
 | `FeedbackCategory` (TS) | geral \| bug \| sugestao \| elogio |  | `src/hooks/useFeedback.ts` |
-| `TransferVerdict` (TS) | allowed \| blocked \| flagged |  | `src/hooks/useFileTransfers.ts` |
-| … +212 linhas — lista completa em `context.json` | | | |
+| … +213 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -460,7 +460,7 @@ _nenhum item encontrado_
 - `colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `forensic_cases.status` tem valores ['closed', 'investigating', 'open', 'pending_action'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `edr_acoes.status` tem valores ['enviada', 'falhou', 'pendente', 'recusada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 220/248 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
+- 220/249 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

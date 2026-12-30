@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9095cbb72` · branch `main` · 2026-12-30 18:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71d084f110` · branch `main` · 2026-12-30 18:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `behavioral_baselines` | `sample_size` | default 0 |
 | `behavioral_baselines` | `period_days` | default 30 |
 | `behavioral_baselines` | `insufficient_data` | default false |
-| … +1501 linhas — lista completa em `context.json` | | |
+| … +1504 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -730,7 +730,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_evidence_export` | intervalo invalido: % a % | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
 | `create_evidence_export` | nenhum registro de auditoria no intervalo/filtro informado | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
 | `edr_expurgar_antigas` | janela_minima_30_dias | `supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql` |
-| `indicadores_360_sentinela` | chave invalida para indicadores-360 | `supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql` |
+| `indicadores_360_sentinela` | chave invalida para indicadores-360 | `supabase/migrations/20261230120000_vigia_indicadores_360.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2861,6 +2861,10 @@ _nenhum item encontrado_
 | `current_period_end timestamptz NOT NULL DEFAULT now() + interval '30 days',` | `supabase/migrations/20261122040000_create_missing_config_tables.sql` |
 | `due_at timestamptz NOT NULL DEFAULT (now() + interval '15 days'),` | `supabase/migrations/20261202080000_dsar_requests.sql` |
 | `c_agente_parado constant interval := interval '24 hours';` | `supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql` |
+| `'dbname=%s host=%s port=%s user=%s password=%s connect_timeout=3',` | `supabase/migrations/20261230120000_vigia_indicadores_360.sql` |
+| `WHERE lido_em >= now() - interval '24 hours'` | `supabase/migrations/20261230120000_vigia_indicadores_360.sql` |
+| `WHERE lido_em >= now() - interval '7 days'` | `supabase/migrations/20261230120000_vigia_indicadores_360.sql` |
+| `c_agente_parado constant interval := interval '24 hours';` | `supabase/migrations/20261230120000_vigia_indicadores_360.sql` |
 
 ### H.3 Limites de paginação
 
