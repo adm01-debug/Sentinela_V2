@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c563960c1` · branch `main` · 2026-12-30 13:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d13258fa12` · branch `main` · 2026-12-30 14:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3325,7 +3325,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2747 testes em 240 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2746 testes em 240 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3333,7 +3333,7 @@ _nenhum item encontrado_
 | `src/test/hooks-core.test.ts` | 80 | useToggle · defaults to false · starts with initial value · toggles value … |
 | `src/test/improvements-verification.test.ts` | 80 | Improvement 1: Reusable Chart Library · Module exports · exports BaseLineChart · exports BaseAreaChart … |
 | `src/test/telemetry.test.ts` | 80 | Telemetria de Queries - Suite Completa · 1. TelemetryRow Interface · 1.01 - cria row com defaults corretos · 1.02 - override de campos funciona … |
-| `src/test/comprehensive-validation.test.ts` | 78 | Auth Utils · isTokenExpired · returns true for malformed token · returns true for empty string … |
+| `src/test/comprehensive-validation.test.ts` | 77 | Auth Utils · isTokenExpired · returns true for malformed token · returns true for empty string … |
 | `src/test/mitre-mapping.test.tsx` | 60 | confidence helpers · converte confianca em porcentagem inteira · nao quebra com valor invalido · rotula a confianca em faixas … |
 | `src/test/security-extended.test.ts` | 59 | Stress Tests · should handle 1000 violations in memory · should filter all resolved from large dataset · should correctly count mixed severity in large dataset … |
 | `src/test/dlp-fingerprints.test.tsx` | 53 | normalizeText · colapsa espacos e quebras de linha · texto vazio continua vazio · chunkText … |
