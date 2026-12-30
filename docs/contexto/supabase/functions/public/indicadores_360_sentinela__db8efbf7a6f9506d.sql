@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.indicadores_360_sentinela(p_chave text)
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE
@@ -31,6 +31,23 @@ BEGIN
    LIMIT 1;
 
   IF v_nome IS NULL THEN
+    -- Recusa tambem e leitura: entra na vigilia com ok = false, para o job
+    -- perceber quando o consumidor comeca a errar a chave e parar de ler.
+    --
+    -- Precisa gravar por fora da transacao: o RAISE abaixo desfaz tudo que a
+    -- chamada gravou, inclusive dentro de bloco EXCEPTION (medido em ensaio,
+    -- Postgres 17). dblink grava e confirma na propria conexao; a senha vive
+    -- em `cron_secrets`, que so service_role le. Se o dblink falhar, a recusa
+    -- continua respondendo 42501 -- so nao fica registrada.
+    BEGIN
+      PERFORM dblink_exec(
+        'vigia360-receita',
+        $sql$INSERT INTO public.indicadores_360_leituras (consumidor, ok, erro)
+             VALUES (NULL, false, 'chave_invalida')$sql$
+      );
+    EXCEPTION WHEN OTHERS THEN
+      NULL;
+    END;
     RAISE EXCEPTION 'chave invalida para indicadores-360' USING ERRCODE = '42501';
   END IF;
 
@@ -38,7 +55,12 @@ BEGIN
   v_recorte := jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', NULL, 'cliente', NULL, 'ramo', NULL, 'produto', NULL);
 
   -- Antes da estreia nada e real: responde o envelope, sem item.
+  -- Mesmo sem item a chamada e leitura: grava antes do RETURN, senao a vigilia
+  -- so comecaria a contar em 2027-01-05 e o dia de prova ficaria em branco.
   IF v_hoje < c_estreia THEN
+    INSERT INTO public.indicadores_360_leituras (consumidor, ok, itens, contrato_versao)
+    VALUES (v_nome, true, 0, '1');
+
     RETURN jsonb_build_object(
       'contrato_versao', '1',
       'fonte', 'sentinela',
@@ -289,6 +311,10 @@ BEGIN
       'referencia_abrir', '/dsar?status=aberto'
     );
   END IF;
+
+  -- Saida normal: registra a leitura bem-sucedida para a vigilia (E318).
+  INSERT INTO public.indicadores_360_leituras (consumidor, ok, itens, contrato_versao)
+  VALUES (v_nome, true, jsonb_array_length(v_itens), '1');
 
   RETURN jsonb_build_object(
     'contrato_versao', '1',

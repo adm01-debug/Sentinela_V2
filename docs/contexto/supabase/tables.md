@@ -84,6 +84,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.geofences](tables/public/geofences.md) | table | sim | 2 | 18 | não |  |
 | [public.incident_mitre_mapping](tables/public/incident_mitre_mapping.md) | table | sim | 2 | 8 | não |  |
 | [public.indicadores_360_chaves](tables/public/indicadores_360_chaves.md) | table | sim | 0 | 7 | não | Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256. |
+| [public.indicadores_360_leituras](tables/public/indicadores_360_leituras.md) | table | sim | 0 | 7 | não | Uma linha por chamada da porta indicadores-360. Prova da vigilia de 1 dia exigida pela E318. |
 | [public.internet_access_rules](tables/public/internet_access_rules.md) | table | sim | 2 | 11 | não |  |
 | [public.internet_access_settings](tables/public/internet_access_settings.md) | table | sim | 2 | 14 | não |  |
 | [public.keystroke_details](tables/public/keystroke_details.md) | table | sim | 2 | 11 | sim |  |

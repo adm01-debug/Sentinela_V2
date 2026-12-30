@@ -222,6 +222,8 @@ Uso e tamanho em `stats.md`.
 | public.incident_mitre_mapping | incident_mitre_mapping_pkey | btree | {id} | sim | sim |  |
 | public.indicadores_360_chaves | indicadores_360_chaves_chave_hash_key | btree | {chave_hash} | sim | sim |  |
 | public.indicadores_360_chaves | indicadores_360_chaves_pkey | btree | {id} | sim | sim |  |
+| public.indicadores_360_leituras | indicadores_360_leituras_lido_em_idx | btree | {lido_em} | não | sim |  |
+| public.indicadores_360_leituras | indicadores_360_leituras_pkey | btree | {id} | sim | sim |  |
 | public.internet_access_rules | idx_internet_access_rules_active | btree | {is_active,rule_type} | não | sim |  |
 | public.internet_access_rules | internet_access_rules_pkey | btree | {id} | sim | sim |  |
 | public.internet_access_settings | internet_access_settings_employee_name_key | btree | {employee_name} | sim | sim |  |

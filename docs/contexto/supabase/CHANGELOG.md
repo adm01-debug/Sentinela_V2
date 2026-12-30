@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 18:49 UTC
+
+- **colunas** adicionado (7): `public.indicadores_360_leituras.consumidor`, `public.indicadores_360_leituras.contrato_versao`, `public.indicadores_360_leituras.erro`, `public.indicadores_360_leituras.id`, `public.indicadores_360_leituras.itens`, `public.indicadores_360_leituras.lido_em`, `public.indicadores_360_leituras.ok`
+- **constraints** adicionado (1): `public.indicadores_360_leituras.indicadores_360_leituras_pkey`
+- **edge functions** alterado (64): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `edr-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `indicadores-360`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification` … (+24)
+- **extensions** adicionado (1): `dblink`
+- **functions** adicionado (2): `public.indicadores_360_vigia()`, `public.registrar_vigia_indicadores_360()`
+- **functions** alterado (1): `public.indicadores_360_sentinela(p_chave text)`
+- **grants** adicionado (1): `public.indicadores_360_leituras:service_role`
+- **indexes** adicionado (2): `public.indicadores_360_leituras_lido_em_idx`, `public.indicadores_360_leituras_pkey`
+- **tabelas** adicionado (1): `public.indicadores_360_leituras`
+- **types/enums** adicionado (1): `public.dblink_pkey_results`
+
 ## 2026-12-30 18:37 UTC
 
 - **cron jobs** adicionado (1): `46:vigia-indicadores-360-hourly`

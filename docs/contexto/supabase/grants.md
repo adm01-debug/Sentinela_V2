@@ -220,6 +220,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.incident_mitre_mapping | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.incident_mitre_mapping | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.indicadores_360_chaves | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.indicadores_360_leituras | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.internet_access_rules | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.internet_access_rules | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.internet_access_settings | anon | SELECT |
