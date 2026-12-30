@@ -103,7 +103,6 @@ export const ROUTE_NAMES: Record<string, RouteName> = {
   "/admin/violation-rules": { name: "Regras de violação" },
   "/admin/live-view-report": { name: "Relatório de acompanhamento ao vivo" },
   "/admin/ice-diagnostics": { name: "Diagnóstico ICE/TURN" },
-  "/export": { key: "nav.exportData", name: "Exportação" },
   "/integrations": { key: "nav.integrations", name: "Integrações" },
   "/integrations/webhooks": { key: "nav.webhooks", name: "Webhooks" },
   "/integrations/whatsapp": { name: "Integração de WhatsApp" },
