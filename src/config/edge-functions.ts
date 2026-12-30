@@ -39,6 +39,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "generate-report", group: "Relatorios", label: "Gerar relatorio" },
   { name: "get-mapbox-token", group: "Mapa", label: "Token do Mapbox" },
   { name: "health-check", group: "Infraestrutura", label: "Verificacao de saude" },
+  { name: "indicadores-360", group: "Relatorios", label: "Indicadores para o Promo 360" },
   { name: "ingest-file-transfer", group: "Coleta do agente", label: "Transferencia de arquivo" },
   {
     name: "ingest-collaboration-event",
