@@ -1,0 +1,150 @@
+/**
+ * Porta `indicadores-360` do Sentinela — contrato do Promo 360 (Q70, etapa E318).
+ *
+ * GET somente-leitura. A chave do consumidor vai em `X-Indicadores-Chave`
+ * (mesma escolha do Finance: o gateway do Supabase ja usa `Authorization` e
+ * `apikey`). Chave errada ou ausente: 401.
+ *
+ * A conta NAO e feita aqui: `indicadores_360_sentinela` (migration
+ * 20261230010000) ja calcula e ja recusa chave invalida com 42501. Esta funcao
+ * so transporta o resultado para HTTP, para que o Promo 360 leia por
+ * `GET <url>?desde=<gerado_em>`, como manda o contrato.
+ */
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const CABECALHO_DA_CHAVE = "x-indicadores-chave";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    `authorization, apikey, content-type, ${CABECALHO_DA_CHAVE}`,
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+};
+
+/** SHA-256 em hexadecimal: mesmo formato gravado em `indicadores_360_chaves.chave_hash`. */
+export async function hashChave(chave: string): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(chave),
+  );
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function json(
+  body: unknown,
+  status: number,
+  extra: Record<string, string> = {},
+): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...CORS, "Content-Type": "application/json", ...extra },
+  });
+}
+
+/**
+ * `desde` e ajuda, nao obrigacao (contrato, secao 1): a porta pode sempre
+ * devolver o retrato atual. Devolvemos o retrato inteiro e usamos `desde`
+ * apenas para recusar valor que nao seja instante — lixo de entrada nao pode
+ * virar 500 na cara de quem consome.
+ */
+function desdeValido(desde: string | null): boolean {
+  if (desde === null || desde === "") return true;
+  return !Number.isNaN(Date.parse(desde));
+}
+
+export interface Dependencias {
+  clientDeServico: () => {
+    rpc: (
+      fn: string,
+      params: Record<string, unknown>,
+    ) => Promise<{
+      data: unknown;
+      error: { message?: string; code?: string } | null;
+    }>;
+  };
+}
+
+export function createHandler(
+  deps: Dependencias,
+): (req: Request) => Promise<Response> {
+  return async (req: Request): Promise<Response> => {
+    if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+    if (req.method !== "GET") {
+      return json({
+        erro: "metodo_nao_permitido",
+        mensagem: "Use GET nesta porta.",
+      }, 405);
+    }
+
+    const chave = (req.headers.get(CABECALHO_DA_CHAVE) ?? "").trim();
+    if (!chave) {
+      return json(
+        {
+          erro: "credencial_ausente",
+          mensagem: "Cabecalho X-Indicadores-Chave obrigatorio.",
+        },
+        401,
+      );
+    }
+
+    const url = new URL(req.url);
+    if (!desdeValido(url.searchParams.get("desde"))) {
+      return json(
+        {
+          erro: "desde_invalido",
+          mensagem: "O parametro desde precisa ser um instante ISO-8601.",
+        },
+        400,
+      );
+    }
+
+    const { data, error } = await deps.clientDeServico().rpc(
+      "indicadores_360_sentinela",
+      {
+        p_chave: chave,
+      },
+    );
+
+    if (error) {
+      // 42501 e a recusa da propria funcao (chave ausente, revogada ou expirada).
+      if (error.code === "42501" || error.message?.includes("chave invalida")) {
+        return json(
+          {
+            erro: "credencial_recusada",
+            mensagem: "Chave de leitura invalida ou revogada.",
+          },
+          401,
+        );
+      }
+      return json(
+        {
+          erro: "falha_na_porta",
+          mensagem: "Nao foi possivel montar os indicadores agora.",
+        },
+        503,
+      );
+    }
+
+    return json(data, 200, { "Cache-Control": "no-store" });
+  };
+}
+
+serve(
+  createHandler({
+    clientDeServico: () => {
+      const cliente = createClient(
+        Deno.env.get("SUPABASE_URL")!,
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      );
+      return {
+        // O builder do supabase-js e "thenable": await devolve { data, error }.
+        rpc: async (fn, params) => {
+          const { data, error } = await cliente.rpc(fn, params);
+          return { data, error };
+        },
+      };
+    },
+  }),
+);
