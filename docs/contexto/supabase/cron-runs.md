@@ -23,9 +23,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-30 19:00:00 | succeeded | 0.03 | 1 row |
 | 2026-12-30 18:45:00 | succeeded | 0.07 | 1 row |
 | 2026-12-30 18:30:00 | succeeded | 0.03 | 1 row |
-| 2026-12-30 18:15:00 | succeeded | 0.03 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
@@ -57,9 +57,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-30 18:47:00 | succeeded | 0.04 | 1 row |
-| 2026-12-30 18:42:00 | succeeded | 0.03 | 1 row |
-| 2026-12-30 18:37:00 | succeeded | 0.03 | 1 row |
+| 2026-12-30 19:12:00 | succeeded | 0.03 | 1 row |
+| 2026-12-30 19:07:00 | succeeded | 0.02 | 1 row |
+| 2026-12-30 19:02:00 | succeeded | 0.04 | 1 row |
 
 
 ## 43 · sync-singu-every-6h
@@ -91,4 +91,6 @@
 
 ## 46 · vigia-indicadores-360-hourly
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-30 19:09:00 | succeeded | 0.07 | 1 row |
