@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 3 |
+| branches | 0 |
 
 ```json
 {
@@ -18,32 +18,7 @@
     "region": "us-east-1",
     "walg_enabled": true
   },
-  "branches": [
-    {
-      "git_branch": "claude/feat-vigia-indicadores-360-301233",
-      "id": "68f12dfd-25bb-4968-b26d-44545e706769",
-      "is_default": false,
-      "name": "claude/feat-vigia-indicadores-360-301233",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
-      "git_branch": "copilot/infra-deploy-nao-aplica-branch-221222-1840",
-      "id": "30639580-c0c8-4e9e-bfb7-7ab72a3c4330",
-      "is_default": false,
-      "name": "copilot/infra-deploy-nao-aplica-branch-221222-1840",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
-      "git_branch": "main",
-      "id": "cddd0f0b-cddc-4540-97b5-c4d513bc3d20",
-      "is_default": true,
-      "name": "main",
-      "persistent": false,
-      "status": "FUNCTIONS_DEPLOYED"
-    }
-  ],
+  "branches": [],
   "custom_hostname": null,
   "network_restrictions": {
     "applied_at": "2026-12-29T20:53:20.139912+00:00",
