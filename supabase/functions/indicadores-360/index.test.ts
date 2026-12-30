@@ -14,12 +14,7 @@ const CORPO_DO_CONTRATO = {
   itens: [],
 };
 
-function dublê(
-  resultado: {
-    data: unknown;
-    error: { message?: string; code?: string } | null;
-  },
-) {
+function dublê(resultado: { data: unknown; error: { message?: string; code?: string } | null }) {
   const chamadas: Array<{ fn: string; params: Record<string, unknown> }> = [];
   const deps: Dependencias = {
     clientDeServico: () => ({
@@ -62,9 +57,7 @@ Deno.test("chave recusada pela funcao (42501) vira 401, nao 500", async () => {
 
 Deno.test("chave valida devolve o corpo do contrato e nao guarda em cache", async () => {
   const { deps } = dublê({ data: CORPO_DO_CONTRATO, error: null });
-  const resposta = await createHandler(deps)(
-    pedido("chave-boa", "2027-01-05T16:00:00-03:00"),
-  );
+  const resposta = await createHandler(deps)(pedido("chave-boa", "2027-01-05T16:00:00-03:00"));
   assertEquals(resposta.status, 200);
   assertEquals(resposta.headers.get("Cache-Control"), "no-store");
   assertEquals(await resposta.json(), CORPO_DO_CONTRATO);
@@ -81,9 +74,7 @@ Deno.test("falha inesperada do banco vira 503, nao 200 vazio", async () => {
 
 Deno.test("so aceita GET", async () => {
   const { deps, chamadas } = dublê({ data: CORPO_DO_CONTRATO, error: null });
-  const resposta = await createHandler(deps)(
-    pedido("chave-boa", undefined, "POST"),
-  );
+  const resposta = await createHandler(deps)(pedido("chave-boa", undefined, "POST"));
   assertEquals(resposta.status, 405);
   assertEquals(chamadas.length, 0);
 });
@@ -98,8 +89,5 @@ Deno.test("desde invalido responde 400 em vez de estourar", async () => {
 Deno.test("hashChave bate com o formato gravado em indicadores_360_chaves", async () => {
   // sha256("abc") conhecido: confirma que o hex e minusculo e de 64 digitos.
   const h = await hashChave("abc");
-  assertEquals(
-    h,
-    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
-  );
+  assertEquals(h, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
 });

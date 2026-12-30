@@ -17,26 +17,17 @@ const CABECALHO_DA_CHAVE = "x-indicadores-chave";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    `authorization, apikey, content-type, ${CABECALHO_DA_CHAVE}`,
+  "Access-Control-Allow-Headers": `authorization, apikey, content-type, ${CABECALHO_DA_CHAVE}`,
   "Access-Control-Allow-Methods": "GET, OPTIONS",
 };
 
 /** SHA-256 em hexadecimal: mesmo formato gravado em `indicadores_360_chaves.chave_hash`. */
 export async function hashChave(chave: string): Promise<string> {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(chave),
-  );
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(chave));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-function json(
-  body: unknown,
-  status: number,
-  extra: Record<string, string> = {},
-): Response {
+function json(body: unknown, status: number, extra: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...CORS, "Content-Type": "application/json", ...extra },
@@ -58,7 +49,7 @@ export interface Dependencias {
   clientDeServico: () => {
     rpc: (
       fn: string,
-      params: Record<string, unknown>,
+      params: Record<string, unknown>
     ) => Promise<{
       data: unknown;
       error: { message?: string; code?: string } | null;
@@ -66,16 +57,17 @@ export interface Dependencias {
   };
 }
 
-export function createHandler(
-  deps: Dependencias,
-): (req: Request) => Promise<Response> {
+export function createHandler(deps: Dependencias): (req: Request) => Promise<Response> {
   return async (req: Request): Promise<Response> => {
     if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
     if (req.method !== "GET") {
-      return json({
-        erro: "metodo_nao_permitido",
-        mensagem: "Use GET nesta porta.",
-      }, 405);
+      return json(
+        {
+          erro: "metodo_nao_permitido",
+          mensagem: "Use GET nesta porta.",
+        },
+        405
+      );
     }
 
     const chave = (req.headers.get(CABECALHO_DA_CHAVE) ?? "").trim();
@@ -85,7 +77,7 @@ export function createHandler(
           erro: "credencial_ausente",
           mensagem: "Cabecalho X-Indicadores-Chave obrigatorio.",
         },
-        401,
+        401
       );
     }
 
@@ -96,16 +88,13 @@ export function createHandler(
           erro: "desde_invalido",
           mensagem: "O parametro desde precisa ser um instante ISO-8601.",
         },
-        400,
+        400
       );
     }
 
-    const { data, error } = await deps.clientDeServico().rpc(
-      "indicadores_360_sentinela",
-      {
-        p_chave: chave,
-      },
-    );
+    const { data, error } = await deps.clientDeServico().rpc("indicadores_360_sentinela", {
+      p_chave: chave,
+    });
 
     if (error) {
       // 42501 e a recusa da propria funcao (chave ausente, revogada ou expirada).
@@ -115,7 +104,7 @@ export function createHandler(
             erro: "credencial_recusada",
             mensagem: "Chave de leitura invalida ou revogada.",
           },
-          401,
+          401
         );
       }
       return json(
@@ -123,7 +112,7 @@ export function createHandler(
           erro: "falha_na_porta",
           mensagem: "Nao foi possivel montar os indicadores agora.",
         },
-        503,
+        503
       );
     }
 
@@ -136,7 +125,7 @@ serve(
     clientDeServico: () => {
       const cliente = createClient(
         Deno.env.get("SUPABASE_URL")!,
-        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
       );
       return {
         // O builder do supabase-js e "thenable": await devolve { data, error }.
@@ -146,5 +135,5 @@ serve(
         },
       };
     },
-  }),
+  })
 );
