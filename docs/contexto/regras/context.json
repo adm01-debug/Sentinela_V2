@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "373026c279ec13a733b6b4c62aff3f8f5f7c99c7",
+  "sha": "5b177e16dee1b18a02b7e9dca13154e22f286286",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-30 17:44 UTC",
+  "generated_at": "2026-12-30 17:55 UTC",
   "files_total": 2505,
   "code_files": 1849,
   "code_lines": 280956
@@ -141510,10 +141510,19 @@
   }
  },
  "git": {
-  "sha": "373026c279ec13a733b6b4c62aff3f8f5f7c99c7",
+  "sha": "5b177e16dee1b18a02b7e9dca13154e22f286286",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "5b177e16d",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(design): remove tokens de elevacao que nenhuma tela le (E528) (#1050)",
+    "files": [
+     "src/index.css"
+    ]
+   },
    {
     "sha": "373026c27",
     "date": "2026-12-30",
@@ -142119,16 +142128,6 @@
     "files": [
      "src/pages/TimesheetsPage.tsx"
     ]
-   },
-   {
-    "sha": "1898a7af0",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ui): lista de politicas DLP sobe e mostra 8 sem rolar (E089) (#1023)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/admin/DLPPoliciesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -142142,10 +142141,6 @@
    ],
    [
     "src/pages/TimesheetsPage.tsx",
-    4
-   ],
-   [
-    "src/pages/admin/DLPPoliciesPage.tsx",
     4
    ],
    [
@@ -142169,7 +142164,7 @@
     4
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
+    "src/index.css",
     3
    ],
    [
@@ -142178,6 +142173,10 @@
    ],
    [
     "src/components/WelcomeBanner.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/DLPPoliciesPage.tsx",
     3
    ],
    [
