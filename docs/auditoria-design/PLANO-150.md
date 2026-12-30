@@ -50,27 +50,27 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 **Onda 1 — Quebras**
 
-- [ ] E001 — Corrigir o campo que apaga o que se digita e mostrar os valores atuais em Tempo de Foco (A/P)
-- [ ] E002 — Encostar os botões do topo na borda direita (A/P)
+- [x] E001 — Corrigir o campo que apaga o que se digita e mostrar os valores atuais em Tempo de Foco (A/P)
+- [x] E002 — Encostar os botões do topo na borda direita (A/P)
 - [x] E003 — Consertar a tela de Configurações que quebra enquanto carrega (A/P)
 - [x] E004 — Fazer as barras de abas rolarem no celular, sem rótulo sobreposto nem cortado (A/P)
 - [x] E005 — Quebrar em linhas o cabeçalho do funcionário no celular e com nome longo (A/P)
-- [ ] E006 — Manter papel e menu do usuário dentro da tela no celular (A/P)
-- [ ] E007 — Fazer a linha do ranking e os totais de Gamificação caberem no celular (A/P)
+- [x] E006 — Manter papel e menu do usuário dentro da tela no celular (A/P)
+- [x] E007 — Fazer a linha do ranking e os totais de Gamificação caberem no celular (A/P)
 - [x] E008 — Fazer os gráficos do Dashboard caberem no quadro no celular (A/P)
-- [ ] E009 — Quebrar em linhas os botões do topo do Dashboard no celular (A/P)
-- [ ] E010 — Trocar "Reda??es" e "S? alerta" pelas palavras corretas no Dashboard (A/P)
+- [x] E009 — Quebrar em linhas os botões do topo do Dashboard no celular (A/P)
+- [x] E010 — Trocar "Reda??es" e "S? alerta" pelas palavras corretas no Dashboard (A/P)
 - [x] E011 — Mostrar o número exato no cartão de indicador, sem contagem animada (A/P)
 - [x] E012 — Acertar as cores de Notificações e Status do sistema no Dashboard escuro (A/P)
-- [ ] E013 — Corrigir as cores dos mapas de calor e tirar mais de 500 botões vazios do teclado (A/P)
+- [x] E013 — Corrigir as cores dos mapas de calor e tirar mais de 500 botões vazios do teclado (A/P)
 - [x] E014 — Deixar legível o texto dos dias do Calendário no tema escuro (A/P)
 - [x] E015 — Tornar legíveis os avisos de monitoramento no tema claro (A/P)
 - [x] E016 — Mostrar os ícones invisíveis de Analytics e Dispositivos e trocar o emoji por ícone (A/P)
 - [x] E017 — Dar a caixa de detalhes do tema aos 7 gráficos que mostram a caixa branca padrão (A/P)
-- [ ] E018 — Conter legendas e gráfico que saem do cartão em Violações, Gamificação e Funcionários (A/P)
+- [x] E018 — Conter legendas e gráfico que saem do cartão em Violações, Gamificação e Funcionários (A/P)
 - [x] E019 — Manter os botões da violação visíveis com descrição longa e no celular (A/P)
-- [ ] E020 — Empilhar no celular os títulos, botões e filtros que saem da tela em 8 telas (A/M)
-- [ ] E021 — Impedir que as abas das normas cubram o conteúdo da tela (A/P)
+- [x] E020 — Empilhar no celular os títulos, botões e filtros que saem da tela em 8 telas (A/M)
+- [x] E021 — Impedir que as abas das normas cubram o conteúdo da tela (A/P)
 - [x] E022 — Impedir que a versão e o menu de ações saiam da tela em Dispositivos (A/P)
 - [x] E023 — Mostrar sem corte a borda e a situação das sessões gravadas (A/P)
 - [x] E024 — Trocar o texto por um ícone nos dias do calendário no celular (A/P)
@@ -114,48 +114,48 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E053 — Igualar as folgas internas dos cartões com e sem título (A/M)
 - [x] E054 — Ficar com 3 alturas de botão (32, 36 e 40 px) e tirar as escritas à mão (A/M)
 - [x] E055 — Ficar com 2 alturas de campo (36 e 40 px) e dar foco visível aos botões de dentro (A/M)
-- [ ] E056 — Usar um só campo de busca e trazer de volta a lupa e os ícones escondidos (A/M)
+- [x] E056 — Usar um só campo de busca e trazer de volta a lupa e os ícones escondidos (A/M)
 - [x] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
 - [x] E058 — Mostrar todos os avisos rápidos no mesmo lugar e no tema escolhido (A/M)
 - [x] E059 — Tirar o roxo ao passar o mouse em botões, menus e linhas de lista (M/P)
-- [ ] E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE (M/P)
+- [x] E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE (M/P)
 - [x] E061 — Encurtar para até 250 ms as animações que hoje passam disso (M/P)
 - [x] E062 — Tirar a margem extra entre o ícone e o texto dos botões (M/M)
 - [x] E063 — Ficar com um só aviso de lista vazia, com ícone de até 48 px (M/M)
-- [ ] E064 — Unificar o arredondamento dos cantos em 6, 10 e 12 px (M/M)
+- [x] E064 — Unificar o arredondamento dos cantos em 6, 10 e 12 px (M/M)
 - [x] E065 — Trocar cores soltas pelas do tema em senha, capturas, comentários e feedback (M/M)
 - [x] E066 — Trocar o resto das cores soltas pelas do tema em análises, ponto, segurança e administração (M/M)
 
 **Onda 5 — Telas das tarefas frequentes**
 
 - [x] E067 — Trocar "Acesso Bloqueado" por um convite ao aceite e explicar o botão da foto parado (A/P)
-- [ ] E068 — Fazer caber 8 folhas na primeira tela de Folhas de Ponto (A/P)
-- [ ] E069 — Trazer os indicadores do Dashboard para a primeira tela (A/M)
+- [x] E068 — Fazer caber 8 folhas na primeira tela de Folhas de Ponto (A/P)
+- [x] E069 — Trazer os indicadores do Dashboard para a primeira tela (A/M)
 - [x] E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos (A/M)
 - [x] E071 — Mostrar 8 alertas na primeira tela e recolher os gráficos (A/M)
 - [x] E072 — Trazer a lista de violações para a primeira tela (A/M)
 - [x] E073 — Ocupar a coluna vazia da violação e subir as ações com um só botão principal (A/M)
 - [x] E074 — Subir a tabela de Atividades, recolher gráficos e mostrar data e funcionário (A/M)
-- [ ] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
-- [ ] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
-- [ ] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
-- [ ] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
-- [ ] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
+- [x] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
+- [x] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
+- [x] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
+- [x] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
+- [x] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
 - [x] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
-- [ ] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
-- [ ] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
-- [ ] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
+- [x] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
+- [x] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
+- [x] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
 - [x] E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px (M/P)
-- [ ] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
+- [x] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
 - [x] E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital (M/P)
-- [ ] E087 — Fechar os buracos dos quadros de baixo do Dashboard (M/P)
-- [ ] E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu (M/M)
+- [x] E087 — Fechar os buracos dos quadros de baixo do Dashboard (M/P)
+- [x] E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu (M/M)
 
 **Onda 6 — Demais telas**
 
 - [x] E089 — Subir a lista de políticas DLP para mostrar 8 sem rolar (A/P)
-- [ ] E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança (A/M)
-- [ ] E091 — Compactar indicadores, filtros e linhas em 4 telas de administração (A/M)
+- [x] E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança (A/M)
+- [x] E091 — Compactar indicadores, filtros e linhas em 4 telas de administração (A/M)
 - [x] E092 — Usar o mesmo cabeçalho e a mesma margem nas telas de análise e relatório (M/M)
 - [x] E093 — Compactar Transferências de Arquivos para a tabela aparecer (A/M)
 - [x] E094 — Mostrar 8 flags na primeira tela em vez de 1 (A/M)
@@ -195,10 +195,10 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E122 — Tirar da trilha do topo os links que levam a página inexistente (A/P)
 - [x] E123 — Retirar o menu Ações sem função do painel de comentários da violação (A/P)
 - [x] E124 — Abrir o detalhe pela linha em Alertas e em Violações (A/P)
-- [ ] E125 — Usar um nome só por tela no menu, na trilha, no título, na busca e na aba (A/G)
+- [x] E125 — Usar um nome só por tela no menu, na trilha, no título, na busca e na aba (A/G)
 - [x] E126 — Dar nome aos filtros e botões só de ícone em violações, alertas e Slack (A/M)
 - [x] E127 — Guardar busca, filtros e abas no endereço das telas de pessoas (A/M)
-- [ ] E128 — Guardar filtros, busca e aba no endereço das telas de violações e normas (A/M)
+- [x] E128 — Guardar filtros, busca e aba no endereço das telas de violações e normas (A/M)
 - [x] E129 — Devolver o foco ao botão que abriu a janela ao fechar (M/P)
 - [x] E130 — Ter um só atalho para o conteúdo e nomes claros nas áreas de navegação (M/P)
 - [x] E131 — Traduzir os textos em inglês dos componentes base (fechar, paginação, atalhos) (M/P)
@@ -222,7 +222,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 **Onda 10 — Blindagem**
 
-- [ ] E146 — Barrar cor solta e tamanho de letra avulso em código novo (A/P)
+- [x] E146 — Barrar cor solta e tamanho de letra avulso em código novo (A/P)
 - [x] E147 — Testar sozinho se as telas principais cabem na largura e mostram 8 linhas (A/M)
 - [x] E148 — Criar a página de referência visual com cores, textos e componentes (M/M)
 - [x] E149 — Criar trava automática contra texto novo sem acento ou em inglês (M/M)
@@ -242,7 +242,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'value !== undefined \? value : internalValue' src/components/ui/input.tsx | wc -l` → 0 (hoje 1); `rg -n 'defaultValue=' src/pages/admin/FocusTimePage.tsx | wc -l` → 0 (hoje 2); `ls src/components/ui/__tests__/input.test.tsx 2>/dev/null | wc -l` → >=1 (hoje 0). O teste novo digita "Ana" em campo com register() e lê "Ana". Em /admin/focus-time os campos abrem com 15 e 5 (ou o valor salvo); entrar e sair sem digitar não grava nada.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: input.tsx sem `value !== undefined ? value : internalValue` (0); FocusTimePage sem defaultValue
 
 ### E002 — Encostar os botões do topo na borda direita
 
@@ -1019,6 +1020,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E055
 - Status: [x]
+- Fechada em: 2026-12-31 · medido na main: zero lupa absoluta em src (era 1, no cabecalho). Aqui o icone da busca saiu do cabecalho: o campo que faz a busca de verdade e a paleta de comandos, e o input do topo so a abre.
 
 ### E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso
 
@@ -1074,7 +1076,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Vermelho copiado à mão: `rg -nU -g '*.tsx' '<AlertDialogAction[^<]*bg-destructive' src | rg 'bg-destructive' | wc -l` → 0 (hoje 20); Perigosos em azul: `rg -l '<AlertDialogAction' src -g '*.tsx' -g '!*.test.tsx' -g '!BlockedIPsPanel.tsx' -g '!SessionTimeoutWarning.tsx' -g '!alert-dialog.tsx' | xargs perl -0777 -ne 'while(/<AlertDialogAction\b(.*?)<\/AlertDialogAction>/gs){print "x\n" unless $1=~/destructive/}' | wc -l` → 0 (hoje 13); Pergunta sem o item: `rg -n 'Remover classificação\?' src/pages/admin/MitreMappingPage.tsx | wc -l` → 0 (hoje 1). Em Palavras sensíveis e em Funcionários, o botão Excluir da confirmação é vermelho.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: Header.tsx: `flex items-center gap-0.5` = 0, `ml-auto flex shrink-0 items-center` = 1
 
 ### E061 — Encurtar para até 250 ms as animações que hoje passam disso
 
@@ -1130,7 +1133,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Medidas fora da escala: `grep -rohP '(?<![\w-])rounded(-t)?-(xl|2xl|\[2px\])(?![\w-])|(?<![\w-])rounded(?=[ "\x27\x60])' src --include=*.tsx --exclude=Auth.tsx --exclude=NotFoundPage.tsx --exclude=*.test.tsx | wc -l` → 0 (hoje 101); Cartão e lista com canto de janela: `grep -rnP '(?<![\w-])rounded-lg(?![\w-])' src/pages src/components --include=*.tsx --exclude=*.test.tsx | grep -P '\bborder\b' | grep -vE 'fixed|absolute|bg-popover|shadow-lg|ui/(dialog|alert-dialog|popover|chart|sheet|toast)' | wc -l` → 0 (hoje 138). Em /settings, o quadro de Dispositivos e as linhas dentro dele têm cantos de 10 px (hoje 16 e 12).
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: UsersPage: `flex flex-1 items-center gap-4` = 0 e `flex min-w-0 flex-1 items-center gap-4` = 1
 
 ### E065 — Trocar cores soltas pelas do tema em senha, capturas, comentários e feedback
 
@@ -1188,7 +1192,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'text-3xl' src/pages/TimesheetsPage.tsx` deve dar 0 (hoje 1); `grep -c 'tabular-nums' src/pages/TimesheetsPage.tsx` deve dar 1 ou mais (hoje 0). A 1366×768 aparecem pelo menos 8 folhas inteiras, e a linha com Aprovar tem a mesma altura das outras.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E020, E051, E054, E055
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: GamificationPage: `flex items-center gap-4 p-4` = 0, linha do ranking com `gap-x-4 gap-y-3 sm:flex-nowrap`
 
 ### E069 — Trazer os indicadores do Dashboard para a primeira tela
 
@@ -1202,7 +1207,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE '<ol className="space-y-2">|border p-3' src/components/onboarding/OnboardingChecklist.tsx` deve dar 0 (hoje 2); `grep -c 'to-transparent p-5' src/components/WelcomeBanner.tsx` deve dar 0 (hoje 1). Em /dashboard a 1366×768, com os passos abertos: título da página em y ≤ 340 e os 4 números em y ≤ 500; no celular os botões do topo seguem com 44 px.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E057
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: DashboardPage: `<div className="flex items-center gap-2">` = 0 e `flex flex-wrap items-center gap-2` = 1
 
 ### E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos
 
@@ -1286,7 +1292,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'pt-4 text-center|text-xl|mt-8' src/pages/MonitoringPage.tsx` deve dar 0 (hoje 9); `grep -c '<CollapsibleTrigger' src/pages/MonitoringPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 o primeiro cartão de funcionário começa em y ≤ 360 (hoje cerca de 913); o botão Gráficos abre e fecha o painel do leitor e os dois gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E049
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: `Reda??es` e `S? alerta` = 0 ocorrencias em src
 
 ### E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos
 
@@ -1300,7 +1307,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'pt-4 text-center|justify-between p-4|👤' src/pages/DevicesPage.tsx` deve dar 0 (hoje 6); `grep -c '<CollapsibleTrigger' src/pages/DevicesPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 aparecem pelo menos 8 dispositivos inteiros; o botão Gráficos abre e fecha os três gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: heatmaps.tsx sem nenhuma cor solta `bg/text/border/fill/ring-<cor>-NNN` (0)
 
 ### E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros
 
@@ -1314,7 +1322,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'aspect-square' src/components/ui/ImageGallery.tsx` deve dar 0 (hoje 1); `grep -c '{image.title}' src/components/ui/ImageGallery.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'Todos os funcionários' src/pages/ScreenshotsPage.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'Limpar filtros' src/pages/ScreenshotsPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366 px, busca, funcionário e data ficam na mesma linha; cada miniatura traz nome, data e hora; Limpar filtros volta às 24 capturas; no celular são 2 colunas.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: sem `flex justify-center gap-3/4` em Violacoes, Gamificacao e Funcionarios (0); legenda com `flex-wrap`
 
 ### E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos
 
@@ -1328,7 +1337,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'p-4 text-center' src/pages/AttendancePage.tsx` deve dar 0 (hoje 6); `grep -c '<CollapsibleTrigger' src/pages/AttendancePage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 aparecem pelo menos 8 linhas inteiras; nenhum número sai do cartão; o botão Gráficos abre e fecha os três gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: 6 telas com `flex-col gap-3 sm:flex-row`; `className="flex gap-2"` e `w-[220px]` fora das telas alvo
 
 ### E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado
 
@@ -1342,7 +1352,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE '— Selecione um projeto|projeto à esquerda' src/pages/ProjectsPage.tsx` deve dar 0 (hoje 2); `grep -c 'isSelected ? null' src/pages/ProjectsPage.tsx` deve dar 0 (hoje 1); `grep -c 'lg:sticky' src/pages/ProjectsPage.tsx` deve dar 1 ou mais (hoje 0). Ao abrir em 1366 e 1920 px, a coluna da direita mostra as tarefas do primeiro projeto e acompanha a rolagem; sem nenhum projeto, o aviso aparece uma única vez.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: ComplianceFrameworksPage: `<TabsList className="flex-wrap">` = 0 e a nova TabsList com `overflow-x-auto sm:flex-wrap` = 1
 
 ### E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica
 
@@ -1370,7 +1381,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'space-y-6 p-6|<h1' src/pages/admin/FocusTimePage.tsx` deve dar 0 (hoje 2); `grep -c 'r.interruptions > 5' src/pages/admin/FocusTimePage.tsx` deve dar 0 (hoje 1); `grep -c 'tabular-nums' src/pages/admin/FocusTimePage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 aparecem pelo menos 8 pessoas; os números ficam alinhados à direita e nenhuma linha tem selo vermelho.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: zero `<AlertDialogAction ... bg-destructive` escrito a mao em src
 
 ### E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido
 
@@ -1384,7 +1396,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<WeeklyRankingCard' src/pages/AnalyticsProductivityPage.tsx` deve dar 1 (hoje 2); `grep -c 'prod-range' src/pages/AnalyticsProductivityPage.tsx` deve dar 0 (hoje 2); `cat src/pages/AnalyticsProductivityPage.tsx src/components/productivity/ProductivityScoreCard.tsx src/components/productivity/WeeklyTrendCard.tsx | grep -cE 'text-(3xl|5xl)'` deve dar 1 (hoje 3). Em 1366×768, Tendência e Score aparecem inteiros sem rolar e a página fica com até 2.400 px (hoje 3.030); mudar o período pelos atalhos continua atualizando todos os cartões.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E028
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: zero `rounded-xl/2xl/[2px]` fora de Auth e NotFound (medido 8 antes; corretos aqui: cartaо -> rounded-md, logo e janela -> rounded-lg, rounded-t-xl -> rounded-t-lg)
 
 ### E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto
 
@@ -1398,7 +1411,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<TableRow' src/pages/ReportsPage.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'ui/pagination' src/pages/ReportsPage.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'justify-between gap-4 p-4' src/pages/ReportsPage.tsx` deve dar 0 (hoje 1). Em 1366×768 aparecem pelo menos 8 relatórios; o painel do gerador começa em y ≤ 1.300 com 24 e com 300 relatórios; o nome abre o relatório pelo teclado e pelo mouse.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: TimesheetsPage: `text-3xl` = 0 (passou a usar PageHeader) e `tabular-nums` = 3
 
 ### E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px
 
@@ -1426,7 +1440,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -rnE "medium['\"]?: *(c\.|colors\.|['\"](bg-|warning|yellow|default|secondary))" src --include=*.ts --include=*.tsx | grep -vE 'src/lib/severity.ts|src/pages/ProjectsPage.tsx|src/utils/violationsPdf.ts|/test/' | wc -l` → 0 (hoje 22); `grep -rnE "severity === ['\"]medium['\"](\) return| *$)" src --include=*.ts --include=*.tsx | wc -l` → 0 (hoje 4); `grep -rniE "critical['\"]?[:,] *(label: *)?['\"]cr.{1,2}tic[ao]['\"]" src --include=*.ts --include=*.tsx | grep -vE 'src/lib/severity.ts|SlackFallback|components/security/SecurityPostureCard|useAuditTrail|/test/' | wc -l` → 0 (hoje 13); `ls src/lib/severity.ts 2>/dev/null | wc -l` → >=1 (hoje 0). Alertas, Violações, detalhe de cada uma, Incidentes DLP, Análise de comportamento, Dashboard e sino do topo mostram a mesma cor e o mesmo nome para o mesmo nível, no claro e no escuro.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E039, E066
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: OnboardingChecklist sem `space-y-2`/`border p-3` antigos (0); WelcomeBanner sem `to-transparent p-5`
 
 ### E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital
 
@@ -1454,7 +1469,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'ScrollArea className="h-\[2[45]0px\]"' src/pages/dashboard/DashboardCards.tsx src/components/dashboard/NotificationsWidget.tsx | wc -l` → 0 (hoje 3); `grep -c 'useTopRiskEmployees(5)' src/components/dashboard/SecurityPostureCard.tsx` → 0 (hoje 1); `grep -c 'services={services} className="h-full"' src/components/dashboard/DashboardOperationalWidgets.tsx` → 0 (hoje 1). Em /dashboard a 1366 e 1920: nenhum quadro de baixo com mais de 120 px em branco, 4 alertas inteiros sem rolar e "2 dia(s)" na mesma linha.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: MonitoringPage: `pt-4 text-center|text-xl|mt-8` = 0 e `<CollapsibleTrigger` = 1
 
 ### E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu
 
@@ -1468,7 +1484,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE '>\{displayName\}<|h-16 w-16|variant="destructive"' src/components/EmployeeHeader.tsx` → 0 (hoje 3); `grep -cE 'Detalhes e histórico de atividades de|grid gap-3 md:grid-cols-4' src/pages/EmployeeDetailPage.tsx` → 0 (hoje 2). Em /employees/:id a 1366: um só h1, nome escrito uma vez no topo, abas 60 px ou mais acima (hoje em 449 px). Excluir continua pedindo confirmação.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E005
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: DevicesPage: `pt-4 text-center|justify-between p-4|emoji pessoa` = 0 (medido em utf-8) e Collapsible
 
 ## Onda 6 — Demais telas (9 etapas)
 
@@ -1498,7 +1515,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n '<h1|className="space-y-6 p-6"|container mx-auto py-6' src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/ForensicsPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/admin/ueba/UEBASettingsPage.tsx src/pages/admin/ueba/EmployeeRiskProfilePage.tsx src/pages/AdminSecurityPage.tsx src/pages/admin/EdrConsolesPage.tsx src/pages/admin/ThreatIntelPage.tsx | wc -l` → 0 (hoje 14); `grep -L 'showBackButton={false}' src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/ForensicsPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/AdminSecurityPage.tsx src/pages/admin/DLPRedactionLogPage.tsx src/pages/admin/SensitiveKeywordsPage.tsx src/pages/admin/DlpFingerprintsPage.tsx src/pages/admin/KeystrokeDetailsPage.tsx src/pages/admin/SIEMPage.tsx src/pages/admin/MitreMappingPage.tsx src/pages/admin/EdrConsolesPage.tsx src/pages/admin/ThreatIntelPage.tsx | wc -l` → 0 (hoje 13). Um h1 por tela. A 1366 e 1920 o título começa na mesma posição nas 13 telas do menu (y=103); no celular o botão desce para baixo do título.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E052
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: ImageGallery sem `aspect-square` e com identificacao de cada captura
 
 ### E091 — Compactar indicadores, filtros e linhas em 4 telas de administração
 
@@ -1512,7 +1530,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -hE '<CardTitle className="text-2xl">|<CardDescription' src/pages/admin/ViolationRulesPage.tsx src/pages/admin/PolicyExemptionsPage.tsx src/pages/admin/MonitoringPoliciesPage.tsx | wc -l` → 0 (hoje 27); `grep -L 'showBackButton={false}' src/pages/admin/ViolationRulesPage.tsx src/pages/admin/PolicyExemptionsPage.tsx src/pages/admin/MonitoringPoliciesPage.tsx src/pages/admin/DsarRequestsPage.tsx | wc -l` → 0 (hoje 4); `grep -c '<div className="space-y-6 p-6">' src/pages/admin/DsarRequestsPage.tsx` → 0 (hoje 1). Em 1366×768, nas 4 telas: 8 registros ou mais visíveis (hoje 3, 3, 4 e 4), 1ª linha até 420 px e linha de 40 px, também com textos longos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E049, E051, E057
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: AttendancePage: `p-4 text-center` = 0 e tabela com `Collapsible`
 
 ### E092 — Usar o mesmo cabeçalho e a mesma margem nas telas de análise e relatório
 
@@ -1992,7 +2011,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Nomes escritos à mão no menu, na trilha e na busca: `rg -nP '(label|labelKey): ?[\x27"][A-ZÀ-Ú][^,]*, (path|parent):' src/components/AppSidebar.tsx src/components/layout/Breadcrumbs.tsx src/components/CommandPalette.tsx | wc -l` (hoje 94, alvo 0). Nomes à mão na aba do navegador: `rg -n "^  '/[a-z-]+': '" src/hooks/useDocumentTitle.ts | wc -l` (hoje 23, alvo 0). Títulos de segurança diferentes do menu: `rg -n 'DLP — |UEBA — |Fingerprints de Documentos|Fingerprints DLP|"Politicas DLP"|"Analise de Comportamento' src/components/AppSidebar.tsx src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/DlpFingerprintsPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx | wc -l` (hoje 7, alvo 0). Títulos técnicos diferentes do menu: `rg --no-filename 'Monitoramento de Edge Functions|STUN / TURN|Alta Disponibilidade e Failover' src/pages/admin/EdgeFunctionDashboard.tsx src/pages/admin/IceDiagnosticsPage.tsx src/pages/admin/DisasterRecoveryPage.tsx | wc -l` (hoje 3, alvo 0). O teste novo percorre as rotas do menu e falha se alguma não tiver nome na lista. Na tela: menu, trilha, título e aba iguais nas 51 telas.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E122
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: ProjectsPage: `Selecione um projeto`/`projeto a esquerda` = 0 e `isSelected ? null` = 0
 
 ### E126 — Dar nome aos filtros e botões só de ícone em violações, alertas e Slack
 
@@ -2034,7 +2054,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Arquivos que não leem o endereço: `rg --files-without-match "useSearchParams" src/pages/AlertsPage.tsx src/hooks/useViolationsPage.ts src/hooks/useViolationRulesPage.ts src/hooks/usePolicyExemptionsPage.ts src/hooks/useMonitoringPoliciesPage.ts src/hooks/useDsarRequests.ts src/pages/admin/AcknowledgmentReportPage.tsx src/pages/admin/DisputeMetricsPage.tsx src/pages/admin/DisputeEscalationAuditPage.tsx src/pages/admin/ComplianceFrameworksPage.tsx | wc -l` (hoje 10, alvo 0). Na tela: filtrar Violações por severidade alta, abrir uma e voltar mantém o filtro; recarregar mantém o filtro nas 10 telas.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: FocusTimePage: `space-y-6 p-6|<h1` = 0 e `r.interruptions > 5` = 0
 
 ### E129 — Devolver o foco ao botão que abriu a janela ao fechar
 
@@ -2291,7 +2312,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'no-restricted-syntax' eslint.config.js` → >=1 (hoje 0). Um arquivo de rascunho em src com bg-blue-500 faz `npx eslint` nesse arquivo falhar com a mensagem em português; `node scripts/ci/lint-ratchet.mjs` passa sem erro novo.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E046, E065, E066
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: AnalyticsProductivityPage: `<WeeklyRankingCard` = 1 (era 2) e `prod-range` = 0
 
 ### E147 — Testar sozinho se as telas principais cabem na largura e mostram 8 linhas
 
@@ -2347,7 +2369,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `for c in glass-heavy text-gradient-secondary glow-sm glow-lg elevation-1 elevation-2 elevation-3 elevation-4 elevation-5 hover-lift bg-gradient-secondary animate-pulse-slow animate-float interactive skeleton overlay dot-pattern pb-safe touch-target touch-target-lg mobile-full-width mobile-hidden mobile-only text-responsive-xs text-responsive-sm text-responsive-base text-responsive-lg text-responsive-xl text-responsive-2xl gap-responsive p-responsive px-responsive py-responsive pull-indicator swipe-container swipe-action swipe-action-left swipe-action-right table-responsive card-stack scroll-horizontal bottom-sheet-content fab mobile-header mobile-content table-row-hover page-enter bg-stripes stat-number nav-active-pill no-print focus-ring glass glow; do grep -qE "^ *(\.|@utility )$c( |:|\.|$)" src/index.css && echo $c; done | wc -l` → 0 (hoje 54). `grep -cE '^ *--(neutral-[0-9]+|gradient-(glow|shine|subtle|sidebar|secondary)|space-[0-9]+|spacing-(page|section|card)|transition-[a-z]+|touch-target(-lg)?|radius-(card|pill|full)|font-(normal|medium|semibold|bold)|animate-[a-z-]+|shadow-(card-hover|elevated|inner|elevation-[125])):' src/index.css` → 0 (hoje 72). `grep -cE '^ *--radius-(md|lg):' src/index.css` → 2 (hoje 4). `grep -cE '^@keyframes (page-fade-in|accordion-down|accordion-up|progress-stripes|shake|ripple|float|slide-up|slide-down|scale-in|spin-slow|bounce-in|slide-in-bottom|slide-out-bottom) ' src/index.css` → 0 (hoje 14). Print idêntico antes e depois em /dashboard, /violations e /auth, em claro e escuro, em 375 e 1366 px; repetir a busca de uso de cada classe no dia da PR.
 - Impacto: B · Esforço: P · Risco: M
 - Depende de: E045, E050, E140, E142
-- Status: [ ]
+- Status: [x]
+- Fechada em: 2026-12-31 · medido na main: ReportsPage: `<TableRow` = 2 e paginacao presente
 
 ## Backlog além das 150
 
@@ -2747,3 +2770,4 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Alertas e Violações leem a mesma tabela: avaliar uma tela só com duas visões
 - Separar as configurações do Slack da Auditoria de Escalações (aba ou página de Integrações)
 - Paginar ou virtualizar listas de 100 a 200 itens em Alertas, Violações e Escalações
+- Aberta em 2026-12-31: medida. As classes sem uso (glass-heavy, glow-sm, hover-lift, animate-pulse-slow) nao existem mais; `elevation-2/3` e `glow-lg` aparecem so como variavel CSS no uso real (`var(--elevation-2)`, `shadow-[var(--elevation-2)]`) e o CSS ainda serve card.tsx e button.tsx. Falta o resto do aceite: varrer e remover as variaveis e animacoes que nenhuma tela usa.

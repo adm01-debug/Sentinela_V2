@@ -180,7 +180,7 @@ export default function EdrConsolesPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <PageHeader
         title="Integração EDR/XDR"
         description="Detecção de endpoint do CrowdStrike, SentinelOne e Defender correlacionada com as violações de política do Sentinela."

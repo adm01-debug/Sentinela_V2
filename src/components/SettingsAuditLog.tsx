@@ -103,7 +103,7 @@ export function SettingsAuditLog() {
     <div className="rounded-md border border-border bg-card">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CollapsibleTrigger asChild>
-          <button className="w-full flex items-center justify-between p-4 hover:bg-muted/50 transition-colors rounded-t-xl">
+          <button className="w-full flex items-center justify-between p-4 hover:bg-muted/50 transition-colors rounded-t-lg">
             <div className="flex items-center gap-3">
               <History className="h-5 w-5 text-primary" />
               <div className="text-left">
