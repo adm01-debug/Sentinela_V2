@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 01:18 UTC
+
+- **colunas** adicionado (7): `public.indicadores_360_chaves.ativo`, `public.indicadores_360_chaves.chave_hash`, `public.indicadores_360_chaves.criado_em`, `public.indicadores_360_chaves.empresa_id`, `public.indicadores_360_chaves.expira_em`, `public.indicadores_360_chaves.id`, `public.indicadores_360_chaves.nome`
+- **constraints** adicionado (2): `public.indicadores_360_chaves.indicadores_360_chaves_chave_hash_key`, `public.indicadores_360_chaves.indicadores_360_chaves_pkey`
+- **edge functions** alterado (63): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `edr-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset` … (+23)
+- **functions** adicionado (1): `public.indicadores_360_sentinela(p_chave text)`
+- **grants** adicionado (1): `public.indicadores_360_chaves:service_role`
+- **indexes** adicionado (2): `public.indicadores_360_chaves_chave_hash_key`, `public.indicadores_360_chaves_pkey`
+- **lints** adicionado (2): `rls_no_policies:public.indicadores_360_chaves`, `rpc_anon_executable:public.indicadores_360_sentinela(p_chave text)`
+- **migrations** adicionado (1): `20261230010000_porta_indicadores_360_sentinela`
+- **tabelas** adicionado (1): `public.indicadores_360_chaves`
+
 ## 2026-12-29 22:47 UTC
 
 - **edge functions** alterado (63): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `edr-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset` … (+23)
