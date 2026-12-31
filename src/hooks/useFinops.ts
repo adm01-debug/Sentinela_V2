@@ -96,9 +96,6 @@ export function useDataRegions() {
 }
 
 export function useCompanyRegions(companyId: string | null) {
-  const queryClient = useQueryClient();
-  const { toast } = useToast();
-
   const regionsQuery = useDataRegions();
 
   const companyRegionsQuery = useQuery({
@@ -130,72 +127,6 @@ export function useCompanyRegions(companyId: string | null) {
     },
   });
 
-  const invalidate = () => {
-    void queryClient.invalidateQueries({ queryKey: keys.companyRegions(companyId) });
-    void queryClient.invalidateQueries({ queryKey: keys.history(companyId) });
-  };
-
-  const saveRegion = useMutation({
-    mutationFn: async (input: {
-      regionCode: string;
-      bucketId: string | null;
-      isDefault: boolean;
-      notes?: string;
-    }) => {
-      if (!companyId) throw new Error("Selecione a empresa antes de definir a região.");
-
-      // Um bucket tem uma regiao so: upsert pela chave (company_id, bucket_id).
-      if (input.isDefault) {
-        await supabase
-          .from("company_regions")
-          .update({ is_default: false })
-          .eq("company_id", companyId)
-          .eq("is_default", true);
-      }
-
-      const { error } = await supabase.from("company_regions").upsert(
-        {
-          company_id: companyId,
-          region_code: input.regionCode,
-          bucket_id: input.bucketId,
-          is_default: input.isDefault,
-          notes: input.notes ?? null,
-        },
-        { onConflict: "company_id,bucket_id" }
-      );
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      invalidate();
-      toast({ title: "Região salva", description: "O roteamento de uploads usa a nova região." });
-    },
-    onError: (error: Error) => {
-      toast({
-        title: "Não foi possível salvar a região",
-        description: error.message,
-        variant: "destructive",
-      });
-    },
-  });
-
-  const removeRegion = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from("company_regions").delete().eq("id", id);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      invalidate();
-      toast({ title: "Região removida", description: "A empresa volta a usar a região padrão." });
-    },
-    onError: (error: Error) => {
-      toast({
-        title: "Não foi possível remover",
-        description: error.message,
-        variant: "destructive",
-      });
-    },
-  });
-
   return {
     regions: regionsQuery.data ?? [],
     companyRegions: companyRegionsQuery.data ?? [],
@@ -206,8 +137,6 @@ export function useCompanyRegions(companyId: string | null) {
     refetch: async () => {
       await Promise.all([regionsQuery.refetch(), companyRegionsQuery.refetch()]);
     },
-    saveRegion,
-    removeRegion,
   };
 }
 
