@@ -413,7 +413,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A) agora, porque já funciona no login, e (B) quando quiser um endereço fácil de lembrar.
 - **Etapas bloqueadas:** E035
 - **Sem resposta:** Usar o endereço que o login já usa (A) e manter o antigo aceito.
-- **Resposta:** (quem, quando)
+- **Resposta:** sem resposta do dono. Caminho seguro aplicado em E035 (ramo `copilot/fix-e035-endereco-oficial-261232-0010`, commit `e5c4e72c7`): op??o (A), o endere?o que o login j? usa (`sentinela-v2-promo-brindes-2027.vercel.app`), sem apagar o antigo da lista de retorno do Auth. As duas URLs responderam 503 `DEPLOYMENT_PAUSED` no curl de 31/12 (Vercel pausada por ordem do dono). Merge e deploy NAO feitos: a etapa pede aprova??o humana registrada (quem/quando) e nao h? nenhuma. Teste src/test/endereco-oficial.test.ts 4 passed; mailRules_test.ts deno 17 passed; actionlint ok; segredo SITE_URL das edges e site_url do Auth NAO foram conferidos no painel (N/V).
 
 ## D36 — O domínio sentinela.app é da empresa? Ele aparece como contato de segurança e remetente de e-mail.
 
