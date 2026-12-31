@@ -9,19 +9,49 @@ import { formatNumber } from "@/lib/utils/number";
 // ============================================================
 // COUNT-UP HOOK
 // ============================================================
-/** Sem animação quando o sistema pede menos movimento ou o alvo é zero. */
-function semAnimacaoDoNumerador(target: number): boolean {
-  if (target === 0) return true;
+interface AlvoDaContagem {
+  numero: number;
+  decimais: number;
+  sufixo: string;
+}
+
+/**
+ * Número que pode ser animado, ou null quando o valor deve aparecer como veio.
+ * Texto só entra se for um único número no formato brasileiro com sufixo
+ * ("87%", "7,4h", "1.234 h"). Qualquer outra forma ("12 / 30", "2h 15min",
+ * "87.5%") fica de fora: juntar os dígitos dela inventa um número.
+ */
+function alvoDaContagem(value: string | number): AlvoDaContagem | null {
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) return null;
+    return { numero: value, decimais: Number.isInteger(value) ? 0 : 1, sufixo: "" };
+  }
+  const partes = /^(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?([^\d.,]*)$/.exec(value);
+  if (!partes) return null;
+  const [, inteiro, fracao = "", sufixo] = partes;
+  return {
+    numero: Number(`${inteiro.replace(/\./g, "")}.${fracao || "0"}`),
+    decimais: fracao.length,
+    sufixo,
+  };
+}
+
+/** Sem animação quando não há número, o alvo é zero ou o sistema pede menos movimento. */
+function semAnimacaoDoNumerador(alvo: number | null): boolean {
+  if (alvo === null || alvo === 0) return true;
   return (
     typeof window !== "undefined" &&
     Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
   );
 }
 
-function useCountUp(target: number, duration = 1200): number {
-  const [current, setCurrent] = useState(0);
+/** Valor do cartão durante a contagem; no fim, sempre o valor exato recebido. */
+function useCountUp(value: string | number, duration = 1200): string {
+  const [progresso, setProgresso] = useState(0);
   const frameRef = useRef<number>(0);
-  const estatico = semAnimacaoDoNumerador(target);
+  const alvo = alvoDaContagem(value);
+  const numero = alvo?.numero ?? null;
+  const estatico = semAnimacaoDoNumerador(numero);
 
   useEffect(() => {
     // Sem animação o valor sai do render (ver abaixo); escrever aqui dentro
@@ -29,19 +59,24 @@ function useCountUp(target: number, duration = 1200): number {
     if (estatico) return;
     const start = performance.now();
     const animate = (now: number) => {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCurrent(Math.round(eased * target));
-      if (progress < 1) {
+      const decorrido = Math.min((now - start) / duration, 1);
+      setProgresso(1 - Math.pow(1 - decorrido, 3));
+      if (decorrido < 1) {
         frameRef.current = requestAnimationFrame(animate);
       }
     };
     frameRef.current = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frameRef.current);
-  }, [target, duration, estatico]);
+  }, [numero, duration, estatico]);
 
-  return estatico ? target : current;
+  if (alvo === null || estatico || progresso >= 1) {
+    return typeof value === "number" ? formatNumber(value) : value;
+  }
+  const parcial = formatNumber(alvo.numero * progresso, {
+    minimumFractionDigits: alvo.decimais,
+    maximumFractionDigits: alvo.decimais,
+  });
+  return `${parcial}${alvo.sufixo}`;
 }
 
 // ============================================================
@@ -68,7 +103,7 @@ interface StatCardProps {
   iconColor?: string;
   trend?: { value: number; label?: string; isPositive?: boolean };
   description?: string;
-  variant?: "default" | "gradient";
+  variant?: "default" | "gradient" | "elevated" | "outline";
   valueClassName?: string;
   isLoading?: boolean;
   accentColor?: AccentColor;
@@ -105,13 +140,9 @@ export function StatCard({
   onClick,
   isError = false,
 }: StatCardProps) {
-  // Parse numeric value for count-up
-  const numericValue =
-    typeof value === "number" ? value : parseFloat(String(value).replace(/[^0-9.]/g, ""));
-  const suffix = typeof value === "string" ? String(value).replace(/[0-9.,]/g, "") : "";
-  const isNumeric = !isNaN(numericValue) && isFinite(numericValue);
-  const animatedValue = useCountUp(isNumeric ? numericValue : 0);
-  const displayValue = isNumeric ? `${formatNumber(animatedValue)}${suffix}` : value;
+  const displayValue = useCountUp(value);
+  // Leitor de tela recebe o valor final, nunca o parcial da contagem.
+  const rotulo = `${title}: ${typeof value === "number" ? formatNumber(value) : value}`;
   const sparklineId = useId().replace(/:/g, "");
 
   if (isLoading) {
@@ -126,7 +157,7 @@ export function StatCard({
           <>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <Skeleton className="h-4 w-24" />
-              <Skeleton className="h-4 w-4 rounded" />
+              <Skeleton className="h-4 w-4 rounded-sm" />
             </CardHeader>
             <CardContent>
               <Skeleton className="mb-1 h-8 w-20" />
@@ -148,7 +179,6 @@ export function StatCard({
         compact && "leading-6",
         valueClassName
       )}
-      aria-live="polite"
     >
       {displayValue}
     </div>
@@ -160,7 +190,7 @@ export function StatCard({
         className={cn("h-full py-0", accentColor && `border-l-4 ${accentBorderMap[accentColor]}`)}
         onClick={onClick}
         title={description}
-        aria-label={`${title}: ${typeof value === "number" ? formatNumber(value) : value}`}
+        aria-label={rotulo}
       >
         <CardContent className="flex items-center gap-3 px-4 py-3">
           {Icon && <Icon className={cn("h-4 w-4 flex-shrink-0", iconColor)} aria-hidden="true" />}
@@ -179,10 +209,10 @@ export function StatCard({
   return (
     <Card
       // "interactive" so quando ha clique; cartao parado nao finge ser botao.
-      variant={onClick ? "interactive" : variant === "gradient" ? "default" : "interactive"}
+      variant={onClick ? "interactive" : variant}
       onClick={onClick}
       className={cn("h-full", accentColor && `border-l-4 ${accentBorderMap[accentColor]}`)}
-      aria-label={`${title}: ${typeof value === "number" ? formatNumber(value) : value}`}
+      aria-label={rotulo}
     >
       <CardContent className="relative p-4">
         {" "}
@@ -228,7 +258,7 @@ export function StatCard({
               <TrendingDown className="mr-1 h-3 w-3" aria-hidden="true" />
             )}
             <span className="sr-only">{isPositive ? "Aumento de" : "Redução de"}</span>
-            <span>{Math.abs(trend.value)}%</span>
+            <span>{formatNumber(Math.abs(trend.value))}%</span>
             <span className="text-muted-foreground ml-1 font-normal">
               {trend.label || "desde o último período"}
             </span>
