@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e0ff8240a` · branch `main` · 2026-12-31 19:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3e984a27fa` · branch `main` · 2026-12-31 20:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1433,7 +1433,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **schema** (`src/pages/EmployeeCreatePage.tsx`, z.object):
   ```ts
-  { name: z.string().min(2, 'Nome deve ter pelo menos 2 caracteres'), email: z.string().email('Email inválido'), department: z.string().min(1, 'Departamento é obrigatório'), position: z.string().min(1, 'Cargo é obrigatório'), status: z.enum(['active', 'inactive', 'vacation', 'leave']), phone: z.string().optional(), notes: z.string().optional(), }
+  { name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"), email: z.string().email("Email inválido"), department: z.string().min(1, "Departamento é obrigatório"), position: z.string().min(1, "Cargo é obrigatório"), status: z.enum(["active", "inactive", "vacation", "leave"]), phone: z.string().optional(), notes: z.string().optional(), }
   ```
 - **schema** (`src/pages/ForgotPasswordPage.tsx`, z.object):
   ```ts
@@ -3331,7 +3331,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2772 testes em 244 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2780 testes em 246 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3478,6 +3478,7 @@ _nenhum item encontrado_
 | `src/components/__tests__/AIInsightsPanel.test.tsx` | 5 | AIInsightsPanel · gera insights ao abrir pedindo apenas os tipos suportados · lista o insight com tipo, severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
 | `src/components/__tests__/AnomalyDetectionPanel.test.tsx` | 5 | AnomalyDetectionPanel · analisa ao abrir e mostra o estado vazio · lista a anomalia com severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
 | `src/components/__tests__/StatCard.sparkline.test.tsx` | 5 | StatCard — mini grafico de tendencia · desenha o sparkline quando ha serie com mais de um ponto · nao desenha nada com um unico ponto, que nao forma tendencia · segue sem sparkline quando a serie nao e informada … |
+| `src/components/__tests__/StatCard.valor-exato.test.tsx` | 5 | StatCard — valor exato depois da contagem · %s termina como %s · nunca passa do alvo no meio da contagem · leitor de tela recebe o valor final e nao cada quadro … |
 | `src/components/ui/__tests__/input.test.tsx` | 5 | Input · nao apaga o que se digita quando a tela so informa o valor no primeiro render · mostra o valor salvo que a tela informa · esvazia o campo pelo botao de limpar mesmo sem value … |
 | `src/hooks/__tests__/useActivityTimeline.test.tsx` | 5 | useActivityTimeline · le do settings_audit_log, nao do activity_logs obsoleto · filtra pelo colaborador e por entity_type employees · com data, recorta o dia inteiro no fuso de Sao Paulo … |
 | `src/hooks/__tests__/useForensicTimeline.test.tsx` | 5 | useForensicTimeline · junta as cinco fontes em ordem cronologica decrescente · devolve as falhas das fontes quando todas negam acesso · sem nome do colaborador consulta so a trilha de cadastro … |
@@ -3571,6 +3572,7 @@ _nenhum item encontrado_
 | `src/test/route-error-boundary.test.tsx` | 3 | RouteErrorBoundary · mostra o aviso e preserva o resto da tela · tentar novamente remove apenas as consultas inativas |
 | `src/test/security-posture-card.test.tsx` | 3 | SecurityPostureCard · mostra a nota e o nivel calculados · lista os controles e aponta os pendentes |
 | `src/test/security-provider-singleton.test.tsx` | 3 | SecurityProvider - instancia unica do useSecurity · desloga e avisa uma unica vez com aviso e badge consumindo o mesmo estado · expoe o mesmo estado (mesma referencia) para todos os consumidores |
+| `src/test/sentiment-page-abas.test.tsx` | 3 | SentimentPage · a aba Evolução diária mostra a série, nao um painel vazio · o cartao de criticos sai em vermelho |
 | `src/test/teams-rename.test.tsx` | 3 | TeamsPage - renomear equipe · o menu da equipe oferece Renomear e o submit chama useUpdateTeam com o novo nome · bloqueia o submit quando o nome ja existe em outra equipe |
 | `src/test/violations-bulk-resolve.test.tsx` | 3 | useViolationsPage - resolução em lote · resolve todas as violações selecionadas em uma única chamada · descarta sem preencher resolved_at quando o status é dismissed |
 | `e2e/not-found.spec.ts` | 2 | rota inexistente mostra a pagina 404 · 404 oferece caminho de volta para o dashboard |
@@ -3785,6 +3787,7 @@ _nenhum item encontrado_
 | Serial para não estourar rate limit da API de auth | `src/components/MFASettings.tsx` |
 | A RPC responde apenas pelo proprio usuario (security definer). Ler a tabela | `src/components/PolicyGate.tsx` |
 | chamada impura (regra react-hooks/purity). | `src/components/ScreenCapturesCard.tsx` |
+| * Número que pode ser animado, ou null quando o valor deve aparecer como veio. | `src/components/StatCard.tsx` |
 | * Etiqueta curta no canto do rotulo (ex.: prazo do pedido). */ | `src/components/StatCard.tsx` |
 | * Prazo vencido sem conclusao: o caso esta atrasado. */ | `src/components/admin/ForensicCasesTab.tsx` |
 | prazo e conclusão. A timeline diz o que aconteceu; o caso diz quem respondeu, | `src/components/admin/ForensicCasesTab.tsx` |
@@ -4051,5 +4054,4 @@ _nenhum item encontrado_
 | edge roda com service_role, entao a mesma regra e aplicada aqui. | `supabase/functions/generate-report/index.ts` |
 | empurrava o limite superior para o dia seguinte em UTC e o ultimo dia do | `supabase/functions/generate-report/index.ts` |
 | inicio do dia em UTC no limite superior, entao o dia final ficava de fora | `supabase/functions/generate-report/reportRules.ts` |
-| Devolve `null` quando nao ha calculo para o valor -- o chamador deve recusar | `supabase/functions/generate-report/reportRules.ts` |
-| … +149 linhas — lista completa em `context.json` | |
+| … +150 linhas — lista completa em `context.json` | |

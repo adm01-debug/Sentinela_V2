@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6e0ff8240ac89281462d003efe4c28aec76946b5",
+  "sha": "3e984a27fac88c238514b3d1fc6aed5916862567",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-31 19:32 UTC",
-  "files_total": 2540,
-  "code_files": 1852,
-  "code_lines": 283022
+  "generated_at": "2026-12-31 20:40 UTC",
+  "files_total": 2542,
+  "code_files": 1854,
+  "code_lines": 283234
  },
  "version": "1.3.2",
- "facts_hash": "61a32df7991d18b6",
+ "facts_hash": "ec8cfdb207034fcf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 792,
-   ".tsx": 509,
+   ".tsx": 511,
    ".sql": 494,
    ".mjs": 43,
    ".py": 6,
@@ -37894,7 +37894,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 260,
+  "components_count": 261,
   "hooks": [
    {
     "name": "useContacts",
@@ -39953,8 +39953,8 @@
   },
   {
    "module": "src/components",
-   "files": 260,
-   "lines": 37888,
+   "files": 261,
+   "lines": 38009,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40132,6 +40132,7 @@
     "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
     "src/components/__tests__/StatCard.countup.test.tsx",
     "src/components/__tests__/StatCard.sparkline.test.tsx",
+    "src/components/__tests__/StatCard.valor-exato.test.tsx",
     "src/components/admin/ChaosCoverageCard.tsx",
     "src/components/admin/ForensicCasesTab.tsx",
     "src/components/admin/SlackDlqCard.tsx",
@@ -40139,8 +40140,7 @@
     "src/components/admin/SlackFallbackSettingsCard.tsx",
     "src/components/admin/SlackIntegrationsCard.tsx",
     "src/components/admin/SlackUptimeHistoryCard.tsx",
-    "src/components/admin/SlackWebhookMttrCard.tsx",
-    "src/components/admin/telemetry/TelemetryCharts.tsx"
+    "src/components/admin/SlackWebhookMttrCard.tsx"
    ]
   },
   {
@@ -40722,7 +40722,7 @@
   {
    "module": "src/pages",
    "files": 144,
-   "lines": 43190,
+   "lines": 43219,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41049,8 +41049,8 @@
   },
   {
    "module": "src/test",
-   "files": 157,
-   "lines": 25438,
+   "files": 158,
+   "lines": 25500,
    "tables": [
     "application_rules",
     "badges",
@@ -46254,7 +46254,7 @@
     "file": "src/pages/EmployeeCreatePage.tsx",
     "name": "schema",
     "kind": "object",
-    "body": "{ name: z.string().min(2, 'Nome deve ter pelo menos 2 caracteres'), email: z.string().email('Email inválido'), department: z.string().min(1, 'Departamento é obrigatório'), position: z.string().min(1, 'Cargo é obrigatório'), status: z.enum(['active', 'inactive', 'vacation', 'leave']), phone: z.string().optional(), notes: z.string().optional(), }",
+    "body": "{ name: z.string().min(2, \"Nome deve ter pelo menos 2 caracteres\"), email: z.string().email(\"Email inválido\"), department: z.string().min(1, \"Departamento é obrigatório\"), position: z.string().min(1, \"Cargo é obrigatório\"), status: z.enum([\"active\", \"inactive\", \"vacation\", \"leave\"]), phone: z.string().optional(), notes: z.string().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -51505,6 +51505,10 @@
    {
     "file": "src/components/ScreenCapturesCard.tsx",
     "text": "chamada impura (regra react-hooks/purity)."
+   },
+   {
+    "file": "src/components/StatCard.tsx",
+    "text": "* Número que pode ser animado, ou null quando o valor deve aparecer como veio."
    },
    {
     "file": "src/components/StatCard.tsx",
@@ -71588,6 +71592,26 @@
     "name": "aceita a serie crua de numeros que os graficos do dashboard produzem"
    },
    {
+    "file": "src/components/__tests__/StatCard.valor-exato.test.tsx",
+    "name": "StatCard — valor exato depois da contagem"
+   },
+   {
+    "file": "src/components/__tests__/StatCard.valor-exato.test.tsx",
+    "name": "%s termina como %s"
+   },
+   {
+    "file": "src/components/__tests__/StatCard.valor-exato.test.tsx",
+    "name": "nunca passa do alvo no meio da contagem"
+   },
+   {
+    "file": "src/components/__tests__/StatCard.valor-exato.test.tsx",
+    "name": "leitor de tela recebe o valor final e nao cada quadro"
+   },
+   {
+    "file": "src/components/__tests__/StatCard.valor-exato.test.tsx",
+    "name": "cartao sem destino nao finge ser clicavel e a variacao sai em pt-BR"
+   },
+   {
     "file": "src/components/charts/__tests__/AreaChart.test.tsx",
     "name": "BaseAreaChart"
    },
@@ -80086,6 +80110,18 @@
    {
     "file": "src/test/sem-bitrix24.test.ts",
     "name": "não há referência a Bitrix em src/, supabase/functions ou docs/"
+   },
+   {
+    "file": "src/test/sentiment-page-abas.test.tsx",
+    "name": "SentimentPage"
+   },
+   {
+    "file": "src/test/sentiment-page-abas.test.tsx",
+    "name": "a aba Evolução diária mostra a série, nao um painel vazio"
+   },
+   {
+    "file": "src/test/sentiment-page-abas.test.tsx",
+    "name": "o cartao de criticos sai em vermelho"
    },
    {
     "file": "src/test/sentiment-wiring.test.ts",
@@ -104740,7 +104776,7 @@
   },
   "src/components/EmptyStates.tsx": {
    "path": "src/components/EmptyStates.tsx",
-   "lines": 467,
+   "lines": 485,
    "exports": [
     "type EmptyStateType",
     "function EmptyState",
@@ -105265,12 +105301,13 @@
   },
   "src/components/StatCard.tsx": {
    "path": "src/components/StatCard.tsx",
-   "lines": 258,
+   "lines": 288,
    "exports": [
     "function StatCard",
     "function StatCardsGrid"
    ],
    "rule_comments": [
+    "* Número que pode ser animado, ou null quando o valor deve aparecer como veio.",
     "* Etiqueta curta no canto do rotulo (ex.: prazo do pedido). */"
    ]
   },
@@ -105432,6 +105469,18 @@
     "nao desenha nada com um unico ponto, que nao forma tendencia",
     "segue sem sparkline quando a serie nao e informada",
     "aceita a serie crua de numeros que os graficos do dashboard produzem"
+   ]
+  },
+  "src/components/__tests__/StatCard.valor-exato.test.tsx": {
+   "path": "src/components/__tests__/StatCard.valor-exato.test.tsx",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "StatCard — valor exato depois da contagem",
+    "%s termina como %s",
+    "nunca passa do alvo no meio da contagem",
+    "leitor de tela recebe o valor final e nao cada quadro",
+    "cartao sem destino nao finge ser clicavel e a variacao sai em pt-BR"
    ]
   },
   "src/components/admin/ChaosCoverageCard.tsx": {
@@ -120257,7 +120306,7 @@
   },
   "src/pages/EmployeeCreatePage.tsx": {
    "path": "src/pages/EmployeeCreatePage.tsx",
-   "lines": 201,
+   "lines": 238,
    "exports": [
     "function EmployeeCreatePage"
    ],
@@ -120265,7 +120314,7 @@
     {
      "name": "schema",
      "kind": "object",
-     "body": "{ name: z.string().min(2, 'Nome deve ter pelo menos 2 caracteres'), email: z.string().email('Email inválido'), department: z.string().min(1, 'Departamento é obrigatório'), position: z.string().min(1, 'Cargo é obrigatório'), status: z.enum(['active', 'inactive', 'vacation', 'leave']), phone: z.string().optional(), notes: z.string().optional(), }",
+     "body": "{ name: z.string().min(2, \"Nome deve ter pelo menos 2 caracteres\"), email: z.string().email(\"Email inválido\"), department: z.string().min(1, \"Departamento é obrigatório\"), position: z.string().min(1, \"Cargo é obrigatório\"), status: z.enum([\"active\", \"inactive\", \"vacation\", \"leave\"]), phone: z.string().optional(), notes: z.string().optional(), }",
      "refines": [],
      "chain": []
     }
@@ -122707,7 +122756,7 @@
   },
   "src/pages/admin/SentimentPage.tsx": {
    "path": "src/pages/admin/SentimentPage.tsx",
-   "lines": 392,
+   "lines": 384,
    "exports": [
     "function SentimentPage"
    ],
@@ -127505,6 +127554,16 @@
    "tests": [
     "dependência de Bitrix24",
     "não há referência a Bitrix em src/, supabase/functions ou docs/"
+   ]
+  },
+  "src/test/sentiment-page-abas.test.tsx": {
+   "path": "src/test/sentiment-page-abas.test.tsx",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "SentimentPage",
+    "a aba Evolução diária mostra a série, nao um painel vazio",
+    "o cartao de criticos sai em vermelho"
    ]
   },
   "src/test/sentiment-wiring.test.ts": {
@@ -142134,10 +142193,44 @@
   }
  },
  "git": {
-  "sha": "6e0ff8240ac89281462d003efe4c28aec76946b5",
+  "sha": "3e984a27fac88c238514b3d1fc6aed5916862567",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "3e984a27f",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ui): recupera icone dos campos e botoes que a #1022 desfez (#1081)",
+    "files": [
+     "src/components/EmptyStates.tsx",
+     "src/pages/EmployeeCreatePage.tsx"
+    ]
+   },
+   {
+    "sha": "06783b42f",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(sentimento): aba Evolucao diaria volta a abrir e textos sem corrupcao (#1080)",
+    "files": [
+     "src/components/AlertSettingsPanel.tsx",
+     "src/components/__tests__/AlertSettingsPanel.test.tsx",
+     "src/hooks/useCollaborationSentiment.ts",
+     "src/pages/admin/SentimentPage.tsx",
+     "src/test/sentiment-page-abas.test.tsx",
+     "supabase/functions/upload-recording-chunk/index.ts"
+    ]
+   },
+   {
+    "sha": "a32b3d685",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): cartao de indicador volta a mostrar o valor exato (#1079)",
+    "files": [
+     "src/components/StatCard.tsx",
+     "src/components/__tests__/StatCard.valor-exato.test.tsx"
+    ]
+   },
    {
     "sha": "6e0ff8240",
     "date": "2026-12-31",
@@ -142452,50 +142545,6 @@
     "files": [
      "src/index.css"
     ]
-   },
-   {
-    "sha": "373026c27",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(indicadores): cadastra a chave de leitura do Promo 360 (E318) (#1043)",
-    "files": [
-     "supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql",
-     "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql"
-    ]
-   },
-   {
-    "sha": "32013ffbe",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(estilo): tira o ultimo codigo morto da E150 e baixa o baseline de formatacao (#1046)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/prettier-baseline.json",
-     "src/index.css"
-    ]
-   },
-   {
-    "sha": "d13258fa1",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(docs): formata o PLANO-150 e paga 24 arquivos da divida de formatacao (#1045)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/Header.tsx",
-     "src/components/SettingsAuditLog.tsx",
-     "src/components/WelcomeBanner.tsx",
-     "src/components/ui/LoadingSpinner.tsx",
-     "src/constants/index.ts",
-     "src/pages/AdminSecurityPage.tsx",
-     "src/pages/TimesheetsPage.tsx",
-     "src/pages/admin/DLPIncidentsPage.tsx",
-     "src/pages/admin/DLPPoliciesPage.tsx",
-     "src/pages/admin/EdrConsolesPage.tsx",
-     "src/pages/admin/ForensicsPage.tsx",
-     "src/pages/admin/ThreatIntelPage.tsx",
-     "src/pages/dashboard/DashboardSkeleton.tsx",
-     "src/test/comprehensive-validation.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -142504,15 +142553,19 @@
     5
    ],
    [
-    "src/index.css",
-    4
-   ],
-   [
-    "docs/auditoria-design/PLANO-150.md",
+    "src/components/AlertSettingsPanel.tsx",
     3
    ],
    [
-    "src/components/AlertSettingsPanel.tsx",
+    "src/index.css",
+    3
+   ],
+   [
+    "src/components/__tests__/AlertSettingsPanel.test.tsx",
+    2
+   ],
+   [
+    "src/components/StatCard.tsx",
     2
    ],
    [
@@ -142532,6 +142585,34 @@
     2
    ],
    [
+    "src/components/EmptyStates.tsx",
+    1
+   ],
+   [
+    "src/pages/EmployeeCreatePage.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCollaborationSentiment.ts",
+    1
+   ],
+   [
+    "src/pages/admin/SentimentPage.tsx",
+    1
+   ],
+   [
+    "src/test/sentiment-page-abas.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/upload-recording-chunk/index.ts",
+    1
+   ],
+   [
+    "src/components/__tests__/StatCard.valor-exato.test.tsx",
+    1
+   ],
+   [
     "package-lock.json",
     1
    ],
@@ -142545,38 +142626,6 @@
    ],
    [
     "src/lib/sanitizeHtml.ts",
-    1
-   ],
-   [
-    "src/pages/ReportDetailPage.tsx",
-    1
-   ],
-   [
-    "src/pages/WhatsAppIntegrationPage.tsx",
-    1
-   ],
-   [
-    "src/test/sanitize-html.test.ts",
-    1
-   ],
-   [
-    "src/test/session-devices.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCoachingNudges.ts",
-    1
-   ],
-   [
-    "src/test/coaching-nudges-wiring.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/coaching-nudge/index.ts",
-    1
-   ],
-   [
-    "src/components/MonitoringNotice.tsx",
     1
    ]
   ]
