@@ -36,7 +36,7 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
   workflow `Lint` `success`). Lint e type-check entram no CI como **ratchet**: a dívida herdada está
   congelada em `scripts/ci/*-baseline.json` e só **erro novo seu** quebra o job. Detalhe em
   `docs/agentes/github-ci.md`. **`Deploy` e `Performance` não são veredito de código:** desde 13/12/2026
-  20:00 o deployment de produção está `DEPLOYMENT_PAUSED` (`https://sentinela-v2.vercel.app` responde 503
+  20:00 o deployment de produção está `DEPLOYMENT_PAUSED` (`https://sentinela-v2-promo-brindes-2027.vercel.app` responde 503
   com o header `X-Vercel-Error: DEPLOYMENT_PAUSED`, medido em 14/12 05:58) — enquanto durar, os dois ficam
   vermelhos na `main` sem nada quebrado no repositório; não "conserte" isso com empty commit.
 - "Pronto" = PR mergeada + deploy confirmado + comportamento verificado (log, query ou request real); faltou

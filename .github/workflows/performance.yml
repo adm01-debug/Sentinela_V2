@@ -23,5 +23,5 @@ jobs:
       - uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # v13.9.0
         with:
           urls: |
-            https://sentinela-v2.vercel.app
+            https://sentinela-v2-promo-brindes-2027.vercel.app
           uploadArtifacts: true

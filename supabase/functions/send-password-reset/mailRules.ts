@@ -6,7 +6,7 @@
  */
 
 /** URL de destino aceita apenas por http/https. */
-export function siteSeguro(valor: unknown, padrao = "https://sentinela-v2.vercel.app"): string {
+export function siteSeguro(valor: unknown, padrao = "https://sentinela-v2-promo-brindes-2027.vercel.app"): string {
   const bruto = typeof valor === "string" ? valor.trim().replace(/\/+$/, "") : "";
   if (bruto.length === 0) return padrao;
   try {
