@@ -91,6 +91,14 @@ export const CASE_STATUS_LABEL: Record<ForensicCaseStatus, string> = {
   closed: "Encerrado",
 };
 
+/** Acoes da trilha: as tres primeiras vem do trigger do banco; a ultima, da edge do laudo. */
+export const CASE_ACTION_LABEL: Record<string, string> = {
+  case_opened: "Caso aberto",
+  case_updated: "Caso atualizado",
+  case_closed: "Caso encerrado",
+  report_issued: "Laudo emitido",
+};
+
 export const CASE_SOURCE_LABEL: Record<string, string> = {
   security_violation: "Infração",
   dlp_incident: "DLP",

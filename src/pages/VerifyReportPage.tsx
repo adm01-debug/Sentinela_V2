@@ -26,6 +26,8 @@ interface VerificationResponse {
   found: boolean;
   /** `null` quando nenhuma assinatura foi enviada para comparar. */
   signature_matches: boolean | null;
+  /** `null` quando nenhum arquivo foi enviado, ou o laudo não tem a impressão dele. */
+  file_matches?: boolean | null;
   report_id: string;
   report_type?: string | null;
   event_count?: number | null;
@@ -39,7 +41,20 @@ interface VerificationResponse {
  * autêntico, o que superestimava a verificação de quem só digitou o ID.
  * `error` existe porque falha de rede aparecia como "não encontrado".
  */
-type Status = "idle" | "loading" | "strict_ok" | "found_only" | "mismatch" | "not_found" | "error";
+type Status =
+  | "idle"
+  | "loading"
+  | "strict_ok"
+  | "found_only"
+  | "mismatch"
+  | "file_mismatch"
+  | "not_found"
+  | "error";
+
+async function impressaoDoArquivo(arquivo: File): Promise<string> {
+  const hash = await crypto.subtle.digest("SHA-256", await arquivo.arrayBuffer());
+  return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 export default function VerifyReportPage() {
   const [searchParams] = useSearchParams();
@@ -52,18 +67,29 @@ export default function VerifyReportPage() {
   const [reportId, setReportId] = useState(autoId);
   const [expected, setExpected] = useState(autoSig);
   /** O que esta sendo verificado agora. `null` = ninguem pediu ainda. */
-  const [alvo, setAlvo] = useState<{ id: string; sig: string } | null>(
-    autoId ? { id: autoId, sig: autoSig } : null
+  const [alvo, setAlvo] = useState<{ id: string; sig: string; file: string } | null>(
+    autoId ? { id: autoId, sig: autoSig, file: "" } : null
   );
+  const [arquivo, setArquivo] = useState({ hash: "", lendo: false });
+
+  const escolherArquivo = async (escolhido: File | undefined) => {
+    if (!escolhido) return setArquivo({ hash: "", lendo: false });
+    setArquivo({ hash: "", lendo: true });
+    setArquivo({ hash: await impressaoDoArquivo(escolhido), lendo: false });
+  };
 
   const { data, error, isFetching } = useQuery({
-    queryKey: ["verify-report", alvo?.id ?? "", alvo?.sig ?? ""],
+    queryKey: ["verify-report", alvo?.id ?? "", alvo?.sig ?? "", alvo?.file ?? ""],
     enabled: alvo !== null,
     retry: false,
     gcTime: 0,
     queryFn: async (): Promise<VerificationResponse> => {
       const resposta = await supabase.functions.invoke<VerificationResponse>("verify-report", {
-        body: { report_id: alvo!.id, signature: alvo!.sig.trim() || undefined },
+        body: {
+          report_id: alvo!.id,
+          signature: alvo!.sig.trim() || undefined,
+          file_sha256: alvo!.file || undefined,
+        },
       });
       if (resposta.error || !resposta.data) {
         throw new Error(
@@ -84,11 +110,13 @@ export default function VerifyReportPage() {
           ? "error"
           : !data || !data.found
             ? "not_found"
-            : data.signature_matches === null
-              ? "found_only"
-              : data.signature_matches
-                ? "strict_ok"
-                : "mismatch";
+            : data.signature_matches === false
+              ? "mismatch"
+              : data.file_matches === false
+                ? "file_mismatch"
+                : data.signature_matches
+                  ? "strict_ok"
+                  : "found_only";
   const errorMessage =
     error instanceof Error
       ? error.message
@@ -96,7 +124,7 @@ export default function VerifyReportPage() {
 
   const handleVerify = () => {
     const id = reportId.trim();
-    if (id) setAlvo({ id, sig: expected });
+    if (id) setAlvo({ id, sig: expected, file: arquivo.hash });
   };
 
   return (
@@ -107,8 +135,8 @@ export default function VerifyReportPage() {
         </div>
         <h1 className="text-2xl font-bold tracking-tight">Verificar integridade de relatório</h1>
         <p className="text-muted-foreground text-base md:text-sm">
-          Informe o ID do relatório impresso no rodapé do PDF. Opcionalmente, cole a assinatura
-          SHA-256 completa da última página para verificação estrita.
+          Informe o ID do relatório impresso no rodapé do PDF e, para saber se o arquivo foi
+          alterado, escolha o próprio PDF recebido.
         </p>
       </div>
 
@@ -138,9 +166,21 @@ export default function VerifyReportPage() {
               autoComplete="off"
             />
           </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="pdf">Arquivo PDF recebido (opcional)</Label>
+            <Input
+              id="pdf"
+              type="file"
+              accept="application/pdf"
+              onChange={(e) => void escolherArquivo(e.target.files?.[0])}
+            />
+            <p className="text-muted-foreground text-xs">
+              O arquivo não sai do seu computador: só a impressão digital dele é enviada.
+            </p>
+          </div>
           <Button
             onClick={handleVerify}
-            disabled={status === "loading" || !reportId.trim()}
+            disabled={status === "loading" || arquivo.lendo || !reportId.trim()}
             className="w-full"
           >
             {status === "loading" ? (
@@ -187,6 +227,17 @@ export default function VerifyReportPage() {
         </Alert>
       )}
 
+      {status === "file_mismatch" && (
+        <Alert variant="destructive">
+          <ShieldAlert className="h-4 w-4" />
+          <AlertTitle>O arquivo NÃO é o que foi emitido</AlertTitle>
+          <AlertDescription>
+            O relatório existe, mas o PDF escolhido difere do original — ele foi alterado, salvo de
+            novo por outro programa ou é outro documento. Peça o arquivo original.
+          </AlertDescription>
+        </Alert>
+      )}
+
       {(status === "strict_ok" || status === "found_only") && row && (
         <Card className="border-success/40 bg-success/5 relative overflow-hidden">
           {/* Watermark diagonal "VERIFICADO" */}
@@ -213,12 +264,20 @@ export default function VerifyReportPage() {
             <CheckCircle2 className="text-success h-6 w-6" aria-hidden />
             <div>
               <CardTitle className="text-success text-base">
-                {status === "strict_ok" ? "Assinatura confere" : "Registro localizado"}
+                {row.file_matches
+                  ? "Arquivo confere"
+                  : status === "strict_ok"
+                    ? "Assinatura confere"
+                    : "Registro localizado"}
               </CardTitle>
               <p className="text-muted-foreground text-xs">
-                {status === "strict_ok"
-                  ? "A assinatura informada é idêntica à registrada na geração do relatório."
-                  : "O relatório existe no registro. Para conferência estrita, informe também a assinatura SHA-256 da última página."}
+                {row.file_matches
+                  ? "O PDF escolhido é exatamente o que o sistema emitiu."
+                  : alvo?.file && row.file_matches === null
+                    ? "Este laudo não guardou a impressão do arquivo: o PDF não pôde ser comparado."
+                    : status === "strict_ok"
+                      ? "A assinatura informada é idêntica à registrada na geração do relatório."
+                      : "O relatório existe no registro. Para conferência estrita, informe também a assinatura SHA-256 da última página."}
               </p>
             </div>
           </CardHeader>
