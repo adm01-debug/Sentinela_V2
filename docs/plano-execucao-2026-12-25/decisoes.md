@@ -156,7 +156,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque a tela de permissões já existe e só falta fazê-la valer; o gestor pode ganhar acesso depois, por marcação.
 - **Etapas bloqueadas:** E039, E040, E042
 - **Sem resposta:** As PRs do banco ficam abertas, sem aplicar. O convite de usuário é corrigido mesmo assim.
-- **Resposta:** (quem, quando)
+- **Resposta:** (caminho seguro; 31/12/2026) E038 feito: o convite grava o papel que o banco reconhece. E039 PARCIAL: as 5 bases espelho passam a ler so o administrador (migration nova em ramo, sem aplicar; aguarda o sim do dono e a escolha entre A/B/C para o gestor). E040 PARCIAL: o banco passa a ter uma grafia so de administrador, 'admin' (converte user_roles, normaliza get_user_permissions/has_permission e as 3 policies que citavam 'Admin' viram has_role; enum app_role intocado). Migration e teste em ramo, sem aplicar; aguarda o sim do dono. A escolha (A)/(B)/(C) continua com o dono.
 
 ## D14 — O Sentinela é só da Promo Brindes ou será vendido a outras empresas?
 
