@@ -236,7 +236,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | R1-0161d | Aceitar o termo de gravação inicia todos os serviços do agente… | 🟨 | E075 |
 | RB-0015 | Função SQL resgatada do Docker já foi substituída e pode ser… | 🟦 | E184 |
 | RD-0004 | Demais trechos vencidos de `regras-dominio.md` | 📄 | E009 |
-| RD-0015 | Papel "Admin" e papel "admin" são diferentes: administrador… | PARCIAL (E040) | E038, E039, E040 - D13; PR aberta sem merge (aguarda sim do dono) e codigo pronto: E038 convite grava papel reconhecido; E039 bases espelho so admin; E040 grafia unica admin (migration/teste em ramo, sem aplicar) |
+| RD-0015 | Papel "Admin" e papel "admin" são diferentes: administrador… | PARCIAL (E038) fecha em E040 | E038, E039, E040 - D13; PR aberta sem merge (aguarda sim do dono) e codigo pronto: E038 convite grava papel reconhecido; E039 bases espelho so admin; E040 grafia unica admin (migration/teste em ramo, sem aplicar) |
 | RD-0015b | Convidar usuário comum falha sempre e apaga o login recém-criado | RESOLVIDO (E038) | E038 |
 | RD-0025 | Script SQL antigo que os guias mandam não executar | ⬛ | E010 |
 | RD-0048 | Pasta seed sem uso | ⬛ | E188 |
