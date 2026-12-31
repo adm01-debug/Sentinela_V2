@@ -2,12 +2,14 @@
 --
 -- Prova o defeito medido em producao em 30/12: a porta respondia 42501 e a
 -- recusa NAO entrava em `indicadores_360_leituras` (contador parado em 1 depois
--- de duas recusas), porque a migracao chamava dblink_exec com o nome de conexao
--- 'vigia360-receita', que nao existe. Sem a linha, `falhas_24h` fica em 0 e
--- `consome com a chave errada` passa despercebido -- que e o proposito da E318.
+-- de duas recusas), porque o RAISE desfazia o proprio registro. Sem a linha,
+-- `falhas_24h` fica em 0 e "consumidor com a chave errada" passa despercebido --
+-- que e o proposito da E318.
 --
--- A receita da conexao e simulada aqui com uma senha qualquer: o teste prova o
--- que importa, que a recusa e gravada fora da transacao que o RAISE desfaz.
+-- A correcao (mural 8696): a porta nao lanca, DEVOLVE `credencial_ok: false` e
+-- grava a linha na mesma transacao; a edge function publicada vira 401.
+-- Sem dblink, sem segunda conexao, sem segredo de banco.
+
 \set ON_ERROR_STOP on
 \set QUIET on
 
@@ -25,57 +27,63 @@ end $$;
 \i supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql
 \i supabase/migrations/20261230120000_vigia_indicadores_360.sql
 
--- A receita: a migracao tenta fechar sozinha e, sem a GUC da conexao, apenas
--- avisa. Aqui ela entra como entraria em producao.
-insert into public.cron_secrets (name, secret)
-values ('indicadores-360-registro', repeat('a', 64))
-on conflict (name) do update set secret = excluded.secret;
-
 do $$
 declare
-  v_antes bigint;
+  v_antes  bigint;
   v_depois bigint;
-  v_erro text;
+  v_saida  jsonb;
 begin
   select count(*) into v_antes from public.indicadores_360_leituras;
 
-  begin
-    perform public.indicadores_360_sentinela('chave-que-nao-existe');
-    raise exception 'a porta ACEITOU uma chave errada';
-  exception when sqlstate '42501' then
-    v_erro := sqlerrm;
-  end;
+  -- Nao lanca: devolve a recusa.
+  v_saida := public.indicadores_360_sentinela('chave-que-nao-existe');
 
-  select count(*) into v_depois from public.indicadores_360_leituras;
-
-  if v_erro is null or v_erro not like 'chave invalida%' then
-    raise exception 'recusa mudou de mensagem: %', v_erro;
+  if (v_saida->>'credencial_ok') is distinct from 'false' then
+    raise exception 'a porta nao marcou credencial_ok=false: %', v_saida;
+  end if;
+  if v_saida->>'erro' <> 'credencial_recusada' then
+    raise exception 'recusa sem codigo: %', v_saida;
+  end if;
+  if v_saida ? 'itens' then
+    raise exception 'recusa nao pode devolver indicadores: %', v_saida;
   end if;
 
+  select count(*) into v_depois from public.indicadores_360_leituras;
   if v_depois <> v_antes + 1 then
     raise exception 'recusa NAO foi gravada: antes % depois %', v_antes, v_depois;
   end if;
-
   if not exists (
     select 1 from public.indicadores_360_leituras
-     where ok = false and erro = 'chave_invalida'
+     where ok = false and erro = 'chave_invalida' and consumidor is null
   ) then
     raise exception 'linha de recusa nao tem ok=false/erro=chave_invalida';
   end if;
 
-  -- Sem a receita a porta continua respondendo 42501; so nao registra.
-  delete from public.cron_secrets where name = 'indicadores-360-registro';
-  select count(*) into v_antes from public.indicadores_360_leituras;
-  begin
-    perform public.indicadores_360_sentinela('outra-chave-errada');
-    raise exception 'a porta ACEITOU uma chave errada sem receita';
-  exception when sqlstate '42501' then
-    null;
-  end;
-  select count(*) into v_depois from public.indicadores_360_leituras;
-  if v_depois <> v_antes then
-    raise exception 'sem receita a recusa foi gravada (% -> %)', v_antes, v_depois;
+  -- A recusa entra na conta da vigilia: e isso que acende o alerta.
+  if (public.indicadores_360_vigia()->>'falhas_24h')::int < 1 then
+    raise exception 'recusa nao apareceu em falhas_24h';
   end if;
 
-  raise notice 'recusa de chave: respondida, gravada e contada';
+  -- A recusa NAO pode derrubar a leitura de quem tem chave boa.
+  insert into public.indicadores_360_chaves (nome, empresa_id, chave_hash)
+  values ('teste-do-registro', null, encode(extensions.digest('chave-boa', 'sha256'), 'hex'));
+  v_saida := public.indicadores_360_sentinela('chave-boa');
+  if not (v_saida ? 'itens') then
+    raise exception 'chave valida nao devolveu itens: %', v_saida;
+  end if;
+  if v_saida ? 'credencial_ok' then
+    raise exception 'contrato da chave valida mudou: %', v_saida;
+  end if;
+
+  select count(*) into v_depois from public.indicadores_360_leituras where ok;
+  if v_depois <> 1 then
+    raise exception 'leitura valida nao foi gravada: %', v_depois;
+  end if;
+
+  raise notice 'ok   recusa devolvida e gravada; chave valida continua lendo';
+
+  -- A vigilia nao pode depender de conexao extra: nada de dblink, nada de
+  -- segredo de banco para isso. A recusa e um INSERT na mesma transacao.
+
+  raise notice 'TODOS OS CASOS PASSARAM';
 end $$;
