@@ -101,7 +101,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-2001 | Gamificação sem catálogo de medalhas: não há o que conceder | 🟨 | E143 |
 | LB-2002 | Laudo com QR deixou de existir; portal de verificação ficou sem… | 🟦 | E146 · D30 |
 | LB-2003 | Limite de uso por plano vale para uma única função | 🟨 | E125 |
-| LB-2035 | Dois fluxos de recuperação de senha para manter | 🟨 | E052 |
+| LB-2035 | Dois fluxos de recuperação de senha para manter | RESOLVIDO (E052) | E052 |
 | LB-2054 | Nenhuma restauração de backup foi testada | ❌ | E163 · D15 |
 | LB-2061a | Relatório agendado não tem agendador | 🟨 | E019, E111 |
 | LB-2061b | Coaching nunca gera nudge: nada chama a edge coaching-nudge | 🟨 | E021, E131 · D08 |
