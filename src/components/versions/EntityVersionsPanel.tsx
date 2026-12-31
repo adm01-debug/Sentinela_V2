@@ -14,7 +14,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/Skeleton";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { cn } from "@/lib/utils";
 
 interface EntityVersionsPanelProps {

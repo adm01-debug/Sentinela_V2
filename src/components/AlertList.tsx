@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { SEVERITY_BADGE_VARIANT, normalizeSeverity, severityLabel } from "@/lib/severity";
 import { generateRoute } from "@/constants/routes";
 

@@ -226,7 +226,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E147 — Testar sozinho se as telas principais cabem na largura e mostram 8 linhas (A/M)
 - [x] E148 — Criar a página de referência visual com cores, textos e componentes (M/M)
 - [x] E149 — Criar trava automática contra texto novo sem acento ou em inglês (M/M)
-- [ ] E150 — Limpar do estilo as classes, animações e variáveis que nenhuma tela usa (B/P)
+- [x] E150 — Limpar do estilo as classes, animações e variáveis que nenhuma tela usa (B/P)
 
 ## Onda 1 — Quebras (37 etapas)
 

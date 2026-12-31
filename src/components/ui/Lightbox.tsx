@@ -27,7 +27,7 @@ export function Lightbox({ images, initialIndex = 0, open, onOpenChange }: Light
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 bg-black/95 border-0">
-        <div className="absolute top-4 right-4 z-overlay flex gap-2">
+        <div className="absolute top-4 right-4 z-toast flex gap-2">
           <Button variant="ghost" size="icon" onClick={() => setZoom(z => Math.max(0.5, z - 0.25))} className="text-white hover:bg-white/20">
             <ZoomOut className="h-5 w-5" />
           </Button>

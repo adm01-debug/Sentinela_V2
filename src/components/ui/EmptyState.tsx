@@ -1,13 +1,3 @@
-import { ReactNode } from 'react';
-import { cn } from '@/utils/cn';
-
-interface EmptyStateProps { icon?: ReactNode; title: string; description?: string; action?: ReactNode; className?: string; }
-
-export const EmptyState = ({ icon, title, description, action, className }: EmptyStateProps) => (
-  <div className={cn('flex flex-col items-center justify-center py-12 text-center', className)}>
-    {icon && <div className="mb-4 text-muted-foreground">{icon}</div>}
-    <h3 className="text-lg font-semibold">{title}</h3>
-    {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
-    {action && <div className="mt-4">{action}</div>}
-  </div>
-);
+// Lista vazia unica: os estados de dado vivem em components/EmptyStates.tsx.
+// Este arquivo mantem o caminho antigo funcionando para quem ainda importa daqui.
+export { EmptyState, DataEmpty, DataError } from '@/components/EmptyStates';

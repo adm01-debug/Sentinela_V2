@@ -6324,3 +6324,15 @@ Os 3.275 de `src/hooks|pages|types|services|utils|stores|lib` restantes estão c
 | #81                                      | **D**    | dependancia superada                                                                                    |
 | #80                                      | **D**    | dependancia superada                                                                                    |
 
+﻿
+
+## Fechamento de ramos — 31/12/2026 (prova byte a byte)
+
+Medido por comparação de três pontos (`git diff origin/main...<ramo>`), que isola o que cada ramo acrescentou desde a base comum.
+
+| ramo                              | o que acrescenta                                                                    | prova                                                                                                                                                                                                    | veredito                                                                                     |
+| --------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `copilot/chore-garimpo-f1-301230` | só `docs/garimpo/INVENTARIO.md` (1 arquivo; 0 em `src/`, `supabase/` ou `scripts/`) | os 31 itens (G001–G031) existem nos dois lados, nenhum só no ramo; nas 7 conclusões que mudaram (G002, G003, G005, G022, G028, G029 e o resumo), a main é a versão nova — C/E do ramo viraram **A** aqui | **incorporado**: o ramo é versão anterior deste arquivo. Tag `arquivo/2026-12-31/garimpo-f1` |
+| `contexto`                        | 92 `.md`/`.sql` gerados de produção, com hash novo de funções e tabelas             | as funções com hash novo existem em produção (`edr_resumo`, `threat_intel_resumo`, `ip_vira_indicador`, `indicadores_360_vigia`); `collaboration_events` não existe em produção                          | **snapshot automático**, não trabalho de agente. Tag `arquivo/2026-12-31/contexto`           |
+
+Os dois ramos estão preservados em tag remota antes de qualquer remoção.

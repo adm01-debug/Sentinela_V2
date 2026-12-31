@@ -31,8 +31,8 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { DataError } from "@/components/ui/DataState";
+import { EmptyState } from "@/components/EmptyStates";
+import { DataError } from "@/components/EmptyStates";
 import { SearchInput } from "@/components/ui/SearchInput";
 import {
   useEmpresasEspelho,

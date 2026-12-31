@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { memo } from 'react';
 import {
   FileQuestion,
+  Loader2,
+  ServerCrash,
   Search,
   Users,
   FolderOpen,
@@ -175,7 +177,7 @@ const sizeConfig = {
   },
   md: {
     icon: 'h-10 w-10',
-    iconContainer: 'h-20 w-20',
+    iconContainer: 'h-12 w-12',
     title: 'text-base',
     description: 'text-sm',
     padding: 'py-10',
@@ -183,7 +185,7 @@ const sizeConfig = {
   },
   lg: {
     icon: 'h-14 w-14',
-    iconContainer: 'h-28 w-28',
+    iconContainer: 'h-12 w-12',
     title: 'text-lg',
     description: 'text-base',
     padding: 'py-16',
@@ -224,24 +226,6 @@ export function EmptyState({
       {/* Illustration or Icon */}
       {illustration ? (
         <div className="mb-2">{illustration}</div>
-      ) : size === 'lg' ? (
-        <div className="mb-2">
-          <svg viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-44 h-32 mx-auto" aria-hidden="true">
-            <rect x="40" y="90" width="120" height="6" rx="3" className="fill-muted" />
-            <rect x="55" y="96" width="6" height="24" rx="2" className="fill-muted-foreground/20" />
-            <rect x="139" y="96" width="6" height="24" rx="2" className="fill-muted-foreground/20" />
-            <rect x="60" y="42" width="80" height="48" rx="6" className="fill-muted stroke-border" strokeWidth="1.5" />
-            <rect x="66" y="48" width="68" height="36" rx="3" className="fill-background" />
-            <rect x="92" y="90" width="16" height="5" rx="2" className="fill-muted-foreground/20" />
-            <rect x="76" y="58" width="48" height="3" rx="1.5" className="fill-primary/20" />
-            <rect x="82" y="65" width="36" height="2" rx="1" className="fill-muted-foreground/15" />
-            <rect x="86" y="71" width="28" height="2" rx="1" className="fill-muted-foreground/10" />
-            <circle cx="155" cy="38" r="12" className="stroke-primary/30" strokeWidth="2" fill="none" />
-            <line x1="164" y1="47" x2="172" y2="55" className="stroke-primary/30" strokeWidth="2" strokeLinecap="round" />
-            <circle cx="35" cy="60" r="3" className="fill-primary/15" />
-            <circle cx="170" cy="75" r="2" className="fill-warning/20" />
-          </svg>
-        </div>
       ) : (
         <div
           className={cn(
@@ -295,6 +279,59 @@ export function EmptyState({
     </div>
   );
 }
+
+// Nomes antigos de DataState.tsx, mantidos para os imports existentes
+export const DataLoading = memo(function DataLoading({ message }: { message?: string }) {
+  return (
+    <div className="flex flex-col items-center justify-center gap-3 py-12">
+      <Loader2 className="text-primary h-6 w-6 animate-spin" />
+      <p className="text-muted-foreground text-sm">{message ?? 'Carregando dados...'}</p>
+    </div>
+  );
+});
+
+export interface DataErrorProps {
+  title?: string;
+  description?: string;
+  error?: Error | null;
+  onRetry?: () => void;
+  className?: string;
+}
+
+export const DataError = memo(function DataError({
+  title = 'Erro ao carregar dados',
+  description,
+  error,
+  onRetry,
+  className,
+}: DataErrorProps) {
+  return (
+    <div className={cn('flex flex-col items-center justify-center gap-4 py-16', className)}>
+      <div className="bg-destructive/10 rounded-full p-4">
+        <ServerCrash className="text-destructive h-8 w-8" />
+      </div>
+      <div className="text-center">
+        <h3 className="text-card-foreground text-sm font-semibold">{title}</h3>
+        <p className="text-muted-foreground mt-1 max-w-sm text-xs">
+          {description || error?.message || 'Ocorreu um erro inesperado. Tente novamente.'}
+        </p>
+      </div>
+      {onRetry && (
+        <Button variant="outline" size="sm" onClick={onRetry} className="gap-2">
+          <RefreshCw className="h-3.5 w-3.5" />
+          Tentar novamente
+        </Button>
+      )}
+    </div>
+  );
+});
+
+export const DataEmpty = memo(function DataEmpty({
+  title = 'Nenhum dado encontrado',
+  description = 'N?o h? registros para exibir no momento.',
+}: { title?: string; description?: string }) {
+  return <EmptyState type="custom" title={title} description={description} />;
+});
 
 // Pre-configured empty states for common use cases
 export function NoDataEmptyState(props: Omit<EmptyStateProps, 'type'>) {

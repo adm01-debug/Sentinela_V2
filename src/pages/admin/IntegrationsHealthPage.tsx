@@ -16,7 +16,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DataError } from "@/components/ui/DataState";
+import { DataError } from "@/components/EmptyStates";
 import { ChaosCoverageCard } from "@/components/admin/ChaosCoverageCard";
 import { SlackIntegrationsCard } from "@/components/admin/SlackIntegrationsCard";
 import { SlackDlqCard } from "@/components/admin/SlackDlqCard";
