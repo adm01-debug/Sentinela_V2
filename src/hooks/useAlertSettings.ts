@@ -85,8 +85,40 @@ export function useAlertSettings() {
     toast({ title: "Email removido" });
   };
 
+  /**
+   * Manda um e-mail de teste de verdade para os destinatarios configurados.
+   *
+   * Antes daqui so aparecia o aviso "Email de teste enviado!" e nada saia: o
+   * administrador achava que os alertas chegavam e nao chegavam. Agora chama a
+   * edge `send-email-notification`, que valida o administrador e devolve o
+   * erro quando o envio falha.
+   */
   const testNotification = async () => {
-    toast({ title: "Email de teste enviado!" });
+    const destinatarios = (query.data?.recipient_emails ?? [])
+      .map((email) => email.trim())
+      .filter((email) => email.length > 0);
+    if (destinatarios.length === 0) {
+      throw new Error("Cadastre pelo menos um destinatario antes de enviar o teste.");
+    }
+    const { data: sessao } = await supabase.auth.getSession();
+    const empresa = sessao?.session?.user?.email ?? null;
+    const { data, error } = await supabase.functions.invoke("send-email-notification", {
+      body: {
+        to: destinatarios,
+        subject: "Sentinela V2 ? e-mail de teste",
+        html: [
+          "<p>Este e um e-mail de teste do Sentinela V2.</p>",
+          "<p>Ele confirma que os alertas de violacao chegam a este destinatario.</p>",
+          empresa ? `<p>Enviado por: ${empresa}</p>` : "",
+        ].join(""),
+        teste: true,
+      },
+    });
+    if (error) throw error;
+    if (data && typeof data === "object" && "error" in data) {
+      throw new Error(String((data as { error: unknown }).error));
+    }
+    return destinatarios.length;
   };
 
   return {
