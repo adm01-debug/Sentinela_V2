@@ -90,7 +90,7 @@ export const handleRequest = async (req: Request): Promise<Response> => {
 
     const { data: employeeRow, error: employeeError } = await admin
       .from("employees")
-      .select("id, name, full_name, company_id")
+      .select("id, name, company_id")
       .eq("id", employeeId)
       .maybeSingle();
 
@@ -103,7 +103,6 @@ export const handleRequest = async (req: Request): Promise<Response> => {
 
     const employee = employeeRow as {
       name?: string | null;
-      full_name?: string | null;
       company_id?: string | null;
     };
     const targetCompany = employee.company_id ?? null;
@@ -112,7 +111,7 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       return respond({ error: "Funcionario de outra empresa" }, 403);
     }
 
-    const employeeName = employee.name ?? employee.full_name ?? employeeId;
+    const employeeName = employee.name?.trim() || employeeId;
 
     if (!dryRun) {
       const typed = (confirmName ?? "").trim().toLowerCase();

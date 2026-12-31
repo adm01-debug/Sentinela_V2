@@ -2,6 +2,26 @@
 // delete-user-data. Nenhuma rede, nenhuma credencial.
 
 export type Row = Record<string, unknown>;
+// Colunas reais de employees (src/integrations/supabase/types.ts). Coluna fora
+// desta lista faz o PostgREST responder 42703, como em producao.
+export const COLUNAS_EMPLOYEES = new Set([
+  "avatar_url",
+  "company_id",
+  "created_at",
+  "created_by",
+  "department",
+  "email",
+  "hire_date",
+  "id",
+  "name",
+  "notes",
+  "phone",
+  "position",
+  "status",
+  "team_id",
+  "updated_at",
+]);
+
 export type Call = {
   table: string;
   op: "select" | "count" | "insert" | "delete";
@@ -35,6 +55,13 @@ export function resetState(seed: Record<string, Row[]>, ausentes: string[] = [])
   state.ausentes = new Set(ausentes);
 }
 
+function erroColunaDesconhecida(column: string) {
+  return {
+    message: `column ${column} does not exist`,
+    code: "42703",
+  };
+}
+
 function erroTabelaAusente(table: string) {
   return {
     message: `Could not find the table 'public.${table}' in the schema cache`,
@@ -50,10 +77,18 @@ function query(table: string) {
   const filters: Array<[string, unknown]> = [];
   let countMode = false;
   let headMode = false;
+  let colunaDesconhecida: string | null = null;
   const builder: Record<string, unknown> = {
     select(_columns?: string, options?: { count?: string; head?: boolean }) {
       countMode = options?.count !== undefined;
       headMode = options?.head === true;
+      if (table === "employees" && typeof _columns === "string" && _columns.trim() !== "*") {
+        const pedidas = _columns.split(",").map((c) => c.trim()).filter(Boolean);
+        const desconhecida = pedidas.find((c) => !COLUNAS_EMPLOYEES.has(c));
+        if (desconhecida) {
+          colunaDesconhecida = desconhecida;
+        }
+      }
       return builder;
     },
     eq(column: string, value: unknown) {
@@ -62,6 +97,9 @@ function query(table: string) {
     },
     maybeSingle() {
       state.calls.push({ table, op: "select", filters: [...filters] });
+      if (colunaDesconhecida) {
+        return Promise.resolve({ data: null, error: erroColunaDesconhecida(colunaDesconhecida) });
+      }
       const rows = (state.tables[table] ?? []).filter((row) => matches(row, filters));
       return Promise.resolve({ data: rows[0] ?? null, error: null });
     },
@@ -90,6 +128,13 @@ function query(table: string) {
           data: null,
           count: null,
           error: erroTabelaAusente(table),
+        }).then(resolve, reject);
+      }
+      if (colunaDesconhecida) {
+        return Promise.resolve({
+          data: null,
+          count: null,
+          error: erroColunaDesconhecida(colunaDesconhecida),
         }).then(resolve, reject);
       }
       const rows = (state.tables[table] ?? []).filter((row) => matches(row, filters));

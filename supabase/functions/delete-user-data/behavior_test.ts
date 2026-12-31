@@ -23,7 +23,7 @@ import {
   assertEquals,
   assertStringIncludes,
 } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import { deletes, type Row, resetState, state } from "./test_stubs/db.ts";
+import { createClient, deletes, type Row, resetState, state } from "./test_stubs/db.ts";
 
 const importMapInUse = Deno.env.get("DENO_TEST_IMPORT_MAP") === "delete-user-data";
 const edge: { handleRequest?: (req: Request) => Promise<Response> } = importMapInUse
@@ -38,7 +38,7 @@ const OTHER_EMPLOYEE_ID = "22222222-2222-4222-8222-222222222222";
 function seed(): Record<string, Row[]> {
   return {
     employees: [
-      { id: EMPLOYEE_ID, name: "Maria Souza", full_name: "Maria Souza", company_id: "company-1" },
+      { id: EMPLOYEE_ID, name: "Maria Souza", company_id: "company-1" },
       { id: OTHER_EMPLOYEE_ID, name: "Maria Souza Lima", company_id: "company-1" },
     ],
     user_roles: [{ user_id: state.adminId, role: "admin" }],
@@ -249,6 +249,28 @@ test("exige sessao (sem Authorization = 401)", async () => {
   state.authenticated = false;
   const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true }, false);
   assertEquals(response.status, 401);
+});
+
+// E053: o select antigo pedia employees.full_name, coluna que nao existe. O banco
+// falso agora recusa coluna desconhecida com 42703, como o PostgREST em producao.
+test("banco falso recusa coluna desconhecida em employees", async () => {
+  resetState(seed());
+  const { data, error } = await createClient()
+    .from("employees")
+    .select("id, name, full_name, company_id")
+    .eq("id", EMPLOYEE_ID)
+    .maybeSingle();
+  assertEquals(data, null);
+  assertEquals(error?.code, "42703");
+  assertStringIncludes(String(error?.message), "full_name");
+});
+
+test("dry_run consulta employees so com colunas reais", async () => {
+  resetState(seed());
+  const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true });
+  assertEquals(response.status, 200);
+  const body = await response.json();
+  assertEquals(body.counts.find((c: { table: string }) => c.table === "keystroke_logs").rows, 2);
 });
 
 test("responde ao preflight CORS", async () => {
