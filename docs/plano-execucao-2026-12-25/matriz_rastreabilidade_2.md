@@ -93,7 +93,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-1828 | Site publicado parou no commit de 27/12; tudo depois está… | 🔑 | E006 · D28 |
 | LB-1884 | Contagens e fatos técnicos vencidos nos documentos que o agente… | 📄 | E009, E182 |
 | LB-1955 | OCR em nuvem responde 503: falta a chave do provedor de IA | 🔑 | E097 · D21 |
-| LB-1963 | Escolher região de dados (BR, US, EU) não muda onde nada é… | 🟨 | E034 · D27 |
+| LB-1963 | Escolher região de dados (BR, US, EU) não muda onde nada é… | RESOLVIDO (E034) | E034 · D27 |
 | LB-1965 | Seis idiomas cobrem só menu e poucas partes; o resto fica em… | 📄 | E032 · D26 |
 | LB-1969 | Recursos corporativos prontos sem nenhuma empresa configurada | ❔ | E149 · D39 |
 | LB-1973 | SLA promete 99,99% e nada mede a disponibilidade | ❌ | E036 · D31 |
@@ -262,8 +262,8 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | RM-0081 | Trilha de auditoria não tem cópia fora do banco (bucket WORM… | 🟨 | E062 · D06 |
 | RM-0098 | Login único SAML não funciona: está desligado no projeto e a… | 🔑 | E044 · D02 |
 | RM-0099 | OIDC corporativo consta como entregue, mas todo cadastro é… | 🟨 | E044 · D02 |
-| RM-0100a | Salvar região da empresa sempre falha no banco | 🟨 | E034 · D27 |
-| RM-0100b | Roteamento por região é só cadastro: nenhum upload consulta a… | 🟨 | E034 · D27 |
+| RM-0100a | Salvar região da empresa sempre falha no banco | RESOLVIDO (E034) | E034 · D27 |
+| RM-0100b | Roteamento por região é só cadastro: nenhum upload consulta a… | RESOLVIDO (E034) | E034 · D27 |
 | RM-0101 | Recuperação de desastre nunca foi ensaiada: RTO e RPO são só… | ⚠️ | E163 · D15 |
 | RM-0102 | Limite de requisições por plano vale em uma única função | 🟨 | E125 |
 | RM-0103 | Fechamento mensal do FinOps depende de clique | 🟨 | E149 · D14 |

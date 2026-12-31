@@ -143,7 +143,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0628 | Conformidade conta geobloqueio ligado como controle cumprido | 🟨 | E018 |
 | EA-0632 | Pseudonimização dada como entregue, mas não existe no código | 📄 | E177 · D14 |
 | EA-0635 | Login SSO montado, porém SAML está desligado no Supabase | 🔑 | E044 · D02 |
-| EA-0637 | Região de dados escolhida na tela não muda onde o dado fica | 🟨 | E034 · D27 |
+| EA-0637 | Região de dados escolhida na tela não muda onde o dado fica | RESOLVIDO (E034) | E034 · D27 |
 | EA-0638 | Prova de backup depende de registro manual | 🟨 | E162, E163 · D15 |
 | EA-0640 | Custo mensal só é fotografado no clique | 🟨 | E149 · D14 |
 | EA-0806 | `VERSION.md` declara 100% de cobertura e versão que não existe | 📄 | E178 |

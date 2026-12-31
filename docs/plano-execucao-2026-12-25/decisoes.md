@@ -320,7 +320,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque não há cliente ou contrato que peça, e a tela atual promete algo que não acontece.
 - **Etapas bloqueadas:** E034
 - **Sem resposta:** A tela mostra o local real e nenhuma migração é feita.
-- **Resposta:** (quem, quando)
+- **Resposta:** sem resposta do dono. Caminho seguro aplicado em E034 (ramo `copilot/fix-e034-regiao-real-dados-261231-2240`, commit `25ce759f9`): a tela diz "Dados guardados nos Estados Unidos (us-east-1). Troca de regi?o n?o dispon?vel.", o formul?rio de regi?o saiu, `saveRegion`/`removeRegion` sa?ram de `useFinops.ts`, t?tulo da rota virou "Custos e local dos dados", ROADMAP e GAP passaram a dizer multirregi?o n?o atendida. Nada foi migrado nem apagado no banco.
 
 ## D28 — O site está parado na versão de 27/12 porque a Vercel bloqueia as publicações. Quando o motivo aparecer, posso ajustar e publicar tudo?
 
