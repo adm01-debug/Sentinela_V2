@@ -1,22 +1,16 @@
+import { flagsPadrao } from "./catalogo";
 import { supabase } from "@/integrations/supabase/client";
 
 /**
- * Defaults das flags historicas. Sao apenas o valor inicial enquanto o banco nao
- * responde - qualquer flag criada em /admin/feature-flags vale pelo nome que tem
- * na tabela, mesmo que nao esteja listada aqui.
+ * Padroes vem do catalogo unico (./catalogo.ts). Sao apenas o valor inicial
+ * enquanto o banco nao responde - qualquer flag criada em /admin/feature-flags
+ * vale pelo nome que tem na tabela, mesmo que nao esteja no catalogo.
  *
  * As chaves vao em snake_case porque e assim que `normalizeFlagName` (a mesma
  * regra do painel) as indexa. Com camelCase o lookup nunca casava e toda flag
  * caia no default `false` do `?? false`.
  */
-const defaultFlags = {
-  new_dashboard: true,
-  dark_mode: true,
-  export_pdf: true,
-  real_time_updates: true,
-  advanced_reports: false,
-  mobile_app: false,
-} as const;
+const defaultFlags = flagsPadrao;
 
 export type FeatureFlagName = string;
 type FeatureFlagMap = Record<FeatureFlagName, boolean>;
@@ -54,17 +48,36 @@ const notify = () => listeners.forEach((l) => l());
  * eram aceitas (`if (row.name in next)`) e uma flag criada no painel era
  * descartada em silencio.
  */
-export const initFeatureFlags = async (): Promise<void> => {
+/**
+ * Carrega as flags da empresa do usuario, com a linha da empresa vencendo a
+ * global (company_id NULL). Antes a consulta trazia as linhas de todas as
+ * empresas e a ultima lida vencia -- uma flag desligada numa empresa podia
+ * desligar o app de outra.
+ */
+export const initFeatureFlags = async (companyId?: string | null): Promise<void> => {
   try {
+    const consulta = companyId
+      ? supabase
+          .from("feature_flags")
+          .select("name, enabled, company_id")
+          .or(`company_id.is.null,company_id.eq.${companyId}`)
+      : supabase.from("feature_flags").select("name, enabled, company_id");
     const { data, error } = await Promise.race([
-      supabase.from("feature_flags").select("name, enabled"),
+      consulta,
       new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 5000)),
     ]);
     if (error || !data) return;
-    const next: FeatureFlagMap = { ...flags };
-    for (const row of data as { name: string; enabled: boolean }[]) {
-      next[normalizeFlagName(row.name)] = row.enabled;
+    const linhas = data as { name: string; enabled: boolean; company_id?: string | null }[];
+    const globais = new Map<string, boolean>();
+    const daEmpresa = new Map<string, boolean>();
+    for (const row of linhas) {
+      const chave = normalizeFlagName(row.name);
+      if (row.company_id === null || row.company_id === undefined) globais.set(chave, row.enabled);
+      else if (!companyId || row.company_id === companyId) daEmpresa.set(chave, row.enabled);
     }
+    const next: FeatureFlagMap = { ...flags };
+    for (const [chave, valor] of globais) next[chave] = valor;
+    for (const [chave, valor] of daEmpresa) next[chave] = valor;
     flags = next;
     notify();
   } catch {
