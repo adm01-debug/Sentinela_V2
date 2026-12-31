@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a877d175cdc7722fa3f3c00b03a7fc1bae693d56",
+  "sha": "38975b2ccf5e4911e5315b7ca961f40aeeae93d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-31 04:43 UTC",
-  "files_total": 2509,
+  "generated_at": "2026-12-31 05:18 UTC",
+  "files_total": 2539,
   "code_files": 1852,
-  "code_lines": 281888
+  "code_lines": 281917
  },
  "version": "1.3.2",
- "facts_hash": "be96c793a8c9669d",
+ "facts_hash": "11a99101c52bfcfb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39678,7 +39678,7 @@
   {
    "module": "e2e",
    "files": 7,
-   "lines": 700,
+   "lines": 729,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -71293,6 +71293,22 @@
     "name": "admin nao e barrado da tela de admin"
    },
    {
+    "file": "e2e/guards.spec.ts",
+    "name": "visualizacao ao vivo"
+   },
+   {
+    "file": "e2e/guards.spec.ts",
+    "name": "visitante sem sessao vai para o login e nao ve a captura"
+   },
+   {
+    "file": "e2e/guards.spec.ts",
+    "name": "usuario comum e barrado com aviso e volta ao painel"
+   },
+   {
+    "file": "e2e/guards.spec.ts",
+    "name": "conta com 2FA pendente ve o pedido de codigo antes da captura"
+   },
+   {
     "file": "e2e/layout.spec.ts",
     "name": "cabe na largura: ${rota} em ${tamanho.nome}"
    },
@@ -102269,12 +102285,16 @@
   },
   "e2e/guards.spec.ts": {
    "path": "e2e/guards.spec.ts",
-   "lines": 175,
+   "lines": 204,
    "is_test": true,
    "params": [
     {
      "name": "ID_USUARIO",
      "value": "\"00000000-0000-4000-8000-000000000001\""
+    },
+    {
+     "name": "AGENTE",
+     "value": "\"00000000-0000-4000-8000-000000000099\""
     }
    ],
    "rule_comments": [
@@ -102283,8 +102303,10 @@
    "temporal": [
     "await expect(codigo(page)).toBeVisible({ timeout: 25_000 });",
     "await expect(page).toHaveURL(/\\/admin\\/roles/, { timeout: 25_000 });",
+    "await expect(page).toHaveURL(/\\/auth/, { timeout: 25_000 });",
     "await expect(page).toHaveURL(/\\/auth/, { timeout: 60_000 });",
     "await expect(page).toHaveURL(/\\/dashboard/, { timeout: 25_000 });",
+    "await expect(page.locator(\"#mfa-code\")).toBeVisible({ timeout: 25_000 });",
     "expires_in: 3600,",
     "timeout: 20_000,"
    ],
@@ -102295,7 +102317,11 @@
     "telas de admin",
     "visitante sem sessao vai para o login e nao ve a tela de admin",
     "usuario comum que abre a tela de admin e barrado com aviso",
-    "admin nao e barrado da tela de admin"
+    "admin nao e barrado da tela de admin",
+    "visualizacao ao vivo",
+    "visitante sem sessao vai para o login e nao ve a captura",
+    "usuario comum e barrado com aviso e volta ao painel",
+    "conta com 2FA pendente ve o pedido de codigo antes da captura"
    ]
   },
   "e2e/layout.spec.ts": {
@@ -141909,10 +141935,75 @@
   }
  },
  "git": {
-  "sha": "a877d175cdc7722fa3f3c00b03a7fc1bae693d56",
+  "sha": "38975b2ccf5e4911e5315b7ca961f40aeeae93d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "38975b2cc",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "test(e2e): prova a barreira da visualizacao ao vivo por papel (E175) (#1062)",
+    "files": [
+     "e2e/guards.spec.ts"
+    ]
+   },
+   {
+    "sha": "2218008c4",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs: plano de 200 etapas do que foi planejado e falta executar (#1061)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
+     "docs/plano-execucao-2026-12-25/decisoes.md",
+     "docs/plano-execucao-2026-12-25/etapas/0-preparacao.md",
+     "docs/plano-execucao-2026-12-25/etapas/9-fechamento.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-1-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-1-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-1-c.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-1-d.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-2-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-2-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-2-c.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-3-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-3-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-3-c.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-4-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-4-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-5-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-5-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-5-c.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-6-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-6-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-6-c.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-7-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-7-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-8-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-8-b.md",
+     "docs/plano-execucao-2026-12-25/excluidos.md",
+     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
+     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade_2.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
+   {
+    "sha": "373877ec7",
+    "date": "2026-12-31",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.1 (#958)",
+    "files": [
+     ".github/workflows/release.yml"
+    ]
+   },
+   {
+    "sha": "81b7f5444",
+    "date": "2026-12-31",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump treosh/lighthouse-ci-action from 13.8.0 to 13.9.0 (#957)",
+    "files": [
+     ".github/workflows/performance.yml"
+    ]
+   },
    {
     "sha": "a877d175c",
     "date": "2026-12-31",
@@ -142310,53 +142401,9 @@
      "src/components/layout/__tests__/PageHeader.test.tsx",
      "src/pages/AdminSecurityPage.tsx"
     ]
-   },
-   {
-    "sha": "6e18ff432",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: flags advanced_reports e mobile_app governam o menu lateral (#1029)",
-    "files": [
-     "src/components/AppSidebar.tsx",
-     "src/test/app-sidebar-drawer.test.tsx",
-     "src/test/app-sidebar-feature-flags.test.tsx"
-    ]
-   },
-   {
-    "sha": "15e710be7",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(ueba): risco medio e alto deixam de usar a mesma cor (#1028)",
-    "files": [
-     "src/lib/__tests__/uebaLevels.test.ts",
-     "src/lib/uebaLevels.ts"
-    ]
-   },
-   {
-    "sha": "0374bf30a",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(dev): galeria do padrao deixa de passar series e axisTick como cor (#1035)",
-    "files": [
-     "src/pages/dev/DesignSystemPage.tsx"
-    ]
-   },
-   {
-    "sha": "6bb4c4b44",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: flag export_pdf governa o botao Exportar de Usuarios (CSV + PDF) (#1026)",
-    "files": [
-     "src/pages/UsersPage.tsx",
-     "src/pages/__tests__/Users.test.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/pages/UsersPage.tsx",
-    4
-   ],
    [
     "src/pages/admin/DlpFingerprintsPage.tsx",
     4
@@ -142366,7 +142413,7 @@
     3
    ],
    [
-    "src/components/AppSidebar.tsx",
+    "src/pages/UsersPage.tsx",
     3
    ],
    [
@@ -142384,6 +142431,14 @@
    [
     "src/pages/admin/SensitiveKeywordsPage.tsx",
     3
+   ],
+   [
+    "e2e/guards.spec.ts",
+    2
+   ],
+   [
+    ".github/workflows/performance.yml",
+    2
    ],
    [
     "docs/garimpo/INVENTARIO.md",
@@ -142427,10 +142482,6 @@
    ],
    [
     "src/pages/admin/ThreatIntelPage.tsx",
-    2
-   ],
-   [
-    "deno.lock",
     2
    ]
   ]

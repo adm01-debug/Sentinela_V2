@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a877d175cd` · branch `main` · 2026-12-31 04:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `38975b2ccf` · branch `main` · 2026-12-31 05:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3329,7 +3329,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2757 testes em 242 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2761 testes em 242 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3399,6 +3399,7 @@ _nenhum item encontrado_
 | `src/test/route-names.test.ts` | 12 | route-names · toda rota do menu tem nome na lista · toda rota do menu resolve um nome nao vazio · cada entrada tem o texto em portugues (name) … |
 | `src/test/telas-erro-vs-vazio.test.tsx` | 12 | Log de Auditoria · falha de permissão não vira  · falha na segunda consulta também é reportada · sem evento e sem erro continua dizendo que não há evento … |
 | `src/test/validators.test.ts` | 12 | employeeCreateSchema · validates correct employee data · rejects empty name · rejects invalid email … |
+| `e2e/guards.spec.ts` | 11 | segundo fator · conta com 2FA cadastrado ve o pedido de codigo antes do app · codigo incompleto mantem o botao de verificar desabilitado · telas de admin … |
 | `src/hooks/__tests__/useOcrTelemetria.test.ts` | 11 | percentil · lista vazia devolve 0 · uma amostra devolve ela mesma · P95 fica entre o penultimo e o ultimo em 20 amostras … |
 | `src/test/alertas-por-empresa.test.tsx` | 11 | leitura da configuracao de alerta · filtra o tipo e faz a linha da empresa vencer a global · sem linha nenhuma devolve o padrao, sem quebrar a tela · falha de consulta propaga como erro, nao como ausencia de configuracao … |
 | `src/test/pwa-instalavel.test.ts` | 11 | PWA instalavel · index.html linka o manifest · manifest tem os campos que o navegador exige para instalar · todo icone declarado no manifest existe de verdade … |
@@ -3435,7 +3436,6 @@ _nenhum item encontrado_
 | `src/test/supervisor-guard.test.tsx` | 8 | SupervisorGuard · bloqueia usuario que so se declarou supervisor no metadata · libera supervisor vindo de user_roles · libera admin … |
 | `src/test/verify-report-publico.test.tsx` | 8 | VerifyReportPage · verifica pela edge pública, não pela tabela · sem assinatura informada não afirma que a assinatura confere · assinatura divergente avisa que o documento pode ter sido alterado … |
 | `desktop-agent/src/services/dlp/policySync.test.ts` | 7 | contrato de screen_capture · o tipo aceita enabled vindo do servidor · enabled do json chega ao estado da politica · comeca fechado ate o servidor responder … |
-| `e2e/guards.spec.ts` | 7 | segundo fator · conta com 2FA cadastrado ve o pedido de codigo antes do app · codigo incompleto mantem o botao de verificar desabilitado · telas de admin … |
 | `src/components/security/__tests__/painel-seguranca.test.tsx` | 7 | aba de alertas de seguranca · oferece marcar como lido quando a acao esta disponivel · nao mostra a acao em alerta ja lido · dispara onMarkAsRead com o id do alerta … |
 | `src/components/ui/__tests__/loading-exports.test.tsx` | 7 | ui barrel - estados de carregamento e progresso · Spinner e exportado pelo barril do ui · PageLoading renderiza o esqueleto de pagina · InlineLoading renderiza o texto informado … |
 | `src/hooks/__tests__/usePagination.test.ts` | 7 | usePagination · fatia a primeira pagina e calcula totais · nextPage e prevPage respeitam os limites · ultima pagina pode ter menos itens … |
