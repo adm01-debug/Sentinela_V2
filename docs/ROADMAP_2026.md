@@ -97,7 +97,7 @@ Linux Agent      SIEM Sentinel    DSAR LGPD         Hardening
 | SCIM 2.0 Provisioning    | `scim-v2` (Users + Groups) compatível com Okta, Azure AD, Workday   |
 | SAML 2.0 SSO             | Supabase Auth SAML; metadata XML por empresa; JIT provisioning      |
 | OIDC Enterprise          | IdP-initiated com claims customizados (role mapping)                |
-| Multi-Region Routing     | `company_regions` (BR/US/EU); roteamento de uploads; data residency |
+| Multi-Region Routing     | nao atendido: os dados ficam em `us-east-1`; `company_regions`/`data_regions` sao so leitura (E034/D27) |
 | HA & Failover Docs       | Runbook RTO/RPO; testes de failover documentados                    |
 | API Rate Limiting Tiered | Middleware com limites por plano (free/pro/enterprise)              |
 | FinOps Dashboard         | `/admin/finops` com custo por funcionário (storage + AI + edge)     |
@@ -154,7 +154,7 @@ contagem real da tabela hoje: zero significa **recurso pronto e sem uso**, nao r
 | Compliance frameworks                | pagina `ComplianceFrameworksPage`, rota `/admin/compliance-frameworks`                                                                                             | `compliance_frameworks` **5** (meta >=4), `compliance_controls` **30**, `compliance_evidence` | 5 frameworks, 30 controles         |
 | Retention + DSAR                     | pagina `RetentionPoliciesPage`, rota `/admin/retention`; edge `data-retention-enforcer` + cron diario                                                              | `data_retention_policies` 2, `dsar_requests`                                                  | 2 politicas                        |
 | SCIM / SAML / OIDC                   | edge `scim-v2`; 11 arquivos citam `scim`, 8 citam `saml`                                                                                                           | `scim_tokens`                                                                                 | 0 (token nasce ao configurar IdP)  |
-| Multi-region / data residency        | 7 arquivos citam regiao; `company_regions`                                                                                                                         | `company_regions`, `company_region_history`                                                   | 0 (nasce ao escolher regiao)       |
+| Multi-region / data residency        | nao atendido (E034/D27): os dados ficam em `us-east-1`; `company_regions`/`company_region_history` sao so leitura no FinOps | (sem troca de regiao) |
 | FinOps                               | pagina `FinopsPage`, rota `/admin/finops`                                                                                                                          | consome `edge_function_logs` e storage                                                        | —                                  |
 | i18n                                 | `src/i18n/locales` com **6 idiomas** (pt, en, es, de, fr, it) — a meta aqui era 3                                                                                  | —                                                                                             | 6                                  |
 | Acessibilidade                       | `@axe-core` no `package.json`; docs `A11Y_AUDIT.md` e `VPAT.md` com o metodo                                                                                       | —                                                                                             | —                                  |
