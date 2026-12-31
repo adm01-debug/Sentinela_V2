@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bdfbe5c31bb4322652afee5f335932b2a068bcc8",
+  "sha": "fba8b9550fae5ac974ff29b8e54f56d167a59bbf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-31 03:06 UTC",
+  "generated_at": "2026-12-31 03:19 UTC",
   "files_total": 2509,
   "code_files": 1852,
-  "code_lines": 281873
+  "code_lines": 281888
  },
  "version": "1.3.2",
- "facts_hash": "1804c95b308d83d5",
+ "facts_hash": "be96c793a8c9669d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39943,7 +39943,7 @@
   {
    "module": "src/components",
    "files": 260,
-   "lines": 37723,
+   "lines": 37738,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -71462,7 +71462,7 @@
    },
    {
     "file": "src/components/__tests__/StatCard.countup.test.tsx",
-    "name": "mostra zero direto, sem quadro de animacao"
+    "name": "mostra zero direto, sem depender de quadro de animacao"
    },
    {
     "file": "src/components/__tests__/StatCard.sparkline.test.tsx",
@@ -105199,13 +105199,13 @@
   },
   "src/components/__tests__/StatCard.countup.test.tsx": {
    "path": "src/components/__tests__/StatCard.countup.test.tsx",
-   "lines": 42,
+   "lines": 57,
    "is_test": true,
    "tests": [
     "StatCard — contagem crescente do numero",
     "mostra valor parcial antes de chegar ao alvo, com o sufixo intacto",
     "nao anima valor que nao e numerico",
-    "mostra zero direto, sem quadro de animacao"
+    "mostra zero direto, sem depender de quadro de animacao"
    ]
   },
   "src/components/__tests__/StatCard.sparkline.test.tsx": {
@@ -141909,10 +141909,19 @@
   }
  },
  "git": {
-  "sha": "bdfbe5c31bb4322652afee5f335932b2a068bcc8",
+  "sha": "fba8b9550fae5ac974ff29b8e54f56d167a59bbf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "fba8b9550",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "test(dashboard): teste do count-up deixa de depender do tempo do runner (#1059)",
+    "files": [
+     "src/components/__tests__/StatCard.countup.test.tsx"
+    ]
+   },
    {
     "sha": "bdfbe5c31",
     "date": "2026-12-31",
@@ -142366,17 +142375,6 @@
      "src/routes/AppRoutes.tsx",
      "src/test/sessao-ao-vivo-alcancavel.test.tsx"
     ]
-   },
-   {
-    "sha": "d19d4f1f4",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): número exato e formato brasileiro no cartão de indicador (E011) (#991)",
-    "files": [
-     "src/components/StatCard.tsx",
-     "src/components/employees/EmployeeStatsPanel.tsx",
-     "src/test/employee-stats-panel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -142421,7 +142419,7 @@
     3
    ],
    [
-    "src/components/StatCard.tsx",
+    "src/components/__tests__/StatCard.countup.test.tsx",
     2
    ],
    [
