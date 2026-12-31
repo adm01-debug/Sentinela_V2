@@ -9,11 +9,12 @@ import { supabase } from "@/integrations/supabase/client";
  * regra do painel) as indexa. Com camelCase o lookup nunca casava e toda flag
  * caia no default `false` do `?? false`.
  */
-const defaultFlags = {
+export const defaultFlags = {
   new_dashboard: true,
   dark_mode: true,
   export_pdf: true,
   real_time_updates: true,
+  // E019: o menu de relatórios agendados e métricas fica visível por padrão.
   advanced_reports: true,
   mobile_app: false,
 } as const;
