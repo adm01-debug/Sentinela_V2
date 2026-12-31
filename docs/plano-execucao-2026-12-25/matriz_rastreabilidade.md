@@ -76,8 +76,8 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0382 | Geobloqueio pode ser ligado, mas nada o aplica | 🟨 | E050 · D02 |
 | EA-0382b | Alcance do bloqueio de IP no painel web | 🟨 | E049 |
 | EA-0382c | Pontuação de segurança mede controles sem efeito e ignora o 2FA… | 🟨 | E018 |
-| EA-0383 | Configurações do aplicativo não têm efeito: manutenção, 2FA… | 🟨 | E046, E048 · D17 |
-| EA-0383b | Segundo fator opcional também para administrador | ❔ | E046 · D17 |
+| EA-0383 | Configurações do aplicativo não têm efeito: manutenção, 2FA… | PARCIAL (E046) | E046, E048 ? D17 |
+| EA-0383b | Segundo fator opcional também para administrador | RESOLVIDO (E046) | E046 |
 | EA-0384 | Passkey pode ser cadastrada, mas não serve para entrar | PARCIAL (E045) | E045 |
 | EA-0385 | Aviso de novo dispositivo nunca dispara | 🟦 | E051 |
 | EA-0392 | Equipe montada na tela não entra no comparativo por setor | 🟨 | E141 |
@@ -142,7 +142,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0579 | Meta de cobertura configurada sem nenhuma medição | 🟨 | E188 |
 | EA-0628 | Conformidade conta geobloqueio ligado como controle cumprido | 🟨 | E018 |
 | EA-0632 | Pseudonimização dada como entregue, mas não existe no código | 📄 | E177 · D14 |
-| EA-0635 | Login SSO montado, porém SAML está desligado no Supabase | PARCIAL (E045) | E045 |
+| EA-0635 | Login SSO montado, porém SAML está desligado no Supabase | PARCIAL (E044) | E044 |
 | EA-0637 | Região de dados escolhida na tela não muda onde o dado fica | RESOLVIDO (E034) | E034 · D27 |
 | EA-0638 | Prova de backup depende de registro manual | 🟨 | E162, E163 · D15 |
 | EA-0640 | Custo mensal só é fotografado no clique | 🟨 | E149 · D14 |
@@ -206,7 +206,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | GI-0101 | Issues abertas sem triagem do dono | ❔ | E006, E165 |
 | GI-0111 | Lista do garimpo chama de 'ausentes hoje' 100 arquivos que… | 📄 | E184 |
 | GM-0003 | RESOLVIDO (E028) | E028 | E028 |
-| GS-0007 | Botão "Entrar com SSO" aparece, mas o SAML está desligado no… | PARCIAL (E045) | E045 |
+| GS-0007 | Botão "Entrar com SSO" aparece, mas o SAML está desligado no… | PARCIAL (E044) | E044 |
 | GW-0005 | Guia de webhooks lista 4 eventos; o sistema só envia 1 | 📄 | E183, E186 |
 
 <!-- prettier-ignore-end -->
