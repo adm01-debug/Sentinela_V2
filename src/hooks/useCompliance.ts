@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { EXPURGO_PAUSADO } from "@/hooks/useRetentionPoliciesPage";
 
 /**
  * Painel de conformidade de /compliance.
@@ -36,25 +37,65 @@ export interface ComplianceRule {
 }
 
 /**
- * A edge de exclusao do titular existe e esta publicada?
+ * Direito ao esquecimento (LGPD art. 18, VI): a edge responder nao e prova.
  *
- * Mesma semantica do workflow `prune-edge-functions.yml` (a fonte oficial do
- * repositorio): o gateway responde 404 para function fora do ar e outro status
- * (401/200) para function viva.
+ * So um 404 prova algo (function fora do ar). Para provar a execucao, o painel
+ * chama `delete-user-data` com `dry_run: true` num funcionario da empresa do
+ * admin: a edge valida sessao, papel de admin, empresa e devolve a contagem por
+ * tabela. Resposta com `counts` = canal de exclusao vivo; sem funcionario =
+ * "sem_funcionario" (nao ha o que exercitar); erro de rede = "indisponivel".
  */
-async function checkEdgeFunctionPublished(functionName: string): Promise<boolean | null> {
-  const base = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/+$/, "");
-  if (!base) return null;
-  const apiKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+type ProvaExclusao =
+  | { estado: "edge_viva"; detalhe: string }
+  | { estado: "fora_do_ar"; detalhe: string }
+  | { estado: "sem_funcionario"; detalhe: string }
+  | { estado: "indisponivel"; detalhe: string };
 
+async function provarExclusaoTitular(): Promise<ProvaExclusao> {
+  const { data: alvo, error: alvoError } = await supabase
+    .from("employees")
+    .select("id")
+    .limit(1)
+    .maybeSingle();
+  if (alvoError) return { estado: "indisponivel", detalhe: "employees indisponível" };
+  const employeeId = (alvo as { id?: string } | null)?.id;
+  if (!employeeId) {
+    return {
+      estado: "sem_funcionario",
+      detalhe: "nenhum funcionario cadastrado para exercitar a exclusao do titular",
+    };
+  }
   try {
-    const response = await fetch(`${base}/functions/v1/${functionName}`, {
-      method: "OPTIONS",
-      headers: apiKey ? { apikey: apiKey } : undefined,
+    const resposta = await supabase.functions.invoke("delete-user-data", {
+      body: { employee_id: employeeId, dry_run: true },
     });
-    return response.status !== 404;
-  } catch {
-    return null;
+    const statusHttp = resposta.error
+      ? ((resposta.error as { context?: { status?: number } }).context?.status ?? null)
+      : 200;
+    if (statusHttp === 404) {
+      return { estado: "fora_do_ar", detalhe: "edge delete-user-data responde 404" };
+    }
+    const body = resposta.data as {
+      counts?: Array<{ table: string; rows: number | null }>;
+      total_rows?: number;
+    } | null;
+    if (!resposta.error && body && Array.isArray(body.counts)) {
+      return {
+        estado: "edge_viva",
+        detalhe: `dry_run em um funcionario: ${body.counts.length} tabelas alvo, ${body.total_rows ?? 0} linhas do titular contadas para exclusao`,
+      };
+    }
+    return {
+      estado: "indisponivel",
+      detalhe: resposta.error
+        ? `edge recusou o dry_run: ${resposta.error.message}`
+        : "resposta sem counts",
+    };
+  } catch (e) {
+    return {
+      estado: "indisponivel",
+      detalhe: `sem resposta da edge (${e instanceof Error ? e.message : String(e)})`,
+    };
   }
 }
 
@@ -129,7 +170,7 @@ export function useCompliance() {
         // 6 — trilha de auditoria de negocio
         supabase.from("audit_logs").select("id", { count: "exact", head: true }),
         // 7 — direito ao esquecimento
-        checkEdgeFunctionPublished("delete-user-data"),
+        provarExclusaoTitular(),
         // 8 — integridade da trilha de auditoria (cadeia de hash)
         fetchAuditChainStatus(),
       ]);
@@ -143,8 +184,10 @@ export function useCompliance() {
         dataOf<Array<{ data_type: string | null; retention_days: number | null }>>(checks[4]) ?? [];
       const enabledPolicies = countOf(checks[5]);
       const auditLogs = countOf(checks[6]);
-      const deleteEdge =
-        checks[7].status === "fulfilled" ? (checks[7].value as boolean | null) : null;
+      const exclusao: ProvaExclusao =
+        checks[7].status === "fulfilled"
+          ? (checks[7].value as ProvaExclusao)
+          : { estado: "indisponivel", detalhe: "verificacao de exclusao falhou" };
       const chain =
         checks[8].status === "fulfilled" ? (checks[8].value as AuditChainStatus | null) : null;
 
@@ -182,7 +225,10 @@ export function useCompliance() {
           source: "medido",
           // Antes lia monitoring_settings (chave/valor com seed), que respondia
           // "conforme" sempre. A tabela que o expurgo usa e esta.
-          status: (retention ?? 0) > 0 ? "compliant" : "non-compliant",
+          // Com o expurgo pausado (cron fora da agenda) o prazo cadastrado nao
+          // descarta nada: no maximo "parcial", nunca "conforme".
+          status:
+            (retention ?? 0) === 0 ? "non-compliant" : EXPURGO_PAUSADO ? "partial" : "compliant",
           evidence:
             retention === null
               ? semLeitura
@@ -190,8 +236,10 @@ export function useCompliance() {
                 ? "nenhuma política ativa em data_retention_policies — nada é descartado"
                 : `${plural(retention, "política ativa", "políticas ativas")}: ${retentionRows
                     .slice(0, 4)
-                    .map((r) => `${r.data_type ?? "?"} ${r.retention_days ?? "?"}d`)
-                    .join(", ")}`,
+                    .map((x) => `${x.data_type ?? "?"} ${x.retention_days ?? "?"}d`)
+                    .join(
+                      ", "
+                    )}${EXPURGO_PAUSADO ? " — prazo cadastrado, mas o descarte automático está pausado: nada é apagado sozinho" : ""}`,
         },
         {
           name: "Criptografia em Trânsito",
@@ -276,29 +324,35 @@ export function useCompliance() {
         {
           name: "Direito ao Esquecimento",
           category: "Dados Pessoais",
-          description: "Exclusão dos dados do titular sob demanda",
+          description: "Exclusao dos dados do titular sob demanda",
           source: "medido",
+          // Prova de execucao, nao de OPTIONS: so o dry_run com counts fecha.
           status:
-            deleteEdge === true ? "compliant" : deleteEdge === false ? "non-compliant" : "partial",
+            exclusao.estado === "edge_viva"
+              ? "compliant"
+              : exclusao.estado === "fora_do_ar"
+                ? "non-compliant"
+                : "partial",
           evidence:
-            deleteEdge === true
-              ? "edge delete-user-data responde no gateway"
-              : deleteEdge === false
-                ? "edge delete-user-data responde 404: fora do ar"
-                : "não foi possível consultar o gateway (VITE_SUPABASE_URL ausente ou rede bloqueada)",
+            exclusao.estado === "edge_viva"
+              ? `delete-user-data executou dry_run: ${exclusao.detalhe}`
+              : exclusao.detalhe,
         },
         {
           name: "Geobloqueio",
           category: "Segurança",
           description: "Restrição de acesso por localização geográfica",
           source: "medido",
-          status: geo?.enabled ? "compliant" : "partial",
+          // O interruptor so liga a configuracao: nenhuma consulta do app aplica
+          // a regra por IP no login/API. Ligado = "parcial, configurado sem
+          // aplicação"; so o bloqueio aplicado provaria o controle.
+          status: "partial",
           evidence:
             geo === null
               ? semLeitura
               : geo.enabled
-                ? "geo_blocking_settings.enabled = true"
-                : "geo_blocking_settings.enabled = false",
+                ? "geo_blocking_settings.enabled = true — parcial: configurado sem aplicação (nenhuma consulta aplica a regra ao login/API)"
+                : "geo_blocking_settings.enabled = false — nada aplicado ao login/API",
         },
       ];
 

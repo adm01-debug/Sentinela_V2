@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { useCompliance, type ComplianceRule } from "@/hooks/useCompliance";
 import { supabase } from "@/integrations/supabase/client";
 
+const clienteFunctions = { invoke: vi.fn() };
+
 type Resposta = { count?: number | null; data?: unknown; error?: unknown };
 let respostas: Record<string, Resposta> = {};
 let edgeStatus = 200;
@@ -53,6 +55,11 @@ beforeEach(() => {
   // caso do 404 nao poderia ser exercitado.
   (import.meta.env as Record<string, unknown>).VITE_SUPABASE_URL = "https://projeto.supabase.co";
   vi.spyOn(supabase, "from").mockImplementation(((t: string) => builder(t)) as never);
+  const origFunctions = supabase.functions;
+  vi.spyOn(supabase, "functions", "get").mockReturnValue({
+    ...origFunctions,
+    invoke: clienteFunctions.invoke,
+  } as never);
   vi.spyOn(supabase, "rpc").mockImplementation(((fn: string) => {
     if (fn === "audit_chain_status") {
       return Promise.resolve(
@@ -67,6 +74,7 @@ beforeEach(() => {
     "fetch",
     vi.fn(() => Promise.resolve({ status: edgeStatus } as Response))
   );
+  clienteFunctions.invoke.mockReset();
 });
 
 afterEach(() => {
@@ -184,9 +192,10 @@ describe("useCompliance", () => {
     await waitFor(() => expect(result.current.rules.length).toBeGreaterThan(0));
 
     const r = regra(result.current.rules, "Retenção de Dados");
-    expect(r.status).toBe("compliant");
+    expect(r.status).toBe("partial");
     expect(r.evidence).toContain("screenshots 30d");
     expect(r.evidence).toContain("recordings 90d");
+    expect(r.evidence).toMatch(/descarte autom/i);
   });
 
   it("sem politica de retencao ativa o item e NAO CONFORME e diz o efeito", async () => {
@@ -233,13 +242,48 @@ describe("useCompliance", () => {
   });
 
   it("direito ao esquecimento e nao conforme quando a edge responde 404", async () => {
-    edgeStatus = 404;
+    respostas = { employees: { data: { id: "00000000-0000-0000-0000-000000000001" } } };
+    clienteFunctions.invoke.mockResolvedValue({
+      data: null,
+      error: { message: "not found", context: { status: 404 } },
+    });
     const { result } = renderHook(() => useCompliance(), { wrapper });
     await waitFor(() => expect(result.current.rules.length).toBeGreaterThan(0));
 
     const r = regra(result.current.rules, "Direito ao Esquecimento");
     expect(r.status).toBe("non-compliant");
     expect(r.evidence).toMatch(/404/);
+  });
+
+  it("direito ao esquecimento so fecha quando o dry_run devolve counts", async () => {
+    respostas = { employees: { data: { id: "00000000-0000-0000-0000-000000000001" } } };
+    clienteFunctions.invoke.mockResolvedValue({
+      data: { dry_run: true, counts: [{ table: "screen_captures", rows: 4 }], total_rows: 4 },
+      error: null,
+    });
+    const { result } = renderHook(() => useCompliance(), { wrapper });
+    await waitFor(() => expect(result.current.rules.length).toBeGreaterThan(0));
+
+    const r = regra(result.current.rules, "Direito ao Esquecimento");
+    expect(r.status).toBe("compliant");
+    expect(r.evidence).toMatch(/dry_run/);
+    expect(clienteFunctions.invoke).toHaveBeenCalledWith(
+      "delete-user-data",
+      expect.objectContaining({ body: expect.objectContaining({ dry_run: true }) })
+    );
+  });
+
+  it("direito ao esquecimento fica parcial quando a edge recusa o dry_run", async () => {
+    respostas = { employees: { data: { id: "00000000-0000-0000-0000-000000000001" } } };
+    clienteFunctions.invoke.mockResolvedValue({
+      data: null,
+      error: { message: "Invalid payload" },
+    });
+    const { result } = renderHook(() => useCompliance(), { wrapper });
+    await waitFor(() => expect(result.current.rules.length).toBeGreaterThan(0));
+
+    const r = regra(result.current.rules, "Direito ao Esquecimento");
+    expect(r.status).toBe("partial");
   });
 
   it("percentual conta so o que e conforme, e counts separa parcial de nao conforme", async () => {
