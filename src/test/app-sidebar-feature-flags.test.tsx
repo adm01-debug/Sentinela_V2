@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AppSidebar } from "@/components/AppSidebar";
 import { FeatureFlagsProvider } from "@/lib/feature-flags/provider";
+import { defaultFlags } from "@/lib/feature-flags";
 
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ user: { id: "user-1", email: "a@b.c", name: "Ana" } }),
@@ -82,6 +83,10 @@ describe("AppSidebar governada por feature flags", () => {
     expect(hrefs).toContain("/reports/scheduled");
     expect(hrefs).toContain("/reports/metrics");
     expect(hrefs).toContain("/admin/mobile-monitoring");
+  });
+
+  it("nasce com os relatorios avancados ligados por padrao", () => {
+    expect(defaultFlags.advanced_reports).toBe(true);
   });
 
   it("liga cada item pela sua propria flag, e nao por qualquer uma", async () => {
