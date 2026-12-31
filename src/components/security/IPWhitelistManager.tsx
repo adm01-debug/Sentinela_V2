@@ -7,7 +7,6 @@ import {
   Loader2,
   Lock,
   Plus,
-  Search,
   Shield,
   Trash2,
   XCircle,
@@ -18,6 +17,7 @@ import { ptBR } from "date-fns/locale";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SearchInput } from "@/components/ui/SearchInput";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -379,20 +379,12 @@ export function IPWhitelistManager() {
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Search */}
-        <div className="relative">
-          <Search
-            className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
-            aria-hidden="true"
-          />
-          <Input
-            type="search"
-            placeholder="Buscar por IP ou descrição..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10"
-            aria-label="Buscar IPs da whitelist"
-          />
-        </div>
+        <SearchInput
+          placeholder="Buscar por IP ou descrição..."
+          value={searchTerm}
+          onChange={setSearchTerm}
+          aria-label="Buscar IPs da whitelist"
+        />
 
         {/* Table */}
         {filteredIPs.length > 0 ? (

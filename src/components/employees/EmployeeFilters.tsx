@@ -1,6 +1,6 @@
-import { memo, useCallback, type ReactNode } from "react";
-import { Search, X } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { memo, type ReactNode } from "react";
+import { X } from "lucide-react";
+import { SearchInput } from "@/components/ui/SearchInput";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -39,29 +39,14 @@ function EmployeeFiltersComponent({
   const hasActiveFilters =
     filters.searchTerm !== "" || filters.statusFilter !== "all" || filters.teamFilter !== "all";
 
-  const handleSearchChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      onSearchChange(e.target.value);
-    },
-    [onSearchChange]
-  );
-
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-      <div className="relative flex-1">
-        <Search
-          className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
-          aria-hidden="true"
-        />
-        <Input
-          placeholder="Buscar por nome, email ou departamento..."
-          value={filters.searchTerm}
-          onChange={handleSearchChange}
-          inputSize="sm"
-          className="pl-9"
-          aria-label="Buscar funcionários por nome, email ou departamento"
-        />
-      </div>
+      <SearchInput
+        placeholder="Buscar por nome, email ou departamento..."
+        value={filters.searchTerm}
+        onChange={onSearchChange}
+        aria-label="Buscar funcionários por nome, email ou departamento"
+      />
 
       <Select value={filters.statusFilter} onValueChange={onStatusChange}>
         <SelectTrigger
