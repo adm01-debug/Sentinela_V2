@@ -4,9 +4,9 @@
 |---|---|
 | nome | edr-sync |
 | status | ACTIVE |
-| versão | 166 |
+| versão | 167 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_ad41ed72-604d-4c1c-bca2-a5f695391451_166/source/supabase/functions/edr-sync/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_ad41ed72-604d-4c1c-bca2-a5f695391451_167/source/supabase/functions/edr-sync/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/edr-sync |
 | fonte no repo | `supabase/functions/edr-sync/` |
