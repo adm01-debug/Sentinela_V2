@@ -19,7 +19,9 @@ do funcionário.
 ## Gravacao continua de tela
 
 Decisao de negocio aprovada: a tela do colaborador e **gravada continuamente** durante a sessao de
-monitoramento, com **retencao de 7 dias** (`data_retention_policies`, `data_type = recordings`).
+monitoramento. O prazo de retencao fica registrado em `data_retention_policies` (`data_type = recordings`),
+mas o **descarte automatico esta pausado** por decisao da empresa: o cron `expire-recordings` saiu da
+agenda (`20261221120000_limpezas_automaticas_fora_da_agenda.sql`), entao a gravacao nao e apagada sozinha.
 
 - `src/services/screenRecorder.ts` - dono do ciclo: abre a janela oculta, calcula SHA-256, mantem fila
   com retry e faz upload em `upload-recording-chunk` (chave de agente em `x-agent-key`). Limite local de
