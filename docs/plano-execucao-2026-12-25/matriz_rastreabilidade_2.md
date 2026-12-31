@@ -50,7 +50,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-0788 | Nenhuma restauração de backup foi testada | ❌ | E163 · D15 |
 | LB-0807 | Entrar com SSO e SCIM prontos, sem provedor cadastrado nem… | PARCIAL (E044) | E044 |
 | LB-0811 | Instalador do agente não é publicado nem assinado; atualização… | 🟨 | E077, E087, E088 · D07 |
-| LB-0815 | Interruptores '2FA obrigatório' e 'lista de IP' ainda sem efeito | PARCIAL (E046, E048) | E046, E047, E048, E049 → D17 |
+| LB-0815 | Interruptores '2FA obrigatório' e 'lista de IP' ainda sem efeito | PARCIAL (E046, E048, E049) | E046, E047, E048, E049 → D17 |
 | LB-0843 | Tela e documentos ainda citam expurgo automático diário que não… | 📄 | E017 |
 | LB-0877 | Renomear departamento desliga os funcionários dele em silêncio | 🟨 | E141 |
 | LB-0948 | LiveViewCard repete a resolução de URL da captura em vez de… | 🟨 | E172 |
@@ -180,8 +180,8 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | PI-0195a | Geobloqueio tem tela e função no banco, mas nenhuma edge… | 🟨 | E050 · D02 |
 | PI-0195b | Conformidade e nota de segurança contam o geobloqueio inerte… | 📄 | E018 |
 | PI-0195c | Chaves de VPN, proxy e Tor sem detecção por trás | 🟨 | E050 · D02 |
-| PI-0203 | Chave 'Bypass Autenticação' da whitelist de IP não tem efeito… | 🟨 | E049 |
-| PI-0203b | Alcance do bloqueio de IP nas demais funções | 🟨 | E049 |
+| PI-0203 | Chave 'Bypass Autenticação' da whitelist de IP não tem efeito… | RESOLVIDO (E049) | E049 |
+| PI-0203b | Alcance do bloqueio de IP nas demais funções | RESOLVIDO (E049) | E049 |
 | PI-0215a | Verificação pública de relatório nunca confirma nada: ninguém… | 🟨 | E146 · D30 |
 | PI-0215b | Telas que leem tabelas sem escritor: telemetria de consultas e… | 🟨 | E026 |
 | PI-0220 | Tabela `rate_limit_alerts` ficou morta: sem leitor, sem escritor… | 🟦 | E173 |
