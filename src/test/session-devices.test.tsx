@@ -231,6 +231,29 @@ describe("useSessionManager", () => {
 
     expect(calls).toContainEqual(["delete", []]);
     expect(calls).toContainEqual(["neq", ["id", "sess-1"]]);
+    expect(supabase.auth.signOut).toHaveBeenCalledWith({ scope: "others" });
+  });
+
+  it("se o logout dos outros falha, a lista nao e apagada", async () => {
+    vi.mocked(supabase.auth.signOut).mockResolvedValueOnce({
+      error: { message: "rede indisponivel" },
+    } as never);
+    const { builder, calls } = makeBuilder([
+      { data: [sessionRow()], error: null },
+      { data: null, error: null },
+      { data: [sessionRow()], error: null },
+    ]);
+    vi.mocked(supabase.from).mockReturnValue(builder as never);
+
+    const { result } = renderHook(() => useSessionManager(), { wrapper });
+    await waitFor(() => expect(result.current.sessions).toHaveLength(1));
+
+    await act(async () => {
+      await expect(result.current.revokeAllOtherSessions()).rejects.toBeTruthy();
+    });
+
+    expect(calls.map(([metodo]) => metodo)).not.toContain("delete");
+    await waitFor(() => expect(result.current.error).toBe("rede indisponivel"));
   });
 
   it("erro de escrita vira mensagem visivel", async () => {
