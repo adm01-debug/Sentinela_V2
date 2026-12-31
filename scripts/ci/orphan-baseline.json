@@ -9,7 +9,6 @@
     "src/components/navigation/index.ts",
     "src/components/ui/PullToRefresh.tsx",
     "src/hooks/useAccessControl.ts",
-    "src/hooks/useAlert.ts",
     "src/hooks/useCounter.ts",
     "src/hooks/useEmployeeDetailPage.ts",
     "src/hooks/useExport.ts",
