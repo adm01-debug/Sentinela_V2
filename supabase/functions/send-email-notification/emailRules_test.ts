@@ -8,6 +8,7 @@ import {
   montarMensagem,
   MAX_DESTINATARIOS,
   resultadoDoProvedor,
+  destinatarioDoTeste,
 } from "./emailRules.ts";
 
 Deno.test("email plausivel passa e lixo nao", () => {
@@ -96,4 +97,22 @@ Deno.test("provedor 401 nao repassa o status nem vaza o corpo", () => {
 Deno.test("corpo nao-JSON do provedor nao derruba", () => {
   const r = resultadoDoProvedor(502, "<html>bad gateway</html>");
   assertEquals(r, { ok: false, status: 502, motivo: "provider_error" });
+});
+
+Deno.test("destinatarioDoTeste: aceita um endereco em texto", () => {
+  assertEquals(destinatarioDoTeste("  a@b.com "), { to: "a@b.com" });
+});
+
+Deno.test("destinatarioDoTeste: aceita lista com um endereco util", () => {
+  assertEquals(destinatarioDoTeste(["", "a@b.com"]), { to: "a@b.com" });
+});
+
+Deno.test("destinatarioDoTeste: recusa lista vazia", () => {
+  assertEquals(destinatarioDoTeste([]), { erro: "teste_destinatario_obrigatorio" });
+  assertEquals(destinatarioDoTeste(""), { erro: "teste_destinatario_obrigatorio" });
+  assertEquals(destinatarioDoTeste(undefined), { erro: "teste_destinatario_obrigatorio" });
+});
+
+Deno.test("destinatarioDoTeste: recusa mais de um endereco", () => {
+  assertEquals(destinatarioDoTeste(["a@b.com", "c@d.com"]), { erro: "teste_um_destinatario" });
 });

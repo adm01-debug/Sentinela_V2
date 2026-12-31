@@ -153,3 +153,29 @@ export function resultadoDoProvedor(
   // para o chamador, que acharia problema na propria credencial do Sentinela.
   return { ok: false, status: 502, motivo: nome };
 }
+
+/** Teto de destinatarios de um email de teste: o botao envia para um so. */
+export const LIMITE_DESTINATARIOS_TESTE = 1;
+
+/**
+ * Normaliza o destinatario do botao "Enviar Teste".
+ *
+ * O teste e de quem clicou: aceita exatamente um endereco. Lista vazia, mais
+ * de um endereco ou lixo devolvem erro para a tela mostrar, em vez de mandar
+ * o e-mail para quem nao devia.
+ */
+export function destinatarioDoTeste(
+  bruto: unknown,
+): { to: string } | { erro: string } {
+  const lista = Array.isArray(bruto)
+    ? bruto.map((item) => (typeof item === "string" ? item.trim() : ""))
+    : typeof bruto === "string"
+      ? [bruto.trim()]
+      : [];
+  const preenchidos = lista.filter((item) => item.length > 0);
+  if (preenchidos.length === 0) return { erro: "teste_destinatario_obrigatorio" };
+  if (preenchidos.length > LIMITE_DESTINATARIOS_TESTE) {
+    return { erro: "teste_um_destinatario" };
+  }
+  return { to: preenchidos[0] };
+}
