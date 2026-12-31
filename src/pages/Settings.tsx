@@ -85,7 +85,7 @@ const SettingsContent = memo(function SettingsContent() {
 
       <div>
         <Tabs defaultValue="policies" className="space-y-6">
-          <TabsList className="grid w-full max-w-2xl grid-cols-5">
+          <TabsList className="w-full max-w-2xl max-md:flex max-md:[scrollbar-width:none] max-md:justify-start max-md:overflow-x-auto md:grid md:grid-cols-5 [&>button]:max-md:shrink-0">
             <TabsTrigger value="policies" className="gap-2">
               <Shield className="h-4 w-4" />
               {t("navigation.policies")}

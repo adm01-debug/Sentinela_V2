@@ -128,7 +128,7 @@ export default function EmployeeDetailPage() {
         onValueChange={(v) => updateParam("aba", v === "timeline" ? "" : v)}
         className="w-full"
       >
-        <TabsList className="grid w-full max-w-[1080px] grid-cols-6">
+        <TabsList className="w-full max-w-[1080px] max-md:flex max-md:[scrollbar-width:none] max-md:justify-start max-md:overflow-x-auto md:grid md:grid-cols-6 [&>button]:max-md:shrink-0">
           <TabsTrigger value="timeline">Linha do tempo</TabsTrigger>
           <TabsTrigger value="forense">Forense</TabsTrigger>
           <TabsTrigger value="journey">Jornada</TabsTrigger>
