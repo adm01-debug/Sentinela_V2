@@ -57,7 +57,9 @@ O admin exibe no HUD e o backend persiste em `live_view_audit`.
 
 ## Segurança
 
-- Agente autentica no canal com sua Agent Key.
+- Agente faz o `handshake` em `live-view-agent` com a sua **Agent Key** (`x-agent-key`); a chave que
+  abre o canal Realtime e a **publicavel/anon** que o proprio handshake devolve
+  (`realtime.publishable_key`) - a Agent Key nunca vai para o canal.
 - Verifica `session_id` recebido consultando `live_view_sessions` (permissão via service token da instalação).
 - Ignora `offer` sem `session_id` válido, expirado (>5 min de `created_at`) ou de outra `company_id`.
 - Rate-limit: recusar se já houver sessão ativa para o mesmo `agent_id`.
