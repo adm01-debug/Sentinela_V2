@@ -20,17 +20,6 @@
 -- Nada aqui devolve dado pessoal: guarda nome da chave consumidora, a versao do
 -- contrato, quantos itens sairam e o codigo do erro.
 
--- ---------------------------------------------------------------------------
--- Receita da conexao usada para registrar a recusa (ver bloco 2).
---
--- A senha nasce aqui com gen_random_uuid() e vive em `cron_secrets`, cofre que
--- so service_role le; nenhum segredo literal no arquivo. O host e o da propria
--- conexao (`inet_server_addr()`), nao 127.0.0.1: dentro do container o banco
--- nao responde pelo loopback, e isso derrubou a primeira tentativa de ensaio.
--- ---------------------------------------------------------------------------
-CREATE EXTENSION IF NOT EXISTS dblink;
-
-
 -- Cofre dos segredos: criado pela 20261123220000; a guarda existe para o
 -- ensaio e para banco que por algum motivo ainda nao o tenha.
 CREATE TABLE IF NOT EXISTS public.cron_secrets (
@@ -70,37 +59,28 @@ GRANT SELECT ON public.indicadores_360_leituras TO service_role;
 -- 2. A porta registra a propria leitura
 --
 -- Reescrita integral da funcao da 20261230010000, com duas mudancas:
---   * chave recusada: registra `ok=false`, contador de recusas por chave e
---     levanta o MESMO erro de antes (o contrato do consumidor nao muda);
+--   * chave recusada: registra `ok=false` e DEVOLVE a recusa
+--     (`credencial_ok: false`); quem transforma isso em 401 e a edge function,
+--     porque erro lancado aqui desfaria o proprio registro;
 --   * saida normal: registra `ok=true` e a quantidade de itens.
 -- O corpo do calculo dos indicadores fica byte a byte igual.
 -- ---------------------------------------------------------------------------
 -- ---------------------------------------------------------------------------
--- 1b. Quem grava a recusa de chave
+-- 1b. A recusa de chave
 --
--- A recusa chega por RAISE: tudo que a chamada gravou na mesma transacao volta
--- atras, inclusive o que estivesse dentro de bloco EXCEPTION. Por isso a linha
--- nasce numa conexao propria, por dblink, que confirma sozinha.
+-- A recusa e GRAVADA NA MESMA TRANSACAO e devolvida como resposta, nao lancada
+-- como erro. Ordem que ja esteve errada aqui, para nao repetir:
+--   1) a funcao lancava 42501 e a recusa ficava sem rastro (RAISE desfaz a
+--      propria transacao, inclusive o que estivesse num bloco EXCEPTION);
+--   2) a correcao abria uma SEGUNDA conexao por dblink para gravar por fora --
+--      funcionava, mas exigia um segredo de banco como senha de outra conexao.
+--      Descartada por decisao do dono (mural 8696): nao se abre conexao extra
+--      com segredo so para gravar uma linha.
 --
--- A conexao e montada aqui, a cada recusa, a partir de `cron_secrets`
--- ('indicadores-360-registro'), que so service_role le. Antes de existir esta
--- funcao a migracao chamava `dblink_exec('vigia360-receita', ...)`, nome de
--- conexao que nao existe em lugar nenhum: a recusa respondia 42501 e NUNCA
--- entrava em `indicadores_360_leituras` -- medido em producao em 30/12, duas
--- recusas e o contador parado em 1. Com isso `falhas_24h` nunca acenderia por
--- chave errada, que e justamente o que a E318 quer vigiar.
---
--- O host e o da propria conexao (`inet_server_addr()`), nunca 127.0.0.1: dentro
--- do container o banco nao responde pelo loopback (ja derrubou um ensaio).
---
--- Em producao (medido em 30/12) `indicadores-360-registro` nao existia: o bloco
--- `$receita$` do fim da migration desiste quando `supabase.dbl_link_password`
--- nao vem preenchida, e o `supabase db push` nao preenche. Sem receita esta
--- funcao nao grava nada -- por isso vale a receita de um trabalho ja entregue:
--- `promo360-chave`, que vive no mesmo cofre e abre a mesma conexao.
---
--- SECURITY DEFINER porque `cron_secrets` nao tem GRANT para ninguem: quem chama
--- a porta e anon/authenticated e nao pode ler o cofre nem a tabela de leituras.
+-- Agora quem responde a recusa e quem chama a porta: a edge function publicada
+-- (`supabase/functions/indicadores-360`) recebe este objeto e devolve 401 ao
+-- Promo 360. Nada de segredo, nada de conexao extra: o INSERT e o mesmo
+-- transacao da leitura.
 -- ---------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.indicadores_360_registrar_recusa()
 RETURNS void
@@ -108,36 +88,14 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $recusa$
-DECLARE
-  v_segredo text;
-  v_conexao text;
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'dblink') THEN
-    RETURN;
-  END IF;
-
-  SELECT s.secret INTO v_segredo
-    FROM public.cron_secrets s
-   WHERE s.name IN ('indicadores-360-registro', 'promo360-chave')
-   ORDER BY (s.name = 'indicadores-360-registro') DESC
-   LIMIT 1;
-  IF v_segredo IS NULL THEN
-    RETURN;
-  END IF;
-
-  v_conexao := format(
-    'dbname=%s host=%s port=%s user=%s password=%s connect_timeout=3',
-    current_database(), host(inet_server_addr()), current_setting('port'),
-    current_user, v_segredo
-  );
-
-  PERFORM dblink_exec(
-    v_conexao,
-    $sql$INSERT INTO public.indicadores_360_leituras (consumidor, ok, erro)
-         VALUES (NULL, false, 'chave_invalida')$sql$
-  );
+  INSERT INTO public.indicadores_360_leituras (consumidor, ok, erro)
+  VALUES (NULL, false, 'chave_invalida');
 END;
 $recusa$;
+
+COMMENT ON FUNCTION public.indicadores_360_registrar_recusa() IS
+  'E318: grava a recusa de chave em indicadores_360_leituras. Chamada de dentro da porta, na mesma transacao.';
 
 REVOKE ALL ON FUNCTION public.indicadores_360_registrar_recusa() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.indicadores_360_registrar_recusa() TO service_role;
@@ -183,18 +141,16 @@ BEGIN
   IF v_nome IS NULL THEN
     -- Recusa tambem e leitura: entra na vigilia com ok = false, para o job
     -- perceber quando o consumidor comeca a errar a chave e parar de ler.
-    --
-    -- Precisa gravar por fora da transacao: o RAISE abaixo desfaz tudo que a
-    -- chamada gravou, inclusive dentro de bloco EXCEPTION (medido em ensaio,
-    -- Postgres 17). Quem grava e `indicadores_360_registrar_recusa()`, que
-    -- abre conexao propria por dblink; se ela falhar, a recusa continua
-    -- respondendo 42501 -- so nao fica registrada.
-    BEGIN
-      PERFORM public.indicadores_360_registrar_recusa();
-    EXCEPTION WHEN OTHERS THEN
-      NULL;
-    END;
-    RAISE EXCEPTION 'chave invalida para indicadores-360' USING ERRCODE = '42501';
+    -- Grava e devolve -- nao lanca: o RAISE desfaria o INSERT.
+    -- Sem `credencial_ok` = false quem chama sabe que nao ha indicadores, e a
+    -- edge function publicada transforma isso em 401 para o Promo 360.
+    INSERT INTO public.indicadores_360_leituras (consumidor, ok, erro)
+    VALUES (NULL, false, 'chave_invalida');
+    RETURN jsonb_build_object(
+      'credencial_ok', false,
+      'erro', 'credencial_recusada',
+      'mensagem', 'Chave de leitura invalida ou revogada.'
+    );
   END IF;
 
   -- Recorte: so a empresa que a chave enxerga.
@@ -463,6 +419,7 @@ BEGIN
   VALUES (v_nome, true, jsonb_array_length(v_itens), '1');
 
   RETURN jsonb_build_object(
+    'credencial_ok', true,
     'contrato_versao', '1',
     'fonte', 'sentinela',
     'gerado_em', (to_char(now() AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD"T"HH24:MI:SS') || '-03:00'),
@@ -648,65 +605,10 @@ BEGIN
       v_faltando := v_faltando || ARRAY['job vigia-indicadores-360-hourly'];
     END IF;
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'dblink') THEN
-    RAISE NOTICE 'dblink ausente: recusa de chave nao sera registrada (a porta continua funcionando)';
-  ELSIF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'dblink')
-        AND NOT EXISTS (SELECT 1 FROM public.cron_secrets WHERE name = 'indicadores-360-registro') THEN
-    -- Sem receita a porta responde igual; so a recusa deixa de aparecer na
-    -- vigilia. Vira aviso para nao travar o deploy por um detalhe de auditoria.
-    RAISE NOTICE 'receita do registro de recusa ausente: recusa nao sera contada no falhas_24h';
-  END IF;
-
   IF array_length(v_faltando, 1) > 0 THEN
     RAISE EXCEPTION 'vigia da porta 360 instalado pela metade: %', array_to_string(v_faltando, ', ');
   END IF;
-  RAISE NOTICE 'vigia da porta 360 fechado: registro, vigia, job e receita no lugar';
+  RAISE NOTICE 'vigia da porta 360 fechado: registro, vigia e job no lugar';
 END
 $fecha$;
 
--- ---------------------------------------------------------------------------
--- 6. Fechar a receita do registro de recusa
---
--- A receita usa a MESMA senha da conexao que aplicou esta migration -- em
--- producao, a role de servico do Supabase. Por isso a montagem fica aqui, num
--- bloco da propria migration, e nao numa funcao permanente: nenhuma funcao do
--- banco fica sabendo (nem com credencial) de onde sai a senha. `current_password`
--- e a senha do usuario da sessao; o segredo resultante vive em `cron_secrets`.
--- Se esta role nao abrir conexao propria (role de servico, por exemplo), o
--- deploy apenas avisa -- a porta continua igual.
--- ---------------------------------------------------------------------------
-DO $receita$
-DECLARE
-  v_senha   text := current_setting('supabase.dbl_link_password', true);
-  v_segredo text;
-  v_url     text;
-  v_conn    text;
-BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'dblink') THEN
-    RAISE NOTICE 'dblink ausente: recusa de chave nao sera registrada (a porta continua funcionando)';
-    RETURN;
-  END IF;
-  IF v_senha IS NULL OR length(v_senha) = 0 THEN
-    RAISE NOTICE 'sem credencial de conexao para a receita: recusa seguira sem registro';
-    RETURN;
-  END IF;
-
-  v_segredo := replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', '');
-  v_url := format(
-    'dbname=%s host=%s port=%s user=%s password=%s connect_timeout=3',
-    current_database(), host(inet_server_addr()), current_setting('port'), current_user, v_senha
-  );
-
-  BEGIN
-    PERFORM dblink_exec(v_url, 'SELECT 1');
-  EXCEPTION WHEN OTHERS THEN
-    RAISE NOTICE 'receita nao abriu (%): recusa seguira sem registro', SQLERRM;
-    RETURN;
-  END;
-
-  INSERT INTO public.cron_secrets (name, secret)
-  VALUES ('indicadores-360-registro', v_segredo)
-  ON CONFLICT (name) DO UPDATE SET secret = EXCLUDED.secret;
-  RAISE NOTICE 'receita do registro de recusa fechada';
-END
-$receita$;

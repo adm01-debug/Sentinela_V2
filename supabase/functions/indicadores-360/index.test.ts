@@ -43,7 +43,17 @@ Deno.test("sem o cabecalho da chave responde 401 e nao chama a funcao", async ()
   assertEquals((await resposta.json()).erro, "credencial_ausente");
 });
 
-Deno.test("chave recusada pela funcao (42501) vira 401, nao 500", async () => {
+Deno.test("chave recusada (credencial_ok false) vira 401 e registra a chamada", async () => {
+  const recusa = { credencial_ok: false, erro: "credencial_recusada" };
+  const { deps, chamadas } = dubl?({ data: recusa, error: null });
+  const resposta = await createHandler(deps)(pedido("chave-errada"));
+  assertEquals(resposta.status, 401);
+  assertEquals((await resposta.json()).erro, "credencial_recusada");
+  assertEquals(chamadas.length, 1);
+  assertEquals(chamadas[0].params, { p_chave: "chave-errada" });
+});
+
+Deno.test("versao antiga da funcao (42501) continua virando 401, nao 500", async () => {
   const { deps, chamadas } = dublê({
     data: null,
     error: { message: "chave invalida para indicadores-360", code: "42501" },

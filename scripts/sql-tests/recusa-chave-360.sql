@@ -79,31 +79,3 @@ begin
 
   raise notice 'recusa de chave: respondida, gravada e contada';
 end $$;
-
--- Em producao a receita 'indicadores-360-registro' nao existe (o bloco de
--- fechamento da migration desiste sem a GUC supabase.dbl_link_password). A
--- vigia nao pode depender disso: cai para 'promo360-chave', ja entregue.
-do $$
-declare
-  v_antes bigint;
-  v_depois bigint;
-begin
-  delete from public.cron_secrets where name in ('indicadores-360-registro', 'promo360-chave');
-  insert into public.cron_secrets (name, secret) values ('promo360-chave', repeat('b', 64));
-  select count(*) into v_antes from public.indicadores_360_leituras;
-
-  begin
-    perform public.indicadores_360_sentinela('chave-errada-sem-receita-propria');
-  exception when sqlstate '42501' then
-    null;
-  end;
-
-  select count(*) into v_depois from public.indicadores_360_leituras;
-  if v_depois <> v_antes + 1 then
-    raise exception 'sem a receita propria a recusa nao foi gravada pela promo360-chave (% -> %)',
-      v_antes, v_depois;
-  end if;
-
-  delete from public.cron_secrets where name = 'promo360-chave';
-  raise notice 'recusa de chave: gravada pela receita de reserva';
-end $$;
