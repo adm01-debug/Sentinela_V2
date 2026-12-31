@@ -75,6 +75,65 @@ GRANT SELECT ON public.indicadores_360_leituras TO service_role;
 --   * saida normal: registra `ok=true` e a quantidade de itens.
 -- O corpo do calculo dos indicadores fica byte a byte igual.
 -- ---------------------------------------------------------------------------
+-- ---------------------------------------------------------------------------
+-- 1b. Quem grava a recusa de chave
+--
+-- A recusa chega por RAISE: tudo que a chamada gravou na mesma transacao volta
+-- atras, inclusive o que estivesse dentro de bloco EXCEPTION. Por isso a linha
+-- nasce numa conexao propria, por dblink, que confirma sozinha.
+--
+-- A conexao e montada aqui, a cada recusa, a partir de `cron_secrets`
+-- ('indicadores-360-registro'), que so service_role le. Antes de existir esta
+-- funcao a migracao chamava `dblink_exec('vigia360-receita', ...)`, nome de
+-- conexao que nao existe em lugar nenhum: a recusa respondia 42501 e NUNCA
+-- entrava em `indicadores_360_leituras` -- medido em producao em 30/12, duas
+-- recusas e o contador parado em 1. Com isso `falhas_24h` nunca acenderia por
+-- chave errada, que e justamente o que a E318 quer vigiar.
+--
+-- O host e o da propria conexao (`inet_server_addr()`), nunca 127.0.0.1: dentro
+-- do container o banco nao responde pelo loopback (ja derrubou um ensaio).
+--
+-- SECURITY DEFINER porque `cron_secrets` nao tem GRANT para ninguem: quem chama
+-- a porta e anon/authenticated e nao pode ler o cofre nem a tabela de leituras.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.indicadores_360_registrar_recusa()
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $recusa$
+DECLARE
+  v_segredo text;
+  v_conexao text;
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'dblink') THEN
+    RETURN;
+  END IF;
+
+  SELECT s.secret INTO v_segredo
+    FROM public.cron_secrets s
+   WHERE s.name = 'indicadores-360-registro';
+  IF v_segredo IS NULL THEN
+    RETURN;
+  END IF;
+
+  v_conexao := format(
+    'dbname=%s host=%s port=%s user=%s password=%s connect_timeout=3',
+    current_database(), host(inet_server_addr()), current_setting('port'),
+    current_user, v_segredo
+  );
+
+  PERFORM dblink_exec(
+    v_conexao,
+    $sql$INSERT INTO public.indicadores_360_leituras (consumidor, ok, erro)
+         VALUES (NULL, false, 'chave_invalida')$sql$
+  );
+END;
+$recusa$;
+
+REVOKE ALL ON FUNCTION public.indicadores_360_registrar_recusa() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.indicadores_360_registrar_recusa() TO service_role;
+
 CREATE OR REPLACE FUNCTION public.indicadores_360_sentinela(p_chave text)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -119,15 +178,11 @@ BEGIN
     --
     -- Precisa gravar por fora da transacao: o RAISE abaixo desfaz tudo que a
     -- chamada gravou, inclusive dentro de bloco EXCEPTION (medido em ensaio,
-    -- Postgres 17). dblink grava e confirma na propria conexao; a senha vive
-    -- em `cron_secrets`, que so service_role le. Se o dblink falhar, a recusa
-    -- continua respondendo 42501 -- so nao fica registrada.
+    -- Postgres 17). Quem grava e `indicadores_360_registrar_recusa()`, que
+    -- abre conexao propria por dblink; se ela falhar, a recusa continua
+    -- respondendo 42501 -- so nao fica registrada.
     BEGIN
-      PERFORM dblink_exec(
-        'vigia360-receita',
-        $sql$INSERT INTO public.indicadores_360_leituras (consumidor, ok, erro)
-             VALUES (NULL, false, 'chave_invalida')$sql$
-      );
+      PERFORM public.indicadores_360_registrar_recusa();
     EXCEPTION WHEN OTHERS THEN
       NULL;
     END;
