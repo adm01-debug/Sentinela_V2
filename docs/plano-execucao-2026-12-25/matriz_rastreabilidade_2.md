@@ -14,7 +14,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-0039 | Gravação promete descarte em 7 dias, mas o expurgo saiu da… | ❔ | E012 · D20 |
 | LB-0085 | Site no ar parado no commit de 27/12 e verificações apontam… | 🔑 | E006, E035 · D28, D35 |
 | LB-0104 | Botão 'Continuar com Google' pode não funcionar: provedor… | ⚠️ | E043 · D02 |
-| LB-0143 | Violação marcada como 'gestor avisado' mesmo quando o webhook… | 🟨 | E024 |
+| LB-0143 | Violação marcada como 'gestor avisado' mesmo quando o webhook… | RESOLVIDO (E024) | E024 |
 | LB-0149a | WhatsApp sem credencial: nenhum envio real provado | 🔑 | E109 · D01 |
 | LB-0149b | Histórico de WhatsApp mostra cerca de 480 mensagens que o… | ⚠️ | E022 |
 | LB-0151a | Sem `RESEND_API_KEY` nenhum e-mail de alerta, relatório ou… | 🔑 | E110 · D01 |
