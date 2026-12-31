@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b1bb628f53` · branch `main` · 2026-12-31 02:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bdfbe5c31b` · branch `main` · 2026-12-31 03:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3329,7 +3329,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2753 testes em 241 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2757 testes em 242 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3503,6 +3503,7 @@ _nenhum item encontrado_
 | `src/test/violation-rules-page.test.tsx` | 5 | ViolationRulesPage · oferece os tipos aceitos pelo banco e nenhum tipo inexistente · abre o formulario de criacao e so salva com valor preenchido · lista a regra com severidade e permite alternar o status … |
 | `e2e/auth.spec.ts` | 4 | deve exibir o formulario de login · deve barrar o envio com campos vazios · deve rejeitar email com formato invalido · deve alternar a visibilidade da senha |
 | `e2e/verify-report.spec.ts` | 4 | exibe o formulario de verificacao sem exigir login · botao de verificar so habilita com ID preenchido · ID so com espacos mantem o botao desabilitado · a assinatura SHA-256 e opcional |
+| `src/components/__tests__/StatCard.countup.test.tsx` | 4 | StatCard — contagem crescente do numero · mostra valor parcial antes de chegar ao alvo, com o sufixo intacto · nao anima valor que nao e numerico · mostra zero direto, sem quadro de animacao |
 | `src/components/skeletons/__tests__/table-skeletons.test.tsx` | 4 | skeletons de tabela · TableSkeleton desenha a grade de colunas pedida · TableSkeleton cresce com o numero de linhas · ListSkeleton nao mostra texto de carregamento |
 | `src/components/ui/__tests__/return-focus.test.tsx` | 4 | foco devolvido ao botão que abriu a janela · volta ao gatilho ao fechar o Dialog com Esc · volta ao gatilho ao fechar o Sheet com Esc · volta ao gatilho ao confirmar a exclusão no AlertDialog |
 | `src/components/ui/__tests__/search-input.test.tsx` | 4 | SearchInput · expõe o campo com nome acessível · limpa o texto pelo botão quando há conteúdo · não mostra botão de limpar com o campo vazio |
