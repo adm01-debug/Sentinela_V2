@@ -18,8 +18,8 @@ const inputVariants = cva(
         warning: "border-warning/50 bg-warning/5 focus-visible:ring-warning",
       },
       inputSize: {
-        sm: "h-8 px-2.5 py-1 text-base max-md:min-h-11 md:text-xs",
-        default: "h-10 px-3 py-2 text-base max-md:min-h-11 md:text-sm",
+        sm: "h-8 px-2.5 py-1 text-base md:text-sm",
+        default: "h-10 px-3 py-2 text-base md:text-sm",
         lg: "h-12 px-4 py-3 text-base",
         xl: "h-14 px-5 py-4 text-lg",
       },
