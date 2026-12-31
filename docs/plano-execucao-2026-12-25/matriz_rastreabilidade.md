@@ -175,7 +175,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | GA-0035 | TAXII publica, mas nenhum consumidor externo consegue autenticar | 🟨 | E135 · D03 |
 | GA-0036a | EDR: importação só por clique, e a do CrowdStrike sempre vem… | 🟨 | E134 · D03 |
 | GA-0036b | Isolar host pelo EDR não informa qual host: o pedido leva só um… | 🟨 | E134 · D03 |
-| GA-0040 | Linha do tempo forense: a fonte Ações nunca traz nada | 🟨 | E023 |
+| GA-0040 | Linha do tempo forense: a fonte Ações nunca traz nada | RESOLVIDO (E023) | E023 |
 | GA-0042 | Pacote pericial leva só hashes: o perito não recebe os registros | 🟨 | E130 · D06 |
 | GA-0045 | Busca no texto das capturas só acha o que foi processado à mão… | 🟨 | E098 · D11 |
 | GA-0050 | Pacote enterprise sem código: decidir de uma vez o que não será… | ❔ | E177 · D14 |
