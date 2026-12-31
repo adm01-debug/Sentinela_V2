@@ -39,6 +39,20 @@ describe("coaching e nudges", () => {
     expect(edge).toContain("resolvido_at: null");
   });
 
+  it("edge e hook so usam tabelas que existem nos tipos do banco", () => {
+    const tipos = ler("src/integrations/supabase/types.ts");
+    const tabelas = [...`${edge}\n${hook}`.matchAll(/\.from\("([a-z_0-9]+)"\)/g)].map((m) => m[1]);
+    expect(tabelas.length).toBeGreaterThan(0);
+    for (const tabela of new Set(tabelas)) {
+      expect(tipos, tabela).toMatch(new RegExp(`^      ${tabela}: \\{`, "m"));
+    }
+  });
+
+  it("a empresa vem de get_user_company_id, nao de profiles", () => {
+    expect(hook).toContain('rpc("get_user_company_id"');
+    expect(hook).not.toContain('from("profiles")');
+  });
+
   it("a tela consome o hook e trata erro, vazio e carregamento", () => {
     expect(pagina).toContain("useCoachingNudges(");
     expect(pagina).toContain("ErrorEmptyState");

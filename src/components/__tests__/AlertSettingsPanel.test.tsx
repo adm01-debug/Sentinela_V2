@@ -60,7 +60,7 @@ describe("AlertSettingsPanel", () => {
     fireEvent.click(screen.getAllByRole("button")[0]);
 
     await waitFor(() => {
-      expect(screen.getByRole("status")).toHaveTextContent("j? est? na lista");
+      expect(screen.getByRole("status")).toHaveTextContent("já está na lista");
     });
   });
 

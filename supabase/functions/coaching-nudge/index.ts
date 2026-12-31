@@ -20,6 +20,8 @@ const corsHeaders = {
 };
 
 const JANELA_PADRAO_DIAS = 14;
+const PAGINA = 1000;
+const TETO_REGISTROS = 20_000;
 
 function diaLocal(d: Date): string {
   const local = new Date(d.getTime() - d.getTimezoneOffset() * 60_000);
@@ -57,7 +59,8 @@ serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    if (escopo && companyId && escopo !== companyId) {
+    // Usuario sem empresa nao pode escolher uma pelo corpo do pedido.
+    if (!auth.isServiceRole && escopo !== companyId) {
       return new Response(JSON.stringify({ error: "empresa fora do escopo do chamador" }), {
         status: 403,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -88,21 +91,36 @@ serve(async (req) => {
     let resolvidos = 0;
 
     for (const employeeId of alvoIds) {
-      const { data: nomeRow } = await admin
+      const { data: nomeRow, error: errNome } = await admin
         .from("employees")
         .select("name")
         .eq("id", employeeId)
+        .eq("company_id", companyId)
         .maybeSingle();
+      if (errNome) throw errNome;
+      const nome = (nomeRow?.name as string | undefined) ?? "";
+      if (!nome) continue;
 
-      const { data: keystrokes } = await admin
-        .from("keystrokes")
-        .select("active_time_seconds, idle_time_seconds, recorded_at")
-        .eq("employee_id", employeeId)
-        .gte("recorded_at", de.toISOString())
-        .limit(5000);
+      // keystroke_logs liga o registro ao colaborador pelo nome, nao pelo id.
+      // Paginado porque o PostgREST corta cada resposta em 1000 linhas.
+      const registros: Array<Record<string, unknown>> = [];
+      for (let inicio = 0; inicio < TETO_REGISTROS; inicio += PAGINA) {
+        const { data: pagina, error: errRegistros } = await admin
+          .from("keystroke_logs")
+          .select("active_time_seconds, idle_time_seconds, recorded_at")
+          .eq("company_id", companyId)
+          .eq("employee_name", nome)
+          .gte("recorded_at", de.toISOString())
+          .order("recorded_at", { ascending: false })
+          .order("id")
+          .range(inicio, inicio + PAGINA - 1);
+        if (errRegistros) throw errRegistros;
+        registros.push(...(pagina ?? []));
+        if ((pagina ?? []).length < PAGINA) break;
+      }
 
       const porDia = new Map<string, { ativos: number; ociosos: number }>();
-      for (const k of keystrokes ?? []) {
+      for (const k of registros) {
         const dia = String(k.recorded_at ?? "").slice(0, 10);
         if (!dia) continue;
         const atual = porDia.get(dia) ?? { ativos: 0, ociosos: 0 };
@@ -111,16 +129,20 @@ serve(async (req) => {
         porDia.set(dia, atual);
       }
 
+      // Dia so com digitacao (0 ativo, 0 ocioso) nao foi medido: fica de fora,
+      // como em behavior-pattern.
       const diasSerie = [...porDia.entries()]
+        .filter(([, v]) => v.ativos + v.ociosos > 0)
         .sort(([a], [b]) => a.localeCompare(b))
-        .map(([day, v]) => {
-          const total = v.ativos + v.ociosos;
-          return {
-            day,
-            activeHours: v.ativos / 3600,
-            productivity: total > 0 ? (v.ativos / total) * 100 : 0,
-          };
-        });
+        .map(([day, v]) => ({
+          day,
+          activeHours: v.ativos / 3600,
+          productivity: (v.ativos / (v.ativos + v.ociosos)) * 100,
+        }));
+      // O agente de computador so manda tempo ativo em alguns eventos. Sem ele
+      // na maioria dos dias, "o foco sumiu" seria alarme falso.
+      const comAtivo = diasSerie.filter((d) => d.activeHours > 0).length;
+      const focoMedido = comAtivo * 2 >= diasSerie.length;
 
       const burnout = assessBurnout(
         diasSerie.map((d) => ({
@@ -132,10 +154,10 @@ serve(async (req) => {
 
       const ctx: CoachingContexto = {
         colaboradorId: employeeId,
-        nome: (nomeRow?.name as string) ?? "Colaborador",
+        nome,
         burnoutNivel: burnout.level,
         burnoutSinais: burnout.signals.map((s) => s.label),
-        focoHoras: diasSerie.map((d) => (d.productivity > 0 ? d.activeHours : 0)),
+        focoHoras: focoMedido ? diasSerie.map((d) => d.activeHours) : [],
         diasPeriodo: dias,
       };
 
