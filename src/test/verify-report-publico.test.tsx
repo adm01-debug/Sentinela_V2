@@ -1,7 +1,7 @@
 /**
  * Portal público de verificação de relatório.
  *
- * O QR impresso no PDF (src/utils/violationsPdf.ts:495) existe para um auditor
+ * O QR impresso no PDF (edge issue-forensic-report) existe para um auditor
  * EXTERNO conferir que o documento não foi adulterado. Dois defeitos impediam
  * isso: a rota estava dentro do bloco AuthGuard + MFAGuard, e a página lia
  * `report_signatures` direto — tabela com SELECT `TO authenticated` e por

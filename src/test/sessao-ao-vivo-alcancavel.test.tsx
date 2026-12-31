@@ -188,7 +188,7 @@ describe("a regra de online é a mesma do backend", () => {
 const SEM_LINK_COM_MOTIVO: Record<string, string> = {
   "/": "raiz: redireciona",
   "*": "404",
-  "/verify-report": "aberta por URL impressa no PDF (src/utils/violationsPdf.ts:495), nao pelo app",
+  "/verify-report": "aberta por URL impressa no laudo (edge issue-forensic-report), nao pelo app",
   "/dev/chart-simulation": "simulador de desenvolvimento",
   "/dev/live-view-simulator": "simulador de desenvolvimento",
   "/dev/verify-simulator": "simulador de desenvolvimento",

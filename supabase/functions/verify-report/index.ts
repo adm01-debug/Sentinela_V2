@@ -12,8 +12,8 @@ import { chaveDaCota } from "./verifyRules.ts";
  * Portal publico de verificacao de relatorio.
  *
  * PUBLICA POR DESENHO (`verify_jwt = false`, excecao registrada em
- * scripts/ci/edge-gate-baseline.json): o QR impresso no PDF de violacoes
- * (src/utils/violationsPdf.ts:495) existe para um auditor EXTERNO conferir que
+ * scripts/ci/edge-gate-baseline.json): o QR impresso no laudo de caso
+ * forense (issue-forensic-report) existe para um auditor EXTERNO conferir que
  * o documento nao foi adulterado — exigir login derrota o proposito, e o
  * SELECT de `report_signatures` e `TO authenticated` e por empresa
  * (20261122030000:105-112), entao nem logado um auditor de fora veria a linha.
