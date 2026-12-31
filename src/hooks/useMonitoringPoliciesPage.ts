@@ -56,6 +56,21 @@ const initialFormData: PolicyFormData = {
   is_active: true,
 };
 
+// Chaves de configuracao do sistema gravadas em monitoring_settings junto com
+// as politicas. Nao sao politicas: a tela nao lista, nao edita e nao aceita
+// nome igual ao de uma delas.
+export const SYSTEM_SETTING_KEYS = [
+  "screen_capture",
+  "keystroke_monitoring",
+  "mfa_required",
+  "ip_whitelist_enabled",
+  "session_timeout_hours",
+] as const;
+
+export function isSystemSettingKey(key: string): boolean {
+  return (SYSTEM_SETTING_KEYS as readonly string[]).includes(key);
+}
+
 export function useMonitoringPoliciesPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -111,7 +126,9 @@ export function useMonitoringPoliciesPage() {
         applies_to?: string;
         is_active?: boolean;
       }
-      return (data || []).map((setting: Record<string, unknown>) => {
+      return (data || [])
+        .filter((setting: Record<string, unknown>) => !isSystemSettingKey(String(setting.setting_key)))
+        .map((setting: Record<string, unknown>) => {
         const val = (setting.setting_value || {}) as SettingValue;
         return {
           id: setting.id,
@@ -153,6 +170,9 @@ export function useMonitoringPoliciesPage() {
           is_active: data.is_active,
         },
       };
+      if (isSystemSettingKey(data.name.trim())) {
+        throw new Error("Este nome e reservado para configuracao do sistema");
+      }
       const { error } = await supabase.from("monitoring_settings").insert(settingData);
       if (error) throw error;
     },
@@ -185,7 +205,17 @@ export function useMonitoringPoliciesPage() {
           is_active: data.is_active,
         },
       };
-      const { error } = await supabase.from("monitoring_settings").update(settingData).eq("id", id);
+      const { data: current, error: readError } = await supabase
+        .from("monitoring_settings")
+        .select("setting_value")
+        .eq("id", id)
+        .maybeSingle();
+      if (readError) throw readError;
+      const existing = (current?.setting_value || {}) as Record<string, unknown>;
+      const { error } = await supabase
+        .from("monitoring_settings")
+        .update({ ...settingData, setting_value: { ...existing, ...settingData.setting_value } })
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
