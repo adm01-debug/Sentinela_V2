@@ -114,7 +114,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0440 | Hora extra pode ser aprovada, mas ninguém consegue pedir | 🟨 | E140 · D19 |
 | EA-0441 | Produtividade sairá 0%: agente não classifica e a edge não usa… | 🟨 | E092 |
 | EA-0448 | Pontuação de risco (UEBA) só calcula quando alguém aperta o… | 🟨 | E121 |
-| EA-0448b | Modo de observação do UEBA não é salvo nem usado | 🟨 | E020 |
+| EA-0448b | Modo de observação do UEBA não é salvo nem usado | RESOLVIDO (E020) | E020 |
 | EA-0450 | Catálogo MITRE tem 5 técnicas e não há como ampliar | 🟨 | E136 · D03 |
 | EA-0451 | Telas dizem "IA", mas as análises são regras e estatística | 📄 | E033 · D40 |
 | EA-0454 | Sentimento e mineração de integrações sem nenhuma fonte ligada | 🔑 | E133 · D08 |
