@@ -111,4 +111,16 @@ describe('Auth Page', () => {
 
     expect(mockNavigate).toHaveBeenCalledWith('/dashboard', { replace: true });
   });
+
+  it('sem botao Google nem divisor (D02: so caminho que funciona)', () => {
+    render(
+      <BrowserRouter>
+        <Auth />
+      </BrowserRouter>
+    );
+
+    expect(screen.queryByText('Entrar com Google')).not.toBeInTheDocument();
+    expect(screen.queryByText('ou continue com')).not.toBeInTheDocument();
+    expect(screen.getByPlaceholderText('seu@email.com')).toBeInTheDocument();
+  });
 });

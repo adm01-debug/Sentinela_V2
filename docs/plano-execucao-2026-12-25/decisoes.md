@@ -24,7 +24,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque são 2 usuários e o login com e-mail, senha e aplicativo autenticador atende. O Google pode entrar depois.
 - **Etapas bloqueadas:** E043, E044, E045, E050
 - **Sem resposta:** Prevalece a retirada do que depende só da tela, menos o botão do Google, que espera a prova de que as 2 contas entram com senha.
-- **Resposta:** (quem, quando)
+- **Resposta:** (quem, quando) E043 feito (caminho seguro da retirada): botao Entrar com Google, divisor, src/integrations/lovable e dependencia @lovable.dev/cloud-auth-js retirados de Auth.tsx, package.json e dos dois lockfiles; teste Auth.test.tsx com caso sem botao Google; build vitest eslint verdes. Nao medido em producao: clique no endereco oficial e as 2 contas entrando com senha (sem acesso a producao nesta sessao); se uma conta so tiver Google, usar Esqueceu a senha.
 
 ## D03 — A empresa tem ou vai contratar central de eventos de segurança (SIEM), antivírus corporativo com console (EDR) ou mapa pago?
 

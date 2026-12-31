@@ -10,11 +10,14 @@
 | Fluxo                               | Arquivo                                                               |
 | ----------------------------------- | --------------------------------------------------------------------- |
 | Login e-mail/senha                  | `src/services/authService.ts:13` (`supabase.auth.signInWithPassword`) |
-| Login Google                        | `src/pages/Auth.tsx:473` via `src/integrations/lovable/index.ts:14`   |
 | Troca de senha com reautenticacao   | `src/components/security/ChangePasswordForm.tsx:96`                   |
 | Pedido de redefinicao               | `src/pages/ForgotPasswordPage.tsx:43` (`resetPasswordForEmail`)       |
 | Consumo do link de redefinicao      | `src/pages/ResetPasswordPage.tsx:5` (`type=recovery`)                 |
 | Reautenticar antes de acao sensivel | `src/hooks/useReauthentication.ts:112`                                |
+
+> Login Google (Lovable) retirado na E043 (D02): o projeto Supabase so tem e-mail/senha habilitado.
+> A entrada e por e-mail e senha (ou SSO, ver E044). Para voltar ao Google, criar a credencial propria
+> do projeto e usar `supabase.auth.signInWithOAuth`.
 
 ## Sessao e token
 
