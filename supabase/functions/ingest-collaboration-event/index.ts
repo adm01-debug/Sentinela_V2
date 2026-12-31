@@ -5,6 +5,7 @@ import { checkRateLimit } from "../_shared/rateLimiting.ts";
 import { Logger } from "../_shared/logger.ts";
 import { validateInput, createValidationErrorResponse } from "../_shared/validation.ts";
 import { normalizarParticipantes, validarEvento } from "./collaborationEventRules.ts";
+import { ipBloqueado, ipDaRequisicao } from "../_shared/ipGuard.ts";
 
 /**
  * Entrada de evento de colaboracao vindo das ferramentas que a empresa usa
@@ -91,7 +92,7 @@ function tokenConfere(enviado: string, esperado: string | undefined): boolean {
   return dif === 0;
 }
 
-serve(async (req) => {
+export async function handleRequest(req: Request): Promise<Response> {
   const logger = new Logger("ingest-collaboration-event");
 
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -110,6 +111,16 @@ serve(async (req) => {
       error_message: "Connector token required",
     });
     return json({ error: "Connector token required", code: "AUTH_REQUIRED" }, 401);
+  }
+
+  // 1b. IP bloqueado pelo painel de seguranca nao passa daqui.
+  if (await ipBloqueado(supabase, ipDaRequisicao(req))) {
+    await logger.log(supabase, {
+      status: 403,
+      method: req.method,
+      error_message: "IP blocked",
+    });
+    return json({ error: "IP blocked", code: "IP_BLOCKED" }, 403);
   }
 
   const rateLimit = await checkRateLimit(
@@ -259,4 +270,6 @@ serve(async (req) => {
     duplicados: eventos.length - gravados - recusados.length,
     recusados,
   });
-});
+}
+
+if (import.meta.main) serve((req) => handleRequest(req));

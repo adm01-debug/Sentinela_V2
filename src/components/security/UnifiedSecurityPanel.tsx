@@ -67,7 +67,6 @@ interface MonitoringSetting {
 
 interface SecuritySettings {
   mfa_required: boolean;
-  ip_whitelist_enabled: boolean;
   session_timeout: number;
 }
 
@@ -167,13 +166,11 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
       const { data, error } = await supabase
         .from("monitoring_settings")
         .select("setting_key, setting_value")
-        .in("setting_key", ["mfa_required", "ip_whitelist_enabled", "session_timeout_hours"]);
+        .in("setting_key", ["mfa_required", "session_timeout_hours"]);
       if (error) throw error;
       const rows = (data ?? []) as MonitoringSetting[];
       return {
         mfa_required: rows.find((s) => s.setting_key === "mfa_required")?.setting_value === true,
-        ip_whitelist_enabled:
-          rows.find((s) => s.setting_key === "ip_whitelist_enabled")?.setting_value === true,
         session_timeout:
           (rows.find((s) => s.setting_key === "session_timeout_hours")?.setting_value as number) ||
           24,
@@ -395,17 +392,6 @@ function OverviewSettingsCard({
           disabled={!settings || isSaving}
           onCheckedChange={(checked) => onToggle({ mfa_required: checked })}
           aria-label="Exigir MFA para todos os usuários"
-        />
-      ),
-    },
-    {
-      label: "Whitelist de IP",
-      value: (
-        <Switch
-          checked={settings?.ip_whitelist_enabled ?? false}
-          disabled={!settings || isSaving}
-          onCheckedChange={(checked) => onToggle({ ip_whitelist_enabled: checked })}
-          aria-label="Restringir acesso aos IPs permitidos"
         />
       ),
     },

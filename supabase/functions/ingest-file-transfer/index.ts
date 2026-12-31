@@ -5,6 +5,7 @@ import { checkRateLimit } from "../_shared/rateLimiting.ts";
 import { Logger } from "../_shared/logger.ts";
 import { validateInput, createValidationErrorResponse } from "../_shared/validation.ts";
 import { dispatchDlpAlerts, type DlpIncidentLike } from "../_shared/dlpAlert.ts";
+import { ipBloqueado, ipDaRequisicao } from "../_shared/ipGuard.ts";
 import {
   normalizarExtensao,
   politicaVencedora,
@@ -91,7 +92,7 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
-serve(async (req) => {
+export async function handleRequest(req: Request): Promise<Response> {
   const logger = new Logger("ingest-file-transfer");
 
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -135,6 +136,18 @@ serve(async (req) => {
 
     agentKeyId = authData.id;
     companyId = authData.company_id ?? undefined;
+
+    // 2a. IP bloqueado pelo painel de seguranca nao passa daqui.
+    if (await ipBloqueado(supabase, ipDaRequisicao(req))) {
+      await logger.log(supabase, {
+        status: 403,
+        method: req.method,
+        agent_key_id: agentKeyId,
+        company_id: companyId,
+        error_message: "IP blocked",
+      });
+      return json({ error: "IP blocked", code: "IP_BLOCKED" }, 403);
+    }
 
     // 2. Rate limit — 60 lotes/min cobre replay de fila offline sem abrir DoS
     const rateLimit = await checkRateLimit(`agent:${agentKeyId}`, "ingest-file-transfer", 60, 60);
@@ -330,4 +343,6 @@ serve(async (req) => {
     });
     return json({ error: "Falha ao processar transferências", details: message }, 500);
   }
-});
+}
+
+if (import.meta.main) serve((req) => handleRequest(req));

@@ -13,7 +13,6 @@ vi.mock("@/integrations/supabase/client", () => ({
           Promise.resolve({
             data: [
               { setting_key: "mfa_required", setting_value: true },
-              { setting_key: "ip_whitelist_enabled", setting_value: false },
               { setting_key: "session_timeout_hours", setting_value: 8 },
             ],
             error: null,
@@ -104,6 +103,6 @@ describe("painel unificado le monitoring_settings como chave-valor", () => {
     render(createElement(UnifiedSecurityPanel), { wrapper });
     await waitFor(() => expect(screen.getByText("8h")).toBeInTheDocument());
     expect(screen.getByLabelText("Exigir MFA para todos os usuários")).toBeInTheDocument();
-    expect(screen.getByLabelText("Restringir acesso aos IPs permitidos")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Restringir acesso aos IPs permitidos")).not.toBeInTheDocument();
   });
 });

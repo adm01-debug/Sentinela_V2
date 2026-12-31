@@ -5,6 +5,7 @@ import { consumeTieredRateLimit, tiered429 } from "../_shared/rateLimitTiered.ts
 import { Logger } from "../_shared/logger.ts";
 import { validateInput, createValidationErrorResponse } from "../_shared/validation.ts";
 import { checksumConfere, decodificarChunk, statusDaRecusa } from "./uploadRules.ts";
+import { ipBloqueado, ipDaRequisicao } from "../_shared/ipGuard.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -53,7 +54,7 @@ async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
     .join("");
 }
 
-serve(async (req) => {
+export async function handleRequest(req: Request): Promise<Response> {
   const logger = new Logger("upload-recording-chunk");
 
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -98,6 +99,18 @@ serve(async (req) => {
 
     agentKeyId = authData.id;
     companyId = authData.company_id ?? undefined;
+
+    // 2a. IP bloqueado pelo painel de seguranca nao passa daqui.
+    if (await ipBloqueado(supabase, ipDaRequisicao(req))) {
+      await logger.log(supabase, {
+        status: 403,
+        method: req.method,
+        agent_key_id: agentKeyId,
+        company_id: companyId,
+        error_message: "IP blocked",
+      });
+      return json({ error: "IP blocked", code: "IP_BLOCKED" }, 403);
+    }
 
     // 2. Rate limit por plano (1 trecho/min esperado; o free cobre replay de
     // fila offline com 30/min e o enterprise sobe para 300/min sem deploy).
@@ -324,7 +337,7 @@ serve(async (req) => {
     });
     return json({ error: "Falha ao processar trecho de gravação", details: message }, 500);
   }
-});
+}
 
 /** Busca a retenção específica da empresa e cai para a política global (padrão 30 dias). */
 async function resolveRetentionDays(supabase: SupabaseClient, companyId?: string): Promise<number> {
@@ -339,3 +352,5 @@ async function resolveRetentionDays(supabase: SupabaseClient, companyId?: string
   const global = data.find((p) => p.company_id === null);
   return Number(scoped?.retention_days ?? global?.retention_days ?? 30);
 }
+
+if (import.meta.main) serve((req) => handleRequest(req));
