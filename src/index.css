@@ -169,8 +169,6 @@ html {
 }
 
 @layer utilities {
-  /* Glass Effect */
-
   /* Text Gradient */
   .text-gradient {
     -webkit-background-clip: text;
@@ -178,29 +176,6 @@ html {
     color: transparent;
     background-image: var(--gradient-primary);
   }
-
-  /* Glow Effects */
-
-  /* Elevation Classes */
-
-  /* Hover Elevation */
-
-  /* Focus Ring */
-
-  /* Gradient Backgrounds */
-  .bg-gradient-primary {
-    background: var(--gradient-primary);
-  }
-
-  .bg-gradient-card {
-    background: var(--gradient-card);
-  }
-
-  .bg-gradient-mesh {
-    background: var(--gradient-mesh);
-  }
-
-  /* Animations */
 
   .animate-shimmer {
     animation: shimmer 2s linear infinite;
@@ -217,16 +192,6 @@ html {
   /* Skeleton Loading */
 
   /* Overlay */
-
-  /* Grid Pattern */
-  .grid-pattern {
-    background-image:
-      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  /* Dot Pattern */
 
   /* ============================================================
    * MOBILE RESPONSIVENESS
@@ -393,9 +358,17 @@ html {
   --elevation-3: 0 4px 8px hsl(220 30% 10% / 0.06), 0 8px 16px hsl(220 30% 10% / 0.04);
 
   /* Gradients */
-  --gradient-primary: linear-gradient(135deg, hsl(243 75% 59%) 0%, hsl(262 83% 58%) 100%);
-  --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 14% 98%) 100%);
-  --gradient-mesh:
+  --background-image-gradient-primary: linear-gradient(
+    135deg,
+    hsl(243 75% 59%) 0%,
+    hsl(262 83% 58%) 100%
+  );
+  --background-image-gradient-card: linear-gradient(
+    180deg,
+    hsl(0 0% 100%) 0%,
+    hsl(220 14% 98%) 100%
+  );
+  --background-image-gradient-mesh:
     radial-gradient(at 40% 20%, hsl(243 75% 59% / 0.05) 0px, transparent 50%),
     radial-gradient(at 80% 0%, hsl(262 83% 58% / 0.04) 0px, transparent 50%),
     radial-gradient(at 0% 50%, hsl(152 69% 38% / 0.03) 0px, transparent 50%);
@@ -525,9 +498,17 @@ html {
   --elevation-2: 0 2px 4px hsl(0 0% 0% / 0.15), 0 4px 8px hsl(0 0% 0% / 0.1);
   --elevation-3: 0 4px 8px hsl(0 0% 0% / 0.2), 0 8px 16px hsl(0 0% 0% / 0.12);
 
-  --gradient-primary: linear-gradient(135deg, hsl(243 75% 68%) 0%, hsl(262 83% 68%) 100%);
-  --gradient-card: linear-gradient(180deg, hsl(222 20% 13%) 0%, hsl(222 20% 11%) 100%);
-  --gradient-mesh:
+  --background-image-gradient-primary: linear-gradient(
+    135deg,
+    hsl(243 75% 68%) 0%,
+    hsl(262 83% 68%) 100%
+  );
+  --background-image-gradient-card: linear-gradient(
+    180deg,
+    hsl(222 20% 13%) 0%,
+    hsl(222 20% 11%) 100%
+  );
+  --background-image-gradient-mesh:
     radial-gradient(at 40% 20%, hsl(243 75% 68% / 0.08) 0px, transparent 50%),
     radial-gradient(at 80% 0%, hsl(262 83% 68% / 0.06) 0px, transparent 50%),
     radial-gradient(at 0% 50%, hsl(152 69% 48% / 0.04) 0px, transparent 50%);
