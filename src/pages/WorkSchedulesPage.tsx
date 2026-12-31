@@ -161,13 +161,6 @@ export default function WorkSchedulesPage() {
             <p className="text-muted-foreground text-xs">Horas Extra Pendentes</p>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <XCircle className="text-destructive mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.recentBlocks}</p>
-            <p className="text-muted-foreground text-xs">Bloqueios (24h)</p>
-          </CardContent>
-        </Card>
       </div>
 
       <SearchInput

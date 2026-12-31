@@ -71,7 +71,6 @@ export const ROUTE_NAMES: Record<string, RouteName> = {
   "/admin/dispute-metrics": { name: "Métricas de contestação" },
   "/admin/dispute-escalation-audit": { name: "Auditoria de escalações" },
   "/admin/integrations-health": { name: "Saúde de integrações" },
-  "/admin/telemetria": { name: "Telemetria de consultas" },
   "/admin/dlp": { name: "Prevenção de vazamento (DLP)" },
   "/admin/dlp/policies": { name: "Políticas DLP" },
   "/admin/dlp/incidents": { name: "Incidentes DLP" },

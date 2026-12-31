@@ -73,7 +73,6 @@ const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
 const TimesheetsPage = lazy(() => import("@/pages/TimesheetsPage"));
 const AttendancePage = lazy(() => import("@/pages/AttendancePage"));
 const HoursTrackingPage = lazy(() => import("@/pages/HoursTrackingPage"));
-const AdminTelemetriaPage = lazy(() => import("@/pages/AdminTelemetriaPage"));
 const FontesSincronizacaoPage = lazy(() => import("@/pages/FontesSincronizacaoPage"));
 const DLPPoliciesPage = lazy(() => import("@/pages/admin/DLPPoliciesPage"));
 const DLPIncidentsPage = lazy(() => import("@/pages/admin/DLPIncidentsPage"));
@@ -365,13 +364,10 @@ export const AppRoutes = () => (
           <Route path="/timesheets" element={<TimesheetsPage />} />
           <Route path="/attendance" element={<AttendancePage />} />
           <Route path="/hours-tracking" element={<HoursTrackingPage />} />
+          {/* /admin/telemetria saiu: as tabelas lidas ali nunca receberam linha. */}
           <Route
             path="/admin/telemetria"
-            element={
-              <AdminGuard>
-                <AdminTelemetriaPage />
-              </AdminGuard>
-            }
+            element={<Navigate to="/admin/integrations-health" replace />}
           />
           <Route
             path={ROUTES.ADMIN_FONTES_SINCRONIZACAO}

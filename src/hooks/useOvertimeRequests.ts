@@ -15,15 +15,7 @@ export interface OvertimeRequestRow {
   hours: number;
 }
 
-export interface StationBlockRow {
-  id: string;
-  employee_name: string;
-  block_type: string;
-  blocked_at: string;
-}
-
 const OVERTIME_KEY = ["overtime-requests"] as const;
-const BLOCKS_KEY = ["station-block-logs"] as const;
 
 function horasEntre(inicio: string, fim: string): number {
   const [h1, m1] = inicio.split(":").map(Number);
@@ -89,19 +81,3 @@ export function useReviewOvertimeRequest() {
   });
 }
 
-export function useRecentStationBlocks() {
-  return useQuery({
-    queryKey: BLOCKS_KEY,
-    queryFn: async (): Promise<StationBlockRow[]> => {
-      const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-      const { data, error } = await supabase
-        .from("station_block_logs")
-        .select("id, employee_name, block_type, blocked_at")
-        .gte("blocked_at", desde)
-        .order("blocked_at", { ascending: false })
-        .limit(50);
-      if (error) throw error;
-      return (data ?? []) as StationBlockRow[];
-    },
-  });
-}

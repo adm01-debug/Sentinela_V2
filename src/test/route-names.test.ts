@@ -60,7 +60,6 @@ const ROTAS_DO_MENU = [
   "/admin/dispute-metrics",
   "/admin/dispute-escalation-audit",
   "/admin/integrations-health",
-  "/admin/telemetria",
   "/admin/dlp/policies",
   "/admin/dlp/incidents",
   "/admin/dlp/redactions",

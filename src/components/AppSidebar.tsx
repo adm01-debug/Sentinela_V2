@@ -192,7 +192,6 @@ const navSections: NavSection[] = [
       { icon: Gavel, path: "/admin/dispute-metrics" },
       { icon: Activity, path: "/admin/dispute-escalation-audit" },
       { icon: Activity, path: "/admin/integrations-health" },
-      { icon: Gauge, path: "/admin/telemetria" },
       { icon: ShieldAlert, path: "/admin/dlp/policies" },
       { icon: AlertOctagon, path: "/admin/dlp/incidents" },
       { icon: ShieldOff, path: "/admin/dlp/redactions" },

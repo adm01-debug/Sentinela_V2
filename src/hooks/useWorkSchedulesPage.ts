@@ -18,7 +18,6 @@ import {
 import {
   useOvertimeRequests,
   useReviewOvertimeRequest,
-  useRecentStationBlocks,
 } from "@/hooks/useOvertimeRequests";
 import { useEmployees } from "@/hooks/useEmployees";
 import { useOvertimeNotifications } from "@/hooks/useOvertimeNotifications";
@@ -127,8 +126,6 @@ export function useWorkSchedulesPage() {
   const overtimeQuery = useOvertimeRequests();
   const overtimeRequests = useMemo(() => overtimeQuery.data ?? [], [overtimeQuery.data]);
 
-  const blocksQuery = useRecentStationBlocks();
-  const blockLogs = useMemo(() => blocksQuery.data ?? [], [blocksQuery.data]);
 
   const createScheduleMutation = useCreateWorkSchedule();
   const updateScheduleMutation = useUpdateWorkSchedule();
@@ -140,21 +137,18 @@ export function useWorkSchedulesPage() {
   const loading =
     schedulesQuery.isLoading ||
     assignmentsQuery.isLoading ||
-    overtimeQuery.isLoading ||
-    blocksQuery.isLoading;
+    overtimeQuery.isLoading;
 
   // Sem isso a tela de escalas mostrava "nenhuma escala" quando o banco falhava.
   const isError =
     schedulesQuery.isError ||
     assignmentsQuery.isError ||
-    overtimeQuery.isError ||
-    blocksQuery.isError;
+    overtimeQuery.isError;
 
   const refetch = () => {
     void schedulesQuery.refetch();
     void assignmentsQuery.refetch();
     void overtimeQuery.refetch();
-    void blocksQuery.refetch();
   };
 
   const employeesQuery = useEmployees();
@@ -237,10 +231,8 @@ export function useWorkSchedulesPage() {
       totalSchedules: schedules.length,
       totalAssignments: employeeSchedules.length,
       pendingOvertimeRequests: pendingOvertimeRequests.length,
-      // blockLogs já vem filtrado nas últimas 24h pela consulta
-      recentBlocks: blockLogs.length,
     }),
-    [schedules, employeeSchedules, pendingOvertimeRequests, blockLogs]
+    [schedules, employeeSchedules, pendingOvertimeRequests]
   );
 
   // Form handlers
@@ -380,7 +372,6 @@ export function useWorkSchedulesPage() {
     employees,
     overtimeRequests,
     pendingOvertimeRequests,
-    blockLogs,
     stats,
     loading,
     isError,

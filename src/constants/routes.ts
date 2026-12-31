@@ -63,7 +63,6 @@ export const ROUTES = {
   ADMIN_TEAMS: "/admin/teams",
   ADMIN_AUDIT: "/admin/audit",
   ADMIN_SECURITY: "/admin/security",
-  ADMIN_TELEMETRY: "/admin/telemetria",
   ADMIN_COMPLIANCE_FRAMEWORKS: "/admin/compliance-frameworks",
   ADMIN_SCREEN_PRIVACY: "/admin/screen-capture-privacy",
   ADMIN_FINOPS: "/admin/finops",
