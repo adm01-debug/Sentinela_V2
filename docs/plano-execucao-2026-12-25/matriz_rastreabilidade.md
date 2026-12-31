@@ -27,7 +27,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | AT-0003 | `AUDIT_TRAIL` diz que não há SIEM e COMPLIANCE diz que a… | 📄 | E179 |
 | AT-0051 | Login, falha de login, exportação e consulta de dado pessoal… | ❔ | E060, E061 · D06 |
 | AU-0012 | Guias de autenticação e práticas de segurança citam arquivos e… | 📄 | E180 |
-| AU-0013 | Botão Entrar com Google aparece no login com o provedor… | 🟨 | E043 · D02 |
+| AU-0013 | Botão Entrar com Google aparece no login com o provedor… | PARCIAL (E043) | E043 |
 | AU-0031 | Segundo fator por SMS está na tela e desligado no provedor | 🟨 | E045 · D02 |
 | AU-0044 | Encerrar dispositivo deve encerrar a sessão | 🟨 | E051 |
 | AY-0031 | Teste automático de acessibilidade não cobre nenhuma tela com… | 🟨 | E157 |
@@ -36,7 +36,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | BD-0045 | `banco.md` descreve um banco e um conjunto de funções que não… | 📄 | E010 |
 | BD-0056 | Tipos do banco no código estão defasados e ninguém os regenera | 🟨 | E159, E160 |
 | BD-0108 | 10 tabelas vivas sem migration de criação, com motivos… | 🟨 | E161 |
-| BD-0182 | Login com Google passa pela Lovable e está desligado no Supabase | 🟨 | E043 · D02 |
+| BD-0182 | Login com Google passa pela Lovable e está desligado no Supabase | PARCIAL (E043) | E043 |
 | BD-0184 | Leitura de texto das capturas depende da Lovable | ❔ | E097 · D21 |
 | BD-0208 | Rotação de credenciais: registro incompleto | 🔑 | E065 · D29 |
 | BD-0232 | `activity_logs`: segunda trilha de auditoria que nunca foi ligada | 🟦 | E185 · D22 |
