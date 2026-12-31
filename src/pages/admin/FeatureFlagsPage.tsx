@@ -1,7 +1,6 @@
 import { AlertTriangle, Flag, Info, Loader2, Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import {
@@ -37,6 +36,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
 import { SearchInput } from "@/components/ui/SearchInput";
+import { efeitoDaFlag } from "@/lib/feature-flags/catalogo";
 import {
   DESCRIPTION_MAX_LENGTH,
   NAME_PATTERN,
@@ -134,8 +134,8 @@ export default function FeatureFlagsPage() {
           {page.flags.length > 0 && (
             <p className="text-muted-foreground border-b px-4 py-2 text-sm">
               <Info className="mr-2 inline h-4 w-4 align-text-bottom" aria-hidden="true" />
-              Nenhuma tela do app lê estas flags ainda: ligar ou desligar aqui não muda o que o
-              usuário vê.
+              A coluna Efeito diz o que cada flag muda no app. Flag marcada como sem efeito declarado
+              nao e lida por nenhuma tela: so serve para consulta por nome.
             </p>
           )}
 
@@ -162,7 +162,7 @@ export default function FeatureFlagsPage() {
                 <TableRow>
                   <TableHead>Flag</TableHead>
                   <TableHead>Descrição</TableHead>
-                  <TableHead>Condições</TableHead>
+                  <TableHead>Efeito</TableHead>
                   <TableHead>Atualizada em</TableHead>
                   <TableHead>Ativa</TableHead>
                   <TableHead className="text-right">Ações</TableHead>
@@ -175,11 +175,9 @@ export default function FeatureFlagsPage() {
                     <TableCell className="max-w-[320px] truncate text-sm">
                       {flag.description || <span className="text-muted-foreground">—</span>}
                     </TableCell>
-                    <TableCell>
-                      {flag.conditions ? (
-                        <Badge variant="outline">com condições</Badge>
-                      ) : (
-                        <span className="text-muted-foreground text-xs">—</span>
+                    <TableCell className="max-w-[360px] text-sm">
+                      {efeitoDaFlag(flag.name) ?? (
+                        <span className="text-muted-foreground text-xs">sem efeito declarado</span>
                       )}
                     </TableCell>
                     <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
@@ -276,26 +274,7 @@ export default function FeatureFlagsPage() {
               )}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="flag-conditions">Condições (JSON, opcional)</Label>
-              <Textarea
-                id="flag-conditions"
-                rows={4}
-                className="font-mono text-base md:text-xs"
-                placeholder={'{"plano": "enterprise"}'}
-                value={page.formData.conditions}
-                onChange={(event) =>
-                  page.setFormData({ ...page.formData, conditions: event.target.value })
-                }
-              />
-              {page.showErrors && page.errors.conditions ? (
-                <p className="text-destructive text-xs">{page.errors.conditions}</p>
-              ) : (
-                <p className="text-muted-foreground text-xs">
-                  Deixe vazio para liberar a flag sem restrição adicional.
-                </p>
-              )}
-            </div>
+
           </div>
 
           <DialogFooter>

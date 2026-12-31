@@ -31,10 +31,10 @@ describe("runtime de feature flags", () => {
     expect(mod.isFeatureEnabled("pagamento_pix")).toBe(true);
   });
 
-  it("normaliza o nome igual ao painel: 'Export PDF' no banco casa com 'export_pdf' na tela", async () => {
-    const mod = await carregar([{ name: "Export PDF", enabled: true }]);
-    expect(mod.isFeatureEnabled("export_pdf")).toBe(true);
-    expect(mod.isFeatureEnabled("Export PDF")).toBe(true);
+  it("normaliza o nome igual ao painel: 'Auto Suspend' no banco casa com 'auto_suspend' na tela", async () => {
+    const mod = await carregar([{ name: "Auto Suspend", enabled: true }]);
+    expect(mod.isFeatureEnabled("auto_suspend")).toBe(true);
+    expect(mod.isFeatureEnabled("Auto Suspend")).toBe(true);
   });
 
   it("flag desconhecida fica desligada (nao vaza true por engano)", async () => {
@@ -44,7 +44,9 @@ describe("runtime de feature flags", () => {
 
   it("erro de leitura mantem os defaults em vez de zerar tudo", async () => {
     const mod = await carregar([], { message: "sem RLS" });
-    expect(mod.isFeatureEnabled("newDashboard")).toBe(true);
+    expect(mod.isFeatureEnabled("dark_mode")).toBe(true);
+    // Flag fora do catalogo nao existe por padrao: sem dado, fica desligada.
+    expect(mod.isFeatureEnabled("new_dashboard")).toBe(false);
   });
 
   it("reset volta ao estado inicial", async () => {
