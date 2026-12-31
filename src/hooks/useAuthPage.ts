@@ -5,6 +5,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 import { logger } from '@/lib/logger';
 import { loginSchema, registerSchema, forgotPasswordSchema } from '@/validators/schemas';
+import { useDeviceDetection } from '@/hooks/useDeviceDetection';
 
 // ============================================================
 // RATE LIMITING WITH EXPONENTIAL BACKOFF
@@ -72,6 +73,7 @@ export function useAuthPage() {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
+  const { checkAndRegisterDevice } = useDeviceDetection();
   
   // Rate limiting state - load from localStorage
   const rateLimitRef = useRef<RateLimitState>(loadRateLimitState());
@@ -157,9 +159,15 @@ export function useAuthPage() {
       if (error) throw error;
       return data;
     },
-    onSuccess: () => { 
+    onSuccess: (data) => { 
       resetAttempts();
       toast({ title: 'Login realizado!' }); 
+      // E051: aviso de aparelho novo sem segurar a entrada. O hook ja trata o
+      // proprio erro; aqui so evitamos uma promessa rejeitada solta.
+      const user = data?.user;
+      if (user) {
+        void checkAndRegisterDevice(user.id, user.email ?? email.toLowerCase().trim());
+      }
       navigate('/'); 
     },
     onError: (e: Error) => { 

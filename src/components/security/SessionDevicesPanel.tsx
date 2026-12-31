@@ -134,7 +134,7 @@ export function SessionDevicesPanel() {
                           }}
                         >
                           <Trash2 className="mr-1 h-4 w-4" />
-                          Encerrar
+                          Remover da lista
                         </Button>
                       )}
                     </TableCell>

@@ -41,7 +41,11 @@ e do GoTrue; o front nao faz lockout proprio.
 
 - Dos 60 diretorios em `supabase/functions/`, apenas 5 chamam `supabase.auth.getUser()`; os demais
   dependem do `verify_jwt` do gateway e/ou de `_shared/` — revisao por funcao pendente.
-- Nao ha tela de "sessoes ativas"/revogacao de sessao por dispositivo.
+- Sessoes ativas: o painel `SessionDevicesPanel` lista os dispositivos e "Encerrar os outros"
+  chama `signOut({ scope: 'others' })` antes de limpar as linhas. O botao de uma linha isolada
+  ("Remover da lista") so apaga o registro; o token daquele aparelho continua valido ate expirar.
+- Aparelho novo: `checkAndRegisterDevice` roda depois do login confirmado; falha ai nao bloqueia
+  a entrada (e aviso, nao bloqueio).
 
 ## Related Documentation
 

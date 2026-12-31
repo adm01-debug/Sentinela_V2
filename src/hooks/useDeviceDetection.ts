@@ -51,7 +51,7 @@ function generateDeviceFingerprint(): DeviceInfo {
   
   return {
     fingerprint,
-    ipAddress: '', // Will be filled by server
+    ipAddress: '', // o IP real e o que a edge notify-new-device recebe
     userAgent,
     browserName,
     osName,
@@ -59,25 +59,15 @@ function generateDeviceFingerprint(): DeviceInfo {
   };
 }
 
-async function getPublicIP(): Promise<string> {
-  try {
-    const response = await fetch('https://api.ipify.org?format=json');
-    const data = await response.json();
-    return data.ip;
-  } catch {
-    return 'unknown';
-  }
-}
-
 export function useDeviceDetection() {
   const checkAndRegisterDevice = useCallback(async (userId: string, userEmail: string) => {
     try {
       const deviceInfo = generateDeviceFingerprint();
-      const ipAddress = await getPublicIP();
-      deviceInfo.ipAddress = ipAddress;
       
-      // Create combined fingerprint with IP
-      const fullFingerprint = `${deviceInfo.fingerprint}-${ipAddress}`;
+      // E051: sem chamada a api.ipify.org (IP de terceiro no navegador). O IP
+      // exibido no alerta e o que a edge notify-new-device recebe na conexao
+      // (`ipValido`); o fingerprint local nao depende dele.
+      const fullFingerprint = deviceInfo.fingerprint;
       
       // Check if device is known
       const { data: existingDevices, error: fetchError } = await supabase
@@ -107,7 +97,7 @@ export function useDeviceDetection() {
         .insert({
           user_id: userId,
           device_fingerprint: fullFingerprint,
-          ip_address: ipAddress,
+          ip_address: null,
           user_agent: deviceInfo.userAgent,
           browser_name: deviceInfo.browserName,
           os_name: deviceInfo.osName,
@@ -127,7 +117,6 @@ export function useDeviceDetection() {
             userId,
             email: userEmail,
             deviceInfo: {
-              ipAddress,
               userAgent: deviceInfo.userAgent,
               browserName: deviceInfo.browserName,
               osName: deviceInfo.osName,
