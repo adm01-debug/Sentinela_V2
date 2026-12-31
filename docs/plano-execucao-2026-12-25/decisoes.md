@@ -309,7 +309,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque a equipe é brasileira e só 8 das 128 páginas têm tradução.
 - **Etapas bloqueadas:** E032
 - **Sem resposta:** O seletor sai e a interface fica em português; dá para voltar com uma reversão.
-- **Resposta:** (quem, quando)
+- **Resposta:** (caminho seguro, E032) Interface só em português: o seletor saiu do cabeçalho e o i18n inicia sempre em pt-BR; os 6 arquivos de idioma ficam guardados para reversão. Falta a palavra do dono.
 
 ## D27 — Existe exigência de guardar os dados no Brasil?
 
