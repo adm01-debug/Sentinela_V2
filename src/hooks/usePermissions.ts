@@ -3,6 +3,7 @@ import { useCallback, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { queryKeys, queryPresets } from '@/lib/queryClient';
+import { logger } from '@/lib/logger';
 
 export interface Permission {
   id: string;
@@ -34,49 +35,20 @@ export function usePermissions(): UsePermissionsReturn {
     queryFn: async () => {
       if (!user?.id) return [];
       
-      // user_roles.role e um enum app_role sem FK para roles: o embed roles(...)
-      // retorna PGRST200. O vinculo real e role_permissions -> permissions.
-      const { data: userRoles, error: rolesError } = await supabase
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', user.id);
-
-      if (rolesError) throw rolesError;
-
-      // roles.name usa PascalCase (Admin/User): normalizamos o enum para casar.
-      const roleNames = Array.from(
-        new Set(
-          (userRoles ?? [])
-            .map((ur: { role: string | null }) => ur.role)
-            .filter((r): r is string => !!r)
-            .map((r) => r.charAt(0).toUpperCase() + r.slice(1).toLowerCase()),
-        ),
-      );
-
-      if (roleNames.length === 0) return [];
-
-      const { data: roleRows, error: matchError } = await supabase
-        .from('roles')
-        .select('id, name')
-        .in('name', roleNames);
-
-      if (matchError) throw matchError;
-      if (!roleRows || roleRows.length === 0) return [];
-
-      const { data: rolePerms, error: permsError } = await supabase
-        .from('role_permissions')
-        .select('permission:permissions(name)')
-        .in('role_id', roleRows.map((r: { id: string }) => r.id));
-
-      if (permsError) throw permsError;
-
-      const perms = new Set<string>();
-      (rolePerms ?? []).forEach((rp: { permission?: { name?: string } | null }) => {
-        const name = rp.permission?.name;
-        if (name) perms.add(name);
+      // Uma unica fonte: a mesma funcao do banco que a RLS usa. Antes eram tres
+      // consultas (user_roles -> roles -> role_permissions) que podiam divergir
+      // da decisao do banco.
+      const { data, error: rpcError } = await supabase.rpc('get_user_permissions', {
+        _user_id: user.id,
       });
 
-      return Array.from(perms);
+      if (rpcError) {
+        // Em erro a lista fica vazia: a tela fecha, nunca libera por falha.
+        logger.error('usePermissions: get_user_permissions', rpcError);
+        return [];
+      }
+
+      return Array.isArray(data) ? (data as string[]) : [];
     },
     enabled: !!user?.id,
     ...queryPresets.config,
