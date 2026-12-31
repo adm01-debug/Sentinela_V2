@@ -69,7 +69,13 @@ export function AlertSettingsPanel() {
   const handleTest = async () => {
     setTesting(true);
     try {
-      await testNotification();
+      const enviados = await testNotification();
+      show(
+        "info",
+        enviados > 1
+          ? `Email de teste enviado para ${enviados} destinatarios.`
+          : "Email de teste enviado."
+      );
     } catch (e) {
       show("error", e instanceof Error ? e.message : "N?o foi poss?vel enviar o email de teste.");
     } finally {
