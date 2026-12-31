@@ -12,7 +12,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | KU-0013 | Infraestrutura de referência sem uso: terraform inválido, k8s… | 🟦 | E189 · D23 |
 | LB-0003 | Linha de base mistura estado atual e histórico e afirma números… | 📄 | E008 |
 | LB-0039 | Gravação promete descarte em 7 dias, mas o expurgo saiu da… | ❔ | E012 · D20 |
-| LB-0085 | Site no ar parado no commit de 27/12 e verificações apontam… | 🔑 | E006, E035 · D28, D35 |
+| LB-0085 | Site no ar parado no commit de 27/12 e verificações apontam… | PARCIAL (E035) | E006, E035 · D28, D35 |
 | LB-0104 | Botão 'Continuar com Google' pode não funcionar: provedor… | ⚠️ | E043 · D02 |
 | LB-0143 | Violação marcada como 'gestor avisado' mesmo quando o webhook… | 🟨 | E024 |
 | LB-0149a | WhatsApp sem credencial: nenhum envio real provado | 🔑 | E109 · D01 |
@@ -242,7 +242,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | RD-0048 | Pasta seed sem uso | ⬛ | E188 |
 | RD-0061 | `DATA_PRIVACY.md` promete descarte automático que não roda e nega… | 📄 | E179 |
 | RE-0044 | Referência de API usa colunas que não existem | 📄 | E182 |
-| RK-0010 | Endereço de produção diverge entre site, CI, documentos e login | ❔ | E035 · D35 |
+| RK-0010 | Endereço de produção diverge entre site, CI, documentos e login | PARCIAL (E035) | E035 · D35 |
 | RK-0019 | Runbook de operação só tem comandos de infraestrutura que não… | 📄 | E181 |
 | RL-0069 | Guia de limites diz que faltam tela e leitores que já existem | 📄 | E182 |
 | RL-0090 | Limite por plano vale em 1 de 64 funções; 21 usam contador em… | 🟨 | E125 |
