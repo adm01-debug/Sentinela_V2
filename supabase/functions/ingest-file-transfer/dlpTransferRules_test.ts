@@ -51,7 +51,7 @@ Deno.test("o bug: mesma politica, ordem do banco invertida, veredito igual", () 
 
 Deno.test("politica branda cadastrada antes nao esconde a restritiva", () => {
   const v = politicaVencedora(arquivo, [branda, restritiva]);
-  eq(vereditoFinal("allowed", v), "blocked", "arquivo restrito bloqueado");
+  eq(vereditoFinal("allowed", v), "flagged", "arquivo restrito sinalizado");
 });
 
 Deno.test("empate de severidade vence a acao mais restritiva", () => {
@@ -138,10 +138,15 @@ Deno.test("normalizarExtensao aceita ponto e caixa alta", () => {
   eq(normalizarExtensao({ file_name: "a.", file_extension: "." }), null, "ponto solto");
 });
 
-Deno.test("veredito: block sempre bloqueia", () => {
-  eq(vereditoFinal("allowed", restritiva), "blocked", "allowed->blocked");
-  eq(vereditoFinal("flagged", restritiva), "blocked", "flagged->blocked");
-  eq(vereditoFinal("blocked", restritiva), "blocked", "blocked fica");
+Deno.test("veredito: politica block sinaliza quando o agente deixou passar", () => {
+  eq(vereditoFinal("allowed", restritiva), "flagged", "allowed->flagged");
+  eq(vereditoFinal("flagged", restritiva), "flagged", "flagged fica");
+});
+
+Deno.test("veredito: blocked so existe quando o agente informou blocked", () => {
+  eq(vereditoFinal("blocked", restritiva), "blocked", "blocked do agente fica");
+  eq(vereditoFinal("blocked", branda), "blocked", "politica branda nao rebaixa");
+  eq(vereditoFinal("blocked", null), "blocked", "sem politica fica");
 });
 
 Deno.test("veredito: acao branda so promove allowed para flagged", () => {
