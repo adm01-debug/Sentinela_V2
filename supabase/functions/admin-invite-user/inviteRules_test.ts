@@ -28,9 +28,10 @@ Deno.test("papel fora do enum e recusado", () => {
   assertEquals(papelNormalizado(42), null);
 });
 
-Deno.test("grafia Admin e preservada", () => {
-  assertEquals(papelNormalizado("Admin"), "Admin");
+Deno.test("papelNormalizado('Admin') devolve 'admin' minusculo", () => {
+  assertEquals(papelNormalizado("Admin"), "admin");
   assertEquals(papelNormalizado("ADMIN"), "admin");
+  assertEquals(papelNormalizado(" admin "), "admin");
 });
 
 Deno.test("admin pode conceder admin", () => {

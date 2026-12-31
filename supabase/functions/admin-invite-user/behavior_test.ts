@@ -70,8 +70,15 @@ Deno.test({
     assertEquals(body.role, "user");
     assertEquals(body.company_id, "company-1");
     assertEquals(state.invited, [{ email: "maria@empresa.com", id: "convidado-1" }]);
-    assertEquals(inserts("user_roles")[0].payload?.role, "user");
-    assertEquals(inserts("user_companies")[0].payload?.company_id, "company-1");
+    assertEquals(
+      state.tables.user_roles.filter((r) => r.user_id === "convidado-1"),
+      [{ user_id: "convidado-1", role: "user" }],
+    );
+    assertEquals(inserts("user_roles"), []);
+    assertEquals(
+      state.tables.user_companies.filter((r) => r.user_id === "convidado-1"),
+      [{ user_id: "convidado-1", company_id: "company-1" }],
+    );
   },
 });
 
@@ -156,6 +163,48 @@ Deno.test({
     assertEquals(res.status, 409);
     assert(texto.includes("email_already_registered"));
     assert(!texto.includes("has already been registered"));
+  },
+});
+
+Deno.test({
+  name: "convite de user com gatilho handle_new_user simulado devolve 200 sem apagar o login",
+  ignore,
+  fn: async () => {
+    resetJanela();
+    resetState(seed());
+
+    const res = await handleRequest!(pedido({ email: "joao@empresa.com", role: "user" }));
+    const body = await res.json();
+
+    assertEquals(res.status, 200);
+    assertEquals(body.role, "user");
+    assertEquals(state.deletedUsers, []);
+    assertEquals(state.tables.user_roles.filter((r) => r.user_id === "convidado-1"), [
+      { user_id: "convidado-1", role: "user" },
+    ]);
+    assertEquals(
+      state.tables.user_companies.filter((r) => r.user_id === "convidado-1"),
+      [{ user_id: "convidado-1", company_id: "company-1" }],
+    );
+  },
+});
+
+Deno.test({
+  name: "convite de admin grava role admin minusculo com o gatilho simulado",
+  ignore,
+  fn: async () => {
+    resetJanela();
+    resetState(seed());
+    const res = await handleRequest!(pedido({ email: "ana@empresa.com", role: "Admin" }));
+    const body = await res.json();
+
+    assertEquals(res.status, 200);
+    assertEquals(body.role, "admin");
+    assertEquals(state.deletedUsers, []);
+    assertEquals(
+      state.tables.user_roles.filter((r) => r.user_id === "convidado-1").map((r) => r.role),
+      ["user", "admin"],
+    );
   },
 });
 

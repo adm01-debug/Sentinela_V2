@@ -5,7 +5,7 @@
 export type Row = Record<string, unknown>;
 export type Call = {
   table: string;
-  op: "select" | "insert" | "update";
+  op: "select" | "insert" | "upsert" | "update";
   filters: Array<[string, unknown]>;
   payload?: Row;
 };
@@ -19,6 +19,7 @@ export const state: {
   inviteError: string | null;
   inviteRoleError: string | null;
   linkError: string | null;
+  triggerError: string | null;
   invited: Array<{ email: string; id: string }>;
   deletedUsers: string[];
 } = {
@@ -30,6 +31,7 @@ export const state: {
   inviteError: null,
   inviteRoleError: null,
   linkError: null,
+  triggerError: null,
   invited: [],
   deletedUsers: [],
 };
@@ -54,10 +56,32 @@ function matches(row: Row, filters: Array<[string, unknown]>) {
   return filters.every(([column, value]) => String(row[column] ?? "") === String(value ?? ""));
 }
 
+// Chaves unicas que o insert comum do Postgres recusa (e o upsert ignora).
+const UNIQUES: Record<string, string[][]> = {
+  user_roles: [["user_id", "role"]],
+  user_companies: [["user_id", "company_id"]],
+};
+
+// Imita o gatilho `handle_new_user`: ao criar o login grava 'user' em
+// user_roles e vincula o convidado a empresa (se o modelador da edge usar a
+// mesma coluna), antes de a edge devolver o controle.
+function dispararGatilho(id: string) {
+  if (state.triggerError) return state.triggerError;
+  state.tables.user_roles = [...(state.tables.user_roles ?? []), { user_id: id, role: "user" }];
+  if (state.companyId) {
+    state.tables.user_companies = [
+      ...(state.tables.user_companies ?? []),
+      { user_id: id, company_id: state.companyId },
+    ];
+  }
+  return null;
+}
+
 function query(table: string) {
   const filters: Array<[string, unknown]> = [];
   const builder: Record<string, unknown> = {
     select() {
+      state.calls.push({ table, op: "select", filters: [] });
       return builder;
     },
     eq(column: string, value: unknown) {
@@ -87,7 +111,28 @@ function query(table: string) {
       const erro = table === "user_roles" ? state.inviteRoleError : state.linkError;
       if (table === "user_companies" && erro) return Promise.resolve({ error: { message: erro } });
       if (table === "user_roles" && erro) return Promise.resolve({ error: { message: erro } });
-      state.tables[table] = [...(state.tables[table] ?? []), payload];
+      const colunas = UNIQUES[table] ?? [];
+      const existentes = state.tables[table] ?? [];
+      if (colunas.some((cols) => existentes.some((row) => cols.every((c) => String(row[c] ?? "") === String(payload[c] ?? ""))))) {
+        return Promise.resolve({ error: { message: "duplicate key value violates unique constraint" } });
+      }
+      state.tables[table] = [...existentes, payload];
+      return Promise.resolve({ error: null });
+    },
+    upsert(payload: Row, opcoes?: { onConflict?: string; ignoreDuplicates?: boolean }) {
+      const alvo = String(opcoes?.onConflict ?? "").split(",").map((c) => c.trim());
+      state.calls.push({ table, op: "upsert", filters: [], payload });
+      const erro = table === "user_roles" ? state.inviteRoleError : state.linkError;
+      if (erro) return Promise.resolve({ error: { message: erro } });
+      const existentes = state.tables[table] ?? [];
+      const colide = existentes.some((row) => alvo.every((c) => String(row[c] ?? "") === String(payload[c] ?? "")));
+      if (colide) {
+        if (opcoes?.ignoreDuplicates) return Promise.resolve({ error: null });
+        return Promise.resolve({
+          error: { message: "duplicate key value violates unique constraint" },
+        });
+      }
+      state.tables[table] = [...existentes, payload];
       return Promise.resolve({ error: null });
     },
     then(resolve: (value: unknown) => unknown, reject?: (reason: unknown) => unknown) {
@@ -118,6 +163,8 @@ export function createClient() {
           }
           seq += 1;
           const id = `convidado-${seq}`;
+          const erroGatilho = dispararGatilho(id);
+          if (erroGatilho) return Promise.resolve({ data: null, error: { message: erroGatilho } });
           state.invited.push({ email, id });
           return Promise.resolve({ data: { user: { id, email } }, error: null });
         },

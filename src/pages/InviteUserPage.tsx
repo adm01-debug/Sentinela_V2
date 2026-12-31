@@ -26,11 +26,10 @@ import {
 import { useInviteUser } from "@/hooks/useUsers";
 import { ROUTES } from "@/constants/routes";
 
-// `AdminGuard`/AuthProvider aceitam 'admin' e 'Admin'; o banco de producao usa
-// 'Admin'. A edge valida a lista completa de papeis do enum.
+// O banco autoriza pela grafia minuscula 'admin' (padrao do enum e da RLS).
 const PAPERS = [
   { value: "user", label: "Usuário", hint: "Acesso às telas do dia a dia" },
-  { value: "Admin", label: "Administrador", hint: "Gerencia usuários, papéis e configurações" },
+  { value: "admin", label: "Administrador", hint: "Gerencia usuários, papéis e configurações" },
 ];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

@@ -120,9 +120,12 @@ export const handleRequest = async (req: Request): Promise<Response> => {
 
     const invitedId = invited.user.id;
 
+    // `handle_new_user` ja grava 'user' ao criar o login; insert comum bate no
+    // UNIQUE(user_id, role) e apagava o convite. ignoreDuplicates nao troca o
+    // papel ja gravado pelo gatilho.
     const { error: roleInsertError } = await admin
       .from("user_roles")
-      .insert({ user_id: invitedId, role });
+      .upsert({ user_id: invitedId, role }, { onConflict: "user_id,role", ignoreDuplicates: true });
 
     if (roleInsertError) {
       console.error("admin-invite-user papel:", roleInsertError.message);
@@ -131,9 +134,10 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       return respond(resposta.body, resposta.status);
     }
 
+    // Mesmo motivo do papel: o gatilho do login ja vincula a empresa.
     const { error: linkError } = await admin
       .from("user_companies")
-      .insert({ user_id: invitedId, company_id: companyId });
+      .upsert({ user_id: invitedId, company_id: companyId }, { onConflict: "user_id,company_id", ignoreDuplicates: true });
 
     if (linkError) {
       console.error("admin-invite-user vinculo:", linkError.message);

@@ -45,8 +45,8 @@ export function papelNormalizado(pedido: unknown): PapelConvite | null {
   if (typeof pedido !== "string") return null;
   const alvo = pedido.trim().toLowerCase();
   if (alvo === "user") return "user";
-  // `Admin` mantem a grafia capitalizada para nao criar papel que a tela nao le.
-  if (alvo === "admin") return pedido.trim() === "Admin" ? "Admin" : "admin";
+  // Sempre 'admin' minusculo: e a grafia que as regras do banco usam.
+  if (alvo === "admin") return "admin";
   return null;
 }
 
