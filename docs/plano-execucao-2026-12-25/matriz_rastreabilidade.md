@@ -120,7 +120,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0454 | Sentimento e mineração de integrações sem nenhuma fonte ligada | 🔑 | E133 · D08 |
 | EA-0454b | Coaching nunca gera orientação: sem gatilho e lendo tabela… | 🟨 | E131 · D08 |
 | EA-0454c | Console EDR só sincroniza no clique e não tem console cadastrado | 🔑 | E134 · D03 |
-| EA-0455 | Telemetria de consultas sem gravador | 🟦 | E026 |
+| EA-0455 | Telemetria de consultas sem gravador | RESOLVIDO (E026) | E026 |
 | EA-0463 | Relatório agendado nunca é enviado: falta o job | 🟨 | E111 |
 | EA-0464 | Verificação pública de relatório sem relatório assinado para… | 🟦 | E146 · D30 |
 | EA-0482 | Edge send-slack-notification sem nenhum chamador | 🟦 | E115 |

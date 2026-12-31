@@ -183,7 +183,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | PI-0203 | Chave 'Bypass Autenticação' da whitelist de IP não tem efeito… | 🟨 | E049 |
 | PI-0203b | Alcance do bloqueio de IP nas demais funções | 🟨 | E049 |
 | PI-0215a | Verificação pública de relatório nunca confirma nada: ninguém… | 🟨 | E146 · D30 |
-| PI-0215b | Telas que leem tabelas sem escritor: telemetria de consultas e… | 🟨 | E026 |
+| PI-0215b | Telas que leem tabelas sem escritor: telemetria de consultas e… | RESOLVIDO (E026) | E026 |
 | PI-0220 | Tabela `rate_limit_alerts` ficou morta: sem leitor, sem escritor… | 🟦 | E173 |
 | PI-0222 | `whatsapp_notification_settings`: 8 linhas antigas, nenhum… | 🟦 | E120 |
 | PI-0223 | Histórico de WhatsApp mistura ~480 registros antigos de origem… | ⚠️ | E022 |
