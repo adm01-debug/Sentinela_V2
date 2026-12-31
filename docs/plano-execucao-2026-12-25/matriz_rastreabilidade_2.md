@@ -196,7 +196,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | PI-0227 | Seletor oferece 6 idiomas, mas só 18 de 356 telas e componentes… | 🟨 | E032 · D26 |
 | PI-0228 | Progresso do checklist inicial fica só no navegador | ❌ | E150 |
 | PI-0229 | Impressão digital de documento (DLP) não aceita PDF nem DOCX | ❌ | E102 |
-| PI-0241 | useCurrentUserPermissions e `get_user_permissions` reais, mas sem… | PARCIAL (E041) | E041 |
+| PI-0241 | useCurrentUserPermissions e `get_user_permissions` reais, mas sem… | RESOLVIDO (E041) | E041 |
 | PI-0283 | Validação de CPF/CNPJ e mais 4 utilitários só são usados por… | 🟦 | E186 |
 | PI-0342 | `cleanup_rate_limit_logs` apaga registros com mais de 1 hora e o… | ❔ | E173 |
 | PI-0343 | Termo promete apagar a gravação em 7 dias, mas a rotina que… | 📄 | E012 · D20 |
