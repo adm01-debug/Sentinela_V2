@@ -93,6 +93,12 @@ GRANT SELECT ON public.indicadores_360_leituras TO service_role;
 -- O host e o da propria conexao (`inet_server_addr()`), nunca 127.0.0.1: dentro
 -- do container o banco nao responde pelo loopback (ja derrubou um ensaio).
 --
+-- Em producao (medido em 30/12) `indicadores-360-registro` nao existia: o bloco
+-- `$receita$` do fim da migration desiste quando `supabase.dbl_link_password`
+-- nao vem preenchida, e o `supabase db push` nao preenche. Sem receita esta
+-- funcao nao grava nada -- por isso vale a receita de um trabalho ja entregue:
+-- `promo360-chave`, que vive no mesmo cofre e abre a mesma conexao.
+--
 -- SECURITY DEFINER porque `cron_secrets` nao tem GRANT para ninguem: quem chama
 -- a porta e anon/authenticated e nao pode ler o cofre nem a tabela de leituras.
 -- ---------------------------------------------------------------------------
@@ -112,7 +118,9 @@ BEGIN
 
   SELECT s.secret INTO v_segredo
     FROM public.cron_secrets s
-   WHERE s.name = 'indicadores-360-registro';
+   WHERE s.name IN ('indicadores-360-registro', 'promo360-chave')
+   ORDER BY (s.name = 'indicadores-360-registro') DESC
+   LIMIT 1;
   IF v_segredo IS NULL THEN
     RETURN;
   END IF;
