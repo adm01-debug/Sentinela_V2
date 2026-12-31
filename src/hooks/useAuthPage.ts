@@ -2,6 +2,7 @@ import { useState, useCallback, useRef } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useDeviceDetection } from '@/hooks/useDeviceDetection';
 import { useNavigate } from 'react-router-dom';
 import { logger } from '@/lib/logger';
 import { loginSchema, registerSchema, forgotPasswordSchema } from '@/validators/schemas';
@@ -67,6 +68,7 @@ function formatTimeRemaining(ms: number): string {
 export function useAuthPage() {
   const { toast } = useToast();
   const navigate = useNavigate();
+  const { checkAndRegisterDevice } = useDeviceDetection();
   const [mode, setMode] = useState<AuthMode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -157,9 +159,16 @@ export function useAuthPage() {
       if (error) throw error;
       return data;
     },
-    onSuccess: () => { 
+    onSuccess: (data) => { 
       resetAttempts();
       toast({ title: 'Login realizado!' }); 
+      // Registro do aparelho em segundo plano: falhar aqui nao segura a entrada.
+      const user = data?.user;
+      if (user) {
+        void checkAndRegisterDevice(user.id, user.email ?? '').catch((deviceError) => {
+          logger.error('Error registering device after login:', deviceError);
+        });
+      }
       navigate('/'); 
     },
     onError: (e: Error) => { 

@@ -54,10 +54,9 @@ export function SessionDevicesPanel() {
         <ShieldAlert className="h-4 w-4" />
         <AlertTitle>O que esta lista mostra</AlertTitle>
         <AlertDescription>
-          Cada linha e um dispositivo que acessou sua conta. Encerrar uma linha remove o registro
-          desta trilha; o acesso já autorizado naquele aparelho só deixa de valer quando o token
-          expira, porque a revogação imediata do login depende do provedor de autenticação. Use isto
-          para identificar acessos que você não reconhece e troque a senha em caso de dúvida.
+          Cada linha e um dispositivo que acessou sua conta. <strong>Encerrar os outros</strong>
+          invalida o login nos outros aparelhos e limpa a lista. <strong>Remover da lista</strong>
+          apaga s? o registro daquele aparelho; para encerrar o acesso dele use Encerrar os outros.
         </AlertDescription>
       </Alert>
 
@@ -134,7 +133,7 @@ export function SessionDevicesPanel() {
                           }}
                         >
                           <Trash2 className="mr-1 h-4 w-4" />
-                          Encerrar
+                          Remover da lista
                         </Button>
                       )}
                     </TableCell>
@@ -161,8 +160,7 @@ export function SessionDevicesPanel() {
                 <AlertDialogHeader>
                   <AlertDialogTitle>Encerrar os outros dispositivos?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Os {others.length} dispositivos diferentes deste serão removidos da sua lista de
-                    acessos. O dispositivo atual continua registrado.
+                    Os {others.length} dispositivos diferentes deste ter?o o login encerrado e sair?o da sua lista de acessos. O dispositivo atual continua registrado.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>

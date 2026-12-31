@@ -7,6 +7,7 @@ import {
   escaparHtml,
   fingerprint,
   formatarDataLogin,
+  ipDoCabecalho,
   ipValido,
   temDadosSuficientes,
 } from "./deviceRules.ts";
@@ -129,4 +130,32 @@ Deno.test("corpoDoAlerta traz o acento correto", () => {
 
 Deno.test("ASSUNTO_DISPOSITIVO sem emoji quebrado", () => {
   assert(ASSUNTO_DISPOSITIVO.startsWith("Novo dispositivo"));
+});
+
+Deno.test("ipDoCabecalho prefere cf-connecting-ip", () => {
+  const h = new Headers({
+    "cf-connecting-ip": "200.10.20.30",
+    "x-real-ip": "10.0.0.1",
+    "x-forwarded-for": "10.0.0.2, 10.0.0.3",
+  });
+  assertEquals(ipDoCabecalho(h), "200.10.20.30");
+});
+
+Deno.test("ipDoCabecalho usa x-real-ip quando nao ha cf", () => {
+  const h = new Headers({ "x-real-ip": "200.10.20.30", "x-forwarded-for": "10.0.0.2" });
+  assertEquals(ipDoCabecalho(h), "200.10.20.30");
+});
+
+Deno.test("ipDoCabecalho usa o primeiro de x-forwarded-for", () => {
+  const h = new Headers({ "x-forwarded-for": "200.10.20.30, 10.0.0.2" });
+  assertEquals(ipDoCabecalho(h), "200.10.20.30");
+});
+
+Deno.test("ipDoCabecalho ignora valor invalido e cai no proximo", () => {
+  const h = new Headers({ "cf-connecting-ip": "nao-e-ip", "x-real-ip": "200.10.20.30" });
+  assertEquals(ipDoCabecalho(h), "200.10.20.30");
+});
+
+Deno.test("ipDoCabecalho sem cabecalho valido devolve null", () => {
+  assertEquals(ipDoCabecalho(new Headers()), null);
 });

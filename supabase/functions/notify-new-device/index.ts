@@ -7,6 +7,7 @@ import {
   corpoDoAlerta,
   fingerprint,
   formatarDataLogin,
+  ipDoCabecalho,
   ipValido,
   temDadosSuficientes,
 } from "./deviceRules.ts";
@@ -57,7 +58,13 @@ const handler = async (req: Request): Promise<Response> => {
 
     const body = await req.json().catch(() => ({}));
     const requested = (body ?? {}) as Partial<NewDeviceNotification>;
-    const deviceInfo = requested.deviceInfo ?? ({} as NewDeviceNotification["deviceInfo"]);
+    // O IP e o da conexao vista pelo gateway, nao o que o navegador informou:
+    // o body e forjavel. Sem cabecalho valido, cai para o IP informado.
+    const ipConexao = ipDoCabecalho(req.headers);
+    const deviceInfo = {
+      ...(requested.deviceInfo ?? ({} as NewDeviceNotification["deviceInfo"])),
+      ipAddress: ipConexao ?? requested.deviceInfo?.ipAddress ?? "",
+    };
 
     // A identidade vem do JWT: sem isso qualquer usuario logado mandava e-mail
     // de alerta de seguranca para qualquer endereco e forjava `login_security_events`

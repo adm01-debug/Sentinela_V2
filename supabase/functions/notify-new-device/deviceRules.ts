@@ -77,6 +77,19 @@ export function fingerprint(d: Dispositivo): string {
  * `ip_address` e do tipo inet no banco: string arbitraria faz o insert falhar e
  * o evento de seguranca se perde justamente no login suspeito.
  */
+/**
+ * IP do cliente segundo os cabecalhos que o gateway repassa. O body e
+ * forjavel pelo navegador, entao o cabecalho tem precedencia.
+ */
+export function ipDoCabecalho(cabecalhos: Headers): string | null {
+  const cf = ipValido(cabecalhos.get("cf-connecting-ip"));
+  if (cf) return cf;
+  const real = ipValido(cabecalhos.get("x-real-ip"));
+  if (real) return real;
+  const encadeado = (cabecalhos.get("x-forwarded-for") ?? "").split(",")[0];
+  return ipValido(encadeado);
+}
+
 export function ipValido(bruto: unknown): string | null {
   const texto = String(bruto ?? "").trim();
   if (!texto) return null;

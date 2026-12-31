@@ -1,8 +1,9 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, waitFor, act } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { describeDevice, useSessionManager } from "@/hooks/useSessionManager";
+import { useDeviceDetection } from "@/hooks/useDeviceDetection";
 import { supabase } from "@/integrations/supabase/client";
 
 vi.mock("@/lib/logger", () => ({ logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn() } }));
@@ -301,5 +302,71 @@ describe("useSessionManager", () => {
 
     expect(calls).toHaveLength(0);
     expect(result.current.sessions).toHaveLength(0);
+  });
+});
+
+describe("useDeviceDetection.checkAndRegisterDevice", () => {
+  const uaOriginal = navigator.userAgent;
+
+  beforeEach(() => {
+    vi.mocked(supabase.from).mockReset();
+    vi.mocked(supabase.functions.invoke).mockReset();
+    vi.mocked(supabase.functions.invoke).mockResolvedValue({ data: {}, error: null } as never);
+    Object.defineProperty(navigator, "userAgent", {
+      value: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0 Safari/537.36",
+      configurable: true,
+    });
+  });
+
+  afterEach(() => {
+    Object.defineProperty(navigator, "userAgent", { value: uaOriginal, configurable: true });
+  });
+
+  it("aparelho novo gera exatamente um registro e um aviso", async () => {
+    const { builder, calls } = makeBuilder([
+      { data: [], error: null },
+      { data: null, error: null },
+    ]);
+    vi.mocked(supabase.from).mockReturnValue(builder as never);
+
+    const { result } = renderHook(() => useDeviceDetection());
+    let retorno: Awaited<ReturnType<typeof result.current.checkAndRegisterDevice>> | undefined;
+    await act(async () => {
+      retorno = await result.current.checkAndRegisterDevice("user-1", "a@b.com");
+    });
+
+    expect(retorno?.isNewDevice).toBe(true);
+    expect(calls.filter(([m]) => m === "insert")).toHaveLength(1);
+    const insert = calls.find(([m]) => m === "insert");
+    const linha = (insert?.[1][0] ?? {}) as Record<string, unknown>;
+    expect(linha.user_id).toBe("user-1");
+    expect(linha.ip_address).toBeNull();
+    expect(String(linha.device_fingerprint)).not.toMatch(/-unknown$|-undefined$/);
+    expect(supabase.functions.invoke).toHaveBeenCalledTimes(1);
+    const [, opcoes] = vi.mocked(supabase.functions.invoke).mock.calls[0];
+    const deviceInfo = (opcoes as { body: { deviceInfo: Record<string, unknown> } }).body
+      .deviceInfo;
+    expect(deviceInfo).not.toHaveProperty("ipAddress");
+    expect(deviceInfo.browserName).toBe("Chrome");
+  });
+
+  it("mesmo aparelho de novo nao cria linha nem repete o aviso", async () => {
+    const { builder, calls } = makeBuilder([
+      { data: [{ id: "dev-1" }], error: null },
+      { data: null, error: null },
+    ]);
+    vi.mocked(supabase.from).mockReturnValue(builder as never);
+
+    const { result } = renderHook(() => useDeviceDetection());
+    let retorno: Awaited<ReturnType<typeof result.current.checkAndRegisterDevice>> | undefined;
+    await act(async () => {
+      retorno = await result.current.checkAndRegisterDevice("user-1", "a@b.com");
+    });
+
+    expect(retorno?.isNewDevice).toBe(false);
+    expect(calls.filter(([m]) => m === "insert")).toHaveLength(0);
+    expect(calls).toContainEqual(["update", [{ last_seen_at: expect.any(String) }]]);
+    expect(calls).toContainEqual(["eq", ["id", "dev-1"]]);
+    expect(supabase.functions.invoke).not.toHaveBeenCalled();
   });
 });

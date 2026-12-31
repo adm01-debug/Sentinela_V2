@@ -41,7 +41,7 @@ e do GoTrue; o front nao faz lockout proprio.
 
 - Dos 60 diretorios em `supabase/functions/`, apenas 5 chamam `supabase.auth.getUser()`; os demais
   dependem do `verify_jwt` do gateway e/ou de `_shared/` — revisao por funcao pendente.
-- Nao ha tela de "sessoes ativas"/revogacao de sessao por dispositivo.
+- Sessoes ativas: `src/components/security/SessionDevicesPanel.tsx` lista os dispositivos; "Encerrar os outros" chama `supabase.auth.signOut({ scope: 'others' })` e apaga as linhas de `user_sessions` dos outros aparelhos. O botao individual apenas remove o registro da lista (nao invalida o login daquele aparelho). O aparelho novo e registrado no login por `useDeviceDetection.checkAndRegisterDevice`; o IP do alerta vem do cabecalho da requisicao em `notify-new-device`, nao de api.ipify.org.
 
 ## Related Documentation
 
