@@ -172,3 +172,32 @@ test.describe("telas de admin", () => {
     await expect(page.getByText(/tem acesso a esta tela/i)).toHaveCount(0);
   });
 });
+
+// A visualizacao ao vivo (`/agents/:agentId/live`) fica atras do mesmo
+// AdminGuard das telas acima; sem esta prova a E175 cobria login, 2FA e
+// telas de admin, mas nao a captura de tela de um colaborador.
+test.describe("visualizacao ao vivo", () => {
+  const AGENTE = "00000000-0000-4000-8000-000000000099";
+  // AdminGuard manda quem nao e admin para /dashboard com este aviso.
+  const AVISO_SEM_ACESSO = /não tem acesso a esta tela/i;
+
+  test("visitante sem sessao vai para o login e nao ve a captura", async ({ page }) => {
+    await page.goto(`/agents/${AGENTE}/live`);
+    await expect(page).toHaveURL(/\/auth/, { timeout: 25_000 });
+  });
+
+  test("usuario comum e barrado com aviso e volta ao painel", async ({ page }) => {
+    await comPapel(page, "comum");
+    await page.goto(`/agents/${AGENTE}/live`);
+    await expect(page).toHaveURL(/\/dashboard/, { timeout: 25_000 });
+    await expect(page.getByText(AVISO_SEM_ACESSO).first()).toBeVisible();
+  });
+
+  test("conta com 2FA pendente ve o pedido de codigo antes da captura", async ({ page }) => {
+    await comSegundoFator(page);
+    await page.goto(`/agents/${AGENTE}/live`);
+    await expect(page.locator("#mfa-code")).toBeVisible({ timeout: 25_000 });
+    // Sem o codigo nao ha aviso de acesso negado nem captura: o guard barra antes.
+    await expect(page.getByText(AVISO_SEM_ACESSO)).toHaveCount(0);
+  });
+});
