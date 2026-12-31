@@ -4,9 +4,9 @@
 |---|---|
 | nome | slack-weekly-digest |
 | status | ACTIVE |
-| versão | 830 |
+| versão | 831 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f7f27aae-ae2c-434b-bc1d-1124272d1616_830/source/supabase/functions/slack-weekly-digest/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f7f27aae-ae2c-434b-bc1d-1124272d1616_831/source/supabase/functions/slack-weekly-digest/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/slack-weekly-digest |
 | fonte no repo | `supabase/functions/slack-weekly-digest/` |
