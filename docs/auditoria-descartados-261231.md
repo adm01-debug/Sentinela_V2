@@ -5,7 +5,9 @@ force-push, merge ou exclusão de arquivo? Medido contra a `main` em `d8123a024`
 
 ## Resultado
 
-- Nenhuma branch ou PR descartada guarda função que a `main` não tenha tido.
+- **Correção (segunda passada, mesmo dia):** uma entrega de banco foi perdida. A #614 entrou só
+  com o texto em `docs/`; um force-push tirou o código antes do merge. Recuperada na PR 1095.
+- Fora a #614, nenhuma branch ou PR descartada guarda função que a `main` não tenha tido.
 - **Três perdas reais aconteceram depois do merge**, quando uma PR posterior desfez a anterior.
   Duas quebravam função em produção e nenhum teste acusava.
 - **Uma função foi removida e não tem substituta:** emitir laudo com QR code (decisão D30).
@@ -17,13 +19,26 @@ force-push, merge ou exclusão de arquivo? Medido contra a `main` em `d8123a024`
 | -------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------- |
 | PRs mergeadas                                      | 929                              | refaz o merge do head e compara a árvore com o squash                 | 929 inteiras, 0 commit de fora                                |
 | PRs fechadas sem merge                             | 140 (62 de agentes, 78 de robôs) | linhas, símbolos, rotas, tabelas e edges ausentes na `main`           | 0 função perdida; as substitutas citadas estão mergeadas      |
-| Branches apagadas, force-pushes e tags `arquivo/*` | 1.089, 361 e 184                 | busca do commit pelo SHA; 378 pontas fora de PR                       | 378 recuperadas, 0 função perdida                             |
+| Branches apagadas, force-pushes e tags `arquivo/*` | 1.089, 361 e 184                 | busca do commit pelo SHA; 378 pontas fora de PR                       | 378 recuperadas, 1 perda (#614)                               |
 | Merges da `main` desde 01/11                       | 752                              | detecta linha de uma PR removida e versão antiga recolocada por outra | 3 regressões vivas, abaixo                                    |
 | Arquivos apagados desde 01/11                      | 695                              | procura tela atual que já importou o arquivo                          | 34 tiveram uso; 33 com substituto ou retirada decidida, 1 sem |
 
 Limites: PRs de robô (dependência) não foram portadas. A comparação de linhas ignora acento e
 formatação, então mudança só de texto ou espaçamento foi lida à mão, por amostra, nos ramos
 antigos de uma PR já mergeada. O banco ao vivo não foi consultado: o conector recusou a credencial.
+
+## Segunda passada: o que a primeira não viu
+
+A primeira comparação olhou o head final de cada PR. A versão anterior a um force-push ficou fora
+dessa conta, e a busca das pontas sem PR não separou "linha que nunca chegou" de "linha apagada
+depois". A segunda passada cobrou que toda linha acrescentada por uma ponta descartada tivesse
+existido na `main` (1.213 pontas) e releu os heads dos force-pushes de 201 PRs.
+
+| PR             | O que ficou de fora                                       | Situação                                                              |
+| -------------- | --------------------------------------------------------- | --------------------------------------------------------------------- |
+| #614           | 8 tabelas, partições, policies e ajustes de replay        | **Perda real**: 38 de 203 migrations falhavam num banco novo. PR 1095 |
+| #806           | repetição automática do teste que cai por causa do CDN    | fechada de propósito (autor provou que não funciona)                  |
+| #807, #2, #534 | trechos de `ci.yml`, `package.json` e `desktop-build.yml` | versão anterior da própria entrega, substituída                       |
 
 ## Regressões encontradas
 
