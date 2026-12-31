@@ -62,6 +62,9 @@ const getCountryFlag = (code: string) => {
   return String.fromCodePoint(...codePoints);
 };
 
+// RETIRADO DA TELA (E050): nada no servidor aplica estas chaves (block_vpn, block_proxy,
+// block_tor e o bloqueio por pa?s). Fica desligado at? existir detec??o por tr?s; n?o religar
+// a aba do painel sem isso.
 export function GeoBlockingManager() {
   const {
     settings,

@@ -24,7 +24,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque são 2 usuários e o login com e-mail, senha e aplicativo autenticador atende. O Google pode entrar depois.
 - **Etapas bloqueadas:** E043, E044, E045, E050
 - **Sem resposta:** Prevalece a retirada do que depende só da tela, menos o botão do Google, que espera a prova de que as 2 contas entram com senha.
-- **Resposta:** (quem, quando)
+- **Resposta:** (A) aplicada por ordem do dono (chat copilot/crispy-umbrella, 07/12/2026): E043 (Google), E044 (SSO/OIDC), E045 (SMS/passkey) e E050 (geobloqueio e chaves VPN/proxy/Tor) retirados da tela. O dono pode trocar a resposta depois.
 
 ## D03 — A empresa tem ou vai contratar central de eventos de segurança (SIEM), antivírus corporativo com console (EDR) ou mapa pago?
 

@@ -15,7 +15,6 @@ import {
   Key,
   Monitor,
   MapPin,
-  Globe,
   Fingerprint,
   type LucideIcon,
 } from "lucide-react";
@@ -40,7 +39,6 @@ import { KnownDevicesPanel } from "./KnownDevicesPanel";
 import { NotificationSettings } from "./NotificationSettings";
 import { WebAuthnSettings } from "./WebAuthnSettings";
 import { IPWhitelistManager } from "./IPWhitelistManager";
-import { GeoBlockingManager } from "./GeoBlockingManager";
 import { queryKeys, queryPresets } from "@/lib/queryClient";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -90,7 +88,6 @@ const TABS = [
   { value: "sessions", label: "Sessões", icon: Activity },
   { value: "alerts", label: "Alertas", icon: Bell },
   { value: "whitelist", label: "IP Whitelist", icon: MapPin },
-  { value: "geo", label: "Geo", icon: Globe },
   { value: "notifications", label: "Push", icon: Bell },
 ] as const;
 
@@ -330,9 +327,6 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
         </TabsContent>
         <TabsContent value="whitelist">
           <IPWhitelistManager />
-        </TabsContent>
-        <TabsContent value="geo">
-          <GeoBlockingManager />
         </TabsContent>
         <TabsContent value="notifications">
           <NotificationSettings />

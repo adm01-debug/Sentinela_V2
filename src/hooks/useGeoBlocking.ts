@@ -70,6 +70,8 @@ export const COUNTRIES = [
   { code: "SG", name: "Singapura" },
 ].sort((a, b) => a.name.localeCompare(b.name));
 
+// RETIRADO DA TELA (E050): o bloqueio por pa?s e as chaves de VPN, proxy e Tor n?o t?m
+// execu??o no servidor. N?o voltar a chamar este hook de tela nenhuma sem a implementa??o.
 export function useGeoBlocking() {
   const queryClient = useQueryClient();
 
