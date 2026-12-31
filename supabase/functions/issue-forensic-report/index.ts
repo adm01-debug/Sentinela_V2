@@ -1,13 +1,16 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { encode as base64 } from "https://deno.land/std@0.168.0/encoding/base64.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { callerCompanyId, requireUserOrServiceRole } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
+import { montarLaudoPdf } from "../_shared/forensicReportPdf.ts";
 import {
   assinar,
   FORMATO_LAUDO,
   LIMITE_DE_LINHAS,
   montarConteudo,
   novoReportId,
+  sha256Hex,
   TIPO_LAUDO_FORENSE,
   type AtividadeRow,
   type CasoRow,
@@ -18,8 +21,8 @@ import {
  * Emite o laudo de um caso forense (decisao D30, etapa E146).
  *
  * So administrador da empresa dona do caso. O servidor le o caso, assina o
- * conteudo e grava a assinatura em `report_signatures`; a tela so desenha o PDF
- * com o que volta daqui. O portal `/verify-report` confere pelo QR.
+ * conteudo, gera o PDF e grava em `report_signatures` a assinatura e a impressao
+ * digital do arquivo. O portal `/verify-report` confere pelo QR e pelo arquivo.
  *
  * O conteudo do caso NAO vai para `report_signatures.payload`: a leitura dessa
  * tabela e liberada a toda a empresa, e o caso, so a administrador.
@@ -132,12 +135,22 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       atividades: linhasDeAtividade,
     });
     const signature = await assinar(conteudo);
+    const pdf = await montarLaudoPdf(
+      conteudo,
+      signature,
+      Deno.env.get("SITE_URL") || "https://sentinela-v2.vercel.app"
+    );
 
     const { error: assinaturaError } = await admin.from("report_signatures").insert({
       report_id: reportId,
       report_type: TIPO_LAUDO_FORENSE,
       signature,
-      payload: { formato: FORMATO_LAUDO, algoritmo: "SHA-256", case_id: caseId },
+      payload: {
+        formato: FORMATO_LAUDO,
+        algoritmo: "SHA-256",
+        case_id: caseId,
+        file_sha256: await sha256Hex(pdf),
+      },
       event_count: linhasDeEvento.length,
       generated_by: user.id,
       company_id: companyId,
@@ -163,7 +176,7 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       return indisponivel("trilha", trilhaError.message);
     }
 
-    return json({ report_id: reportId, signature, conteudo });
+    return json({ report_id: reportId, signature, conteudo, pdf_base64: base64(pdf.buffer) });
   } catch (e) {
     return indisponivel("erro", e instanceof Error ? e.message : String(e));
   }

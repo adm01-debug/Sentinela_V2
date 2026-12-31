@@ -58,7 +58,12 @@ Deno.test("assinatura em branco vale como 'nao informada'", () => {
 
 Deno.test("relatorio inexistente nao devolve metadado nenhum", () => {
   const res = buildVerificationResult("SNL-ABCD", SIG_A, null);
-  assertEquals(res, { found: false, signature_matches: null, report_id: "SNL-ABCD" });
+  assertEquals(res, {
+    found: false,
+    signature_matches: null,
+    file_matches: null,
+    report_id: "SNL-ABCD",
+  });
 });
 
 Deno.test("assinatura igual confere; diferente nao confere", () => {
@@ -105,4 +110,18 @@ Deno.test("metadado ausente vira null em vez de undefined", () => {
   assertEquals(res.event_count, null);
   assertEquals(res.period_label, null);
   assertEquals(res.created_at, null);
+});
+
+Deno.test("arquivo: confere, nao confere, e sem impressao guardada nao afirma nada", () => {
+  const guardada = row({ payload: { file_sha256: SIG_B } });
+  const veredito = (linha: SignatureRow, arquivo: string | null) =>
+    buildVerificationResult("SNL-X", null, linha, arquivo).file_matches;
+  assertEquals(veredito(guardada, SIG_B), true);
+  assertEquals(veredito(guardada, SIG_A), false);
+  assertEquals(veredito(guardada, null), null);
+  assertEquals(veredito(row(), SIG_B), null);
+});
+
+Deno.test("arquivo: impressao fora do formato e recusada antes da consulta", () => {
+  assertEquals(parseVerificationInput({ report_id: "SNL-ABCD", file_sha256: "abc" }).ok, false);
 });

@@ -104,10 +104,13 @@ export function jsonCanonico(valor: unknown): string {
   return JSON.stringify(valor ?? null);
 }
 
-export async function assinar(conteudo: ConteudoDoLaudo): Promise<string> {
-  const bytes = new TextEncoder().encode(jsonCanonico(conteudo));
+export async function sha256Hex(bytes: BufferSource): Promise<string> {
   const hash = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export function assinar(conteudo: ConteudoDoLaudo): Promise<string> {
+  return sha256Hex(new TextEncoder().encode(jsonCanonico(conteudo)));
 }
 
 /** `SNL-AAAAMMDD-` + 16 hex aleatorios (64 bits): impossivel de adivinhar em varredura. */

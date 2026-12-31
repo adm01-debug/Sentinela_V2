@@ -26,10 +26,13 @@ export const SIGNATURE_RE = /^[a-f0-9]{64}$/i;
 export interface VerificationInput {
   report_id?: unknown;
   signature?: unknown;
+  /** SHA-256 do arquivo PDF, calculado no navegador de quem confere. */
+  file_sha256?: unknown;
 }
 
 export type ParsedInput =
-  { ok: true; reportId: string; signature: string | null } | { ok: false; reason: string };
+  | { ok: true; reportId: string; signature: string | null; fileHash: string | null }
+  | { ok: false; reason: string };
 
 /**
  * Valida a entrada antes de qualquer consulta. O formato fechado do
@@ -48,7 +51,17 @@ export function parseVerificationInput(body: VerificationInput): ParsedInput {
     return { ok: false, reason: "assinatura deve ser um SHA-256 em hexadecimal" };
   }
 
-  return { ok: true, reportId: rawId, signature: rawSig ? rawSig.toLowerCase() : null };
+  const rawFile = typeof body.file_sha256 === "string" ? body.file_sha256.trim() : "";
+  if (rawFile && !SIGNATURE_RE.test(rawFile)) {
+    return { ok: false, reason: "impressao do arquivo deve ser um SHA-256 em hexadecimal" };
+  }
+
+  return {
+    ok: true,
+    reportId: rawId,
+    signature: rawSig ? rawSig.toLowerCase() : null,
+    fileHash: rawFile ? rawFile.toLowerCase() : null,
+  };
 }
 
 export interface SignatureRow {
@@ -58,12 +71,15 @@ export interface SignatureRow {
   event_count: number | null;
   period_label: string | null;
   created_at: string | null;
+  payload?: { file_sha256?: unknown } | null;
 }
 
 export interface VerificationResult {
   found: boolean;
   /** `null` quando o chamador nao enviou assinatura para comparar. */
   signature_matches: boolean | null;
+  /** `null` quando nao veio arquivo, ou o laudo nao guardou a impressao dele. */
+  file_matches: boolean | null;
   report_id: string;
   report_type?: string | null;
   event_count?: number | null;
@@ -79,19 +95,23 @@ export interface VerificationResult {
 export function buildVerificationResult(
   reportId: string,
   providedSignature: string | null,
-  row: SignatureRow | null
+  row: SignatureRow | null,
+  fileHash: string | null = null
 ): VerificationResult {
   if (!row) {
-    return { found: false, signature_matches: null, report_id: reportId };
+    return { found: false, signature_matches: null, file_matches: null, report_id: reportId };
   }
 
   const stored = (row.signature ?? "").toLowerCase();
   const matches =
     providedSignature === null ? null : stored.length > 0 && stored === providedSignature;
 
+  const arquivo = typeof row.payload?.file_sha256 === "string" ? row.payload.file_sha256 : "";
+
   return {
     found: true,
     signature_matches: matches,
+    file_matches: fileHash === null || !arquivo ? null : arquivo === fileHash,
     report_id: row.report_id,
     report_type: row.report_type ?? null,
     event_count: row.event_count ?? null,
