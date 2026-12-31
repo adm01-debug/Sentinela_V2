@@ -104,7 +104,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-2035 | Dois fluxos de recuperação de senha para manter | 🟨 | E052 |
 | LB-2054 | Nenhuma restauração de backup foi testada | ❌ | E163 · D15 |
 | LB-2061a | Relatório agendado não tem agendador | 🟨 | E019, E111 |
-| LB-2061b | Coaching nunca gera nudge: nada chama a edge coaching-nudge | 🟨 | E021, E131 · D08 |
+| LB-2061b | Coaching nunca gera nudge: nada chama a edge coaching-nudge | PARCIAL (E021: tela separa 'ainda nao calculado'; geração em E131) | E021, E131 · D08 |
 | LB-2061c | Edge send-slack-notification no ar sem nenhum chamador | 🟦 | E115 |
 | LB-2061d | Coaching lê uma tabela que não existe e ignora o erro | 🟨 | E131 · D08 |
 | LB-2078 | Ensaio de carga e teste de invasão externo nunca foram feitos | ❌ | D25 (registro em E005 e E196) |

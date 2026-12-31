@@ -181,7 +181,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | GA-0050 | Pacote enterprise sem código: decidir de uma vez o que não será… | ❔ | E177 · D14 |
 | GA-0058 | Coleta automática de evidência de conformidade não existe | 🟨 | D25 (registro em E005 e E196) |
 | GA-0063 | Pseudonimização opt-in anunciada como entregue não existe | ❌ | D25 (registro em E005 e E196) |
-| GA-0071a | Tela de Coaching não carrega: busca a empresa numa coluna que… | 🟨 | E021 |
+| GA-0071a | Tela de Coaching não carrega: busca a empresa numa coluna que… | RESOLVIDO (E021) | E021 |
 | GA-0071b | Nada gera nudge de coaching: sem gatilho e lendo tabela que não… | 🟨 | E131 · D08 |
 | GA-0072 | Mineração de colaboração não tem conector: nada traduz Slack… | 🔑 | E133 · D08 |
 | GA-0097 | Playbook não isola a estação nem avisa por canal externo | ❌ | D03 (registro em E005 e E196) |
