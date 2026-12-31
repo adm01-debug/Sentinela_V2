@@ -29,3 +29,34 @@ test("rejeita email com formato invalido", async ({ page }) => {
   await submitButton(page).click();
   await expect(page).toHaveURL(/\/forgot-password/);
 });
+
+test("/auth sem modo continua abrindo o login", async ({ page }) => {
+  await page.goto("/auth");
+  await expect(page).toHaveURL(/\/auth$/, { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: /entrar/i }).first()).toBeVisible({ timeout: 30_000 });
+});
+
+// O fluxo mora so em /forgot-password e /reset-password desde a E052. Links
+// antigos /auth?mode=forgot e /auth?mode=reset (com o fragmento do e-mail)
+// continuam chegando ao fluxo novo.
+test("redireciona /auth?mode=forgot para /forgot-password", async ({ page }) => {
+  await page.goto("/auth?mode=forgot");
+  await expect(page).toHaveURL(/\/forgot-password$/, { timeout: 30_000 });
+  await expect(emailField(page)).toBeVisible({ timeout: 30_000 });
+});
+
+test("redireciona /auth?mode=reset preservando o fragmento do link do email", async ({ page }) => {
+  await page.goto("/auth?mode=reset#access_token=token-de-teste&type=recovery");
+  await expect(page).toHaveURL(/\/reset-password#access_token=token-de-teste&type=recovery$/, {
+    timeout: 30_000,
+  });
+});
+
+test("em /auth, Esqueceu a senha leva para /forgot-password", async ({ page }) => {
+  await page.goto("/auth");
+  const link = page.getByRole("link", { name: /esqueceu a senha/i });
+  await expect(link).toBeVisible({ timeout: 30_000 });
+  await expect(link).toHaveAttribute("href", "/forgot-password");
+  await link.click();
+  await expect(page).toHaveURL(/\/forgot-password$/, { timeout: 30_000 });
+});

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ROUTES } from "@/constants";
 import { MainLayout } from "@/layouts/MainLayout";
 import { BrandedSplash } from "@/components/ui/LoadingSpinner";
@@ -146,6 +146,24 @@ const PageLoader = () => <BrandedSplash />;
 // ============================================================
 // APP ROUTES
 // ============================================================
+// Links antigos de recuperacao de senha (/auth?mode=forgot e /auth?mode=reset)
+// seguem valendo depois que o fluxo passou a morar so em /forgot-password e
+// /reset-password. O fragmento (#access_token=...&type=recovery) e preservado.
+const AuthLegacyRedirect = () => {
+  const { search, hash } = useLocation();
+  const mode = new URLSearchParams(search).get("mode");
+  if (mode === "forgot") return <Navigate to={ROUTES.FORGOT_PASSWORD} replace />;
+  if (mode === "reset") return <Navigate to={`${ROUTES.RESET_PASSWORD}${hash}`} replace />;
+  // Sem ?mode= o endereco /auth e o proprio login (GuestGuard + Auth): usar
+  // <Navigate to="/auth"> aqui cairia em laco, pois esta rota e a primeira
+  // a casar com o mesmo caminho.
+  return (
+    <GuestGuard>
+      <Auth />
+    </GuestGuard>
+  );
+};
+
 export const AppRoutes = () => (
   <RouteErrorBoundary>
     <Suspense fallback={<PageLoader />}>
@@ -188,6 +206,7 @@ export const AppRoutes = () => (
             </GuestGuard>
           }
         />
+        <Route path="/auth" element={<AuthLegacyRedirect />} />
         <Route path={ROUTES.LOGIN} element={<Navigate to="/auth" replace />} />
         <Route path={ROUTES.REGISTER} element={<Navigate to="/auth" replace />} />
         <Route
