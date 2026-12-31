@@ -15,6 +15,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.app_config](tables/public/app_config.md) | table | sim | 2 | 15 | não |  |
 | [public.application_rules](tables/public/application_rules.md) | table | sim | 4 | 6 | não |  |
 | [public.attendance_records](tables/public/attendance_records.md) | table | sim | 4 | 15 | não |  |
+| [public.attrition_risk_snapshots](tables/public/attrition_risk_snapshots.md) | table | sim | 1 | 10 | não |  |
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 23 | não |  |
 | [public.backup_probes](tables/public/backup_probes.md) | table | sim | 2 | 8 | não |  |
 | [public.badges](tables/public/badges.md) | table | sim | 2 | 9 | não |  |
@@ -22,7 +23,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.benchmark_settings](tables/public/benchmark_settings.md) | table | sim | 2 | 4 | não |  |
 | [public.blocked_ips](tables/public/blocked_ips.md) | table | sim | 4 | 10 | sim |  |
 | [public.click_logs](tables/public/click_logs.md) | table | sim | 2 | 13 | sim |  |
+| [public.coaching_nudges](tables/public/coaching_nudges.md) | table | sim | 2 | 13 | não |  |
 | [public.colaboradores_espelho](tables/public/colaboradores_espelho.md) | table | sim | 1 | 17 | não | Espelho somente-leitura de colaboradores (Departamento_Pessoal_V3). CPF sempre mascarado. |
+| [public.collaboration_connectors](tables/public/collaboration_connectors.md) | table | sim | 2 | 9 | não |  |
+| [public.collaboration_events](tables/public/collaboration_events.md) | table | sim | 1 | 13 | não |  |
+| [public.collaboration_settings](tables/public/collaboration_settings.md) | table | sim | 2 | 5 | não |  |
 | [public.companies](tables/public/companies.md) | table | sim | 4 | 10 | não |  |
 | [public.company_rate_limit_overrides](tables/public/company_rate_limit_overrides.md) | table | sim | 2 | 7 | não |  |
 | [public.company_region_history](tables/public/company_region_history.md) | table | sim | 1 | 7 | não | Trilha de auditoria de troca de regiao — exigencia de "data residency auditavel". |
@@ -47,6 +52,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dr_objectives](tables/public/dr_objectives.md) | table | sim | 2 | 9 | não |  |
 | [public.dsar_requests](tables/public/dsar_requests.md) | table | sim | 4 | 16 | não | Pedidos do titular dos dados (LGPD art. 18). due_at nasce com o prazo legal de 15 dias; a triagem e do admin em /admin/dsar. |
 | [public.edge_function_logs](tables/public/edge_function_logs.md) | table | sim | 1 | 12 | não |  |
+| [public.edr_acoes](tables/public/edr_acoes.md) | table | sim | 1 | 13 | não |  |
+| [public.edr_consoles](tables/public/edr_consoles.md) | table | sim | 4 | 18 | não |  |
+| [public.edr_deteccoes](tables/public/edr_deteccoes.md) | table | sim | 1 | 19 | não |  |
 | [public.employee_badges](tables/public/employee_badges.md) | table | sim | 4 | 6 | não |  |
 | [public.employee_devices](tables/public/employee_devices.md) | table | sim | 4 | 7 | não |  |
 | [public.employee_geofences](tables/public/employee_geofences.md) | table | sim | 2 | 5 | não |  |
@@ -65,6 +73,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.finops_monthly_snapshots](tables/public/finops_monthly_snapshots.md) | table | sim | 1 | 14 | não | Fechamento mensal do custo por empresa, para tendencia. O valor ao vivo vem de compute_company_finops. |
 | [public.focus_settings](tables/public/focus_settings.md) | table | sim | 2 | 5 | não |  |
 | [public.fonte_sync_runs](tables/public/fonte_sync_runs.md) | table | sim | 1 | 12 | não |  |
+| [public.forensic_case_activity](tables/public/forensic_case_activity.md) | table | sim | 2 | 7 | não | Trilha append-only do caso forense: quem abriu, atribuiu, mudou prazo, fechou. |
+| [public.forensic_case_events](tables/public/forensic_case_events.md) | table | sim | 3 | 9 | não | Evento vinculado a um caso forense. `source_id` e texto porque as fontes tem chaves de tipos diferentes. |
+| [public.forensic_cases](tables/public/forensic_cases.md) | table | sim | 4 | 15 | não | Caso forense: agrupa eventos de origens diferentes num incidente com dono, prazo e conclusao. |
 | [public.geo_blocking_settings](tables/public/geo_blocking_settings.md) | table | sim | 5 | 9 | não |  |
 | [public.geo_blocks](tables/public/geo_blocks.md) | table | sim | 7 | 11 | não |  |
 | [public.geofence_events](tables/public/geofence_events.md) | table | sim | 4 | 8 | não |  |
@@ -72,6 +83,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.geofence_violations](tables/public/geofence_violations.md) | table | sim | 3 | 11 | sim |  |
 | [public.geofences](tables/public/geofences.md) | table | sim | 2 | 18 | não |  |
 | [public.incident_mitre_mapping](tables/public/incident_mitre_mapping.md) | table | sim | 2 | 8 | não |  |
+| [public.indicadores_360_chaves](tables/public/indicadores_360_chaves.md) | table | sim | 0 | 7 | não | Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256. |
+| [public.indicadores_360_leituras](tables/public/indicadores_360_leituras.md) | table | sim | 0 | 7 | não | Uma linha por chamada da porta indicadores-360. Prova da vigilia de 1 dia exigida pela E318. |
 | [public.internet_access_rules](tables/public/internet_access_rules.md) | table | sim | 2 | 11 | não |  |
 | [public.internet_access_settings](tables/public/internet_access_settings.md) | table | sim | 2 | 14 | não |  |
 | [public.keystroke_details](tables/public/keystroke_details.md) | table | sim | 2 | 11 | sim |  |
@@ -138,6 +151,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.tasks](tables/public/tasks.md) | table | sim | 4 | 13 | não |  |
 | [public.team_members](tables/public/team_members.md) | table | sim | 4 | 5 | não |  |
 | [public.teams](tables/public/teams.md) | table | sim | 5 | 10 | não |  |
+| [public.threat_intel_settings](tables/public/threat_intel_settings.md) | table | sim | 3 | 8 | não | Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin. |
 | [public.time_entries](tables/public/time_entries.md) | table | sim | 4 | 14 | não |  |
 | [public.timesheets](tables/public/timesheets.md) | table | sim | 4 | 15 | não |  |
 | [public.user_companies](tables/public/user_companies.md) | table | sim | 3 | 5 | não |  |

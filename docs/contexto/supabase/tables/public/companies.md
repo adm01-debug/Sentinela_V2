@@ -44,9 +44,14 @@
 | public.alert_notification_settings | alert_notification_settings_company_id_fkey | {company_id} | CASCADE |
 | public.app_categories | app_categories_company_id_fkey | {company_id} | CASCADE |
 | public.app_config | app_config_company_id_fkey | {company_id} | CASCADE |
+| public.attrition_risk_snapshots | attrition_risk_snapshots_company_id_fkey | {company_id} | CASCADE |
 | public.behavioral_baselines | behavioral_baselines_company_id_fkey | {company_id} | CASCADE |
 | public.benchmark_settings | benchmark_settings_company_id_fkey | {company_id} | CASCADE |
 | public.click_logs | click_logs_company_id_fkey | {company_id} | CASCADE |
+| public.coaching_nudges | coaching_nudges_company_id_fkey | {company_id} | CASCADE |
+| public.collaboration_connectors | collaboration_connectors_company_id_fkey | {company_id} | CASCADE |
+| public.collaboration_events | collaboration_events_company_id_fkey | {company_id} | CASCADE |
+| public.collaboration_settings | collaboration_settings_company_id_fkey | {company_id} | CASCADE |
 | public.company_rate_limit_overrides | company_rate_limit_overrides_company_id_fkey | {company_id} | CASCADE |
 | public.company_region_history | company_region_history_company_id_fkey | {company_id} | CASCADE |
 | public.company_regions | company_regions_company_id_fkey | {company_id} | CASCADE |
@@ -59,12 +64,18 @@
 | public.dlp_policies | dlp_policies_company_id_fkey | {company_id} | CASCADE |
 | public.dlp_redaction_log | dlp_redaction_log_company_id_fkey | {company_id} | SET NULL |
 | public.dsar_requests | dsar_requests_company_id_fkey | {company_id} | SET NULL |
+| public.edr_acoes | edr_acoes_company_id_fkey | {company_id} | CASCADE |
+| public.edr_consoles | edr_consoles_company_id_fkey | {company_id} | CASCADE |
+| public.edr_deteccoes | edr_deteccoes_company_id_fkey | {company_id} | CASCADE |
 | public.employees | employees_company_id_fkey | {company_id} | CASCADE |
 | public.evidence_exports | evidence_exports_company_id_fkey | {company_id} | SET NULL |
 | public.feature_flags | feature_flags_company_id_fkey | {company_id} | CASCADE |
 | public.file_transfers | file_transfers_company_id_fkey | {company_id} | CASCADE |
 | public.finops_monthly_snapshots | finops_monthly_snapshots_company_id_fkey | {company_id} | CASCADE |
 | public.focus_settings | focus_settings_company_id_fkey | {company_id} | CASCADE |
+| public.forensic_case_activity | forensic_case_activity_company_id_fkey | {company_id} | CASCADE |
+| public.forensic_case_events | forensic_case_events_company_id_fkey | {company_id} | CASCADE |
+| public.forensic_cases | forensic_cases_company_id_fkey | {company_id} | CASCADE |
 | public.geofence_violations | geofence_violations_company_id_fkey | {company_id} | CASCADE |
 | public.geofences | geofences_company_id_fkey | {company_id} | CASCADE |
 | public.incident_mitre_mapping | incident_mitre_mapping_company_id_fkey | {company_id} | CASCADE |
@@ -94,6 +105,7 @@
 | public.sso_provider_domains | sso_provider_domains_company_id_fkey | {company_id} | CASCADE |
 | public.subscriptions | subscriptions_company_id_fkey | {company_id} | CASCADE |
 | public.teams | teams_company_id_fkey | {company_id} | CASCADE |
+| public.threat_intel_settings | threat_intel_settings_company_id_fkey | {company_id} | CASCADE |
 | public.user_companies | user_companies_company_id_fkey | {company_id} | CASCADE |
 | public.user_risk_scores | user_risk_scores_company_id_fkey | {company_id} | CASCADE |
 | public.violation_disputes | violation_disputes_company_id_fkey | {company_id} | CASCADE |

@@ -10,6 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.slack_webhook_mttr |
 
 
 ## Colunas

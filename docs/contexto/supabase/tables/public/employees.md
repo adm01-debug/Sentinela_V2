@@ -48,6 +48,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.attendance_records | attendance_records_employee_id_fkey | {employee_id} | CASCADE |
+| public.attrition_risk_snapshots | attrition_risk_snapshots_employee_id_fkey | {employee_id} | CASCADE |
 | public.behavioral_baselines | behavioral_baselines_employee_id_fkey | {employee_id} | CASCADE |
 | public.devices | devices_employee_id_fkey | {employee_id} | SET NULL |
 | public.dsar_requests | dsar_requests_employee_id_fkey | {employee_id} | SET NULL |

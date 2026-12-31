@@ -32,7 +32,7 @@ SELECT id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.slack_integrations, public.slack_notification_dlq |
+| depende de | public.settings_audit_log, public.slack_integrations, public.slack_notification_dlq |
 | populada | n/a |
 | comentário |  |
 

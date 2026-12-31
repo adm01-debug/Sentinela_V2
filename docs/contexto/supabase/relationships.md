@@ -14,12 +14,19 @@
 | public.app_config | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.app_config | {updated_by} | auth.users | {id} | SET NULL | NO ACTION |
 | public.attendance_records | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |
+| public.attrition_risk_snapshots | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.attrition_risk_snapshots | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |
 | public.audit_logs | {user_id} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.behavioral_baselines | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.behavioral_baselines | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |
 | public.benchmark_settings | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.blocked_ips | {blocked_by} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.click_logs | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.coaching_nudges | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.collaboration_connectors | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.collaboration_events | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.collaboration_events | {connector_id} | public.collaboration_connectors | {id} | SET NULL | NO ACTION |
+| public.collaboration_settings | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.company_rate_limit_overrides | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.company_region_history | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.company_regions | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
@@ -49,6 +56,11 @@
 | public.dsar_requests | {requested_by} | auth.users | {id} | SET NULL | NO ACTION |
 | public.edge_function_logs | {agent_key_id} | public.agent_keys | {id} | NO ACTION | NO ACTION |
 | public.edge_function_logs | {employee_id} | public.employees | {id} | NO ACTION | NO ACTION |
+| public.edr_acoes | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.edr_acoes | {console_id} | public.edr_consoles | {id} | SET NULL | NO ACTION |
+| public.edr_consoles | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.edr_deteccoes | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.edr_deteccoes | {console_id} | public.edr_consoles | {id} | SET NULL | NO ACTION |
 | public.employee_badges | {badge_id} | public.badges | {id} | CASCADE | NO ACTION |
 | public.employee_badges | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |
 | public.employee_devices | {agent_key_id} | public.agent_keys | {id} | SET NULL | NO ACTION |
@@ -76,6 +88,16 @@
 | public.file_transfers | {violation_id} | public.security_violations | {id} | SET NULL | NO ACTION |
 | public.finops_monthly_snapshots | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.focus_settings | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.forensic_case_activity | {case_id} | public.forensic_cases | {id} | CASCADE | NO ACTION |
+| public.forensic_case_activity | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.forensic_case_activity | {user_id} | auth.users | {id} | SET NULL | NO ACTION |
+| public.forensic_case_events | {added_by} | auth.users | {id} | SET NULL | NO ACTION |
+| public.forensic_case_events | {case_id} | public.forensic_cases | {id} | CASCADE | NO ACTION |
+| public.forensic_case_events | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.forensic_cases | {closed_by} | auth.users | {id} | SET NULL | NO ACTION |
+| public.forensic_cases | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.forensic_cases | {created_by} | auth.users | {id} | SET NULL | NO ACTION |
+| public.forensic_cases | {owner_user_id} | auth.users | {id} | SET NULL | NO ACTION |
 | public.geo_blocks | {created_by} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.geofence_violations | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.geofence_violations | {nearest_geofence_id} | public.geofences | {id} | NO ACTION | NO ACTION |
@@ -157,6 +179,7 @@
 | public.teams | {created_by} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.teams | {leader_id} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.teams | {parent_team_id} | public.teams | {id} | NO ACTION | NO ACTION |
+| public.threat_intel_settings | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.time_entries | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |
 | public.time_entries | {project_id} | public.projects | {id} | NO ACTION | NO ACTION |
 | public.time_entries | {task_id} | public.tasks | {id} | NO ACTION | NO ACTION |

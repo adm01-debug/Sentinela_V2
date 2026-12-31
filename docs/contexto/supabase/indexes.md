@@ -31,6 +31,9 @@ Uso e tamanho em `stats.md`.
 | public.attendance_records | attendance_records_pkey | btree | {id} | sim | sim |  |
 | public.attendance_records | idx_attendance_employee_date | btree | {employee_id,date} | não | sim |  |
 | public.attendance_records | idx_attendance_records_date | btree | {date} | não | sim |  |
+| public.attrition_risk_snapshots | attrition_risk_snapshots_pkey | btree | {id} | sim | sim |  |
+| public.attrition_risk_snapshots | idx_attrition_risk_snapshots_company | btree | {company_id,computed_at} | não | sim |  |
+| public.attrition_risk_snapshots | idx_attrition_risk_snapshots_employee | btree | {employee_id,computed_at} | não | sim |  |
 | public.audit_logs | audit_logs_chain_seq_uniq | btree | {chain_seq} | sim | sim | `(chain_seq IS NOT NULL)` |
 | public.audit_logs | audit_logs_pkey | btree | {id} | sim | sim |  |
 | public.audit_logs | idx_audit_logs_action | btree | {action} | não | sim |  |
@@ -53,9 +56,20 @@ Uso e tamanho em `stats.md`.
 | public.click_logs | idx_click_logs_employee | btree | {employee_name} | não | sim |  |
 | public.click_logs | idx_click_logs_empresa_data | btree | {company_id,recorded_at} | não | sim |  |
 | public.click_logs | idx_click_logs_recorded | btree | {recorded_at} | não | sim |  |
+| public.coaching_nudges | coaching_nudges_company_abertos_idx | btree | {company_id,prioridade} | não | sim | `(resolvido_at IS NULL)` |
+| public.coaching_nudges | coaching_nudges_company_id_employee_id_nudge_id_key | btree | {company_id,employee_id,nudge_id} | sim | sim |  |
+| public.coaching_nudges | coaching_nudges_employee_idx | btree | {employee_id} | não | sim |  |
+| public.coaching_nudges | coaching_nudges_pkey | btree | {id} | sim | sim |  |
 | public.colaboradores_espelho | colaboradores_espelho_nome_idx | btree | {nome} | não | sim |  |
 | public.colaboradores_espelho | colaboradores_espelho_origem_uk | btree | {fonte,origem_id} | sim | sim |  |
 | public.colaboradores_espelho | colaboradores_espelho_pkey | btree | {id} | sim | sim |  |
+| public.collaboration_connectors | collaboration_connectors_company_id_provider_label_key | btree | {company_id,provider,label} | sim | sim |  |
+| public.collaboration_connectors | collaboration_connectors_pkey | btree | {id} | sim | sim |  |
+| public.collaboration_events | collaboration_events_company_time | btree | {company_id,occurred_at} | não | sim |  |
+| public.collaboration_events | collaboration_events_dedupe | btree | {company_id,provider,external_id} | sim | sim | `(external_id IS NOT NULL)` |
+| public.collaboration_events | collaboration_events_participants | gin | {participants} | não | sim |  |
+| public.collaboration_events | collaboration_events_pkey | btree | {id} | sim | sim |  |
+| public.collaboration_settings | collaboration_settings_pkey | btree | {company_id} | sim | sim |  |
 | public.companies | companies_pkey | btree | {id} | sim | sim |  |
 | public.companies | companies_slug_key | btree | {slug} | sim | sim |  |
 | public.company_rate_limit_overrides | company_rate_limit_overrides_pkey | btree | {company_id,endpoint} | sim | sim |  |
@@ -116,6 +130,16 @@ Uso e tamanho em `stats.md`.
 | public.edge_function_logs | idx_edge_function_logs_created | btree | {created_at} | não | sim |  |
 | public.edge_function_logs | idx_edge_function_logs_function | btree | {function_name} | não | sim |  |
 | public.edge_function_logs | idx_edge_logs_function_created | btree | {function_name,created_at} | não | sim |  |
+| public.edr_acoes | edr_acoes_pkey | btree | {id} | sim | sim |  |
+| public.edr_acoes | idx_edr_acoes_empresa | btree | {company_id,solicitada_em} | não | sim |  |
+| public.edr_consoles | edr_consoles_empresa_fornecedor_unico | btree | {company_id,fornecedor,nome} | sim | sim |  |
+| public.edr_consoles | edr_consoles_pkey | btree | {id} | sim | sim |  |
+| public.edr_consoles | idx_edr_consoles_empresa | btree | {company_id} | não | sim | `(ativo = true)` |
+| public.edr_deteccoes | edr_deteccoes_pkey | btree | {id} | sim | sim |  |
+| public.edr_deteccoes | edr_deteccoes_unica_por_console | btree | {company_id,fornecedor,id_externo} | sim | sim |  |
+| public.edr_deteccoes | idx_edr_deteccoes_caso | btree | {company_id,severidade_caso} | não | sim | `(correlacionada = true)` |
+| public.edr_deteccoes | idx_edr_deteccoes_empresa_data | btree | {company_id,ocorrida_em} | não | sim |  |
+| public.edr_deteccoes | idx_edr_deteccoes_host | btree | {company_id,hostname} | não | sim |  |
 | public.employee_badges | employee_badges_employee_id_badge_id_key | btree | {employee_id,badge_id} | sim | sim |  |
 | public.employee_badges | employee_badges_pkey | btree | {id} | sim | sim |  |
 | public.employee_badges | idx_employee_badges_employee | btree | {employee_id} | não | sim |  |
@@ -169,6 +193,16 @@ Uso e tamanho em `stats.md`.
 | public.focus_settings | focus_settings_pkey | btree | {company_id} | sim | sim |  |
 | public.fonte_sync_runs | fonte_sync_runs_fonte_idx | btree | {fonte,entidade,iniciado_em} | não | sim |  |
 | public.fonte_sync_runs | fonte_sync_runs_pkey | btree | {id} | sim | sim |  |
+| public.forensic_case_activity | forensic_case_activity_caso_idx | btree | {case_id,created_at} | não | sim |  |
+| public.forensic_case_activity | forensic_case_activity_pkey | btree | {id} | sim | sim |  |
+| public.forensic_case_events | forensic_case_events_case_id_source_source_id_key | btree | {case_id,source,source_id} | sim | sim |  |
+| public.forensic_case_events | forensic_case_events_caso_idx | btree | {case_id} | não | sim |  |
+| public.forensic_case_events | forensic_case_events_fonte_idx | btree | {company_id,source,source_id} | não | sim |  |
+| public.forensic_case_events | forensic_case_events_pkey | btree | {id} | sim | sim |  |
+| public.forensic_cases | forensic_cases_atrasados_idx | btree | {company_id,due_at} | não | sim | `((status <> 'closed'::text) AND (due_at IS NOT NULL))` |
+| public.forensic_cases | forensic_cases_dono_idx | btree | {owner_user_id,status} | não | sim | `(owner_user_id IS NOT NULL)` |
+| public.forensic_cases | forensic_cases_empresa_status_idx | btree | {company_id,status,created_at} | não | sim |  |
+| public.forensic_cases | forensic_cases_pkey | btree | {id} | sim | sim |  |
 | public.geo_blocking_settings | geo_blocking_settings_pkey | btree | {id} | sim | sim |  |
 | public.geo_blocks | geo_blocks_country_code_region_key | btree | {country_code,region} | sim | sim |  |
 | public.geo_blocks | geo_blocks_pkey | btree | {id} | sim | sim |  |
@@ -186,6 +220,10 @@ Uso e tamanho em `stats.md`.
 | public.incident_mitre_mapping | idx_incident_mitre_incident | btree | {incident_id} | não | sim |  |
 | public.incident_mitre_mapping | idx_incident_mitre_technique | btree | {technique_id} | não | sim |  |
 | public.incident_mitre_mapping | incident_mitre_mapping_pkey | btree | {id} | sim | sim |  |
+| public.indicadores_360_chaves | indicadores_360_chaves_chave_hash_key | btree | {chave_hash} | sim | sim |  |
+| public.indicadores_360_chaves | indicadores_360_chaves_pkey | btree | {id} | sim | sim |  |
+| public.indicadores_360_leituras | indicadores_360_leituras_lido_em_idx | btree | {lido_em} | não | sim |  |
+| public.indicadores_360_leituras | indicadores_360_leituras_pkey | btree | {id} | sim | sim |  |
 | public.internet_access_rules | idx_internet_access_rules_active | btree | {is_active,rule_type} | não | sim |  |
 | public.internet_access_rules | internet_access_rules_pkey | btree | {id} | sim | sim |  |
 | public.internet_access_settings | internet_access_settings_employee_name_key | btree | {employee_name} | sim | sim |  |
@@ -376,6 +414,7 @@ Uso e tamanho em `stats.md`.
 | public.team_members | team_members_team_id_employee_name_key | btree | {team_id,employee_name} | sim | sim |  |
 | public.teams | idx_teams_company_id | btree | {company_id} | não | sim |  |
 | public.teams | teams_pkey | btree | {id} | sim | sim |  |
+| public.threat_intel_settings | threat_intel_settings_pkey | btree | {company_id} | sim | sim |  |
 | public.time_entries | idx_time_entries_clock_in | btree | {clock_in} | não | sim |  |
 | public.time_entries | idx_time_entries_employee | btree | {employee_id} | não | sim |  |
 | public.time_entries | idx_time_entries_employee_clock_in | btree | {employee_id,clock_in} | não | sim |  |

@@ -37,6 +37,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.attendance_records | anon | SELECT |
 | public.attendance_records | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.attendance_records | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.attrition_risk_snapshots | anon | SELECT |
+| public.attrition_risk_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.attrition_risk_snapshots | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_logs | anon | SELECT |
 | public.audit_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.audit_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -58,8 +61,16 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.click_logs | anon | SELECT |
 | public.click_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.click_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.coaching_nudges | authenticated | SELECT, UPDATE |
+| public.coaching_nudges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaboradores_espelho | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.colaboradores_espelho | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.collaboration_connectors | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.collaboration_connectors | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.collaboration_events | authenticated | SELECT |
+| public.collaboration_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.collaboration_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.collaboration_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.companies | anon | SELECT |
 | public.companies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.companies | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -123,6 +134,14 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.edge_function_logs | anon | SELECT |
 | public.edge_function_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.edge_function_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.edr_acoes | anon | SELECT |
+| public.edr_acoes | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.edr_acoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.edr_consoles | authenticated | DELETE, INSERT, UPDATE |
+| public.edr_consoles | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.edr_deteccoes | anon | SELECT |
+| public.edr_deteccoes | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.edr_deteccoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.employee_badges | anon | SELECT |
 | public.employee_badges | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.employee_badges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -173,6 +192,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.focus_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.fonte_sync_runs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.fonte_sync_runs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.forensic_case_activity | authenticated | INSERT, SELECT |
+| public.forensic_case_activity | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.forensic_case_events | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.forensic_case_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.forensic_cases | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.forensic_cases | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.geo_blocking_settings | anon | SELECT |
 | public.geo_blocking_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.geo_blocking_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -194,6 +219,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.incident_mitre_mapping | anon | SELECT |
 | public.incident_mitre_mapping | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.incident_mitre_mapping | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.indicadores_360_chaves | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.indicadores_360_leituras | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.internet_access_rules | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.internet_access_rules | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.internet_access_settings | anon | SELECT |
@@ -381,6 +408,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.teams | anon | SELECT |
 | public.teams | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.teams | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.threat_intel_settings | anon | SELECT |
+| public.threat_intel_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.threat_intel_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.time_entries | anon | SELECT |
 | public.time_entries | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.time_entries | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -472,12 +502,33 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 ## Colunas (grants parciais)
 
-_nenhum_
+| coluna | role | privilégios |
+|---|---|---|
+| public.edr_consoles.ativo | authenticated | SELECT |
+| public.edr_consoles.atualizado_em | authenticated | SELECT |
+| public.edr_consoles.company_id | authenticated | SELECT |
+| public.edr_consoles.config | authenticated | SELECT |
+| public.edr_consoles.criado_em | authenticated | SELECT |
+| public.edr_consoles.dias_retroativos | authenticated | SELECT |
+| public.edr_consoles.endpoint | authenticated | SELECT |
+| public.edr_consoles.falhas_consecutivas | authenticated | SELECT |
+| public.edr_consoles.fornecedor | authenticated | SELECT |
+| public.edr_consoles.id | authenticated | SELECT |
+| public.edr_consoles.nome | authenticated | SELECT |
+| public.edr_consoles.pausado_ate | authenticated | SELECT |
+| public.edr_consoles.permite_isolamento | authenticated | SELECT |
+| public.edr_consoles.ultimo_erro | authenticated | SELECT |
+| public.edr_consoles.ultimo_erro_em | authenticated | SELECT |
+| public.edr_consoles.ultimo_sucesso_em | authenticated | SELECT |
 
 
 ## Sequences (roles da API)
 
-_nenhum_
+| sequence | role | privilégios |
+|---|---|---|
+| public.indicadores_360_leituras_id_seq | anon | USAGE, SELECT, UPDATE |
+| public.indicadores_360_leituras_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.indicadores_360_leituras_id_seq | service_role | USAGE, SELECT, UPDATE |
 
 
 ## Default privileges (aplicam-se a objetos NOVOS)
