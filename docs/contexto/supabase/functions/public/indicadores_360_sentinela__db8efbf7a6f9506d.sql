@@ -5,9 +5,7 @@ CREATE OR REPLACE FUNCTION public.indicadores_360_sentinela(p_chave text)
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE
-  -- Data de estreia (Q55): antes dela o dado nao e real e nao entra na conta.
   c_estreia      constant date := DATE '2027-01-05';
-  -- Agente parado: sem sinal de vida ha mais que isto.
   c_agente_parado constant interval := interval '24 hours';
   v_empresa     text;
   v_nome        text;
@@ -33,24 +31,14 @@ BEGIN
   IF v_nome IS NULL THEN
     -- Recusa tambem e leitura: entra na vigilia com ok = false, para o job
     -- perceber quando o consumidor comeca a errar a chave e parar de ler.
-    --
-    -- Precisa gravar por fora da transacao: o RAISE abaixo desfaz tudo que a
-    -- chamada gravou, inclusive dentro de bloco EXCEPTION (medido em ensaio,
-    -- Postgres 17). dblink grava e confirma na propria conexao; a senha vive
-    -- em `cron_secrets`, que so service_role le. Se o dblink falhar, a recusa
-    -- continua respondendo 42501 -- so nao fica registrada.
-    BEGIN
-      PERFORM dblink_exec(
-        'vigia360-receita',
-        $sql$INSERT INTO public.indicadores_360_leituras (consumidor, ok, erro)
-             VALUES (NULL, false, 'chave_invalida')$sql$
-      );
-    EXCEPTION WHEN OTHERS THEN
-      NULL;
-    END;
-    RAISE EXCEPTION 'chave invalida para indicadores-360' USING ERRCODE = '42501';
+    -- Grava e devolve -- nao lanca: o RAISE desfaria o INSERT.
+    PERFORM public.indicadores_360_registrar_recusa();
+    RETURN jsonb_build_object(
+      'credencial_ok', false,
+      'erro', 'credencial_recusada',
+      'mensagem', 'Chave de leitura invalida ou revogada.'
+    );
   END IF;
-
   -- Recorte: so a empresa que a chave enxerga.
   v_recorte := jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', NULL, 'cliente', NULL, 'ramo', NULL, 'produto', NULL);
 
