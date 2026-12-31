@@ -69,6 +69,45 @@ async function ações(employeeId: string, janela: number): Promise<Fonte> {
   };
 }
 
+const ROTULO_AUDIT: Record<string, string> = {
+  insert: "criou",
+  update: "alterou",
+  delete: "excluiu",
+};
+
+function rotuloAcao(action: string | null | undefined): string {
+  const chave = (action ?? "").toLowerCase();
+  return ROTULO_AUDIT[chave] ?? (action || "alterou");
+}
+
+async function cadastroAuditado(employeeId: string, janela: number): Promise<Fonte> {
+  const { data, error } = await supabase
+    .from("audit_logs")
+    .select("id, created_at, action, user_email, description, changes")
+    .eq("entity_type", "employees")
+    .eq("entity_id", employeeId)
+    .order("created_at", { ascending: false })
+    .limit(janela);
+
+  if (error) return { eventos: [], erro: error.message };
+  return {
+    erro: null,
+    eventos: (data ?? []).map((row) => {
+      const campos =
+        row.changes && typeof row.changes === "object" ? Object.keys(row.changes as object) : [];
+      const resumo = campos.length ? `Campos: ${campos.join(", ")}` : null;
+      return {
+        id: `audit:${row.id}`,
+        fonte: "acoes" as const,
+        quando: row.created_at,
+        titulo: `${rotuloAcao(row.action)} cadastro do funcion\u00e1rio`,
+        detalhe: [row.user_email, resumo].filter(Boolean).join(" \u2014 ") || null,
+        severidade: null,
+      };
+    }),
+  };
+}
+
 async function infracoes(employeeName: string, janela: number): Promise<Fonte> {
   const { data, error } = await supabase
     .from("security_violations")
@@ -176,7 +215,7 @@ export function useForensicTimeline(
     queryFn: async (): Promise<ForensicTimeline> => {
       if (!employeeId) throw new Error("Funcionário sem id");
 
-      const consultas: Promise<Fonte>[] = [ações(employeeId, janela)];
+      const consultas: Promise<Fonte>[] = [ações(employeeId, janela), cadastroAuditado(employeeId, janela)];
       if (employeeName) {
         consultas.push(
           infracoes(employeeName, janela),
