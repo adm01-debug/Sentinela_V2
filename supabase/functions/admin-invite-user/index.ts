@@ -101,7 +101,7 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       return respond({ error: "Voce nao esta vinculado a uma empresa" }, 400);
     }
 
-    const siteUrl = (Deno.env.get("SITE_URL") || "https://sentinela-v2.vercel.app").replace(
+    const siteUrl = (Deno.env.get("SITE_URL") || "https://sentinela-v2-promo-brindes-2027.vercel.app").replace(
       /\/$/,
       ""
     );

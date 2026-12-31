@@ -7,7 +7,7 @@ Standard operating procedures for common operational tasks.
 > **Estado medido em 14/12/2026 — os comandos abaixo não servem esta aplicação.** `api.sentinela.app` resolve
 > para `pixie.porkbun.com` (domínio estacionado na Porkbun), ou seja, **não aponta para nenhum serviço nosso**;
 > e não existe Kubernetes: `kubectl get pods -n sentinela` não tem cluster por trás. A verificação de saúde real
-> é `https://sentinela-v2.vercel.app` (hoje 503 `DEPLOYMENT_PAUSED`) mais os endpoints do projeto Supabase
+> é `https://sentinela-v2-promo-brindes-2027.vercel.app` (hoje 503 `DEPLOYMENT_PAUSED`; o endere?o antigo `sentinela-v2.vercel.app` tamb?m responde 503) mais os endpoints do projeto Supabase
 > `jgnmwvzephsozsqmcpzb`. Ao usar este runbook, ignore `api.sentinela.app` e tudo que envolva `kubectl`.
 
 ## Service Health Checks

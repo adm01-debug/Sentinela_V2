@@ -13,7 +13,7 @@ delas está comprovadamente funcionando por pipeline. O único caminho com actio
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Projeto                    | `sentinela-v2` (ID `prj_…`: Vercel → Settings → General, ou `mcp__Vercel__list_projects`)                                          |
 | Team                       | `promo-brindes-2027` (ID `team_…`: Vercel → Team Settings, ou `mcp__Vercel__list_teams`)                                           |
-| URL                        | `https://sentinela-v2.vercel.app` (é a `homepage` registrada no GitHub)                                                            |
+| URL                        | | URL oficial                | `https://sentinela-v2-promo-brindes-2027.vercel.app` ? endere?o do time atual e o `site_url` do Auth (E035/D35, op??o A; medido 31/12: 503 `DEPLOYMENT_PAUSED`). O antigo `https://sentinela-v2.vercel.app` ? a `homepage` do GitHub e continua na lista de retorno do Auth porque links j? enviados podem us?-lo |
 | Framework / build / output | Vite + React 19 · `npm run build` · `dist/`                                                                                        |
 | `vercel.json`              | **existe** (raiz do repo): só `rewrites` `/(.*)` → `/index.html` (fallback de SPA). Build, headers e env continuam só no dashboard |
 | MCP Vercel                 | `mcp__Vercel__*` — escrita = ação de produção                                                                                      |
@@ -36,13 +36,13 @@ delas está comprovadamente funcionando por pipeline. O único caminho com actio
   resolvidas (`docs/agentes/github-ci.md`). A partir daí o `Deploy` passou a fechar verde, mas **o que
   está no ar só se confirma pelo próprio `verify-production-deploy`** e pelo `vercel[bot]` na PR.
 - **Produção fora do ar por `DEPLOYMENT_PAUSED` (incidente aberto em 14/12/2026).**
-  `curl -sI https://sentinela-v2.vercel.app` responde **503** com `X-Vercel-Error: DEPLOYMENT_PAUSED`;
+  `curl -sI https://sentinela-v2-promo-brindes-2027.vercel.app` responde **503** (e o antigo `sentinela-v2.vercel.app` tamb?m) com `X-Vercel-Error: DEPLOYMENT_PAUSED`;
   um alias de preview (`sentinela-v2-itjsj11um-juca1.vercel.app`) responde **200** no mesmo momento, então
   **não é a conta inteira nem o código** — é o deployment de produção que está pausado na Vercel. Toda PR
   do repo mostra o check `Vercel` com "Deployment was blocked" e o workflow `Deploy` fica vermelho na
   `main` porque `verify-production-deploy` não encontra deployment de produção saudável para o commit.
   `Deploy` e `Performance` (Lighthouse recebe o mesmo 503) **não são veredito de código** enquanto isso.
-  Diagnóstico rápido: `curl -sI https://sentinela-v2.vercel.app | findstr Vercel-Error`. Quem despausa é
+  Diagnóstico rápido: `curl -sI https://sentinela-v2-promo-brindes-2027.vercel.app | findstr Vercel-Error`. Quem despausa é
   o dono, no dashboard (Deployments → … → Resume) ou via `PATCH /v9/deployments/{id}/unpause` — o repo
   não tem credencial da Vercel, então agente nenhum resolve isso sozinho.
 - **Nunca** coloque segredo de servidor na Vercel (`SUPABASE_SERVICE_KEY`, `JWT_SECRET`, `SMTP_*`,

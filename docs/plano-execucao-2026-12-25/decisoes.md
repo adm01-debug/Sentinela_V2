@@ -413,7 +413,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A) agora, porque já funciona no login, e (B) quando quiser um endereço fácil de lembrar.
 - **Etapas bloqueadas:** E035
 - **Sem resposta:** Usar o endereço que o login já usa (A) e manter o antigo aceito.
-- **Resposta:** (quem, quando)
+- **Resposta:** sem resposta do dono. Caminho seguro aplicado em E035 (ramo `copilot/fix-e035-endereco-oficial-261232-0010`): op??o (A), o endere?o que o login j? usa (`sentinela-v2-promo-brindes-2027.vercel.app`), sem apagar o antigo da lista de retorno do Auth. As duas URLs responderam 503 `DEPLOYMENT_PAUSED` no curl de 31/12 (repo pausado por ordem do dono), ent?o o 200 fica para quando o dono religar. Merge e deploy dependem de aprova??o humana registrada.
 
 ## D36 — O domínio sentinela.app é da empresa? Ele aparece como contato de segurança e remetente de e-mail.
 
