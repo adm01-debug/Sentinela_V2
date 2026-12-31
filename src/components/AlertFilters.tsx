@@ -8,6 +8,7 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { SEVERITY_LABEL, SEVERITY_ORDER } from "@/lib/severity";
 
 interface Props {
   filters: { severity?: string; acknowledged?: boolean };
@@ -18,10 +19,7 @@ interface Props {
 
 const severities = [
   { value: "all", label: "Todas as severidades" },
-  { value: "low", label: "Baixa" },
-  { value: "medium", label: "Média" },
-  { value: "high", label: "Alta" },
-  { value: "critical", label: "Crítica" },
+  ...SEVERITY_ORDER.map((value) => ({ value, label: SEVERITY_LABEL[value] })),
 ];
 
 const acknowledgement = [

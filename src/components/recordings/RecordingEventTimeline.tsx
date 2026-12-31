@@ -1,15 +1,15 @@
-import { memo } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { AlertTriangle, Camera, Clock } from 'lucide-react';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-import { cn } from '@/lib/utils';
-import { severityLabel } from '@/lib/severity';
-import type { RecordingSession, RecordingTimelineEvent } from '@/hooks/useRecordingSessions';
+import { memo } from "react";
+import { AlertTriangle, Camera, Clock } from "lucide-react";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { cn } from "@/lib/utils";
+import { normalizeSeverity, SEVERITY_BADGE_VARIANT, severityLabel } from "@/lib/severity";
+import type { RecordingSession, RecordingTimelineEvent } from "@/hooks/useRecordingSessions";
 
 interface RecordingEventTimelineProps {
   session: RecordingSession | null;
@@ -19,10 +19,8 @@ interface RecordingEventTimelineProps {
   className?: string;
 }
 
-function severityVariant(severity: string | null): 'destructive' | 'secondary' | 'outline' {
-  if (severity === 'critical' || severity === 'high') return 'destructive';
-  if (severity === 'medium') return 'secondary';
-  return 'outline';
+function severityVariant(severity: string | null) {
+  return SEVERITY_BADGE_VARIANT[normalizeSeverity(severity) ?? "low"];
 }
 
 /**
@@ -39,10 +37,10 @@ function RecordingEventTimelineComponent({
   const sessionStart = session ? new Date(session.started_at).getTime() : 0;
 
   return (
-    <Card className={cn('flex flex-col', className)}>
+    <Card className={cn("flex flex-col", className)}>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Clock className="h-4 w-4 text-primary" aria-hidden="true" />
+          <Clock className="text-primary h-4 w-4" aria-hidden="true" />
           Eventos correlacionados
         </CardTitle>
       </CardHeader>
@@ -54,11 +52,11 @@ function RecordingEventTimelineComponent({
             ))}
           </div>
         ) : !session ? (
-          <p className="py-8 text-center text-sm text-muted-foreground">
+          <p className="text-muted-foreground py-8 text-center text-sm">
             Selecione uma sessão para ver os eventos.
           </p>
         ) : events.length === 0 ? (
-          <p className="py-8 text-center text-sm text-muted-foreground">
+          <p className="text-muted-foreground py-8 text-center text-sm">
             Nenhum evento registrado durante esta sessão.
           </p>
         ) : (
@@ -67,20 +65,20 @@ function RecordingEventTimelineComponent({
               {events.map((event) => {
                 const offset = Math.max(
                   0,
-                  Math.round((new Date(event.at).getTime() - sessionStart) / 1000),
+                  Math.round((new Date(event.at).getTime() - sessionStart) / 1000)
                 );
-                const Icon = event.kind === 'violation' ? AlertTriangle : Camera;
+                const Icon = event.kind === "violation" ? AlertTriangle : Camera;
                 return (
                   <li key={event.id}>
                     <Button
                       variant="ghost"
                       onClick={() => onSeek(offset)}
-                      className="h-auto w-full justify-start gap-3 rounded-md border border-border/60 p-3 text-left hover:bg-muted/60"
+                      className="border-border/60 hover:bg-muted/60 h-auto w-full justify-start gap-3 rounded-md border p-3 text-left"
                     >
                       <Icon
                         className={cn(
-                          'mt-0.5 h-4 w-4 shrink-0',
-                          event.kind === 'violation' ? 'text-destructive' : 'text-muted-foreground',
+                          "mt-0.5 h-4 w-4 shrink-0",
+                          event.kind === "violation" ? "text-destructive" : "text-muted-foreground"
                         )}
                         aria-hidden="true"
                       />
@@ -94,11 +92,11 @@ function RecordingEventTimelineComponent({
                           )}
                         </span>
                         {event.detail && (
-                          <span className="line-clamp-2 block text-xs text-muted-foreground">
+                          <span className="text-muted-foreground line-clamp-2 block text-xs">
                             {event.detail}
                           </span>
                         )}
-                        <span className="block text-xs text-muted-foreground">
+                        <span className="text-muted-foreground block text-xs">
                           {format(new Date(event.at), "dd/MM 'às' HH:mm:ss", { locale: ptBR })}
                         </span>
                       </span>
