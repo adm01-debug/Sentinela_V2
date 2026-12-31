@@ -198,7 +198,7 @@ export const LoadingOverlay = memo(function LoadingOverlay({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center gap-4 bg-background/80 backdrop-blur-sm z-overlay',
+        'flex flex-col items-center justify-center gap-4 bg-background/80 backdrop-blur-sm z-modal',
         fullScreen ? 'fixed inset-0' : 'absolute inset-0',
         className
       )}
