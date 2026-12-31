@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f2705d5c2` · branch `main` · 2026-12-31 07:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9aa969bd51` · branch `main` · 2026-12-31 07:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -832,7 +832,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `employee` | compara, escreve | `src/pages/OrgChartPage.tsx`<br>`supabase/functions/natural-language-query/index.ts` |
 | `type` | `employees` | escreve | `src/hooks/useDashboardLayout.ts`<br>`src/pages/admin/DsarRequestsPage.tsx` |
 | `type` | `entry` | escreve | `src/types/geofence.types.ts` |
-| `type` | `error` | escreve | `src/types/async.types.ts` |
+| `type` | `error` | compara, escreve | `src/components/AlertSettingsPanel.tsx`<br>`src/types/async.types.ts` |
 | `type` | `header` | compara, escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/_shared/slackReplay_test.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `identity` | compara, escreve | `supabase/functions/_shared/stix.ts`<br>`supabase/functions/_shared/stix_test.ts` |
 | `type` | `image` | escreve | `src/types/attachment.ts` |
@@ -840,7 +840,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `inactive` | escreve | `src/components/layout/RouteErrorBoundary.tsx` |
 | `type` | `inbound-rtp` | compara | `src/hooks/useLiveViewSession.ts` |
 | `type` | `indicator` | compara, escreve | `supabase/functions/_shared/stix.ts`<br>`supabase/functions/_shared/stix_test.ts` |
-| `type` | `info` | escreve | `src/components/dashboard/NotificationsWidget.tsx`<br>`src/hooks/useDashboardWidgets.ts`<br>`src/hooks/useNotifications.ts` |
+| `type` | `info` | compara, escreve | `src/components/AlertSettingsPanel.tsx`<br>`src/components/dashboard/NotificationsWidget.tsx`<br>`src/hooks/useDashboardWidgets.ts`<br>`src/hooks/useNotifications.ts` |
 | `type` | `keystroke` | compara | `supabase/functions/generate-report/index.ts` |
 | `type` | `largest-contentful-paint` | escreve | `src/lib/performanceBudget.ts` |
 | `type` | `layout-shift` | escreve | `src/lib/performanceBudget.ts` |
@@ -884,7 +884,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `spring` | escreve | `src/components/AppSidebar.tsx` |
 | `type` | `stats` | escreve | `src/hooks/useDashboardLayout.ts` |
 | `type` | `string` | compara, escreve | `desktop-agent/src/main.ts`<br>`src/hooks/useCommandSearch.ts`<br>`supabase/functions/check-geofence/geoRules.ts`<br>`supabase/functions/sync-whatsapp-templates/templateRules.ts` |
-| `type` | `success` | escreve | `src/components/ui/alert.tsx`<br>`src/hooks/useAlert.ts`<br>`src/types/async.types.ts` |
+| `type` | `success` | compara, escreve | `src/components/AlertSettingsPanel.tsx`<br>`src/components/ui/alert.tsx`<br>`src/hooks/useAlert.ts`<br>`src/types/async.types.ts` |
 | `type` | `summary` | compara | `supabase/functions/generate-report/index.ts` |
 | `type` | `sync` | escreve | `src/types/integration.ts` |
 | `type` | `team` | escreve | `src/pages/OrgChartPage.tsx` |
@@ -899,6 +899,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `user` | escreve | `src/types/report.types.ts` |
 | `type` | `violation` | escreve | `supabase/functions/natural-language-query/index.ts` |
 | `type` | `violations` | compara | `supabase/functions/generate-report/index.ts` |
+| `type` | `warning` | compara | `src/components/AlertSettingsPanel.tsx` |
 | `type` | `webhook` | escreve | `src/hooks/useIntegrations.ts`<br>`src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
 | `type` | `whatsapp` | escreve | `src/hooks/useIntegrations.ts`<br>`src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
 | `type` | `wifi` | escreve | `supabase/functions/mobile-collector/behavior_test.ts` |
@@ -3329,7 +3330,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2755 testes em 241 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2759 testes em 242 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3502,6 +3503,7 @@ _nenhum item encontrado_
 | `src/test/violation-rules-page.test.tsx` | 5 | ViolationRulesPage · oferece os tipos aceitos pelo banco e nenhum tipo inexistente · abre o formulario de criacao e so salva com valor preenchido · lista a regra com severidade e permite alternar o status … |
 | `e2e/auth.spec.ts` | 4 | deve exibir o formulario de login · deve barrar o envio com campos vazios · deve rejeitar email com formato invalido · deve alternar a visibilidade da senha |
 | `e2e/verify-report.spec.ts` | 4 | exibe o formulario de verificacao sem exigir login · botao de verificar so habilita com ID preenchido · ID so com espacos mantem o botao desabilitado · a assinatura SHA-256 e opcional |
+| `src/components/__tests__/AlertSettingsPanel.test.tsx` | 4 | AlertSettingsPanel · mostra o aviso de sucesso que o painel agenda ao salvar severidade · mostra o erro quando o email repetido nao entra na lista · mostra o erro que o servidor devolveu ao remover destinatario |
 | `src/components/__tests__/StatCard.countup.test.tsx` | 4 | StatCard — contagem crescente do numero · mostra valor parcial antes de chegar ao alvo, com o sufixo intacto · nao anima valor que nao e numerico · mostra zero direto, sem depender de quadro de animacao |
 | `src/components/skeletons/__tests__/table-skeletons.test.tsx` | 4 | skeletons de tabela · TableSkeleton desenha a grade de colunas pedida · TableSkeleton cresce com o numero de linhas · ListSkeleton nao mostra texto de carregamento |
 | `src/components/ui/__tests__/return-focus.test.tsx` | 4 | foco devolvido ao botão que abriu a janela · volta ao gatilho ao fechar o Dialog com Esc · volta ao gatilho ao fechar o Sheet com Esc · volta ao gatilho ao confirmar a exclusão no AlertDialog |
