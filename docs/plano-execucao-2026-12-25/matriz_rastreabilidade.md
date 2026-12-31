@@ -76,7 +76,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0382 | Geobloqueio pode ser ligado, mas nada o aplica | 🟨 | E050 · D02 |
 | EA-0382b | Alcance do bloqueio de IP no painel web | 🟨 | E049 |
 | EA-0382c | Pontuação de segurança mede controles sem efeito e ignora o 2FA… | 🟨 | E018 |
-| EA-0383 | Configurações do aplicativo não têm efeito: manutenção, 2FA… | PARCIAL (E046) | E046, E048 ? D17 |
+| EA-0383 | Configurações do aplicativo não têm efeito: manutenção, 2FA… | RESOLVIDO (E048) | E048 |
 | EA-0383b | Segundo fator opcional também para administrador | RESOLVIDO (E046) | E046 |
 | EA-0384 | Passkey pode ser cadastrada, mas não serve para entrar | PARCIAL (E045) | E045 |
 | EA-0385 | Aviso de novo dispositivo nunca dispara | 🟦 | E051 |

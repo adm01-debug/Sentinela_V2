@@ -24,7 +24,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-0151e | Visualização ao vivo sem TURN não conecta atrás de NAT restrito | 🔑 | E082 · D24 |
 | LB-0165 | Token do Mapbox opcional e mapa de credenciais com nome que não… | 🔑 | E108 · D03 |
 | LB-0183 | Relatório agendado nunca é enviado sozinho: não existe agendador | 🟨 | E019, E111 · D01 |
-| LB-0184 | Configurações globais: modo de manutenção diz 'usuários… | 🟨 | E048 |
+| LB-0184 | Configurações globais: modo de manutenção diz 'usuários… | RESOLVIDO (E048) | E048 |
 | LB-0186 | Push no navegador pronto, sem as chaves VAPID nos dois lados | 🔑 | E112 · D01 |
 | LB-0205 | Testes das edges dependem do `esm.sh`, que muda o conteúdo sem… | ⬛ | E168 |
 | LB-0216 | Check 'Supabase Preview' fica vermelho e não valida nada | ❔ | E165 |
@@ -50,7 +50,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-0788 | Nenhuma restauração de backup foi testada | ❌ | E163 · D15 |
 | LB-0807 | Entrar com SSO e SCIM prontos, sem provedor cadastrado nem… | PARCIAL (E044) | E044 |
 | LB-0811 | Instalador do agente não é publicado nem assinado; atualização… | 🟨 | E077, E087, E088 · D07 |
-| LB-0815 | Interruptores '2FA obrigatório' e 'lista de IP' ainda sem efeito | PARCIAL (E046) | E046, E047, E048, E049 ? D17 |
+| LB-0815 | Interruptores '2FA obrigatório' e 'lista de IP' ainda sem efeito | PARCIAL (E046, E048) | E046, E047, E048, E049 → D17 |
 | LB-0843 | Tela e documentos ainda citam expurgo automático diário que não… | 📄 | E017 |
 | LB-0877 | Renomear departamento desliga os funcionários dele em silêncio | 🟨 | E141 |
 | LB-0948 | LiveViewCard repete a resolução de URL da captura em vez de… | 🟨 | E172 |
@@ -273,7 +273,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | RR-0022 | `ROADMAP.md` da raiz parou em abril de 2026 | 📄 | E177 |
 | SA-0089 | Vigias de CI do Zapp não portados: ajustes do GitHub e versões… | ❔ | E169 |
 | SA-0132 | Observações antigas de `scripts-autonomos.md` já superadas | 📄 | E009 |
-| SC-0052 | Configurações do aplicativo são gravadas e nenhum código as… | PARCIAL (E046) | E046, E048 ? D17 |
+| SC-0052 | Configurações do aplicativo são gravadas e nenhum código as… | RESOLVIDO (E048) | E048 |
 | SC-0055 | Funcionário aceita gravação 'descartada em 7 dias', mas nenhuma… | ❔ | E012 · D20 |
 | SE-0013 | Política de segurança promete canal, prazos, testes e… | ❔ | E178 · D36 |
 | SL-0019 | SLA promete 99,99%, crédito, telefone 24/7 e página de status… | PARCIAL (E036) | E036 · D31 |
