@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Shield,
   Loader2,
@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuthPage } from "@/hooks/useAuthPage";
+import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,8 +52,6 @@ const AuthContent = React.memo(function AuthContent() {
     setCompany,
     handleLogin,
     handleRegister,
-    handleForgot,
-    handleReset,
     isLoading,
   } = useAuthPage();
 
@@ -65,7 +64,7 @@ const AuthContent = React.memo(function AuthContent() {
   const validateInputs = (): boolean => {
     const errors: string[] = [];
 
-    if (mode !== "reset") {
+    if (mode === "login" || mode === "register") {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!email.trim()) {
         errors.push("Email é obrigatório");
@@ -76,7 +75,7 @@ const AuthContent = React.memo(function AuthContent() {
       }
     }
 
-    if (mode === "login" || mode === "register" || mode === "reset") {
+    if (mode === "login" || mode === "register") {
       if (!password) {
         errors.push("Senha é obrigatória");
       } else if (mode !== "login") {
@@ -104,10 +103,8 @@ const AuthContent = React.memo(function AuthContent() {
         return "Bem-vindo de volta";
       case "register":
         return "Crie sua conta";
-      case "forgot":
-        return "Recuperar senha";
       default:
-        return "Nova senha";
+        return "Bem-vindo de volta";
     }
   };
 
@@ -117,10 +114,8 @@ const AuthContent = React.memo(function AuthContent() {
         return "Entre para acessar seu painel de controle";
       case "register":
         return "Comece a monitorar sua equipe em minutos";
-      case "forgot":
-        return "Enviaremos um link para seu email";
       default:
-        return "Defina sua nova senha segura";
+        return "Entre para acessar seu painel de controle";
     }
   };
 
@@ -130,10 +125,8 @@ const AuthContent = React.memo(function AuthContent() {
         return "Entrar";
       case "register":
         return "Criar conta";
-      case "forgot":
-        return "Enviar link";
       default:
-        return "Redefinir senha";
+        return "Entrar";
     }
   };
 
@@ -146,10 +139,6 @@ const AuthContent = React.memo(function AuthContent() {
         return handleLogin();
       case "register":
         return handleRegister();
-      case "forgot":
-        return handleForgot();
-      default:
-        return handleReset();
     }
   };
 
@@ -362,9 +351,8 @@ const AuthContent = React.memo(function AuthContent() {
                 </>
               )}
 
-              {mode !== "reset" && (
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-sm font-medium">
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-sm font-medium">
                     Email
                   </Label>
                   <div className="relative">
@@ -382,25 +370,21 @@ const AuthContent = React.memo(function AuthContent() {
                     />
                   </div>
                 </div>
-              )}
 
-              {(mode === "login" || mode === "register" || mode === "reset") && (
+              {(mode === "login" || mode === "register") && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <Label htmlFor="password" className="text-sm font-medium">
                       Senha
                     </Label>
                     {mode === "login" && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMode("forgot");
-                          setValidationErrors([]);
-                        }}
+                      <Link
+                        to={ROUTES.FORGOT_PASSWORD}
+                        onClick={() => setValidationErrors([])}
                         className="text-primary hover:text-primary-hover text-sm transition-colors"
                       >
                         Esqueceu a senha?
-                      </button>
+                      </Link>
                     )}
                   </div>
                   <div className="relative">
@@ -425,7 +409,7 @@ const AuthContent = React.memo(function AuthContent() {
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
-                  {(mode === "register" || mode === "reset") && (
+                  {mode === "register" && (
                     <PasswordStrengthChecker
                       password={password}
                       checkLeaked={true}

@@ -1,9 +1,19 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ROUTES } from "@/constants";
 import { MainLayout } from "@/layouts/MainLayout";
 import { BrandedSplash } from "@/components/ui/LoadingSpinner";
 import { RouteErrorBoundary } from "@/components/layout/RouteErrorBoundary";
+
+// Links antigos do e-mail apontavam para /auth?mode=reset#access_token=...
+// (e /auth?mode=forgot). O fluxo unico e /forgot-password e /reset-password,
+// preservando o fragmento do link do e-mail (token de recovery).
+function AuthModeRedirect() {
+  const location = useLocation();
+  const isReset = new URLSearchParams(location.search).get("mode") === "reset";
+  const target = isReset ? ROUTES.RESET_PASSWORD : ROUTES.FORGOT_PASSWORD;
+  return <Navigate to={{ pathname: target, hash: location.hash }} replace />;
+}
 
 // ============================================================
 // LAZY LOADED PAGES
@@ -201,6 +211,7 @@ export const AppRoutes = () => (
         {/* Sem GuestGuard: a sessao de recovery conta como autenticada e o
             GuestGuard mandaria o usuario para /dashboard sem trocar a senha. */}
         <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
+        <Route path={"/auth"} element={<AuthModeRedirect />} />
 
         {/* Protected */}
         <Route

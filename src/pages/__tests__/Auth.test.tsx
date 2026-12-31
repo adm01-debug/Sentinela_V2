@@ -47,8 +47,6 @@ const mockUseAuthPage = {
   setCompany: vi.fn(),
   handleLogin: vi.fn(),
   handleRegister: vi.fn(),
-  handleForgot: vi.fn(),
-  handleReset: vi.fn(),
   isLoading: false,
 };
 
@@ -98,6 +96,19 @@ describe('Auth Page', () => {
 
     expect(screen.getByText('Crie sua conta')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Seu nome')).toBeInTheDocument();
+  });
+
+  it('aponta "Esqueceu a senha?" para a rota unica /forgot-password', () => {
+    render(
+      <BrowserRouter>
+        <Auth />
+      </BrowserRouter>
+    );
+
+    // E052: o fluxo antigo (setMode('forgot') dentro de /auth) foi retirado;
+    // o link leva para a pagina de recuperacao.
+    const link = screen.getByRole('link', { name: 'Esqueceu a senha?' });
+    expect(link).toHaveAttribute('href', '/forgot-password');
   });
 
   it('redirects if authenticated', () => {

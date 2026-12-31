@@ -29,3 +29,17 @@ test("rejeita email com formato invalido", async ({ page }) => {
   await submitButton(page).click();
   await expect(page).toHaveURL(/\/forgot-password/);
 });
+
+// E052: o fluxo antigo dentro de /auth foi retirado. Links ja enviados usam
+// /auth?mode=forgot e /auth?mode=reset#access_token=... e precisam cair nas
+// rotas dedicadas, preservando o fragmento do link do e-mail.
+test("redireciona /auth?mode=forgot para /forgot-password", async ({ page }) => {
+  await page.goto("/auth?mode=forgot");
+  await expect(page).toHaveURL(/\/forgot-password$/);
+  await expect(emailField(page)).toBeVisible({ timeout: 30_000 });
+});
+
+test("redireciona /auth?mode=reset preservando o fragmento para /reset-password", async ({ page }) => {
+  await page.goto("/auth?mode=reset#access_token=fake&type=recovery");
+  await expect(page).toHaveURL(/\/reset-password\?.*#access_token=fake/);
+});
