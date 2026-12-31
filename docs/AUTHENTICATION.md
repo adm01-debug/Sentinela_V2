@@ -28,8 +28,8 @@ sessao no front vem de `src/hooks/useAuth.ts`, e as rotas protegidas passam pelo
 
 - **TOTP**: `src/components/MFAEnroll.tsx` (enroll + QR) e `src/components/MFAVerify.tsx:45-94`
   (`listFactors` / `challenge` / `verify`).
-- **Telefone (SMS)**: `src/hooks/useMFAPhone.ts:71-172`, incluindo `unenroll` de fator orfao.
-- **Painel**: `src/components/security/UnifiedMFAPanel.tsx` unifica os dois.
+- **Telefone (SMS)**: desligado no Auth e retirado da tela na E045; o cadastro por SMS est? desativado no projeto, ent?o n?o h? mais caminho para cadastrar.
+- **Painel**: `src/components/security/UnifiedMFAPanel.tsx` lista os fatores; s? o aplicativo autenticador pode ser cadastrado.
 
 ## Politica de senha
 

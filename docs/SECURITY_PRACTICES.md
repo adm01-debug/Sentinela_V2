@@ -12,7 +12,7 @@ Supabase Auth (GoTrue). O front nunca valida senha: `src/services/authService.ts
 ## MFA
 
 - TOTP: `src/components/MFAEnroll.tsx` e `src/components/MFAVerify.tsx` (`supabase.auth.mfa.*` em `MFAVerify.tsx:45-94`).
-- Telefone: `src/hooks/useMFAPhone.ts:71-172`.
+- Telefone (SMS): desativado no Auth e retirado da tela na E045. Passkey tambem saiu: n?o tinha servidor.
 - Painel unico: `src/components/security/UnifiedMFAPanel.tsx`.
 - Operacoes sensiveis pedem reautenticacao: `src/hooks/useReauthentication.ts:112`.
 

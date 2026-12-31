@@ -44,7 +44,7 @@ interface FactorRow {
 
 function factorLabel(type: FactorRow['factor_type']): string {
   if (type === 'totp') return 'App Autenticador (TOTP)';
-  if (type === 'phone') return 'SMS';
+  if (type === 'phone') return 'Telefone (desativado)';
   return String(type).toUpperCase();
 }
 
