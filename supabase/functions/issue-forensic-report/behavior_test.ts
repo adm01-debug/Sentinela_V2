@@ -8,7 +8,7 @@ import {
   parseVerificationInput,
   type SignatureRow,
 } from "../_shared/reportVerification.ts";
-import { assinar } from "../_shared/forensicReport.ts";
+import { assinar, sha256Hex } from "../_shared/forensicReport.ts";
 import { resetState, state, type Row } from "./test_stubs/db.ts";
 
 const importMapInUse = (() => {
@@ -82,14 +82,21 @@ const pedir = (corpo: unknown = { case_id: CASO }) =>
     })
   );
 
-const conferir = (reportId: string, signature: string) => {
-  const entrada = parseVerificationInput({ report_id: reportId, signature });
+const bytesDe = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+const conferir = (reportId: string, signature: string, arquivo?: string) => {
+  const entrada = parseVerificationInput({
+    report_id: reportId,
+    signature,
+    file_sha256: arquivo,
+  });
   assert(entrada.ok);
   const linha = state.tables.report_signatures.find((r) => r.report_id === entrada.reportId);
   return buildVerificationResult(
     entrada.reportId,
     entrada.signature,
-    (linha ?? null) as SignatureRow | null
+    (linha ?? null) as SignatureRow | null,
+    entrada.fileHash
   );
 };
 
@@ -190,5 +197,23 @@ Deno.test({
     preparar({}, 1000);
     assertEquals((await pedir()).status, 422);
     assertEquals(state.tables.report_signatures.length, 0);
+  },
+});
+
+Deno.test({
+  name: "o PDF emitido confere e qualquer byte alterado nao confere",
+  ignore,
+  fn: async () => {
+    preparar();
+    const { report_id, signature, pdf_base64 } = await (await pedir()).json();
+    const pdf = bytesDe(pdf_base64);
+    assertEquals(new TextDecoder().decode(pdf.slice(0, 5)), "%PDF-");
+
+    const inteiro = await sha256Hex(pdf);
+    assertEquals(conferir(report_id, signature, inteiro).file_matches, true);
+    pdf[pdf.length - 2] ^= 1;
+    const mexido = conferir(report_id, signature, await sha256Hex(pdf));
+    assertEquals([mexido.signature_matches, mexido.file_matches], [true, false]);
+    assertEquals(conferir(report_id, signature).file_matches, null);
   },
 });

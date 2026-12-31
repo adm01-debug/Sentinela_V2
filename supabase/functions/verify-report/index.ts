@@ -60,7 +60,7 @@ serve(async (req) => {
 
     // Aceita POST com corpo JSON e GET com query, porque o QR do PDF abre a
     // pagina, que invoca por POST, mas um auditor pode querer bater direto.
-    let input: { report_id?: unknown; signature?: unknown } = {};
+    let input: { report_id?: unknown; signature?: unknown; file_sha256?: unknown } = {};
     if (req.method === "GET") {
       const url = new URL(req.url);
       input = {
@@ -84,7 +84,7 @@ serve(async (req) => {
 
     const { data, error } = await supabase
       .from("report_signatures")
-      .select("report_id, report_type, signature, event_count, period_label, created_at")
+      .select("report_id, report_type, signature, event_count, period_label, created_at, payload")
       .eq("report_id", parsed.reportId)
       .maybeSingle();
 
@@ -97,7 +97,8 @@ serve(async (req) => {
       buildVerificationResult(
         parsed.reportId,
         parsed.signature,
-        (data as SignatureRow | null) ?? null
+        (data as SignatureRow | null) ?? null,
+        parsed.fileHash
       )
     );
   } catch (e) {
