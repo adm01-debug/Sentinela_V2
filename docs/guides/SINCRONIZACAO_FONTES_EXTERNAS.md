@@ -14,7 +14,10 @@ colaborador ou o mesmo produto.
 | Produtos e como podem ser personalizados                | `Promo_Gifts_V4`          | `v_products_complete`, `product_print_positions` | `produtos_espelho`, `produto_tecnicas_espelho` |
 
 Nenhuma dessas tabelas de espelho aceita escrita pela aplicação: as políticas de
-RLS liberam apenas `SELECT` para usuários autenticados. A escrita existe somente
+RLS liberam apenas `SELECT` para usuários autenticados **com papel `admin`**
+(E039, migration `20270102090000_espelhos_leitura_admin.sql`): a tela de fontes
+é administrativa e as bases trazem clientes, contatos e colaboradores de outros
+sistemas. Usuário comum lê 0 linhas; `anon` não tem grant. A escrita existe somente
 no caminho `service_role` da edge function `sync-fonte-externa` (upsert em lote)
 e na função `fn_vincular_contatos_espelho`.
 
