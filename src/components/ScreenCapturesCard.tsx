@@ -192,13 +192,7 @@ function ScreenCapturesCardBase() {
 
       if (matchedKeyword) {
         const severityColor =
-          matchedKeyword.severity === "critical"
-            ? "bg-destructive/30 border-destructive"
-            : matchedKeyword.severity === "high"
-              ? "bg-warning/30 border-warning"
-              : matchedKeyword.severity === "medium"
-                ? "bg-info/30 border-info"
-                : "bg-muted border-muted-foreground/40";
+          SEVERITY_HIGHLIGHT[normalizeSeverity(matchedKeyword.severity) ?? "low"];
 
         return (
           <TooltipProvider key={i}>
