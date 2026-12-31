@@ -4,9 +4,9 @@
 |---|---|
 | nome | siem-forwarder |
 | status | ACTIVE |
-| versão | 580 |
+| versão | 581 |
 | verify_jwt | não |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_5b992494-a4cd-40e1-bd27-05d9b18accf6_580/source/supabase/functions/siem-forwarder/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_5b992494-a4cd-40e1-bd27-05d9b18accf6_581/source/supabase/functions/siem-forwarder/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/siem-forwarder |
 | fonte no repo | `supabase/functions/siem-forwarder/` |

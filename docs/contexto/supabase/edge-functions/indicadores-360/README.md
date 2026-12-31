@@ -4,9 +4,9 @@
 |---|---|
 | nome | indicadores-360 |
 | status | ACTIVE |
-| versão | 27 |
+| versão | 28 |
 | verify_jwt | não |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_284bb843-c581-435c-9a2e-30ebbf9ad4cf_27/source/supabase/functions/indicadores-360/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_284bb843-c581-435c-9a2e-30ebbf9ad4cf_28/source/supabase/functions/indicadores-360/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/indicadores-360 |
 | fonte no repo | `supabase/functions/indicadores-360/` |
