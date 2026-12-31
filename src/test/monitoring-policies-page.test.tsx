@@ -55,10 +55,7 @@ vi.mock("@/hooks/useMonitoringPoliciesPage", () => ({
     isCreating: false,
     isUpdating: false,
     isDeleting: false,
-    handleOpenCreate: noop,
     handleOpenEdit: noop,
-    handleCloseDialog: noop,
-    handleSubmit: noop,
     handleDelete: noop,
   }),
 }));
@@ -85,16 +82,36 @@ describe("MonitoringPoliciesPage", () => {
     expect(screen.getByText(/Nenhuma política cadastrada/i)).toBeInTheDocument();
   });
 
-  it("lista as politicas com captura, aplicacao e coleta", () => {
+  it("lista as politicas com captura, teclado e status", () => {
     mockPolicies = [basePolicy];
     mockStats = { total: 1, active: 1, withScreenshots: 1, withLocation: 0 };
     mockLoading = false;
     renderPage();
     expect(screen.getByText("Comercial")).toBeInTheDocument();
     expect(screen.getByText("a cada 300s")).toBeInTheDocument();
-    expect(screen.getByText("Todos")).toBeInTheDocument();
-    expect(screen.getByText("Apps")).toBeInTheDocument();
-    expect(screen.queryByText(/Nenhuma política cadastrada/i)).not.toBeInTheDocument();
+    expect(screen.getByText("Teclado")).toBeInTheDocument();
+    expect(screen.getByText("Desligado")).toBeInTheDocument();
+    expect(screen.queryByText(/Nenhuma pol?tica cadastrada/i)).not.toBeInTheDocument();
+  });
+
+  it("nao mostra controles que o agente nao le (local, sites, aplicativos, horario, equipe)", () => {
+    mockPolicies = [basePolicy];
+    mockStats = { total: 1, active: 1, withScreenshots: 1, withLocation: 0 };
+    mockLoading = false;
+    renderPage();
+    for (const texto of [/Localiza/i, /Sites/, /Apps/, /Aplica..o/, /hor.rio/i, /equipe/i]) {
+      expect(screen.queryByText(texto)).not.toBeInTheDocument();
+    }
+    expect(screen.queryByText(/lida pelo agente/i)).not.toBeInTheDocument();
+  });
+
+  it("oferece atalho para a privacidade das capturas", () => {
+    mockPolicies = [];
+    mockStats = emptyStats;
+    mockLoading = false;
+    renderPage();
+    const link = screen.getByRole("link", { name: /Editar captura de tela/i });
+    expect(link).toHaveAttribute("href", "/admin/screen-capture-privacy");
   });
 
   it("mostra loading enquanto carrega", () => {
