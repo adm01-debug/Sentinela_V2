@@ -48,14 +48,14 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-0786 | Módulos entregues sem nenhum dado porque nenhum agente envia… | ⚠️ | E080, E105 · D10 |
 | LB-0787 | Fechamento mensal de custo e região de dados dependem de clique… | 🟨 | E149 · D14 |
 | LB-0788 | Nenhuma restauração de backup foi testada | ❌ | E163 · D15 |
-| LB-0807 | Entrar com SSO e SCIM prontos, sem provedor cadastrado nem… | 🔑 | E044 · D02 |
+| LB-0807 | Entrar com SSO e SCIM prontos, sem provedor cadastrado nem… | PARCIAL (E044) | E044 |
 | LB-0811 | Instalador do agente não é publicado nem assinado; atualização… | 🟨 | E077, E087, E088 · D07 |
 | LB-0815 | Interruptores '2FA obrigatório' e 'lista de IP' ainda sem efeito | 🟨 | E046, E047, E048, E049 · D17 |
 | LB-0843 | Tela e documentos ainda citam expurgo automático diário que não… | 📄 | E017 |
 | LB-0877 | Renomear departamento desliga os funcionários dele em silêncio | 🟨 | E141 |
 | LB-0948 | LiveViewCard repete a resolução de URL da captura em vez de… | 🟨 | E172 |
-| LB-1018a | Login SSO pronto no código, mas SAML está desligado e nunca foi… | 🔑 | E044 · D02 |
-| LB-1018b | Quem entrar por SSO fica sem empresa e sem o papel configurado | 🟨 | E044 · D02 |
+| LB-1018a | Login SSO pronto no código, mas SAML está desligado e nunca foi… | PARCIAL (E044) | E044 |
+| LB-1018b | Quem entrar por SSO fica sem empresa e sem o papel configurado | PARCIAL (E044) | E044 |
 | LB-1021 | Exclusão LGPD apaga as linhas e deixa imagens e vídeos no… | 🟨 | E055 · D18 |
 | LB-1079a | Políticas de Monitoramento salvam 10 controles que o agente não… | 🟨 | E014, E094 |
 | LB-1079b | Editar '`screen_capture`' em Políticas de Monitoramento apaga… | 🟨 | E064 |
@@ -260,14 +260,14 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | RM-0079a | Políticas de retenção cadastradas não são aplicadas por nenhuma… | ❔ | E017 · D20 |
 | RM-0079b | Termo assinado promete apagar a gravação em 7 dias, e nada a… | ❔ | E012 · D20 |
 | RM-0081 | Trilha de auditoria não tem cópia fora do banco (bucket WORM… | 🟨 | E062 · D06 |
-| RM-0098 | Login único SAML não funciona: está desligado no projeto e a… | 🔑 | E044 · D02 |
-| RM-0099 | OIDC corporativo consta como entregue, mas todo cadastro é… | 🟨 | E044 · D02 |
+| RM-0098 | Login único SAML não funciona: está desligado no projeto e a… | PARCIAL (E044) | E044 |
+| RM-0099 | OIDC corporativo consta como entregue, mas todo cadastro é… | PARCIAL (E044) | E044 |
 | RM-0100a | Salvar região da empresa sempre falha no banco | RESOLVIDO (E034) | E034 · D27 |
 | RM-0100b | Roteamento por região é só cadastro: nenhum upload consulta a… | RESOLVIDO (E034) | E034 · D27 |
 | RM-0101 | Recuperação de desastre nunca foi ensaiada: RTO e RPO são só… | ⚠️ | E163 · D15 |
 | RM-0102 | Limite de requisições por plano vale em uma única função | 🟨 | E125 |
 | RM-0103 | Fechamento mensal do FinOps depende de clique | 🟨 | E149 · D14 |
-| RM-0107 | SCIM nunca foi ligado a um provedor de identidade; certificação… | 🔑 | E044 · D02 |
+| RM-0107 | SCIM nunca foi ligado a um provedor de identidade; certificação… | PARCIAL (E044) | E044 |
 | RM-0118 | Botão Modo de Calibração do UEBA não faz nada | 🟨 | E020 |
 | RM-0153 | Painel de normas marca como atendido o que não funciona | 🟨 | E018 |
 | RR-0022 | `ROADMAP.md` da raiz parou em abril de 2026 | 📄 | E177 |
