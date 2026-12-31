@@ -79,7 +79,6 @@ export const ROUTE_NAMES: Record<string, RouteName> = {
   "/admin/dlp/keywords": { name: "Palavras sensíveis" },
   "/admin/retention": { name: "Retenção de dados" },
   "/admin/policy-exemptions": { name: "Isenções de aceite" },
-  "/admin/keystrokes": { name: "Detalhe de digitação" },
   "/admin/siem": { name: "Conectores SIEM" },
   "/admin/mitre": { name: "Classificação MITRE ATT&CK" },
   "/admin/dlp/fingerprints": { name: "Documentos protegidos (DLP)" },

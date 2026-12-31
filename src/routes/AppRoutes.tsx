@@ -88,7 +88,6 @@ const ProcessMiningPage = lazy(() => import("@/pages/admin/ProcessMiningPage"));
 const IntegrationMiningPage = lazy(() => import("@/pages/admin/IntegrationMiningPage"));
 const CoachingNudgesPage = lazy(() => import("@/pages/admin/CoachingNudgesPage"));
 const PolicyExemptionsPage = lazy(() => import("@/pages/admin/PolicyExemptionsPage"));
-const KeystrokeDetailsPage = lazy(() => import("@/pages/admin/KeystrokeDetailsPage"));
 const SIEMPage = lazy(() => import("@/pages/admin/SIEMPage"));
 const MitreMappingPage = lazy(() => import("@/pages/admin/MitreMappingPage"));
 const DlpFingerprintsPage = lazy(() => import("@/pages/admin/DlpFingerprintsPage"));
@@ -571,16 +570,9 @@ export const AppRoutes = () => (
               </AdminGuard>
             }
           />
-          {/* keystroke_details tem RLS admin-only (SELECT/INSERT) e guarda uma
-              linha por tecla; o detalhe nao existia em nenhuma tela. */}
-          <Route
-            path="/admin/keystrokes"
-            element={
-              <AdminGuard>
-                <KeystrokeDetailsPage />
-              </AdminGuard>
-            }
-          />
+          {/* E030/D16: o agente nao envia tecla nenhuma, so a contagem (keystroke_logs);
+              a tela de detalhe saiu do menu e o link antigo leva para /activities. */}
+          <Route path="/admin/keystrokes" element={<Navigate to="/activities" replace />} />
           {/* siem_connectors aceita escrita admin por RLS e os triggers de
               enqueue_siem_event (ADR-008) alimentam a fila por conector. */}
           <Route

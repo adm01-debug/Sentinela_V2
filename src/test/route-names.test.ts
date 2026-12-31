@@ -67,7 +67,6 @@ const ROTAS_DO_MENU = [
   "/admin/dlp/keywords",
   "/admin/retention",
   "/admin/policy-exemptions",
-  "/admin/keystrokes",
   "/admin/siem",
   "/admin/mitre",
   "/admin/dlp/fingerprints",
