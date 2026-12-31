@@ -97,8 +97,8 @@ html {
 
   /* Camadas de empilhamento */
   --z-index-dropdown: 30;
+  --z-index-nav: 40;
   --z-index-sticky: 40;
-  --z-index-overlay: 50;
   --z-index-modal: 60;
   --z-index-popover: 70;
   --z-index-toast: 80;
