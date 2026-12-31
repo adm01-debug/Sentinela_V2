@@ -51,8 +51,14 @@ describe("login federado ponta a ponta", () => {
     );
   });
 
-  it("o painel avisa que OIDC nao loga neste ambiente", () => {
-    expect(admin).toContain('form.protocol === "oidc"');
+  it("o painel nao oferece OIDC e avisa que o login SSO esta desligado e que grupos so valem com SCIM", () => {
+    expect(admin).not.toContain('value="oidc"');
     expect(admin.toLowerCase()).toContain("saml");
+    expect(admin).toContain("desligado");
+    expect(admin).toContain("SCIM");
+  });
+
+  it("o retorno do provedor e o ACS SAML do Supabase Auth", () => {
+    expect(hook).toContain("/auth/v1/sso/saml/acs");
   });
 });

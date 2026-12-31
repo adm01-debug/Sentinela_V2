@@ -240,6 +240,20 @@ export default function SsoSettingsPage() {
         </div>
       </div>
 
+      <Card className="border-warning/50">
+        <CardContent className="pt-4 text-sm">
+          <p>
+            O login SSO empresarial está desligado neste ambiente (SAML não habilitado no
+            Supabase Auth). Enquanto estiver desligado, o botão não aparece na tela de entrada e
+            nenhum provedor aceita login. O cadastro abaixo fica pronto para quando for ligado.
+          </p>
+          <p className="text-muted-foreground mt-2">
+            Só há provisionamento automático de contas e de grupos pelo SCIM. O papel padrão do
+            provedor e o mapeamento de grupos só valem para usuários criados pelo SCIM.
+          </p>
+        </CardContent>
+      </Card>
+
       <Tabs defaultValue="providers">
         <TabsList>
           <TabsTrigger value="providers">
@@ -469,8 +483,9 @@ export default function SsoSettingsPage() {
             <CardHeader>
               <CardTitle className="text-base">Novo mapeamento</CardTitle>
               <CardDescription>
-                Grupo do IdP → papel no Sentinela. Grupo sem mapeamento cai no papel padrão do
-                provedor (nunca em admin).
+                Grupo do IdP → papel no Sentinela, aplicado aos usuários provisionados pelo SCIM.
+                Grupo sem mapeamento cai no papel padrão do provedor (nunca em admin). Sem SCIM,
+                o mapeamento não tem efeito.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap items-end gap-2">
@@ -550,7 +565,7 @@ export default function SsoSettingsPage() {
           {mappings.length === 0 ? (
             <EmptyState
               title="Nenhum grupo mapeado"
-              description="Todos os usuários provisionados ficam com o papel padrão do provedor."
+              description="Todos os usuários provisionados pelo SCIM ficam com o papel padrão do provedor. O mapeamento de grupos só vale com SCIM."
             />
           ) : (
             <Table>
@@ -635,16 +650,8 @@ export default function SsoSettingsPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="saml">SAML 2.0</SelectItem>
-                  <SelectItem value="oidc">OIDC</SelectItem>
                 </SelectContent>
               </Select>
-              {form.protocol === "oidc" && (
-                <p className="text-muted-foreground mt-2 text-xs">
-                  O login federado deste ambiente publica apenas SAML: o Supabase Auth recusa
-                  provedor OIDC, então o cadastro fica salvo aqui mas não aceita login até o IdP
-                  expor SAML.
-                </p>
-              )}
             </div>
             <div className="sm:col-span-2">
               <Label>Domínios de e-mail</Label>

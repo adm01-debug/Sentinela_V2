@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Building2, Loader2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import { fetchSamlEnabled } from "@/hooks/useSsoProviders";
 
 type SsoProvider = {
   provider_id?: string;
@@ -25,6 +26,17 @@ export function SsoLoginButton() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [samlEnabled, setSamlEnabled] = useState(false);
+
+  useEffect(() => {
+    let activo = true;
+    void fetchSamlEnabled().then((ligado) => {
+      if (activo) setSamlEnabled(ligado);
+    });
+    return () => {
+      activo = false;
+    };
+  }, []);
 
   async function handleSso() {
     setError(null);
@@ -63,6 +75,8 @@ export function SsoLoginButton() {
       setLoading(false);
     }
   }
+
+  if (!samlEnabled) return null;
 
   if (!open) {
     return (

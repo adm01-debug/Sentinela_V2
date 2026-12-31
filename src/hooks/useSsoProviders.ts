@@ -80,7 +80,27 @@ export function scimEndpoints(supabaseUrl: string) {
 
 /** URL do ACS/Redirect que o Supabase Auth usa no login federado. */
 export function ssoCallbackUrl(supabaseUrl: string) {
-  return `${supabaseUrl.replace(/\/$/, "")}/auth/v1/sso`;
+  return `${supabaseUrl.replace(/\/$/, "")}/auth/v1/sso/saml/acs`;
+}
+
+/**
+ * Le GET /auth/v1/settings (publico, so a chave anon): `saml_enabled` so vira
+ * true quando o SAML esta ligado no projeto. Em erro devolve false (esconde).
+ */
+export async function fetchSamlEnabled(): Promise<boolean> {
+  const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+  const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+  if (!url || !key) return false;
+  try {
+    const resp = await fetch(`${url.replace(/\/$/, "")}/auth/v1/settings`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    if (!resp.ok) return false;
+    const data = (await resp.json()) as { saml_enabled?: boolean };
+    return data.saml_enabled === true;
+  } catch {
+    return false;
+  }
 }
 
 export function splitDomains(value: string): string[] {

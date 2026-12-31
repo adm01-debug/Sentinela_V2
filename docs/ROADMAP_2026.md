@@ -95,8 +95,8 @@ Linux Agent      SIEM Sentinel    DSAR LGPD         Hardening
 | Épico                    | Entregável                                                          |
 | ------------------------ | ------------------------------------------------------------------- |
 | SCIM 2.0 Provisioning    | `scim-v2` (Users + Groups) compatível com Okta, Azure AD, Workday   |
-| SAML 2.0 SSO             | Supabase Auth SAML; metadata XML por empresa; JIT provisioning      |
-| OIDC Enterprise          | IdP-initiated com claims customizados (role mapping)                |
+| SAML 2.0 SSO             | Supabase Auth SAML; metadata XML por empresa; DESLIGADO hoje (`saml_enabled`=false, E044); JIT so com SCIM |
+| OIDC Enterprise          | NAO aplicavel (E044): Supabase Auth recusa OIDC; so SAML 2.0 via SCIM/mapeamento de grupos |
 | Multi-Region Routing     | `company_regions` (BR/US/EU); roteamento de uploads; data residency |
 | HA & Failover Docs       | Runbook RTO/RPO; testes de failover documentados                    |
 | API Rate Limiting Tiered | Middleware com limites por plano (free/pro/enterprise)              |
@@ -104,8 +104,8 @@ Linux Agent      SIEM Sentinel    DSAR LGPD         Hardening
 
 ### Métricas de Sucesso
 
-- SCIM certificado em ≥2 IdPs (Okta + Azure AD)
-- SAML SSO ativo em ≥1 cliente piloto
+- SCIM: provisionamento de contas e grupos existe (`scim-v2`); certificacao em 2 provedores nao se aplica hoje (nunca rodou contra IdP real)
+- SAML SSO ativo: DESLIGADO por decisao D02/E044 (so ligar com credencial do dono e plano adequado)
 - Data residency documentada e auditável
 
 ---
