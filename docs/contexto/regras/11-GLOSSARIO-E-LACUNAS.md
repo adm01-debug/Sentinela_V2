@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `367ba9f900` · branch `main` · 2026-12-31 15:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e0ff8240a` · branch `main` · 2026-12-31 19:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -350,7 +350,6 @@ _nenhum item encontrado_
 | coluna | coluna `company_id` usada no código não existe no schema de `slack_notification_dlq` |  |
 | coluna | coluna `full_name` usada no código não existe no schema de `employees` |  |
 | coluna | coluna `user_id` usada no código não existe no schema de `employees` |  |
-| coluna | coluna `company_id` usada no código não existe no schema de `profiles` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `dashboard_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
@@ -358,7 +357,6 @@ _nenhum item encontrado_
 | tabela | tabela `fantasma` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `fixture_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `ghost_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
-| tabela | tabela `keystrokes` usada no código não existe nas migrations/types do repo | `supabase/functions/coaching-nudge/index.ts` |
 | tabela | tabela `payments` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `runtime_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |

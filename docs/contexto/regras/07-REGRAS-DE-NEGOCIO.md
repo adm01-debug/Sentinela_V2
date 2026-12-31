@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `367ba9f900` · branch `main` · 2026-12-31 15:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e0ff8240a` · branch `main` · 2026-12-31 19:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2647,6 +2647,8 @@ _nenhum item encontrado_
 | `RAIO_TERRA_METROS` | `6371000` | `supabase/functions/check-geofence/geoRules.ts` |
 | `TOLERANCIA_METROS` | `0.01` | `supabase/functions/check-geofence/geoRules.ts` |
 | `JANELA_PADRAO_DIAS` | `14` | `supabase/functions/coaching-nudge/index.ts` |
+| `PAGINA` | `1000` | `supabase/functions/coaching-nudge/index.ts` |
+| `TETO_REGISTROS` | `20` | `supabase/functions/coaching-nudge/index.ts` |
 | `MAX_ROWS_PER_TARGET` | `5000` | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
 | `MAX_LOTE` | `500` | `supabase/functions/dlp-incident-report/incidentRules.ts` |
 | `TAMANHO_DO_BLOCO` | `200` | `supabase/functions/dlp-incident-report/incidentRules.ts` |
@@ -2744,9 +2746,7 @@ _nenhum item encontrado_
 | `LIMIAR_ATIVIDADE_MINIMA` | `10` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | `FRACAO_SEM_COBERTURA` | `0.2` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | `AMOSTRA_MINIMA_ATIVIDADES` | `50` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| `MEDIA_TAXII` | `"application/stix+json;version=2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
-| `TAXII_VERSAO` | `"2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
-| … +14 linhas — lista completa em `context.json` | | |
+| … +16 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2954,7 +2954,6 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/agent-collector/index.ts` |
 | 1 | `supabase/functions/behavior-pattern/index.ts` |
 | 500 | `supabase/functions/coaching-nudge/index.ts` |
-| 5000 | `supabase/functions/coaching-nudge/index.ts` |
 | 1 | `supabase/functions/health-check/index.ts` |
 | 200 | `supabase/functions/ingest-file-transfer/index.ts` |
 | 1 | `supabase/functions/live-view-agent/index.ts` |
@@ -3332,7 +3331,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2764 testes em 243 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2772 testes em 244 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3375,12 +3374,12 @@ _nenhum item encontrado_
 | `src/test/sentiment-wiring.test.ts` | 18 | sentimento de colaboracao - banco · a funcao de pontuacao devolve NULL sem sinal, nunca 0 · prende a nota de um evento em -10..10 · RPC por pessoa expoe cobertura e confiabilidade … |
 | `desktop-agent/src/services/ocrCloud.test.ts` | 17 | decidirFallbackNuvem · nao chama a nuvem quando o local deu conta · nao chama a nuvem com OCR desligado por configuracao · manda para a nuvem quando nao ha motor local … |
 | `src/test/screen-capture-privacy.test.ts` | 17 | redactImage · pinta só a região pedida e devolve quantos retângulos aplicou · recorta região que passa dos limites da imagem · ignora região de tamanho zero: nada é pintado e nada vira  … |
+| `src/test/session-devices.test.tsx` | 17 | describeDevice · identifica Chrome no Windows · identifica Edge antes de Chrome · identifica iPhone com Safari … |
 | `src/test/supabase-integration.test.ts` | 17 | Database Table Operations · Table: ${table} · should SELECT from table · should handle empty result … |
 | `src/test/work-schedules-operations.test.tsx` | 17 | Escalas de trabalho - camada de operacoes · converte o formulario para as colunas reais de work_schedules · le as atribuicoes com nome do funcionario e da escala · grava a atribuicao em employee_schedules … |
 | `src/test/compliance-evidencia.test.tsx` | 16 | useCompliance · a trilha imutavel entra como item medido quando a cadeia esta intacta · cadeia adulterada e NAO CONFORME, com o numero de elos · registro redigido pelo titular nao conta como adulteracao … |
 | `src/test/dashboard-dados-reais.test.tsx` | 16 | useDepartmentDistribution · agrupa funcionarios ativos por departamento e nomeia os sem departamento · filtro de departamento nas consultas do dashboard · nao restringe nada quando o filtro e  … |
 | `src/test/escopo-service-role.test.ts` | 16 | ri[REDACTED] não cruza empresa · usa o resultado de requireUserOrServiceRole em vez de descartá-lo · resolve a empresa do chamador · as quatro leituras de telemetria passam pelo filtro de empresa … |
-| `src/test/session-devices.test.tsx` | 16 | describeDevice · identifica Chrome no Windows · identifica Edge antes de Chrome · identifica iPhone com Safari … |
 | `src/lib/__tests__/pacotePericial.test.ts` | 15 | pacote pericial - hash · sha256Hex bate com o vetor conhecido  · serializarDigest ordena por nome, para o perito recalcular · digest do conjunto muda se qualquer arquivo mudar … |
 | `src/test/breadcrumbs.test.tsx` | 15 | Breadcrumbs Component · hides on dashboard route · hides on root route · shows home link on single-segment routes like /employees … |
 | `src/test/forms.test.tsx` | 15 | Form Components · FormInput · renders with label and required indicator · shows error state … |
@@ -3405,6 +3404,7 @@ _nenhum item encontrado_
 | `e2e/guards.spec.ts` | 11 | segundo fator · conta com 2FA cadastrado ve o pedido de codigo antes do app · codigo incompleto mantem o botao de verificar desabilitado · telas de admin … |
 | `src/hooks/__tests__/useOcrTelemetria.test.ts` | 11 | percentil · lista vazia devolve 0 · uma amostra devolve ela mesma · P95 fica entre o penultimo e o ultimo em 20 amostras … |
 | `src/test/alertas-por-empresa.test.tsx` | 11 | leitura da configuracao de alerta · filtra o tipo e faz a linha da empresa vencer a global · sem linha nenhuma devolve o padrao, sem quebrar a tela · falha de consulta propaga como erro, nao como ausencia de configuracao … |
+| `src/test/coaching-nudges-wiring.test.ts` | 11 | coaching e nudges · a tabela nasce com RLS e sem acesso anonimo · o unico por empresa/colaborador/nudge impede repetir o mesmo empurrao · as regras puras cobrem os tres tons … |
 | `src/test/pwa-instalavel.test.ts` | 11 | PWA instalavel · index.html linka o manifest · manifest tem os campos que o navegador exige para instalar · todo icone declarado no manifest existe de verdade … |
 | `src/test/roles.test.ts` | 11 | Roles & Permissions · Role Membership Check · should check role membership · should handle empty roles … |
 | `src/test/shortcuts-seo.test.ts` | 11 | formatShortcutKey · formats simple key · formats alt combo · formats ctrl+shift combo … |
@@ -3420,7 +3420,6 @@ _nenhum item encontrado_
 | `src/test/process-mining-wiring.test.ts` | 10 | mineracao de processos e ROI · deriva o caminho dos carimbos reais, sem coletar evento novo · expõe quebra de ordem em vez de escondê-la · ROI conta so incidente resolvido … |
 | `src/test/resolve-display-urls.test.ts` | 10 | resolveDisplayUrls · URL absoluta passa direto, sem chamar o storage · caminho de bucket ganha URL assinada, em UMA chamada para N caminhos · mistura absoluta e caminho na mesma lista, cada uma resolvida do jeito certo … |
 | `src/test/benchmarking-wiring.test.ts` | 9 | benchmarking normalizado entre setores · normaliza por jornada e nao por segundos absolutos · o indice compara com a media da empresa · setor vem de team_members -> teams, com bucket para quem nao tem equipe … |
-| `src/test/coaching-nudges-wiring.test.ts` | 9 | coaching e nudges · a tabela nasce com RLS e sem acesso anonimo · o unico por empresa/colaborador/nudge impede repetir o mesmo empurrao · as regras puras cobrem os tres tons … |
 | `src/test/employee-stats-panel.test.tsx` | 9 | EmployeeStatsPanel · exibe as seis metricas reais em vez do texto  · distingue zero medido de ausencia de coleta · nao mostra o aviso de ausencia de coleta quando ha atividade … |
 | `src/test/focus-time-wiring.test.ts` | 9 | focus time - derivado da atividade ja coletada · deriva de keystroke_logs, nao cria coleta nova · isola por empresa e recusa quem nao pertence · usa os limiares configurados por empresa com default … |
 | `src/test/plan-change-requests.test.tsx` | 9 | usePlanChangeRequests · expõe o pedido pendente do usuário · grava o pedido com empresa, plano atual e status padrão do banco · não duplica pedido pendente: 23505 vira aviso, não erro … |
@@ -3502,6 +3501,7 @@ _nenhum item encontrado_
 | `src/test/rate-limit-violations-contract.test.tsx` | 5 | rate_limit_violations - contrato com o banco · le a tabela rate_limit_violations com as colunas que existem · propaga erro do banco em vez de devolver lista vazia · useRateLimitStats - fonte dos bloqueios … |
 | `src/test/reset-password-page.test.tsx` | 5 | ResetPasswordPage · mostra link invalido quando nao existe sessao de recovery · mostra erro quando o hash traz link expirado · troca a senha quando existe sessao de recovery … |
 | `src/test/rota-politicas-monitoramento.test.ts` | 5 | rota publica /monitoring-policies · registra a rota publica fora dos guards · a rota publica nao esta dentro do bloco protegido por AuthGuard · a pagina nao importa supabase: precisa abrir sem sessao … |
+| `src/test/sanitize-html.test.ts` | 5 | sanitizeHtml · remove o que executa codigo ou imita a tela · mantem a formatacao do relatorio · aceita texto puro (resumo sem HTML) … |
 | `src/test/violation-rules-page.test.tsx` | 5 | ViolationRulesPage · oferece os tipos aceitos pelo banco e nenhum tipo inexistente · abre o formulario de criacao e so salva com valor preenchido · lista a regra com severidade e permite alternar o status … |
 | `e2e/auth.spec.ts` | 4 | deve exibir o formulario de login · deve barrar o envio com campos vazios · deve rejeitar email com formato invalido · deve alternar a visibilidade da senha |
 | `e2e/verify-report.spec.ts` | 4 | exibe o formulario de verificacao sem exigir login · botao de verificar so habilita com ID preenchido · ID so com espacos mantem o botao desabilitado · a assinatura SHA-256 e opcional |
@@ -4014,6 +4014,7 @@ _nenhum item encontrado_
 | estava no limite. | `supabase/functions/check-geofence/geoRules.ts` |
 | * Regra que faltava: a distancia de uma violacao de cerca OBRIGATORIA e medida | `supabase/functions/check-geofence/geoRules.ts` |
 | // Regra de nao repetir: o nudge e upsert por (company_id, employee_id, | `supabase/functions/coaching-nudge/index.ts` |
+| Usuario sem empresa nao pode escolher uma pelo corpo do pedido. | `supabase/functions/coaching-nudge/index.ts` |
 | * Antes desta funcao, dos seis `data_type` aceitos pela tabela apenas dois | `supabase/functions/data-retention-enforcer/index.ts` |
 | e `security_violations` cresciam sem limite, e a politica que o admin | `supabase/functions/data-retention-enforcer/index.ts` |
 | Seleciona os ids antes de apagar: `delete().select('id')` sem limite | `supabase/functions/data-retention-enforcer/index.ts` |
@@ -4051,5 +4052,4 @@ _nenhum item encontrado_
 | empurrava o limite superior para o dia seguinte em UTC e o ultimo dia do | `supabase/functions/generate-report/index.ts` |
 | inicio do dia em UTC no limite superior, entao o dia final ficava de fora | `supabase/functions/generate-report/reportRules.ts` |
 | Devolve `null` quando nao ha calculo para o valor -- o chamador deve recusar | `supabase/functions/generate-report/reportRules.ts` |
-| `attendance_records`, e comparar com ISO completo empurra o limite superior | `supabase/functions/generate-report/reportRules.ts` |
-| … +148 linhas — lista completa em `context.json` | |
+| … +149 linhas — lista completa em `context.json` | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "367ba9f900536badf77e0352e979ba3225e877a1",
+  "sha": "6e0ff8240ac89281462d003efe4c28aec76946b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-31 15:31 UTC",
-  "files_total": 2538,
-  "code_files": 1850,
-  "code_lines": 282907
+  "generated_at": "2026-12-31 19:32 UTC",
+  "files_total": 2540,
+  "code_files": 1852,
+  "code_lines": 283022
  },
  "version": "1.3.2",
- "facts_hash": "17b67195d37e5237",
+ "facts_hash": "61a32df7991d18b6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 790,
+   ".ts": 792,
    ".tsx": 509,
    ".sql": 494,
    ".mjs": 43,
@@ -34442,7 +34442,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "/reports/custom",
@@ -35185,7 +35185,7 @@
      "coaching_nudges",
      "cron_secrets",
      "employees",
-     "keystrokes"
+     "keystroke_logs"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -40235,7 +40235,7 @@
   {
    "module": "src/hooks",
    "files": 191,
-   "lines": 32806,
+   "lines": 32807,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40599,8 +40599,8 @@
   },
   {
    "module": "src/lib",
-   "files": 48,
-   "lines": 4843,
+   "files": 49,
+   "lines": 4858,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -40615,6 +40615,7 @@
     "performanceBudget.ts: createRenderTracker, auditPerformanceBudget, initPerformanceMonitoring",
     "queryClient.ts: CACHE_TIMES, REFETCH_INTERVALS, queryKeys, queryClient, queryPresets, invalidateRelated",
     "requestDedup.ts: dedup, withDedup, clearDedup, requestDedup",
+    "sanitizeHtml.ts: sanitizeHtml",
     "schemas.ts: emailSchema, passwordSchema, nameSchema, idSchema, dateSchema, phoneSchema",
     "securityHeaders.ts: applySecurityHeaders",
     "sentryPrivacidade.ts: mascararTexto, limparTexto, mascararValor, semQueryString, limparSpan, TETO_EVENTOS_POR_JANELA",
@@ -40654,6 +40655,7 @@
     "@tanstack/react-query",
     "@testing-library/react",
     "clsx",
+    "dompurify",
     "node:crypto",
     "node:zlib",
     "react",
@@ -40675,6 +40677,7 @@
     "src/lib/performanceBudget.ts",
     "src/lib/queryClient.ts",
     "src/lib/requestDedup.ts",
+    "src/lib/sanitizeHtml.ts",
     "src/lib/schemas.ts",
     "src/lib/securityHeaders.ts",
     "src/lib/sentryPrivacidade.ts",
@@ -40719,7 +40722,7 @@
   {
    "module": "src/pages",
    "files": 144,
-   "lines": 43188,
+   "lines": 43190,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41046,8 +41049,8 @@
   },
   {
    "module": "src/test",
-   "files": 156,
-   "lines": 25363,
+   "files": 157,
+   "lines": 25438,
    "tables": [
     "application_rules",
     "badges",
@@ -41382,7 +41385,7 @@
   {
    "module": "supabase/functions",
    "files": 333,
-   "lines": 51460,
+   "lines": 51482,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41418,7 +41421,6 @@
     "geofence_violations",
     "geofences",
     "keystroke_logs",
-    "keystrokes",
     "live_view_audit",
     "live_view_sessions",
     "login_security_events",
@@ -42632,6 +42634,7 @@
      "src/services/employeeService.ts",
      "src/test/data-operations.test.ts",
      "supabase/functions/behavior-pattern/index.ts",
+     "supabase/functions/coaching-nudge/index.ts",
      "supabase/functions/generate-insights/index.ts",
      "supabase/functions/generate-report/index.ts",
      "supabase/functions/natural-language-query/index.ts",
@@ -42644,11 +42647,6 @@
     ],
     "insert": [
      "supabase/functions/agent-collector/index.ts"
-    ]
-   },
-   "keystrokes": {
-    "select": [
-     "supabase/functions/coaching-nudge/index.ts"
     ]
    },
    "live_view_audit": {
@@ -42878,7 +42876,6 @@
    },
    "profiles": {
     "select": [
-     "src/hooks/useCoachingNudges.ts",
      "src/hooks/useLiveViewReport.ts",
      "src/hooks/useUsers.ts",
      "src/hooks/useViolationActions.ts",
@@ -44210,18 +44207,13 @@
    "keystroke_logs": [
     "active_time_seconds",
     "app_name",
+    "company_id",
     "created_at",
     "device",
     "employee_name",
     "id",
     "idle_time_seconds",
     "keystrokes_count",
-    "recorded_at"
-   ],
-   "keystrokes": [
-    "active_time_seconds",
-    "employee_id",
-    "idle_time_seconds",
     "recorded_at"
    ],
    "live_view_audit": [
@@ -44336,7 +44328,6 @@
     "ativo"
    ],
    "profiles": [
-    "company_id",
     "department",
     "email",
     "external_id",
@@ -45314,6 +45305,7 @@
    ],
    "get_user_company_id": [
     "src/hooks/useAppConfigPage.ts",
+    "src/hooks/useCoachingNudges.ts",
     "src/hooks/useFeatureFlagsPage.ts",
     "src/hooks/useRateLimit.ts",
     "src/hooks/useThreatIntel.ts",
@@ -45951,7 +45943,6 @@
    "fantasma",
    "fixture_table",
    "ghost_table",
-   "keystrokes",
    "payments",
    "runtime_table",
    "so_teste",
@@ -46079,10 +46070,6 @@
    {
     "table": "employees",
     "column": "user_id"
-   },
-   {
-    "table": "profiles",
-    "column": "company_id"
    }
   ]
  },
@@ -52434,6 +52421,10 @@
    {
     "file": "supabase/functions/coaching-nudge/index.ts",
     "text": "// Regra de nao repetir: o nudge e upsert por (company_id, employee_id,"
+   },
+   {
+    "file": "supabase/functions/coaching-nudge/index.ts",
+    "text": "Usuario sem empresa nao pode escolher uma pelo corpo do pedido."
    },
    {
     "file": "supabase/functions/data-retention-enforcer/index.ts",
@@ -63209,6 +63200,16 @@
     "value": "14"
    },
    {
+    "file": "supabase/functions/coaching-nudge/index.ts",
+    "name": "PAGINA",
+    "value": "1000"
+   },
+   {
+    "file": "supabase/functions/coaching-nudge/index.ts",
+    "name": "TETO_REGISTROS",
+    "value": "20"
+   },
+   {
     "file": "supabase/functions/data-retention-enforcer/retentionRules.ts",
     "name": "MAX_ROWS_PER_TARGET",
     "value": "5000"
@@ -73724,6 +73725,14 @@
    },
    {
     "file": "src/test/coaching-nudges-wiring.test.ts",
+    "name": "edge e hook so usam tabelas que existem nos tipos do banco"
+   },
+   {
+    "file": "src/test/coaching-nudges-wiring.test.ts",
+    "name": "a empresa vem de get_user_company_id, nao de profiles"
+   },
+   {
+    "file": "src/test/coaching-nudges-wiring.test.ts",
     "name": "a tela consome o hook e trata erro, vazio e carregamento"
    },
    {
@@ -79311,6 +79320,26 @@
     "name": "${route} should be in ALL_ROUTES"
    },
    {
+    "file": "src/test/sanitize-html.test.ts",
+    "name": "sanitizeHtml"
+   },
+   {
+    "file": "src/test/sanitize-html.test.ts",
+    "name": "remove o que executa codigo ou imita a tela"
+   },
+   {
+    "file": "src/test/sanitize-html.test.ts",
+    "name": "mantem a formatacao do relatorio"
+   },
+   {
+    "file": "src/test/sanitize-html.test.ts",
+    "name": "aceita texto puro (resumo sem HTML)"
+   },
+   {
+    "file": "src/test/sanitize-html.test.ts",
+    "name": "o relatorio e exibido limpo e preso no proprio quadro"
+   },
+   {
     "file": "src/test/saved-filters-default.test.tsx",
     "name": "useSavedFilters - um unico filtro padrao"
    },
@@ -80237,6 +80266,10 @@
    {
     "file": "src/test/session-devices.test.tsx",
     "name": "encerrar os outros preserva a sessao atual no filtro de delecao"
+   },
+   {
+    "file": "src/test/session-devices.test.tsx",
+    "name": "se o logout dos outros falha, a lista nao e apagada"
    },
    {
     "file": "src/test/session-devices.test.tsx",
@@ -89736,10 +89769,6 @@
    {
     "file": "supabase/functions/coaching-nudge/index.ts",
     "limit": "500"
-   },
-   {
-    "file": "supabase/functions/coaching-nudge/index.ts",
-    "limit": "5000"
    },
    {
     "file": "supabase/functions/health-check/index.ts",
@@ -99549,11 +99578,6 @@
     "where": []
    },
    {
-    "kind": "coluna",
-    "msg": "coluna `company_id` usada no código não existe no schema de `profiles`",
-    "where": []
-   },
-   {
     "kind": "tabela",
     "msg": "tabela `a` usada no código não existe nas migrations/types do repo",
     "where": [
@@ -99600,13 +99624,6 @@
     "msg": "tabela `ghost_table` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `keystrokes` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "supabase/functions/coaching-nudge/index.ts"
     ]
    },
    {
@@ -109462,7 +109479,7 @@
   },
   "src/hooks/useCoachingNudges.ts": {
    "path": "src/hooks/useCoachingNudges.ts",
-   "lines": 96,
+   "lines": 93,
    "exports": [
     "type NudgeTom",
     "interface CoachingNudge",
@@ -109474,10 +109491,6 @@
    ],
    "tables": [
     {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
      "table": "coaching_nudges",
      "op": "select"
     },
@@ -109487,15 +109500,14 @@
     }
    ],
    "table_cols": {
-    "profiles": [
-     "company_id",
-     "id"
-    ],
     "coaching_nudges": [
      "company_id",
      "id"
     ]
    },
+   "rpc": [
+    "get_user_company_id"
+   ],
    "errors": [
     "Não foi possível atualizar: ${e.message}"
    ],
@@ -116929,7 +116941,7 @@
   },
   "src/hooks/useSessionManager.ts": {
    "path": "src/hooks/useSessionManager.ts",
-   "lines": 197,
+   "lines": 201,
    "exports": [
     "interface Session",
     "const SESSIONS_QUERY_KEY",
@@ -118800,6 +118812,13 @@
     "const requestDedup"
    ],
    "doc": "Request deduplication layer - prevents duplicate concurrent API calls. If the same request key is in-flight, reuses the existing promise."
+  },
+  "src/lib/sanitizeHtml.ts": {
+   "path": "src/lib/sanitizeHtml.ts",
+   "lines": 15,
+   "exports": [
+    "function sanitizeHtml"
+   ]
   },
   "src/lib/schemas.ts": {
    "path": "src/lib/schemas.ts",
@@ -120843,7 +120862,7 @@
   },
   "src/pages/ReportDetailPage.tsx": {
    "path": "src/pages/ReportDetailPage.tsx",
-   "lines": 129,
+   "lines": 131,
    "exports": [
     "function ReportDetailPage"
    ],
@@ -124662,7 +124681,7 @@
   },
   "src/test/coaching-nudges-wiring.test.ts": {
    "path": "src/test/coaching-nudges-wiring.test.ts",
-   "lines": 66,
+   "lines": 80,
    "is_test": true,
    "tests": [
     "coaching e nudges",
@@ -124670,6 +124689,8 @@
     "o unico por empresa/colaborador/nudge impede repetir o mesmo empurrao",
     "as regras puras cobrem os tres tons",
     "a edge usa o gate de credencial e grava sem duplicar",
+    "edge e hook so usam tabelas que existem nos tipos do banco",
+    "a empresa vem de get_user_company_id, nao de profiles",
     "a tela consome o hook e trata erro, vazio e carregamento",
     "o hook permite marcar como tratado e reabrir",
     "a rota existe, esta no menu e a tela e carregada sob demanda",
@@ -127163,6 +127184,18 @@
     "${route} should be in ALL_ROUTES"
    ]
   },
+  "src/test/sanitize-html.test.ts": {
+   "path": "src/test/sanitize-html.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "sanitizeHtml",
+    "remove o que executa codigo ou imita a tela",
+    "mantem a formatacao do relatorio",
+    "aceita texto puro (resumo sem HTML)",
+    "o relatorio e exibido limpo e preso no proprio quadro"
+   ]
+  },
   "src/test/saved-filters-default.test.tsx": {
    "path": "src/test/saved-filters-default.test.tsx",
    "lines": 127,
@@ -127533,7 +127566,7 @@
   },
   "src/test/session-devices.test.tsx": {
    "path": "src/test/session-devices.test.tsx",
-   "lines": 283,
+   "lines": 306,
    "is_test": true,
    "tests": [
     "describeDevice",
@@ -127549,6 +127582,7 @@
     "recusa encerrar o proprio dispositivo atual",
     "encerra outro dispositivo",
     "encerrar os outros preserva a sessao atual no filtro de delecao",
+    "se o logout dos outros falha, a lista nao e apagada",
     "erro de escrita vira mensagem visivel",
     "erro de leitura vira estado de erro",
     "sem sessao autenticada nao consulta o banco"
@@ -133899,7 +133933,7 @@
   },
   "supabase/functions/coaching-nudge/index.ts": {
    "path": "supabase/functions/coaching-nudge/index.ts",
-   "lines": 203,
+   "lines": 225,
    "tables": [
     {
      "table": "employees",
@@ -133910,7 +133944,7 @@
      "op": "select"
     },
     {
-     "table": "keystrokes",
+     "table": "keystroke_logs",
      "op": "select"
     },
     {
@@ -133933,9 +133967,10 @@
      "name",
      "status"
     ],
-    "keystrokes": [
+    "keystroke_logs": [
      "active_time_seconds",
-     "employee_id",
+     "company_id",
+     "employee_name",
      "idle_time_seconds",
      "recorded_at"
     ],
@@ -133955,6 +133990,14 @@
     {
      "name": "JANELA_PADRAO_DIAS",
      "value": "14"
+    },
+    {
+     "name": "PAGINA",
+     "value": "1000"
+    },
+    {
+     "name": "TETO_REGISTROS",
+     "value": "20"
     }
    ],
    "status_values": [
@@ -133965,12 +134008,12 @@
     }
    ],
    "rule_comments": [
-    "// Regra de nao repetir: o nudge e upsert por (company_id, employee_id,"
+    "// Regra de nao repetir: o nudge e upsert por (company_id, employee_id,",
+    "Usuario sem empresa nao pode escolher uma pelo corpo do pedido."
    ],
    "doc": "------------------------------------------------------------------ coaching-nudge Transforma o que o sistema ja mediu em empurrao acionavel. Le a serie do periodo, chama `montarNudges` (puro, testado em _shared/coaching_test.ts) e grava o resultado em `coaching_nudges`. Regra de nao repetir: o nudge …",
    "pagination": [
-    "500",
-    "5000"
+    "500"
    ],
    "uses_service_role": true
   },
@@ -142091,10 +142134,37 @@
   }
  },
  "git": {
-  "sha": "367ba9f900536badf77e0352e979ba3225e877a1",
+  "sha": "6e0ff8240ac89281462d003efe4c28aec76946b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "6e0ff8240",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(security): limpar o HTML do relatorio e desconectar os outros aparelhos (#1083)",
+    "files": [
+     "package-lock.json",
+     "package.json",
+     "src/hooks/useSessionManager.ts",
+     "src/lib/sanitizeHtml.ts",
+     "src/pages/ReportDetailPage.tsx",
+     "src/pages/WhatsAppIntegrationPage.tsx",
+     "src/test/sanitize-html.test.ts",
+     "src/test/session-devices.test.tsx"
+    ]
+   },
+   {
+    "sha": "ebaa67953",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(coaching): ler a empresa e a atividade de onde elas existem (#1084)",
+    "files": [
+     "src/hooks/useCoachingNudges.ts",
+     "src/test/coaching-nudges-wiring.test.ts",
+     "supabase/functions/coaching-nudge/index.ts"
+    ]
+   },
    {
     "sha": "367ba9f90",
     "date": "2026-12-31",
@@ -142426,25 +142496,6 @@
      "src/pages/dashboard/DashboardSkeleton.tsx",
      "src/test/comprehensive-validation.test.ts"
     ]
-   },
-   {
-    "sha": "6c563960c",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "ci: Performance e Preview cancelam a rodada antiga (#1042)",
-    "files": [
-     ".github/workflows/performance.yml",
-     ".github/workflows/preview.yml"
-    ]
-   },
-   {
-    "sha": "323a00206",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(vercel): para de publicar previa da Vercel em ramo de agente (#1041)",
-    "files": [
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -142477,55 +142528,55 @@
     2
    ],
    [
-    ".github/workflows/performance.yml",
-    2
-   ],
-   [
     "src/components/__tests__/StatCard.countup.test.tsx",
     2
    ],
    [
+    "package-lock.json",
+    1
+   ],
+   [
+    "package.json",
+    1
+   ],
+   [
+    "src/hooks/useSessionManager.ts",
+    1
+   ],
+   [
+    "src/lib/sanitizeHtml.ts",
+    1
+   ],
+   [
+    "src/pages/ReportDetailPage.tsx",
+    1
+   ],
+   [
+    "src/pages/WhatsAppIntegrationPage.tsx",
+    1
+   ],
+   [
+    "src/test/sanitize-html.test.ts",
+    1
+   ],
+   [
+    "src/test/session-devices.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCoachingNudges.ts",
+    1
+   ],
+   [
+    "src/test/coaching-nudges-wiring.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/coaching-nudge/index.ts",
+    1
+   ],
+   [
     "src/components/MonitoringNotice.tsx",
-    1
-   ],
-   [
-    "src/components/PWAInstallPrompt.tsx",
-    1
-   ],
-   [
-    "src/components/ServiceWorkerUpdateNotice.tsx",
-    1
-   ],
-   [
-    "src/components/layout/BottomNav.tsx",
-    1
-   ],
-   [
-    "src/components/ui/Lightbox.tsx",
-    1
-   ],
-   [
-    "src/components/ui/LoadingStates.tsx",
-    1
-   ],
-   [
-    "src/components/ui/alert-dialog.tsx",
-    1
-   ],
-   [
-    "src/components/ui/dialog.tsx",
-    1
-   ],
-   [
-    "src/components/ui/dropdown-menu.tsx",
-    1
-   ],
-   [
-    "src/components/ui/popover.tsx",
-    1
-   ],
-   [
-    "src/components/ui/select.tsx",
     1
    ]
   ]
