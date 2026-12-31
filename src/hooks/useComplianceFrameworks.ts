@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { EXPURGO_PAUSADO } from "@/hooks/useRetentionPoliciesPage";
 
 /**
  * Cobertura de normas de conformidade (SOC 2, ISO 27001, LGPD, PCI DSS, HIPAA).
@@ -65,6 +66,7 @@ export interface Evidence {
 /** Resultado de um checador automatico. `unknown` = nao foi possivel medir. */
 export type CheckResult =
   | { state: "met"; detail: string }
+  | { state: "pending"; detail: string }
   | { state: "not_met"; detail: string }
   | { state: "not_applicable"; detail: string }
   | { state: "unknown"; detail: string };
@@ -139,27 +141,19 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
       : { state: "not_met", detail: "nenhuma política habilitada" };
   },
   retention_active: async () => {
-    const { data, error } = await supabase
+    const { data, error, count } = await db
       .from("data_retention_policies")
-      .select("data_type, retention_days, is_active");
-    if (error) return { state: "unknown", detail: "data_retention_policies indisponível" };
-    const rows = (data ?? []) as Array<{
-      data_type: string | null;
-      retention_days: number | null;
-      is_active: boolean | null;
-    }>;
-    const ativas = rows.filter((r) => r.is_active);
-    if (ativas.length === 0)
-      return {
-        state: "not_met",
-        detail: rows.length
-          ? `nenhuma das ${rows.length} políticas está ativa`
-          : "nenhuma política de retenção cadastrada",
-      };
-    return {
-      state: "met",
-      detail: ativas.map((r) => `${r.data_type ?? "?"} ${r.retention_days ?? "?"}d`).join(", "),
-    };
+      .select("data_type, retention_days", { count: "exact" })
+      .eq("is_active", true);
+    if (error) return { state: "unknown", detail: "data_retention_policies indisponivel" };
+    const ativas = (data ?? []) as Array<{ data_type: string | null; retention_days: number | null }>;
+    if ((count ?? ativas.length) === 0) return { state: "not_met", detail: "nenhuma politica de retencao ativa" };
+    const prazos = ativas.map((r) => `${r.data_type ?? "?"} ${r.retention_days ?? "?"}d`).join(", ");
+    // Prazo cadastrado nao e descarte: com o expurgo pausado o controle fica
+    // pendente (parcial), nunca atendido.
+    return EXPURGO_PAUSADO
+      ? { state: "pending", detail: `${prazos} - prazo cadastrado, descarte automatico pausado: nada e apagado sozinho` }
+      : { state: "met", detail: prazos };
   },
   dsar_no_overdue: async () => {
     const { data, error } = await supabase
@@ -231,9 +225,13 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
     if (error) return { state: "unknown", detail: "geo_blocking_settings indisponível" };
     const row = data as { enabled: boolean | null; mode: string | null } | null;
     if (!row) return { state: "not_met", detail: "geobloqueio sem configuração" };
-    return row.enabled
-      ? { state: "met", detail: `geobloqueio ativo (modo ${row.mode ?? "?"})` }
-      : { state: "not_met", detail: "geobloqueio desligado" };
+    if (!row.enabled) return { state: "not_met", detail: "geobloqueio desligado" };
+    // Ligar o interruptor nao aplica nada: nenhuma consulta do app barra login/API
+    // por IP. Configurado sem aplicacao = pendente (parcial), nunca atendido.
+    return {
+      state: "pending",
+      detail: `configurado no modo ${row.mode ?? "?"} sem aplicacao: nenhuma consulta barra login/API por IP`,
+    };
   },
   mitre_mapping: async () => {
     const { count, error } = await db
@@ -307,26 +305,41 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
       : { state: "not_met", detail: `${rows.length} violações, nenhuma tratada` };
   },
   risk_scoring_active: async () => {
-    const { count, error } = await supabase
-      .from("risk_score_factors")
-      .select("id", { count: "exact", head: true });
-    if (error) return { state: "unknown", detail: "risk_score_factors indisponível" };
+    // O catalogo (`risk_score_factors`) prova configuracao, nao pontuacao.
+    // O fato e existir pontuacao gravada nos ultimos 7 dias.
+    const desde = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const { count, error } = await db
+      .from("user_risk_scores")
+      .select("id", { count: "exact", head: true })
+      .gte("calculated_at", desde);
+    if (error) return { state: "unknown", detail: "user_risk_scores indisponivel" };
     return (count ?? 0) > 0
-      ? { state: "met", detail: `motor de risco com ${plural(count ?? 0, "fator", "fatores")}` }
-      : { state: "not_met", detail: "nenhum fator de risco configurado" };
+      ? { state: "met", detail: `${plural(count ?? 0, "pontuacao", "pontuacoes")} de risco nos ultimos 7 dias` }
+      : {
+          state: "not_met",
+          detail: "nenhuma pontuacao de risco nos ultimos 7 dias: o motor nao esta rodando",
+        };
   },
   dlp_classifiers_active: async () => {
-    const { count, error } = await supabase
+    // Classificador ligado sem agente coletando nao ve dado nenhum: exige
+    // classificador ativo E estacao em contato recente.
+    const { count, error } = await db
       .from("dlp_classifiers")
       .select("id", { count: "exact", head: true })
       .eq("is_active", true);
-    if (error) return { state: "unknown", detail: "dlp_classifiers indisponível" };
-    return (count ?? 0) > 0
-      ? {
-          state: "met",
-          detail: plural(count ?? 0, "classificador ativo", "classificadores ativos"),
-        }
-      : { state: "not_met", detail: "nenhum classificador DLP ativo" };
+    if (error) return { state: "unknown", detail: "dlp_classifiers indisponivel" };
+    const agentes = await agentesEmContatoRecente();
+    if (agentes === null) return { state: "unknown", detail: "agent_keys indisponivel" };
+    if ((count ?? 0) === 0) return { state: "not_met", detail: "nenhum classificador DLP ativo" };
+    if (agentes === 0)
+      return {
+        state: "pending",
+        detail: "classificador ativo, mas nenhum agente em contato nos ultimos 7 dias: nada e inspecionado",
+      };
+    return {
+      state: "met",
+      detail: `${plural(count ?? 0, "classificador ativo", "classificadores ativos")}, ${plural(agentes, "agente em contato", "agentes em contato")} nos ultimos 7 dias`,
+    };
   },
   dlp_redaction: async () => {
     const { count, error } = await db
@@ -361,6 +374,21 @@ async function checkEdgePublished(functionName: string): Promise<boolean | null>
   } catch {
     return null;
   }
+}
+
+/**
+ * Estacoes que falaram com o servidor nos ultimos 7 dias (`agent_keys.last_seen_at`).
+ * Sem agente em contato, nenhuma regra de DLP enxerga dado nenhum.
+ */
+async function agentesEmContatoRecente(): Promise<number | null> {
+  const desde = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const { count, error } = await db
+    .from("agent_keys")
+    .select("id", { count: "exact", head: true })
+    .eq("is_active", true)
+    .gte("last_seen_at", desde);
+  if (error) return null;
+  return count ?? 0;
 }
 
 /** Roda todos os checadores uma vez; cada um falha isolado. */

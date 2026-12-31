@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { EXPURGO_PAUSADO } from "@/hooks/useRetentionPoliciesPage";
 
 /**
  * Painel de conformidade de /compliance.
@@ -182,7 +183,10 @@ export function useCompliance() {
           source: "medido",
           // Antes lia monitoring_settings (chave/valor com seed), que respondia
           // "conforme" sempre. A tabela que o expurgo usa e esta.
-          status: (retention ?? 0) > 0 ? "compliant" : "non-compliant",
+          // Com o expurgo pausado (cron fora da agenda) o prazo cadastrado nao
+          // descarta nada: no maximo "parcial", nunca "conforme".
+          status:
+            (retention ?? 0) === 0 ? "non-compliant" : EXPURGO_PAUSADO ? "partial" : "compliant",
           evidence:
             retention === null
               ? semLeitura
@@ -190,8 +194,8 @@ export function useCompliance() {
                 ? "nenhuma política ativa em data_retention_policies — nada é descartado"
                 : `${plural(retention, "política ativa", "políticas ativas")}: ${retentionRows
                     .slice(0, 4)
-                    .map((r) => `${r.data_type ?? "?"} ${r.retention_days ?? "?"}d`)
-                    .join(", ")}`,
+                    .map((x) => `${x.data_type ?? "?"} ${x.retention_days ?? "?"}d`)
+                    .join(", ")}${EXPURGO_PAUSADO ? " — prazo cadastrado, mas o descarte automático está pausado: nada é apagado sozinho" : ""}`,
         },
         {
           name: "Criptografia em Trânsito",
@@ -279,10 +283,10 @@ export function useCompliance() {
           description: "Exclusão dos dados do titular sob demanda",
           source: "medido",
           status:
-            deleteEdge === true ? "compliant" : deleteEdge === false ? "non-compliant" : "partial",
+            deleteEdge === true ? "partial" : deleteEdge === false ? "non-compliant" : "partial",
           evidence:
             deleteEdge === true
-              ? "edge delete-user-data responde no gateway"
+              ? "edge delete-user-data responde, mas o painel não executa a exclusão: o controle só fecha quando o pedido do titular é executado"
               : deleteEdge === false
                 ? "edge delete-user-data responde 404: fora do ar"
                 : "não foi possível consultar o gateway (VITE_SUPABASE_URL ausente ou rede bloqueada)",
@@ -292,13 +296,16 @@ export function useCompliance() {
           category: "Segurança",
           description: "Restrição de acesso por localização geográfica",
           source: "medido",
-          status: geo?.enabled ? "compliant" : "partial",
+          // O interruptor so liga a configuracao: nenhuma consulta do app aplica
+          // a regra por IP no login/API. Ligado = "parcial, configurado sem
+          // aplicação"; so o bloqueio aplicado provaria o controle.
+          status: "partial",
           evidence:
             geo === null
               ? semLeitura
               : geo.enabled
-                ? "geo_blocking_settings.enabled = true"
-                : "geo_blocking_settings.enabled = false",
+                ? "geo_blocking_settings.enabled = true — parcial: configurado sem aplicação (nenhuma consulta aplica a regra ao login/API)"
+                : "geo_blocking_settings.enabled = false — nada aplicado ao login/API",
         },
       ];
 

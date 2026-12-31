@@ -20,6 +20,16 @@ import { useToast } from "@/hooks/use-toast";
  * Regra de precedencia (identica a das edges): politica ativa da empresa vence a
  * global (`company_id IS NULL`), que vence o padrao embutido no codigo.
  */
+/**
+ * O expurgo automatico esta pausado desde a migration
+ * 20261221120000_limpezas_automaticas_fora_da_agenda.sql: `expire-recordings` e
+ * `data-retention-enforcer` sairam da agenda do cron. O prazo continua
+ * cadastrado, mas nada e descartado sozinho: nenhum item de conformidade pode
+ * chamar retencao de "cumprida" enquanto este valor for true. Vira false (e a
+ * tela volta a dizer "automatico") quando o expurgo voltar a rodar.
+ */
+export const EXPURGO_PAUSADO = true;
+
 export const RETENTION_DATA_TYPES = [
   "recordings",
   "screenshots",

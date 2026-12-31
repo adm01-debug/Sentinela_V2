@@ -10,26 +10,34 @@ export interface SecurityCheck {
   description?: string;
 }
 
+/** Fator de 2FA confirmado na conta atual (o mesmo que o desafio MFA exige). */
+async function mfaFatoresVerificados(): Promise<boolean> {
+  const { data, error } = await supabase.auth.mfa.listFactors();
+  if (error) return false;
+  const todos = [...(data?.totp ?? []), ...(data?.phone ?? [])];
+  return todos.some((f) => f.status === 'verified');
+}
+
 export function useSecurityScore() {
   const query = useQuery({
     queryKey: ['security-score'],
     queryFn: async (): Promise<SecurityCheck[]> => {
-      const [rlsRoles, blockedIps, geoSettings, mfa, policies, auditLog] = await Promise.all([
+      // Só entra aqui o controle que o agente respeita: RBAC, MFA de verdade
+      // (fator verificado na conta — `webauthn_credentials` era tabela sem uso),
+      // política ativa e auditoria. Geo/IP bloqueado saiu: o interruptor não
+      // barra nada no login/API (a regra de geo bloqueio é só cadastro).
+      const [rlsRoles, mfa, policies, auditLog] = await Promise.all([
         supabase.from('user_roles').select('id', { count: 'exact', head: true }),
-        supabase.from('blocked_ips').select('id', { count: 'exact', head: true }).eq('is_active', true),
-        supabase.from('geo_blocking_settings').select('enabled').maybeSingle(),
-        supabase.from('webauthn_credentials').select('id', { count: 'exact', head: true }),
+        mfaFatoresVerificados(),
         supabase.from('security_policies').select('id', { count: 'exact', head: true }).eq('enabled', true),
         supabase.from('settings_audit_log').select('id', { count: 'exact', head: true }),
       ]);
 
       return [
-        { id: 'rbac', name: 'RBAC Configurado', weight: 20, passed: (rlsRoles.count ?? 0) > 0, description: 'Roles e permissões atribuídas' },
-        { id: 'ip-blocking', name: 'IP Blocking Ativo', weight: 15, passed: (blockedIps.count ?? 0) > 0, description: 'IPs maliciosos bloqueados' },
-        { id: 'geo-blocking', name: 'Geo Blocking', weight: 15, passed: geoSettings.data?.enabled === true, description: 'Restrição geográfica habilitada' },
-        { id: 'mfa', name: 'MFA Habilitado', weight: 20, passed: (mfa.count ?? 0) > 0, description: 'Autenticação multi-fator configurada' },
-        { id: 'policies', name: 'Políticas de Segurança', weight: 15, passed: (policies.count ?? 0) > 0, description: 'Políticas ativas configuradas' },
-        { id: 'audit', name: 'Log de Auditoria', weight: 15, passed: (auditLog.count ?? 0) > 0, description: 'Ações administrativas registradas' },
+        { id: 'rbac', name: 'RBAC Configurado', weight: 25, passed: (rlsRoles.count ?? 0) > 0, description: 'Roles e permissões atribuídas' },
+        { id: 'mfa', name: 'MFA Habilitado', weight: 30, passed: mfa, description: 'Autenticação multi-fator configurada' },
+        { id: 'policies', name: 'Políticas de Segurança', weight: 20, passed: (policies.count ?? 0) > 0, description: 'Políticas ativas configuradas' },
+        { id: 'audit', name: 'Log de Auditoria', weight: 25, passed: (auditLog.count ?? 0) > 0, description: 'Ações administrativas registradas' },
       ];
     },
     staleTime: 120_000,
