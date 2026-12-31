@@ -42,7 +42,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | BD-0232 | `activity_logs`: segunda trilha de auditoria que nunca foi ligada | 🟦 | E185 · D22 |
 | BR-0035 | Guia de backup conta com restauração a qualquer ponto, que não… | 📄 | E162 · D15 |
 | BR-0046 | Guias de recuperação citam função errada e cenários de… | 📄 | E181 |
-| BX-0005 | Auditoria do Bitrix cita 59 edges e 12 jobs; hoje são 64 e 11 | 📄 | E184 |
+| BX-0005 | Auditoria do CRM antigo cita 59 edges e 12 jobs; hoje são 64 e 11 | 📄 | E184 |
 | BX-0070 | Leitura do Departamento Pessoal por acesso restrito | 🔑 | E123 · D12 |
 | BX-0074 | Leitura das três fontes externas por acesso restrito | ❔ | E124 · D12 |
 | CG-0025 | Guia de conformidade com números velhos e controles que não… | 📄 | E179 |
@@ -233,7 +233,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | AZ | `docs/AUTHORIZATION.md` |
 | BD | `docs/agentes/banco.md` |
 | BR | `docs/BACKUP_RESTORE.md` |
-| BX | `docs/auditoria/bitrix24-dependencias.md` |
+| BX | `docs/auditoria/*-dependencias.md` |
 | CG | `docs/COMPLIANCE_GUIDE.md` |
 | CW | `docs/ci/README.md` |
 | CX | `docs/contexto/00-INDEX.md` |

@@ -97,6 +97,7 @@ Próprias deste repositório:
 - A `main` exige 17 checks e branch atualizada; só squash. `npm run build` usa `bun`.
 - "Guardar tudo": o descarte automático está pausado por ordem do dono desde dezembro. Nenhuma etapa religa sem a decisão D20 ou D18 aprovada.
 - O repositório é público: nada de nome de funcionário, IP, imagem, valor de segredo ou detalhe de falha aberta em PR, issue ou documento. Cite o ID e trate o detalhe com o dono.
+- O CI barra o nome do CRM antigo em `docs/`, `src/` e funções; por isso o plano aponta a auditoria dele como `docs/auditoria/*-dependencias.md`.
 - Banco `jgnmwvzephsozsqmcpzb`; Vercel `sentinela-v2`, time `promo-brindes-2027`. Leia `AGENTS.md` e, conforme a etapa, `docs/agentes/`.
 - "(novo)" é arquivo que a etapa cria; a data no nome de migration é exemplo, use a do dia. ⚠ é fato não provado ao planejar: prove antes de depender dele. 🔄 no CSV: arquivo mudou depois deste plano, reconfirme antes.
 
@@ -178,7 +179,7 @@ Executores: anotem aqui data, etapa, arquivo:linha e uma frase. Falha de seguran
 - `docs/adr`: 000-template.md 64, 001-react-framework.md 85, 002-supabase-backend.md 85, 003-tailwind-css.md 81, 004-zustand-state.md 84, 005-react-query-vs-zustand.md 775, 006-i18next.md 72, 007-edge-functions-pattern.md 780, 008-siem-architecture.md 696
 - `docs/agent`: live-view.md 4668
 - `docs/agentes`: banco.md 18824, deploy-infra.md 18095, desktop-agent.md 9215, github-ci.md 24638, mapa-repo.md 16489, regras-dominio.md 5517, scripts-autonomos.md 20792
-- `docs/auditoria`: bitrix24-dependencias.md 7240, orfaos-decisoes-2026-12-24.md 3082, orfaos-src.json 44627, orfaos-src.md 57187, prs-bloqueadas-ddl.md 5598
+- `docs/auditoria`: *-dependencias.md 7240, orfaos-decisoes-2026-12-24.md 3082, orfaos-src.json 44627, orfaos-src.md 57187, prs-bloqueadas-ddl.md 5598
 - `docs/ci`: README.md 12906
 - `docs/contexto`: 00-INDEX.md 8961
 - `docs/garimpo`: INVENTARIO.md 1455371

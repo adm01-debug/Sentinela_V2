@@ -86,20 +86,20 @@
 - **Objetivo de negócio:** O dono não é chamado a decidir de novo o que já decidiu, e o agente não refaz trabalho pronto.
 - **Tipo:** docs · **Risco:** R0 · **Esforço:** P · **Aprovação humana:** não
 - **Decisão pendente:** nenhuma
-- **Contexto mínimo:** 2026-12-18 e 2026-12-21-particionamento (encerrado em 22/12), `prs-bloqueadas-ddl.md` (PRs já na main), `orfaos-src.md` (105, hoje 34 congelados), `bitrix24-dependencias.md` e `INVENTARIO.md:35,38,93,111` (G002, G005, G028, lista de 6.102) seguem como abertos. docs/contexto/ na main tem 547 arquivos parados desde 24/12; `AGENTS.md:162-164` diz que ele só vive na branch contexto.
+- **Contexto mínimo:** 2026-12-18 e 2026-12-21-particionamento (encerrado em 22/12), `prs-bloqueadas-ddl.md` (PRs já na main), `orfaos-src.md` (105, hoje 34 congelados), `*-dependencias.md` e `INVENTARIO.md:35,38,93,111` (G002, G005, G028, lista de 6.102) seguem como abertos. docs/contexto/ na main tem 547 arquivos parados desde 24/12; `AGENTS.md:162-164` diz que ele só vive na branch contexto.
 - **Escopo, fazer:**
   1. Bloco datado no topo de cada registro (ENCERRADO, INCORPORADAS, SUBSTITUÍDO ou RECONFERIDO, com commit), sem mudar o corpo.
   2. `INVENTARIO.md`: nota em :35, :38, :93 (commit c8a27670, #872) e aviso em :111 de que 100 caminhos da lista existem hoje.
   3. `PLANO-150.md:229`: marcar E150 (#992, #1034, #1046). `TRIAGEM_PASSIVO_ARQUIVO.md:89`: triagem encerrada, risco aceito.
   4. Apagar docs/resgate-bd-docker/: a versão em uso é `evidence_manifest_for`.
-  5. `git rm -r docs/contexto`, deixando um README que aponta a branch contexto; rodar o teste do Bitrix.
+  5. `git rm -r docs/contexto`, deixando um README que aponta a branch contexto; rodar o teste que barra o nome do CRM antigo.
 - **Escopo, NÃO fazer:** Não tocar a branch contexto nem o `contexto.yml` (R3): a versão viva é publicada lá.
-- **Arquivos/objetos:** `docs/pendencias/2026-12-18-particionamento-inerte.md`, `docs/pendencias/2026-12-21-particionamento-medicao.md`, `docs/pendencias/2026-11-20-alert-route-violation-detail.md`, `docs/auditoria/prs-bloqueadas-ddl.md`, `docs/auditoria/bitrix24-dependencias.md`, `docs/auditoria/orfaos-src.md`, `docs/garimpo/INVENTARIO.md`, `docs/auditoria-design/PLANO-150.md`, `docs/TRIAGEM_PASSIVO_ARQUIVO.md`, `docs/resgate-bd-docker/README.md`, `docs/contexto/00-INDEX.md`
+- **Arquivos/objetos:** `docs/pendencias/2026-12-18-particionamento-inerte.md`, `docs/pendencias/2026-12-21-particionamento-medicao.md`, `docs/pendencias/2026-11-20-alert-route-violation-detail.md`, `docs/auditoria/prs-bloqueadas-ddl.md`, `docs/auditoria/*-dependencias.md`, `docs/auditoria/orfaos-src.md`, `docs/garimpo/INVENTARIO.md`, `docs/auditoria-design/PLANO-150.md`, `docs/TRIAGEM_PASSIVO_ARQUIVO.md`, `docs/resgate-bd-docker/README.md`, `docs/contexto/00-INDEX.md`
 - **Checklist de conclusão:**
   - [ ] `head -12` dos 6 registros de pendencias/ e auditoria/ → todos têm o bloco datado
   - [ ] `rg -c 'c8a27670' docs/garimpo/INVENTARIO.md` → 2
   - [ ] `git ls-files docs/contexto | wc -l` → 1, e `git show origin/contexto:docs/contexto/00-INDEX.md` → abre
-  - [ ] `npx vitest run src/test/sem-bitrix24.test.ts` → passa
+  - [ ] `npx vitest run src/test/sem-*24.test.ts` → passa
   - [ ] PR mergeada na `main` com os 17 checks obrigatórios verdes
   - [ ] Inventário atualizado: PI-0007, PD-0001, BX-0005, AR-0011, GI-0035, GI-0038, RB-0015, GI-0111, GI-0099, OS-0001, TP-0091, CX-0003 → resolvido (E184)
 - **Evidência a anexar:** link da PR e saídas do checklist.

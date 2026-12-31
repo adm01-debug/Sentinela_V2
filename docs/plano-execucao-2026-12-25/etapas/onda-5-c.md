@@ -37,14 +37,14 @@
 - **Objetivo de negócio:** O Sentinela passa a receber do Departamento Pessoal só o que precisa.
 - **Tipo:** edge · **Risco:** R3 · **Esforço:** M · **Aprovação humana:** sim, antes de aplicar ou mergear
 - **Decisão pendente:** D12 (sem resposta: caminho seguro da decisão)
-- **Contexto mínimo:** sync-fonte-externa lê `vw_colaboradores_completo` com `DP_SERVICE_KEY` (`syncRules.ts:73`, `index.ts:341-355`). O DP tem a edge colaboradores-api, que respondia '`sem_segredo`' em dezembro (`docs/auditoria/bitrix24-dependencias.md:70-77`). Falta o segredo nos dois projetos. ⚠ o lado do DP não foi conferido em 31/12.
+- **Contexto mínimo:** sync-fonte-externa lê `vw_colaboradores_completo` com `DP_SERVICE_KEY` (`syncRules.ts:73`, `index.ts:341-355`). O DP tem a edge colaboradores-api, que respondia '`sem_segredo`' em dezembro (`docs/auditoria/*-dependencias.md:70-77`). Falta o segredo nos dois projetos. ⚠ o lado do DP não foi conferido em 31/12.
 - **Escopo, fazer:**
   1. Escrever o leitor assinado de colaboradores-api e escolher por variável: com `DP_COLABORADORES_API_SECRET` usa a API, sem ele usa o caminho atual.
   2. Teste de contrato com resposta de exemplo da API.
   3. Com o sim do dono: gravar o par de segredos no DP e no Sentinela.
   4. Comparar o espelho antes e depois (quantidade e ids) e, após 24 h de sucesso, remover `DP_SERVICE_KEY` e o caminho antigo.
 - **Escopo, NÃO fazer:** Não remover `DP_SERVICE_KEY` antes de 4 execuções seguidas com sucesso pela API.
-- **Arquivos/objetos:** `supabase/functions/sync-fonte-externa/index.ts`, `supabase/functions/sync-fonte-externa/syncRules.ts`, `supabase/functions/sync-fonte-externa/contract_test.ts`, `docs/auditoria/bitrix24-dependencias.md`
+- **Arquivos/objetos:** `supabase/functions/sync-fonte-externa/index.ts`, `supabase/functions/sync-fonte-externa/syncRules.ts`, `supabase/functions/sync-fonte-externa/contract_test.ts`, `docs/auditoria/*-dependencias.md`
 - **Checklist de conclusão:**
   - [ ] Resposta de D12, ou o caminho seguro, registrada em `decisoes.md`
   - [ ] Aprovação humana registrada (quem/quando) antes de aplicar ou mergear

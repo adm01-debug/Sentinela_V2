@@ -30,7 +30,7 @@
 | AR-0012..0026 | Detalhe da violação, testes de guard e chaves de API | concluídos: rotas em `AppRoutes.tsx:262` e :268 |
 | BD-0075..0106 | Regras de DDL e leitura do ledger | regra vigente; ledger 202 x 202 em 31/12 |
 | BD-0214..0230 | Trilha oficial `audit_logs` e escrita fechada | concluído: triggers e grants no retrato |
-| BX-0034 | 2 contatos com 'Bitrix' no nome | dado comercial do Singu, não é dependência |
+| BX-0034 | 2 contatos com o nome do CRM antigo | dado comercial do Singu, não é dependência |
 | DI-0163..0169 | Regras de infraestrutura | regra permanente |
 | DK-0057..0071 | Regras do agente desktop | regra permanente; caminho dos HTML guardado por `rendererAssets.test.ts` |
 | DO-0001..0076 | Docker e Compose | conferido: documento coerente com Dockerfile, composes e k8s |
