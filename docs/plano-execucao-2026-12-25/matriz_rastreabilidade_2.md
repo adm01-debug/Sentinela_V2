@@ -31,7 +31,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-0228 | Pasta sql/ com 4 scripts avulsos sem uso | 🟦 | E010 |
 | LB-0285 | mcp-query publicada sem consumidor conhecido | ❔ | E116 · D12 |
 | LB-0291 | `SECURITY_AUDIT` afirma que o 2FA é ligado por `mfa_required`, e… | 📄 | E179 |
-| LB-0375 | Catálogo de aplicativos e regras de internet não chegam ao… | 🟨 | E029, E092, E093 · D04 |
+| LB-0375 | Catálogo de aplicativos e regras de internet não chegam ao… | PARCIAL (E029: aviso na tela; bloqueio fecha em E093) | E029, E092, E093 · D04 |
 | LB-0378 | Regras de violação cadastradas não geram violação nenhuma | 🟨 | E118, E119 |
 | LB-0410 | Tela Políticas de Monitoramento grava chaves que o agente não… | 🟨 | E014, E094 |
 | LB-0417 | 34 arquivos sem consumidor ainda congelados na lista de órfãos | 🟦 | E185 |

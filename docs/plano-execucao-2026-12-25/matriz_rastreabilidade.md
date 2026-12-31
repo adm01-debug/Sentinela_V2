@@ -13,7 +13,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | AE-0005 | Duas auditorias idênticas na raiz declaram o sistema 10/10 | 📄 | E175 |
 | AE-0018 | Desempenho no uso real não é medido | ❌ | E156 |
 | AF-0135 | Relatório agendado nunca sai sozinho: a tela promete envio… | 🟨 | E019, E111 · D01 |
-| AF-0197 | Regras de acesso à internet são cadastradas e ninguém as aplica | 🟨 | E029 · D04 |
+| AF-0197 | Regras de acesso à internet são cadastradas e ninguém as aplica | RESOLVIDO (E029) | E029 · D04 |
 | AF-0252 | Dois documentos declaram tudo pronto com provas que não existem | 📄 | E175 |
 | AG-0107 | `AGENTS.md` aponta dois projetos Supabase errados que não existem… | 📄 | E009 |
 | AG-0127 | `AGENTS.md` e `github-ci.md` se contradizem sobre proteção da main… | 📄 | E009 |
@@ -98,9 +98,9 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0406 | Sessão ao vivo nunca foi provada e falta servidor TURN | 🔑 | E082 · D24 |
 | EA-0407 | Tela Monitoramento mostra todos offline e produtividade 0 por… | 🟨 | E013 |
 | EA-0407b | Agente não atualiza a presença: só bater ponto deixa alguém… | 🟨 | E013 |
-| EA-0408 | Regras de acesso à internet não bloqueiam nada | 🟨 | E029 · D04 |
+| EA-0408 | Regras de acesso à internet não bloqueiam nada | RESOLVIDO (E029) | E029 · D04 |
 | EA-0408b | Navegação nunca é coletada: agente não envia evento de URL | 🟨 | E104 · D16 |
-| EA-0415 | Regras de aplicativo (permitir/bloquear) não chegam ao agente | 🟨 | E029, E093 · D04 |
+| EA-0415 | Regras de aplicativo (permitir/bloquear) não chegam ao agente | PARCIAL (E029: aviso na tela; bloqueio fecha em E093) | E029, E093 · D04 |
 | EA-0416 | Violação de USB, print e captura não avisa ninguém | 🟨 | E117 |
 | EA-0416b | Violação não gera aviso no Slack nem no WhatsApp | 🟨 | E120 · D01 |
 | EA-0419 | Regras de violação cadastradas não criam violação | 🟨 | E118, E119 |
