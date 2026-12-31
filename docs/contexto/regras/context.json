@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9241dc6c838656a6236b0f6df2f5b855dc52e33e",
+  "sha": "4f2705d5c2a10f5ac61f37d0780f473ca0b77fa7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-31 06:49 UTC",
-  "files_total": 2539,
-  "code_files": 1852,
-  "code_lines": 281917
+  "generated_at": "2026-12-31 07:07 UTC",
+  "files_total": 2532,
+  "code_files": 1845,
+  "code_lines": 281636
  },
  "version": "1.3.2",
- "facts_hash": "11a99101c52bfcfb",
+ "facts_hash": "30158c2cbb29f41d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 796,
-   ".tsx": 508,
+   ".ts": 790,
+   ".tsx": 507,
    ".sql": 491,
    ".mjs": 43,
    ".py": 6,
@@ -37876,7 +37876,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 260,
+  "components_count": 259,
   "hooks": [
    {
     "name": "useContacts",
@@ -39327,14 +39327,6 @@
     "file": "src/hooks/useWorkSchedulesPage.ts"
    },
    {
-    "name": "useWorker",
-    "file": "src/hooks/useWorker.ts"
-   },
-   {
-    "name": "useWorkerFn",
-    "file": "src/hooks/useWorkerFn.ts"
-   },
-   {
     "name": "useFeatureFlags",
     "file": "src/lib/feature-flags/provider.tsx"
    },
@@ -39942,8 +39934,8 @@
   },
   {
    "module": "src/components",
-   "files": 260,
-   "lines": 37738,
+   "files": 259,
+   "lines": 37702,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40223,8 +40215,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 193,
-   "lines": 32830,
+   "files": 190,
+   "lines": 32656,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40588,8 +40580,8 @@
   },
   {
    "module": "src/lib",
-   "files": 49,
-   "lines": 4847,
+   "files": 48,
+   "lines": 4843,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -40693,7 +40685,6 @@
     "src/lib/map/tileProvider.test.ts",
     "src/lib/map/tileProvider.ts",
     "src/lib/mfa/mfaSimulator.ts",
-    "src/lib/permissions/exports.ts",
     "src/lib/permissions/index.ts",
     "src/lib/permissions/provider.tsx",
     "src/lib/utils/async.ts",
@@ -41180,8 +41171,8 @@
   },
   {
    "module": "src/types",
-   "files": 56,
-   "lines": 5517,
+   "files": 54,
+   "lines": 5450,
    "tables": [],
    "exports": [
     "activity.ts: Activity, ActivitySummary, ActivityFilters",
@@ -41202,7 +41193,6 @@
     "dashboard.types.ts: DashboardStats, DashboardLayout, DashboardFilter, ChartDataPoint, ActivityStats",
     "department.ts: Department, DepartmentTeam, DepartmentBudget, DepartmentSettings, WorkingHours, DepartmentCreateInput",
     "device.ts: Device, DeviceType, DevicePlatform, DeviceStatus, DeviceSpecs, DeviceSettings",
-    "employee.ts: Employee, EmployeeStats, EmployeeFilters, CreateEmployeeInput, UpdateEmployeeInput",
     "employee.types.ts: EmployeeStatus, EmployeeRole, Employee, EmployeeMetadata, EmployeeLocation, EmployeeActivity",
     "error.types.ts: ErrorCode, AppError, ApiError, ValidationError, ErrorBoundaryState, ErrorLogEntry",
     "event.types.ts: EventHandler, EventEmitter",
@@ -41217,13 +41207,14 @@
     "permission.ts: Permission, PermissionResource, PermissionAction, PermissionScope, PermissionCondition, PermissionGroup",
     "policy.types.ts: Policy, PolicyType, PolicyAcknowledgment, PolicyVersion, PolicyStats",
     "project.ts: Project, ProjectStatus, ProjectPriority, ProjectMember, ProjectRole, ProjectBudget",
-    "report.ts: Report, ReportFilters, ReportTemplate",
     "report.types.ts: ReportType, ReportFormat, ReportFrequency, ReportStatus, Report, ReportFilters",
     "request.types.ts: ApiRequest, HttpMethod, PaginatedRequest, FilterRequest, BulkRequest, UploadRequest",
     "response.types.ts: ApiResponse, ResponseMeta, PaginatedResponse, PaginationMeta, BulkResponse, UploadResponse",
     "role.ts: Role, RoleType, RoleHierarchy, RoleCreateInput, RoleUpdateInput, RoleFilters",
     "rule.types.ts: Rule, RuleType, RuleCondition, ConditionOperator, RuleAction, ActionType",
-    "schedule.types.ts: Schedule, ScheduleType, ScheduleEntry, ScheduleOverride, ScheduleConflict, WorkHours"
+    "schedule.types.ts: Schedule, ScheduleType, ScheduleEntry, ScheduleOverride, ScheduleConflict, WorkHours",
+    "screenshot.ts: Screenshot, ImageFormat, ScreenshotMetadata, ScreenshotAnalysis, ScreenshotFlag, FlagType",
+    "search.types.ts: SearchQuery, SearchFilter, FilterOperator, SearchSort, SearchPagination, SearchResult"
    ],
    "docs": [
     "analytics.types.ts: Analytics Types Core type definitions for analytics and metrics",
@@ -41259,7 +41250,6 @@
     "src/types/dashboard.types.ts",
     "src/types/department.ts",
     "src/types/device.ts",
-    "src/types/employee.ts",
     "src/types/employee.types.ts",
     "src/types/error.types.ts",
     "src/types/event.types.ts",
@@ -41275,7 +41265,6 @@
     "src/types/permission.ts",
     "src/types/policy.types.ts",
     "src/types/project.ts",
-    "src/types/report.ts",
     "src/types/report.types.ts",
     "src/types/request.types.ts",
     "src/types/response.types.ts",
@@ -67327,12 +67316,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/types/employee.ts",
-    "field": "status",
-    "value": "active",
-    "kind": "escreve"
-   },
-   {
     "file": "src/types/geofence.types.ts",
     "field": "type",
     "value": "entry",
@@ -67360,18 +67343,6 @@
     "file": "src/types/integration.ts",
     "field": "status",
     "value": "success",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/types/report.ts",
-    "field": "type",
-    "value": "activity",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/types/report.ts",
-    "field": "status",
-    "value": "pending",
     "kind": "escreve"
    },
    {
@@ -72103,30 +72074,6 @@
    {
     "file": "src/hooks/__tests__/usePagination.test.ts",
     "name": "lista vazia nao tem paginas"
-   },
-   {
-    "file": "src/hooks/__tests__/useWorker.test.tsx",
-    "name": "useWorker / useWorkerFn"
-   },
-   {
-    "file": "src/hooks/__tests__/useWorker.test.tsx",
-    "name": "useWorker libera o loading quando o Worker falha"
-   },
-   {
-    "file": "src/hooks/__tests__/useWorker.test.tsx",
-    "name": "useWorker entrega o resultado e sai do loading no sucesso"
-   },
-   {
-    "file": "src/hooks/__tests__/useWorker.test.tsx",
-    "name": "useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha"
-   },
-   {
-    "file": "src/hooks/__tests__/useWorker.test.tsx",
-    "name": "useWorkerFn resolve com o resultado do Worker"
-   },
-   {
-    "file": "src/hooks/__tests__/useWorker.test.tsx",
-    "name": "useWorkerFn rejeita quando o navegador recusa criar o Worker"
    },
    {
     "file": "src/lib/__tests__/error-boundary.test.tsx",
@@ -90443,11 +90390,6 @@
      "sync": [
       "escreve:src/types/integration.ts"
      ],
-     "activity": [
-      "compara:supabase/functions/generate-report/index.ts",
-      "escreve:src/types/report.ts",
-      "escreve:supabase/functions/natural-language-query/index.ts"
-     ],
      "user": [
       "escreve:src/types/report.types.ts"
      ],
@@ -90537,6 +90479,10 @@
      ],
      "violations": [
       "compara:supabase/functions/generate-report/index.ts"
+     ],
+     "activity": [
+      "compara:supabase/functions/generate-report/index.ts",
+      "escreve:supabase/functions/natural-language-query/index.ts"
      ],
      "keystroke": [
       "compara:supabase/functions/generate-report/index.ts"
@@ -90681,7 +90627,6 @@
       "escreve:src/hooks/useSubscription.ts",
       "escreve:src/pages/EmployeeCreatePage.tsx",
       "escreve:src/pages/TimeClockPage.tsx",
-      "escreve:src/types/employee.ts",
       "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
       "escreve:supabase/functions/live-view-agent/index.ts",
       "filtra:src/hooks/useAIAnalysisPage.ts",
@@ -90770,7 +90715,6 @@
       "escreve:src/pages/TimesheetsPage.tsx",
       "escreve:src/types/analytics.types.ts",
       "escreve:src/types/attachment.ts",
-      "escreve:src/types/report.ts",
       "escreve:src/types/report.types.ts",
       "escreve:src/types/subscription.ts",
       "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
@@ -105820,16 +105764,6 @@
     }
    ]
   },
-  "src/components/charts/charts.types.ts": {
-   "path": "src/components/charts/charts.types.ts",
-   "lines": 36,
-   "exports": [
-    "interface BaseChartProps",
-    "interface LineChartProps",
-    "interface BarChartProps",
-    "interface PieChartProps"
-   ]
-  },
   "src/components/charts/index.ts": {
    "path": "src/components/charts/index.ts",
    "lines": 22
@@ -118188,26 +118122,6 @@
     }
    ]
   },
-  "src/hooks/useWorker.ts": {
-   "path": "src/hooks/useWorker.ts",
-   "lines": 35,
-   "exports": [
-    "function useWorker"
-   ],
-   "hooks": [
-    "useWorker"
-   ]
-  },
-  "src/hooks/useWorkerFn.ts": {
-   "path": "src/hooks/useWorkerFn.ts",
-   "lines": 42,
-   "exports": [
-    "function useWorkerFn"
-   ],
-   "hooks": [
-    "useWorkerFn"
-   ]
-  },
   "src/hooks/__tests__/activity-trilha-oficial.test.ts": {
    "path": "src/hooks/__tests__/activity-trilha-oficial.test.ts",
    "lines": 72,
@@ -118358,22 +118272,6 @@
     "goToPage limita ao intervalo valido",
     "mudar o tamanho da pagina volta para a primeira",
     "lista vazia nao tem paginas"
-   ]
-  },
-  "src/hooks/__tests__/useWorker.test.tsx": {
-   "path": "src/hooks/__tests__/useWorker.test.tsx",
-   "lines": 97,
-   "is_test": true,
-   "errors": [
-    "blocked"
-   ],
-   "tests": [
-    "useWorker / useWorkerFn",
-    "useWorker libera o loading quando o Worker falha",
-    "useWorker entrega o resultado e sai do loading no sucesso",
-    "useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha",
-    "useWorkerFn resolve com o resultado do Worker",
-    "useWorkerFn rejeita quando o navegador recusa criar o Worker"
    ]
   },
   "src/i18n/index.ts": {
@@ -119377,10 +119275,6 @@
     "* Deterministic OTP the caller must submit to succeed. */"
    ],
    "doc": "============================================================ MFA SIMULATOR Máquina de estados determinística para simular fluxos de MFA (enroll → verify → unenroll) com timers, rate-limit e falhas. Objetivo: dar suporte a testes de centenas de cenários, independente da rede/Supabase, com API previsí …"
-  },
-  "src/lib/permissions/exports.ts": {
-   "path": "src/lib/permissions/exports.ts",
-   "lines": 4
   },
   "src/lib/permissions/index.ts": {
    "path": "src/lib/permissions/index.ts",
@@ -128848,24 +128742,6 @@
    ],
    "doc": "Device types for Sentinela v17"
   },
-  "src/types/employee.ts": {
-   "path": "src/types/employee.ts",
-   "lines": 36,
-   "exports": [
-    "interface Employee",
-    "interface EmployeeStats",
-    "interface EmployeeFilters",
-    "type CreateEmployeeInput",
-    "type UpdateEmployeeInput"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "escreve"
-    }
-   ]
-  },
   "src/types/employee.types.ts": {
    "path": "src/types/employee.types.ts",
    "lines": 200,
@@ -129346,27 +129222,6 @@
     }
    ],
    "doc": "Project types for Sentinela v17"
-  },
-  "src/types/report.ts": {
-   "path": "src/types/report.ts",
-   "lines": 31,
-   "exports": [
-    "interface Report",
-    "interface ReportFilters",
-    "interface ReportTemplate"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "activity",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "escreve"
-    }
-   ]
   },
   "src/types/report.types.ts": {
    "path": "src/types/report.types.ts",
@@ -141935,10 +141790,26 @@
   }
  },
  "git": {
-  "sha": "9241dc6c838656a6236b0f6df2f5b855dc52e33e",
+  "sha": "4f2705d5c2a10f5ac61f37d0780f473ca0b77fa7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "4f2705d5c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore: fechar orfaos mortos provados e encolher a linha de base (#1064)",
+    "files": [
+     "scripts/ci/orphan-baseline.json",
+     "src/components/charts/charts.types.ts",
+     "src/hooks/__tests__/useWorker.test.tsx",
+     "src/hooks/useWorker.ts",
+     "src/hooks/useWorkerFn.ts",
+     "src/lib/permissions/exports.ts",
+     "src/types/employee.ts",
+     "src/types/report.ts"
+    ]
+   },
    {
     "sha": "9241dc6c8",
     "date": "2026-12-31",
@@ -142377,28 +142248,6 @@
      "src/pages/admin/SensitiveKeywordsPage.tsx",
      "src/pages/admin/SsoSettingsPage.tsx"
     ]
-   },
-   {
-    "sha": "1ad95ee2a",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "refactor(ui): 15 telas administrativas usam o cabecalho padrao com destino de voltar (#1031)",
-    "files": [
-     "src/pages/admin/DLPIncidentsPage.tsx",
-     "src/pages/admin/DLPPoliciesPage.tsx",
-     "src/pages/admin/DLPRedactionLogPage.tsx",
-     "src/pages/admin/DlpFingerprintsPage.tsx",
-     "src/pages/admin/EdrConsolesPage.tsx",
-     "src/pages/admin/ForensicsPage.tsx",
-     "src/pages/admin/KeystrokeDetailsPage.tsx",
-     "src/pages/admin/MitreMappingPage.tsx",
-     "src/pages/admin/SIEMPage.tsx",
-     "src/pages/admin/SensitiveKeywordsPage.tsx",
-     "src/pages/admin/ThreatIntelPage.tsx",
-     "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-     "src/pages/admin/ueba/UEBADashboardPage.tsx",
-     "src/pages/admin/ueba/UEBASettingsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -142407,15 +142256,11 @@
     4
    ],
    [
-    "src/pages/admin/DlpFingerprintsPage.tsx",
-    4
-   ],
-   [
     "src/pages/UsersPage.tsx",
     3
    ],
    [
-    "src/pages/admin/MitreMappingPage.tsx",
+    "src/pages/admin/DlpFingerprintsPage.tsx",
     3
    ],
    [
@@ -142423,12 +142268,8 @@
     3
    ],
    [
-    "src/pages/admin/SIEMPage.tsx",
-    3
-   ],
-   [
-    "src/pages/admin/SensitiveKeywordsPage.tsx",
-    3
+    "scripts/ci/orphan-baseline.json",
+    2
    ],
    [
     "e2e/guards.spec.ts",
@@ -142459,27 +142300,35 @@
     2
    ],
    [
-    "src/pages/admin/DLPIncidentsPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/DLPPoliciesPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/EdrConsolesPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/ForensicsPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/ThreatIntelPage.tsx",
-    2
-   ],
-   [
     "deno.lock",
+    2
+   ],
+   [
+    "src/components/AppSidebar.tsx",
+    2
+   ],
+   [
+    "src/components/CommandPalette.tsx",
+    2
+   ],
+   [
+    "src/constants/route-names.ts",
+    2
+   ],
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
+    2
+   ],
+   [
+    "src/pages/EmployeesPage.tsx",
+    2
+   ],
+   [
+    "src/pages/ViolationsPage.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/DsarRequestsPage.tsx",
     2
    ]
   ]

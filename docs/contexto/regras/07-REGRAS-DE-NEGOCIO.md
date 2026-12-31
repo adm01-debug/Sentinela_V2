@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9241dc6c83` · branch `main` · 2026-12-31 06:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f2705d5c2` · branch `main` · 2026-12-31 07:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -795,7 +795,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `Type` | escreve | `supabase/functions/_shared/violationEmail.ts` |
 | `type` | `abnormal_user_activity` | escreve | `supabase/functions/predict-anomaly/anomalyRules.ts` |
 | `type` | `actions` | compara, escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/_shared/slackReplay_test.ts`<br>`supabase/functions/slack-notify/index.ts` |
-| `type` | `activity` | compara, escreve | `src/types/report.ts`<br>`supabase/functions/generate-report/index.ts`<br>`supabase/functions/natural-language-query/index.ts` |
+| `type` | `activity` | compara, escreve | `supabase/functions/generate-report/index.ts`<br>`supabase/functions/natural-language-query/index.ts` |
 | `type` | `added` | compara, escreve | `src/components/versions/EntityVersionsPanel.tsx`<br>`src/hooks/useVersions.ts`<br>`src/types/subscription.ts` |
 | `type` | `alerts` | escreve | `src/hooks/useDashboardLayout.ts` |
 | `type` | `all` | compara, escreve | `src/hooks/useDevicesPage.ts`<br>`src/pages/IntegrationSettingsPage.tsx` |
@@ -928,7 +928,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `TIMED_OUT` | compara | `src/hooks/useViolationsRealtime.ts` |
 | `status` | `absent` | compara | `src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx` |
 | `status` | `acknowledged` | escreve | `src/pages/ViolationDetailPage.tsx` |
-| `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useActiveEmployees.ts`<br>`src/hooks/useBulkActions.ts`<br>`src/hooks/useDashboard.ts`<br>… +21 |
+| `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useActiveEmployees.ts`<br>`src/hooks/useBulkActions.ts`<br>`src/hooks/useDashboard.ts`<br>… +20 |
 | `status` | `adulterado` | compara | `src/pages/admin/ForensicsPage.tsx` |
 | `status` | `all` | compara, escreve | `src/components/ViolationsDrilldownDialog.tsx`<br>`src/components/admin/ForensicCasesTab.tsx`<br>`src/hooks/useDevicesPage.ts`<br>`src/hooks/useForensicCases.ts`<br>`src/hooks/usePlanChangeRequests.ts`<br>… +1 |
 | `status` | `allowed` | compara, escreve | `src/components/ApplicationRuleRow.tsx`<br>`src/data/settingsData.ts`<br>`src/hooks/useSettings.ts`<br>`src/pages/Settings.tsx` |
@@ -990,7 +990,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `partial` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/admin/IceDiagnosticsPage.tsx` |
 | `status` | `pass` | escreve | `src/types/api.types.ts` |
 | `status` | `pendente` | escreve | `src/hooks/useEvidenceExports.ts`<br>`supabase/functions/edr-sync/index.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useDisputeMetrics.ts`<br>`src/hooks/useDisputeSlaAlerts.ts`<br>… +25 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useDisputeMetrics.ts`<br>`src/hooks/useDisputeSlaAlerts.ts`<br>… +24 |
 | `status` | `present` | compara, escreve | `src/hooks/useEmployees.ts`<br>`src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx`<br>`supabase/functions/_shared/agentEvents.ts`<br>`supabase/functions/_shared/agentEvents_test.ts` |
 | `status` | `processing` | compara | `src/components/ScreenCapturesCard.tsx` |
 | `status` | `rate_limited` | escreve | `supabase/functions/health-check/index.ts` |
@@ -3329,7 +3329,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2761 testes em 242 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2755 testes em 241 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3456,7 +3456,6 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/button-loading.test.tsx` | 6 | ButtonLoading · mostra o texto de processamento junto com o spinner · usa  · paginas sem spinner montado a mao no botao … |
 | `src/hooks/__tests__/useAlert.test.tsx` | 6 | useAlert · mostra o alerta e o remove sozinho ao fim da duracao · duracao zero mantem o alerta na tela ate ser dispensado · descartar antes do prazo cancela o timer pendente … |
 | `src/hooks/__tests__/useEmployeeViolations.test.tsx` | 6 | useEmployeeViolations · filtra security_violations pelo nome do colaborador · não consulta enquanto o nome do colaborador não chegou · propaga o erro da RLS em vez de fingir lista vazia … |
-| `src/hooks/__tests__/useWorker.test.tsx` | 6 | useWorker / useWorkerFn · useWorker libera o loading quando o Worker falha · useWorker entrega o resultado e sai do loading no sucesso · useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha … |
 | `src/pages/__tests__/Employees.test.tsx` | 6 | EmployeesPage · renders correctly · navigates to create page on button click · abre o dialog de edicao quando isEditOpen esta ligado … |
 | `src/services/__tests__/webhookService.test.ts` | 6 | webhookService · testWebhook envia event_type porque a edge recusa sem ele · testWebhook devolve o resultado da entrega · testWebhook troca a mensagem generica pelo motivo que a edge devolveu … |
 | `src/test/browser-push-card.test.tsx` | 6 | BrowserPushCard · avisa quando o navegador nao suporta push e deixa o switch desabilitado · avisa quando a chave VAPID publica nao esta configurada · bloqueia a ativacao quando a permissao esta negada … |
