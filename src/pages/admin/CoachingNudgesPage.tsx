@@ -95,12 +95,12 @@ export default function CoachingNudgesPage() {
   const nudges = useCoachingNudges(empresa.data ?? null);
   const resolver = useResolverNudge();
 
+  const todos = useMemo(() => nudges.data ?? [], [nudges.data]);
   const lista = useMemo(() => {
-    const todos = nudges.data ?? [];
     if (filtro === "abertos") return todos.filter((n) => !n.resolvido_at);
     if (filtro === "resolvidos") return todos.filter((n) => !!n.resolvido_at);
     return todos;
-  }, [nudges.data, filtro]);
+  }, [todos, filtro]);
 
   const resumo = useMemo(() => resumoPorTom(nudges.data ?? []), [nudges.data]);
   const abertos = resumo.pausa + resumo.foco + resumo.conversa;
@@ -171,9 +171,11 @@ export default function CoachingNudgesPage() {
           <div>
             <CardTitle className="text-base">Nudges</CardTitle>
             <CardDescription>
-              {abertos === 0
-                ? "Nenhum nudge aberto agora."
-                : `${abertos} em aberto. O mais urgente vem primeiro.`}
+              {abertos > 0
+                ? `${abertos} em aberto. O mais urgente vem primeiro.`
+                : todos.length === 0
+                  ? "Ainda não calculado"
+                  : "Sem sinais abertos"}
             </CardDescription>
           </div>
           <Select value={filtro} onValueChange={(v) => setFiltro(v as Filtro)}>
@@ -207,8 +209,12 @@ export default function CoachingNudgesPage() {
             </div>
           ) : lista.length === 0 ? (
             <EmptyState
-              title="Nada para empurrar agora"
-              description="Quando desgaste, quebra de foco ou risco de saída aparecerem, o nudge entra aqui."
+              title={todos.length === 0 ? "Ainda não calculado" : "Sem sinais abertos"}
+              description={
+                todos.length === 0
+                  ? "O cálculo de sinais ainda não rodou para esta empresa. Quando rodar, os avisos aparecem aqui."
+                  : "Nenhum sinal aberto no período: desgaste, foco e risco de saída estão tratados."
+              }
             />
           ) : (
             lista.map((n) => (
