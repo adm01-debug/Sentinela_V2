@@ -94,7 +94,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0404b | Contagem de teclas e janela ativa podem faltar no instalador | ⚠️ | E071, E081 |
 | EA-0405 | Gravação interrompida fica "gravando" para sempre | 🟨 | E078 |
 | EA-0405b | Termo assinado promete descarte em 7 dias, mas nada é descartado | 📄 | E012 · D20 |
-| EA-0405c | Modo oculto do agente retira o aviso de gravação que o termo… | ❔ | E031 · D05 |
+| EA-0405c | Modo oculto do agente retira o aviso de gravação que o termo… | RESOLVIDO (E031) | E031 · D05 |
 | EA-0406 | Sessão ao vivo nunca foi provada e falta servidor TURN | 🔑 | E082 · D24 |
 | EA-0407 | Tela Monitoramento mostra todos offline e produtividade 0 por… | 🟨 | E013 |
 | EA-0407b | Agente não atualiza a presença: só bater ponto deixa alguém… | 🟨 | E013 |

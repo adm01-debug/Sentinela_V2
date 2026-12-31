@@ -123,7 +123,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-2379 | 34 arquivos órfãos congelados, com veredito de resíduo e sem… | 🟦 | E185 |
 | LB-2427a | Aceitar o termo religa todos os serviços do agente em… | 🟨 | E075 |
 | LB-2427b | Servidor grava tela sem aceite e não guarda qual termo foi… | 🟨 | E069 · D05 |
-| LB-2427c | Modo oculto remove o indicador que o termo de gravação promete | ❔ | E031 · D05 |
+| LB-2427c | Modo oculto remove o indicador que o termo de gravação promete | RESOLVIDO (E031) | E031 · D05 |
 | LB-2453 | Leitura do Departamento Pessoal por acesso restrito (RB-006) | 🔑 | E123 · D12 |
 | LB-2454a | Termo promete apagar gravação em 7 dias, mas nada apaga | 📄 | E012 · D20 |
 | LB-2454b | Telas e documentos anunciam expurgo automático que não roda mais | 📄 | E017, E018 |

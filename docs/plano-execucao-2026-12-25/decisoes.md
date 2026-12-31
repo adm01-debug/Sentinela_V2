@@ -60,7 +60,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque a gravação com motivo e aviso visível é a mais fácil de defender e corresponde ao que o termo promete.
 - **Etapas bloqueadas:** E031, E059, E069, E090
 - **Sem resposta:** A gravação fica desligada por padrão e nenhum pedido de aceite é enviado aos funcionários.
-- **Resposta:** (quem, quando)
+- **Resposta:** sem resposta do dono. Caminho seguro aplicado em E031 (ramo copilot/fix-e031-modo-oculto-261231-2150, commit 22862c258): modo oculto retirado; a gravacao continua desligada por padrao e o indicador na bandeja aparece sempre.
 
 ## D06 — Quer registrar quem consulta telas e dados das pessoas e ter prova que resista numa disputa?
 
