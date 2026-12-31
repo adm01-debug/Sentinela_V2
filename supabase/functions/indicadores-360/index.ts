@@ -5,9 +5,10 @@
  * (mesma escolha do Finance: o gateway do Supabase ja usa `Authorization` e
  * `apikey`). Chave errada ou ausente: 401.
  *
- * A conta NAO e feita aqui: `indicadores_360_sentinela` (migration
- * 20261230010000) ja calcula e ja recusa chave invalida com 42501. Esta funcao
- * so transporta o resultado para HTTP, para que o Promo 360 leia por
+ * A conta NAO e feita aqui: `indicadores_360_sentinela` (migrations
+ * 20261230010000 e 20261230120000) ja calcula. Chave invalida ela DEVOLVE
+ * (`credencial_ok: false`), em vez de lancar erro: lan?ar desfaria o registro
+ * da recusa na vigilia. Quem vira 401 e esta funcao. O Promo 360 le por
  * `GET <url>?desde=<gerado_em>`, como manda o contrato.
  */
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
@@ -43,6 +44,15 @@ function json(body: unknown, status: number, extra: Record<string, string> = {})
 function desdeValido(desde: string | null): boolean {
   if (desde === null || desde === "") return true;
   return !Number.isNaN(Date.parse(desde));
+}
+
+/** A porta devolve `credencial_ok: false` quando a chave nao vale. */
+function isRecusa(data: unknown): boolean {
+  return (
+    typeof data === "object" &&
+    data !== null &&
+    (data as { credencial_ok?: unknown }).credencial_ok === false
+  );
 }
 
 export interface Dependencias {
@@ -96,8 +106,19 @@ export function createHandler(deps: Dependencias): (req: Request) => Promise<Res
       p_chave: chave,
     });
 
+    if (!error && isRecusa(data)) {
+      return json(
+        {
+          erro: "credencial_recusada",
+          mensagem: "Chave de leitura invalida ou revogada.",
+        },
+        401
+      );
+    }
+
     if (error) {
-      // 42501 e a recusa da propria funcao (chave ausente, revogada ou expirada).
+      // Versao anterior da funcao (banco ainda sem a 20261230120000) lancava
+      // 42501 em vez de devolver a recusa.
       if (error.code === "42501" || error.message?.includes("chave invalida")) {
         return json(
           {
