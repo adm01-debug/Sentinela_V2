@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Download, X, Smartphone, Wifi, WifiOff } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Download, X, Smartphone, Wifi, WifiOff } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
 export function PWAInstallPrompt() {
@@ -15,7 +15,7 @@ export function PWAInstallPrompt() {
 
   useEffect(() => {
     // Verificar se já está instalado
-    if (window.matchMedia('(display-mode: standalone)').matches) {
+    if (window.matchMedia("(display-mode: standalone)").matches) {
       setIsInstalled(true);
       return;
     }
@@ -24,23 +24,23 @@ export function PWAInstallPrompt() {
     const handler = (e: Event) => {
       e.preventDefault();
       setInstallPrompt(e as BeforeInstallPromptEvent);
-      
+
       // Mostrar prompt após 30 segundos de uso
       setTimeout(() => {
         setShowPrompt(true);
       }, 30000);
     };
 
-    window.addEventListener('beforeinstallprompt', handler);
-    
+    window.addEventListener("beforeinstallprompt", handler);
+
     // Detectar instalação
-    window.addEventListener('appinstalled', () => {
+    window.addEventListener("appinstalled", () => {
       setIsInstalled(true);
       setShowPrompt(false);
     });
 
     return () => {
-      window.removeEventListener('beforeinstallprompt', handler);
+      window.removeEventListener("beforeinstallprompt", handler);
     };
   }, []);
 
@@ -49,11 +49,11 @@ export function PWAInstallPrompt() {
 
     await installPrompt.prompt();
     const { outcome } = await installPrompt.userChoice;
-    
-    if (outcome === 'accepted') {
+
+    if (outcome === "accepted") {
       setIsInstalled(true);
     }
-    
+
     setInstallPrompt(null);
     setShowPrompt(false);
   };
@@ -61,12 +61,12 @@ export function PWAInstallPrompt() {
   if (isInstalled || !showPrompt || !installPrompt) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-overlay animate-in slide-in-from-bottom-4">
-      <Card className="w-80 shadow-lg border-primary/20">
+    <div className="z-overlay animate-in slide-in-from-bottom-4 fixed right-4 bottom-4">
+      <Card className="border-primary/20 w-80 shadow-lg">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Smartphone className="h-5 w-5 text-primary" />
+              <Smartphone className="text-primary h-5 w-5" />
               <CardTitle className="text-base">Instalar Sentinela</CardTitle>
             </div>
             <Button
@@ -78,12 +78,10 @@ export function PWAInstallPrompt() {
               <X className="h-4 w-4" />
             </Button>
           </div>
-          <CardDescription>
-            Instale o app para acesso rápido e offline
-          </CardDescription>
+          <CardDescription>Instale o app para acesso rápido e offline</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          <ul className="text-sm text-muted-foreground space-y-1">
+          <ul className="text-muted-foreground space-y-1 text-sm">
             <li className="flex items-center gap-2">
               <Download className="h-3 w-3" /> Acesso direto da área de trabalho
             </li>
@@ -114,19 +112,19 @@ export function ConnectionStatus() {
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
 
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
 
     return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
     };
   }, []);
 
   if (isOnline) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-overlay bg-destructive text-destructive-foreground px-4 py-2 text-center text-sm flex items-center justify-center gap-2">
+    <div className="z-overlay bg-destructive text-destructive-foreground fixed top-0 right-0 left-0 flex items-center justify-center gap-2 px-4 py-2 text-center text-sm">
       <WifiOff className="h-4 w-4" />
       Você está offline. Algumas funcionalidades podem estar limitadas.
     </div>

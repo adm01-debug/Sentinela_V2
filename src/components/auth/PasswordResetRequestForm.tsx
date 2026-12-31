@@ -1,24 +1,24 @@
-import React, { useState } from 'react';
-import { usePasswordResetRequests } from '@/hooks/usePasswordResetRequests';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { KeyRound, Loader2, CheckCircle2, Mail } from 'lucide-react';
-import { z } from 'zod';
+import React, { useState } from "react";
+import { usePasswordResetRequests } from "@/hooks/usePasswordResetRequests";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { KeyRound, Loader2, CheckCircle2, Mail } from "lucide-react";
+import { z } from "zod";
 
 const requestSchema = z.object({
-  email: z.string().email('Email inválido'),
-  name: z.string().min(2, 'Nome muito curto').optional(),
+  email: z.string().email("Email inválido"),
+  name: z.string().min(2, "Nome muito curto").optional(),
   reason: z.string().optional(),
 });
 
 export function PasswordResetRequestForm() {
   const { createRequest, isCreating } = usePasswordResetRequests();
-  const [email, setEmail] = useState('');
-  const [name, setName] = useState('');
-  const [reason, setReason] = useState('');
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [reason, setReason] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -26,11 +26,15 @@ export function PasswordResetRequestForm() {
     e.preventDefault();
     setErrors({});
 
-    const result = requestSchema.safeParse({ email, name: name || undefined, reason: reason || undefined });
-    
+    const result = requestSchema.safeParse({
+      email,
+      name: name || undefined,
+      reason: reason || undefined,
+    });
+
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
-      result.error.issues.forEach(err => {
+      result.error.issues.forEach((err) => {
         if (err.path[0]) {
           fieldErrors[err.path[0] as string] = err.message;
         }
@@ -51,16 +55,16 @@ export function PasswordResetRequestForm() {
 
   if (submitted) {
     return (
-      <Card className="max-w-md mx-auto">
+      <Card className="mx-auto max-w-md">
         <CardContent className="pt-4">
-          <div className="text-center space-y-4">
-            <div className="mx-auto w-16 h-16 rounded-full bg-success/10 flex items-center justify-center">
-              <CheckCircle2 className="h-8 w-8 text-success-text" />
+          <div className="space-y-4 text-center">
+            <div className="bg-success/10 mx-auto flex h-16 w-16 items-center justify-center rounded-full">
+              <CheckCircle2 className="text-success-text h-8 w-8" />
             </div>
             <h3 className="text-lg font-semibold">Solicitação Enviada!</h3>
             <p className="text-muted-foreground">
-              Sua solicitação de redefinição de senha foi enviada para análise.
-              Você receberá um email quando ela for aprovada.
+              Sua solicitação de redefinição de senha foi enviada para análise. Você receberá um
+              email quando ela for aprovada.
             </p>
             <Button variant="outline" onClick={() => setSubmitted(false)}>
               Fazer Nova Solicitação
@@ -72,17 +76,15 @@ export function PasswordResetRequestForm() {
   }
 
   return (
-    <Card className="max-w-md mx-auto">
+    <Card className="mx-auto max-w-md">
       <CardHeader>
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-full bg-primary/10">
-            <KeyRound className="h-5 w-5 text-primary" />
+          <div className="bg-primary/10 rounded-full p-2">
+            <KeyRound className="text-primary h-5 w-5" />
           </div>
           <div>
             <CardTitle>Solicitar Reset de Senha</CardTitle>
-            <CardDescription>
-              Sua solicitação será analisada por um administrador
-            </CardDescription>
+            <CardDescription>Sua solicitação será analisada por um administrador</CardDescription>
           </div>
         </div>
       </CardHeader>
@@ -91,7 +93,7 @@ export function PasswordResetRequestForm() {
           <div className="space-y-2">
             <Label htmlFor="email">Email *</Label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Mail className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
                 id="email"
                 type="email"
@@ -102,9 +104,7 @@ export function PasswordResetRequestForm() {
                 required
               />
             </div>
-            {errors.email && (
-              <p className="text-sm text-destructive">{errors.email}</p>
-            )}
+            {errors.email && <p className="text-destructive text-sm">{errors.email}</p>}
           </div>
 
           <div className="space-y-2">
@@ -116,9 +116,7 @@ export function PasswordResetRequestForm() {
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
-            {errors.name && (
-              <p className="text-sm text-destructive">{errors.name}</p>
-            )}
+            {errors.name && <p className="text-destructive text-sm">{errors.name}</p>}
           </div>
 
           <div className="space-y-2">
@@ -146,7 +144,7 @@ export function PasswordResetRequestForm() {
             )}
           </Button>
 
-          <p className="text-xs text-muted-foreground text-center">
+          <p className="text-muted-foreground text-center text-xs">
             Após aprovação, você receberá um email com instruções para redefinir sua senha.
           </p>
         </form>

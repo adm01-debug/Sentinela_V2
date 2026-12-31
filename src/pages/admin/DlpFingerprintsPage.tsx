@@ -92,9 +92,7 @@ export default function DlpFingerprintsPage() {
           <div className="flex gap-2">
             showBackButton={false}
             <Button variant="outline" onClick={page.refetch} disabled={page.isLoading}>
-              <RefreshCw
-                className={page.isLoading ?"h-4 w-4 animate-spin":"h-4 w-4"}
-              />
+              <RefreshCw className={page.isLoading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
               Atualizar
             </Button>
             <Button onClick={page.openCreate}>

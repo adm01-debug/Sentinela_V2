@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
+import React, { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,15 +13,15 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { Smartphone, Monitor, Tablet, Trash2, Shield, ShieldCheck, Loader2 } from 'lucide-react';
-import { useDeviceDetection } from '@/hooks/useDeviceDetection';
-import { useAuth } from '@/hooks/useAuth';
-import { toast } from 'sonner';
-import { format, formatDistanceToNow } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+} from "@/components/ui/alert-dialog";
+import { Smartphone, Monitor, Tablet, Trash2, Shield, ShieldCheck, Loader2 } from "lucide-react";
+import { useDeviceDetection } from "@/hooks/useDeviceDetection";
+import { useAuth } from "@/hooks/useAuth";
+import { toast } from "sonner";
+import { format, formatDistanceToNow } from "date-fns";
+import { ptBR } from "date-fns/locale";
 
-type DeviceType = 'mobile' | 'tablet' | 'desktop' | (string & {});
+type DeviceType = "mobile" | "tablet" | "desktop" | (string & {});
 
 interface KnownDevice {
   id: string;
@@ -37,9 +37,11 @@ interface KnownDevice {
 
 function DeviceIcon({ type }: { type: DeviceType }) {
   const Icon =
-    type?.toLowerCase() === 'mobile' ? Smartphone :
-    type?.toLowerCase() === 'tablet' ? Tablet :
-    Monitor;
+    type?.toLowerCase() === "mobile"
+      ? Smartphone
+      : type?.toLowerCase() === "tablet"
+        ? Tablet
+        : Monitor;
   return <Icon className="h-5 w-5" aria-hidden="true" />;
 }
 
@@ -52,8 +54,8 @@ function DevicesSkeleton() {
       </CardHeader>
       <CardContent className="space-y-3">
         {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="flex items-center justify-between p-4 border rounded-md gap-4">
-            <div className="flex items-center gap-4 flex-1">
+          <div key={i} className="flex items-center justify-between gap-4 rounded-md border p-4">
+            <div className="flex flex-1 items-center gap-4">
               <Skeleton className="h-9 w-9 rounded-lg" />
               <div className="flex-1 space-y-2">
                 <Skeleton className="h-4 w-40" />
@@ -74,29 +76,35 @@ export function KnownDevicesPanel() {
   const { getKnownDevices, removeDevice, trustDevice } = useDeviceDetection();
   const [pendingRemove, setPendingRemove] = useState<KnownDevice | null>(null);
 
-  const { data: devices, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ['known-devices', user?.id],
-    queryFn: () => getKnownDevices(user?.id || ''),
+  const {
+    data: devices,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
+    queryKey: ["known-devices", user?.id],
+    queryFn: () => getKnownDevices(user?.id || ""),
     enabled: !!user?.id,
   });
 
   const removeMutation = useMutation({
     mutationFn: removeDevice,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['known-devices'] });
-      toast.success('Dispositivo removido com sucesso');
+      queryClient.invalidateQueries({ queryKey: ["known-devices"] });
+      toast.success("Dispositivo removido com sucesso");
     },
-    onError: () => toast.error('Erro ao remover dispositivo'),
+    onError: () => toast.error("Erro ao remover dispositivo"),
     onSettled: () => setPendingRemove(null),
   });
 
   const trustMutation = useMutation({
     mutationFn: trustDevice,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['known-devices'] });
-      toast.success('Dispositivo marcado como confiável');
+      queryClient.invalidateQueries({ queryKey: ["known-devices"] });
+      toast.success("Dispositivo marcado como confiável");
     },
-    onError: () => toast.error('Erro ao atualizar dispositivo'),
+    onError: () => toast.error("Erro ao atualizar dispositivo"),
   });
 
   if (isLoading) return <DevicesSkeleton />;
@@ -110,11 +118,14 @@ export function KnownDevicesPanel() {
             Dispositivos Conhecidos
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3 text-center py-6">
-          <p className="text-sm text-muted-foreground">
-            Não foi possível carregar seus dispositivos. {error instanceof Error ? error.message : ''}
+        <CardContent className="space-y-3 py-6 text-center">
+          <p className="text-muted-foreground text-sm">
+            Não foi possível carregar seus dispositivos.{" "}
+            {error instanceof Error ? error.message : ""}
           </p>
-          <Button variant="outline" onClick={() => refetch()}>Tentar novamente</Button>
+          <Button variant="outline" onClick={() => refetch()}>
+            Tentar novamente
+          </Button>
         </CardContent>
       </Card>
     );
@@ -130,49 +141,49 @@ export function KnownDevicesPanel() {
             <Shield className="h-5 w-5" aria-hidden="true" />
             Dispositivos Conhecidos
           </CardTitle>
-          <CardDescription>
-            Gerencie os dispositivos que já acessaram sua conta
-          </CardDescription>
+          <CardDescription>Gerencie os dispositivos que já acessaram sua conta</CardDescription>
         </CardHeader>
         <CardContent>
           {list.length === 0 ? (
-            <p className="text-sm text-muted-foreground text-center py-4">
+            <p className="text-muted-foreground py-4 text-center text-sm">
               Nenhum dispositivo registrado ainda
             </p>
           ) : (
             <ul className="space-y-3">
               {list.map((device) => {
-                const trustingThis = trustMutation.isPending && trustMutation.variables === device.id;
-                const removingThis = removeMutation.isPending && removeMutation.variables === device.id;
+                const trustingThis =
+                  trustMutation.isPending && trustMutation.variables === device.id;
+                const removingThis =
+                  removeMutation.isPending && removeMutation.variables === device.id;
                 const lastSeen = new Date(device.last_seen_at);
                 const lastSeenValid = !Number.isNaN(lastSeen.getTime());
                 const deviceLabel = `${device.browser_name} em ${device.os_name}`;
                 return (
                   <li
                     key={device.id}
-                    className="flex items-center justify-between p-4 border rounded-lg bg-card hover:bg-muted/50 transition-colors gap-3 flex-wrap"
+                    className="bg-card hover:bg-muted/50 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4 transition-colors"
                   >
-                    <div className="flex items-center gap-4 min-w-0">
-                      <div className="p-2 bg-primary/10 rounded-lg shrink-0">
+                    <div className="flex min-w-0 items-center gap-4">
+                      <div className="bg-primary/10 shrink-0 rounded-lg p-2">
                         <DeviceIcon type={device.device_type} />
                       </div>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span className="font-medium">{device.browser_name}</span>
                           <span className="text-muted-foreground">em</span>
                           <span className="font-medium">{device.os_name}</span>
                           {device.is_trusted && (
                             <Badge variant="secondary" className="ml-1">
-                              <ShieldCheck className="h-3 w-3 mr-1" aria-hidden="true" />
+                              <ShieldCheck className="mr-1 h-3 w-3" aria-hidden="true" />
                               Confiável
                             </Badge>
                           )}
                         </div>
-                        <div className="text-sm text-muted-foreground flex flex-wrap items-center gap-x-2">
-                          <span>IP: {device.ip_address || '—'}</span>
+                        <div className="text-muted-foreground flex flex-wrap items-center gap-x-2 text-sm">
+                          <span>IP: {device.ip_address || "—"}</span>
                           <span aria-hidden="true">•</span>
                           <span>
-                            Último acesso:{' '}
+                            Último acesso:{" "}
                             {lastSeenValid ? (
                               <time
                                 dateTime={lastSeen.toISOString()}
@@ -180,7 +191,9 @@ export function KnownDevicesPanel() {
                               >
                                 {formatDistanceToNow(lastSeen, { addSuffix: true, locale: ptBR })}
                               </time>
-                            ) : '—'}
+                            ) : (
+                              "—"
+                            )}
                           </span>
                         </div>
                       </div>
@@ -210,9 +223,11 @@ export function KnownDevicesPanel() {
                         disabled={removingThis}
                         aria-label={`Remover ${deviceLabel}`}
                       >
-                        {removingThis
-                          ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                          : <Trash2 className="h-4 w-4" aria-hidden="true" />}
+                        {removingThis ? (
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Trash2 className="h-4 w-4" aria-hidden="true" />
+                        )}
                       </Button>
                     </div>
                   </li>
@@ -230,7 +245,7 @@ export function KnownDevicesPanel() {
             <AlertDialogDescription>
               {pendingRemove
                 ? `Isso removerá "${pendingRemove.browser_name} em ${pendingRemove.os_name}" da lista de dispositivos conhecidos. Se ele acessar sua conta novamente, será tratado como novo dispositivo.`
-                : ''}
+                : ""}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -239,7 +254,7 @@ export function KnownDevicesPanel() {
               onClick={() => pendingRemove && removeMutation.mutate(pendingRemove.id)}
               disabled={removeMutation.isPending}
             >
-              {removeMutation.isPending ? 'Removendo...' : 'Remover'}
+              {removeMutation.isPending ? "Removendo..." : "Remover"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
