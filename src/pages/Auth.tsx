@@ -11,7 +11,6 @@ import {
   User,
   Building2,
   ArrowRight,
-  CheckCircle2,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuthPage } from "@/hooks/useAuthPage";
@@ -23,12 +22,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { PasswordStrengthChecker } from "@/components/auth/PasswordStrengthChecker";
 import { SsoLoginButton } from "@/components/auth/SsoLoginButton";
 import { lovable } from "@/integrations/lovable/index";
+import { featuresDoLogin as features } from "@/pages/authFeatures";
 
-const features = [
-  { icon: Shield, title: "Monitoramento 24/7", description: "Proteção contínua para sua equipe" },
-  { icon: Lock, title: "Segurança Avançada", description: "Criptografia de ponta a ponta" },
-  { icon: CheckCircle2, title: "Conformidade LGPD", description: "Dados protegidos por lei" },
-];
 
 const AuthContent = React.memo(function AuthContent() {
   const navigate = useNavigate();
