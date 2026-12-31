@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `503de0ee8f` · branch `main` · 2026-12-31 08:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `99dd019d98` · branch `main` · 2026-12-31 08:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1028,7 +1028,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `Corpo` | escreve | `src/pages/dev/DesignSystemPage.tsx` |
 | `role` | `Legenda` | escreve | `src/pages/dev/DesignSystemPage.tsx` |
 | `role` | `Papéis` | escreve | `src/constants/labels.ts` |
-| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +16 |
+| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +17 |
 | `role` | `inactive` | compara, escreve | `supabase/functions/scim-v2/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
 | `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-invite-user/behavior_test.ts`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>… +1 |
 | `consent_state` | `denied` | compara | `src/pages/admin/LiveViewReportPage.tsx` |
@@ -2714,6 +2714,7 @@ _nenhum item encontrado_
 | `TETO_MEMBROS_EMPRESA` | `5000` | `supabase/functions/scim-v2/provisionRules.ts` |
 | `REMETENTE_PADRAO` | `"Sentinela <noreply@sentinela.app>"` | `supabase/functions/send-email-notification/emailRules.ts` |
 | `MAX_DESTINATARIOS` | `50` | `supabase/functions/send-email-notification/emailRules.ts` |
+| `LIMITE_DESTINATARIOS_TESTE` | `1` | `supabase/functions/send-email-notification/emailRules.ts` |
 | `TITULO` | `"Redefini\u00e7\u00e3o de Senha"` | `supabase/functions/send-password-reset/mailRules.ts` |
 | `ASSUNTO` | `"Redefini\u00e7\u00e3o de Senha Aprovada"` | `supabase/functions/send-password-reset/mailRules.ts` |
 | `TTL_SECONDS` | `3600` | `supabase/functions/send-push-notification/index.ts` |
@@ -2746,8 +2747,7 @@ _nenhum item encontrado_
 | `AMOSTRA_MINIMA_ATIVIDADES` | `50` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | `MEDIA_TAXII` | `"application/stix+json;version=2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
 | `TAXII_VERSAO` | `"2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
-| `EMPRESA` | `"aaaaaaaa-0000-0000-0000-000000000001"` | `supabase/functions/stix-taxii/taxiiRules_test.ts` |
-| … +13 linhas — lista completa em `context.json` | | |
+| … +14 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2963,6 +2963,7 @@ _nenhum item encontrado_
 | 100 | `supabase/functions/ri[REDACTED]/index.ts` |
 | 5000 | `supabase/functions/ri[REDACTED]/index.ts` |
 | 1 | `supabase/functions/scim-v2/index.ts` |
+| 1 | `supabase/functions/send-email-notification/index.ts` |
 | 1 | `supabase/functions/send-push-notification/index.ts` |
 | 1 | `supabase/functions/send-scheduled-report/index.ts` |
 | 5000 | `supabase/functions/send-scheduled-report/index.ts` |
@@ -3145,6 +3146,7 @@ _nenhum item encontrado_
 | Erro ao reativar chave | `src/hooks/useAgentKeysPage.ts` |
 | Erro ao remover chave | `src/hooks/useAgentKeysPage.ts` |
 | Erro ao revogar chave | `src/hooks/useAgentKeysPage.ts` |
+| Cadastre pelo menos um destinatario antes de enviar o teste. | `src/hooks/useAlertSettings.ts` |
 | , id],     queryFn: async () => {       const { data, error } = await supabase         .from( | `src/hooks/useAlerts.ts` |
 | Não foi possível reconhecer o alerta: ${error.message} | `src/hooks/useAlerts.ts` |
 | Não foi possível reconhecer todos: ${error.message} | `src/hooks/useAlerts.ts` |
@@ -3279,8 +3281,7 @@ _nenhum item encontrado_
 | Este pedido não está mais em aberto. | `src/hooks/usePlanChangeRequests.ts` |
 | Não foi possível atualizar | `src/hooks/usePlanChangeRequests.ts` |
 | Não foi possível cancelar | `src/hooks/usePlanChangeRequests.ts` |
-| Não foi possível registrar a solicitação | `src/hooks/usePlanChangeRequests.ts` |
-| … +324 linhas — lista completa em `context.json` | |
+| … +326 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3330,7 +3331,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2759 testes em 242 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2763 testes em 243 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3509,6 +3510,7 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/return-focus.test.tsx` | 4 | foco devolvido ao botão que abriu a janela · volta ao gatilho ao fechar o Dialog com Esc · volta ao gatilho ao fechar o Sheet com Esc · volta ao gatilho ao confirmar a exclusão no AlertDialog |
 | `src/components/ui/__tests__/search-input.test.tsx` | 4 | SearchInput · expõe o campo com nome acessível · limpa o texto pelo botão quando há conteúdo · não mostra botão de limpar com o campo vazio |
 | `src/hooks/__tests__/activity-trilha-oficial.test.ts` | 4 | trilha de auditoria oficial · useRealtimeActivity nao le a tabela obsoleta activity_logs · useEmployeeActivity nao le a tabela obsoleta activity_logs · useEmployeeDetailPage usa entity_type plural como o trigger grava |
+| `src/hooks/__tests__/useAlertSettings.test.tsx` | 4 | useAlertSettings.testNotification · chama a edge de envio com um email de teste · propaga o erro do envio em vez de dizer que enviou · recusa enviar teste sem destinatario configurado |
 | `src/hooks/__tests__/useDebounce.test.ts` | 4 | useDebounce · devolve o valor inicial imediatamente · so propaga o valor depois do atraso · cancelar o timer anterior evita propagar valor intermediario |
 | `src/hooks/__tests__/useForm.test.ts` | 4 | useForm · comeca com os valores iniciais · handleChange atualiza apenas o campo informado · handleSubmit previne o padrao e envia os valores atuais |
 | `src/lib/__tests__/error-boundary.test.tsx` | 4 | ErrorBoundary global · mostra mensagem em portugues e nao vaza detalhe tecnico ao usuario · reporta o erro mesmo com DEV=false (producao) · reexport de ui/error-boundary aponta para o mesmo componente |
@@ -3619,6 +3621,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useAIAnalysisPage.ts` |
 | `invoke(` | `src/hooks/useAIInsights.ts` |
 | `invoke(` | `src/hooks/useActivitySummary.ts` |
+| `invoke(` | `src/hooks/useAlertSettings.ts` |
 | `notify_critical` | `src/hooks/useAlertSettings.ts` |
 | `notify_high` | `src/hooks/useAlertSettings.ts` |
 | `notify_low` | `src/hooks/useAlertSettings.ts` |

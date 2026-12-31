@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "503de0ee8fa1ae791aa27d98e013fdf8d0b82966",
+  "sha": "99dd019d98043667796b274ecc6a251d86bb0558",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-31 08:44 UTC",
-  "files_total": 2533,
-  "code_files": 1846,
-  "code_lines": 281840
+  "generated_at": "2026-12-31 08:54 UTC",
+  "files_total": 2534,
+  "code_files": 1847,
+  "code_lines": 282078
  },
  "version": "1.3.2",
- "facts_hash": "358f472589675472",
+ "facts_hash": "3bfb9879ac6f9334",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 790,
-   ".tsx": 508,
+   ".tsx": 509,
    ".sql": 491,
    ".mjs": 43,
    ".py": 6,
@@ -34118,6 +34118,7 @@
      "settings_audit_log"
     ],
     "invokes_transitive": [
+     "send-email-notification",
      "send-push-notification"
     ],
     "rpc_transitive": [],
@@ -34814,6 +34815,7 @@
      "settings_audit_log"
     ],
     "invokes_transitive": [
+     "send-email-notification",
      "send-push-notification"
     ],
     "rpc_transitive": [],
@@ -35976,17 +35978,22 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
-     "cron_secrets"
+     "cron_secrets",
+     "user_roles"
     ],
     "env": [
-     "RESEND_API_KEY"
+     "RESEND_API_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
     ],
     "external": [
      "https://api.resend.com/emails"
     ],
     "invokes": [],
     "doc": "",
-    "errors": [],
+    "errors": [
+     "Falha ao verificar permissao"
+    ],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -39935,7 +39942,7 @@
   {
    "module": "src/components",
    "files": 260,
-   "lines": 37882,
+   "lines": 37888,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40215,8 +40222,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 190,
-   "lines": 32680,
+   "files": 191,
+   "lines": 32806,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41363,7 +41370,7 @@
   {
    "module": "supabase/functions",
    "files": 333,
-   "lines": 51323,
+   "lines": 51429,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -43522,6 +43529,7 @@
      "supabase/functions/delete-user-data/index.ts",
      "supabase/functions/rate-limit-logs/index.ts",
      "supabase/functions/scim-v2/index.ts",
+     "supabase/functions/send-email-notification/index.ts",
      "supabase/functions/send-push-notification/index.ts",
      "supabase/functions/send-scheduled-report/index.ts",
      "supabase/functions/send-webhook/index.ts",
@@ -45032,6 +45040,7 @@
     "supabase/functions/rate-limit-logs/index.ts",
     "supabase/functions/risk-score-calculator/index.ts",
     "supabase/functions/scim-v2/index.ts",
+    "supabase/functions/send-email-notification/index.ts",
     "supabase/functions/send-password-reset/index.ts",
     "supabase/functions/send-push-notification/index.ts",
     "supabase/functions/send-scheduled-report/index.ts",
@@ -45102,6 +45111,7 @@
     "supabase/functions/rate-limit-logs/index.ts",
     "supabase/functions/risk-score-calculator/index.ts",
     "supabase/functions/scim-v2/index.ts",
+    "supabase/functions/send-email-notification/index.ts",
     "supabase/functions/send-password-reset/index.ts",
     "supabase/functions/send-push-notification/index.ts",
     "supabase/functions/send-scheduled-report/index.ts",
@@ -45511,6 +45521,7 @@
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "send-email-notification": [
+    "src/hooks/useAlertSettings.ts",
     "src/test/edge-functions.test.ts",
     "supabase/functions/process-violation-alert/index.ts",
     "supabase/functions/send-scheduled-report/index.ts"
@@ -49344,6 +49355,10 @@
     "msg": "Erro ao revogar chave"
    },
    {
+    "file": "src/hooks/useAlertSettings.ts",
+    "msg": "Cadastre pelo menos um destinatario antes de enviar o teste."
+   },
+   {
     "file": "src/hooks/useAlerts.ts",
     "msg": ", id],\n    queryFn: async () => {\n      const { data, error } = await supabase\n        .from("
    },
@@ -50742,6 +50757,10 @@
    {
     "file": "supabase/functions/risk-score-calculator/riskRules_test.ts",
     "msg": "${msg}: esperado ${JSON.stringify(esperado)}, veio ${JSON.stringify(actual)}"
+   },
+   {
+    "file": "supabase/functions/send-email-notification/index.ts",
+    "msg": "Falha ao verificar permissao"
    },
    {
     "file": "supabase/functions/send-password-reset/index.ts",
@@ -63507,6 +63526,11 @@
     "value": "50"
    },
    {
+    "file": "supabase/functions/send-email-notification/emailRules.ts",
+    "name": "LIMITE_DESTINATARIOS_TESTE",
+    "value": "1"
+   },
+   {
     "file": "supabase/functions/send-password-reset/mailRules.ts",
     "name": "TITULO",
     "value": "\"Redefini\\u00e7\\u00e3o de Senha\""
@@ -68582,6 +68606,12 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/send-email-notification/index.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "filtra"
+   },
+   {
     "file": "supabase/functions/send-password-reset/index.ts",
     "field": "type",
     "value": "recovery",
@@ -71958,6 +71988,22 @@
    {
     "file": "src/hooks/__tests__/useAlert.test.tsx",
     "name": "acumula varios alertas e dispensa cada um pelo seu id"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertSettings.test.tsx",
+    "name": "useAlertSettings.testNotification"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertSettings.test.tsx",
+    "name": "chama a edge de envio com um email de teste"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertSettings.test.tsx",
+    "name": "propaga o erro do envio em vez de dizer que enviou"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertSettings.test.tsx",
+    "name": "recusa enviar teste sem destinatario configurado"
    },
    {
     "file": "src/hooks/__tests__/useDebounce.test.ts",
@@ -81853,6 +81899,10 @@
    },
    {
     "file": "src/hooks/useAlertSettings.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useAlertSettings.ts",
     "call": "notify_critical"
    },
    {
@@ -89710,6 +89760,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/send-email-notification/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/send-push-notification/index.ts",
     "limit": "1"
    },
@@ -91193,6 +91247,7 @@
       "escreve:supabase/functions/scim-v2/provisionRules_test.ts",
       "escreve:supabase/functions/send-webhook/behavior_test.ts",
       "filtra:supabase/functions/award-gamification-points/gamificationRules.ts",
+      "filtra:supabase/functions/send-email-notification/index.ts",
       "filtra:supabase/functions/send-scheduled-report/index.ts",
       "filtra:supabase/functions/send-webhook/index.ts",
       "filtra:supabase/functions/send-whatsapp/index.ts",
@@ -94503,6 +94558,7 @@
    "supabase/functions/risk-score-calculator/riskRules.ts",
    "supabase/functions/scim-v2/index.ts",
    "supabase/functions/scim-v2/provisionRules.ts",
+   "supabase/functions/send-email-notification/index.ts",
    "supabase/functions/send-password-reset/index.ts",
    "supabase/functions/send-password-reset/mailRules.ts",
    "supabase/functions/send-push-notification/index.ts",
@@ -104407,7 +104463,7 @@
   },
   "src/components/AlertSettingsPanel.tsx": {
    "path": "src/components/AlertSettingsPanel.tsx",
-   "lines": 263,
+   "lines": 269,
    "exports": [
     "function AlertSettingsPanel"
    ],
@@ -108609,7 +108665,7 @@
   },
   "src/hooks/useAlertSettings.ts": {
    "path": "src/hooks/useAlertSettings.ts",
-   "lines": 107,
+   "lines": 139,
    "exports": [
     "interface AlertNotificationSettings",
     "function useAlertSettings"
@@ -108634,10 +108690,17 @@
      "setting_type"
     ]
    },
+   "invokes": [
+    "send-email-notification"
+   ],
+   "errors": [
+    "Cadastre pelo menos um destinatario antes de enviar o teste."
+   ],
    "hooks": [
     "useAlertSettings"
    ],
    "side_effects": [
+    "invoke(",
     "notify_critical",
     "notify_high",
     "notify_low",
@@ -118300,6 +118363,23 @@
     "descartar antes do prazo cancela o timer pendente",
     "ao desmontar, os timers pendentes sao cancelados",
     "acumula varios alertas e dispensa cada um pelo seu id"
+   ]
+  },
+  "src/hooks/__tests__/useAlertSettings.test.tsx": {
+   "path": "src/hooks/__tests__/useAlertSettings.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "tests": [
+    "useAlertSettings.testNotification",
+    "chama a edge de envio com um email de teste",
+    "propaga o erro do envio em vez de dizer que enviou",
+    "recusa enviar teste sem destinatario configurado"
+   ],
+   "side_effects": [
+    "notify_critical",
+    "notify_high",
+    "notify_low",
+    "notify_medium"
    ]
   },
   "src/hooks/__tests__/useDebounce.test.ts": {
@@ -137755,7 +137835,7 @@
   },
   "supabase/functions/send-email-notification/emailRules.ts": {
    "path": "supabase/functions/send-email-notification/emailRules.ts",
-   "lines": 156,
+   "lines": 180,
    "exports": [
     "interface MensagemDeEmail",
     "const REMETENTE_PADRAO",
@@ -137766,7 +137846,9 @@
     "function escaparHtml",
     "function corpoDoEmail",
     "function montarMensagem",
-    "function resultadoDoProvedor"
+    "function resultadoDoProvedor",
+    "const LIMITE_DESTINATARIOS_TESTE",
+    "function destinatarioDoTeste"
    ],
    "params": [
     {
@@ -137776,6 +137858,10 @@
     {
      "name": "MAX_DESTINATARIOS",
      "value": "50"
+    },
+    {
+     "name": "LIMITE_DESTINATARIOS_TESTE",
+     "value": "1"
     }
    ],
    "rule_comments": [
@@ -137792,17 +137878,45 @@
   },
   "supabase/functions/send-email-notification/emailRules_test.ts": {
    "path": "supabase/functions/send-email-notification/emailRules_test.ts",
-   "lines": 100
+   "lines": 119
   },
   "supabase/functions/send-email-notification/index.ts": {
    "path": "supabase/functions/send-email-notification/index.ts",
-   "lines": 94,
+   "lines": 157,
+   "tables": [
+    {
+     "table": "user_roles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_roles": [
+     "role",
+     "user_id"
+    ]
+   },
    "external_urls": [
     "https://api.resend.com/emails"
    ],
    "env": [
-    "RESEND_API_KEY"
-   ]
+    "RESEND_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "Falha ao verificar permissao"
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "filtra"
+    }
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/send-password-reset/index.ts": {
    "path": "supabase/functions/send-password-reset/index.ts",
@@ -141919,10 +142033,24 @@
   }
  },
  "git": {
-  "sha": "503de0ee8fa1ae791aa27d98e013fdf8d0b82966",
+  "sha": "99dd019d98043667796b274ecc6a251d86bb0558",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "99dd019d9",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): Enviar Teste passa a enviar de verdade (#1067)",
+    "files": [
+     "src/components/AlertSettingsPanel.tsx",
+     "src/hooks/__tests__/useAlertSettings.test.tsx",
+     "src/hooks/useAlertSettings.ts",
+     "supabase/functions/send-email-notification/emailRules.ts",
+     "supabase/functions/send-email-notification/emailRules_test.ts",
+     "supabase/functions/send-email-notification/index.ts"
+    ]
+   },
    {
     "sha": "503de0ee8",
     "date": "2026-12-31",
@@ -142324,18 +142452,6 @@
      "src/test/breadcrumbs.test.tsx",
      "src/test/route-names.test.ts"
     ]
-   },
-   {
-    "sha": "d7f0cec5c",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(admin): compactar indicadores, filtros e linhas em 4 telas (E091) (#1036)",
-    "files": [
-     "src/pages/admin/DsarRequestsPage.tsx",
-     "src/pages/admin/MonitoringPoliciesPage.tsx",
-     "src/pages/admin/PolicyExemptionsPage.tsx",
-     "src/pages/admin/ViolationRulesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -142350,6 +142466,14 @@
    [
     "src/index.css",
     3
+   ],
+   [
+    "src/components/AlertSettingsPanel.tsx",
+    2
+   ],
+   [
+    "src/hooks/useAlertSettings.ts",
+    2
    ],
    [
     "e2e/guards.spec.ts",
@@ -142400,10 +142524,6 @@
     2
    ],
    [
-    "src/pages/admin/DsarRequestsPage.tsx",
-    2
-   ],
-   [
     "src/test/route-names.test.ts",
     2
    ],
@@ -142412,12 +142532,8 @@
     2
    ],
    [
-    "src/pages/admin/MonitoringPoliciesPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/PolicyExemptionsPage.tsx",
-    2
+    "src/hooks/__tests__/useAlertSettings.test.tsx",
+    1
    ]
   ]
  }
