@@ -3,6 +3,10 @@
 > Resumo do que o repositorio aplica de fato. Cada item cita o arquivo que prova; o que e promessa
 > sem codigo aparece em "Pendencias".
 
+> **Segundo fator (E045):** o único fator oferecido na tela é o aplicativo autenticador (TOTP).
+> SMS e passkey foram retirados do painel de segurança porque não têm servidor/início de sessão
+> correspondentes neste ambiente.
+
 ## Autenticacao
 
 Supabase Auth (GoTrue). O front nunca valida senha: `src/services/authService.ts:13` chama

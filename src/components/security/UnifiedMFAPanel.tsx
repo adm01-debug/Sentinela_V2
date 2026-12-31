@@ -1,6 +1,6 @@
 // ============================================================
 // UNIFIED MFA PANEL
-// Consolida enroll, verify e unenroll de fatores MFA (TOTP + SMS)
+// Consolida enroll, verify e unenroll de fatores MFA (TOTP)
 // em uma única interface com navegação por views e confirmações.
 // ============================================================
 
@@ -44,7 +44,7 @@ interface FactorRow {
 
 function factorLabel(type: FactorRow['factor_type']): string {
   if (type === 'totp') return 'App Autenticador (TOTP)';
-  if (type === 'phone') return 'SMS';
+  if (type === 'phone') return 'SMS (sem envio neste ambiente)';
   return String(type).toUpperCase();
 }
 

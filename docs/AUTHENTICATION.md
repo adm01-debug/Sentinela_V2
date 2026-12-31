@@ -18,6 +18,12 @@
 > Login Google (Lovable) retirado na E043 (D02): o projeto Supabase so tem e-mail/senha habilitado.
 > A entrada e por e-mail e senha (ou SSO, ver E044). Para voltar ao Google, criar a credencial propria
 > do projeto e usar `supabase.auth.signInWithOAuth`.
+>
+> Segundo fator (E045): o único fator cadastrável pela tela é o **aplicativo autenticador** (TOTP).
+> O segundo fator por SMS foi retirado da tela (`useMFAPhone`, `MFAPhoneEnroll`, aba em `MFAEnroll`)
+> porque o envio de SMS está desligado no Auth; a passkey também saiu (`useWebAuthn`,
+> `WebAuthnSettings`, aba em `UnifiedSecurityPanel`) porque o login nunca a oferecia. As tabelas
+> `webauthn_*` continuam no banco (sem DDL nesta etapa).
 
 ## Sessao e token
 
