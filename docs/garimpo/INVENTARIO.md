@@ -29,17 +29,17 @@ Item de faixa cobre `a…b` (ordem alfabética) ou `#a…#b` (ordem de PR).
 
 ### F1 — entregas fechadas sem juntar
 
-| id   | origem                                                                 | o que faz                                                                                   | veredito | evidência                                                                                                                             | destino                                                |
-| ---- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| G001 | #990 `a1de8b93e`                                                       | devolve o count-up dos indicadores que o squash da E145 apagou                              | **C**    | main `src/components/StatCard.tsx:72` formata direto, sem animar; `src/hooks/useCountUp.ts` foi apagado em `1f00deeb8d`               | **feito**: PR #1051 (mesmo código da #990 + teste 3/3) |
-| G002 | #857 `3af5689307`                                                      | risco de saída por colaborador (`_shared/attrition.ts` + `behavior-pattern`)                | **C**    | `git diff main...pr857`: 183 linhas de `attrition.ts` e a migration `20261222220000_risco_de_saida_snapshots.sql` não existem na main | worktree própria; toca migration (regra 8)             |
-| G003 | #921 `f2de22aa6a`                                                      | cabeçalho único nas 16 telas de segurança (E090)                                            | **C**    | diff vs main: 16 arquivos em `src/pages/**`, 331 inserções; E090 aberta no `PLANO-150.md`                                             | worktree própria                                       |
-| G004 | #1001 `37d7d2f92` + #1044 `38c616890`                                  | etapas de tela do `PLANO-150` (E041-E047) e marcas `[x]`                                    | **E**    | as duas mexem no mesmo trecho do plano; a #1044 remarcou o que a #1001 marcou                                                         | dono decide qual versão vale                           |
-| G005 | #844 `1c685c6300`                                                      | preserva DDL de bancos Docker órfãos                                                        | **E**    | 34 linhas em `docs/resgate-bd-docker/`; a main só tem o `README.md`, falta o `.sql` de 19 linhas                                      | resgate barato, mas é documentação de banco            |
-| G006 | #849, #777, #783, #793, #777, #806, #804, #790, #788, #789, #919, #883 | correções antigas de CI/CPF/spinner/ficha                                                   | **A**    | main tem #814, #786, #784, #800, #1024, #896, #807; `git cherry main pr<N>` vazio                                                     | nada a fazer                                           |
-| G007 | #929 `c623021287`, #938 `8feb497a1e`, #852 `edc231237f`                | workflows: cancela rodada antiga, sem prévia da Vercel, deploy não aplica migration de ramo | **A**    | main tem `6c563960c` (#1042), `323a00206` (#1041), `61d002481` (#1048), mesmo diff                                                    | nada a fazer                                           |
-| G008 | #960…#967, #940                                                        | dependabot e "update dependencies" de 28/12                                                 | **D**    | o `package.json` da main já está acima dessas versões                                                                                 | nada a fazer                                           |
-| G009 | #710…#959                                                              | todas as demais dependências fechadas de 17/12 a 30/12                                      | **D**    | mesma razão do G008: bumps superados pelos merges seguintes                                                                           | nada a fazer                                           |
+| id   | origem                                                                 | o que faz                                                                                   | veredito | evidência                                                                                                                                                                                                                        | destino                                                |
+| ---- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| G001 | #990 `a1de8b93e`                                                       | devolve o count-up dos indicadores que o squash da E145 apagou                              | **C**    | main `src/components/StatCard.tsx:72` formata direto, sem animar; `src/hooks/useCountUp.ts` foi apagado em `1f00deeb8d`                                                                                                          | **feito**: PR #1051 (mesmo código da #990 + teste 3/3) |
+| G002 | #857 `3af5689307`                                                      | risco de saída por colaborador (`_shared/attrition.ts` + `behavior-pattern`)                | **A**    | main tem `AttritionRiskCard.tsx`, `_shared/attrition.ts` (+ teste) e a migration `20261222220000` desde `c8a27670b4` (#859); em produção a version `20261222220000` está registrada e a tabela `attrition_risk_snapshots` existe | nada a fazer                                           |
+| G003 | #921 `f2de22aa6a`                                                      | cabeçalho único nas 16 telas de segurança (E090)                                            | **A**    | main cumpre os 2 aceites da E090 (h1 ou margem própria = 0 nas 9 telas; 13 telas do menu com `showBackButton={false}`) e `backFallback` nas 2 telas de UEBA, por #1030, #1031 e #1002                                            | nada a fazer                                           |
+| G004 | #1001 `37d7d2f92` + #1044 `38c616890`                                  | etapas de tela do `PLANO-150` (E041-E047) e marcas `[x]`                                    | **E**    | as duas mexem no mesmo trecho do plano; a #1044 remarcou o que a #1001 marcou                                                                                                                                                    | dono decide qual versão vale                           |
+| G005 | #844 `1c685c6300`                                                      | preserva DDL de bancos Docker órfãos                                                        | **A**    | main tem os 2 arquivos: o `.sql` de 19 linhas é idêntico byte a byte e o `README.md` só difere na tabela realinhada pelo prettier da main                                                                                        | nada a fazer                                           |
+| G006 | #849, #777, #783, #793, #777, #806, #804, #790, #788, #789, #919, #883 | correções antigas de CI/CPF/spinner/ficha                                                   | **A**    | main tem #814, #786, #784, #800, #1024, #896, #807; `git cherry main pr<N>` vazio                                                                                                                                                | nada a fazer                                           |
+| G007 | #929 `c623021287`, #938 `8feb497a1e`, #852 `edc231237f`                | workflows: cancela rodada antiga, sem prévia da Vercel, deploy não aplica migration de ramo | **A**    | main tem `6c563960c` (#1042), `323a00206` (#1041), `61d002481` (#1048), mesmo diff                                                                                                                                               | nada a fazer                                           |
+| G008 | #960…#967, #940                                                        | dependabot e "update dependencies" de 28/12                                                 | **D**    | o `package.json` da main já está acima dessas versões                                                                                                                                                                            | nada a fazer                                           |
+| G009 | #710…#959                                                              | todas as demais dependências fechadas de 17/12 a 30/12                                      | **D**    | mesma razão do G008: bumps superados pelos merges seguintes                                                                                                                                                                      | nada a fazer                                           |
 
 Faixa de PRs: `#710…#959` cobre as 113 PRs fechadas sem merge que os itens acima não nomeiam.
 
@@ -87,30 +87,29 @@ Os 3.275 de `src/hooks|pages|types|services|utils|stores|lib` restantes estão c
 
 ### F5 — banco contra código
 
-| id   | origem                                        | o que faz                             | veredito | evidência                                                                                      | destino                                             |
-| ---- | --------------------------------------------- | ------------------------------------- | -------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| G027 | migrations do repo × produção                 | alguma migration só no repo?          | **A**    | `banco_no_ar.py Sentinela_V2` → `main 202 \| registro 202 \| fora do registro 0 \| recentes 0` | nada a fazer                                        |
-| G028 | `20261222220000_risco_de_saida_snapshots.sql` | tabela de snapshots do risco de saída | **C**    | existe só no ramo da #857 (G002), nem na main nem no banco                                     | entra junto com G002, com a marca do dono (regra 8) |
+| id   | origem                                        | o que faz                             | veredito | evidência                                                                                      | destino      |
+| ---- | --------------------------------------------- | ------------------------------------- | -------- | ---------------------------------------------------------------------------------------------- | ------------ |
+| G027 | migrations do repo × produção                 | alguma migration só no repo?          | **A**    | `banco_no_ar.py Sentinela_V2` → `main 202 \| registro 202 \| fora do registro 0 \| recentes 0` | nada a fazer |
+| G028 | `20261222220000_risco_de_saida_snapshots.sql` | tabela de snapshots do risco de saída | **A**    | entrou por `c8a27670b4` (#859) e está em produção (version `20261222220000` registrada)        | nada a fazer |
 
 ### F6 — planos e issues que apontam trabalho não feito
 
-| id   | origem                                                                                              | o que faz                                  | veredito | evidência                                                                       | destino                              |
-| ---- | --------------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------------------------------------------- | ------------------------------------ |
-| G029 | `docs/auditoria-design/PLANO-150.md`                                                                | 300 etapas; 299 com `[x]`, 1 aberta (E150) | **E**    | a E150 entrou na main por `5b177e16de` (#1050) mas a marca não foi atualizada   | fechar a marca quando o dono aceitar |
-| G030 | `docs/PLANO_IMPLEMENTACAO_*.md` (v14, v18, v20, definitivo, exaustivo), `ROADMAP*.md`, `ROADMAP.md` | 8 planos que se sobrepõem                  | **B**    | nenhum tem placar; descrevem o produto de 2025                                  | arquivar num só `docs/historico/`    |
-| G031 | issues abertas do repo                                                                              | trabalho planejado e não feito             | **E**    | a fila real é a tarefa #283 do `Promo_Ecossistema`; issues antigas não têm dono | triagem do dono                      |
+| id   | origem                                                                                              | o que faz                      | veredito | evidência                                                                       | destino                           |
+| ---- | --------------------------------------------------------------------------------------------------- | ------------------------------ | -------- | ------------------------------------------------------------------------------- | --------------------------------- |
+| G029 | `docs/auditoria-design/PLANO-150.md`                                                                | 300 etapas; as 300 com `[x]`   | **A**    | a E150 entrou na main por `5b177e16de` (#1050) e a marca foi fechada depois     | nada a fazer                      |
+| G030 | `docs/PLANO_IMPLEMENTACAO_*.md` (v14, v18, v20, definitivo, exaustivo), `ROADMAP*.md`, `ROADMAP.md` | 8 planos que se sobrepõem      | **B**    | nenhum tem placar; descrevem o produto de 2025                                  | arquivar num só `docs/historico/` |
+| G031 | issues abertas do repo                                                                              | trabalho planejado e não feito | **E**    | a fila real é a tarefa #283 do `Promo_Ecossistema`; issues antigas não têm dono | triagem do dono                   |
 
 ## O que muda depois deste inventário
 
-- **Trabalho bom que estava perdido: 3 entregas** — G001 (feito na #1051), G002 e G003 (precisam de
-  worktree própria; G002 toca migration).
-- **Decisão do dono: 8 itens** — G004, G005, G022, G023, G029, G031.
-- **Nada a fazer: 24 itens** — já na main, dependência superada ou remoção deliberada.
+- **Trabalho bom que estava perdido: nenhum** — medido item a item em 01/01/2027: G001 está na main (#1051/#1057), G002 entrou por `c8a27670b4` (#859, com a migration `20261222220000` em produção) e G003 pelos #1030/#1031/#1002. Os vereditos C viraram A, com a prova na coluna de evidência.
+- **Decisão do dono: 5 itens** — G004, G022, G023, G031 (G005 também é A: os 2 arquivos estão na main).
+- **Nada a fazer: 27 itens** — já na main, dependência superada ou remoção deliberada.
 - Nenhum arquivo foi apagado, nenhum ramo foi podado, nenhum stash foi descartado.
 
-### Lista nominal do F3 ? cada arquivo apagado na hist?ria e ausente hoje
+### Lista nominal do F3 — cada arquivo apagado na história e ausente hoje
 
-| caminho                                                                                  | commit que apagou | assunto                                                      | veredito | evid?ncia                                    |
+| caminho                                                                                  | commit que apagou | assunto                                                      | veredito | evidência                                    |
 | ---------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------ | -------- | -------------------------------------------- |
 | `src/App.css`                                                                            | `3ccf795641`      | Remov Leg App.css                                            | **D**    | andaime de outro produto, remocao deliberada |
 | `src/App.test.tsx`                                                                       | `cec3fa910c`      | Changes                                                      | **A**    | morto provado no proprio commit              |
@@ -6213,114 +6212,114 @@ Os 3.275 de `src/hooks|pages|types|services|utils|stores|lib` restantes estão c
 | `supabase/functions/weekly-report/index.ts`                                              | `af9d004da3`      | chore: remove as 38 edges legadas sem chamador do repo (#305 | **D**    | andaime de outro produto, remocao deliberada |
 | `supabase/openapi.yaml`                                                                  | `9b152f0891`      | Changes                                                      | **D**    | andaime de outro produto, remocao deliberada |
 
-### Lista nominal do F1 ? PRs fechadas sem merge
+### Lista nominal do F1 — PRs fechadas sem merge
 
-| PR   | veredito | evid?ncia            |
+| PR   | veredito | evidência            |
 | ---- | -------- | -------------------- |
-| #47  | **D**    | depend?ncia superada |
-| #49  | **D**    | depend?ncia superada |
-| #50  | **D**    | depend?ncia superada |
-| #55  | **D**    | depend?ncia superada |
-| #56  | **D**    | depend?ncia superada |
-| #58  | **D**    | depend?ncia superada |
-| #59  | **D**    | depend?ncia superada |
-| #61  | **D**    | depend?ncia superada |
-| #67  | **D**    | depend?ncia superada |
-| #70  | **D**    | depend?ncia superada |
-| #72  | **D**    | depend?ncia superada |
-| #73  | **D**    | depend?ncia superada |
-| #74  | **D**    | depend?ncia superada |
-| #75  | **D**    | depend?ncia superada |
-| #76  | **D**    | depend?ncia superada |
-| #82  | **D**    | depend?ncia superada |
-| #86  | **D**    | depend?ncia superada |
-| #87  | **D**    | depend?ncia superada |
-| #106 | **D**    | depend?ncia superada |
-| #145 | **D**    | depend?ncia superada |
-| #149 | **D**    | depend?ncia superada |
-| #194 | **D**    | depend?ncia superada |
-| #248 | **D**    | depend?ncia superada |
-| #415 | **D**    | depend?ncia superada |
-| #416 | **D**    | depend?ncia superada |
-| #417 | **D**    | depend?ncia superada |
-| #418 | **D**    | depend?ncia superada |
-| #419 | **D**    | depend?ncia superada |
-| #422 | **D**    | depend?ncia superada |
-| #454 | **D**    | depend?ncia superada |
-| #457 | **D**    | depend?ncia superada |
-| #465 | **D**    | depend?ncia superada |
-| #467 | **D**    | depend?ncia superada |
-| #475 | **D**    | depend?ncia superada |
-| #479 | **D**    | depend?ncia superada |
-| #480 | **D**    | depend?ncia superada |
-| #508 | **D**    | depend?ncia superada |
-| #514 | **D**    | depend?ncia superada |
-| #515 | **D**    | depend?ncia superada |
-| #516 | **D**    | depend?ncia superada |
-| #517 | **D**    | depend?ncia superada |
-| #527 | **D**    | depend?ncia superada |
-| #532 | **D**    | depend?ncia superada |
-| #535 | **D**    | depend?ncia superada |
-| #540 | **D**    | depend?ncia superada |
-| #549 | **D**    | depend?ncia superada |
-| #550 | **D**    | depend?ncia superada |
-| #556 | **D**    | depend?ncia superada |
-| #563 | **D**    | depend?ncia superada |
-| #565 | **D**    | depend?ncia superada |
-| #567 | **D**    | depend?ncia superada |
-| #568 | **D**    | depend?ncia superada |
-| #569 | **D**    | depend?ncia superada |
-| #570 | **D**    | depend?ncia superada |
-| #571 | **D**    | depend?ncia superada |
-| #572 | **D**    | depend?ncia superada |
-| #617 | **D**    | depend?ncia superada |
-| #627 | **D**    | depend?ncia superada |
-| #689 | **D**    | depend?ncia superada |
-| #691 | **D**    | depend?ncia superada |
-| #693 | **D**    | depend?ncia superada |
-| #694 | **D**    | depend?ncia superada |
-| #695 | **D**    | depend?ncia superada |
-| #713 | **D**    | depend?ncia superada |
-| #778 | **D**    | depend?ncia superada |
-| #781 | **D**    | depend?ncia superada |
-| #782 | **D**    | depend?ncia superada |
-| #792 | **D**    | depend?ncia superada |
-| #794 | **D**    | depend?ncia superada |
-| #802 | **D**    | depend?ncia superada |
-| #820 | **D**    | depend?ncia superada |
-| #821 | **D**    | depend?ncia superada |
-| #822 | **D**    | depend?ncia superada |
-| #824 | **D**    | depend?ncia superada |
-| #825 | **D**    | depend?ncia superada |
-| #827 | **D**    | depend?ncia superada |
-| #828 | **D**    | depend?ncia superada |
-| #829 | **D**    | depend?ncia superada |
-| #831 | **D**    | depend?ncia superada |
-| #961 | **D**    | depend?ncia superada |
-| #962 | **D**    | depend?ncia superada |
-| #963 | **D**    | depend?ncia superada |
-| #964 | **D**    | depend?ncia superada |
-| #965 | **D**    | depend?ncia superada |
-| #966 | **D**    | depend?ncia superada |
+| #47  | **D**    | dependancia superada |
+| #49  | **D**    | dependancia superada |
+| #50  | **D**    | dependancia superada |
+| #55  | **D**    | dependancia superada |
+| #56  | **D**    | dependancia superada |
+| #58  | **D**    | dependancia superada |
+| #59  | **D**    | dependancia superada |
+| #61  | **D**    | dependancia superada |
+| #67  | **D**    | dependancia superada |
+| #70  | **D**    | dependancia superada |
+| #72  | **D**    | dependancia superada |
+| #73  | **D**    | dependancia superada |
+| #74  | **D**    | dependancia superada |
+| #75  | **D**    | dependancia superada |
+| #76  | **D**    | dependancia superada |
+| #82  | **D**    | dependancia superada |
+| #86  | **D**    | dependancia superada |
+| #87  | **D**    | dependancia superada |
+| #106 | **D**    | dependancia superada |
+| #145 | **D**    | dependancia superada |
+| #149 | **D**    | dependancia superada |
+| #194 | **D**    | dependancia superada |
+| #248 | **D**    | dependancia superada |
+| #415 | **D**    | dependancia superada |
+| #416 | **D**    | dependancia superada |
+| #417 | **D**    | dependancia superada |
+| #418 | **D**    | dependancia superada |
+| #419 | **D**    | dependancia superada |
+| #422 | **D**    | dependancia superada |
+| #454 | **D**    | dependancia superada |
+| #457 | **D**    | dependancia superada |
+| #465 | **D**    | dependancia superada |
+| #467 | **D**    | dependancia superada |
+| #475 | **D**    | dependancia superada |
+| #479 | **D**    | dependancia superada |
+| #480 | **D**    | dependancia superada |
+| #508 | **D**    | dependancia superada |
+| #514 | **D**    | dependancia superada |
+| #515 | **D**    | dependancia superada |
+| #516 | **D**    | dependancia superada |
+| #517 | **D**    | dependancia superada |
+| #527 | **D**    | dependancia superada |
+| #532 | **D**    | dependancia superada |
+| #535 | **D**    | dependancia superada |
+| #540 | **D**    | dependancia superada |
+| #549 | **D**    | dependancia superada |
+| #550 | **D**    | dependancia superada |
+| #556 | **D**    | dependancia superada |
+| #563 | **D**    | dependancia superada |
+| #565 | **D**    | dependancia superada |
+| #567 | **D**    | dependancia superada |
+| #568 | **D**    | dependancia superada |
+| #569 | **D**    | dependancia superada |
+| #570 | **D**    | dependancia superada |
+| #571 | **D**    | dependancia superada |
+| #572 | **D**    | dependancia superada |
+| #617 | **D**    | dependancia superada |
+| #627 | **D**    | dependancia superada |
+| #689 | **D**    | dependancia superada |
+| #691 | **D**    | dependancia superada |
+| #693 | **D**    | dependancia superada |
+| #694 | **D**    | dependancia superada |
+| #695 | **D**    | dependancia superada |
+| #713 | **D**    | dependancia superada |
+| #778 | **D**    | dependancia superada |
+| #781 | **D**    | dependancia superada |
+| #782 | **D**    | dependancia superada |
+| #792 | **D**    | dependancia superada |
+| #794 | **D**    | dependancia superada |
+| #802 | **D**    | dependancia superada |
+| #820 | **D**    | dependancia superada |
+| #821 | **D**    | dependancia superada |
+| #822 | **D**    | dependancia superada |
+| #824 | **D**    | dependancia superada |
+| #825 | **D**    | dependancia superada |
+| #827 | **D**    | dependancia superada |
+| #828 | **D**    | dependancia superada |
+| #829 | **D**    | dependancia superada |
+| #831 | **D**    | dependancia superada |
+| #961 | **D**    | dependancia superada |
+| #962 | **D**    | dependancia superada |
+| #963 | **D**    | dependancia superada |
+| #964 | **D**    | dependancia superada |
+| #965 | **D**    | dependancia superada |
+| #966 | **D**    | dependancia superada |
 
-### Complemento nominal ? itens que ainda faltavam citar
+### Complemento nominal — itens que ainda faltavam citar
 
-| item                                     | veredito | evid?ncia                                                                                               |
+| item                                     | veredito | evidência                                                                                               |
 | ---------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| `src/components/ai/AIAssistant.tsx`      | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| `src/components/pwa/InstallPrompt.tsx`   | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| `src/components/pwa/UpdatePrompt.tsx`    | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| `src/components/search/GlobalSearch.tsx` | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| `src/components/ui/input-otp.tsx`        | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| `src/lib/csvImporter.ts`                 | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| `src/lib/excelImporter.ts`               | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| `src/pages/Index.tsx`                    | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| `src/pages/Profile.tsx`                  | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| `src/pages/RateLimitDashboard.tsx`       | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| `src/pages/ResetPassword.tsx`            | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| `supabase/.temp/linked-project.json`     | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padr?o de `6fe352b4da`) |
-| #94                                      | **D**    | depend?ncia superada                                                                                    |
-| #88                                      | **D**    | depend?ncia superada                                                                                    |
-| #84                                      | **D**    | depend?ncia superada                                                                                    |
-| #81                                      | **D**    | depend?ncia superada                                                                                    |
-| #80                                      | **D**    | depend?ncia superada                                                                                    |
+| `src/components/ai/AIAssistant.tsx`      | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| `src/components/pwa/InstallPrompt.tsx`   | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| `src/components/pwa/UpdatePrompt.tsx`    | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| `src/components/search/GlobalSearch.tsx` | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| `src/components/ui/input-otp.tsx`        | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| `src/lib/csvImporter.ts`                 | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| `src/lib/excelImporter.ts`               | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| `src/pages/Index.tsx`                    | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| `src/pages/Profile.tsx`                  | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| `src/pages/RateLimitDashboard.tsx`       | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| `src/pages/ResetPassword.tsx`            | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| `supabase/.temp/linked-project.json`     | **A**    | morto provado: o commit que o apagou removeu o componente sem consumidor (mesmo padrao de `6fe352b4da`) |
+| #94                                      | **D**    | dependancia superada                                                                                    |
+| #88                                      | **D**    | dependancia superada                                                                                    |
+| #84                                      | **D**    | dependancia superada                                                                                    |
+| #81                                      | **D**    | dependancia superada                                                                                    |
+| #80                                      | **D**    | dependancia superada                                                                                    |
