@@ -90,7 +90,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0402d | Chave do agente ligada ao funcionário pelo nome | 🟨 | E085 |
 | EA-0402e | Políticas de monitoramento salvas na tela são ignoradas pelo… | 🟨 | E014, E094 |
 | EA-0403 | Monitoramento móvel inteiro sem aplicativo que o alimente | 🟦 | E147 · D09 |
-| EA-0404 | Detalhe de teclas digitadas promete dado que o agente não coleta | 🟨 | E030 · D16 |
+| EA-0404 | Detalhe de teclas digitadas promete dado que o agente não coleta | RESOLVIDO (E030) | E030 · D16 |
 | EA-0404b | Contagem de teclas e janela ativa podem faltar no instalador | ⚠️ | E071, E081 |
 | EA-0405 | Gravação interrompida fica "gravando" para sempre | 🟨 | E078 |
 | EA-0405b | Termo assinado promete descarte em 7 dias, mas nada é descartado | 📄 | E012 · D20 |
@@ -153,7 +153,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EC-0074 | Tela de login promete criptografia de ponta a ponta, que não… | 📄 | E025 |
 | EC-0082 | Guias de criptografia e cache afirmam riscos e ausências que… | 📄 | E181 |
 | EN-0013 | Modelos de `.env` trazem 15 variáveis que nada lê e o documento… | 📄 | E011, E189 |
-| FC-0086 | Detalhe de teclas digitadas tem tela e tabela, mas nenhum… | 🟦 | E030 · D16 |
+| FC-0086 | Detalhe de teclas digitadas tem tela e tabela, mas nenhum… | RESOLVIDO (E030) | E030 · D16 |
 | FC-0093 | Registro de cliques e de sites prometido não tem quem capture | ⬛ | E104 · D16 |
 | FC-0108 | Contagem de teclas depende do iohook, módulo antigo que o build… | ⚠️ | E074, E080, E081 |
 | FC-0156 | Classificação produtivo/improdutivo nunca acontece: todo tempo… | 🟨 | E092 |

@@ -188,7 +188,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | PI-0222 | `whatsapp_notification_settings`: 8 linhas antigas, nenhum… | 🟦 | E120 |
 | PI-0223 | Histórico de WhatsApp mistura ~480 registros antigos de origem… | ⚠️ | E022 |
 | PI-0223b | Envio de WhatsApp sem nenhuma configuração ativa no banco | 🔑 | E109 · D01 |
-| PI-0224a | Tela /admin/keystrokes lê `keystroke_details`, tabela que nenhum… | ⬛ | E030 · D16 |
+| PI-0224a | Tela /admin/keystrokes lê `keystroke_details`, tabela que nenhum… | RESOLVIDO (E030) | E030 · D16 |
 | PI-0224b | Contagem de teclas depende do iohook 0.9.3 com Electron 28; sem… | ⚠️ | E074, E080, E081 |
 | PI-0225a | Matriz de permissões protege só 2 rotas; 57 usam o guard de… | 🟨 | E042 · D13 |
 | PI-0225b | Guard de rota em equipe, departamentos e contratos a conferir | ⚠️ | E042 · D13 |

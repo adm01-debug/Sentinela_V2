@@ -191,7 +191,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque a contagem de teclas e o aplicativo em uso já respondem o que o painel mostra.
 - **Etapas bloqueadas:** E030, E104
 - **Sem resposta:** Nada novo é coletado e as telas vazias saem do menu, o que pode ser desfeito.
-- **Resposta:** (quem, quando)
+- **Resposta:** sem resposta do dono. Caminho seguro aplicado em E030 (ramo copilot/fix-e030-sem-detalhe-teclas-261231-2110, commit 4a52ff1aa): nada novo e coletado (opcao A); tela de detalhe de digitacao retirada, /admin/keystrokes redireciona para /activities; tabela keystroke_details mantida na exclusao LGPD.
 
 ## D17 — O código do aplicativo autenticador passa a ser obrigatório para quem é administrador?
 
