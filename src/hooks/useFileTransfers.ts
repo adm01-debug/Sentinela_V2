@@ -25,6 +25,24 @@ export const TRANSFER_CHANNELS = [
 ] as const;
 
 export type TransferChannel = (typeof TRANSFER_CHANNELS)[number];
+
+/**
+ * Canais que o agente instalado consegue observar hoje
+ * (`desktop-agent/src/services/fileTransferWatcher.ts`): pasta removível (USB),
+ * Downloads, pasta de nuvem e fila de impressão. Os demais existem no schema
+ * da edge e em registros antigos, mas nenhum agente os emite.
+ */
+export const DETECTED_TRANSFER_CHANNELS = [
+  "usb",
+  "browser_download",
+  "cloud_sync",
+  "print",
+] as const satisfies readonly TransferChannel[];
+
+/** Canais previstos no schema que nenhum agente detecta ainda. */
+export const UNDETECTED_TRANSFER_CHANNELS = TRANSFER_CHANNELS.filter(
+  (channel) => !(DETECTED_TRANSFER_CHANNELS as readonly TransferChannel[]).includes(channel)
+);
 export type TransferVerdict = "allowed" | "blocked" | "flagged";
 export type TransferSensitivity =
   "unclassified" | "public" | "internal" | "confidential" | "restricted";

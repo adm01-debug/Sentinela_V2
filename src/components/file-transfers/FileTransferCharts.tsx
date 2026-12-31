@@ -15,7 +15,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/EmptyState";
 import { useChartColors } from "@/hooks/useChartColors";
-import { CHANNEL_LABELS, TRANSFER_CHANNELS, type TransferChannel } from "@/hooks/useFileTransfers";
+import {
+  CHANNEL_LABELS,
+  DETECTED_TRANSFER_CHANNELS,
+  type TransferChannel,
+} from "@/hooks/useFileTransfers";
 
 interface TopSender {
   label: string;
@@ -97,7 +101,7 @@ export function FileTransferCharts({
                       CHANNEL_LABELS[name as TransferChannel] ?? name,
                     ]}
                   />
-                  {TRANSFER_CHANNELS.map((channel) => (
+                  {DETECTED_TRANSFER_CHANNELS.map((channel) => (
                     <Area
                       key={channel}
                       type="monotone"
