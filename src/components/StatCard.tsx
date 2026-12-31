@@ -4,6 +4,7 @@ import { Sparkline, type SparklinePoint } from "@/components/charts/Sparkline";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/utils/number";
 
 // ============================================================
 // COUNT-UP HOOK
@@ -110,7 +111,7 @@ export function StatCard({
   const suffix = typeof value === "string" ? String(value).replace(/[0-9.,]/g, "") : "";
   const isNumeric = !isNaN(numericValue) && isFinite(numericValue);
   const animatedValue = useCountUp(isNumeric ? numericValue : 0);
-  const displayValue = isNumeric ? `${animatedValue}${suffix}` : value;
+  const displayValue = isNumeric ? `${formatNumber(animatedValue)}${suffix}` : value;
   const sparklineId = useId().replace(/:/g, "");
 
   if (isLoading) {
@@ -159,7 +160,7 @@ export function StatCard({
         className={cn("h-full py-0", accentColor && `border-l-4 ${accentBorderMap[accentColor]}`)}
         onClick={onClick}
         title={description}
-        aria-label={`${title}: ${value}`}
+        aria-label={`${title}: ${typeof value === "number" ? formatNumber(value) : value}`}
       >
         <CardContent className="flex items-center gap-3 px-4 py-3">
           {Icon && <Icon className={cn("h-4 w-4 flex-shrink-0", iconColor)} aria-hidden="true" />}
@@ -181,7 +182,7 @@ export function StatCard({
       variant={onClick ? "interactive" : variant === "gradient" ? "default" : "interactive"}
       onClick={onClick}
       className={cn("h-full", accentColor && `border-l-4 ${accentBorderMap[accentColor]}`)}
-      aria-label={`${title}: ${value}`}
+      aria-label={`${title}: ${typeof value === "number" ? formatNumber(value) : value}`}
     >
       <CardContent className="relative p-4">
         {" "}
