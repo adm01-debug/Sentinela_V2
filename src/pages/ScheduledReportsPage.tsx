@@ -1,4 +1,14 @@
-import { Plus, Clock, Calendar, Mail, Play, Pencil, Trash2, History } from "lucide-react";
+import {
+  Plus,
+  Clock,
+  Calendar,
+  Mail,
+  Play,
+  Pencil,
+  Trash2,
+  History,
+  AlertTriangle,
+} from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -96,7 +106,7 @@ export default function ScheduledReportsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Relatórios Agendados"
-        description="Configure relatórios automáticos e periódicos por e-mail"
+        description="Agende relatórios periódicos e dispare quando quiser pelo botão Executar agora"
         showBackButton={false}
         actions={
           <Button size="sm" onClick={handleOpenCreate} className="gap-2">
@@ -105,6 +115,14 @@ export default function ScheduledReportsPage() {
           </Button>
         }
       />
+
+      <div
+        role="status"
+        className="border-warning/40 bg-warning/10 flex items-start gap-2 rounded-md border p-3 text-sm"
+      >
+        <AlertTriangle className="text-warning-text mt-0.5 h-4 w-4 shrink-0" />
+        <p>O envio automático ainda não está ligado. Use Executar agora.</p>
+      </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -174,7 +192,7 @@ export default function ScheduledReportsPage() {
             <Clock className="mx-auto mb-4 h-12 w-12 opacity-50" />
             <p>Nenhum relatório agendado.</p>
             <p className="mt-1 text-sm">
-              Crie um agendamento para receber relatórios automáticos por e-mail.
+              Crie um agendamento e use Executar agora para gerar o relatório.
             </p>
           </CardContent>
         </Card>
@@ -350,22 +368,6 @@ export default function ScheduledReportsPage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div>
-                <Label>Formato</Label>
-                <Select
-                  value={formData.format}
-                  onValueChange={(v) => setFormData({ ...formData, format: v })}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="pdf">PDF</SelectItem>
-                    <SelectItem value="excel">Excel</SelectItem>
-                    <SelectItem value="csv">CSV</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -448,7 +450,7 @@ export default function ScheduledReportsPage() {
             <AlertDialogTitle>Excluir agendamento?</AlertDialogTitle>
             <AlertDialogDescription>
               Esta ação é irreversível. O relatório &quot;{deletingReport?.name}&quot; não será mais
-              enviado automaticamente.
+              disparado pelo bot?o Executar agora.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
