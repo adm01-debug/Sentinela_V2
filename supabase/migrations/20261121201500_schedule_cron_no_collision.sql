@@ -5,6 +5,13 @@
 do $blk$
 declare v_cmd text;
 begin
+  -- Preview/branch sem pg_cron: sem o schema cron nao ha job para ler nem
+  -- (re)agendar. Em producao a extensao existe e o bloco roda normalmente.
+  if not exists (select 1 from pg_extension where extname = 'pg_cron') then
+    raise notice 'pg_cron ausente neste ambiente: cron nao agendado';
+    return;
+  end if;
+
   if exists (select 1 from cron.job where jobname = 'expire-recordings-hourly') then
     select regexp_replace(command, 'timeout_milliseconds\s*:=\s*\d+', 'timeout_milliseconds:=30000') into v_cmd
       from cron.job where jobname='expire-recordings-hourly';

@@ -16,6 +16,19 @@ SELECT id,
    NULL::numeric AS productivity_score
   FROM public.activity_logs;
 
+-- security_violations do repo nasceu sem as colunas de tratamento/ack que a view
+-- violations projeta (existem em producao, criadas fora do versionamento).
+ALTER TABLE public.security_violations
+  ADD COLUMN IF NOT EXISTS company_id UUID,
+  ADD COLUMN IF NOT EXISTS resolution_notes TEXT,
+  ADD COLUMN IF NOT EXISTS employee_notified_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS employee_acknowledged_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS employee_ack_reason TEXT,
+  ADD COLUMN IF NOT EXISTS employee_ack_signature TEXT,
+  ADD COLUMN IF NOT EXISTS employee_ack_ip TEXT,
+  ADD COLUMN IF NOT EXISTS employee_ack_device TEXT,
+  ADD COLUMN IF NOT EXISTS dispute_status TEXT;
+
 CREATE OR REPLACE VIEW public.violations
 WITH (security_invoker = true) AS
 SELECT id,

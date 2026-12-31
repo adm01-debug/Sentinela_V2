@@ -1,3 +1,141 @@
+-- Recuperado da PR #614 (commit 3bfd8e65f), que entrou na main so com o documento. Vive aqui, e nao
+-- em arquivo novo (20261213200000_policies_dos_objetos_de_producao.sql), porque o `db push` sem --include-all recusa versao fora de ordem.
+-- Esta migration ja esta registrada em producao e nao roda de novo la: so vale para ambiente novo.
+
+-- Policies que existem em producao nas tabelas criadas fora do versionamento
+-- (20251218000000_criar_tabelas_multitenant_ausentes.sql liga RLS nas 8, mas o
+-- repo nunca criou as policies: RLS ligado sem policy = tabela fechada para
+-- authenticated, diferente de producao).
+--
+-- Fonte: pg_policies de producao. DDL/data desta migration sao posteriores a
+-- todas as funcoes usadas aqui (has_role, get_user_company_id, user_in_company),
+-- por isso ela e a ultima do lote.
+--
+-- De policy_acknowledgments, aqui entra so policy_acknowledgments_select_escopo
+-- (precisa de get_user_company_id/user_companies). As policies de admin e a
+-- "Allow employee confirmations with own user_id" estao em
+-- 20251218200000_policies_basicas_de_producao.sql e
+-- 20261122140000_unlock_policy_acknowledgment_by_user.sql.
+
+-- departments
+DROP POLICY IF EXISTS departments_select_auth ON public.departments;
+CREATE POLICY departments_select_auth ON public.departments
+  FOR SELECT TO authenticated USING (public.get_user_company_id(auth.uid()) IS NOT NULL);
+DROP POLICY IF EXISTS departments_insert_auth ON public.departments;
+CREATE POLICY departments_insert_auth ON public.departments
+  FOR INSERT TO authenticated WITH CHECK (public.get_user_company_id(auth.uid()) IS NOT NULL);
+DROP POLICY IF EXISTS departments_update_auth ON public.departments;
+CREATE POLICY departments_update_auth ON public.departments
+  FOR UPDATE TO authenticated
+  USING (public.get_user_company_id(auth.uid()) IS NOT NULL)
+  WITH CHECK (public.get_user_company_id(auth.uid()) IS NOT NULL);
+DROP POLICY IF EXISTS departments_delete_auth ON public.departments;
+CREATE POLICY departments_delete_auth ON public.departments
+  FOR DELETE TO authenticated USING (public.get_user_company_id(auth.uid()) IS NOT NULL);
+
+-- employee_locations
+DROP POLICY IF EXISTS "Admins can view employee_locations" ON public.employee_locations;
+CREATE POLICY "Admins can view employee_locations" ON public.employee_locations
+  FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS "Service role full access on employee_locations" ON public.employee_locations;
+CREATE POLICY "Service role full access on employee_locations" ON public.employee_locations
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+-- geo_blocking_settings
+DROP POLICY IF EXISTS "Admins can manage geo settings" ON public.geo_blocking_settings;
+CREATE POLICY "Admins can manage geo settings" ON public.geo_blocking_settings
+  FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS "Admins can view geo settings" ON public.geo_blocking_settings;
+CREATE POLICY "Admins can view geo settings" ON public.geo_blocking_settings
+  FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS geo_blocking_settings_insert_admin ON public.geo_blocking_settings;
+CREATE POLICY geo_blocking_settings_insert_admin ON public.geo_blocking_settings
+  FOR INSERT TO authenticated WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS geo_blocking_settings_update_admin ON public.geo_blocking_settings;
+CREATE POLICY geo_blocking_settings_update_admin ON public.geo_blocking_settings
+  FOR UPDATE TO authenticated
+  USING (public.has_role(auth.uid(), 'admin'::public.app_role))
+  WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS geo_blocking_settings_select_company_admin ON public.geo_blocking_settings;
+CREATE POLICY geo_blocking_settings_select_company_admin ON public.geo_blocking_settings
+  FOR SELECT TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.user_companies uc
+                 WHERE uc.user_id = auth.uid()
+                   AND public.has_role(auth.uid(), 'admin'::public.app_role)));
+
+-- geo_blocks
+DROP POLICY IF EXISTS "Admins can view geo blocks" ON public.geo_blocks;
+CREATE POLICY "Admins can view geo blocks" ON public.geo_blocks
+  FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS "Admins can insert geo blocks" ON public.geo_blocks;
+CREATE POLICY "Admins can insert geo blocks" ON public.geo_blocks
+  FOR INSERT TO authenticated WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS "Admins can update geo blocks" ON public.geo_blocks;
+CREATE POLICY "Admins can update geo blocks" ON public.geo_blocks
+  FOR UPDATE TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS "Admins can delete geo blocks" ON public.geo_blocks;
+CREATE POLICY "Admins can delete geo blocks" ON public.geo_blocks
+  FOR DELETE TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS geo_blocks_select_company_admin ON public.geo_blocks;
+CREATE POLICY geo_blocks_select_company_admin ON public.geo_blocks
+  FOR SELECT TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.user_companies uc
+                 WHERE uc.user_id = auth.uid()
+                   AND public.has_role(auth.uid(), 'admin'::public.app_role)));
+DROP POLICY IF EXISTS geo_blocks_update_admin ON public.geo_blocks;
+CREATE POLICY geo_blocks_update_admin ON public.geo_blocks
+  FOR UPDATE TO authenticated
+  USING (public.has_role(auth.uid(), 'admin'::public.app_role))
+  WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS geo_blocks_delete_admin ON public.geo_blocks;
+CREATE POLICY geo_blocks_delete_admin ON public.geo_blocks
+  FOR DELETE TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+
+-- geofence_events
+DROP POLICY IF EXISTS "Admins can view geofence_events" ON public.geofence_events;
+CREATE POLICY "Admins can view geofence_events" ON public.geofence_events
+  FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS "Escopo de empresa" ON public.geofence_events;
+CREATE POLICY "Escopo de empresa" ON public.geofence_events
+  FOR SELECT TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.geofences g
+                 WHERE g.id = geofence_events.geofence_id
+                   AND (g.company_id IS NULL
+                        OR COALESCE(public.has_role(auth.uid(), 'admin'::public.app_role), false)
+                        OR COALESCE(public.user_in_company(auth.uid(), g.company_id), false))));
+DROP POLICY IF EXISTS "Service role full access on geofence_events" ON public.geofence_events;
+CREATE POLICY "Service role full access on geofence_events" ON public.geofence_events
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "Service role inserts geofence_events" ON public.geofence_events;
+CREATE POLICY "Service role inserts geofence_events" ON public.geofence_events
+  FOR INSERT TO service_role WITH CHECK (true);
+
+-- geofence_states
+DROP POLICY IF EXISTS "Admins can manage geofence_states" ON public.geofence_states;
+CREATE POLICY "Admins can manage geofence_states" ON public.geofence_states
+  FOR ALL TO authenticated
+  USING (public.has_role(auth.uid(), 'admin'::public.app_role))
+  WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));
+DROP POLICY IF EXISTS "Escopo de empresa" ON public.geofence_states;
+CREATE POLICY "Escopo de empresa" ON public.geofence_states
+  FOR SELECT TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.geofences g
+                 WHERE g.id = geofence_states.geofence_id
+                   AND (g.company_id IS NULL
+                        OR COALESCE(public.has_role(auth.uid(), 'admin'::public.app_role), false)
+                        OR COALESCE(public.user_in_company(auth.uid(), g.company_id), false))));
+DROP POLICY IF EXISTS "Service role full access on geofence_states" ON public.geofence_states;
+CREATE POLICY "Service role full access on geofence_states" ON public.geofence_states
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS policy_acknowledgments_select_escopo ON public.policy_acknowledgments;
+CREATE POLICY policy_acknowledgments_select_escopo ON public.policy_acknowledgments
+  FOR SELECT TO authenticated
+  USING (public.has_role(auth.uid(), 'admin'::public.app_role)
+         OR user_id = auth.uid()
+         OR user_id IN (SELECT uc.user_id FROM public.user_companies uc
+                        WHERE uc.company_id = public.get_user_company_id(auth.uid())));
+
 -- =============================================
 -- GUARDA DE ESCOPO DE EMPRESA NAS RPCs
 -- =============================================

@@ -2562,3 +2562,11 @@ Duas linhas deste arquivo diziam o contrario e foram corrigidas acima:
 `docs/agentes/deploy-infra.md` tambem anunciava `500 Mapbox token not configured`
 e uma variavel `MAPBOX_SECRET_TOKEN` que a edge nao usa: o escopo `temporary` le
 `MAPBOX_TEMPORARY_TOKEN` (`tokenRules.ts:55`). Corrigido.
+
+## Atualizacao 31/12/2026 - o conteudo da #614 nao tinha entrado
+
+A #614 foi mergeada so com o texto acima: um force-push tirou da branch as 8 tabelas, as
+particoes e as policies antes do merge (`3bfd8e65f` -> `a914bd92d`). Na `main`, o replay das
+203 migrations falhava em 38. O conteudo foi recuperado de `3bfd8e65f` para dentro de
+migrations ja registradas (o `db push` sem `--include-all` recusa arquivo com versao antiga),
+com o mesmo replay em 0 erro, 168 tabelas e nenhuma sem RLS. Em producao nada roda de novo.

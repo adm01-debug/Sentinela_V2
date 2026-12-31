@@ -26,8 +26,19 @@ ALTER POLICY "Admins can view password reset requests"
 ALTER POLICY "Admins can update password reset requests"
   ON public.password_reset_requests TO authenticated;
 
-ALTER POLICY "Admins can insert acknowledgments"
-  ON public.policy_acknowledgments TO authenticated;
-
-ALTER POLICY "Admins can view acknowledgments"
-  ON public.policy_acknowledgments TO authenticated;
+-- As duas policies de admin de policy_acknowledgments sao criadas por
+-- 20251218000000_criar_tabelas_multitenant_ausentes.sql (DDL de producao).
+-- Guarda para o caso de a tabela vir de um banco anterior sem elas.
+DO $ack$
+BEGIN
+IF EXISTS (SELECT 1 FROM pg_policy WHERE polname = 'Admins can insert acknowledgments'
+           AND polrelid = to_regclass('public.policy_acknowledgments')) THEN
+  ALTER POLICY "Admins can insert acknowledgments"
+    ON public.policy_acknowledgments TO authenticated;
+END IF;
+IF EXISTS (SELECT 1 FROM pg_policy WHERE polname = 'Admins can view acknowledgments'
+           AND polrelid = to_regclass('public.policy_acknowledgments')) THEN
+  ALTER POLICY "Admins can view acknowledgments"
+    ON public.policy_acknowledgments TO authenticated;
+END IF;
+END $ack$;

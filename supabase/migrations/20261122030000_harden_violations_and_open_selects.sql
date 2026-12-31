@@ -19,29 +19,39 @@ REVOKE ALL ON public.violations FROM anon;
 -- ---------------------------------------------------------------------------
 -- 2. Dados de negocio por empresa.
 -- ---------------------------------------------------------------------------
-DROP POLICY IF EXISTS gamification_select_auth ON public.gamification_leaderboard;
-DROP POLICY IF EXISTS gamification_select_company ON public.gamification_leaderboard;
-CREATE POLICY gamification_select_company ON public.gamification_leaderboard
-  FOR SELECT TO authenticated
-  USING (
-    public.has_role(auth.uid(), 'admin'::public.app_role)
-    OR employee_id IN (
-      SELECT e.id FROM public.employees e
-      WHERE e.company_id = public.get_user_company_id(auth.uid())
-    )
-  );
-
-DROP POLICY IF EXISTS productivity_metrics_select_auth ON public.productivity_metrics;
-DROP POLICY IF EXISTS productivity_metrics_select_company ON public.productivity_metrics;
-CREATE POLICY productivity_metrics_select_company ON public.productivity_metrics
-  FOR SELECT TO authenticated
-  USING (
-    public.has_role(auth.uid(), 'admin'::public.app_role)
-    OR employee_id IN (
-      SELECT e.id FROM public.employees e
-      WHERE e.company_id = public.get_user_company_id(auth.uid())
-    )
-  );
+-- gamification_leaderboard e productivity_metrics nao existem num ambiente novo:
+-- 20261127140000_remover_objetos_sem_produtor.sql arquiva as duas em _arquivo_*
+-- e depois as remove (zero produtor e zero consumidor no repo). Em producao a
+-- migration roda na ordem historica, com as tabelas ainda presentes.
+DO $removidos$
+BEGIN
+IF to_regclass('public.gamification_leaderboard') IS NOT NULL THEN
+  DROP POLICY IF EXISTS gamification_select_auth ON public.gamification_leaderboard;
+  DROP POLICY IF EXISTS gamification_select_company ON public.gamification_leaderboard;
+  CREATE POLICY gamification_select_company ON public.gamification_leaderboard
+    FOR SELECT TO authenticated
+    USING (
+      public.has_role(auth.uid(), 'admin'::public.app_role)
+      OR employee_id IN (
+        SELECT e.id FROM public.employees e
+        WHERE e.company_id = public.get_user_company_id(auth.uid())
+      )
+    );
+END IF;
+IF to_regclass('public.productivity_metrics') IS NOT NULL THEN
+  DROP POLICY IF EXISTS productivity_metrics_select_auth ON public.productivity_metrics;
+  DROP POLICY IF EXISTS productivity_metrics_select_company ON public.productivity_metrics;
+  CREATE POLICY productivity_metrics_select_company ON public.productivity_metrics
+    FOR SELECT TO authenticated
+    USING (
+      public.has_role(auth.uid(), 'admin'::public.app_role)
+      OR employee_id IN (
+        SELECT e.id FROM public.employees e
+        WHERE e.company_id = public.get_user_company_id(auth.uid())
+      )
+    );
+END IF;
+END $removidos$;
 
 DROP POLICY IF EXISTS "Anyone can view employee badges" ON public.employee_badges;
 DROP POLICY IF EXISTS employee_badges_select_company ON public.employee_badges;

@@ -10,38 +10,6 @@
     {
       "name": "_arquivo_productivity_metrics",
       "reason": "arquivo criado fora do repositorio pelo vigia antes de mexer no schema; a tabela viva productivity_metrics nunca foi criada. RLS ligada e 0 policies. Mesmo tratamento do _arquivo_gamification_leaderboard."
-    },
-    {
-      "name": "achievements",
-      "reason": "tabela viva criada fora do repositorio, sem company_id, com RLS desabilitada (docs/agentes/banco.md:106) e sem policy nenhuma em migration"
-    },
-    {
-      "name": "departments",
-      "reason": "tabela viva sem CREATE TABLE em migration e sem company_id; o RLS foi habilitado depois, em 20261122021000_fix_departments_write_rls.sql:14 (a medicao de docs/agentes/banco.md:106 e anterior a essa migration)"
-    },
-    {
-      "name": "employee_locations",
-      "reason": "tabela viva sem produtor nem consumidor no repositorio (o produtor de cerca grava geofence_violations)"
-    },
-    {
-      "name": "geo_blocking_settings",
-      "reason": "tabela viva de configuracao do bloqueio geografico, sem migration"
-    },
-    {
-      "name": "geo_blocks",
-      "reason": "tabela viva de bloqueios por IP/pais; tem 2 policies em migration e nenhum ENABLE ROW LEVEL SECURITY (policies inertes)"
-    },
-    {
-      "name": "geofence_events",
-      "reason": "tabela viva sem produtor no repo; tem 3 policies em migration e nenhum ENABLE ROW LEVEL SECURITY (policies inertes)"
-    },
-    {
-      "name": "geofence_states",
-      "reason": "tabela viva sem produtor no repositorio (estado de cerca por dispositivo)"
-    },
-    {
-      "name": "policy_acknowledgments",
-      "reason": "tabela viva criada fora do repositorio; tem 7 policies em migration e nenhum ENABLE ROW LEVEL SECURITY (policies inertes); consumida pelo agente desktop e por usePolicyAcknowledgments"
     }
   ],
   "views": []

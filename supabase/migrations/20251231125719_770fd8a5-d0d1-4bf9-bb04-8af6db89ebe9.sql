@@ -19,6 +19,21 @@ CREATE TABLE IF NOT EXISTS public.roles (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- A tabela criada em 20251219180000_granular_roles.sql tem a forma antiga
+-- (role/module/can_*); producao usa esta forma de juncao. Converte na origem
+-- como producao fez, em vez de deixar o IF NOT EXISTS pular a conversao.
+-- So descarta a forma antiga (sem role_id): a forma atual nunca e apagada, mesmo se o
+-- arquivo for reaplicado por engano.
+DO $forma_antiga$
+BEGIN
+IF to_regclass('public.role_permissions') IS NOT NULL AND NOT EXISTS (
+  SELECT 1 FROM information_schema.columns
+  WHERE table_schema = 'public' AND table_name = 'role_permissions' AND column_name = 'role_id'
+) THEN
+  DROP TABLE public.role_permissions CASCADE;
+END IF;
+END $forma_antiga$;
+
 -- Create role_permissions junction table
 CREATE TABLE IF NOT EXISTS public.role_permissions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

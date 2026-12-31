@@ -35,6 +35,13 @@ declare
   v_new text;
   v_apikey text;
 begin
+  -- Preview/branch sem pg_cron: sem o schema cron nao ha job para ler nem
+  -- (re)agendar. Em producao a extensao existe e o bloco roda normalmente.
+  if not exists (select 1 from pg_extension where extname = 'pg_cron') then
+    raise notice 'pg_cron ausente neste ambiente: cron nao agendado';
+    return;
+  end if;
+
   for r in
     select * from (values
       ('escalate-dispute-sla-every-15min', 'escalate-dispute-sla', '*/15 * * * *'),
@@ -93,3 +100,22 @@ begin
   end loop;
 end
 $cron$;
+
+-- Recuperado da PR #614 (commit 3bfd8e65f), que entrou na main so com o documento. Vive aqui, e nao
+-- em arquivo novo (20261123221000_cron_secrets_chave_publicavel.sql), porque o `db push` sem --include-all recusa versao fora de ordem.
+-- Esta migration ja esta registrada em producao e nao roda de novo la: so vale para ambiente novo.
+
+-- A chave publicavel do projeto (a mesma do bundle do front, nao e segredo) passa
+-- a viver em public.cron_secrets como 'public-apikey'.
+--
+-- CAUSA: 20261212233000_cron_secrets_fora_do_job.sql semeia essa chave, mas roda
+-- 11 minutos DEPOIS de 20261212220000_cron_sync_fonte_por_fonte.sql, que ja le o
+-- cofre e aborta com 'cofre sem a chave publicavel public-apikey' num ambiente
+-- novo. Em producao passou porque o cofre ja existia.
+--
+-- Data desta migration: logo apos 20261123220000_cron_secrets_auth_jobs.sql, que
+-- cria a tabela, e antes de todos os jobs que leem o cofre.
+
+insert into public.cron_secrets (name, secret)
+values ('public-apikey', 'sb_publishable_U9xTA4LYPhxG218Rv32T4Q_MRDMi63N')
+on conflict (name) do update set secret = excluded.secret;

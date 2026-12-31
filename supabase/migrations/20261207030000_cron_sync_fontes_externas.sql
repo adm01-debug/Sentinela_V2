@@ -1,4 +1,4 @@
-﻿-- Agenda a sincronizacao das fontes externas (Singu, Departamento Pessoal,
+-- Agenda a sincronizacao das fontes externas (Singu, Departamento Pessoal,
 -- Promo Gifts).
 --
 -- Por que: a 20261207020000 criou as tabelas de espelho e a edge function
@@ -23,6 +23,13 @@ declare
   v_apikey  text;
   v_cmd     text;
 begin
+  -- Preview/branch sem pg_cron: sem o schema cron nao ha job para ler nem
+  -- (re)agendar. Em producao a extensao existe e o bloco roda normalmente.
+  if not exists (select 1 from pg_extension where extname = 'pg_cron') then
+    raise notice 'pg_cron ausente neste ambiente: cron nao agendado';
+    return;
+  end if;
+
   select secret into v_secret from public.cron_secrets where name = v_fn;
   if v_secret is null then
     raise exception 'segredo ausente para %', v_fn;
@@ -45,6 +52,17 @@ begin
          ) is not null
    order by jobid
    limit 1;
+
+  -- Ambiente novo/CI nao tem job anterior de onde copiar a chave; o cofre
+
+  -- (20261123220000_cron_secrets_auth_jobs.sql) e a fonte correta.
+
+  if v_apikey is null then
+
+    select secret into v_apikey from public.cron_secrets where name = 'public-apikey';
+
+  end if;
+
 
   if v_apikey is null then
     raise exception

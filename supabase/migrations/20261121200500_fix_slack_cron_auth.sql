@@ -7,6 +7,13 @@ DO $cronfix$
 DECLARE
   anon_key text;
 BEGIN
+  -- Preview/branch sem pg_cron: sem o schema cron nao ha job para ler nem
+  -- (re)agendar. Em producao a extensao existe e o bloco roda normalmente.
+  if not exists (select 1 from pg_extension where extname = 'pg_cron') then
+    raise notice 'pg_cron ausente neste ambiente: cron nao agendado';
+    return;
+  end if;
+
   SELECT substring(command from '(eyJ[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+)')
     INTO anon_key
   FROM cron.job
@@ -14,8 +21,10 @@ BEGIN
   LIMIT 1;
 
   IF anon_key IS NULL THEN
-    RAISE EXCEPTION 'anon key nao encontrada em cron.job';
-  END IF;
+    -- Ambiente novo/CI: cron.job esta vazio, entao nao existe chave para copiar.
+    -- Nao agendar e melhor que agendar job que responde 401 em toda execucao.
+    RAISE WARNING 'anon key nao encontrada em cron.job: nenhum job reagendado (ambiente sem cron)';
+  ELSE
 
   IF EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'slack-mttr-monitor-hourly') THEN
     PERFORM cron.unschedule('slack-mttr-monitor-hourly');
@@ -48,5 +57,6 @@ BEGIN
       '{"trigger":"cron"}'
     )
   );
+  END IF;
 END
 $cronfix$;
