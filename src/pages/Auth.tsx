@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Shield,
   Loader2,
@@ -22,6 +22,7 @@ import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { PasswordStrengthChecker } from "@/components/auth/PasswordStrengthChecker";
 import { SsoLoginButton } from "@/components/auth/SsoLoginButton";
+import { ROUTES } from "@/constants";
 
 const features = [
   { icon: Shield, title: "Monitoramento 24/7", description: "Proteção contínua para sua equipe" },
@@ -50,8 +51,6 @@ const AuthContent = React.memo(function AuthContent() {
     setCompany,
     handleLogin,
     handleRegister,
-    handleForgot,
-    handleReset,
     isLoading,
   } = useAuthPage();
 
@@ -64,18 +63,16 @@ const AuthContent = React.memo(function AuthContent() {
   const validateInputs = (): boolean => {
     const errors: string[] = [];
 
-    if (mode !== "reset") {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!email.trim()) {
-        errors.push("Email é obrigatório");
-      } else if (!emailRegex.test(email)) {
-        errors.push("Email inválido");
-      } else if (email.length > 255) {
-        errors.push("Email muito longo (máx. 255 caracteres)");
-      }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email.trim()) {
+      errors.push("Email é obrigatório");
+    } else if (!emailRegex.test(email)) {
+      errors.push("Email inválido");
+    } else if (email.length > 255) {
+      errors.push("Email muito longo (máx. 255 caracteres)");
     }
 
-    if (mode === "login" || mode === "register" || mode === "reset") {
+    if (mode === "login" || mode === "register") {
       if (!password) {
         errors.push("Senha é obrigatória");
       } else if (mode !== "login") {
@@ -103,10 +100,8 @@ const AuthContent = React.memo(function AuthContent() {
         return "Bem-vindo de volta";
       case "register":
         return "Crie sua conta";
-      case "forgot":
-        return "Recuperar senha";
       default:
-        return "Nova senha";
+        return "Crie sua conta";
     }
   };
 
@@ -116,10 +111,8 @@ const AuthContent = React.memo(function AuthContent() {
         return "Entre para acessar seu painel de controle";
       case "register":
         return "Comece a monitorar sua equipe em minutos";
-      case "forgot":
-        return "Enviaremos um link para seu email";
       default:
-        return "Defina sua nova senha segura";
+        return "Comece a monitorar sua equipe em minutos";
     }
   };
 
@@ -129,10 +122,8 @@ const AuthContent = React.memo(function AuthContent() {
         return "Entrar";
       case "register":
         return "Criar conta";
-      case "forgot":
-        return "Enviar link";
       default:
-        return "Redefinir senha";
+        return "Criar conta";
     }
   };
 
@@ -140,16 +131,10 @@ const AuthContent = React.memo(function AuthContent() {
     e.preventDefault();
     if (!validateInputs()) return;
 
-    switch (mode) {
-      case "login":
-        return handleLogin();
-      case "register":
-        return handleRegister();
-      case "forgot":
-        return handleForgot();
-      default:
-        return handleReset();
+    if (mode === "login") {
+      return handleLogin();
     }
+    return handleRegister();
   };
 
   if (authLoading) {
@@ -361,45 +346,39 @@ const AuthContent = React.memo(function AuthContent() {
                 </>
               )}
 
-              {mode !== "reset" && (
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-sm font-medium">
-                    Email
-                  </Label>
-                  <div className="relative">
-                    <Mail className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                    <Input
-                      id="email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value.toLowerCase().trim().slice(0, 255))}
-                      placeholder="seu@email.com"
-                      autoComplete="email"
-                      maxLength={255}
-                      required
-                      className="bg-muted/50 border-muted-foreground/20 focus:border-primary h-12 pl-10"
-                    />
-                  </div>
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-sm font-medium">
+                  Email
+                </Label>
+                <div className="relative">
+                  <Mail className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value.toLowerCase().trim().slice(0, 255))}
+                    placeholder="seu@email.com"
+                    autoComplete="email"
+                    maxLength={255}
+                    required
+                    className="bg-muted/50 border-muted-foreground/20 focus:border-primary h-12 pl-10"
+                  />
                 </div>
-              )}
+              </div>
 
-              {(mode === "login" || mode === "register" || mode === "reset") && (
+              {(mode === "login" || mode === "register") && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <Label htmlFor="password" className="text-sm font-medium">
                       Senha
                     </Label>
                     {mode === "login" && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMode("forgot");
-                          setValidationErrors([]);
-                        }}
+                      <Link
+                        to={ROUTES.FORGOT_PASSWORD}
                         className="text-primary hover:text-primary-hover text-sm transition-colors"
                       >
                         Esqueceu a senha?
-                      </button>
+                      </Link>
                     )}
                   </div>
                   <div className="relative">
@@ -424,7 +403,7 @@ const AuthContent = React.memo(function AuthContent() {
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
-                  {(mode === "register" || mode === "reset") && (
+                  {(mode === "register") && (
                     <PasswordStrengthChecker
                       password={password}
                       checkLeaked={true}

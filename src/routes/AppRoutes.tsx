@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ROUTES } from "@/constants";
 import { MainLayout } from "@/layouts/MainLayout";
 import { BrandedSplash } from "@/components/ui/LoadingSpinner";
@@ -146,6 +146,24 @@ const PageLoader = () => <BrandedSplash />;
 // ============================================================
 // APP ROUTES
 // ============================================================
+// Links antigos de recuperacao de senha (/auth?mode=forgot e /auth?mode=reset)
+// seguem valendo depois que o fluxo passou a morar so em /forgot-password e
+// /reset-password. O fragmento (#access_token=...&type=recovery) e preservado.
+const AuthEntry = () => {
+  const { search } = useLocation();
+  const mode = new URLSearchParams(search).get("mode");
+  if (mode === "forgot") return <Navigate to={ROUTES.FORGOT_PASSWORD} replace />;
+  // Reset: o fragmento (#access_token=...&type=recovery) e apagado pelo
+  // replaceState que o supabase-js faz ao abrir a sessao de recovery, entao o
+  // destino correto e a propria tela, sem exigir o hash na URL final.
+  if (mode === "reset") return <Navigate to={ROUTES.RESET_PASSWORD} replace />;
+  return (
+    <GuestGuard>
+      <Auth />
+    </GuestGuard>
+  );
+};
+
 export const AppRoutes = () => (
   <RouteErrorBoundary>
     <Suspense fallback={<PageLoader />}>
@@ -180,14 +198,7 @@ export const AppRoutes = () => (
         <Route path="/monitoring-policies" element={<MonitoringPoliciesPublicPage />} />
 
         {/* Auth */}
-        <Route
-          path="/auth"
-          element={
-            <GuestGuard>
-              <Auth />
-            </GuestGuard>
-          }
-        />
+        <Route path="/auth" element={<AuthEntry />} />
         <Route path={ROUTES.LOGIN} element={<Navigate to="/auth" replace />} />
         <Route path={ROUTES.REGISTER} element={<Navigate to="/auth" replace />} />
         <Route
