@@ -111,7 +111,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-2096 | API pública v1 segue só no papel e ocupa menu e ajuda | ❔ | E149 · D33 |
 | LB-2098 | `KUBERNETES.md` nega o chart que já existe; Terraform segue… | 📄 | E011, E189 · D23 |
 | LB-2118 | Acessibilidade medida só nas 6 telas públicas | 🟨 | E157 |
-| LB-2186 | Permissão de leitura das bases espelho a conferir | 📄 | E039 · D13 |
+| LB-2186 | Permissão de leitura das bases espelho a conferir | PARCIAL (E039) | E039 · D13 |
 | LB-2236 | Instaladores sem assinatura nem repositório: Apple, Windows e… | 🔑 | E087, E088, E089 · D07 |
 | LB-2240 | Tempo do OCR local (P95 abaixo de 800 ms) nunca foi medido | ⚠️ | E096 · D11 |
 | LB-2248 | Coleta móvel existe no servidor, mas não há aplicativo que envie | ❔ | E147 · D09 |
