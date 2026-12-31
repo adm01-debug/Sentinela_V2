@@ -36,9 +36,35 @@ export function deveAlertar(entrada: {
   shadowMode: boolean;
   delta: number;
   score: number;
+  /** Pontuacao anterior do funcionario; `undefined` = primeira pontuacao. */
+  previousScore?: number;
 }): boolean {
   if (entrada.shadowMode) return false;
+  // Sem pontuacao anterior, a "variacao" seria contra zero: a estreia de
+  // qualquer funcionario sairia como salto enorme (ex.: 60 - 0 = 60 > 20).
+  if (typeof entrada.previousScore !== "number") return false;
   return entrada.delta > ALERT_DELTA_SIGMA * 10 && entrada.score >= ALERT_SCORE_MINIMO;
+}
+
+/** Pontuacao anterior guardada em `user_risk_scores` (linhas antigas podem nao ter numero). */
+export function pontuacaoAnterior(
+  anterior: { score?: number | string | null } | null | undefined
+): number | undefined {
+  if (!anterior || anterior.score === null || anterior.score === undefined) return undefined;
+  if (typeof anterior.score === "string" && anterior.score.trim() === "") return undefined;
+  const n = Number(anterior.score);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+/**
+ * Modo de Calibracao (shadow) da empresa. `true` = calcula o score mas nao
+ * dispara alerta. Sem registro vale `true` (recem instalado, o sistema ainda
+ * aprende o normal). Atencao: `NaN` ou lixo tambem vira `true` -- so `false`
+ * explicito desliga a calibracao.
+ */
+export function sombraDaLoja(features: Record<string, unknown> | null | undefined): boolean {
+  if (!features) return true;
+  return features.ueba_shadow !== false;
 }
 
 /** Severidade enviada ao processo de alerta: so `critical` e `high` chegam aqui. */

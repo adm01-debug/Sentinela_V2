@@ -24,7 +24,7 @@ interface Factor {
 
 export const UEBASettingsPage = () => {
   const [factors, setFactors] = useState<Factor[]>([]);
-  const [shadowMode, setShadowMode] = useState(false);
+  const [shadowMode, setShadowMode] = useState(true);
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -39,13 +39,63 @@ export const UEBASettingsPage = () => {
     setLoading(false);
   }, []);
 
+  // Modo de Calibracao em `app_config.features.ueba_shadow` da empresa do
+  // usuario. Sem registro vale ligado (o sistema ainda aprende o normal).
+  const loadShadowMode = useCallback(async () => {
+    const { data: userData } = await supabase.auth.getUser();
+    const userId = userData?.user?.id ?? null;
+    let companyId: string | null = null;
+    if (userId) {
+      const { data } = await supabase.rpc("get_user_company_id", { _user_id: userId });
+      companyId = (data as string | null) ?? null;
+    }
+    const base = supabase.from("app_config").select("features");
+    const scoped = companyId ? base.eq("company_id", companyId) : base.is("company_id", null);
+    const { data, error } = await scoped.maybeSingle();
+    if (error) return;
+    const features =
+      (data as { features?: Record<string, unknown> | null } | null)?.features ?? null;
+    setShadowMode(features?.ueba_shadow !== false);
+  }, []);
+
   useEffect(() => {
-    const timer = setTimeout(() => void loadFactors(), 0);
+    const timer = setTimeout(() => {
+      void loadFactors();
+      void loadShadowMode();
+    }, 0);
     return () => clearTimeout(timer);
-  }, [loadFactors]);
+  }, [loadFactors, loadShadowMode]);
 
   const updateFactor = (id: string, patch: Partial<Factor>) => {
     setFactors((prev) => prev.map((f) => (f.id === id ? { ...f, ...patch } : f)));
+  };
+
+  const saveShadowMode = async () => {
+    const { data: userData } = await supabase.auth.getUser();
+    const userId = userData?.user?.id ?? null;
+    let companyId: string | null = null;
+    if (userId) {
+      const { data } = await supabase.rpc("get_user_company_id", { _user_id: userId });
+      companyId = (data as string | null) ?? null;
+    }
+    const base = supabase.from("app_config").select("id, features");
+    const scoped = companyId ? base.eq("company_id", companyId) : base.is("company_id", null);
+    const { data: existing, error: readError } = await scoped.maybeSingle();
+    if (readError) throw readError;
+    const row = existing as { id?: string; features?: Record<string, unknown> | null } | null;
+    const features = { ...(row?.features ?? {}), ueba_shadow: shadowMode };
+    if (row?.id) {
+      const { error } = await supabase
+        .from("app_config")
+        .update({ features, updated_by: userId } as never)
+        .eq("id", row.id);
+      if (error) throw error;
+      return;
+    }
+    const { error } = await supabase
+      .from("app_config")
+      .insert({ company_id: companyId, features, updated_by: userId } as never);
+    if (error) throw error;
   };
 
   const handleSave = async () => {
@@ -58,6 +108,7 @@ export const UEBASettingsPage = () => {
           .eq("id", f.id);
         if (error) throw error;
       }
+      await saveShadowMode();
       toast.success("Configurações salvas");
     } catch (e) {
       toast.error("Falha ao salvar", { description: e instanceof Error ? e.message : "Unknown" });
@@ -95,7 +146,11 @@ export const UEBASettingsPage = () => {
                   Calcula scores mas não dispara alertas. Recomendado por 30 dias após instalação.
                 </p>
               </div>
-              <Switch checked={shadowMode} onCheckedChange={setShadowMode} />
+              <Switch
+                checked={shadowMode}
+                onCheckedChange={setShadowMode}
+                aria-label="Modo de Calibração"
+              />
             </div>
           </CardContent>
         </Card>
