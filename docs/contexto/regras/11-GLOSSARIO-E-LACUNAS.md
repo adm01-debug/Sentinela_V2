@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `13fc58aafb` · branch `main` · 2026-12-24 07:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8f31f5f68` · branch `main` · 2026-12-31 11:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -18,6 +18,7 @@
 | `app_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `application_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `attendance_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `attrition_risk_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `backup_probes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -45,7 +46,11 @@
 | `click_logs_partitioned_2027_04` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `click_logs_partitioned_2027_05` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `click_logs_partitioned_2027_06` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
+| `coaching_nudges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `colaboradores_espelho` | Espelho somente-leitura de colaboradores (Departamento_Pessoal_V3). CPF sempre mascarado. | 17 colunas | migration |
+| `collaboration_connectors` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `collaboration_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `collaboration_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `company_rate_limit_overrides` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `company_region_history` | Trilha de auditoria de troca de regiao — exigencia de "data residency auditavel". | 7 colunas | migration |
@@ -70,6 +75,9 @@
 | `dr_objectives` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `dsar_requests` | Pedidos do titular dos dados (LGPD art. 18). due_at nasce com o prazo legal de 15 dias; a triagem e do admin em /admin/dsar. | 16 colunas | migration |
 | `edge_function_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `edr_acoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `edr_consoles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
+| `edr_deteccoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `employee_badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `employee_devices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `employee_geofences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -88,6 +96,9 @@
 | `finops_monthly_snapshots` | Fechamento mensal do custo por empresa, para tendencia. O valor ao vivo vem de compute_company_finops. | 14 colunas | migration |
 | `focus_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `fonte_sync_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `forensic_case_activity` | Trilha append-only do caso forense: quem abriu, atribuiu, mudou prazo, fechou. | 7 colunas | migration |
+| `forensic_case_events` | Evento vinculado a um caso forense. `source_id` e texto porque as fontes tem chaves de tipos diferentes. | 9 colunas | migration |
+| `forensic_cases` | Caso forense: agrupa eventos de origens diferentes num incidente com dono, prazo e conclusao. | 15 colunas | migration |
 | `geo_blocking_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `geo_blocks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `geofence_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
@@ -95,6 +106,8 @@
 | `geofence_violations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `geofences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `incident_mitre_mapping` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `indicadores_360_chaves` | Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256. | 7 colunas | migration |
+| `indicadores_360_leituras` | Uma linha por chamada da porta indicadores-360. Prova da vigilia de 1 dia exigida pela E318. | 7 colunas | migration |
 | `internet_access_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `internet_access_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `keystroke_details` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -221,6 +234,7 @@
 | `tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `team_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `teams` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `threat_intel_settings` | Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin. | 8 colunas | migration |
 | `time_entries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `timesheets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `user_companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -254,6 +268,7 @@
 | `PermissionKind` (TS) | screen \| accessibility |  | `desktop-agent/src/services/permissions.ts` |
 | `PermissionStatus` (TS) | granted \| denied \| not-applicable \| unknown |  | `desktop-agent/src/services/permissions.ts` |
 | `EmptyStateType` (TS) | no-data \| no-results \| no-users \| no-files \| no-activity \| no-violations \| no-reports \| no-settings \| error \| offline \| no-permission \| coming-soon \| no-database \| no-filters \| no-schedule \| custom |  | `src/components/EmptyStates.tsx` |
+| `HeatmapColorScale` (TS) | info \| success \| warning |  | `src/components/dashboard/heatmaps.tsx` |
 | `ChartType` (TS) | line \| bar \| area \| pie |  | `src/components/dashboard/chart/ChartTypeSwitcher.tsx` |
 | `AlertSeverity` (TS) | critical \| high \| medium \| low |  | `src/components/security/SecurityAlertsTab.tsx` |
 | `LoginEventType` (TS) | login_success \| login_failed \| new_device \| logout |  | `src/components/security/SessionHistoryTab.tsx` |
@@ -261,6 +276,7 @@
 | `PUBLIC_ROUTES` (TS) | ROUTES.LOGIN, ROUTES.REGISTER, ROUTES.FORGOT_PASSWORD, ROUTES.RESET_PASSWORD, ROUTES.VERIFY_EMAIL, |  | `src/constants/routes.ts` |
 | `ADMIN_ROUTES` (TS) | ROUTES.ADMIN, ROUTES.ADMIN_USERS, ROUTES.ADMIN_ROLES, ROUTES.ADMIN_DEPARTMENTS, ROUTES.ADMIN_TEAMS, ROUTES.ADMIN_AUDIT, ROUTES.ADMIN_SECURITY, ROUTES.ADMIN_COMPLIANCE_FRAMEWORKS, ROUTES.ADMIN_SCREEN_PRIVACY, ROUTES.ADMIN_FINOPS, ROUTES.ADMIN_DISASTER_RECOVERY, ROUTES.ADMIN_FORENSICS, ROUTES.ADMIN_BE … |  | `src/constants/routes.ts` |
 | `SETTINGS_ROUTES` (TS) | ROUTES.SETTINGS, ROUTES.SETTINGS_PROFILE, ROUTES.SETTINGS_SECURITY, ROUTES.SETTINGS_NOTIFICATIONS, ROUTES.SETTINGS_INTEGRATIONS, ROUTES.SETTINGS_BILLING, ROUTES.SETTINGS_API, |  | `src/constants/routes.ts` |
+| `ToastVariant` (TS) | default \| destructive \| success \| warning \| info |  | `src/hooks/use-toast.ts` |
 | `AIInsightType` (TS) | anomaly \| trend \| recommendation \| prediction |  | `src/hooks/useAIInsights.ts` |
 | `AnomalySeverity` (TS) | low \| medium \| high \| critical |  | `src/hooks/useAnomalyDetection.ts` |
 | `ProductivityCategory` (TS) | productive \| neutral \| unproductive |  | `src/hooks/useAppCategories.ts` |
@@ -271,7 +287,10 @@
 | `AUDIT_QUERY_KEY` (TS) | "audit-trail" |  | `src/hooks/useAuditTrail.ts` |
 | `AUDIT_ACTIONS` (TS) | "create", "update", "delete", "view", "export" |  | `src/hooks/useAuditTrail.ts` |
 | `BurnoutLevel` (TS) | low \| moderate \| high |  | `src/hooks/useBehaviorPatterns.ts` |
+| `AttritionLevel` (TS) | low \| moderate \| high |  | `src/hooks/useBehaviorPatterns.ts` |
 | `BulkActionType` (TS) | delete \| archive \| restore \| update \| export \| duplicate \| assign \| tag \| status |  | `src/hooks/useBulkActions.ts` |
+| `NudgeTom` (TS) | pausa \| foco \| conversa |  | `src/hooks/useCoachingNudges.ts` |
+| `SentimentoTom` (TS) | positivo \| neutro \| tensionado \| critico |  | `src/hooks/useCollaborationSentiment.ts` |
 | `ColorBlindMode` (TS) | none \| protanopia \| deuteranopia \| tritanopia \| achromatopsia |  | `src/hooks/useColorBlindMode.tsx` |
 | `CommandSearchResultType` (TS) | employee \| violation \| activity |  | `src/hooks/useCommandSearch.ts` |
 | `ComplianceStatus` (TS) | compliant \| non-compliant \| partial |  | `src/hooks/useCompliance.ts` |
@@ -281,33 +300,14 @@
 | `FingerprintSeverity` (TS) | low \| medium \| high \| critical |  | `src/hooks/useDlpFingerprintsPage.ts` |
 | `DsarStatus` (TS) | pending \| in_progress \| fulfilled \| rejected \| cancelled |  | `src/hooks/useDsarRequests.ts` |
 | `DSAR_TYPES` (TS) | { value: "access", label: "Acesso aos meus dados", artigo: "art. 18, II" }, { value: "portability", label: "Portabilidade", artigo: "art. 18, V" }, { value: "erasure", label: "Eliminação dos meus dados", artigo: "art. 18, VI" }, { value: "rectification", label: "Correção de dados", artigo: "art. 18, … |  | `src/hooks/useDsarRequests.ts` |
+| `EdrFornecedor` (TS) | crowdstrike \| sentinelone \| defender |  | `src/hooks/useEdrConsole.ts` |
+| `EdrAcao` (TS) | isolar_host \| liberar_host \| coletar_triagem \| varrer_host |  | `src/hooks/useEdrConsole.ts` |
 | `PeriodoPontos` (TS) | 7 \| 30 \| all |  | `src/hooks/useEmployeeGamification.ts` |
 | `SituacaoAtribuicao` (TS) | vigente \| futura \| encerrada \| substituida |  | `src/hooks/useEmployeeSchedules.ts` |
 | `SEVERIDADES_VIOLACAO` (TS) | "critical", "high", "medium", "low" |  | `src/hooks/useEmployeeViolations.ts` |
 | `ExportFormat` (TS) | csv \| excel \| pdf \| json |  | `src/hooks/useExport.ts` |
 | `FeedbackCategory` (TS) | geral \| bug \| sugestao \| elogio |  | `src/hooks/useFeedback.ts` |
-| `TransferVerdict` (TS) | allowed \| blocked \| flagged |  | `src/hooks/useFileTransfers.ts` |
-| `TransferSensitivity` (TS) | unclassified \| public \| internal \| confidential \| restricted |  | `src/hooks/useFileTransfers.ts` |
-| `TRANSFER_CHANNELS` (TS) | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', |  | `src/hooks/useFileTransfers.ts` |
-| `PapelEmpresa` (TS) | cliente \| fornecedor \| transportadora |  | `src/hooks/useFontesEspelho.ts` |
-| `ForensicSource` (TS) | acoes \| infracoes \| dlp \| capturas \| sessoes |  | `src/hooks/useForensicTimeline.ts` |
-| `LiveViewStatus` (TS) | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error |  | `src/hooks/useLiveViewSession.ts` |
-| `ConsentState` (TS) | pending \| granted \| denied \| not_required \| timeout |  | `src/hooks/useLiveViewSession.ts` |
-| `IncidentType` (TS) | dlp_incident \| security_violation |  | `src/hooks/useMitreMappingPage.ts` |
-| `PlanKey` (TS) | free \| starter \| professional \| enterprise |  | `src/hooks/usePlanChangeRequests.ts` |
-| `PlanRequestStatus` (TS) | pending \| contacted \| approved \| rejected \| cancelled |  | `src/hooks/usePlanChangeRequests.ts` |
-| `POLICY_ACK_PENDING_QUERY_KEY` (TS) | "policy-acknowledgments", "pending" |  | `src/hooks/usePolicyAckPendings.ts` |
-| `ExemptionState` (TS) | active \| expired |  | `src/hooks/usePolicyExemptionsPage.ts` |
-| `RealtimeEntity` (TS) | employees \| teams \| security_violations \| attendance_records |  | `src/hooks/useRealtime.ts` |
-| `SensitiveAction` (TS) | change_password \| change_email \| configure_mfa \| disable_mfa \| admin_action \| delete_account \| update_security_settings |  | `src/hooks/useReauthentication.ts` |
-| `RecordingStatus` (TS) | recording \| completed \| failed \| expired |  | `src/hooks/useRecordingSessions.ts` |
-| `RetentionSource` (TS) | empresa \| global \| padrao \| sem-padrao |  | `src/hooks/useRetentionPoliciesPage.ts` |
-| `RETENTION_DATA_TYPES` (TS) | "recordings", "screenshots", "keystrokes", "activity_logs", "violations", "file_transfers", |  | `src/hooks/useRetentionPoliciesPage.ts` |
-| `SiemConnectorType` (TS) | splunk_hec \| microsoft_sentinel \| syslog_cef \| generic_webhook |  | `src/hooks/useSIEMPage.ts` |
-| `SiemEventType` (TS) | security_violation \| dlp_incident \| ueba_anomaly \| auth_event \| policy_change |  | `src/hooks/useSIEMPage.ts` |
-| `SiemOutboxStatus` (TS) | pending \| sent \| failed \| dead_letter |  | `src/hooks/useSIEMPage.ts` |
-| `ConnectorHealth` (TS) | active \| paused \| failing \| inactive |  | `src/hooks/useSIEMPage.ts` |
-| … +178 linhas — lista completa em `context.json` | | | |
+| … +213 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -334,6 +334,9 @@ _nenhum item encontrado_
 | status | valor `strict_ok` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/VerifyReportPage.tsx` |
 | status | valor `found_only` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/VerifyReportPage.tsx` |
 | status | valor `restore_falhou` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/DisasterRecoveryPage.tsx` |
+| status | valor `Ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/dev/DesignSystemPage.tsx` |
+| status | valor `Pendente` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/dev/DesignSystemPage.tsx` |
+| status | valor `Inativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/dev/DesignSystemPage.tsx` |
 | status | valor `pass` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/types/api.types.ts` |
 | status | valor `failure` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/siem-forwarder/index.ts` |
 | status | valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/sync-fonte-externa/index.ts` |
@@ -347,6 +350,7 @@ _nenhum item encontrado_
 | coluna | coluna `company_id` usada no código não existe no schema de `slack_notification_dlq` |  |
 | coluna | coluna `full_name` usada no código não existe no schema de `employees` |  |
 | coluna | coluna `user_id` usada no código não existe no schema de `employees` |  |
+| coluna | coluna `company_id` usada no código não existe no schema de `profiles` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `dashboard_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
@@ -354,6 +358,7 @@ _nenhum item encontrado_
 | tabela | tabela `fantasma` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `fixture_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `ghost_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
+| tabela | tabela `keystrokes` usada no código não existe nas migrations/types do repo | `supabase/functions/coaching-nudge/index.ts` |
 | tabela | tabela `payments` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `runtime_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
@@ -391,12 +396,14 @@ _nenhum item encontrado_
 | rpc | RPC `transition_talkx_campaign` chamada mas não definida nas migrations/types | `scripts/ci/check-edge-error-exposure.unit.mjs` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/LiveViewCard.tsx` |
 | dinâmico | 7 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useBulkActions.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useMetrics.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useRecordingSessions.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useScreenshots.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useVersions.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/test/data-contract.test.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/test/dataexport-wiring.test.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/analyze-activity/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/data-retention-enforcer/index.ts` |
@@ -404,8 +411,8 @@ _nenhum item encontrado_
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/export-data/index.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/sync-fonte-externa/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/upload-recording-chunk/index.ts` |
-| segurança | função `create_audit_log` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251219190000_complete_audit_system.sql` |
 | segurança | função `audit_trigger_func` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261127090000_auditoria_integridade_e_user_roles.sql` |
+| segurança | função `create_audit_log` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251219190000_complete_audit_system.sql` |
 | segurança | função `add_employee_points` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251219210000_gamification.sql` |
 | segurança | função `award_badge` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251219210000_gamification.sql` |
 | segurança | função `log_activity` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260102000000_activity_logs.sql` |
@@ -415,18 +422,23 @@ _nenhum item encontrado_
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
 - Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.
-- `application_rules.status` tem valores ['allowed', 'blocked', 'monitored'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `security_violations.status` tem valores ['dismissed', 'investigating', 'open', 'resolved'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `security_violations.dispute_status` tem valores ['approved', 'pending', 'rejected', 'under_review', 'withdrawn'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `employees.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `overtime_requests.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `webhooks.last_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `password_reset_requests.status` tem valores ['approved', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `projects.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `plan_change_requests.status` tem valores ['approved', 'cancelled', 'contacted', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `dsar_requests.status` tem valores ['cancelled', 'fulfilled', 'in_progress', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `evidence_exports.status` tem valores ['adulterado', 'pendente', 'selado', 'verificado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `fonte_sync_runs.status` tem valores ['em_andamento', 'falha', 'parcial', 'sucesso'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `recording_sessions.status` tem valores ['completed', 'expired', 'failed', 'recording'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `application_rules.status` tem valores ['allowed', 'blocked', 'monitored'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `overtime_requests.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `webhook_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `whatsapp_message_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `violation_actions.previous_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `violation_actions.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `password_reset_requests.status` tem valores ['approved', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `projects.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tasks.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `time_entries.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `employee_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -439,19 +451,16 @@ _nenhum item encontrado_
 - `live_view_sessions.consent_state` tem valores ['denied', 'granted', 'not_required', 'pending', 'timeout'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `violation_disputes.status` tem valores ['approved', 'pending', 'rejected', 'under_review', 'withdrawn'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `slack_notification_dlq.last_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `recording_sessions.status` tem valores ['completed', 'expired', 'failed', 'recording'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `whatsapp_templates.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `reports.status` tem valores ['completed', 'failed', 'generating', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `report_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sync_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `subscriptions.status` tem valores ['active', 'cancelled', 'inactive', 'past_due', 'trialing'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `plan_change_requests.status` tem valores ['approved', 'cancelled', 'contacted', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `dsar_requests.status` tem valores ['cancelled', 'fulfilled', 'in_progress', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `evidence_exports.status` tem valores ['adulterado', 'pendente', 'selado', 'verificado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `fonte_sync_runs.status` tem valores ['em_andamento', 'falha', 'parcial', 'sucesso'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 212/235 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `profiles`, `user_roles`, `security_policies`, `application_rules`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `productivity_logs`, `screen_captures`, `monitoring_settings`, `agent_keys`, `violation_rules` …
+- `forensic_cases.status` tem valores ['closed', 'investigating', 'open', 'pending_action'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `edr_acoes.status` tem valores ['enviada', 'falhou', 'pendente', 'recusada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- 220/249 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

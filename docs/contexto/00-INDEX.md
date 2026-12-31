@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-31 10:44 UTC · HEAD `5a686f9464` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-31 11:16 UTC · HEAD `a8f31f5f68` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -8,9 +8,9 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
-| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | desatualizado · 170h atrás · ⚠️ desatualizado há 170h54; gerado no commit `13fc58a`, HEAD é `5a686f9` |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | desatualizado · 172h atrás · ⚠️ desatualizado há 172h41 |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 0 min atrás |
+| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 0 min atrás |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | ok · 1 min atrás |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | desatualizado · 32 min atrás · ⚠️ gerado no commit `5a686f9`, HEAD é `a8f31f5` |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
@@ -43,10 +43,12 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/edge-functions/behavior-pattern/README.md`
 - `docs/contexto/supabase/edge-functions/behavioral-baseline-builder/README.md`
 - `docs/contexto/supabase/edge-functions/check-geofence/README.md`
+- `docs/contexto/supabase/edge-functions/coaching-nudge/README.md`
 - `docs/contexto/supabase/edge-functions/data-retention-enforcer/README.md`
 - `docs/contexto/supabase/edge-functions/delete-user-data/README.md`
 - `docs/contexto/supabase/edge-functions/dlp-incident-report/README.md`
 - `docs/contexto/supabase/edge-functions/dlp-policy-sync/README.md`
+- `docs/contexto/supabase/edge-functions/edr-sync/README.md`
 - `docs/contexto/supabase/edge-functions/escalate-dispute-sla/README.md`
 - `docs/contexto/supabase/edge-functions/expire-recordings/README.md`
 - `docs/contexto/supabase/edge-functions/export-data/README.md`
@@ -54,6 +56,8 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/edge-functions/generate-report/README.md`
 - `docs/contexto/supabase/edge-functions/get-mapbox-token/README.md`
 - `docs/contexto/supabase/edge-functions/health-check/README.md`
+- `docs/contexto/supabase/edge-functions/indicadores-360/README.md`
+- `docs/contexto/supabase/edge-functions/ingest-collaboration-event/README.md`
 - `docs/contexto/supabase/edge-functions/ingest-file-transfer/README.md`
 - `docs/contexto/supabase/edge-functions/live-view-agent/README.md`
 - `docs/contexto/supabase/edge-functions/live-view-authorize/README.md`
@@ -85,6 +89,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/edge-functions/slack-weekly-digest/README.md`
 - `docs/contexto/supabase/edge-functions/smart-recommendations/README.md`
 - `docs/contexto/supabase/edge-functions/sso-provision/README.md`
+- `docs/contexto/supabase/edge-functions/stix-taxii/README.md`
 - `docs/contexto/supabase/edge-functions/summarize-activity/README.md`
 - `docs/contexto/supabase/edge-functions/sync-fonte-externa/README.md`
 - `docs/contexto/supabase/edge-functions/sync-whatsapp-templates/README.md`
@@ -103,12 +108,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/manifest.json`
 - `docs/contexto/supabase/migrations.md`
 - `docs/contexto/supabase/policies.md`
-- `docs/contexto/supabase/project-config.md`
-- `docs/contexto/supabase/queues.md`
-- `docs/contexto/supabase/realtime.md`
-- `docs/contexto/supabase/relationships.md`
-- `docs/contexto/supabase/roles.md`
-- … +168
+- … +187
 
 </details>
 
