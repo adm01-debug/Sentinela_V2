@@ -29,7 +29,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | AU-0012 | Guias de autenticação e práticas de segurança citam arquivos e… | 📄 | E180 |
 | AU-0013 | Botão Entrar com Google aparece no login com o provedor… | PARCIAL (E043) | E043 |
 | AU-0031 | Segundo fator por SMS está na tela e desligado no provedor | PARCIAL (E045) | E045 |
-| AU-0044 | Encerrar dispositivo deve encerrar a sessão | 🟨 | E051 |
+| AU-0044 | Encerrar dispositivo deve encerrar a sessão | RESOLVIDO (E051) | E051 |
 | AY-0031 | Teste automático de acessibilidade não cobre nenhuma tela com… | 🟨 | E157 |
 | AY-0033 | Leitor de tela, teclado de ponta a ponta, zoom e agente nunca… | ⚠️ | E157 |
 | AZ-0020 | Guia de autorização descreve papéis e código de outro sistema | 📄 | E180 |
@@ -79,7 +79,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0383 | Configurações do aplicativo não têm efeito: manutenção, 2FA… | RESOLVIDO (E048) | E048 |
 | EA-0383b | Segundo fator opcional também para administrador | RESOLVIDO (E046) | E046 |
 | EA-0384 | Passkey pode ser cadastrada, mas não serve para entrar | PARCIAL (E045) | E045 |
-| EA-0385 | Aviso de novo dispositivo nunca dispara | 🟦 | E051 |
+| EA-0385 | Aviso de novo dispositivo nunca dispara | RESOLVIDO (E051) | E051 |
 | EA-0392 | Equipe montada na tela não entra no comparativo por setor | 🟨 | E141 |
 | EA-0394 | Organograma não mostra hierarquia: ninguém informa gestor nem… | 🟨 | E142 |
 | EA-0395 | Funcionários do Departamento Pessoal ficam no espelho e não… | 🟨 | E139 · D19 |
