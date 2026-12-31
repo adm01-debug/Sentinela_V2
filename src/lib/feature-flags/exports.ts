@@ -12,3 +12,5 @@ export {
   type FeatureFlagName,
 } from "./index";
 export { FeatureFlagsProvider, useFeatureFlags, useFeature } from "./provider";
+export { CATALOGO_DE_FLAGS, efeitoDaFlag, flagsPadrao } from "./catalogo";
+export type { FlagDoCatalogo } from "./catalogo";
