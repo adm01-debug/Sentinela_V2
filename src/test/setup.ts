@@ -2,6 +2,14 @@ import "@testing-library/jest-dom";
 import "@testing-library/jest-dom/vitest";
 import { vi } from "vitest";
 
+// Locale pt-BR: sem isso o Intl usa o locale do runner (en-US) e o separador de
+// milhar do StatCard sai como "12,345" em vez de "12.345". O app sempre exibe
+// pt-BR, entao o teste tem de medir o mesmo formato.
+const localePrPadrao = Intl.NumberFormat;
+Intl.NumberFormat = function (locales?: string | string[], opts?: Intl.NumberFormatOptions) {
+  return new localePrPadrao(locales ?? "pt-BR", opts);
+} as typeof Intl.NumberFormat;
+
 // Mock Supabase client
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
