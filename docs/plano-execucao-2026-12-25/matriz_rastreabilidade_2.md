@@ -177,9 +177,9 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | PI-0179 | Funções do banco sem nenhum chamador: 10 em 96 | 🟦 | E173 · D22 |
 | PI-0180 | Edges publicadas sem chamador: send-slack-notification e… | 🟦 | E115, E116 · D12 |
 | PI-0183 | Cinco tabelas sem uso no produto, duas delas ainda com dado de… | 🟦 | E173 · D22 |
-| PI-0195a | Geobloqueio tem tela e função no banco, mas nenhuma edge… | 🟨 | E050 · D02 |
+| PI-0195a | Geobloqueio tem tela e função no banco, mas nenhuma edge… | RESOLVIDO (E050) | E050 · D02 |
 | PI-0195b | Conformidade e nota de segurança contam o geobloqueio inerte… | 📄 | E018 |
-| PI-0195c | Chaves de VPN, proxy e Tor sem detecção por trás | 🟨 | E050 · D02 |
+| PI-0195c | Chaves de VPN, proxy e Tor sem detecção por trás | RESOLVIDO (E050) | E050 · D02 |
 | PI-0203 | Chave 'Bypass Autenticação' da whitelist de IP não tem efeito… | PARCIAL | E049 fez o bloqueio nas edges e retirou o bypass de autenticacao (8cfcc26); efeito de 2FA/IP ainda depende das E046-E048 |
 | PI-0203b | Alcance do bloqueio de IP nas demais funções | PARCIAL | E049 fez o bloqueio nas edges e retirou o bypass de autenticacao (8cfcc26); efeito de 2FA/IP ainda depende das E046-E048 |
 | PI-0215a | Verificação pública de relatório nunca confirma nada: ninguém… | 🟨 | E146 · D30 |

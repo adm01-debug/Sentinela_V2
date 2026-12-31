@@ -73,7 +73,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0008 | `AGENTS.md` manda todo agente começar por um retrato de agosto | 📄 | E008 |
 | EA-0360 | Idiomas: 6 oferecidos, mas 34 de 373 telas e componentes… | ❔ | E032 · D26 |
 | EA-0381 | Painel de limites de requisição quase não tem efeito | 🟨 | E125 |
-| EA-0382 | Geobloqueio pode ser ligado, mas nada o aplica | 🟨 | E050 · D02 |
+| EA-0382 | Geobloqueio pode ser ligado, mas nada o aplica | RESOLVIDO (E050) | E050 · D02 |
 | EA-0382b | Alcance do bloqueio de IP no painel web | RESOLVIDO | E049 - painel informa o alcance (8cfcc26) |
 | EA-0382c | Pontuação de segurança mede controles sem efeito e ignora o 2FA… | 🟨 | E018 |
 | EA-0383 | Configurações do aplicativo não têm efeito: manutenção, 2FA… | RESOLVIDO (E048) | E048 |
