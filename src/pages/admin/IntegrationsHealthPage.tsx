@@ -11,6 +11,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { ehEnvioRealWhatsApp } from "@/lib/registroDeEnvioReal";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -167,7 +168,8 @@ async function loadWhatsAppHealth(): Promise<ChannelHealth> {
       .not("evolution_instance_token", "is", null),
     supabase
       .from("whatsapp_message_logs")
-      .select("status, created_at, error_message")
+      .select("status, created_at, error_message, whatsapp_message_id")
+      .not("whatsapp_message_id", "is", null)
       .gte("created_at", since)
       .order("created_at", { ascending: false }),
   ]);
@@ -181,7 +183,7 @@ async function loadWhatsAppHealth(): Promise<ChannelHealth> {
     provider === "evolution"
       ? (credencialEvolution.count ?? 0) > 0 && !!config.data?.evolution_api_url
       : (credencialMeta.count ?? 0) > 0 && !!config.data?.phone_number_id;
-  const rows = logs.data ?? [];
+  const rows = (logs.data ?? []).filter((r) => ehEnvioRealWhatsApp(r.whatsapp_message_id));
   const sent = rows.filter((r) => r.status === "sent" || r.status === "delivered").length;
   const failed = rows.filter((r) => r.status === "failed" || r.status === "error").length;
   const lastEvent = rows[0]?.created_at ?? null;
