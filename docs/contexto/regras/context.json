@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "adfafb15245c28ea097a4832797e4b64fe08a900",
+  "sha": "367ba9f900536badf77e0352e979ba3225e877a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-31 13:34 UTC",
+  "generated_at": "2026-12-31 15:31 UTC",
   "files_total": 2538,
   "code_files": 1850,
   "code_lines": 282907
@@ -142091,10 +142091,41 @@
   }
  },
  "git": {
-  "sha": "adfafb15245c28ea097a4832797e4b64fe08a900",
+  "sha": "367ba9f900536badf77e0352e979ba3225e877a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "367ba9f90",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(camadas): E045 ordena menu, janela, dica e aviso em camadas distintas (#1075)",
+    "files": [
+     "src/components/MonitoringNotice.tsx",
+     "src/components/PWAInstallPrompt.tsx",
+     "src/components/ServiceWorkerUpdateNotice.tsx",
+     "src/components/layout/BottomNav.tsx",
+     "src/components/ui/Lightbox.tsx",
+     "src/components/ui/LoadingStates.tsx",
+     "src/components/ui/alert-dialog.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/dropdown-menu.tsx",
+     "src/components/ui/popover.tsx",
+     "src/components/ui/select.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/components/ui/tooltip.tsx",
+     "src/index.css"
+    ]
+   },
+   {
+    "sha": "d8123a024",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(plano-150): E150 marcada como aberta estava fechada e medida na main (#1070)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "adfafb152",
     "date": "2026-12-31",
@@ -142414,61 +142445,6 @@
     "files": [
      "vercel.json"
     ]
-   },
-   {
-    "sha": "e58f05cf3",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(indicadores): expoe a porta indicadores-360 por HTTP para o Promo 360 (E318) (#1040)",
-    "files": [
-     "DOCUMENTATION_EDGE_FUNCTIONS.md",
-     "deno.lock",
-     "scripts/ci/edge-gate-baseline.json",
-     "src/config/edge-functions.ts",
-     "supabase/config.toml",
-     "supabase/functions/indicadores-360/index.test.ts",
-     "supabase/functions/indicadores-360/index.ts"
-    ]
-   },
-   {
-    "sha": "f73916eb7",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(e174): retira exportacoes de dados das telas e prende a extracao ao pedido do titular (#1039)",
-    "files": [
-     "deno.lock",
-     "scripts/ci/orphan-baseline.json",
-     "src/components/AppSidebar.tsx",
-     "src/components/CommandPalette.tsx",
-     "src/components/dashboard/chart/ChartControls.tsx",
-     "src/components/exports/XlsxExportButton.tsx",
-     "src/constants/route-names.ts",
-     "src/lib/exporters/xlsx.ts",
-     "src/pages/ActivitiesPage.tsx",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/AnalyticsPage.tsx",
-     "src/pages/AttendancePage.tsx",
-     "src/pages/DataExportPage.tsx",
-     "src/pages/EmployeesPage.tsx",
-     "src/pages/ReportsPage.tsx",
-     "src/pages/UsersPage.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/admin/AcknowledgmentReportPage.tsx",
-     "src/pages/admin/DisputeEscalationAuditPage.tsx",
-     "src/pages/admin/DsarRequestsPage.tsx",
-     "src/pages/admin/LiveViewReportPage.tsx",
-     "src/routes/AppRoutes.tsx",
-     "src/test/dataexport-wiring.test.ts",
-     "src/test/edge-functions.test.ts",
-     "src/test/route-names.test.ts",
-     "src/utils/acknowledgmentReportPdf.ts",
-     "src/utils/escalationAuditPdf.ts",
-     "src/utils/liveViewReportPdf.ts",
-     "src/utils/violationsPdf.ts",
-     "supabase/functions/export-data/exportRules.ts",
-     "supabase/functions/export-data/exportRules_test.ts",
-     "supabase/functions/export-data/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -142477,20 +142453,12 @@
     5
    ],
    [
-    "scripts/ci/orphan-baseline.json",
-    3
-   ],
-   [
     "src/index.css",
+    4
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
     3
-   ],
-   [
-    "supabase/functions/indicadores-360/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/indicadores-360/index.ts",
-    2
    ],
    [
     "src/components/AlertSettingsPanel.tsx",
@@ -142498,6 +142466,10 @@
    ],
    [
     "src/hooks/useAlertSettings.ts",
+    2
+   ],
+   [
+    "scripts/ci/orphan-baseline.json",
     2
    ],
    [
@@ -142513,43 +142485,47 @@
     2
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
-    2
-   ],
-   [
-    "deno.lock",
-    2
-   ],
-   [
-    "docs/auditoria-branches-261231.md",
+    "src/components/MonitoringNotice.tsx",
     1
    ],
    [
-    "scripts/sql-tests/README.md",
+    "src/components/PWAInstallPrompt.tsx",
     1
    ],
    [
-    "scripts/sql-tests/recusa-chave-360.sql",
+    "src/components/ServiceWorkerUpdateNotice.tsx",
     1
    ],
    [
-    "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
+    "src/components/layout/BottomNav.tsx",
     1
    ],
    [
-    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
+    "src/components/ui/Lightbox.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useAlertSettings.test.tsx",
+    "src/components/ui/LoadingStates.tsx",
     1
    ],
    [
-    "supabase/functions/send-email-notification/emailRules.ts",
+    "src/components/ui/alert-dialog.tsx",
     1
    ],
    [
-    "supabase/functions/send-email-notification/emailRules_test.ts",
+    "src/components/ui/dialog.tsx",
+    1
+   ],
+   [
+    "src/components/ui/dropdown-menu.tsx",
+    1
+   ],
+   [
+    "src/components/ui/popover.tsx",
+    1
+   ],
+   [
+    "src/components/ui/select.tsx",
     1
    ]
   ]
