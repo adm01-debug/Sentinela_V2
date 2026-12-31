@@ -26,7 +26,7 @@ export const TOM_LABEL: Record<NudgeTom, string> = {
   conversa: "Conversa",
 };
 
-/** Empresa do usuário logado, lida do próprio perfil (multitenant por RLS). */
+/** Empresa do usuário logado, pela mesma função que a edge usa para o escopo. */
 export function useEmpresaDoUsuario() {
   return useQuery<string | null>({
     queryKey: ["empresa-do-usuário"],
@@ -36,13 +36,10 @@ export function useEmpresaDoUsuario() {
         data: { user },
       } = await supabase.auth.getUser();
       if (!user) return null;
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("company_id")
-        .eq("id", user.id)
-        .maybeSingle();
+      // `profiles` nao tem company_id: o vinculo vive em user_companies.
+      const { data, error } = await supabase.rpc("get_user_company_id", { _user_id: user.id });
       if (error) throw error;
-      return data?.company_id ?? null;
+      return typeof data === "string" && data ? data : null;
     },
   });
 }
