@@ -438,9 +438,7 @@ export const BlockedIPsPanel = memo(() => {
                             </AlertDialogHeader>
                             <AlertDialogFooter>
                               <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                              <AlertDialogAction
-                                onClick={() => deleteBlock(block.id)}
-                              >
+                              <AlertDialogAction onClick={() => deleteBlock(block.id)}>
                                 Remover
                               </AlertDialogAction>
                             </AlertDialogFooter>
