@@ -16,7 +16,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-0104 | Botão 'Continuar com Google' pode não funcionar: provedor… | ⚠️ | E043 · D02 |
 | LB-0143 | Violação marcada como 'gestor avisado' mesmo quando o webhook… | 🟨 | E024 |
 | LB-0149a | WhatsApp sem credencial: nenhum envio real provado | 🔑 | E109 · D01 |
-| LB-0149b | Histórico de WhatsApp mostra cerca de 480 mensagens que o… | ⚠️ | E022 |
+| LB-0149b | Histórico de WhatsApp mostra cerca de 480 mensagens que o… | RESOLVIDO (E022) | E022 |
 | LB-0151a | Sem `RESEND_API_KEY` nenhum e-mail de alerta, relatório ou… | 🔑 | E110 · D01 |
 | LB-0151b | Slack: decidir se o canal continua, com 2 rotinas rodando sem… | ❔ | E114, E115 · D01 |
 | LB-0151c | OCR em nuvem depende de `LOVABLE_API_KEY`, que não existe | 🔑 | E097 · D21 |
@@ -186,7 +186,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | PI-0215b | Telas que leem tabelas sem escritor: telemetria de consultas e… | 🟨 | E026 |
 | PI-0220 | Tabela `rate_limit_alerts` ficou morta: sem leitor, sem escritor… | 🟦 | E173 |
 | PI-0222 | `whatsapp_notification_settings`: 8 linhas antigas, nenhum… | 🟦 | E120 |
-| PI-0223 | Histórico de WhatsApp mistura ~480 registros antigos de origem… | ⚠️ | E022 |
+| PI-0223 | Histórico de WhatsApp mistura ~480 registros antigos de origem… | RESOLVIDO (E022) | E022 |
 | PI-0223b | Envio de WhatsApp sem nenhuma configuração ativa no banco | 🔑 | E109 · D01 |
 | PI-0224a | Tela /admin/keystrokes lê `keystroke_details`, tabela que nenhum… | ⬛ | E030 · D16 |
 | PI-0224b | Contagem de teclas depende do iohook 0.9.3 com Electron 28; sem… | ⚠️ | E074, E080, E081 |
