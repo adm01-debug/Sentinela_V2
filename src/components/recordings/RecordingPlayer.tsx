@@ -1,13 +1,13 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Slider } from '@/components/ui/slider';
-import { Skeleton } from '@/components/ui/skeleton';
-import { EmptyState } from '@/components/EmptyState';
-import { Pause, Play, SkipBack, SkipForward, VideoOff } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import type { PlayableChunk, RecordingSession } from '@/hooks/useRecordingSessions';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Slider } from "@/components/ui/slider";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/EmptyStates";
+import { Pause, Play, SkipBack, SkipForward, VideoOff } from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { PlayableChunk, RecordingSession } from "@/hooks/useRecordingSessions";
 
 interface RecordingPlayerProps {
   session: RecordingSession | null;
@@ -23,7 +23,7 @@ function formatClock(totalSeconds: number): string {
   const h = Math.floor(safe / 3600);
   const m = Math.floor((safe % 3600) / 60);
   const s = safe % 60;
-  const pad = (n: number) => String(n).padStart(2, '0');
+  const pad = (n: number) => String(n).padStart(2, "0");
   return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
 
@@ -46,7 +46,7 @@ function RecordingPlayerComponent({
 
   const totalDuration = useMemo(
     () => chunks.reduce((sum, c) => sum + (c.duration_seconds || 0), 0),
-    [chunks],
+    [chunks]
   );
 
   const current = chunks[index] ?? null;
@@ -80,7 +80,7 @@ function RecordingPlayerComponent({
         }
       }
     },
-    [chunks, totalDuration],
+    [chunks, totalDuration]
   );
 
   useEffect(() => {
@@ -123,7 +123,10 @@ function RecordingPlayerComponent({
       el.pause();
       setIsPlaying(false);
     } else {
-      void el.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      void el
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
   }, [isPlaying]);
 
@@ -166,9 +169,9 @@ function RecordingPlayerComponent({
             icon={VideoOff}
             title="Sem trechos disponíveis"
             description={
-              session.status === 'recording'
-                ? 'A sessão ainda está em gravação — os trechos aparecem conforme são enviados pelo agente.'
-                : 'Esta sessão não possui trechos de vídeo armazenados (expirados ou falha de envio).'
+              session.status === "recording"
+                ? "A sessão ainda está em gravação — os trechos aparecem conforme são enviados pelo agente."
+                : "Esta sessão não possui trechos de vídeo armazenados (expirados ou falha de envio)."
             }
           />
         </CardContent>
@@ -177,12 +180,12 @@ function RecordingPlayerComponent({
   }
 
   return (
-    <Card className={cn('overflow-hidden', className)}>
+    <Card className={cn("overflow-hidden", className)}>
       <CardHeader className="flex flex-row items-center justify-between gap-4 space-y-0">
         <div className="min-w-0">
           <CardTitle className="truncate text-base">{session.employee_name}</CardTitle>
-          <p className="truncate text-sm text-muted-foreground">
-            {current.app_name || current.window_title || session.device || 'Sessão gravada'}
+          <p className="text-muted-foreground truncate text-sm">
+            {current.app_name || current.window_title || session.device || "Sessão gravada"}
           </p>
         </div>
         <Badge variant="secondary" className="shrink-0">
@@ -190,13 +193,13 @@ function RecordingPlayerComponent({
         </Badge>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="overflow-hidden rounded-sm border bg-muted">
+        <div className="bg-muted overflow-hidden rounded-sm border">
           {/* eslint-disable-next-line jsx-a11y/media-has-caption -- gravação de tela sem trilha de áudio */}
           <video
             ref={videoRef}
             key={current.id}
             src={current.signedUrl}
-            className="aspect-video w-full bg-background"
+            className="bg-background aspect-video w-full"
             controls={false}
             playsInline
             preload="metadata"
@@ -215,7 +218,7 @@ function RecordingPlayerComponent({
             onValueChange={(v) => seekAbsolute(v[0] ?? 0)}
             aria-label="Posição da reprodução"
           />
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <div className="text-muted-foreground flex items-center justify-between text-xs">
             <span>{formatClock(absoluteTime)}</span>
             <span>{formatClock(totalDuration)}</span>
           </div>
@@ -230,13 +233,13 @@ function RecordingPlayerComponent({
           >
             <SkipBack className="h-4 w-4" aria-hidden="true" />
           </Button>
-          <Button onClick={togglePlay} aria-label={isPlaying ? 'Pausar' : 'Reproduzir'}>
+          <Button onClick={togglePlay} aria-label={isPlaying ? "Pausar" : "Reproduzir"}>
             {isPlaying ? (
               <Pause className="h-4 w-4" aria-hidden="true" />
             ) : (
               <Play className="h-4 w-4" aria-hidden="true" />
             )}
-            <span className="ml-2">{isPlaying ? 'Pausar' : 'Reproduzir'}</span>
+            <span className="ml-2">{isPlaying ? "Pausar" : "Reproduzir"}</span>
           </Button>
           <Button
             variant="outline"

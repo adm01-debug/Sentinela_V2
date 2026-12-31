@@ -4,7 +4,7 @@ import { AlertTriangle, Activity, FileWarning, ScanEye, ShieldAlert, XCircle } f
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/Skeleton";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import {
   useForensicTimeline,
   type ForensicEvent,

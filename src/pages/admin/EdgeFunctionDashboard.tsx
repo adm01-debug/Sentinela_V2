@@ -24,7 +24,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { DataError } from "@/components/ui/DataState";
+import { DataError } from "@/components/EmptyStates";
 import { formatPercent } from "@/lib/utils/number";
 import { formatDateTime } from "@/lib/utils/date";
 import { useChartColors } from "@/hooks/useChartColors";
