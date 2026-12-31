@@ -84,8 +84,8 @@ export default function AIAnalysisPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Análise com IA"
-        description="Insights e análises baseadas em inteligência artificial"
+        title="Análise automática"
+        description="Cálculo por regras e estatística sobre os dados coletados"
         showBackButton={false}
         actions={
           <Button onClick={() => handleRunAnalysis()} disabled={isAnalyzing}>
