@@ -222,3 +222,38 @@
 - **Evidência a anexar:** link da PR e saídas do checklist.
 - **Rollback:** Não há o que desfazer: só leitura.
 - **Se travar:** marcar ⛔ com o motivo; não pular nem ampliar o escopo.
+
+## E037 - Verificacao da onda 1 (31/12/2026)
+
+> Leitura apenas. Resultado: **25 de 25 etapas com ? (nao verificaveis em producao hoje)**. Motivo comum: o coordenador barrou PR nova
+> (Sentinela com mais de 20 abertas, ordem 10344) e a trava de banco esta ligada; as entregas estao em ramos enviados sem PR. Alem disso
+> o site oficial e o antigo respondem 503 `DEPLOYMENT_PAUSED` (Vercel pausada por ordem do dono) - medido com `curl -sI` em 31/12/2026.
+> A edge `health-check` (projeto Supabase `jgnmwvzephsozsqmcpzb`) respondeu **200** `{"status":"healthy"}`.
+
+| Etapa | Resultado | Evidencia |
+| --- | --- | --- |
+| E006 | ? | D35/E035: site oficial e antigo respondem 503 DEPLOYMENT_PAUSED (medido 31/12, Vercel pausada por ordem do dono); nada publicado |
+| E012 | ? | codigo so no ramo copilot/fix-e012 (sem PR); nao ha deploy para conferir |
+| E013 | ? | codigo so no ramo copilot/fix-e013 (sem PR); nao ha deploy para conferir |
+| E014 | ? | codigo so no ramo copilot/fix-e014 (sem PR); nao ha deploy para conferir |
+| E015 | ? | codigo so no ramo copilot/fix-e015 (sem PR); nao ha deploy para conferir |
+| E016 | ? | codigo so no ramo copilot/fix-e016 (sem PR); nao ha deploy para conferir |
+| E017 | ? | codigo so no ramo copilot/fix-e017 (sem PR); nao ha deploy para conferir |
+| E018 | ? | codigo so no ramo copilot/fix-e018 (sem PR); nao ha deploy para conferir |
+| E019 | ? | codigo so no ramo copilot/fix-e019 (sem PR); nao ha deploy para conferir |
+| E020 | ? | PRs #1106/#1107 abertas (entrada automatica de banco desligada pela trava 30973760); nao mergeadas |
+| E021 | ? | ramo copilot/fix-e021 sem PR; nao ha deploy para conferir |
+| E022 | ? | ramo copilot/fix-e022 sem PR; nao ha deploy para conferir |
+| E023 | ? | ramo copilot/fix-e023 sem PR; nao ha deploy para conferir |
+| E024 | ? | ramo copilot/fix-e024 sem PR; nao ha deploy para conferir |
+| E025 | ? | ramo copilot/fix-e025 sem PR; nao ha deploy para conferir |
+| E026 | ? | ramo copilot/fix-e026 sem PR; nao ha deploy para conferir |
+| E027 | ? | ramo copilot/fix-e027 sem PR; nao ha deploy para conferir |
+| E029 | ? | ramo copilot/fix-e029-regras-honestas-261231-2000 (commit 8d1eca799) sem PR; nao ha deploy para conferir |
+| E030 | ? | ramo copilot/fix-e030-sem-detalhe-teclas-261231-2110 (commit 4a52ff1aa) sem PR; nao ha deploy para conferir |
+| E031 | ? | ramo copilot/fix-e031-modo-oculto-261231-2150 (commit 22862c258) sem PR; nao ha deploy para conferir |
+| E032 | ? | PR #1097/#1098 abertas; nao mergeadas |
+| E033 | ? | PR #1097/#1098 abertas; nao mergeadas |
+| E034 | ? | ramo copilot/fix-e034-regiao-real-dados-261231-2240 (commit 25ce759f9) sem PR; nao ha deploy para conferir |
+| E035 | ? | D35/E035: ramo copilot/fix-e035-endereco-oficial-261232-0010 (commit e5c4e72c7) sem PR e E035 e R3 (aprovacao humana pendente); site oficial 503 |
+| E036 | ? | D31/E036: ramo copilot/fix-e036-vigia-e-sla-261232-0040 (commit 67e0cdf87) sem PR e E036 e R3 (vigia externo nao criado); health-check responde 200 healthy (medido 31/12) |
