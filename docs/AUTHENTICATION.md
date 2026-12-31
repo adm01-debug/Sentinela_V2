@@ -25,6 +25,35 @@
 > `WebAuthnSettings`, aba em `UnifiedSecurityPanel`) porque o login nunca a oferecia. As tabelas
 > `webauthn_*` continuam no banco (sem DDL nesta etapa).
 
+## 2FA obrigatorio para administradores (E046 / D17)
+
+O interruptor `app_config.mfa_required` (tela Admin > Configuracoes ou Seguranca > painel unificado)
+nasce **desligado**. Quando o dono o liga, o `MFAGuard` (`src/guards/MFAGuard.tsx`) passa a levar o
+administrador (`user.isAdmin`, papel `admin` em `user_roles`) **sem fator verificado** para o cadastro
+do aplicativo autenticador (`MFAEnroll`) em vez de abrir o app. Regras:
+
+- **Prazo:** 7 dias contados de `app_config.updated_at` (a ultima alteracao da configuracao, gravada
+  ao ligar o interruptor). Dentro do prazo aparece o aviso com o cadastro; cancelar segue para o app.
+  Depois do prazo o cadastro e obrigatorio e cancelar encerra a sessao (`signOut`).
+- **Quem tem fator verificado** continua pedindo o codigo (aal1 -> aal2) como antes.
+- **Usuario comum** (`isAdmin` falso) nunca e afetado.
+- **Falha aberta:** se a Auth API nao responder, o usuario segue para o app.
+
+### Como o dono recupera o acesso se perder o aparelho
+
+1. **Antes de ligar a chave**, cadastre o proprio fator (Configuracoes > Seguranca > 2FA) e guarde o
+   segredo em local seguro (cofre de senhas). O `MFAEnroll` mostra o segredo TOTP uma unica vez.
+2. Perdeu o celular e ainda tem o segredo: instale o autenticador em outro aparelho e cadastre o
+   mesmo segredo; o codigo volta a funcionar.
+3. Perdeu celular e segredo: como administrador de projeto do Supabase, em **Authentication > Users**
+   abra o usuario e recrie o fator (ou remova o fator TOTP em **Authentication > Factors**). O
+   cadastro do novo fator e feito de novo na proxima entrada (o codigo antigo deixa de valer).
+4. Ultimo recurso, e o unico que nao depende de fator: **desligar** `app_config.mfa_required` no
+   painel (ou por SQL de administrador) e entrar com e-mail e senha; depois cadastrar o fator novo e
+   religar. O rollback da etapa e exatamente esse.
+5. **Nunca ligue a chave** antes de o dono ter o proprio fator cadastrado; com a chave ligada e sem
+   fator, o administrador so entra pelo fluxo de cadastro.
+
 ## Sessao e token
 
 A sessao e um JWT do GoTrue, mantido e renovado pelo `supabase-js` no navegador. O repositorio nao

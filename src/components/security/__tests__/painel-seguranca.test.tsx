@@ -103,7 +103,7 @@ describe("painel unificado le monitoring_settings como chave-valor", () => {
     const { UnifiedSecurityPanel } = await import("@/components/security/UnifiedSecurityPanel");
     render(createElement(UnifiedSecurityPanel), { wrapper });
     await waitFor(() => expect(screen.getByText("8h")).toBeInTheDocument());
-    expect(screen.getByLabelText("Exigir MFA para todos os usuários")).toBeInTheDocument();
+    expect(screen.getByLabelText("Exigir verificação em duas etapas para administradores")).toBeInTheDocument();
     expect(screen.getByLabelText("Restringir acesso aos IPs permitidos")).toBeInTheDocument();
   });
 });

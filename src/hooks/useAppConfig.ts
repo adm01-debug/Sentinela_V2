@@ -9,6 +9,8 @@ export interface AppConfig {
   maxUploadSize: number;
   sessionTimeout: number;
   mfaRequired: boolean;
+  /** Ultima alteracao da linha (data em que a chave foi ligada/desligada). */
+  updatedAt?: string | null;
   defaultLanguage: string;
   supportedLanguages: string[];
   theme: {
@@ -34,6 +36,7 @@ export type AppConfigRow = {
   max_upload_size?: number | null;
   session_timeout?: number | null;
   mfa_required?: boolean | null;
+  updated_at?: string | null;
   default_language?: string | null;
   supported_languages?: string[] | null;
   theme?: { primaryColor?: string; secondaryColor?: string } | null;
@@ -51,6 +54,7 @@ export function rowToConfig(row: AppConfigRow): AppConfig {
     maxUploadSize: row.max_upload_size ?? 10485760,
     sessionTimeout: row.session_timeout ?? 3600,
     mfaRequired: row.mfa_required ?? false,
+    updatedAt: row.updated_at ?? null,
     defaultLanguage: row.default_language ?? 'pt-BR',
     supportedLanguages: row.supported_languages ?? ['pt-BR', 'en', 'es'],
     theme: {

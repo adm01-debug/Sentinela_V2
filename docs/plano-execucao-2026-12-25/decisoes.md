@@ -12,7 +12,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque cobre quem está e quem não está no computador, quase sem custo, e desliga o canal que ninguém confirmou usar.
 - **Etapas bloqueadas:** E109, E110, E111, E112, E113, E114, E120
 - **Sem resposta:** Nenhuma chave é cadastrada e nenhuma rotina é pausada; as telas dizem que o envio automático está desligado e o código fica pronto.
-- **Resposta:** (quem, quando)
+- **Resposta:** sem resposta do dono. Caminho seguro aplicado em E046 (ramo copilot/fix-e046-mfa-obrigatorio-admin-261232-0510): a exigencia do autenticador para administradores fica pronta com a chave `app_config.mfa_required` **desligada** (nada muda para quem entra hoje). Ligada: administrador sem fator e levado ao cadastro, com 7 dias de prazo (D17-A); usuario comum nao e afetado; recuperacao do acesso escrita em docs/AUTHENTICATION.md.
 
 ## D02 — Login com Google, login SSO, código por SMS, passkey e bloqueio por país: ligar de verdade ou tirar da tela?
 
@@ -203,7 +203,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque a conta de administrador é a que mais precisa de proteção e hoje são poucas pessoas.
 - **Etapas bloqueadas:** E046, E047
 - **Sem resposta:** O código fica pronto com a chave desligada; nada muda para quem entra hoje.
-- **Resposta:** (quem, quando)
+- **Resposta:** sem resposta do dono. Caminho seguro aplicado em E046 (ramo copilot/fix-e046-mfa-obrigatorio-admin-261232-0510): a exigencia do autenticador para administradores fica pronta com a chave `app_config.mfa_required` **desligada** (nada muda para quem entra hoje). Ligada: administrador sem fator e levado ao cadastro, com 7 dias de prazo (D17-A); usuario comum nao e afetado; recuperacao do acesso escrita em docs/AUTHENTICATION.md.
 
 ## D18 — Quando um funcionário pedir a eliminação dos dados dele, o sistema apaga ou só tira o nome? E inclui imagens e vídeos?
 

@@ -53,6 +53,7 @@ import { useBlockedIPs } from "@/hooks/useBlockedIPs";
 import { useDeviceDetection } from "@/hooks/useDeviceDetection";
 import { useMFA } from "@/hooks/useMFA";
 import { useToast } from "@/hooks/use-toast";
+import { useAppConfig } from "@/hooks/useAppConfig";
 
 // ============================================================
 // TYPES
@@ -158,17 +159,20 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
     ...queryPresets.list,
   });
 
+  // A exigencia de 2FA mora em app_config.mfa_required (lida pelo MFAGuard).
+  // monitoring_settings guarda so os outros dois interruptores.
+  const { config: appConfig, refresh: refreshAppConfig } = useAppConfig();
   const { data: settings } = useQuery<SecuritySettings>({
     queryKey: queryKeys.security.settings,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("monitoring_settings")
         .select("setting_key, setting_value")
-        .in("setting_key", ["mfa_required", "ip_whitelist_enabled", "session_timeout_hours"]);
+        .in("setting_key", ["ip_whitelist_enabled", "session_timeout_hours"]);
       if (error) throw error;
       const rows = (data ?? []) as MonitoringSetting[];
       return {
-        mfa_required: rows.find((s) => s.setting_key === "mfa_required")?.setting_value === true,
+        mfa_required: appConfig?.mfaRequired === true,
         ip_whitelist_enabled:
           rows.find((s) => s.setting_key === "ip_whitelist_enabled")?.setting_value === true,
         session_timeout:
@@ -180,7 +184,17 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
 
   const updateSettings = useMutation({
     mutationFn: async (patch: Partial<SecuritySettings>) => {
-      const rows = Object.entries(patch).map(([key, value]) => ({
+      const mfaRequired = patch.mfa_required;
+      const rest: Partial<SecuritySettings> = { ...patch };
+      delete rest.mfa_required;
+      if (mfaRequired !== undefined) {
+        const { error } = await supabase
+          .from("app_config")
+          .update({ mfa_required: mfaRequired, updated_at: new Date().toISOString() })
+          .eq("id", appConfig?.id ?? "");
+        if (error) throw error;
+      }
+      const rows = Object.entries(rest).map(([key, value]) => ({
         setting_key: key === "session_timeout" ? "session_timeout_hours" : key,
         setting_value: value,
       }));
@@ -191,7 +205,8 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
         if (error) throw error;
       }
     },
-    onSuccess: () => {
+    onSuccess: (_data, patch) => {
+      if (patch?.mfa_required !== undefined) refreshAppConfig();
       queryClient.invalidateQueries({ queryKey: queryKeys.security.settings });
       toast({ title: "Configurações de segurança atualizadas" });
     },
@@ -382,13 +397,13 @@ function OverviewSettingsCard({
 }) {
   const rows: Array<{ label: string; value: React.ReactNode }> = [
     {
-      label: "MFA Obrigatório",
+      label: "2FA obrigatório para administradores (verificação em duas etapas)",
       value: (
         <Switch
           checked={settings?.mfa_required ?? false}
           disabled={!settings || isSaving}
           onCheckedChange={(checked) => onToggle({ mfa_required: checked })}
-          aria-label="Exigir MFA para todos os usuários"
+          aria-label="Exigir verificação em duas etapas para administradores"
         />
       ),
     },
