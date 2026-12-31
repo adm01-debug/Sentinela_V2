@@ -263,7 +263,7 @@ serve(async (req) => {
       // omitia `employee_name`/`policy_name`, entao a edge recusava com 400 e,
       // como `invoke` nao lanca em 4xx, a cerca violada ficava so em
       // `geofence_violations` -- nenhum gestor era avisado.
-      await supabase.functions.invoke("process-violation-alert", {
+      const { error: alertaError } = await supabase.functions.invoke("process-violation-alert", {
         body: {
           company_id: cerca.company_id ?? scope,
           employee_name: await nomeDoFuncionario(supabase, employee_id),
@@ -277,6 +277,16 @@ serve(async (req) => {
           locale: "pt-BR",
         },
       });
+      if (alertaError) {
+        console.error("process-violation-alert falhou:", alertaError);
+        await logger.log(supabase, {
+          method: req.method,
+          status: 502,
+          employee_id,
+          error_message: `process-violation-alert: ${alertaError.message ?? JSON.stringify(alertaError)}`,
+          payload_summary: { geofence_violation: "alerta_nao_enviado" },
+        });
+      }
     }
 
     await logger.log(supabase, {
