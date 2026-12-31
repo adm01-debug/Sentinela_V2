@@ -206,13 +206,17 @@ describe("FeatureFlagsPage — aviso de flag sem consumidor", () => {
     }) as never);
   });
 
-  it("avisa que nenhuma tela le as flags quando existem flags cadastradas", async () => {
+  it("mostra o efeito de cada flag em vez de dizer que nenhuma tela le", async () => {
     flagRows = [
-      flag({ id: "flag-1", name: "new_dashboard" }),
+      flag({ id: "flag-1", name: "auto_suspend" }),
       flag({ id: "flag-2", name: "mobile_app" }),
+      flag({ id: "flag-3", name: "flag_sem_catalogo" }),
     ];
     render(<FeatureFlagsPage />, { wrapper: pageWrapper });
-    expect(await screen.findByText(/Nenhuma tela do app lê estas flags/)).toBeInTheDocument();
+    expect(await screen.findByText(/suspenda o acesso do funcion/)).toBeInTheDocument();
+    expect(screen.getByText(/Libera o acesso pelo aplicativo movel/)).toBeInTheDocument();
+    expect(screen.getByText("sem efeito declarado")).toBeInTheDocument();
+    expect(screen.queryByText(/Nenhuma tela do app l/)).not.toBeInTheDocument();
   });
 
   it("nao avisa quando nao ha flag cadastrada", async () => {
