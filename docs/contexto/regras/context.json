@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9a027e254d20532796772caf20f47e441152f8b6",
+  "sha": "5a686f9464a6268647a24c0bab956c0c01707f43",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-31 09:44 UTC",
-  "files_total": 2534,
-  "code_files": 1847,
-  "code_lines": 282078
+  "generated_at": "2026-12-31 09:49 UTC",
+  "files_total": 2537,
+  "code_files": 1850,
+  "code_lines": 282907
  },
  "version": "1.3.2",
- "facts_hash": "3bfb9879ac6f9334",
+ "facts_hash": "17b67195d37e5237",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -271,7 +271,7 @@
   "languages": {
    ".ts": 790,
    ".tsx": 509,
-   ".sql": 491,
+   ".sql": 494,
    ".mjs": 43,
    ".py": 6,
    ".js": 5,
@@ -27578,13 +27578,11 @@
     "args": "p_chave text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+    "src": "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_estreia constant date := DATE '2027-01-05'; c_agente_parado constant interval := interval '24 hours'; v_empresa text; v_nome text; v_itens jsonb := '[]'::jsonb; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_inicio_mes date := date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo'))::date; v_fim_mes date := (date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo')) + interval '1 month - 1 day')::date; v_n int; v_resp int; v_valor numeric; v_total int; v_rec record; v_recorte jsonb; BEGIN SELECT c.nome, c.empresa_id INTO v_nome, v_empresa FROM public.indicadores_360_chaves c WHERE c.chave_hash = encode(extensions.digest(p_chave, 'sha256'), 'hex') AND c.ati …",
-    "raises": [
-     "chave invalida para indicadores-360"
-    ],
+    "raises": [],
     "tables": [
      "LATERAL",
      "devices",
@@ -30380,8 +30378,10 @@
    "supabase/migrations/20261230010000_porta_indicadores_360_sentinela.sql",
    "supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql",
    "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+   "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
+   "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -33697,6 +33697,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_registrar_recusa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_registrar_recusa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql"
    }
   ],
   "raises": [
@@ -33834,11 +33850,6 @@
     "function": "edr_expurgar_antigas",
     "msg": "janela_minima_30_dias",
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
-   },
-   {
-    "function": "indicadores_360_sentinela",
-    "msg": "chave invalida para indicadores-360",
-    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
    }
   ],
   "seed": [],
@@ -35516,7 +35527,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Porta `indicadores-360` do Sentinela — contrato do Promo 360 (Q70, etapa E318). GET somente-leitura. A chave do consumidor vai em `X-Indicadores-Chave` (mesma escolha do Finance: o gateway do Supabase ja usa `Authorization` e `apikey`). Chave errada ou ausente: 401. A conta NAO e feita aqui: `indica …",
+    "doc": "",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -39715,8 +39726,8 @@
   },
   {
    "module": "scripts",
-   "files": 61,
-   "lines": 19221,
+   "files": 62,
+   "lines": 19315,
    "tables": [
     "a",
     "agent_keys",
@@ -39869,6 +39880,7 @@
     "scripts/sql-tests/filtro-padrao-unico.sql",
     "scripts/sql-tests/limpezas-fora-da-agenda.sql",
     "scripts/sql-tests/ocr-placeholder.sql",
+    "scripts/sql-tests/recusa-chave-360.sql",
     "scripts/sql-tests/retention-fk.sql",
     "scripts/sql-tests/siem-fila.sql",
     "scripts/supabase_snapshot/snapshot.py",
@@ -41370,7 +41382,7 @@
   {
    "module": "supabase/functions",
    "files": 333,
-   "lines": 51429,
+   "lines": 51460,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41593,8 +41605,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 202,
-   "lines": 19322,
+   "files": 203,
+   "lines": 19683,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41685,8 +41697,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 2,
-   "lines": 51,
+   "files": 3,
+   "lines": 394,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41694,7 +41706,8 @@
    "imports_modules": [],
    "file_list": [
     "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
-    "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql"
+    "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
+    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql"
    ]
   }
  ],
@@ -70560,6 +70573,14 @@
    {
     "file": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
     "line": "c_agente_parado constant interval := interval '24 hours';"
+   },
+   {
+    "file": "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
+    "line": "c_agente_parado constant interval := interval '24 hours';"
+   },
+   {
+    "file": "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
+    "line": "c_agente_parado constant interval := interval '24 hours';"
    }
   ],
   "percents": [
@@ -81739,7 +81760,11 @@
    },
    {
     "file": "supabase/functions/indicadores-360/index.test.ts",
-    "name": "chave recusada pela funcao (42501) vira 401, nao 500"
+    "name": "chave recusada (credencial_ok false) vira 401 e registra a chamada"
+   },
+   {
+    "file": "supabase/functions/indicadores-360/index.test.ts",
+    "name": "versao antiga da funcao (42501) continua virando 401, nao 500"
    },
    {
     "file": "supabase/functions/indicadores-360/index.test.ts",
@@ -89054,13 +89079,11 @@
     "args": "p_chave text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+    "src": "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_estreia constant date := DATE '2027-01-05'; c_agente_parado constant interval := interval '24 hours'; v_empresa text; v_nome text; v_itens jsonb := '[]'::jsonb; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_inicio_mes date := date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo'))::date; v_fim_mes date := (date_trunc('month', (now() AT TIME ZONE 'America/Sao_Paulo')) + interval '1 month - 1 day')::date; v_n int; v_resp int; v_valor numeric; v_total int; v_rec record; v_recorte jsonb; BEGIN SELECT c.nome, c.empresa_id INTO v_nome, v_empresa FROM public.indicadores_360_chaves c WHERE c.chave_hash = encode(extensions.digest(p_chave, 'sha256'), 'hex') AND c.ati …",
-    "raises": [
-     "chave invalida para indicadores-360"
-    ],
+    "raises": [],
     "tables": [
      "LATERAL",
      "devices",
@@ -89340,11 +89363,6 @@
     "function": "edr_expurgar_antigas",
     "msg": "janela_minima_30_dias",
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
-   },
-   {
-    "function": "indicadores_360_sentinela",
-    "msg": "chave invalida para indicadores-360",
-    "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
    }
   ],
   "db_generated": [],
@@ -94490,6 +94508,7 @@
    "scripts/ci/check-bundle-secrets.unit.mjs",
    "scripts/inventario/gerar-banco.mjs",
    "scripts/regras_negocio/generate.py",
+   "scripts/sql-tests/recusa-chave-360.sql",
    "scripts/supabase_snapshot/snapshot.py",
    "sql/create_missing_rpcs.sql",
    "src/hooks/useDeleteSubjectData.ts",
@@ -94653,7 +94672,9 @@
    "supabase/migrations/20261223160000_coaching_nudges.sql",
    "supabase/migrations/20261223180000_sentimento_colaboracao.sql",
    "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
-   "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
+   "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
+   "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql"
   ],
   "security_definer_fns": [
    "add_employee_points",
@@ -97894,6 +97915,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_registrar_recusa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_registrar_recusa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql"
    }
   ],
   "guards": [
@@ -104135,6 +104172,11 @@
   "scripts/sql-tests/ocr-placeholder.sql": {
    "path": "scripts/sql-tests/ocr-placeholder.sql",
    "lines": 67
+  },
+  "scripts/sql-tests/recusa-chave-360.sql": {
+   "path": "scripts/sql-tests/recusa-chave-360.sql",
+   "lines": 94,
+   "uses_service_role": true
   },
   "scripts/sql-tests/retention-fk.sql": {
    "path": "scripts/sql-tests/retention-fk.sql",
@@ -135506,12 +135548,13 @@
   },
   "supabase/functions/indicadores-360/index.test.ts": {
    "path": "supabase/functions/indicadores-360/index.test.ts",
-   "lines": 94,
+   "lines": 104,
    "is_test": true,
    "doc": "Prova o que a porta promete ao Promo 360: sem chave nao entra, chave recusada pela funcao vira 401, so GET, e o corpo e o do contrato.",
    "tests": [
     "sem o cabecalho da chave responde 401 e nao chama a funcao",
-    "chave recusada pela funcao (42501) vira 401, nao 500",
+    "chave recusada (credencial_ok false) vira 401 e registra a chamada",
+    "versao antiga da funcao (42501) continua virando 401, nao 500",
     "chave valida devolve o corpo do contrato e nao guarda em cache",
     "falha inesperada do banco vira 503, nao 200 vazio",
     "so aceita GET",
@@ -135521,7 +135564,7 @@
   },
   "supabase/functions/indicadores-360/index.ts": {
    "path": "supabase/functions/indicadores-360/index.ts",
-   "lines": 140,
+   "lines": 161,
    "exports": [
     "function hashChave",
     "interface Dependencias",
@@ -135544,7 +135587,6 @@
     "* GET somente-leitura. A chave do consumidor vai em `X-Indicadores-Chave`",
     "apenas para recusar valor que nao seja instante — lixo de entrada nao pode"
    ],
-   "doc": "Porta `indicadores-360` do Sentinela — contrato do Promo 360 (Q70, etapa E318). GET somente-leitura. A chave do consumidor vai em `X-Indicadores-Chave` (mesma escolha do Finance: o gateway do Supabase ja usa `Authorization` e `apikey`). Chave errada ou ausente: 401. A conta NAO e feita aqui: `indica …",
    "calc_fns": [
     {
      "name": "desdeValido",
@@ -142023,6 +142065,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql": {
+   "path": "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
+   "lines": 361,
+   "temporal": [
+    "c_agente_parado constant interval := interval '24 hours';"
+   ],
+   "uses_service_role": true
+  },
   "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql": {
    "path": "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "lines": 42
@@ -142030,13 +142080,35 @@
   "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql": {
    "path": "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
    "lines": 9
+  },
+  "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql": {
+   "path": "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
+   "lines": 343,
+   "temporal": [
+    "c_agente_parado constant interval := interval '24 hours';"
+   ],
+   "uses_service_role": true
   }
  },
  "git": {
-  "sha": "9a027e254d20532796772caf20f47e441152f8b6",
+  "sha": "5a686f9464a6268647a24c0bab956c0c01707f43",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "5a686f946",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(vigia): recusa da porta 360 devolvida e gravada em mudanca nova (E319) (#1058)",
+    "files": [
+     "scripts/sql-tests/README.md",
+     "scripts/sql-tests/recusa-chave-360.sql",
+     "supabase/functions/indicadores-360/index.test.ts",
+     "supabase/functions/indicadores-360/index.ts",
+     "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
+     "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql"
+    ]
+   },
    {
     "sha": "9a027e254",
     "date": "2026-12-31",
@@ -142398,49 +142470,6 @@
     "files": [
      ".github/workflows/deploy.yml"
     ]
-   },
-   {
-    "sha": "073341392",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ui): campo de busca unico em 33 pontos (E056) (#1032)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "src/components/BlockedIPsPanel.tsx",
-     "src/components/ScreenCapturesCard.tsx",
-     "src/components/audit/AuditTrailPanel.tsx",
-     "src/components/auth/PasswordResetApprovalPanel.tsx",
-     "src/components/security/IPWhitelistManager.tsx",
-     "src/components/ui/index.ts",
-     "src/components/ui/input.tsx",
-     "src/pages/ApiKeysPage.tsx",
-     "src/pages/FontesSincronizacaoPage.tsx",
-     "src/pages/GeofenceViolationsPage.tsx",
-     "src/pages/MonitoringPage.tsx",
-     "src/pages/OrgChartPage.tsx",
-     "src/pages/ProjectsPage.tsx",
-     "src/pages/ScheduledReportsPage.tsx",
-     "src/pages/ScreenshotsPage.tsx",
-     "src/pages/Settings.tsx",
-     "src/pages/TeamDetailPage.tsx",
-     "src/pages/TeamsPage.tsx",
-     "src/pages/TimeClockPage.tsx",
-     "src/pages/TimesheetsPage.tsx",
-     "src/pages/UsersPage.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/WorkSchedulesPage.tsx",
-     "src/pages/admin/DlpFingerprintsPage.tsx",
-     "src/pages/admin/FeatureFlagsPage.tsx",
-     "src/pages/admin/KeystrokeDetailsPage.tsx",
-     "src/pages/admin/MessageTemplatesPage.tsx",
-     "src/pages/admin/MitreMappingPage.tsx",
-     "src/pages/admin/MonitoringPoliciesPage.tsx",
-     "src/pages/admin/PolicyExemptionsPage.tsx",
-     "src/pages/admin/SIEMPage.tsx",
-     "src/pages/admin/SensitiveKeywordsPage.tsx",
-     "src/pages/admin/ViolationRulesPage.tsx",
-     "src/pages/dev/DesignSystemPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -142455,6 +142484,14 @@
    [
     "src/index.css",
     3
+   ],
+   [
+    "supabase/functions/indicadores-360/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/indicadores-360/index.ts",
+    2
    ],
    [
     "src/components/AlertSettingsPanel.tsx",
@@ -142485,20 +142522,24 @@
     2
    ],
    [
-    "src/pages/TimesheetsPage.tsx",
-    2
-   ],
-   [
     "deno.lock",
     2
    ],
    [
-    "src/pages/UsersPage.tsx",
-    2
+    "scripts/sql-tests/README.md",
+    1
    ],
    [
-    "src/pages/ViolationsPage.tsx",
-    2
+    "scripts/sql-tests/recusa-chave-360.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
+    1
    ],
    [
     "src/hooks/__tests__/useAlertSettings.test.tsx",
@@ -142510,18 +142551,6 @@
    ],
    [
     "supabase/functions/send-email-notification/emailRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-email-notification/index.ts",
-    1
-   ],
-   [
-    "src/components/__tests__/AlertSettingsPanel.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAlert.ts",
     1
    ]
   ]

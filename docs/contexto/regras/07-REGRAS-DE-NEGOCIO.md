@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9a027e254d` · branch `main` · 2026-12-31 09:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5a686f9464` · branch `main` · 2026-12-31 09:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -730,7 +730,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_evidence_export` | intervalo invalido: % a % | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
 | `create_evidence_export` | nenhum registro de auditoria no intervalo/filtro informado | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
 | `edr_expurgar_antigas` | janela_minima_30_dias | `supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql` |
-| `indicadores_360_sentinela` | chave invalida para indicadores-360 | `supabase/migrations/20261230120000_vigia_indicadores_360.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2866,6 +2865,8 @@ _nenhum item encontrado_
 | `WHERE lido_em >= now() - interval '24 hours'` | `supabase/migrations/20261230120000_vigia_indicadores_360.sql` |
 | `WHERE lido_em >= now() - interval '7 days'` | `supabase/migrations/20261230120000_vigia_indicadores_360.sql` |
 | `c_agente_parado constant interval := interval '24 hours';` | `supabase/migrations/20261230120000_vigia_indicadores_360.sql` |
+| `c_agente_parado constant interval := interval '24 hours';` | `supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql` |
+| `c_agente_parado constant interval := interval '24 hours';` | `supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql` |
 
 ### H.3 Limites de paginação
 
@@ -3331,7 +3332,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2763 testes em 243 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2764 testes em 243 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3437,6 +3438,7 @@ _nenhum item encontrado_
 | `src/test/rate-limit-escopo-empresa.test.tsx` | 8 | rate limit - escopo por empresa · carrega as empresas para o seletor de escopo · mantem o limite global e o da empresa como linhas distintas · cria limite de empresa com o company_id escolhido … |
 | `src/test/supervisor-guard.test.tsx` | 8 | SupervisorGuard · bloqueia usuario que so se declarou supervisor no metadata · libera supervisor vindo de user_roles · libera admin … |
 | `src/test/verify-report-publico.test.tsx` | 8 | VerifyReportPage · verifica pela edge pública, não pela tabela · sem assinatura informada não afirma que a assinatura confere · assinatura divergente avisa que o documento pode ter sido alterado … |
+| `supabase/functions/indicadores-360/index.test.ts` | 8 | sem o cabecalho da chave responde 401 e nao chama a funcao · chave recusada (credencial_ok false) vira 401 e registra a chamada · versao antiga da funcao (42501) continua virando 401, nao 500 · chave valida devolve o corpo do contrato e nao guarda em cache … |
 | `desktop-agent/src/services/dlp/policySync.test.ts` | 7 | contrato de screen_capture · o tipo aceita enabled vindo do servidor · enabled do json chega ao estado da politica · comeca fechado ate o servidor responder … |
 | `src/components/security/__tests__/painel-seguranca.test.tsx` | 7 | aba de alertas de seguranca · oferece marcar como lido quando a acao esta disponivel · nao mostra a acao em alerta ja lido · dispara onMarkAsRead com o id do alerta … |
 | `src/components/ui/__tests__/loading-exports.test.tsx` | 7 | ui barrel - estados de carregamento e progresso · Spinner e exportado pelo barril do ui · PageLoading renderiza o esqueleto de pagina · InlineLoading renderiza o texto informado … |
@@ -3452,7 +3454,6 @@ _nenhum item encontrado_
 | `src/test/ha-failover-wiring.test.ts` | 7 | alta disponibilidade e failover · migration cria as tabelas e o cálculo que o front usa · RPCs do banco são as mesmas que o hook chama · as metas da migration batem com as prometidas no runbook … |
 | `src/test/multiregion-finops-wiring.test.ts` | 7 | residência de dados e FinOps · migration cria as tabelas que o front consulta · RPCs do banco são as mesmas que o hook chama · RLS exige admin da empresa nas tabelas de custo e região … |
 | `src/test/threat-intel-wiring.test.ts` | 7 | threat intel — fiacao · a tela existe, tem rota, guarda de admin e item de menu · a collection da tela e identica a collection servida pela edge · a leitura no banco nao devolve nome de pessoa em nenhum ponto … |
-| `supabase/functions/indicadores-360/index.test.ts` | 7 | sem o cabecalho da chave responde 401 e nao chama a funcao · chave recusada pela funcao (42501) vira 401, nao 500 · chave valida devolve o corpo do contrato e nao guarda em cache · falha inesperada do banco vira 503, nao 200 vazio … |
 | `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |
 | `desktop-agent/src/services/recordingConsent.test.ts` | 6 | consentimento da gravacao de tela · aceita quando o nome foi informado e a caixa marcada · nao grava aceite sem caixa marcada · nao grava aceite sem nome utilizavel … |
 | `src/components/ui/__tests__/button-loading.test.tsx` | 6 | ButtonLoading · mostra o texto de processamento junto com o spinner · usa  · paginas sem spinner montado a mao no botao … |
