@@ -238,7 +238,7 @@ export default function WhatsAppIntegrationPage() {
                     onChange={(e) =>
                       setConfigData({ ...configData, evolution_api_url: e.target.value })
                     }
-                    placeholder="Ex.: https://evolution-go-rxj2.srv1481814.hstgr.cloud"
+                    placeholder="Ex.: https://evolution.suaempresa.com.br"
                   />
                 </div>
                 <div className="col-span-full space-y-2">
