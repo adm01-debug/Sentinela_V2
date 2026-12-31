@@ -366,7 +366,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque hoje há 2 usuários, nenhum cliente externo e nada mede a disponibilidade.
 - **Etapas bloqueadas:** E036
 - **Sem resposta:** Ligar o vigia gratuito com aviso no e-mail do dono e deixar no documento só o aviso de que nada foi medido, sem os números.
-- **Resposta:** (quem, quando)
+- **Resposta:** sem resposta do dono. Caminho seguro aplicado em E036 (ramo `copilot/fix-e036-vigia-e-sla-261232-0040`, commit `67e0cdf87`): `docs/SLA.md` virou metas internas sem percentual, sem telefone, sem ressarcimento e sem pagina de status; `docs/MONITORING.md` ganhou "Vigia externo (E036/D31)" com servico, URLs, intervalo de 5 min, quem recebe (so o e-mail do dono), como pausar e o teste do aviso. Vigia NAO criado (N/V): E036 e R3 com aprovacao humana (nao ha) e o repo nao tem conta/credencial de servico de vigia. Teste `src/test/e036-sla-sem-promessas.test.ts` 3 passed.
 
 ## D32 — O Sentinela entra 2027 como teste controlado ou já como sistema oficial, e em quais partes vamos concentrar o trabalho?
 

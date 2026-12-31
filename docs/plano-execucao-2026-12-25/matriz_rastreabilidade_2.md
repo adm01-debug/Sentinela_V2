@@ -96,7 +96,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-1963 | Escolher região de dados (BR, US, EU) não muda onde nada é… | RESOLVIDO (E034) | E034 · D27 |
 | LB-1965 | Seis idiomas cobrem só menu e poucas partes; o resto fica em… | 📄 | E032 · D26 |
 | LB-1969 | Recursos corporativos prontos sem nenhuma empresa configurada | ❔ | E149 · D39 |
-| LB-1973 | SLA promete 99,99% e nada mede a disponibilidade | ❌ | E036 · D31 |
+| LB-1973 | SLA promete 99,99% e nada mede a disponibilidade | PARCIAL (E036) | E036 · D31 |
 | LB-1996 | Retrato do banco não mostra 4 funções; Mineração de processos… | ⚠️ | E154 |
 | LB-2001 | Gamificação sem catálogo de medalhas: não há o que conceder | 🟨 | E143 |
 | LB-2002 | Laudo com QR deixou de existir; portal de verificação ficou sem… | 🟦 | E146 · D30 |
@@ -152,7 +152,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | MR-0107 | npm run analyze usa ferramenta que não está instalada | ⬛ | E174 |
 | MR-0125 | tsconfig: dois arquivos órfãos, 9 atalhos que quebram e… | 🟨 | E174 |
 | MR-0130 | Bibliotecas de teste entre as de produção, xlsx vulnerável e… | 🟨 | E187 |
-| MT-0039 | Ninguém é avisado quando o site ou a API sai do ar | ❌ | E036 · D31 |
+| MT-0039 | Ninguém é avisado quando o site ou a API sai do ar | PARCIAL (E036) | E036 · D31 |
 | OS-0001 | Retrato dos órfãos (105) não bate mais com o código | 📄 | E184 |
 | OS-0098 | Nove arquivos-índice que ninguém importa | 🟦 | E185 |
 | OS-0101 | Dez componentes visuais sem tela | 🟦 | E185 |
@@ -276,7 +276,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | SC-0052 | Configurações do aplicativo são gravadas e nenhum código as… | 🟨 | E046, E048 · D17 |
 | SC-0055 | Funcionário aceita gravação 'descartada em 7 dias', mas nenhuma… | ❔ | E012 · D20 |
 | SE-0013 | Política de segurança promete canal, prazos, testes e… | ❔ | E178 · D36 |
-| SL-0019 | SLA promete 99,99%, crédito, telefone 24/7 e página de status… | ❔ | E036 · D31 |
+| SL-0019 | SLA promete 99,99%, crédito, telefone 24/7 e página de status… | PARCIAL (E036) | E036 · D31 |
 | SL-0059 | Contatos oficiais usam o domínio sentinela.app, que não aponta… | 🔑 | E127 · D36 |
 | SP-0052 | Varredura de dependências duplicada e sem barreira | ❔ | E167 |
 | SP-0054 | SQL órfão `sql/create_missing_rpcs.sql` continua no repositório… | 🟦 | E010 |
