@@ -75,7 +75,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0381 | Painel de limites de requisição quase não tem efeito | 🟨 | E125 |
 | EA-0382 | Geobloqueio pode ser ligado, mas nada o aplica | 🟨 | E050 · D02 |
 | EA-0382b | Alcance do bloqueio de IP no painel web | 🟨 | E049 |
-| EA-0382c | Pontuação de segurança mede controles sem efeito e ignora o 2FA… | 🟨 | E018 |
+| EA-0382c | Pontuação de segurança mede controles sem efeito e ignora o 2FA… | 🟨 | E018 - RESOLVIDO ade (E018) |
 | EA-0383 | Configurações do aplicativo não têm efeito: manutenção, 2FA… | 🟨 | E046, E048 · D17 |
 | EA-0383b | Segundo fator opcional também para administrador | ❔ | E046 · D17 |
 | EA-0384 | Passkey pode ser cadastrada, mas não serve para entrar | 🟨 | E045 · D02 |
@@ -125,7 +125,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0464 | Verificação pública de relatório sem relatório assinado para… | 🟦 | E146 · D30 |
 | EA-0482 | Edge send-slack-notification sem nenhum chamador | 🟦 | E115 |
 | EA-0517 | Sete tabelas sem gravador nem leitor no código | 🟦 | E153, E173 · D22 |
-| EA-0522 | Telas afirmam retenção ativa e conformidade com o descarte… | 📄 | E017, E018 · D20 |
+| EA-0522 | Telas afirmam retenção ativa e conformidade com o descarte… | 📄 | E017, E018 · D20 - RESOLVIDO ade (E018) |
 | EA-0531 | Site de produção parado na versão de 27/12: publicações… | 🔑 | E006 · D28 |
 | EA-0534 | Agente não tem canal de instalação nem de atualização | 🟨 | E015, E087, E088 · D07 |
 | EA-0536 | Dois robôs de dependência configurados ao mesmo tempo | 🟦 | E166 |
@@ -140,7 +140,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0556 | Documentação de API no produto sem chave de API para clientes | ❔ | E149 · D33 |
 | EA-0558 | Planos e cobrança num sistema de uso interno | ❔ | E149 · D14 |
 | EA-0579 | Meta de cobertura configurada sem nenhuma medição | 🟨 | E188 |
-| EA-0628 | Conformidade conta geobloqueio ligado como controle cumprido | 🟨 | E018 |
+| EA-0628 | Conformidade conta geobloqueio ligado como controle cumprido | 🟨 | E018 - RESOLVIDO ade (E018) |
 | EA-0632 | Pseudonimização dada como entregue, mas não existe no código | 📄 | E177 · D14 |
 | EA-0635 | Login SSO montado, porém SAML está desligado no Supabase | 🔑 | E044 · D02 |
 | EA-0637 | Região de dados escolhida na tela não muda onde o dado fica | 🟨 | E034 · D27 |

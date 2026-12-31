@@ -126,7 +126,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-2427c | Modo oculto remove o indicador que o termo de gravação promete | ❔ | E031 · D05 |
 | LB-2453 | Leitura do Departamento Pessoal por acesso restrito (RB-006) | 🔑 | E123 · D12 |
 | LB-2454a | Termo promete apagar gravação em 7 dias, mas nada apaga | 📄 | E012 · D20 |
-| LB-2454b | Telas e documentos anunciam expurgo automático que não roda mais | 📄 | E017, E018 |
+| LB-2454b | Telas e documentos anunciam expurgo automático que não roda mais | 📄 | E017, E018 - RESOLVIDO e_2 (E018) |
 | LB-2454c | Gravação interrompida fica 'Gravando' para sempre | 🟨 | E078 |
 | LB-2454d | Sem expurgo, ninguém acompanha o crescimento de vídeo, capturas… | ❔ | E164 |
 | LB-2456 | Verificação Supabase Preview falha em PR e não valida nada | 🔑 | E165 |
@@ -178,7 +178,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | PI-0180 | Edges publicadas sem chamador: send-slack-notification e… | 🟦 | E115, E116 · D12 |
 | PI-0183 | Cinco tabelas sem uso no produto, duas delas ainda com dado de… | 🟦 | E173 · D22 |
 | PI-0195a | Geobloqueio tem tela e função no banco, mas nenhuma edge… | 🟨 | E050 · D02 |
-| PI-0195b | Conformidade e nota de segurança contam o geobloqueio inerte… | 📄 | E018 |
+| PI-0195b | Conformidade e nota de segurança contam o geobloqueio inerte… | 📄 | E018 - RESOLVIDO e_2 (E018) |
 | PI-0195c | Chaves de VPN, proxy e Tor sem detecção por trás | 🟨 | E050 · D02 |
 | PI-0203 | Chave 'Bypass Autenticação' da whitelist de IP não tem efeito… | 🟨 | E049 |
 | PI-0203b | Alcance do bloqueio de IP nas demais funções | 🟨 | E049 |
@@ -209,7 +209,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | PI-0536 | ESLint 10 e TypeScript 7 recusados de propósito e sem data para… | ❔ | E166 |
 | PI-0637 | Gravação contínua de tela ligada por padrão no agente: política… | ❔ | E090 |
 | PQ-0161 | Relatório agendado ignora o formato escolhido e não tem quem o… | 🟨 | E019, E111 · D01 |
-| PQ-0383 | Passkey pode ser cadastrada, mas nunca é usada para entrar | 🟦 | E018, E045 · D02 |
+| PQ-0383 | Passkey pode ser cadastrada, mas nunca é usada para entrar | 🟦 | E018, E045 · D02 - E018 fechou a parte de nota; passkey segue em E045 |
 | PQ-0742 | Arquivos de automação sem consumidor: codecov, renovate… | 🟦 | E188 |
 | PR-0003 | prod-readiness se diz documento vivo e descreve a situação de… | 📄 | E008 |
 | PR-0106 | Três segredos da Vercel cadastrados sem uso | 🟦 | E065 · D29 |
@@ -269,7 +269,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | RM-0103 | Fechamento mensal do FinOps depende de clique | 🟨 | E149 · D14 |
 | RM-0107 | SCIM nunca foi ligado a um provedor de identidade; certificação… | 🔑 | E044 · D02 |
 | RM-0118 | Botão Modo de Calibração do UEBA não faz nada | 🟨 | E020 |
-| RM-0153 | Painel de normas marca como atendido o que não funciona | 🟨 | E018 |
+| RM-0153 | Painel de normas marca como atendido o que não funciona | 🟨 | E018 - RESOLVIDO e_2 (E018) |
 | RR-0022 | `ROADMAP.md` da raiz parou em abril de 2026 | 📄 | E177 |
 | SA-0089 | Vigias de CI do Zapp não portados: ajustes do GitHub e versões… | ❔ | E169 |
 | SA-0132 | Observações antigas de `scripts-autonomos.md` já superadas | 📄 | E009 |
