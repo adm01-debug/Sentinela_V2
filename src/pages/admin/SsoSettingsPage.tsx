@@ -66,6 +66,9 @@ const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 
 const APP_ROLES = ["user", "Manager", "Analyst", "admin"] as const;
 
+/** Endereco que o IdP do cliente chama de volta; quem responde e o Supabase Auth. */
+const SSO_ACS_URL = SUPABASE_URL ? SUPABASE_URL.replace(/\/$/, "") + "/auth/v1/sso/saml/acs" : "";
+
 const VAZIO: ProviderFormValues = {
   name: "",
   protocol: "saml",
@@ -87,7 +90,7 @@ function paraFormulario(provider: SsoProvider): ProviderFormValues {
     protocol: provider.protocol,
     domains: (provider.domains ?? []).join(", "),
     entity_id: provider.entity_id ?? "",
-    acs_url: provider.acs_url ?? "",
+    acs_url: provider.acs_url ?? SSO_ACS_URL,
     idp_metadata_url: provider.idp_metadata_url ?? "",
     idp_certificate: provider.idp_certificate ?? "",
     issuer_url: provider.issuer_url ?? "",
@@ -166,7 +169,7 @@ export default function SsoSettingsPage() {
 
   const abrirNovo = () => {
     setEditingId(null);
-    setForm(VAZIO);
+    setForm({ ...VAZIO, acs_url: SSO_ACS_URL });
     setShowForm(true);
   };
 
@@ -213,7 +216,7 @@ export default function SsoSettingsPage() {
     <div className="space-y-6">
       <PageHeader
         showBackButton={false}
-        title="SSO e Provisionamento (SAML / OIDC / SCIM)"
+        title="SSO e Provisionamento (SAML e SCIM)"
         description="Login federado pelo IdP do cliente e criação automática de contas pelo SCIM 2.0."
         actions={
           <Button onClick={abrirNovo} disabled={!companyId}>
@@ -221,6 +224,19 @@ export default function SsoSettingsPage() {
           </Button>
         }
       />
+
+      <div className="border-muted-foreground/30 bg-muted/30 flex items-start gap-2 rounded-md border p-3 text-sm">
+        <AlertTriangle className="text-warning-text mt-0.5 h-4 w-4 shrink-0" />
+        <div className="space-y-1">
+          <p className="font-medium">O login SSO esta desligado neste ambiente.</p>
+          <p className="text-muted-foreground">
+            O provedor cadastrado fica guardado e pode ser publicado no Auth, mas o botao
+            &quot;Entrar com SSO&quot; so aparece na tela de login quando o SAML do projeto estiver
+            ligado. Papel padrao e mapeamento de grupos so valem para contas criadas pelo SCIM: sem
+            SCIM a pessoa entra com o papel que ja tem.
+          </p>
+        </div>
+      </div>
 
       <div className="flex flex-wrap items-end gap-3">
         <div className="w-72">
@@ -635,16 +651,12 @@ export default function SsoSettingsPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="saml">SAML 2.0</SelectItem>
-                  <SelectItem value="oidc">OIDC</SelectItem>
                 </SelectContent>
               </Select>
-              {form.protocol === "oidc" && (
-                <p className="text-muted-foreground mt-2 text-xs">
-                  O login federado deste ambiente publica apenas SAML: o Supabase Auth recusa
-                  provedor OIDC, então o cadastro fica salvo aqui mas não aceita login até o IdP
-                  expor SAML.
-                </p>
-              )}
+              <p className="text-muted-foreground mt-2 text-xs">
+                Este ambiente publica apenas SAML no Supabase Auth. IdP que so oferece OIDC nao
+                loga: peca ao cliente a metadata SAML.
+              </p>
             </div>
             <div className="sm:col-span-2">
               <Label>Domínios de e-mail</Label>
@@ -666,10 +678,10 @@ export default function SsoSettingsPage() {
                 </div>
                 <div>
                   <Label>ACS URL</Label>
-                  <Input
-                    value={form.acs_url}
-                    onChange={(e) => setForm((f) => ({ ...f, acs_url: e.target.value }))}
-                  />
+                  <Input value={form.acs_url || SSO_ACS_URL} readOnly className="bg-muted/50" />
+                  <p className="text-muted-foreground mt-1 text-xs">
+                    Gerada pelo Supabase Auth: e este endereco que o IdP precisa receber.
+                  </p>
                 </div>
                 <div className="sm:col-span-2">
                   <Label>URL de metadados do IdP</Label>

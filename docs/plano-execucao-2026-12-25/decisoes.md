@@ -24,7 +24,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque são 2 usuários e o login com e-mail, senha e aplicativo autenticador atende. O Google pode entrar depois.
 - **Etapas bloqueadas:** E043, E044, E045, E050
 - **Sem resposta:** Prevalece a retirada do que depende só da tela, menos o botão do Google, que espera a prova de que as 2 contas entram com senha.
-- **Resposta:** (quem, quando)
+- **Resposta:** (A) aplicada em 09/12/2026 pela IA, etapa por etapa: Google removido em E043, SSO desligado e cadastro OIDC retirado em E044, SMS/passkey saem em E045, bloqueio por pais em E050. Caminho seguro mantido: o botao de SSO so aparece quando o SAML do projeto estiver ligado, e o painel publica o provedor no Auth pela edge `sso-provision`.
 
 ## D03 — A empresa tem ou vai contratar central de eventos de segurança (SIEM), antivírus corporativo com console (EDR) ou mapa pago?
 

@@ -51,8 +51,16 @@ describe("login federado ponta a ponta", () => {
     );
   });
 
-  it("o painel avisa que OIDC nao loga neste ambiente", () => {
-    expect(admin).toContain('form.protocol === "oidc"');
+  it("o painel so cadastra SAML e avisa que o login federado esta desligado", () => {
+    expect(admin).not.toContain('value="oidc"');
     expect(admin.toLowerCase()).toContain("saml");
+    expect(admin).toContain("desligado neste ambiente");
+    expect(admin).toContain("/auth/v1/sso/saml/acs");
+  });
+
+  it("o botao de SSO so aparece quando o SAML do projeto esta ligado", () => {
+    expect(botao).toContain("/auth/v1/settings");
+    expect(botao).toContain("saml_enabled");
+    expect(botao).toContain("if (!samlLigado)");
   });
 });

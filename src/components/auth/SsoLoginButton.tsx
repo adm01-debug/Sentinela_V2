@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Building2, Loader2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,9 @@ type SsoProvider = {
   issuer_url?: string | null;
 };
 
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+
 /**
  * "Entrar com SSO": descobre o provedor pelo dominio do e-mail corporativo e
  * entrega o login ao IdP da empresa.
@@ -21,10 +24,31 @@ type SsoProvider = {
  * Supabase Auth.
  */
 export function SsoLoginButton() {
+  const [samlLigado, setSamlLigado] = useState<boolean | null>(null);
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let ativo = true;
+    void (async () => {
+      try {
+        const resposta = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+          headers: { apikey: SUPABASE_ANON_KEY ?? "" },
+        });
+        const settings = (await resposta.json()) as { saml_enabled?: boolean };
+        if (ativo) setSamlLigado(Boolean(settings?.saml_enabled));
+      } catch {
+        if (ativo) setSamlLigado(false);
+      }
+    })();
+    return () => {
+      ativo = false;
+    };
+  }, []);
+
+  if (samlLigado === null) return null;
 
   async function handleSso() {
     setError(null);
@@ -62,6 +86,15 @@ export function SsoLoginButton() {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (!samlLigado) {
+    return (
+      <p className="text-muted-foreground border-muted-foreground/20 rounded-md border border-dashed p-3 text-xs">
+        Login SSO empresarial desligado neste ambiente. Use e-mail e senha, ou peca acesso ao
+        administrador.
+      </p>
+    );
   }
 
   if (!open) {
