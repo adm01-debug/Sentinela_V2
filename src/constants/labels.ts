@@ -1,3 +1,5 @@
+import { SEVERITY_LABEL } from "@/lib/severity";
+
 /**
  * Dicionários de rótulos por assunto.
  *
@@ -20,12 +22,7 @@ export const PROJECT_STATUS: Record<string, string> = {
   cancelled: "Cancelado",
 };
 
-export const TASK_PRIORITY: Record<string, string> = {
-  low: "Baixa",
-  medium: "Média",
-  high: "Alta",
-  critical: "Crítica",
-};
+export const TASK_PRIORITY: Record<string, string> = SEVERITY_LABEL;
 
 export const ATTENDANCE_STATUS: Record<string, string> = {
   present: "Presente",

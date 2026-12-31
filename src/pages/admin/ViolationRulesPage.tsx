@@ -46,16 +46,12 @@ import { useViolationRulesPage } from "@/hooks/useViolationRulesPage";
 import type { RuleFormData, RuleSeverity } from "@/hooks/useViolationRulesPage";
 
 import { SearchInput } from "@/components/ui/SearchInput";
-const SEVERITIES: Array<{
-  value: RuleSeverity;
-  label: string;
-  variant: "outline" | "secondary" | "default" | "destructive";
-}> = [
-  { value: "critical", label: "Crítica", variant: "destructive" },
-  { value: "high", label: "Alta", variant: "default" },
-  { value: "medium", label: "Média", variant: "secondary" },
-  { value: "low", label: "Baixa", variant: "outline" },
-];
+import { SEVERITY_BADGE_VARIANT, SEVERITY_LABEL, SEVERITY_ORDER } from "@/lib/severity";
+const SEVERITIES = SEVERITY_ORDER.map((value) => ({
+  value: value as RuleSeverity,
+  label: SEVERITY_LABEL[value],
+  variant: SEVERITY_BADGE_VARIANT[value],
+}));
 
 const severityMeta = Object.fromEntries(SEVERITIES.map((s) => [s.value, s]));
 

@@ -54,6 +54,14 @@ export const SEVERITY_CHART_KEY: Record<Severity, "destructive" | "warning" | "i
 };
 
 /** Ponto colorido de notificacao (classes Tailwind). */
+/** Destaque de palavra-chave encontrada em captura de tela (marca no texto). */
+export const SEVERITY_HIGHLIGHT: Record<Severity, string> = {
+  critical: "bg-destructive/30 border-destructive",
+  high: "bg-warning/30 border-warning",
+  medium: "bg-info/30 border-info",
+  low: "bg-muted border-muted-foreground/40",
+};
+
 export const SEVERITY_DOT: Record<Severity, string> = {
   critical: "bg-destructive",
   high: "bg-warning",
