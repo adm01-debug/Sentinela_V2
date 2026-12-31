@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-23",
+  "exceptions": [
+    {
+      "function": "health-check",
+      "reason": "publico por desenho: health probe de uptime, responde apenas status/versao/uptime, sem acesso a dado"
+    },
+    {
+      "function": "mcp-query",
+      "reason": "gate proprio comparado com env: exige header x-mcp-secret igual a MCP_SECRET antes de qualquer consulta"
+    },
+    {
+      "function": "verify-report",
+      "reason": "publico por desenho: portal de verificacao do QR impresso no PDF, lido por auditor externo sem conta. Responde apenas found/signature_matches e metadado nao sensivel; a assinatura armazenada nunca e devolvida, e ha limite de 20 verificacoes por minuto por IP"
+    },
+    {
+      "function": "indicadores-360",
+      "reason": "gate proprio validado no banco: exige header X-Indicadores-Chave e a funcao indicadores_360_sentinela compara o SHA-256 com indicadores_360_chaves (REVOKE ALL para anon/authenticated); chave errada aborta com 42501 e a edge responde 401. Quem le e outro sistema (Promo 360), nao ha usuario logado, entao JWT nao serve. Mesmo modelo do indicadores-360 do Promo_Finance_V2"
+    },
+    {
+      "function": "ingest-collaboration-event",
+      "reason": "gate proprio comparado com env: exige header x-connector-token igual ao segredo CONNECTOR_TOKEN_<secret_ref> do conector antes de gravar; conector sem secret_ref nao aceita nenhum token. Nao ha usuario logado no outro lado (o coletor manda o evento), entao JWT de usuario nao serve"
+    }
+  ]
+}

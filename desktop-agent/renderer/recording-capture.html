@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sentinela - Gravacao de tela</title>
+  </head>
+  <body>
+    <pre id="log" style="font: 11px monospace; margin: 6px; color: #94a3b8"></pre>
+    <script>
+      // Janela oculta: grava a tela em trechos WebM e entrega cada trecho ao
+      // processo principal, que calcula o checksum, mantem a fila de retry e
+      // faz o upload. getUserMedia/MediaRecorder so existem no renderer, por
+      // isso a captura mora aqui e nao no main.
+      const logEl = document.getElementById("log");
+      function log(message) {
+        const line = new Date().toISOString().slice(11, 19) + " " + message;
+        logEl.textContent = (logEl.textContent + "\n" + line).slice(-4000);
+      }
+
+      const api = window.sentinelaAPI.sentinelaRecorder;
+      let recorder = null;
+      let stream = null;
+      let sequence = 0;
+      let segmentSeconds = 60;
+      let segmentStartedAt = new Date().toISOString();
+
+      api.onConfig((config) => {
+        void start(config);
+      });
+      api.onStop(() => {
+        void stop();
+      });
+
+      function toBase64(bytes) {
+        let binary = "";
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      }
+
+      async function start(config) {
+        try {
+          segmentSeconds = Number(config.segment_seconds) || 60;
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: {
+              mandatory: {
+                chromeMediaSource: "desktop",
+                chromeMediaSourceId: config.source_id,
+                maxFrameRate: 8,
+                maxWidth: 1280,
+                maxHeight: 720,
+              },
+            },
+          });
+
+          recorder = new MediaRecorder(stream, {
+            mimeType: config.mime_type || "video/webm;codecs=vp8",
+            videoBitsPerSecond: Number(config.bitrate) || 800000,
+          });
+
+          segmentStartedAt = new Date().toISOString();
+          recorder.ondataavailable = (event) => {
+            void sendSegment(event.data);
+          };
+          recorder.onerror = (event) => {
+            const motivo =
+              event && event.error ? String(event.error.message || event.error) : "erro";
+            log("erro no MediaRecorder: " + motivo);
+            api.failed(motivo);
+          };
+          recorder.onstop = () => {
+            log("gravacao encerrada");
+            api.stopped();
+          };
+
+          // timeslice faz o Chromium fechar um arquivo WebM completo por trecho
+          recorder.start(segmentSeconds * 1000);
+          log("gravacao iniciada (" + segmentSeconds + "s por trecho)");
+        } catch (e) {
+          const motivo = e && e.message ? e.message : String(e);
+          log("falha ao iniciar gravacao: " + motivo);
+          api.failed(motivo);
+        }
+      }
+
+      async function sendSegment(blob) {
+        if (!blob || blob.size === 0) return;
+        try {
+          const buffer = new Uint8Array(await blob.arrayBuffer());
+          api.chunk({
+            sequence: sequence++,
+            started_at: segmentStartedAt,
+            duration_seconds: segmentSeconds,
+            base64: toBase64(buffer),
+          });
+          segmentStartedAt = new Date().toISOString();
+        } catch (e) {
+          log("falha ao processar trecho: " + (e && e.message ? e.message : String(e)));
+        }
+      }
+
+      async function stop() {
+        if (!recorder) {
+          api.stopped();
+          return;
+        }
+        // recorder.stop() entrega o trecho pendente em ondataavailable antes de
+        // disparar onstop; o main espera esse aviso para mandar o trecho final.
+        try {
+          recorder.stop();
+        } catch (e) {
+          log("falha ao parar gravacao: " + (e && e.message ? e.message : String(e)));
+          api.stopped();
+        }
+        if (stream) stream.getTracks().forEach((track) => track.stop());
+      }
+    </script>
+  </body>
+</html>

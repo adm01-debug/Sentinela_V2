@@ -1,0 +1,66 @@
+name: Lint
+
+# docs:
+#   gatilho: push na main/develop e todo pull request
+#   prova: que ESLint e os ratchets de lint/format/typecheck nao regrediram
+#   falha: PR nao pode ser mergeada
+#   avisa: autor do push, pelo check da PR
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Na `main` NAO cancela: medido em 261202, 17 das 30 ultimas execucoes do CI na
+# main terminaram `cancelled` porque cada merge matava a execucao do commit
+# anterior — mais da metade dos commits de producao sem veredito nenhum das 12
+# guardas. Em PR o cancelamento continua (push novo invalida o anterior).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+
+      # Ratchet: falha só se surgir ocorrência nova acima do baseline.
+      # Ver scripts/ci/README.md. Baseline capturado em 08/11/2026 (PR #93).
+      # `tsc --noEmit` era no-op nesta config (references sem --build); o ratchet
+      # usa `tsc -b --force` que respeita as referencias e checa de verdade.
+      - name: Lint (ratchet)
+        run: node scripts/ci/lint-ratchet.mjs
+
+      - name: Type Check (ratchet)
+        run: node scripts/ci/typecheck-ratchet.mjs
+
+      # Format: falha se um arquivo novo (fora do baseline) entrar fora do
+      # padrão do Prettier. Baseline tem 1555 arquivos herdados; ver
+      # scripts/ci/README.md.
+      - name: Format (ratchet)
+        run: node scripts/ci/format-ratchet.mjs
+
+      # docs/ci/README.md é projeção dos blocos `# docs:` de cada workflow.
+      # Sem o --check, o README desatualiza no primeiro PR que mexe num gatilho.
+      - name: Documentação dos workflows em dia
+        run: node scripts/ci/render-workflow-docs.mjs --check
+
+      # Testes dos proprios ratchets. Sem eles passar aqui, um ratchet pode
+      # quebrar sem ninguem perceber e passar a aprovar tudo em silencio.
+      - name: Testes do ratchet de lint
+        run: node --test scripts/ci/lint-ratchet.unit.mjs
+      - name: Testes do ratchet de tipos
+        run: node --test scripts/ci/typecheck-ratchet.unit.mjs
+      - name: Testes do ratchet de formatacao
+        run: node --test scripts/ci/format-ratchet.unit.mjs

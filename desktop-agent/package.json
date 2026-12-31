@@ -1,0 +1,173 @@
+{
+  "name": "sentinela-agent",
+  "version": "1.0.0",
+  "description": "Sentinela Desktop Monitoring Agent",
+  "main": "dist/main/main.js",
+  "author": "Sentinela",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build && electron-builder --win",
+    "build:win": "electron-vite build && electron-builder --win",
+    "build:mac": "electron-vite build && electron-builder --mac",
+    "build:linux": "electron-vite build && electron-builder --linux",
+    "build:dir": "electron-vite build && electron-builder --win --dir",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "active-win": "^8.1.0",
+    "auto-launch": "^5.0.6",
+    "electron-log": "^5.1.7",
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.1.7",
+    "iohook": "^0.9.3",
+    "jpeg-js": "^0.4.4",
+    "screenshot-desktop": "^1.15.0",
+    "tesseract.js": "^6.0.1",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/auto-launch": "^5.0.5",
+    "@types/uuid": "^9.0.7",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "electron-vite": "^2.0.0",
+    "typescript": "^5.3.3",
+    "vitest": "^2.1.9"
+  },
+  "build": {
+    "appId": "com.sentinela.agent",
+    "productName": "Sentinela-Agent",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "resources/icon.ico",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": false,
+      "runAfterFinish": true,
+      "installerSidebar": null
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://releases.sentinela.app/agent"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "pkg"
+      ],
+      "icon": "resources/icon.icns",
+      "category": "public.app-category.business",
+      "extendInfo": {
+        "NSAppleEventsUsageDescription": "Sentinela precisa controlar a janela ativa para registrar a atividade de trabalho.",
+        "NSScreenCaptureUsageDescription": "Sentinela captura a tela do colaborador em intervalos definidos pela politica da empresa.",
+        "NSAccessibilityUsageDescription": "Sentinela registra teclas e cliques agregados para monitoramento de produtividade.",
+        "LSUIElement": false
+      },
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "resources/entitlements.mac.plist",
+      "entitlementsInherit": "resources/entitlements.mac.plist"
+    },
+    "dmg": {
+      "title": "Sentinela-Agent ${arch}",
+      "icon": "resources/icon.icns",
+      "iconSize": 96,
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 130,
+          "y": 190,
+          "type": "file"
+        },
+        {
+          "x": 410,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "rpm",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icons",
+      "category": "Office",
+      "maintainer": "Sentinela <suporte@sentinela.app>",
+      "synopsis": "Agente de monitoramento Sentinela",
+      "description": "Registra atividade de trabalho, captura de tela e DLP conforme a politica da empresa.",
+      "desktop": {
+        "Name": "Sentinela-Agent",
+        "Comment": "Monitoramento Sentinela",
+        "StartupWMClass": "sentinela-agent"
+      }
+    },
+    "rpm": {
+      "fpm": [
+        "--rpm-compression",
+        "gzip"
+      ]
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ],
+      "afterInstall": "scripts/postinst.sh"
+    },
+    "appImage": {
+      "artifactName": "Sentinela-Agent-${version}-${arch}.AppImage"
+    },
+    "extraResources": [
+      {
+        "from": "scripts",
+        "to": "scripts",
+        "filter": [
+          "*.sh",
+          "*.service"
+        ]
+      }
+    ]
+  },
+  "homepage": "https://sentinela.app"
+}

@@ -1,0 +1,138 @@
+project_id = "jgnmwvzephsozsqmcpzb"
+# verify_jwt de CADA function como esta em producao (consultado na Management API).
+# O default do CLI e true; declarar aqui garante que o deploy nao altere o
+# nivel de autenticacao de nenhuma function por omissao.
+
+[functions.acknowledge-violation]
+verify_jwt = false
+[functions.admin-invite-user]
+verify_jwt = true
+[functions.admin-remove-user]
+verify_jwt = true
+[functions.agent-collector]
+verify_jwt = true
+[functions.analyze-activity]
+verify_jwt = true
+[functions.award-gamification-points]
+verify_jwt = true
+[functions.behavior-pattern]
+verify_jwt = true
+[functions.behavioral-baseline-builder]
+verify_jwt = false
+[functions.check-geofence]
+verify_jwt = true
+[functions.coaching-nudge]
+verify_jwt = true
+
+[functions.data-retention-enforcer]
+verify_jwt = false
+[functions.delete-user-data]
+verify_jwt = true
+[functions.dlp-incident-report]
+verify_jwt = false
+[functions.dlp-policy-sync]
+verify_jwt = false
+[functions.escalate-dispute-sla]
+verify_jwt = true
+[functions.expire-recordings]
+verify_jwt = true
+[functions.export-data]
+verify_jwt = true
+[functions.generate-insights]
+verify_jwt = true
+[functions.generate-report]
+verify_jwt = false
+[functions.get-mapbox-token]
+verify_jwt = true
+[functions.health-check]
+verify_jwt = false
+# Portal publico de verificacao de relatorio: o QR do PDF e lido por auditor
+# externo, sem conta no sistema. Excecao registrada em edge-gate-baseline.json.
+[functions.verify-report]
+verify_jwt = false
+# Porta `indicadores-360` do Promo 360: autentica pela propria chave
+# (X-Indicadores-Chave), nao por JWT de usuario — mesma escolha do Finance.
+[functions.indicadores-360]
+verify_jwt = false
+[functions.ingest-file-transfer]
+verify_jwt = false
+[functions.ingest-collaboration-event]
+verify_jwt = false
+[functions.live-view-agent]
+verify_jwt = false
+[functions.live-view-authorize]
+verify_jwt = false
+[functions.mcp-query]
+verify_jwt = true
+[functions.mobile-collector]
+verify_jwt = true
+[functions.natural-language-query]
+verify_jwt = true
+[functions.notify-dispute-decision]
+verify_jwt = true
+[functions.notify-new-device]
+verify_jwt = true
+[functions.ocr-screenshot]
+verify_jwt = true
+[functions.pending-employee-violations]
+verify_jwt = false
+[functions.predict-anomaly]
+verify_jwt = true
+[functions.process-violation-alert]
+verify_jwt = false
+[functions.scim-v2]
+verify_jwt = false
+[functions.rate-limit-logs]
+verify_jwt = true
+[functions.risk-score-calculator]
+verify_jwt = true
+[functions.send-email-notification]
+verify_jwt = true
+[functions.send-password-reset]
+verify_jwt = true
+[functions.send-push-notification]
+verify_jwt = true
+[functions.send-scheduled-report]
+verify_jwt = true
+[functions.send-slack-notification]
+verify_jwt = true
+[functions.send-webhook]
+verify_jwt = true
+[functions.send-whatsapp]
+verify_jwt = false
+[functions.siem-forwarder]
+verify_jwt = false
+[functions.sso-provision]
+verify_jwt = true
+[functions.stix-taxii]
+verify_jwt = true
+[functions.edr-sync]
+verify_jwt = true
+[functions.slack-dlq-bulk-replay]
+verify_jwt = true
+[functions.slack-dlq-replay]
+verify_jwt = true
+[functions.slack-fallback-test]
+verify_jwt = true
+[functions.slack-mttr-monitor]
+verify_jwt = true
+[functions.slack-notify]
+verify_jwt = true
+[functions.slack-weekly-digest]
+verify_jwt = true
+[functions.smart-recommendations]
+verify_jwt = true
+[functions.summarize-activity]
+verify_jwt = true
+[functions.sync-whatsapp-templates]
+verify_jwt = true
+[functions.sync-fonte-externa]
+verify_jwt = true
+[functions.trend-forecasting]
+verify_jwt = true
+[functions.upload-recording-chunk]
+verify_jwt = false
+[functions.validate-agent-key]
+verify_jwt = true
+[functions.webrtc-ice-config]
+verify_jwt = false

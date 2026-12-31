@@ -1,0 +1,263 @@
+import { MessageSquare, Send, MoreHorizontal, Pencil, Trash2, Loader2 } from "lucide-react";
+import { memo, useState } from "react";
+import { formatDistanceToNow } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Separator } from "@/components/ui/separator";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import {
+  useViolationComments,
+  useCreateViolationComment,
+  useUpdateViolationComment,
+  useDeleteViolationComment,
+} from "@/hooks/useViolationComments";
+import { useAuth } from "@/hooks/useAuth";
+
+const statusConfig: Record<string, { label: string; color: string }> = {
+  open: { label: "Aberto", color: "bg-destructive/10 text-destructive" },
+  acknowledged: { label: "Reconhecido", color: "bg-info/10 text-info-text" },
+  investigating: { label: "Em Investigação", color: "bg-warning/10 text-warning-text" },
+  resolved: { label: "Resolvido", color: "bg-success/10 text-success-text" },
+  dismissed: { label: "Dispensado", color: "bg-muted text-muted-foreground" },
+};
+
+interface ViolationCommentsPanelProps {
+  violationId: string;
+  currentStatus?: string;
+}
+
+function ViolationCommentsPanelBase({
+  violationId,
+  currentStatus = "open",
+}: ViolationCommentsPanelProps) {
+  const { user } = useAuth();
+  const [newComment, setNewComment] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [comentarioARemover, setComentarioARemover] = useState<string | null>(null);
+  const [editContent, setEditContent] = useState("");
+
+  const { data: comments, isLoading: loadingComments } = useViolationComments(violationId);
+
+  const createComment = useCreateViolationComment();
+  const updateComment = useUpdateViolationComment();
+  const deleteComment = useDeleteViolationComment();
+
+  const handleAddComment = () => {
+    if (!newComment.trim()) return;
+    createComment.mutate(
+      { violation_id: violationId, content: newComment },
+      { onSuccess: () => setNewComment("") }
+    );
+  };
+
+  const handleEditComment = (commentId: string) => {
+    if (!editContent.trim()) return;
+    updateComment.mutate(
+      { id: commentId, content: editContent },
+      {
+        onSuccess: () => {
+          setEditingId(null);
+          setEditContent("");
+        },
+      }
+    );
+  };
+
+  const status = statusConfig[currentStatus] || statusConfig.open;
+
+  return (
+    <div className="space-y-4">
+      {/* Status */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-muted-foreground text-sm">Status:</span>
+          <Badge className={status.color}>{status.label}</Badge>
+        </div>
+      </div>
+
+      <Separator />
+
+      {/* Comments */}
+      <div className="space-y-4">
+        <h4 className="flex items-center gap-2 text-sm font-medium">
+          <MessageSquare className="h-4 w-4" />
+          Comentários ({comments?.length || 0})
+        </h4>
+
+        {loadingComments ? (
+          <div className="flex justify-center py-4">
+            <Loader2 className="h-5 w-5 animate-spin" />
+          </div>
+        ) : (
+          <div className="max-h-[300px] space-y-3 overflow-y-auto">
+            {comments?.map((comment) => (
+              <div key={comment.id} className="flex gap-3">
+                <Avatar className="h-8 w-8">
+                  <AvatarFallback className="text-xs">
+                    {(comment.user?.full_name || comment.user?.email || "?")
+                      .substring(0, 2)
+                      .toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="flex-1 space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium">
+                      {comment.user?.full_name || comment.user?.email}
+                    </span>
+                    <span className="text-muted-foreground text-xs">
+                      {formatDistanceToNow(new Date(comment.created_at), {
+                        addSuffix: true,
+                        locale: ptBR,
+                      })}
+                    </span>
+                    {comment.updated_at !== comment.created_at && (
+                      <span className="text-muted-foreground text-xs">(editado)</span>
+                    )}
+                    {comment.is_internal && (
+                      <Badge variant="outline" className="text-xs">
+                        Interno
+                      </Badge>
+                    )}
+                  </div>
+
+                  {editingId === comment.id ? (
+                    <div className="space-y-2">
+                      <Textarea
+                        value={editContent}
+                        onChange={(e) => setEditContent(e.target.value)}
+                        className="min-h-[60px]"
+                      />
+                      <div className="flex gap-2">
+                        <Button size="sm" onClick={() => handleEditComment(comment.id)}>
+                          Salvar
+                        </Button>
+                        <Button size="sm" variant="ghost" onClick={() => setEditingId(null)}>
+                          Cancelar
+                        </Button>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-sm">{comment.content}</p>
+                  )}
+                </div>
+
+                {comment.user_id === user?.id && editingId !== comment.id && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        className=""
+                        aria-label="Ações do comentário"
+                        title="Ações do comentário"
+                      >
+                        <MoreHorizontal className="h-3 w-3" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem
+                        onClick={() => {
+                          setEditingId(comment.id);
+                          setEditContent(comment.content);
+                        }}
+                      >
+                        <Pencil className="mr-2 h-4 w-4" />
+                        Editar
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        className="text-destructive"
+                        onClick={() => setComentarioARemover(comment.id)}
+                      >
+                        <Trash2 className="mr-2 h-4 w-4" />
+                        Excluir
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+              </div>
+            ))}
+
+            {(!comments || comments.length === 0) && (
+              <p className="text-muted-foreground py-4 text-center text-sm">
+                Nenhum comentário ainda
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* Add comment */}
+        <div className="flex gap-2">
+          <Textarea
+            placeholder="Adicionar comentário..."
+            value={newComment}
+            onChange={(e) => setNewComment(e.target.value)}
+            className="min-h-[60px]"
+          />
+          <Button
+            onClick={handleAddComment}
+            disabled={!newComment.trim() || createComment.isPending}
+            className="self-end"
+            aria-label="Enviar comentário"
+            title="Enviar comentário"
+          >
+            {createComment.isPending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Send className="h-4 w-4" />
+            )}
+          </Button>
+        </div>
+      </div>
+
+      <AlertDialog
+        open={comentarioARemover !== null}
+        onOpenChange={(isOpen) => !isOpen && setComentarioARemover(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir este comentário?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O comentário sai do histórico da ocorrência e não pode ser recuperado.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleteComment.isPending}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              disabled={deleteComment.isPending}
+              onClick={() => {
+                if (!comentarioARemover) return;
+                deleteComment.mutate(
+                  { id: comentarioARemover, violationId },
+                  { onSettled: () => setComentarioARemover(null) }
+                );
+              }}
+            >
+              {deleteComment.isPending ? "Excluindo..." : "Excluir"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  );
+}
+
+export const ViolationCommentsPanel = memo(ViolationCommentsPanelBase);

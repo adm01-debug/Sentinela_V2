@@ -1,0 +1,65 @@
+import { memo } from "react";
+import { Users, UserCheck, Building2, Monitor } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
+import type { EmployeeStats } from "@/hooks/useEmployeesPage";
+
+interface EmployeeStatsCardsProps {
+  stats: EmployeeStats;
+  isLoading?: boolean;
+}
+
+function EmployeeStatsCardsComponent({ stats, isLoading }: EmployeeStatsCardsProps) {
+  if (isLoading) {
+    return (
+      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <StatCard key={i} compact isLoading title="" value="" />
+        ))}
+      </div>
+    );
+  }
+
+  const cards = [
+    {
+      title: "Total de Funcionários",
+      value: stats.total,
+      icon: Users,
+      description: "Cadastrados no sistema",
+    },
+    {
+      title: "Funcionários Ativos",
+      value: stats.active,
+      icon: UserCheck,
+      description: `${stats.total > 0 ? Math.round((stats.active / stats.total) * 100) : 0}% do total`,
+    },
+    {
+      title: "Com Equipe",
+      value: stats.withTeam,
+      icon: Building2,
+      description: "Associados a equipes",
+    },
+    {
+      title: "Com Dispositivos",
+      value: stats.withDevices,
+      icon: Monitor,
+      description: "Dispositivos vinculados",
+    },
+  ];
+
+  return (
+    <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+      {cards.map((card) => (
+        <StatCard
+          key={card.title}
+          compact
+          title={card.title}
+          value={card.value}
+          icon={card.icon}
+          description={card.description}
+        />
+      ))}
+    </div>
+  );
+}
+
+export const EmployeeStatsCards = memo(EmployeeStatsCardsComponent);

@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: Sentinela API
+  version: 1.0.0
+  description: >-
+    Especificação planejada da API pública v1 do Sentinela. Nenhum destes
+    endpoints está publicado: api.sentinela.app ainda não aponta para o Sentinela.
+    A integração disponível hoje é Supabase REST (PostgREST) e edge functions.
+servers:
+  - url: https://api.sentinela.app
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: API Key
+paths:
+  /api/v1/employees:
+    get:
+      summary: Lista colaboradores
+      responses:
+        "200":
+          description: Sucesso
+  /api/v1/employees/{id}:
+    get:
+      summary: Detalhe do colaborador
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Sucesso }
+  /api/v1/activities:
+    get:
+      summary: Lista atividades
+      responses:
+        "200": { description: Sucesso }
+  /api/v1/violations:
+    get:
+      summary: Lista violações
+      responses:
+        "200": { description: Sucesso }
+  /api/v1/reports:
+    post:
+      summary: Gera novo relatório
+      responses:
+        "201": { description: Criado }
+  /api/v1/webhooks:
+    post:
+      summary: Registra webhook
+      responses:
+        "201": { description: Criado }

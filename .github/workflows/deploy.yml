@@ -1,0 +1,282 @@
+name: Deploy
+
+# O deploy de producao do Sentinela_V2 e feito pela integracao Vercel <-> GitHub
+# (app `vercel[bot]`, deployment de `Production` em cada push para `main`).
+# Este workflow apenas AUDITA esse deploy: confirma que existe deployment de
+# producao para o commit e falha se nao houver. Ele nao publica nada, para nao
+# duplicar/competir com a integracao nativa.
+#
+# Rajada de merges: o deployment do commit antigo vira `inactive` quando o commit
+# seguinte assume producao. Isso e sucesso (producao esta a frente), nao falha —
+# a run so fica vermelha se nenhum deployment mais novo subiu.
+#
+# Historico: ate 261121 este job rodava `npx vercel deploy` e falhava em todo
+# push com "Could not retrieve Project Settings" porque o runner nao tem o
+# diretorio .vercel (nao versionado), e sem vercel pull/link o CLI nao sabe qual projeto usar.
+
+# docs:
+#   gatilho: push na main
+#   prova: que existe deployment de producao na Vercel para o commit exato; nao publica nada
+#   falha: o commit esta na main sem estar no ar; alguem precisa olhar a Vercel
+#   avisa: autor do push, pela aba Actions
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  # Aplica as migrations pendentes do repositorio no banco de PRODUCAO.
+  # Antes disto o repo e o banco viviam divergindo: o merge quebrava nada, mas
+  # a feature so funcionava depois de alguem rodar o SQL a mao. Causa raiz dos
+  # incidentes de 21-22/11 (departments sem policy de escrita, bucket de
+  # backup inexistente, 6 funcoes expostas a anon, 10 tabelas consumidas pelo
+  # front sem existir no banco).
+  # Idempotente: o Supabase CLI registra o que ja aplicou em
+  # supabase_migrations.schema_migrations e so roda o que falta. Toda migration
+  # nova precisa ser reaplicavel (DROP ... IF EXISTS antes de CREATE).
+  migrate:
+    # Disparo manual aceita qualquer branch, e o checkout e o dela: sem esta trava, migrations e
+    # functions ainda nao mergeadas iriam para a producao. Os outros jobs dependem deste.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: supabase-migrate-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # Versao fixada: `latest` faz o setup-cli resolver a release pela API do
+      # GitHub, e o rate limit do runner derrubou o job migrate em 261122
+      # ("Failed to resolve latest Supabase CLI release: rate limit exceeded").
+      # Pinar tambem torna o deploy reproduzivel. Atualizar junto com o
+      # `supabase` local (package.json) quando houver motivo.
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3
+        with:
+          version: 3.2.0
+      - name: Aplicar migrations pendentes
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          set -euo pipefail
+          # Retry: db push tambem fala com api.supabase.com, a mesma API que
+          # devolveu 502 intermitente no deploy de edge functions. Sem isto, um
+          # 502 transitorio aborta o pipeline antes de publicar as functions.
+          bash scripts/lib/supabase-retry.sh supabase link --project-ref jgnmwvzephsozsqmcpzb
+          # --yes e obrigatorio: com migration pendente o CLI pede confirmacao
+          # e, sem terminal, aborta com "Confirmation required ... Nothing was
+          # changed". O job ficava vermelho e a migration nao era aplicada
+          # (aconteceu no deploy de 261122, run 45052256730).
+          #
+          # --include-all foi REMOVIDO (issue #851): ele faz o db push aplicar
+          # toda migration local, inclusive as que existem so em branch nao
+          # mergeada e ja estao no checkout do runner. Medido no run
+          # 51161078756 (deploy de 3a26ec7e8): o job aplicou
+          # 20261222190000_prova_do_aceite_de_gravacao.sql, que so existia na
+          # branch da PR #849. Qualquer DDL empurrada ao remoto entrava em
+          # producao no deploy seguinte, sem revisao e sem a PR mergeada.
+          # As migrations com timestamp fora de ordem que motivaram a flag ja
+          # estao no ledger de producao; se uma nova precisar disso, ela entra
+          # na main antes do deploy.
+          bash scripts/lib/supabase-retry.sh supabase db push --remote --yes
+
+  # Publica em producao TODAS as edge functions versionadas em supabase/functions.
+  # Antes disto o workflow so aplicava migrations: uma correcao de edge function
+  # mergeada na main ficava no GitHub e a producao continuava rodando o bundle
+  # antigo (foi o que aconteceu com send-password-reset, que precisou de deploy
+  # manual em 261122).
+  #
+  # `needs: [migrate]` e obrigatorio: os dois jobs rodavam em PARALELO e a edge
+  # function era publicada antes da migration de que ela depende. Medido no run
+  # 46804295439: deploy-functions=success as 03:46:33 (publicou a nova
+  # data-retention-enforcer) e migrate=failure as 03:45:39 (a 20261202060000
+  # abortou). Producao ficou com codigo novo rodando contra banco antigo, e a
+  # funcao publicada sem o segredo de cron que a migration criaria — que era
+  # exatamente o buraco de autenticacao corrigido na #442.
+  deploy-functions:
+    needs: [migrate]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: supabase-functions-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3
+        with:
+          version: 3.2.0
+      - name: Publicar edge functions
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          set -euo pipefail
+          # --yes: o runner e nao interativo; sem isto o CLI aborta pedindo
+          # confirmacao da mutacao em producao.
+          # --use-api: empacota no servidor, sem Docker no runner.
+          # Sem nome de funcao o CLI publica todas as de supabase/functions.
+          #
+          # O retry de 5xx transitorio do Supabase fica em
+          # scripts/lib/supabase-retry.sh (o 502 do Cloudflare em api.supabase.com
+          # derrubou o deploy de cde1021d0, run 45439664403). Token invalido ou
+          # erro de bundling nao entra na lista de retry de proposito.
+          bash scripts/lib/supabase-retry.sh supabase link --project-ref jgnmwvzephsozsqmcpzb
+          bash scripts/lib/supabase-retry.sh supabase functions deploy --yes --use-api
+
+  # Vigia do deploy: confere que o commit da main virou production na Vercel.
+  # `needs` e obrigatorio: sem ele os tres jobs rodam em paralelo e este job
+  # fecha VERDE enquanto `migrate` e `deploy-functions` estao vermelhos — foi o
+  # que aconteceu em 261126 (run 45895830189: verify=success, migrate=failure,
+  # deploy-functions=failure, e o pipeline inteiro parecia saudavel por 2 dias
+  # com 5 migrations e 1 edge function presas). Agora o deploy quebrado nao
+  # pode mais se disfarcar de verde.
+  verify-production-deploy:
+    needs: [migrate, deploy-functions]
+    runs-on: ubuntu-latest
+    steps:
+      # Necessario para saber se o commit tocou algo que a Vercel compila:
+      # `git show --name-only` precisa do commit no repositorio local.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Confirma deployment de producao para o commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          echo "Commit: $SHA"
+          # Commit que nao toca nada do que a Vercel compila nao gera deployment
+          # (a Vercel marca como "Deployment Ignored" no dashboard). Nao gerar
+          # deployment nesse caso e o comportamento correto, nao falha: sem esta
+          # saida, todo merge so-de-docs deixa a main com o Deploy vermelho
+          # (run 51411296517, commit 96a5d79b9, que mudou apenas um .md).
+          if [ -z "$(git show --pretty="" --name-only "$SHA" \
+              | grep -vE '^(docs/|.*\.md$|LICENSE$|\.github/|supabase/migrations/)' || true)" ]; then
+            echo "::notice::$SHA nao altera nada que a Vercel compila — nenhum deployment esperado."
+            exit 0
+          fi
+          # A integracao Vercel <-> GitHub registra o deployment alguns segundos
+          # depois do push. Este job espera ate ~6 min antes de declarar ausencia,
+          # para nao falhar por corrida com a Vercel.
+          latest=""
+          for i in $(seq 1 18); do
+            deployments=$(gh api "repos/$REPO/deployments?sha=$SHA&per_page=100")
+            latest=$(echo "$deployments" | jq -r '[.[] | select(.environment == "Production")][0].id // empty')
+            if [ -n "$latest" ]; then
+              echo "Deployment de producao encontrado: $latest (tentativa $i)"
+              break
+            fi
+            echo "Nenhum deployment de producao ainda (tentativa $i/18), aguardando 20s..."
+            sleep 20
+          done
+          if [ -z "$latest" ]; then
+            echo "::error::Nenhum deployment de producao para $SHA. O deploy automatico da Vercel nao rodou."
+            exit 1
+          fi
+          state=""
+          superseded_por=""
+          for i in $(seq 1 24); do
+            state=$(gh api "repos/$REPO/deployments/$latest/statuses" | jq -r '.[0].state // empty')
+            echo "Deployment $latest -> ${state:-sem status} (tentativa $i)"
+            case "$state" in
+              success) echo "Deploy de producao confirmado para $SHA ($state)."; break ;;
+              # `inactive` NAO e falha por si: em rajada de merges a Vercel marca o
+              # deployment do commit antigo como `inactive` quando o commit seguinte
+              # assume producao (run 45395858597, vermelho com producao saudavel).
+              # `failure`/`error` continua sendo falha real (o commit nao subiu).
+              #
+              # Nao se decide na primeira olhada: o deployment que substitui o nosso
+              # nasce alguns segundos depois do push e pode ainda nao estar listado
+              # (run 45402068765: ficou vermelha por uma corrida de segundos, sem
+              # nenhum deploy quebrado). Entao espera-se a janela: verde quando
+              # aparece um deployment de producao mais novo com success, vermelho so
+              # no fim se nenhum apareceu.
+              inactive)
+                # `inactive` sem sucessor e falha? Depende do motivo do cancelamento.
+                #
+                # Caso 1 (runs 47513765326 / 47443417014): o deployment do commit foi
+                # cancelado no painel da Vercel ("Canceled from the Vercel Dashboard")
+                # e nada subiu depois. Isso E regressao: o commit esta na main e nao
+                # esta em producao.
+                #
+                # Caso 2 (run 45395858597 e similares): em rajada de merges, a Vercel
+                # marca `inactive` o deployment do commit antigo porque o seguinte ja
+                # assumiu producao. Nao e falha.
+                #
+                # O sinal que separa os dois: a posicao do nosso deployment na lista
+                # de producao. Se ele e o MAIS RECENTE, nao houve sucessor que
+                # publicasse - falha. Se veio alguem depois com `success`, seguimos.
+                motivo=$(gh api "repos/$REPO/deployments/$latest/statuses" \
+                  | jq -r '[.[] | select(.state == "inactive")][0].description // empty')
+                echo "Deployment $latest 'inactive' (motivo: ${motivo:-sem descricao})."
+                # "ultimo" = o nosso deployment e o mais recente da lista de producao,
+                # isto e, nao ha nenhum deployment criado depois dele.
+                novo=$(gh api "repos/$REPO/deployments?environment=Production&per_page=100" \
+                  | jq -r --arg id "$latest" \
+                    'sort_by(.id) | reverse
+                     | (map(.id|tostring) | index($id)) as $pos
+                     | if $pos == null or $pos == 0 then empty
+                       else .[0].id end // empty')
+                if [ -z "$novo" ]; then
+                  echo "Deployment $latest e o mais recente de producao e esta 'inactive'."
+                  echo "Ultimos deployments de producao (para referencia):"
+                  gh api "repos/$REPO/deployments?environment=Production&per_page=100" \
+                    | jq -r '[.[] | select(.environment == "Production")] | sort_by(.id) | reverse | .[0:3][] | "  \(.id) \(.created_at) \(.sha[0:8])"' || true
+                else
+                  novo_state=$(gh api "repos/$REPO/deployments/$novo/statuses" | jq -r '.[0].state // empty')
+                  echo "Deployment $latest 'inactive'; mais recente da lista=$novo estado=${novo_state:-sem status}."
+                  if [ "$novo_state" = "success" ]; then
+                    superseded_por="$novo"
+                    state=superseded
+                    break
+                  fi
+                fi
+                ;;
+              failure|error) echo "::error::Deployment $latest terminou com estado '$state'."; exit 1 ;;
+            esac
+            sleep 20
+          done
+          if [ "$state" = "superseded" ]; then
+            echo "Deployment $latest foi superado pelo deployment de producao $superseded_por (success). Nao e falha."
+          fi
+          if [ "$state" != "success" ] && [ "$state" != "superseded" ]; then
+            # Antes de declarar regressao, confirma que $SHA ainda esta na main.
+            # Commit que saiu da main (revert) nao precisa estar em producao.
+            # A checagem usa a API porque este job nao faz actions/checkout: nao ha
+            # repositorio git no runner, entao `git merge-base` nao serve.
+            if ! gh api "repos/$REPO/compare/$SHA...main" --jq '.status' 2>/dev/null \
+                | grep -qE '^(ahead|identical)$'; then
+              echo "::warning::Commit $SHA nao e ancestral da main atual; deployment cancelado nao afeta producao."
+              exit 0
+            fi
+            echo "::error::Deployment $latest nao concluiu em ~8 min (ultimo estado: ${state:-vazio}) e nenhum deployment de producao mais novo subiu. Motivo provavel: deploy de producao cancelado no painel da Vercel. Republique o deploy ou abra um commit novo para publicar."
+            exit 1
+          fi
+      - name: Verifica bundle de producao sem placeholder
+        env:
+          APP_URL: https://sentinela-v2.vercel.app
+        run: |
+          set -euo pipefail
+          html=$(curl -sfL "$APP_URL/")
+          # Extrai o primeiro src de script JS do bundle principal
+          bundle_path=$(echo "$html" | grep -oP '(?<=src=")[^"]*\.js' | head -1)
+          if [ -z "$bundle_path" ]; then
+            echo "Aviso: nenhum script JS encontrado no HTML de producao; pulando verificacao de placeholder."
+            exit 0
+          fi
+          bundle_url="${APP_URL%/}${bundle_path}"
+          echo "Verificando: $bundle_url"
+          if curl -sfL "$bundle_url" | grep -q "placeholder.supabase.co"; then
+            echo "::error::Bundle de producao contém placeholder.supabase.co. Variáveis VITE_SUPABASE_* não estão configuradas na Vercel."
+            exit 1
+          fi
+          echo "OK: bundle de producao sem placeholder.supabase.co"

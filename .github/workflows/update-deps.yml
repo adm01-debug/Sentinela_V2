@@ -1,0 +1,34 @@
+name: Update Dependencies
+# docs:
+#   gatilho: semanalmente e disparo manual
+#   prova: que existe PR de atualizacao de dependencia quando ha versao nova
+#   falha: dependencia fica parada sem PR — nao bloqueia nada
+#   avisa: PR automatica aberta no repo
+on:
+  schedule:
+    - cron: "0 0 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+      - run: npm update
+        # npm audit fix sai com exit 1 quando há vulnerabilidades sem fix automático
+        # (xlsx/sheetjs não tem correção; @typescript-eslint/minimatch/postcss exigem --force = breaking).
+        # O objetivo do workflow é abrir o PR de update revisável; o gate real de segurança é o npm audit no ci.yml.
+      - run: npm audit fix || true
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
+        with:
+          title: "chore: update dependencies"
+          branch: deps/weekly-update

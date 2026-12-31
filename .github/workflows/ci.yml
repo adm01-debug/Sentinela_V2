@@ -1,0 +1,413 @@
+name: CI
+
+# docs:
+#   gatilho: push na main, todo pull request e disparo manual (workflow_dispatch)
+#   prova: que o repo compila, que os guards de scripts/ci passam e que os testes de snapshot/regras nao regrediram
+#   falha: PR nao pode ser mergeada; a main fica vermelha para o proximo push
+#   avisa: autor do push, pela aba Actions e pelo check da PR
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Disparo manual: reexecuta o CI da main (roda no HEAD da branch escolhida)
+  # grupo de concurrency travar (um run cancelado volta como pending e bloqueia
+  # o proprio grupo). Sem isso so um push falso destrava.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Na `main` NAO cancela: medido em 261202, 17 das 30 ultimas execucoes do CI na
+# main terminaram `cancelled` porque cada merge matava a execucao do commit
+# anterior — mais da metade dos commits de producao sem veredito nenhum das 12
+# guardas. Em PR o cancelamento continua (push novo invalida o anterior).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+
+      # Ratchet: falha só se surgir ocorrência nova acima do baseline.
+      # Ver scripts/ci/README.md. Baseline capturado em 08/11/2026 (PR #93).
+      # `tsc --noEmit` era no-op nesta config (references sem --build); o ratchet
+      # usa `tsc -b --force` que respeita as referencias e checa de verdade.
+      - name: Lint (ratchet)
+        run: node scripts/ci/lint-ratchet.mjs
+
+      - name: Type Check (ratchet)
+        run: node scripts/ci/typecheck-ratchet.mjs
+
+      # Texto de tela em português sem acento ou em inglês. Baseline vazio:
+      # toda ocorrência nova já é erro. Ver scripts/ci/README.md.
+      - name: Texto em português (ratchet)
+        run: node scripts/ci/textos-ptbr.mjs
+
+      - name: Texto em português (testes do analisador)
+        run: node --test scripts/ci/textos-ptbr.unit.mjs
+
+      - name: Security Audit
+        run: npm audit --audit-level=high || true
+
+      # "npm run build" chama "bun scripts/generate-audit-pdf.js" (package.json);
+      # o runner ubuntu-latest não traz bun por padrão.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Bundle Size Check
+        run: npm run bundle-check
+
+  # build e test NÃO dependem mais de quality.
+  # Antes, `needs: quality` fazia com que qualquer erro de lint ou de tipo
+  # deixasse build e test como `skipped` — e a suíte de testes nunca chegou a
+  # rodar uma única vez na história do repositório. Rodando em paralelo, cada
+  # gate reporta seu próprio resultado e nenhum sinal fica escondido atrás de outro.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # "npm run build" chama "bun scripts/generate-audit-pdf.js" (package.json);
+      # o runner ubuntu-latest não traz bun por padrão.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - run: npm run build
+      # O artefato publicado vai para a Vercel sem ninguém olhar o conteúdo: um
+      # import indireto ou um alias pode levar a service_role para o JS
+      # minificado sem aparecer como leitura literal em src/. Varre o dist/ e
+      # reprova qualquer JWT com role != anon. Nunca imprime a chave.
+      - name: Nenhum segredo no bundle publicado
+        run: node scripts/ci/check-bundle-secrets.mjs --dist dist
+      - name: Guard do bundle (testes)
+        run: node --test scripts/ci/check-bundle-secrets.unit.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: build
+          path: dist/
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  # Contratos das edges. Mesmo runtime do ratchet de tipos logo abaixo (Deno
+  # 2.9.8): com dois runtimes no repo, um contrato pode passar em um e falhar no
+  # outro, e o v1.x ja esta fora de suporte. Versao pinada de proposito, pelo
+  # mesmo motivo do ratchet (mudar de versao muda o resultado).
+  deno-contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+        with:
+          deno-version: v2.9.8
+      - name: Run Contract Tests
+        run: |
+          # --node-modules-dir=none: o runner nao tem node_modules e o repositorio
+          # tem package.json (Deno entraria em modo node_modules automatico);
+          # resolver pelo cache global deixa o resultado igual ao local.
+          # --allow-read=supabase/functions: os contratos estaticos leem o fonte
+          # das edges para provar o que o codigo faz (ex.: escopo de empresa em
+          # toda consulta feita com service_role).
+          # --allow-read=supabase,src/integrations: contratos tambem conferem o
+          # config.toml e se as tabelas apagadas existem no schema tipado.
+          # `! -name behavior_test.ts`: esses testes carregam o handler real e
+          # dependem do import map da funcao (job deno-behavior-tests). Sem o
+          # mapa, `createClient` vem do supabase-js de verdade, a autenticacao
+          # falha e todo caso responde 403 — ou seja, a busca bruta sempre
+          # deixava 8 casos vermelhos por motivo de infraestrutura.
+          find supabase/functions \( -name "*_test.ts" -o -name "*.test.ts" \) ! -name behavior_test.ts -print0 | xargs -0 -I {} deno test --allow-env --allow-net --allow-read=supabase,src/integrations --node-modules-dir=none {}
+
+  # Testes de comportamento das edges (carregam o handler real com as
+  # dependencias externas trocadas por stubs via import map). Rodam separados
+  # porque o import map e por funcao e nao pode valer para os contratos acima.
+  deno-behavior-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+        with:
+          deno-version: v2.9.8
+      - name: Run Behavior Tests
+        run: |
+          for map in $(find supabase/functions -name "import_map.json" -path "*test_stubs*"); do
+            dir=$(dirname "$(dirname "$map")")
+            echo "== $dir"
+            # --no-check: com o import map o type checker enxerga os stubs, nao o
+            # supabase-js. A tipagem das edges fica no job deno-typecheck-ratchet.
+            DENO_TEST_IMPORT_MAP=$(basename "$dir") deno test --no-check --allow-env --allow-read=supabase/functions \
+              --node-modules-dir=none --import-map="$map" "$dir"/behavior_test.ts
+          done
+
+  # `deno test` passa com dezenas de erros de tipo no codigo das edges — foi por
+  # esse buraco que dois bugs reais chegaram na main (rate limit lendo campo
+  # inexistente e destructuring sem default). Este job roda `deno check` nas 88
+  # edge functions contra um baseline (scripts/ci/deno-check-baseline.json):
+  # a divida de hoje (49 erros, 33 funcoes) fica congelada e qualquer erro NOVO
+  # quebra o job. Regenerar o baseline exige aprovacao explicita
+  # (node scripts/ci/deno-check-ratchet.mjs --update-baseline).
+  #
+  # Versao do Deno fixada de proposito: mudar de versao muda o conjunto de
+  # diagnosticos e invalidaria o baseline (deno-version alinhada a baseline).
+  # Sem `npm ci`: o ratchet e node puro, sem dependencias do projeto.
+  deno-typecheck-ratchet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+        with:
+          deno-version: v2.9.8
+      - name: Deno check (ratchet)
+        run: node scripts/ci/deno-check-ratchet.mjs
+      - name: Deno check ratchet (testes do parser)
+        run: node --test scripts/ci/deno-check-ratchet.unit.mjs
+
+  # Guard das instruções para agentes (AGENTS.md + CLAUDE.md + docs/agentes/*.md).
+  # Job próprio e sem `npm ci` de propósito: o script é node puro, sem dependências,
+  # e precisa continuar reportando mesmo quando a instalação do projeto falha.
+  # Produtores do contexto para agentes (docs/contexto na branch `contexto`): o coletor do banco
+  # e o gerador de regras de negócio são Python puro. Os testes são offline (nenhum toca o banco):
+  # o que eles protegem é a coleta parcial não destruir o retrato já publicado. Sem `pip install`:
+  # snapshot.py degrada para a via Management API quando psycopg falta.
+  contexto-scripts-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Instalar pytest
+        run: python3 -m pip install --quiet pytest
+      - name: Testes do coletor do banco
+        run: python3 -m pytest scripts/supabase_snapshot/test_snapshot.py -q
+      - name: Testes do gerador de regras
+        run: python3 -m pytest scripts/regras_negocio/test_generate.py -q
+
+  agent-instructions-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Integridade das instruções para agentes
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          CLAUDE_MD_BASE=FETCH_HEAD node scripts/ci/check-claude-md-integrity.mjs
+      - name: Testes do guarda de instruções
+        run: node --test scripts/ci/check-claude-md-integrity.unit.mjs
+
+  # Componente/hook/servico que nasce sem nenhum consumidor. O repo vinha
+  # acumulando arquivos que nenhuma tela importava — dezenas por rodada de
+  # auditoria, cada um parecendo "quase pronto" para quem olhava depois. A
+  # divida atual esta congelada em scripts/ci/orphan-baseline.json: arquivo
+  # novo sem consumidor falha o job, e o baseline so encolhe.
+  # Sem `npm ci`: node puro, sem dependencias do projeto.
+  orphan-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Componentes e hooks sem consumidor
+        run: node scripts/ci/orphan-guard.mjs
+      - name: Orphan guard (testes do analisador)
+        run: node --test scripts/ci/orphan-guard.unit.mjs
+
+  # Guard das edge functions: toda pasta em supabase/functions precisa ter entrada
+  # explícita em supabase/config.toml (e vice-versa) e gate de credencial no código.
+  # O buraco voltou em três ondas seguidas (#300, #301, #302) e a chave publicável do
+  # front é aceita pelo gateway como JWT: sem gate, a função responde a qualquer
+  # visitante do site. Exceções legitimas ficam em scripts/ci/edge-gate-baseline.json
+  # com motivo obrigatorio; exceção nova entra como PENDENTE e quebra o job até ser
+  # justificada. Sem `npm ci`: node puro, sem dependências do projeto.
+  edge-gate-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Gate de credencial nas edge functions
+        run: node scripts/ci/edge-gate-guard.mjs
+      - name: Edge gate guard (testes do analisador)
+        run: node --test scripts/ci/edge-gate-guard.unit.mjs
+
+  # Stack trace em resposta HTTP e detalhe interno de 5xx sao o alerta #13 do
+  # Code Scanning: schema de tabela e caminho de arquivo vazando para o cliente.
+  edge-error-exposure-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Nenhum detalhe interno na resposta das edges
+        run: node scripts/ci/check-edge-error-exposure.mjs
+      - name: Guard de exposicao (testes do analisador)
+        run: node --test scripts/ci/check-edge-error-exposure.unit.mjs
+
+  # Cobertura do painel de integracoes: toda edge function publicada precisa
+  # aparecer em src/config/edge-functions.ts e ser conferida no gateway, senao
+  # uma funcao pode cair de producao sem ninguem notar (foi o caso das edges
+  # de push removidas em 27/11/2026). Sem `npm ci`: node puro.
+  edge-functions-covered:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Toda edge publicada aparece no catalogo do painel
+        run: node scripts/ci/edge-functions-covered.mjs
+      - name: Cobertura das edges (testes do analisador)
+        run: node --test scripts/ci/edge-functions-covered.unit.mjs
+
+  # Guarda de valor de papel: `user_roles.role` e do enum public.app_role. Filtrar
+  # por um valor que nao existe no enum aborta a consulta inteira no Postgres
+  # (22P02), do mesmo jeito que o valor invalido sozinho: 5 edge functions
+  # respondiam 403 para todo admin por causa de `super_admin` (#341) e o
+  # AuthProvider rebaixava todo admin para 'user' na UI por causa de `supervisor`
+  # (#342). A lista de valores validos vem do tipo gerado a partir do banco
+  # (src/integrations/supabase/types.ts), sem lista paralela aqui. Sem `npm ci`:
+  # node puro, sem dependencias do projeto.
+  role-enum-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Filtro de papel em user_roles (enum app_role)
+        run: node scripts/ci/role-enum-guard.mjs
+      - name: Role enum guard (testes do analisador)
+        run: node --test scripts/ci/role-enum-guard.unit.mjs
+
+  # Guarda de drift entre o schema vivo e as migrations: `src/integrations/supabase/types.ts`
+  # é gerado a partir do banco, então lista o que EXISTE em produção, enquanto as
+  # migrations são o que um ambiente novo reconstrói. Objeto no banco sem CREATE
+  # TABLE/VIEW em nenhuma migration nasceu fora do repositório — ninguém sabe com
+  # qual DDL e com qual RLS. `docs/agentes/banco.md` registrou 9 tabelas vivas sem
+  # migration e 3 delas com RLS desabilitada. A dívida histórica fica em
+  # scripts/ci/schema-drift-baseline.json com motivo obrigatório; drift NOVO quebra
+  # o job. Sem `npm ci`: node puro, sem dependências do projeto.
+  schema-drift-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Objeto no banco sem migration
+        run: node scripts/ci/schema-drift-guard.mjs
+      - name: Schema drift guard (testes do analisador)
+        run: node --test scripts/ci/schema-drift-guard.unit.mjs
+
+  # Guarda de DDL incompatível com o tipo real da relação. O deploy de `main` do
+  # run 46804295439 morreu com `cannot create index on relation "activities"
+  # (SQLSTATE 42809) / This operation is not supported for views`: a relação é
+  # VIEW em produção. Como `supabase db push` roda cada migration em transação, a
+  # migration abortou inteira — a correção de FK e o agendamento do expurgo não
+  # foram aplicados e a migration seguinte ficou presa atrás dela. Um CREATE INDEX
+  # errado travou o pipeline de DDL de produção. Ratchet por data: só migration a
+  # partir de 20261203000000 é conferida. Sem `npm ci`: node puro.
+  view-ddl-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: DDL de tabela sobre view em migration nova
+        run: node scripts/ci/view-ddl-guard.mjs
+      - name: View DDL guard (testes do analisador)
+        run: node --test scripts/ci/view-ddl-guard.unit.mjs
+
+  # Testes de comportamento em PostgreSQL real. Provam o que TypeScript nao
+  # alcanca: trigger recusando DELETE, cadeia de hash detectando adulteracao com
+  # o trigger desativado, FK com ON DELETE SET NULL, constraint de prazo da LGPD
+  # e a reserva de lote da fila SIEM sob concorrencia. As 4 suites rodam em ~1
+  # min, cada arquivo em banco proprio, e nao tocam em producao. Sem `npm ci`.
+  sql-behavior-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: scripts/sql-tests em Postgres descartável
+        run: |
+          set -euo pipefail
+          PGBIN=$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)
+          if [ -z "${PGBIN:-}" ] || [ ! -x "$PGBIN/initdb" ]; then
+            echo "::error::initdb não encontrado — o runner não tem o servidor PostgreSQL instalado."
+            exit 1
+          fi
+          echo "usando $PGBIN ($("$PGBIN/initdb" --version))"
+          PATH="$PGBIN:$PATH" PGBIN="$PGBIN" bash scripts/sql-tests/run.sh
+
+  # Testes de ponta a ponta no navegador real. O Playwright sobe o dev server
+  # (porta 8081, strictPort no vite.config.ts) e exercita a tela de login: o
+  # splash infinito que derrubou producao so era visivel aqui, porque o teste
+  # unitario monta o provider isolado e nao reproduz a ordem real de resolucao
+  # de sessao e papel. So chromium: os outros motores nao mudam a regra de auth.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Remover repositorios apt que quebram o update do runner
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources /etc/apt/trusted.gpg.d/microsoft-prod.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
+      - name: Instalar chromium do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Rodar e2e
+        run: npx playwright test --project=chromium
+      - name: Guardar relatorio em caso de falha
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  # O chart em helm/ existia com Chart.yaml e _helpers.tpl mas sem nenhum
+  # template de recurso: `helm install` nao criava workload algum e nada
+  # acusava, porque nao havia verificacao. Este job falha se o chart deixar de
+  # renderizar Deployment/Service ou se o `helm lint` quebrar. Sem `npm ci`:
+  # node puro + helm instalado pelo proprio runner.
+  helm-chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Instalar helm
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.7
+        with:
+          version: v3.16.3
+      - name: Lint e render do chart
+        run: node scripts/ci/check-helm-chart.mjs

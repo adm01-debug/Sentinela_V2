@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Sentinela — Sessao ao vivo</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #1e293b;
+        --panel-2: #172033;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --live: #ef4444;
+        --ok: #22c55e;
+        --ghost: #475569;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        user-select: none;
+      }
+      .card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        margin: 10px;
+        overflow: hidden;
+        background: var(--panel);
+      }
+      .header {
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+        background: var(--panel-2);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        background: var(--live);
+        color: #fff;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #fff;
+        animation: pulse 1.4s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.25;
+        }
+      }
+      .title {
+        font-size: 14px;
+        font-weight: 700;
+        margin: 0;
+        flex: 1;
+      }
+      .body {
+        padding: 18px;
+        flex: 1;
+        overflow: auto;
+      }
+      .lead {
+        font-size: 13px;
+        line-height: 1.55;
+        margin: 0 0 14px;
+      }
+      .row {
+        margin-bottom: 10px;
+      }
+      .label {
+        color: var(--muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 3px;
+      }
+      .value {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .lgpd {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 11px;
+        line-height: 1.55;
+        color: var(--muted);
+        margin-top: 14px;
+      }
+      .lgpd strong {
+        color: var(--text);
+      }
+      .countdown {
+        color: var(--live);
+        font-weight: 700;
+      }
+      .footer {
+        padding: 14px 18px;
+        display: flex;
+        gap: 10px;
+        border-top: 1px solid var(--border);
+        background: var(--panel-2);
+      }
+      button {
+        flex: 1;
+        padding: 11px 14px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .allow {
+        background: var(--ok);
+        color: #052e16;
+      }
+      .deny {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--ghost);
+      }
+      .stop {
+        background: var(--live);
+        color: #fff;
+      }
+      .status {
+        font-size: 11px;
+        color: var(--muted);
+        padding: 4px 18px 0;
+      }
+      #live {
+        display: none;
+      }
+      #live .header {
+        padding: 12px 14px;
+      }
+      #live .elapsed {
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      #live .footer {
+        padding: 10px 14px;
+      }
+      body.is-live #consent {
+        display: none;
+      }
+      body.is-live #live {
+        display: flex;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" id="consent">
+      <div class="header">
+        <span class="badge"><span class="dot"></span>Ao vivo</span>
+        <h1 class="title">Seu painel quer ver sua tela</h1>
+      </div>
+      <div class="body">
+        <p class="lead">
+          Um administrador da sua empresa solicitou uma sessao de visualizacao ao vivo da sua tela.
+        </p>
+        <div class="row">
+          <div class="label">Sessao</div>
+          <div class="value" id="session">—</div>
+        </div>
+        <div class="row">
+          <div class="label">Sua tela aparece em</div>
+          <div class="value">
+            Nada e feito sem a sua resposta: em
+            <span class="countdown" id="countdown">45</span>s sem resposta, a solicitacao e negada.
+          </div>
+        </div>
+        <div class="lgpd">
+          <strong>O que e compartilhado:</strong> apenas a imagem da sua tela, sem audio, sem
+          teclado e sem controle remoto. Duracao maxima de 30 minutos, encerrada automaticamente.
+          Voce pode parar a transmissao a qualquer momento pelo botao abaixo ou pelo icone do
+          Sentinela. A sessao fica registrada na auditoria da empresa (LGPD art. 37).
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+      <div class="footer">
+        <button class="deny" id="deny">Negar</button>
+        <button class="allow" id="allow">Permitir</button>
+      </div>
+    </div>
+
+    <div class="card" id="live">
+      <div class="header">
+        <span class="badge"><span class="dot"></span>Ao vivo</span>
+        <h1 class="title">Sua tela esta sendo compartilhada</h1>
+      </div>
+      <div class="body" style="flex: 0; padding: 12px 14px">
+        <div class="elapsed" id="elapsed">00:00 de 30:00</div>
+      </div>
+      <div class="footer">
+        <button class="stop" id="stop">Encerrar transmissão</button>
+      </div>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(location.search);
+      document.getElementById("session").textContent = params.get("session") || "—";
+
+      let remaining = Number(params.get("timeout") || 45);
+      const countdown = document.getElementById("countdown");
+      const status = document.getElementById("status");
+      const allow = document.getElementById("allow");
+      const deny = document.getElementById("deny");
+      const elapsed = document.getElementById("elapsed");
+      let liveTimer = null;
+      let elapsedSeconds = 0;
+      let maxSeconds = 30 * 60;
+
+      function format(seconds) {
+        const total = Math.max(seconds, 0);
+        const mm = String(Math.floor(total / 60)).padStart(2, "0");
+        const ss = String(total % 60).padStart(2, "0");
+        return mm + ":" + ss;
+      }
+
+      function decide(decision, reason) {
+        allow.disabled = true;
+        deny.disabled = true;
+        status.textContent =
+          decision === "granted"
+            ? "Permissao registrada. Conectando a sessao..."
+            : "Sessao negada. O painel sera avisado.";
+        window.sentinelaAPI.sentinelaLiveView.decide(decision, reason);
+      }
+
+      allow.addEventListener("click", () => decide("granted"));
+      deny.addEventListener("click", () => decide("denied", "user_denied"));
+
+      document.getElementById("stop").addEventListener("click", () => {
+        window.sentinelaAPI.sentinelaLiveView.stopByUser();
+      });
+
+      window.sentinelaAPI.sentinelaLiveView.onOverlayState((state) => {
+        if (!state || state.state !== "live") return;
+        maxSeconds = Math.round((state.max_session_ms || 1800000) / 1000);
+        document.body.classList.add("is-live");
+        if (liveTimer) clearInterval(liveTimer);
+        const render = () => {
+          elapsed.textContent = format(elapsedSeconds) + " de " + format(maxSeconds);
+        };
+        render();
+        liveTimer = setInterval(() => {
+          elapsedSeconds += 1;
+          render();
+        }, 1000);
+      });
+
+      countdown.textContent = String(remaining);
+      const timer = setInterval(() => {
+        remaining -= 1;
+        countdown.textContent = String(Math.max(remaining, 0));
+        if (remaining <= 0) {
+          clearInterval(timer);
+          decide("denied", "timeout");
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>

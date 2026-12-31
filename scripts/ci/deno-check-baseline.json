@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "command": "deno check supabase/functions/*/index.ts",
+  "issues": []
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sentinela — permissões pendentes</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #0f172a;
+        --panel: #1a2436;
+        --fg: #e8eefc;
+        --muted: #9fb0cc;
+        --accent: #3b82f6;
+        --border: #2a3852;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f5f7fb;
+          --panel: #fff;
+          --fg: #0f172a;
+          --muted: #5b6b85;
+          --border: #e2e8f0;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      main {
+        max-width: 620px;
+        margin: 0 auto;
+        padding: 32px 24px 40px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 6px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 22px;
+      }
+      .step {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+      }
+      .step h2 {
+        font-size: 15px;
+        margin: 0 0 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .num {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .why {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 10px;
+        line-height: 1.5;
+      }
+      .path {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 12px;
+        background: rgba(127, 127, 127, 0.12);
+        border-radius: 6px;
+        padding: 7px 10px;
+        margin-bottom: 12px;
+        word-break: break-word;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      button {
+        font: inherit;
+        font-size: 13px;
+        border-radius: 7px;
+        padding: 8px 14px;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--fg);
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        font-weight: 600;
+      }
+      button:hover {
+        opacity: 0.88;
+      }
+      footer {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 20px;
+      }
+      .ok {
+        color: #22c55e;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Faltam permissões para o Sentinela funcionar</h1>
+      <p class="sub">
+        Sem estas autorizações o agente fica ligado, mas não registra tela nem teclado — e não
+        mostra erro.
+      </p>
+      <div id="steps"></div>
+      <footer>
+        <button id="later">Depois</button>
+        <button id="recheck" class="primary">Já autorizei, verificar</button>
+      </footer>
+    </main>
+    <script>
+      const { sentinelaOnboarding } = window;
+      let steps = [];
+
+      function render() {
+        const box = document.getElementById("steps");
+        if (steps.length === 0) {
+          box.innerHTML =
+            '<div class="step"><h2 class="ok">Tudo pronto</h2><p class="why" style="margin:0">O Sentinela já pode capturar tela e registrar atividade.</p></div>';
+          return;
+        }
+        box.innerHTML = steps
+          .map(
+            (s, i) => `
+          <div class="step">
+            <h2><span class="num">${i + 1}</span>${s.title}</h2>
+            <p class="why">${s.why}</p>
+            <div class="path">${s.path}</div>
+            <div class="row">
+              <button class="primary" data-open="${s.kind}">Abrir Ajustes</button>
+              ${s.canRequestFromApp ? `<button data-request="${s.kind}">Pedir pelo app</button>` : ""}
+            </div>
+          </div>`
+          )
+          .join("");
+        box
+          .querySelectorAll("[data-open]")
+          .forEach((b) =>
+            b.addEventListener("click", () => sentinelaOnboarding.openSettings(b.dataset.open))
+          );
+        box
+          .querySelectorAll("[data-request]")
+          .forEach((b) =>
+            b.addEventListener("click", () => sentinelaOnboarding.request(b.dataset.request))
+          );
+      }
+
+      async function refresh() {
+        steps = await sentinelaOnboarding.pending();
+        render();
+      }
+
+      document.getElementById("later").addEventListener("click", () => sentinelaOnboarding.close());
+      document.getElementById("recheck").addEventListener("click", refresh);
+      window.addEventListener("focus", refresh);
+
+      refresh();
+    </script>
+  </body>
+</html>

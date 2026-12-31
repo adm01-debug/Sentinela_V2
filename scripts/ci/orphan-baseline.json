@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    "src/components/auth/index.ts",
+    "src/components/dashboard/DashboardSkeleton.tsx",
+    "src/components/employees/index.ts",
+    "src/components/forms/index.tsx",
+    "src/components/layout/index.ts",
+    "src/components/navigation/index.ts",
+    "src/components/ui/PullToRefresh.tsx",
+    "src/hooks/useAccessControl.ts",
+    "src/hooks/useCounter.ts",
+    "src/hooks/useEmployeeDetailPage.ts",
+    "src/hooks/useExport.ts",
+    "src/hooks/useFilter.ts",
+    "src/hooks/useForm.ts",
+    "src/hooks/useList.ts",
+    "src/hooks/usePagination.ts",
+    "src/hooks/useRealtimeActivity.ts",
+    "src/hooks/useSchema.ts",
+    "src/hooks/useSort.ts",
+    "src/hooks/useToggle.ts",
+    "src/integrations/index.ts",
+    "src/layouts/index.ts",
+    "src/lib/feature-flags/exports.ts",
+    "src/lib/index.ts",
+    "src/lib/mfa/mfaSimulator.ts",
+    "src/lib/requestDedup.ts",
+    "src/utils/auth.ts",
+    "src/utils/logger.ts"
+  ]
+}
