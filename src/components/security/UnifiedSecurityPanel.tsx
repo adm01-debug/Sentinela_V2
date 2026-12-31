@@ -161,23 +161,32 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
 
   // A exigencia de 2FA mora em app_config.mfa_required (lida pelo MFAGuard).
   // monitoring_settings guarda so os outros dois interruptores.
-  const { config: appConfig, refresh: refreshAppConfig } = useAppConfig();
+  const {
+    config: appConfig,
+    refresh: refreshAppConfig,
+    updateConfig: updateAppConfig,
+  } = useAppConfig();
   const { data: settings } = useQuery<SecuritySettings>({
     queryKey: queryKeys.security.settings,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("monitoring_settings")
         .select("setting_key, setting_value")
-        .in("setting_key", ["ip_whitelist_enabled", "session_timeout_hours"]);
+        .in("setting_key", ["mfa_required", "ip_whitelist_enabled"]);
       if (error) throw error;
       const rows = (data ?? []) as MonitoringSetting[];
       return {
         mfa_required: appConfig?.mfaRequired === true,
         ip_whitelist_enabled:
           rows.find((s) => s.setting_key === "ip_whitelist_enabled")?.setting_value === true,
-        session_timeout:
-          (rows.find((s) => s.setting_key === "session_timeout_hours")?.setting_value as number) ||
-          24,
+        session_timeout: (() => {
+          // O prazo de sessao e o de app_config.session_timeout (lido pelo useSecurity).
+          const seconds = appConfig?.sessionTimeout;
+          if (seconds) return Math.round(seconds / 60);
+          // Sem app_config (RLS, linha ausente) cai no valor legado das chaves.
+          const legacy = rows.find((s) => s.setting_key === "session_timeout_hours")?.setting_value;
+          return typeof legacy === "number" && legacy > 0 ? legacy : 24;
+        })(),
       };
     },
   });
@@ -187,6 +196,7 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
       const mfaRequired = patch.mfa_required;
       const rest: Partial<SecuritySettings> = { ...patch };
       delete rest.mfa_required;
+      delete rest.session_timeout;
       if (mfaRequired !== undefined) {
         const { error } = await supabase
           .from("app_config")
@@ -195,7 +205,7 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
         if (error) throw error;
       }
       const rows = Object.entries(rest).map(([key, value]) => ({
-        setting_key: key === "session_timeout" ? "session_timeout_hours" : key,
+        setting_key: key,
         setting_value: value,
       }));
       for (const row of rows) {
@@ -218,6 +228,14 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
   // Alterar MFA/whitelist muda quem entra no sistema: exige reautenticacao se
   // a ultima verificacao passou dos 5 minutos.
   const handleToggleSetting = (patch: Partial<SecuritySettings>) => {
+    if (patch.session_timeout !== undefined) {
+      // O prazo de sessao mora so em app_config; nao ha interruptor aqui que o
+      // altere, mas manter a gravacao evita config divergente se houver um.
+      updateAppConfig({ sessionTimeout: Math.round(patch.session_timeout) * 60 }).catch(() => {
+        toast({ title: "N\u00e3o foi poss\u00edvel salvar o tempo de sess\u00e3o", variant: "destructive" });
+      });
+      return;
+    }
     if (reauth.requiresReauth("update_security_settings")) {
       pendingPatch.current = patch;
       reauth.requestReauth("update_security_settings");

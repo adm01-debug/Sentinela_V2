@@ -4,26 +4,33 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement, type ReactNode } from "react";
 
 const update = vi.fn();
+const appConfigRow = vi.hoisted(() => ({ current: null as Record<string, unknown> | null }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     auth: { getUser: () => Promise.resolve({ data: { user: { id: "u1" } } }) },
-    from: () => ({
-      select: () => ({
-        in: () =>
+    from: (table: string) => {
+      if (table === "app_config") {
+        return { select: () => ({ maybeSingle: () => Promise.resolve({ data: appConfigRow.current, error: null }) }) };
+      }
+      return {
+        select: () => ({
+          in: () =>
           Promise.resolve({
             data: [
               { setting_key: "mfa_required", setting_value: true },
               { setting_key: "ip_whitelist_enabled", setting_value: false },
-              { setting_key: "session_timeout_hours", setting_value: 8 },
+              // Legado de monitoring_settings: usado so quando app_config nao responde.
+      { setting_key: "session_timeout_hours", setting_value: 8 },
             ],
             error: null,
           }),
       }),
-      update: (payload: unknown) => {
-        update(payload);
-        return { eq: () => Promise.resolve({ error: null }) };
-      },
-    }),
+        update: (payload: unknown) => {
+          update(payload);
+          return { eq: () => Promise.resolve({ error: null }) };
+        },
+      };
+    },
   },
 }));
 
@@ -105,5 +112,30 @@ describe("painel unificado le monitoring_settings como chave-valor", () => {
     await waitFor(() => expect(screen.getByText("8h")).toBeInTheDocument());
     expect(screen.getByLabelText("Exigir verificação em duas etapas para administradores")).toBeInTheDocument();
     expect(screen.getByLabelText("Restringir acesso aos IPs permitidos")).toBeInTheDocument();
+  });
+});
+
+describe("painel unificado le app_config quando existe (E048)", () => {
+  it("mostra o prazo de app_config.session_timeout, nao o legado", async () => {
+    appConfigRow.current = {
+      id: "cfg-1",
+      maintenance_mode: false,
+      maintenance_message: null,
+      allowed_ips: [],
+      max_upload_size: 10485760,
+      session_timeout: 28800,
+      mfa_required: false,
+      default_language: "pt-BR",
+      supported_languages: ["pt-BR"],
+      theme: { primaryColor: "#1890ff", secondaryColor: "#52c41a" },
+      features: {},
+      updated_at: "2026-12-01T10:00:00Z",
+    };
+
+    const { UnifiedSecurityPanel } = await import("@/components/security/UnifiedSecurityPanel");
+    render(createElement(UnifiedSecurityPanel), { wrapper });
+
+    await waitFor(() => expect(screen.getByText("8h")).toBeInTheDocument());
+    appConfigRow.current = null;
   });
 });

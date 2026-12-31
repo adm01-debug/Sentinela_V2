@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Outlet, useLocation } from "react-router-dom";
+import { Wrench } from "lucide-react";
 import { AppSidebar } from "@/components/AppSidebar";
 import { Header } from "@/components/Header";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -17,6 +18,11 @@ import { ServiceWorkerUpdateNotice } from "@/components/ServiceWorkerUpdateNotic
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { RouteErrorBoundary } from "@/components/layout/RouteErrorBoundary";
+import { useAppConfig } from "@/hooks/useAppConfig";
+import { useAuth } from "@/hooks/useAuth";
+import { Button } from "@/components/ui/button";
+
+export const MAINTENANCE_FALLBACK_MESSAGE = "Sistema em manutenção.";
 
 export const MainLayout = () => {
   useDocumentTitle();
@@ -25,6 +31,15 @@ export const MainLayout = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  // app_config.maintenance_mode: o administrador continua entrando para
+  // desligar o modo; o usuario comum ve a mensagem salva pelo dono.
+  const { config } = useAppConfig();
+  const { user, logout } = useAuth() as {
+    user: { isAdmin?: boolean; role?: string } | null;
+    logout?: () => Promise<void>;
+  };
+  const isAdmin = user?.isAdmin === true || user?.role === "admin" || user?.role === "Admin";
+  const blocksUser = config?.maintenanceMode === true && !isAdmin;
 
   const handleMobileMenuToggle = useCallback(() => {
     setIsMobileMenuOpen((prev) => !prev);
@@ -33,6 +48,27 @@ export const MainLayout = () => {
   const handleCommandPaletteOpen = useCallback(() => {
     setIsCommandPaletteOpen(true);
   }, []);
+
+  if (blocksUser) {
+    return (
+      <main
+        id="main-content"
+        role="main"
+        className="bg-background flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center"
+      >
+        <Wrench className="text-muted-foreground h-10 w-10" aria-hidden="true" />
+        <h1 className="text-2xl font-semibold">Manutenção em andamento</h1>
+        <p className="text-muted-foreground max-w-md text-sm">
+          {config?.maintenanceMessage || MAINTENANCE_FALLBACK_MESSAGE}
+        </p>
+        {logout ? (
+          <Button variant="outline" onClick={() => void logout()}>
+            Sair
+          </Button>
+        ) : null}
+      </main>
+    );
+  }
 
   return (
     <KeyboardShortcutsProvider>

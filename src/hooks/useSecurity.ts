@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useAppConfig } from "@/hooks/useAppConfig";
 import { logger } from "@/lib/logger";
 
 // ============================================================
@@ -33,8 +34,16 @@ interface SecurityState {
 // CONSTANTS
 // ============================================================
 
-const IDLE_TIMEOUT = 15 * 60 * 1000; // 15 minutes
+// app_config.session_timeout (em segundos) manda; estes sao o padrao e os pisos.
+export const DEFAULT_SESSION_TIMEOUT_MINUTES = 15;
+export const MIN_SESSION_TIMEOUT_MINUTES = 5;
 const SESSION_WARNING = 5 * 60 * 1000; // 5 minutes before timeout
+
+/** Prazo de inatividade configurado pela empresa (minutos, entre 5 e 1440). */
+export function resolveIdleTimeoutMinutes(configuredSeconds: number | null | undefined): number {
+  const minutes = Math.round((configuredSeconds ?? DEFAULT_SESSION_TIMEOUT_MINUTES * 60) / 60);
+  return Math.min(Math.max(minutes, MIN_SESSION_TIMEOUT_MINUTES), 24 * 60);
+}
 const ACTIVITY_EVENTS = ["mousedown", "keydown", "scroll", "touchstart"];
 
 // ============================================================
@@ -52,6 +61,8 @@ export function useSecurity() {
     logout: () => Promise<void>;
   };
   const { toast } = useToast();
+  const { config: appConfig } = useAppConfig();
+  const configuredTimeout = appConfig?.sessionTimeout;
   const [securityState, setSecurityState] = useState<SecurityState>({
     lastActivity: new Date(),
     sessionStarted: new Date(),
@@ -99,13 +110,17 @@ export function useSecurity() {
   useEffect(() => {
     if (!user) return;
 
+    const idleTimeout = resolveIdleTimeoutMinutes(configuredTimeout) * 60 * 1000;
+    // Com prazo curto o aviso nao pode cobrir o prazo inteiro.
+    const warningWindow = Math.min(SESSION_WARNING, Math.floor(idleTimeout / 3));
+
     // `lastActivity` é lido de uma ref para o intervalo não ser recriado a cada
     // movimento do mouse — recriar zerava o timer e o aviso nunca disparava.
     const checkIdle = setInterval(() => {
       const now = Date.now();
       const timeSinceActivity = now - lastActivityRef.current.getTime();
 
-      if (timeSinceActivity >= IDLE_TIMEOUT && !idleRef.current) {
+      if (timeSinceActivity >= idleTimeout && !idleRef.current) {
         idleRef.current = true;
         setSecurityState((prev) => ({ ...prev, isIdle: true }));
         setShowIdleWarning(false);
@@ -118,13 +133,13 @@ export function useSecurity() {
         return;
       }
 
-      if (timeSinceActivity >= IDLE_TIMEOUT - SESSION_WARNING && !idleRef.current) {
+      if (timeSinceActivity >= idleTimeout - warningWindow && !idleRef.current) {
         setShowIdleWarning(true);
       }
     }, 15000);
 
     return () => clearInterval(checkIdle);
-  }, [user, signOut, toast]);
+  }, [user, signOut, toast, configuredTimeout]);
 
   // ============================================================
   // SECURITY CHECKS
@@ -200,6 +215,7 @@ export function useSecurity() {
   return {
     securityState,
     showIdleWarning,
+    idleTimeoutMinutes: resolveIdleTimeoutMinutes(configuredTimeout),
     updateActivity,
     validateSession,
     logSecurityEvent,

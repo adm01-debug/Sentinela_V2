@@ -21,6 +21,11 @@ vi.mock("@/integrations/supabase/client", () => ({
   supabase: { auth: { getSession: vi.fn() } },
 }));
 
+// useSecurity le o prazo de inatividade de app_config (padrao 15 min).
+vi.mock("@/hooks/useAppConfig", () => ({
+  useAppConfig: () => ({ config: { sessionTimeout: 900 }, isLoading: false, error: null }),
+}));
+
 describe("SecurityProvider - instancia unica do useSecurity", () => {
   beforeEach(() => {
     vi.useFakeTimers();

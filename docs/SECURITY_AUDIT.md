@@ -57,6 +57,19 @@ nao descrevem o Sentinela. O que o repositorio tem de fato, com a evidencia:
 | Revisao OWASP / input       | parcial      | validacao em `src/lib/utils/validation.ts` (CPF/CNPJ) e testes de postura em `src/test/security-*.test.*`; nao ha pentest                          |
 | Firewall / segmentacao / SO | fora do repo | infraestrutura, nao versionada aqui                                                                                                                |
 
+### Modo de manutencao, tempo de sessao e MFA (E048)
+
+`app_config` e a fonte da verdade; cada campo que a tela `/admin/app-config` mostra tem leitor fora dela:
+
+| Campo de `app_config`      | Quem le                                                                                                     | Teste                                             |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `maintenance_mode` / `maintenance_message` | `src/layouts/MainLayout.tsx` bloqueia usuarios comuns com a mensagem e botao "Sair"; o admin segue com a mensagem | `src/test/maintenance-guard.test.tsx`            |
+| `session_timeout` (segundos) | `src/hooks/useSecurity.ts` (min. 5, max. 1440, padrao 15 min) e `UnifiedSecurityPanel` le `app_config` com fallback em `session_timeout_hours` | `src/test/session-timeout-guard.test.tsx`        |
+| `mfa_required`             | `src/guards/MFAGuard.tsx` (prazo de 7 dias para cadastrar o autenticador)                                   | `src/test/mfa-guard.test.tsx`                     |
+
+Campos retirados da tela (IPs permitidos, limite de upload, idiomas/cores) continuam no banco sem efeito; a
+fiacao da tela com esses leitores esta em `src/test/app-config-fiacao.test.tsx`.
+
 ## Ferramentas de verdade
 
 - **GitHub CodeQL** — `.github/workflows/security.yml` (push na main + semanal).
