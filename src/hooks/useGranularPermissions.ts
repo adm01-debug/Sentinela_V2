@@ -323,38 +323,3 @@ export function useHasPermission(permission: string) {
   });
 }
 
-// Get current user's permissions
-export function useCurrentUserPermissions() {
-  const { user } = useAuth();
-
-  return useQuery({
-    queryKey: ["user-permissions", user?.id],
-    queryFn: async () => {
-      if (!user?.id) return [];
-
-      const { data, error } = await supabase.rpc("get_user_permissions", {
-        _user_id: user.id,
-      });
-
-      if (error) {
-        logger.error("Get permissions error:", error);
-        return [];
-      }
-      return data as string[];
-    },
-    enabled: !!user?.id,
-    staleTime: 5 * 60 * 1000,
-  });
-}
-
-// Hook to check multiple permissions
-export function useCheckPermissions(permissions: string[]) {
-  const { data: userPermissions = [] } = useCurrentUserPermissions();
-
-  return {
-    hasAll: permissions.every((p) => userPermissions.includes(p)),
-    hasAny: permissions.some((p) => userPermissions.includes(p)),
-    check: (permission: string) => userPermissions.includes(permission),
-    permissions: userPermissions,
-  };
-}
