@@ -367,7 +367,7 @@ export function IPWhitelistManager() {
                   </Button>
                   <Button onClick={handleCreate} disabled={createIP.isPending}>
                     {createIP.isPending && (
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                     )}
                     Adicionar
                   </Button>
@@ -515,7 +515,7 @@ export function IPWhitelistManager() {
                               <Button onClick={handleUpdate} disabled={updateIP.isPending}>
                                 {updateIP.isPending && (
                                   <Loader2
-                                    className="mr-2 h-4 w-4 animate-spin"
+                                    className="h-4 w-4 animate-spin"
                                     aria-hidden="true"
                                   />
                                 )}

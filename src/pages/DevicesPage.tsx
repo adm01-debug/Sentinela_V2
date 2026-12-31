@@ -172,7 +172,7 @@ export default function DevicesPage() {
             disabled={isRefreshing}
             className=""
           >
-            <RefreshCw className={`mr-2 h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
             Atualizar
           </Button>
         }
@@ -387,7 +387,7 @@ export default function DevicesPage() {
           </Select>
           <CollapsibleTrigger asChild>
             <Button size="sm" variant="outline" className="">
-              <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
+              <BarChart3 className="h-4 w-4" /> Gráficos
             </Button>
           </CollapsibleTrigger>
         </div>

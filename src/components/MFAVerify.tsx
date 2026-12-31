@@ -166,13 +166,13 @@ export function MFAVerify({ onVerified, onBack }: MFAVerifyProps) {
 
           <div className="flex flex-col gap-3 pt-4">
             <Button type="submit" disabled={!canSubmit} className="w-full">
-              {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" /> : null}
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
               Verificar
             </Button>
 
             {onBack && (
               <Button type="button" variant="ghost" onClick={onBack} className="w-full" disabled={loading}>
-                <ArrowLeft className="h-4 w-4 mr-2" aria-hidden="true" />
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Voltar ao login
               </Button>
             )}

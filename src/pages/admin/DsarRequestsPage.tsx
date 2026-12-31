@@ -347,9 +347,9 @@ export default function DsarRequestsPage() {
                                   onClick={() => entregarCopia(req, "csv")}
                                 >
                                   {entregando === req.id ? (
-                                    <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
                                   ) : (
-                                    <Download className="mr-1.5 h-3.5 w-3.5" />
+                                    <Download className="h-3.5 w-3.5" />
                                   )}
                                   CSV
                                 </Button>
@@ -371,7 +371,7 @@ export default function DsarRequestsPage() {
                                 disabled={isReviewing}
                                 onClick={() => aplicar(req.id, "in_progress")}
                               >
-                                {isReviewing && <Loader2 className="mr-2 h-3 w-3 animate-spin" />}
+                                {isReviewing && <Loader2 className="h-3 w-3 animate-spin" />}
                                 Em atendimento
                               </Button>
                               <Button

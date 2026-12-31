@@ -207,7 +207,7 @@ export function DesignSystemPage() {
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <Button disabled>desabilitado</Button>
             <Button>
-              <Plus className="mr-2 h-4 w-4" />
+              <Plus className="h-4 w-4" />
               com ícone
             </Button>
           </div>

@@ -256,7 +256,7 @@ export function GeoBlockingManager() {
                         ? 'Todos os países já estão na whitelist'
                         : 'Selecione um país para adicionar...')}
                   </span>
-                  <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
+                  <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
