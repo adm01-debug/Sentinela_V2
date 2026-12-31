@@ -3,6 +3,7 @@ import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supa
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { consumeTieredRateLimit, tiered429 } from "../_shared/rateLimitTiered.ts";
 import { Logger } from "../_shared/logger.ts";
+import { ipBloqueado, ipDaRequisicao } from "../_shared/ipGuard.ts";
 import { validateInput, createValidationErrorResponse } from "../_shared/validation.ts";
 import { checksumConfere, decodificarChunk, statusDaRecusa } from "./uploadRules.ts";
 
@@ -67,6 +68,20 @@ serve(async (req) => {
   let agentKeyId: string | undefined;
   let companyId: string | undefined;
   let employeeId: string | undefined;
+
+  try {
+    if (await ipBloqueado(supabase, ipDaRequisicao(req))) {
+      await logger.log(supabase, {
+        status: 403,
+        method: req.method,
+        error_message: "IP blocked",
+      });
+      return json({ error: "IP blocked", code: "IP_BLOCKED" }, 403);
+    }
+  } catch (erroIp) {
+    console.error("ipGuard: falha ao consultar bloqueio", erroIp);
+    return json({ error: "IP check failed", code: "IP_CHECK_FAILED" }, 503);
+  }
 
   try {
     // 1. Autenticação por chave de agente

@@ -11,7 +11,6 @@ export interface WhitelistedIP {
   expires_at: string | null;
   is_active: boolean;
   bypass_rate_limit: boolean;
-  bypass_auth: boolean;
   allowed_endpoints: string[];
 }
 
@@ -20,7 +19,6 @@ export interface CreateWhitelistData {
   description?: string;
   expires_at?: string | null;
   bypass_rate_limit?: boolean;
-  bypass_auth?: boolean;
   allowed_endpoints?: string[];
 }
 
@@ -55,7 +53,7 @@ export function useCreateWhitelistIP() {
           description: data.description || null,
           expires_at: data.expires_at || null,
           bypass_rate_limit: data.bypass_rate_limit ?? true,
-          bypass_auth: data.bypass_auth ?? false,
+          bypass_auth: false,
           allowed_endpoints: data.allowed_endpoints || [],
         })
         .select()
@@ -137,7 +135,6 @@ export function useCheckIPWhitelist(ipAddress: string | null | undefined) {
       return data as {
         is_whitelisted: boolean;
         bypass_rate_limit?: boolean;
-        bypass_auth?: boolean;
         allowed_endpoints?: string[];
         expires_at?: string;
         description?: string;

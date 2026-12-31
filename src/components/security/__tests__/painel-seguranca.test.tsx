@@ -104,6 +104,25 @@ describe("painel unificado le monitoring_settings como chave-valor", () => {
     render(createElement(UnifiedSecurityPanel), { wrapper });
     await waitFor(() => expect(screen.getByText("8h")).toBeInTheDocument());
     expect(screen.getByLabelText("Exigir MFA para todos os usuários")).toBeInTheDocument();
-    expect(screen.getByLabelText("Restringir acesso aos IPs permitidos")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Restringir acesso aos IPs permitidos")).not.toBeInTheDocument();
+    expect(screen.queryByText("Whitelist de IP")).not.toBeInTheDocument();
+  });
+});
+
+describe("E049 - alcance do bloqueio e whitelist sem atalho inexistente", () => {
+  it("o painel de IPs bloqueados diz que vale para envio de dados dos agentes, nao para login", () => {
+    const fs = require("fs");
+    const src = fs.readFileSync(require("path").resolve(__dirname, "../../BlockedIPsPanel.tsx"), "utf8");
+    expect(src).toMatch(/envio de dados dos agentes/);
+    expect(src).toMatch(/n.o para o login no site/);
+  });
+  it("nao existe chave nem selo de bypass de autenticacao na whitelist", () => {
+    const fs = require("fs");
+    const path = require("path");
+    const manager = fs.readFileSync(path.resolve(__dirname, "../IPWhitelistManager.tsx"), "utf8");
+    const hook = fs.readFileSync(path.resolve(__dirname, "../../../hooks/useIPWhitelist.ts"), "utf8");
+    expect(manager).not.toMatch(/wl-bypass-auth|Bypass Autentica/);
+    expect(hook).not.toMatch(/bypass_auth: data|bypass_auth\?:|bypass_auth: boolean/);
+    expect(hook).toMatch(/bypass_auth: false/);
   });
 });
