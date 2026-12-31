@@ -268,7 +268,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | RM-0102 | Limite de requisições por plano vale em uma única função | 🟨 | E125 |
 | RM-0103 | Fechamento mensal do FinOps depende de clique | 🟨 | E149 · D14 |
 | RM-0107 | SCIM nunca foi ligado a um provedor de identidade; certificação… | 🔑 | E044 · D02 |
-| RM-0118 | Botão Modo de Calibração do UEBA não faz nada | 🟨 | E020 |
+| RM-0118 | Botão Modo de Calibração do UEBA não faz nada | RESOLVIDO (E020) | E020 |
 | RM-0153 | Painel de normas marca como atendido o que não funciona | 🟨 | E018 |
 | RR-0022 | `ROADMAP.md` da raiz parou em abril de 2026 | 📄 | E177 |
 | SA-0089 | Vigias de CI do Zapp não portados: ajustes do GitHub e versões… | ❔ | E169 |
