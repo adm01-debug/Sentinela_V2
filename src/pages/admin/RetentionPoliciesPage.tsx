@@ -256,12 +256,12 @@ export default function RetentionPoliciesPage() {
                             >
                               {own ? (
                                 <>
-                                  <Pencil className="mr-1 h-3.5 w-3.5" />
+                                  <Pencil className="h-3.5 w-3.5" />
                                   Editar
                                 </>
                               ) : (
                                 <>
-                                  <Plus className="mr-1 h-3.5 w-3.5" />
+                                  <Plus className="h-3.5 w-3.5" />
                                   Definir
                                 </>
                               )}
@@ -341,7 +341,7 @@ export default function RetentionPoliciesPage() {
                 edit.retentionDays > 3650
               }
             >
-              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               Salvar
             </Button>
           </DialogFooter>

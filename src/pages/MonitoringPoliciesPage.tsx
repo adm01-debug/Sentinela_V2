@@ -125,7 +125,7 @@ export default function MonitoringPoliciesPage() {
         <div className="mt-8 flex flex-col gap-3 border-t pt-6 sm:flex-row">
           <Button asChild>
             <Link to="/dashboard">
-              <FileText className="mr-2 h-4 w-4" />
+              <FileText className="h-4 w-4" />
               Voltar ao sistema
             </Link>
           </Button>

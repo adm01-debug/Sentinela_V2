@@ -299,7 +299,7 @@ export const DashboardPage = () => {
               aria-label={departmentFilter !== ALL_DEPARTMENTS ? "Filtros (1 ativo)" : "Filtros"}
               aria-expanded={showFilters}
             >
-              <Filter className="mr-1.5 h-4 w-4" />
+              <Filter className="h-4 w-4" />
               Filtros
               {departmentFilter !== ALL_DEPARTMENTS && (
                 <Badge

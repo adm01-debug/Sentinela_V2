@@ -310,9 +310,9 @@ export default function VerifyReportSimulatorPage() {
           </div>
           <Button onClick={run} disabled={running} className="ml-auto">
             {running ? (
-              <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Executando…</>
+              <><Loader2 className="h-4 w-4 animate-spin" /> Executando…</>
             ) : (
-              <><PlayCircle className="mr-2 h-4 w-4" /> Executar simulação</>
+              <><PlayCircle className="h-4 w-4" /> Executar simulação</>
             )}
           </Button>
         </CardContent>

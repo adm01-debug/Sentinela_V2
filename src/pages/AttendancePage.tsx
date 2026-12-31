@@ -464,7 +464,7 @@ function AttendancePage() {
         </div>
         <CollapsibleTrigger asChild>
           <Button size="sm" variant="outline" className="">
-            <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
+            <BarChart3 className="h-4 w-4" /> Gráficos
           </Button>
         </CollapsibleTrigger>
       </Collapsible>

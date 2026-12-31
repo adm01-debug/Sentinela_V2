@@ -268,7 +268,7 @@ export function PasswordResetApprovalPanel() {
               </div>
             </div>
             <Button variant="outline" size="sm" onClick={() => refetch()}>
-              <RefreshCw className="mr-2 h-4 w-4" />
+              <RefreshCw className="h-4 w-4" />
               Atualizar
             </Button>
           </div>
@@ -403,7 +403,7 @@ export function PasswordResetApprovalPanel() {
               onClick={handleAction}
               disabled={isApproving || isRejecting}
             >
-              {(isApproving || isRejecting) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {(isApproving || isRejecting) && <Loader2 className="h-4 w-4 animate-spin" />}
               {actionType === "approve" ? "Aprovar e Enviar Email" : "Rejeitar"}
             </Button>
           </DialogFooter>

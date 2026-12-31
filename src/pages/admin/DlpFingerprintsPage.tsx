@@ -93,12 +93,12 @@ export default function DlpFingerprintsPage() {
             showBackButton={false}
             <Button variant="outline" onClick={page.refetch} disabled={page.isLoading}>
               <RefreshCw
-                className={page.isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"}
+                className={page.isLoading ?"h-4 w-4 animate-spin":"h-4 w-4"}
               />
               Atualizar
             </Button>
             <Button onClick={page.openCreate}>
-              <Plus className="mr-2 h-4 w-4" />
+              <Plus className="h-4 w-4" />
               Novo documento
             </Button>
           </div>
@@ -413,9 +413,9 @@ export default function DlpFingerprintsPage() {
             </Button>
             <Button onClick={page.handleSubmit} disabled={page.isSaving}>
               {page.isSaving ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Upload className="mr-2 h-4 w-4" />
+                <Upload className="h-4 w-4" />
               )}
               Gerar fingerprints
             </Button>
@@ -486,7 +486,7 @@ export default function DlpFingerprintsPage() {
               Cancelar
             </Button>
             <Button onClick={page.handleTuningSubmit} disabled={page.isTuning}>
-              {page.isTuning && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {page.isTuning && <Loader2 className="h-4 w-4 animate-spin" />}
               Salvar
             </Button>
           </DialogFooter>

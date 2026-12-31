@@ -264,7 +264,7 @@ export default function ThreatIntelPage() {
                     onClick={aplicarDias}
                     disabled={!dias || salvar.isPending}
                   >
-                    <RefreshCw className="mr-1 h-4 w-4" /> Aplicar
+                    <RefreshCw className="h-4 w-4" /> Aplicar
                   </Button>
                 </div>
                 <p className="text-muted-foreground text-xs">

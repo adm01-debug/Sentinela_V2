@@ -294,7 +294,7 @@ export const BlockedIPsPanel = memo(() => {
               placeholder="Buscar IP, motivo ou endpoint..."
             />
             <Button onClick={() => setDialogOpen(true)}>
-              <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
+              <Plus className="h-4 w-4" aria-hidden="true" />
               Bloquear IP
             </Button>
           </div>
@@ -348,7 +348,7 @@ export const BlockedIPsPanel = memo(() => {
                             size="sm"
                             aria-label={`Desbloquear IP ${block.ip_address}`}
                           >
-                            <Unlock className="mr-1 h-4 w-4" aria-hidden="true" />
+                            <Unlock className="h-4 w-4" aria-hidden="true" />
                             Desbloquear
                           </Button>
                         </AlertDialogTrigger>
