@@ -8,6 +8,7 @@ import {
   montarMensagem,
   MAX_DESTINATARIOS,
   resultadoDoProvedor,
+  destinatarioDoTeste,
 } from "./emailRules.ts";
 
 Deno.test("email plausivel passa e lixo nao", () => {
