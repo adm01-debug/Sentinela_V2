@@ -1,10 +1,11 @@
 # Auditoria de branches remotas — 31/12/2026
 
-Retrato de 31/12/2026 às 12:22 UTC (09:22 em Brasília), contra a `main` em
-`adfafb15245c28ea097a4832797e4b64fe08a900` (árvore `505b44725d441375f2648a6c606d082cba7f0e38`).
-Substitui a primeira versão deste arquivo, medida às 11:44 UTC (PR #1071).
+Retrato de 31/12/2026 às 12:42 UTC (09:42 em Brasília), contra a `main` em
+`d8123a0248fb8e46d86940248e1a52ad4811fa2d` (árvore `13dc3d0d9e2d1af66b68b82122b54f04d1eec0fe`).
+Substitui a primeira versão deste arquivo, medida às 11:44 UTC (PR #1071). Outras sessões seguem trabalhando no
+repositório, então branches criadas depois desse horário não aparecem aqui.
 
-**Resultado: nenhuma branch de outro agente foi excluída.** Além da `main`, o remoto tem 3 branches. As três
+**Resultado: a auditoria não excluiu nenhuma branch de outro agente.** Todas as que existem além da `main`
 receberam commit nas últimas 24h e têm conteúdo que a `main` não tem. Pela regra da auditoria, são ATIVAS e não
 foram tocadas.
 
@@ -15,33 +16,46 @@ Uma branch só estaria incorporada com `git rev-list --count origin/main..B` igu
 
 ### `contexto` — ATIVA
 
-- Ponta: `2fea8c8978f26fbb31689ef67bd45943b9a8a209`, 31/12 11:45 UTC, `github-actions[bot]`.
-- Commits à frente / atrás: 4 / 15793. PR: nenhuma.
+- Ponta: `cf97373eb3697018a2e41ee7129469f19ecd571d`, 31/12 12:32 UTC, `github-actions[bot]`.
+- Commits à frente / atrás: 5 / 15794. PR: nenhuma.
 - `merge-tree`: saída 128, `refusing to merge unrelated histories` (sem ancestral comum).
-- Resíduo: 161 arquivos, sendo 148 PENDENTES, 12 INCORPORADOS e 1 OBSOLETO. Lista completa no anexo.
+- Resíduo: 162 arquivos, sendo 148 PENDENTES, 12 INCORPORADOS e 2 OBSOLETOS. Lista completa no anexo.
 - É gerada a cada 30 minutos por `.github/workflows/contexto.yml:39`, e a linha 6 do mesmo arquivo proíbe
   mergeá-la na `main`. Deve continuar existindo mesmo depois de 24h sem commit.
 
-### `copilot/chore-plano150-e150-fechada-010100` — ATIVA
+### `copilot/fix-e045-camadas-overlay-31011-1035` — ATIVA
 
-- Ponta: `feb469766df07dcd20b96fa86d194cf9e27e81fd`, 31/12 12:01 UTC, `adm01-debug`.
-- Commits à frente / atrás: 1 / 0. PR: #1070, aberta por outra sessão.
-- `merge-tree`: saída 0, árvore `13dc3d0d9e2d1af66b68b82122b54f04d1eec0fe`, diferente da `main`.
-- PENDENTE: `docs/auditoria-design/PLANO-150.md:229`, que na `main` ainda está `[ ]`.
+- Ponta: `26b69d7fc8eea79a92120b4adf230f9b4048f9bc`, 31/12 12:40 UTC, `adm01-debug`.
+- Commits à frente / atrás: 1 / 1. PR: #1075, aberta por outra sessão.
+- `merge-tree`: saída 0, árvore `2c6675ec5d73cee4cb3c94c3de089c34482ce662`, diferente da `main`.
+- PENDENTE: 14 arquivos em `src/`, nenhum igual na `main`. Ordena as camadas de menu, janela, dica e aviso.
+
+### `copilot/fix-e047-reserva-fonte-31011-1030` — ATIVA
+
+- Ponta: `8dbf6906956100e4c54000c63a844ca82b7ac29b`, 31/12 12:31 UTC, `adm01-debug`.
+- Commits à frente / atrás: 1 / 1. PR: #1074, aberta por outra sessão.
+- `merge-tree`: saída 0, árvore `1fd8575bbc4c41796c700521dad7f57a7f8dcf5e`, diferente da `main`.
+- PENDENTE: 2 linhas em `src/index.css`, que dão fontes de reserva ao Geist.
 
 ### `copilot/fix-e062-margem-icone-botao-010100` — ATIVA
 
 - Ponta: `17ab045fe4154c56c7ef46f7a42ab169827157dc`, 31/12 12:01 UTC, `adm01-debug`.
-- Commits à frente / atrás: 1 / 0. PR: #1072, aberta por outra sessão depois do primeiro inventário.
-- `merge-tree`: saída 0, árvore `519789e5ad7b8c869997e4e2a307b837e96d88e8`, diferente da `main`.
+- Commits à frente / atrás: 1 / 1. PR: #1072, aberta por outra sessão.
+- `merge-tree`: saída 0, árvore `19a162cb3356394d8c6106604034f90931358d68`, diferente da `main`.
 - PENDENTE: 109 arquivos, todos em `src/`, e nenhum está igual na `main`. Ajusta o espaço entre ícone e texto
   dos botões, a partir de `src/components/ui/button.tsx`.
+
+### `copilot/chore-plano150-e150-fechada-010100` — EXCLUÍDA no merge, por outra sessão
+
+- Última ponta: `feb469766df07dcd20b96fa86d194cf9e27e81fd`. PR: #1070, mergeada às 12:41 UTC fora desta auditoria.
+- Nada se perdeu: a única linha pendente está na `main`, em `docs/auditoria-design/PLANO-150.md:229` (`[x] E150`),
+  pelo commit `d8123a024`.
 
 ### Branches desta auditoria
 
 - `claude/chore-auditoria-branches-261231-0845`, ponta `6a36a628ce05958432a8827c8b0b20f13aee10ed`: EXCLUÍDA no
   merge da PR #1071; o conteúdo entrou na `main` em `adfafb152`.
-- `claude/chore-auditoria-branches-final-261231-0923`: traz esta versão e é apagada no merge da própria PR.
+- `claude/chore-auditoria-branches-final-261231-0923`: traz esta versão (PR #1073) e é apagada no próprio merge.
 
 ## Limite da prova: banco de produção
 
@@ -67,7 +81,7 @@ Nenhuma exclusão dependeu dessa consulta.
 Para refazer, com os hashes de cada arquivo:
 
 ```bash
-git diff --raw --no-renames --diff-filter=AM adfafb152 2fea8c897
+git diff --raw --no-renames --diff-filter=AM d8123a024 cf97373eb
 ```
 
 ### INCORPORADO (12)
@@ -88,9 +102,12 @@ Mesmo SQL em `supabase/migrations/` da `main`, comparado sem comentários, espa�
 - `20261230120000_vigia_indicadores_360.sql`
 - `20270101010000_recusa_chave_360_devolvida.sql`
 
-### OBSOLETO (1)
+### OBSOLETO (2)
 
-- `docs/garimpo/INVENTARIO.md`: versão antiga da `main`, substituída em `a8f31f5f6`.
+Versões antigas da própria `main`, que a branch guarda até o robô publicar de novo:
+
+- `docs/garimpo/INVENTARIO.md`, substituído em `a8f31f5f6`.
+- `docs/auditoria-design/PLANO-150.md`, substituído em `d8123a024`.
 
 ### PENDENTE, ausente na `main` (40)
 
