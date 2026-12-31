@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eee419b60b570fcfef06408c15390decbcefecec",
+  "sha": "16ac0a9579b599fb559fd82cfe0f917819665b46",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-30 23:44 UTC",
-  "files_total": 2507,
+  "generated_at": "2026-12-31 00:11 UTC",
+  "files_total": 2508,
   "code_files": 1851,
-  "code_lines": 281780
+  "code_lines": 281788
  },
  "version": "1.3.2",
- "facts_hash": "683c351b89979220",
+ "facts_hash": "1df566d5afe73cb0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41037,7 +41037,7 @@
   {
    "module": "src/test",
    "files": 156,
-   "lines": 25355,
+   "lines": 25363,
    "tables": [
     "application_rules",
     "badges",
@@ -127374,7 +127374,7 @@
   },
   "src/test/setup.ts": {
    "path": "src/test/setup.ts",
-   "lines": 101,
+   "lines": 109,
    "is_test": true
   },
   "src/test/shortcuts-seo.test.ts": {
@@ -141882,10 +141882,20 @@
   }
  },
  "git": {
-  "sha": "eee419b60b570fcfef06408c15390decbcefecec",
+  "sha": "16ac0a9579b599fb559fd82cfe0f917819665b46",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "16ac0a957",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(testes): locale pt-BR fixo no setup ? teste dos indicadores passa em qualquer runner (#1054)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md",
+     "src/test/setup.ts"
+    ]
+   },
    {
     "sha": "eee419b60",
     "date": "2026-12-30",
@@ -142344,16 +142354,6 @@
     "files": [
      "src/components/WelcomeBanner.tsx",
      "src/components/onboarding/OnboardingChecklist.tsx"
-    ]
-   },
-   {
-    "sha": "0a231731c",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ui): nome uma vez na ficha do funcionario e exclusoes num menu (E088) (#1024)",
-    "files": [
-     "src/components/EmployeeHeader.tsx",
-     "src/pages/EmployeeDetailPage.tsx"
     ]
    }
   ],
