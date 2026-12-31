@@ -119,3 +119,14 @@ describe('Authentication System', () => {
     });
   });
 });
+
+describe("E043 - sem login pelo provedor Lovable/Google", () => {
+  it("a tela de login nao oferece Google nem importa a Lovable", () => {
+    const fs = require("fs");
+    const src = fs.readFileSync(require("path").resolve(__dirname, "../pages/Auth.tsx"), "utf8");
+    expect(src).not.toMatch(/lovable/i);
+    expect(src).not.toMatch(/signInWithOAuth/);
+    expect(src).not.toMatch(/Entrar com Google/);
+    expect(src).toMatch(/SsoLoginButton/);
+  });
+});
