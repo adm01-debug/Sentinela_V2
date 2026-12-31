@@ -144,8 +144,7 @@ BEGIN
     -- Grava e devolve -- nao lanca: o RAISE desfaria o INSERT.
     -- Sem `credencial_ok` = false quem chama sabe que nao ha indicadores, e a
     -- edge function publicada transforma isso em 401 para o Promo 360.
-    INSERT INTO public.indicadores_360_leituras (consumidor, ok, erro)
-    VALUES (NULL, false, 'chave_invalida');
+    PERFORM public.indicadores_360_registrar_recusa();
     RETURN jsonb_build_object(
       'credencial_ok', false,
       'erro', 'credencial_recusada',
