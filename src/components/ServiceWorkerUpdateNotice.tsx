@@ -25,7 +25,7 @@ export function ServiceWorkerUpdateNotice() {
     <div
       role="status"
       aria-live="polite"
-      className="border-border bg-card z-overlay fixed inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-md border px-4 py-3 shadow-lg sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-sm"
+      className="border-border bg-card z-toast fixed inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-md border px-4 py-3 shadow-lg sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-sm"
     >
       <p className="text-foreground text-sm">Nova versão do Sentinela disponível.</p>
       <button
