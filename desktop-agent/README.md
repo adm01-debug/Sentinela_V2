@@ -11,9 +11,11 @@ Agente nativo de monitoramento para Windows, construído com Electron.
 - 🚫 **Bloqueio de Print Screen** - Intercepta atalhos de captura e limpa clipboard
 - 💤 **Detecção de idle** - Detecta quando o usuário está inativo
 - 🔄 **Auto-update** - Atualização automática via electron-updater
-- 👻 **Modo stealth** - Oculta ícone da bandeja e do gerenciador de tarefas
 
-## Requisitos
+## Requisitos e aviso na tela
+
+O agente tem sempre o icone na bandeja enquanto esta aberto: nao existe modo oculto.
+
 
 - Windows 10/11
 - Node.js 20+
@@ -69,10 +71,3 @@ src/
 O agente se comunica com o backend via duas Edge Functions:
 - `validate-agent-key` - Validação inicial da chave
 - `agent-collector` - Envio de dados coletados (autenticado via header `x-agent-key`)
-
-## Modo Stealth
-
-Atalho secreto: `Ctrl+Shift+Alt+S`
-- Oculta ícone da bandeja do sistema
-- Remove do gerenciador de tarefas
-- Protegido por senha para desativar
