@@ -6,7 +6,9 @@ import {
   headerDaServiceRole,
   levelFromScore,
   montarDescricao,
+  pontuacaoAnterior,
   severidadeDoNivel,
+  sombraDaLoja,
 } from "./riskRules.ts";
 
 function assert(cond: unknown, msg: string) {
@@ -34,16 +36,27 @@ Deno.test("deveAlertar respeita shadow mode", () => {
 });
 
 Deno.test("deveAlertar exige salto maior que 20 pontos", () => {
-  assert(!deveAlertar({ shadowMode: false, delta: 20, score: 90 }), "20 nao passa");
-  assert(deveAlertar({ shadowMode: false, delta: 21, score: 90 }), "21 passa");
+  assert(
+    !deveAlertar({ shadowMode: false, delta: 20, score: 90, previousScore: 70 }),
+    "20 nao passa"
+  );
+  assert(deveAlertar({ shadowMode: false, delta: 21, score: 90, previousScore: 69 }), "21 passa");
 });
 
 Deno.test("deveAlertar exige score >= 51", () => {
   assert(
-    !deveAlertar({ shadowMode: false, delta: 80, score: ALERT_SCORE_MINIMO - 1 }),
+    !deveAlertar({
+      shadowMode: false,
+      delta: 80,
+      score: ALERT_SCORE_MINIMO - 1,
+      previousScore: 10,
+    }),
     "abaixo do piso"
   );
-  assert(deveAlertar({ shadowMode: false, delta: 80, score: ALERT_SCORE_MINIMO }), "no piso");
+  assert(
+    deveAlertar({ shadowMode: false, delta: 80, score: ALERT_SCORE_MINIMO, previousScore: 10 }),
+    "no piso"
+  );
 });
 
 Deno.test("severidadeDoNivel nunca manda medium nem low", () => {
@@ -142,4 +155,47 @@ Deno.test("headerDaServiceRole devolve undefined sem chave", () => {
   eq(headerDaServiceRole(undefined), undefined, "undefined");
   eq(headerDaServiceRole(""), undefined, "vazio");
   eq(headerDaServiceRole("   "), undefined, "so espaco");
+});
+
+Deno.test("deveAlertar: calibracao ligada (shadow) com salto real nao alerta", () => {
+  assert(
+    !deveAlertar({ shadowMode: true, delta: 50, score: 90, previousScore: 40 }),
+    "calibracao ligada devolve alerta=false"
+  );
+});
+
+Deno.test("deveAlertar: calibracao desligada alerta no salto real", () => {
+  assert(
+    deveAlertar({ shadowMode: false, delta: 50, score: 90, previousScore: 40 }),
+    "fora da calibracao o salto alerta"
+  );
+});
+
+Deno.test("deveAlertar: sem pontuacao anterior nao alerta (primeira pontuacao)", () => {
+  assert(!deveAlertar({ shadowMode: false, delta: 0, score: 90 }), "sem previousScore");
+  assert(
+    !deveAlertar({ shadowMode: false, delta: 90, score: 95, previousScore: undefined }),
+    "estreia com delta contra zero nao alerta"
+  );
+  assert(
+    !deveAlertar({ shadowMode: false, delta: 80, score: 51 }),
+    "sem pontuacao anterior, score no piso"
+  );
+});
+
+Deno.test("sombraDaLoja: sem registro vale ligado; so false explicito desliga", () => {
+  eq(sombraDaLoja(null), true, "null");
+  eq(sombraDaLoja(undefined), true, "undefined");
+  eq(sombraDaLoja({}), true, "sem chave");
+  eq(sombraDaLoja({ ueba_shadow: "false" }), true, "texto nao desliga");
+  eq(sombraDaLoja({ ueba_shadow: false }), false, "false explicito");
+  eq(sombraDaLoja({ ueba_shadow: true, outra: 1 }), true, "true preserva outras chaves");
+});
+
+Deno.test("pontuacaoAnterior: numero ou texto valido; ausente vira undefined", () => {
+  eq(pontuacaoAnterior(null), undefined, "sem linha");
+  eq(pontuacaoAnterior({}), undefined, "sem score");
+  eq(pontuacaoAnterior({ score: null }), undefined, "score null");
+  eq(pontuacaoAnterior({ score: 42 }), 42, "numero");
+  eq(pontuacaoAnterior({ score: "42" }), 42, "texto numerico");
 });
