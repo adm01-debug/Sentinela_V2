@@ -209,7 +209,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | PI-0536 | ESLint 10 e TypeScript 7 recusados de propósito e sem data para… | ❔ | E166 |
 | PI-0637 | Gravação contínua de tela ligada por padrão no agente: política… | ❔ | E090 |
 | PQ-0161 | Relatório agendado ignora o formato escolhido e não tem quem o… | 🟨 | E019, E111 · D01 |
-| PQ-0383 | Passkey pode ser cadastrada, mas nunca é usada para entrar | 🟦 | E018, E045 · D02 |
+| PQ-0383 | Passkey pode ser cadastrada, mas nunca é usada para entrar | PARCIAL (E045) | E045 |
 | PQ-0742 | Arquivos de automação sem consumidor: codecov, renovate… | 🟦 | E188 |
 | PR-0003 | prod-readiness se diz documento vivo e descreve a situação de… | 📄 | E008 |
 | PR-0106 | Três segredos da Vercel cadastrados sem uso | 🟦 | E065 · D29 |
