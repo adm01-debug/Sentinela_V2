@@ -134,8 +134,8 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-2459 | Gravação contínua e demais coletas seguem sem política aprovada… | ❔ | E090 · D05 |
 | LB-2488 | `types.ts` não foi regerado: 80 citações a tabelas apagadas e 6… | 🟨 | E159, E160 |
 | LB-2515a | Relatórios agendados, Métricas e Monitor móvel sumiram do menu | 🟨 | E019, E147 · D09 |
-| LB-2515b | Painel de flags avisa que nenhuma tela as lê; hoje quatro… | 📄 | E027 |
-| LB-2515c | Flags ignoram empresa e condições, e não recarregam após o login | 🟨 | E027 |
+| LB-2515b | Painel de flags avisa que nenhuma tela as le; hoje quatro? | RESOLVIDO (E027) | E027 |
+| LB-2515c | Flags ignoram empresa e condicoes, e nao recarregam apos o login | RESOLVIDO (E027) | E027 |
 | LB-2553 | Mapa das cercas sem a credencial do Mapbox | 🔑 | E108 · D03 |
 | LO-0020 | Guia de logs descreve pino, Express e ELK, que não fazem parte… | 📄 | E181 |
 | LP-0005 | Plano do Lovable diz que não há rastreamento de arquivos, mas… | 📄 | E177 |
