@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+export { useEmpresaDoUsuario } from "@/hooks/useEmpresaDoUsuario";
 
 export type NudgeTom = "pausa" | "foco" | "conversa";
 
@@ -25,24 +26,6 @@ export const TOM_LABEL: Record<NudgeTom, string> = {
   foco: "Foco",
   conversa: "Conversa",
 };
-
-/** Empresa do usuário logado, pela mesma função que a edge usa para o escopo. */
-export function useEmpresaDoUsuario() {
-  return useQuery<string | null>({
-    queryKey: ["empresa-do-usuário"],
-    staleTime: 300_000,
-    queryFn: async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (!user) return null;
-      // `profiles` nao tem company_id: o vinculo vive em user_companies.
-      const { data, error } = await supabase.rpc("get_user_company_id", { _user_id: user.id });
-      if (error) throw error;
-      return typeof data === "string" && data ? data : null;
-    },
-  });
-}
 
 export function useCoachingNudges(companyId: string | null) {
   return useQuery<CoachingNudge[]>({
