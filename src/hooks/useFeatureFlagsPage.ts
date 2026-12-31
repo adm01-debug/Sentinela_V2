@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useOptionalFeatureFlags } from "@/lib/feature-flags/provider";
 
 export interface FeatureFlag {
   id: string;
@@ -120,6 +121,8 @@ export function useFeatureFlagsPage() {
   const [formData, setFormData] = useState<FlagFormData>(EMPTY_FLAG_FORM);
   const [showErrors, setShowErrors] = useState(false);
   const [removing, setRemoving] = useState<FeatureFlag | null>(null);
+  // Depois de salvar, o app precisa enxergar a mudanca sem recarregar a pagina.
+  const recarregarFlagsDoApp = useOptionalFeatureFlags()?.reload;
 
   const flagsQuery = useQuery({
     queryKey: ["feature-flags-page"],
@@ -147,7 +150,10 @@ export function useFeatureFlagsPage() {
       const payload = {
         name: normalizeFlagName(formData.name),
         description: formData.description.trim() || null,
-        conditions: conditions.value,
+        // O campo de condicoes saiu da tela: o valor gravado continua valendo a
+        // menos que o form traga outro (ele so e preenchido com o valor atual).
+        conditions:
+          formData.conditions.trim() === "" ? (editing?.conditions ?? null) : conditions.value,
       };
 
       if (editing) {
@@ -171,6 +177,7 @@ export function useFeatureFlagsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["feature-flags-page"] });
+      void recarregarFlagsDoApp?.();
       toast({ title: editing ? "Flag atualizada" : "Flag criada" });
       setDialogOpen(false);
       setEditing(null);
