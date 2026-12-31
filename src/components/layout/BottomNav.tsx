@@ -31,7 +31,7 @@ function BottomNavComponent() {
   return (
     <nav
       aria-label={t('a11y.bottomNavLabel')}
-      className="fixed bottom-0 left-0 right-0 z-overlay border-t border-border/60 bg-background/95 backdrop-blur-md md:hidden safe-area-pb">
+      className="fixed bottom-0 left-0 right-0 z-sticky border-t border-border/60 bg-background/95 backdrop-blur-md md:hidden safe-area-pb">
       <div className="flex items-center justify-around h-16 px-1">
         {navItems.map((item) => {
           const Icon = item.icon;
