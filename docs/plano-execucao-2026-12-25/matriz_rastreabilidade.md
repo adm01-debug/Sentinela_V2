@@ -150,7 +150,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0877 | Definir se o Sentinela está em piloto ou em produção | ❔ | D32 (registro em E005 e E196) |
 | EA-0878 | Repriorizar o roteiro de 2026, que terminou | ❔ | E177 · D32 |
 | EA-0967 | Dívida de lint e formato segue no baseline | 🟨 | E174 |
-| EC-0074 | Tela de login promete criptografia de ponta a ponta, que não… | 📄 | E025 |
+| EC-0074 | Tela de login promete criptografia de ponta a ponta, que não… | RESOLVIDO (E025) | E025 |
 | EC-0082 | Guias de criptografia e cache afirmam riscos e ausências que… | 📄 | E181 |
 | EN-0013 | Modelos de `.env` trazem 15 variáveis que nada lê e o documento… | 📄 | E011, E189 |
 | FC-0086 | Detalhe de teclas digitadas tem tela e tabela, mas nenhum… | 🟦 | E030 · D16 |
