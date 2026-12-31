@@ -23,7 +23,7 @@ import {
   assertEquals,
   assertStringIncludes,
 } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import { deletes, type Row, resetState, state } from "./test_stubs/db.ts";
+import { COLUNAS_EMPLOYEES, deletes, type Row, resetState, state } from "./test_stubs/db.ts";
 
 const importMapInUse = Deno.env.get("DENO_TEST_IMPORT_MAP") === "delete-user-data";
 const edge: { handleRequest?: (req: Request) => Promise<Response> } = importMapInUse
@@ -38,7 +38,7 @@ const OTHER_EMPLOYEE_ID = "22222222-2222-4222-8222-222222222222";
 function seed(): Record<string, Row[]> {
   return {
     employees: [
-      { id: EMPLOYEE_ID, name: "Maria Souza", full_name: "Maria Souza", company_id: "company-1" },
+      { id: EMPLOYEE_ID, name: "Maria Souza", company_id: "company-1" },
       { id: OTHER_EMPLOYEE_ID, name: "Maria Souza Lima", company_id: "company-1" },
     ],
     user_roles: [{ user_id: state.adminId, role: "admin" }],
@@ -85,7 +85,7 @@ test("handler HTTP e exportado pela edge", () => {
 });
 
 test("dry_run conta por tabela e nunca apaga", async () => {
-  resetState(seed());
+  resetState(seed(), [], { employees: COLUNAS_EMPLOYEES });
   const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true });
   assertEquals(response.status, 200);
   const body = await response.json();
@@ -111,7 +111,7 @@ test("dry_run conta por tabela e nunca apaga", async () => {
 });
 
 test("recusa exclusao sem confirmacao ou com nome errado", async () => {
-  resetState(seed());
+  resetState(seed(), [], { employees: COLUNAS_EMPLOYEES });
   const semNome = await call({ employee_id: EMPLOYEE_ID });
   assertEquals(semNome.status, 400);
   const semNomeBody = await semNome.json();
@@ -125,7 +125,7 @@ test("recusa exclusao sem confirmacao ou com nome errado", async () => {
 });
 
 test("apaga so os dados do titular e registra a trilha", async () => {
-  resetState(seed());
+  resetState(seed(), [], { employees: COLUNAS_EMPLOYEES });
   const response = await call({ employee_id: EMPLOYEE_ID, confirm_name: "maria souza" });
   assertEquals(response.status, 200);
   const body = await response.json();
@@ -157,7 +157,7 @@ test("apaga so os dados do titular e registra a trilha", async () => {
 // O pedido respondia `success: true` deixando a produtividade inteira do
 // titular no banco: a lista cobria 9 tabelas por nome num banco com 74.
 test("apaga produtividade, DLP e perfil de risco do titular", async () => {
-  resetState(seed());
+  resetState(seed(), [], { employees: COLUNAS_EMPLOYEES });
   const response = await call({ employee_id: EMPLOYEE_ID, confirm_name: "Maria Souza" });
   assertEquals(response.status, 200);
 
@@ -170,7 +170,7 @@ test("apaga produtividade, DLP e perfil de risco do titular", async () => {
 // Apagar ponto a pedido do titular trocaria um problema de privacidade por um
 // problema trabalhista (LGPD art. 16, I: obrigacao legal).
 test("nao toca em jornada de trabalho, e diz na resposta que retiveu", async () => {
-  resetState(seed());
+  resetState(seed(), [], { employees: COLUNAS_EMPLOYEES });
   const response = await call({ employee_id: EMPLOYEE_ID, confirm_name: "Maria Souza" });
   const body = await response.json();
 
@@ -191,7 +191,9 @@ test("nao toca em jornada de trabalho, e diz na resposta que retiveu", async () 
 // arquivada pode nao existir) derrubava a resposta inteira para 500 e o
 // titular ficava sem saber se os dados dele sairam.
 test("tabela que nao existe neste projeto nao reprova o expurgo", async () => {
-  resetState(seed(), ["agent_keys", "_arquivo_gamification_leaderboard"]);
+  resetState(seed(), ["agent_keys", "_arquivo_gamification_leaderboard"], {
+    employees: COLUNAS_EMPLOYEES,
+  });
   const response = await call({ employee_id: EMPLOYEE_ID, confirm_name: "Maria Souza" });
   assertEquals(response.status, 200);
   const body = await response.json();
@@ -217,7 +219,7 @@ test("tabela que nao existe neste projeto nao reprova o expurgo", async () => {
 // Erro real (permissao, FK) TEM de continuar reprovando: senao o titular recebe
 // "apagado" com dado dele ainda no banco.
 test("dry_run com tabela ausente ainda responde sucesso e conta zero", async () => {
-  resetState(seed(), ["agent_keys"]);
+  resetState(seed(), ["agent_keys"], { employees: COLUNAS_EMPLOYEES });
   const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true });
   assertEquals(response.status, 200);
   const body = await response.json();
@@ -228,7 +230,7 @@ test("dry_run com tabela ausente ainda responde sucesso e conta zero", async () 
 });
 
 test("recusa funcionario de outra empresa", async () => {
-  resetState(seed());
+  resetState(seed(), [], { employees: COLUNAS_EMPLOYEES });
   state.company = "company-2";
   const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true });
   assertEquals(response.status, 403);
@@ -236,7 +238,7 @@ test("recusa funcionario de outra empresa", async () => {
 });
 
 test("recusa usuario sem papel admin", async () => {
-  resetState(seed());
+  resetState(seed(), [], { employees: COLUNAS_EMPLOYEES });
   state.tables.user_roles = [{ user_id: state.adminId, role: "user" }];
   const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true });
   assertEquals(response.status, 403);
@@ -245,14 +247,14 @@ test("recusa usuario sem papel admin", async () => {
 });
 
 test("exige sessao (sem Authorization = 401)", async () => {
-  resetState(seed());
+  resetState(seed(), [], { employees: COLUNAS_EMPLOYEES });
   state.authenticated = false;
   const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true }, false);
   assertEquals(response.status, 401);
 });
 
 test("responde ao preflight CORS", async () => {
-  resetState(seed());
+  resetState(seed(), [], { employees: COLUNAS_EMPLOYEES });
   const response = await handleRequest!(
     new Request("http://edge.invalid/delete-user-data", { method: "OPTIONS" })
   );
@@ -261,4 +263,25 @@ test("responde ao preflight CORS", async () => {
     String(response.headers.get("access-control-allow-headers")),
     "authorization"
   );
+});
+
+test("select com coluna que nao existe em employees devolve erro", async () => {
+  // O banco falso recusa coluna desconhecida como o PostgREST (42703). O
+  // comportamento de recusa e provado direto no stub; se `full_name` voltar ao
+  // select da edge, o dry_run abaixo responde 500 no lugar de 200.
+  resetState(seed(), [], { employees: COLUNAS_EMPLOYEES });
+  const { createClient } = await import("./test_stubs/db.ts");
+  const comColunaFantasma = await createClient()
+    .from("employees")
+    .select("id, name, full_name, company_id")
+    .eq("id", EMPLOYEE_ID)
+    .maybeSingle();
+  assertEquals(comColunaFantasma.error?.code, "42703");
+  assertEquals(comColunaFantasma.data, null);
+
+  const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true });
+  assertEquals(response.status, 200);
+  const selects = state.calls.filter((c) => c.table === "employees" && c.op === "select");
+  assertEquals(selects.length > 0, true);
+  assertEquals(deletes().length, 0);
 });
