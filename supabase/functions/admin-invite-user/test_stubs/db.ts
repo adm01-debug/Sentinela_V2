@@ -5,7 +5,7 @@
 export type Row = Record<string, unknown>;
 export type Call = {
   table: string;
-  op: "select" | "insert" | "update";
+  op: "select" | "insert" | "upsert" | "update";
   filters: Array<[string, unknown]>;
   payload?: Row;
 };
@@ -90,6 +90,26 @@ function query(table: string) {
       state.tables[table] = [...(state.tables[table] ?? []), payload];
       return Promise.resolve({ error: null });
     },
+    // Igual ao PostgREST: com ignoreDuplicates a linha repetida (mesma chave)
+    // e ignorada em silencio; sem isso, devolveria erro de chave unica.
+    upsert(payload: Row, opcoes?: { onConflict?: string; ignoreDuplicates?: boolean }) {
+      state.calls.push({ table, op: "upsert", filters: [], payload });
+      const erro = table === "user_roles" ? state.inviteRoleError : state.linkError;
+      if (erro) return Promise.resolve({ error: { message: erro } });
+      const chave = (opcoes?.onConflict ?? "")
+        .split(",")
+        .map((c) => c.trim())
+        .filter(Boolean);
+      const linhas = state.tables[table] ?? [];
+      const repetida = chave.length
+        ? linhas.some((row) => chave.every((c) => row[c] === payload[c]))
+        : false;
+      if (repetida && opcoes?.ignoreDuplicates) return Promise.resolve({ error: null });
+      state.tables[table] = repetida
+        ? linhas.map((row) => (chave.every((c) => row[c] === payload[c]) ? { ...row, ...payload } : row))
+        : [...linhas, payload];
+      return Promise.resolve({ error: null });
+    },
     then(resolve: (value: unknown) => unknown, reject?: (reason: unknown) => unknown) {
       state.calls.push({ table, op: "select", filters: [...filters] });
       const rows = (state.tables[table] ?? []).filter((row) => matches(row, filters));
@@ -119,6 +139,8 @@ export function createClient() {
           seq += 1;
           const id = `convidado-${seq}`;
           state.invited.push({ email, id });
+          // handle_new_user cria a linha 'user' para todo login novo.
+          state.tables.user_roles = [...(state.tables.user_roles ?? []), { user_id: id, role: "user" }];
           return Promise.resolve({ data: { user: { id, email } }, error: null });
         },
         // `_shared/auth.ts` faz um probe com listUsers para descobrir o papel.
@@ -134,4 +156,8 @@ export function createClient() {
 
 export function inserts(table: string) {
   return state.calls.filter((call) => call.op === "insert" && call.table === table);
+}
+
+export function upserts(table: string) {
+  return state.calls.filter((call) => call.op === "upsert" && call.table === table);
 }

@@ -120,9 +120,11 @@ export const handleRequest = async (req: Request): Promise<Response> => {
 
     const invitedId = invited.user.id;
 
+    // handle_new_user ja cria a linha 'user' do convidado; o insert simples
+    // batia no UNIQUE(user_id, role) e apagava o login logo apos o e-mail.
     const { error: roleInsertError } = await admin
       .from("user_roles")
-      .insert({ user_id: invitedId, role });
+      .upsert({ user_id: invitedId, role }, { onConflict: "user_id,role", ignoreDuplicates: true });
 
     if (roleInsertError) {
       console.error("admin-invite-user papel:", roleInsertError.message);

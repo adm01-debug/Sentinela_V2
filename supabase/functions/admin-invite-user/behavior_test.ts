@@ -12,7 +12,7 @@
 // handler), por isso a execucao eleva o limite via INVITE_RATE_LIMIT.
 
 import { assertEquals, assert } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import { inserts, resetState, state, type Row } from "./test_stubs/db.ts";
+import { inserts, resetState, state, upserts, type Row } from "./test_stubs/db.ts";
 import { resetJanela } from "./test_stubs/rate_limiting.ts";
 
 // `deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui.
@@ -70,8 +70,32 @@ Deno.test({
     assertEquals(body.role, "user");
     assertEquals(body.company_id, "company-1");
     assertEquals(state.invited, [{ email: "maria@empresa.com", id: "convidado-1" }]);
-    assertEquals(inserts("user_roles")[0].payload?.role, "user");
+    // Upsert (o gatilho ja criou a linha 'user'): insert simples batia no UNIQUE.
+    assertEquals(inserts("user_roles").length, 0);
+    assertEquals(upserts("user_roles")[0].payload?.role, "user");
     assertEquals(inserts("user_companies")[0].payload?.company_id, "company-1");
+  },
+});
+
+Deno.test({
+  name: "convite de admin grava o papel minusculo que o banco reconhece",
+  ignore,
+  fn: async () => {
+    resetJanela();
+    resetState(seed());
+
+    const res = await handleRequest!(pedido({ email: "chefe@empresa.com", role: "Admin" }));
+    const body = await res.json();
+
+    assertEquals(res.status, 200);
+    assertEquals(body.role, "admin");
+    assertEquals(upserts("user_roles")[0].payload, { user_id: "convidado-1", role: "admin" });
+    // O papel gravado e 'admin'; nunca 'Admin', que o banco nao reconhece.
+    assertEquals(
+      upserts("user_roles").some((c) => String(c.payload?.role) !== "admin"),
+      false
+    );
+    assertEquals(state.deletedUsers, []);
   },
 });
 

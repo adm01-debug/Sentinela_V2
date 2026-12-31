@@ -30,7 +30,7 @@ import { ROUTES } from "@/constants/routes";
 // 'Admin'. A edge valida a lista completa de papeis do enum.
 const PAPERS = [
   { value: "user", label: "Usuário", hint: "Acesso às telas do dia a dia" },
-  { value: "Admin", label: "Administrador", hint: "Gerencia usuários, papéis e configurações" },
+  { value: "admin", label: "Administrador", hint: "Gerencia usuários, papéis e configurações" },
 ];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
