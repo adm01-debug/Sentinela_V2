@@ -156,7 +156,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque a tela de permissões já existe e só falta fazê-la valer; o gestor pode ganhar acesso depois, por marcação.
 - **Etapas bloqueadas:** E039, E040, E042
 - **Sem resposta:** As PRs do banco ficam abertas, sem aplicar. O convite de usuário é corrigido mesmo assim.
-- **Resposta:** (quem, quando)
+- **Resposta:** (quem, quando) E039 no caminho seguro: migration `20270102090000_espelhos_leitura_admin.sql` (ramo `copilot/feat-e039-espelhos-leitura-261232-0200`) restringe a leitura das cinco bases espelho a `admin`; PR sem merge e sem aplicar, aguardando o sim do dono (R3).
 
 ## D14 — O Sentinela é só da Promo Brindes ou será vendido a outras empresas?
 
