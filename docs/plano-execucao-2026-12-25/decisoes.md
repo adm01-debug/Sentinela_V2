@@ -471,7 +471,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque o texto fica verdadeiro hoje e não impede contratar depois.
 - **Etapas bloqueadas:** E033
 - **Sem resposta:** As telas mudam de nome; nenhum dado é enviado a fornecedor de IA.
-- **Resposta:** (quem, quando)
+- **Resposta:** (caminho seguro, E033) Textos renomeados para "Análise automática", "Recomendações automáticas" e "Sinais da análise automática": as telas usam só regras e estatística. Falta a palavra do dono.
 
 ## D41 — Você quer ver a produtividade do dia hora a hora?
 

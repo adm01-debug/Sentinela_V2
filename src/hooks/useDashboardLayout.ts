@@ -34,7 +34,7 @@ const DEFAULT_WIDGETS: DashboardWidget[] = [
   {
     id: "insights",
     type: "custom",
-    title: "Insights de IA",
+    title: "Sinais da análise automática",
     position: { x: 0, y: 1, w: 2, h: 1 },
     visible: true,
     size: "full",
