@@ -66,7 +66,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | DK-0036 | Agente nunca provado em máquina real: gravação, captura e ao… | ⚠️ | E080, E081, E082 · D10 |
 | DK-0047 | RESOLVIDO (E028) | E028 | E028 |
 | DK-0050 | Instalador .rpm falha no CI e o passo fica verde | 🟨 | E015, E089 · D07 |
-| DP-0024 | Eliminação de dados do titular sempre falha: consulta coluna… | 🟨 | E053 |
+| DP-0024 | Eliminação de dados do titular sempre falha: consulta coluna… | RESOLVIDO (E053) | E053 |
 | DP-0024b | Lista de expurgo LGPD está desatualizada e pula tabelas em… | 🟨 | E054, E055 · D18 |
 | DP-0026 | `DATA_PRIVACY` nega consentimento que existe e promete expurgo… | 📄 | E179 |
 | DR-0016 | Nenhum backup foi restaurado e nenhum simulado de desastre foi… | ❌ | E163 · D15 |
