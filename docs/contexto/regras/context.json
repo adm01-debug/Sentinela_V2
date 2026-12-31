@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "99dd019d98043667796b274ecc6a251d86bb0558",
+  "sha": "9a027e254d20532796772caf20f47e441152f8b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-31 08:54 UTC",
+  "generated_at": "2026-12-31 09:19 UTC",
   "files_total": 2534,
   "code_files": 1847,
   "code_lines": 282078
@@ -142033,10 +142033,19 @@
   }
  },
  "git": {
-  "sha": "99dd019d98043667796b274ecc6a251d86bb0558",
+  "sha": "9a027e254d20532796772caf20f47e441152f8b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "9a027e254",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): destino do PullToRefresh fechado no inventario (#1068)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
    {
     "sha": "99dd019d9",
     "date": "2026-12-31",
@@ -142432,32 +142441,12 @@
      "src/pages/admin/ViolationRulesPage.tsx",
      "src/pages/dev/DesignSystemPage.tsx"
     ]
-   },
-   {
-    "sha": "4ac6fc516",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: nome canonico das 94 rotas em uma unica fonte (E125) (#1037)",
-    "files": [
-     "src/components/AppSidebar.tsx",
-     "src/components/CommandPalette.tsx",
-     "src/components/layout/BottomNav.tsx",
-     "src/components/layout/Breadcrumbs.tsx",
-     "src/components/layout/PageHeader.tsx",
-     "src/constants/route-names.ts",
-     "src/hooks/useDocumentTitle.ts",
-     "src/pages/admin/DisasterRecoveryPage.tsx",
-     "src/pages/admin/DlpFingerprintsPage.tsx",
-     "src/pages/admin/EdgeFunctionDashboard.tsx",
-     "src/test/breadcrumbs.test.tsx",
-     "src/test/route-names.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/garimpo/INVENTARIO.md",
-    3
+    4
    ],
    [
     "scripts/ci/orphan-baseline.json",
@@ -142504,18 +142493,6 @@
     2
    ],
    [
-    "src/components/AppSidebar.tsx",
-    2
-   ],
-   [
-    "src/components/CommandPalette.tsx",
-    2
-   ],
-   [
-    "src/constants/route-names.ts",
-    2
-   ],
-   [
     "src/pages/UsersPage.tsx",
     2
    ],
@@ -142524,15 +142501,27 @@
     2
    ],
    [
-    "src/test/route-names.test.ts",
-    2
-   ],
-   [
-    "src/pages/admin/DlpFingerprintsPage.tsx",
-    2
-   ],
-   [
     "src/hooks/__tests__/useAlertSettings.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/send-email-notification/emailRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-email-notification/emailRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-email-notification/index.ts",
+    1
+   ],
+   [
+    "src/components/__tests__/AlertSettingsPanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAlert.ts",
     1
    ]
   ]
