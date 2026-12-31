@@ -248,13 +248,15 @@ describe("useCompliance", () => {
 
     const { counts, compliancePercentage, rules } = result.current;
     expect(counts.total).toBe(rules.length);
-    expect(counts.compliant + counts.partial + counts.nonCompliant).toBe(rules.length);
+    expect(counts.compliant + counts.partial + counts.nonCompliant + counts.naoAplicavel).toBe(rules.length);
     expect(counts.nonCompliant).toBeGreaterThan(0);
+    // Bloqueio por pais nao e aplicado por nenhuma edge: sai da conta de parcial.
+    expect(counts.naoAplicavel).toBe(1);
     expect(compliancePercentage).toBe(Math.round((counts.compliant / rules.length) * 100));
     // Com banco vazio o painel NAO pode anunciar conformidade alta: antes, 4
     // itens fixos em "conforme" garantiam 40% sem medir nada.
     expect(compliancePercentage).toBeLessThan(40);
-    expect(counts.measured).toBe(8);
+    expect(counts.measured).toBe(7);
   });
 
   it("consulta negada aparece como tal, nao como conformidade", async () => {

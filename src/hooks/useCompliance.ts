@@ -22,7 +22,9 @@ import { supabase } from "@/integrations/supabase/client";
  * exatamente o que invalida um painel de compliance numa auditoria.
  */
 
-export type ComplianceStatus = "compliant" | "non-compliant" | "partial";
+// "nao-aplicavel": o controle existe na lista, mas nada no sistema o aplica
+// (ex.: bloqueio por pais, cuja funcao do banco nao tem chamador nenhum).
+export type ComplianceStatus = "compliant" | "non-compliant" | "partial" | "nao-aplicavel";
 export type ComplianceSource = "medido" | "plataforma" | "nao_verificavel";
 
 export interface ComplianceRule {
@@ -111,8 +113,6 @@ export function useCompliance() {
         supabase.from("policy_acknowledgments").select("id", { count: "exact", head: true }),
         // 1 — auditoria de configuracao
         supabase.from("settings_audit_log").select("id", { count: "exact", head: true }),
-        // 2 — geobloqueio
-        supabase.from("geo_blocking_settings").select("enabled").maybeSingle(),
         // 3 — papeis atribuidos (RBAC em uso)
         supabase.from("user_roles").select("id", { count: "exact", head: true }),
         // 4 — politicas de retencao ATIVAS: e a tabela que a edge
@@ -136,17 +136,16 @@ export function useCompliance() {
 
       const policyAcks = countOf(checks[0]);
       const settingsAudit = countOf(checks[1]);
-      const geo = dataOf<{ enabled: boolean | null }>(checks[2]);
-      const userRoles = countOf(checks[3]);
-      const retention = countOf(checks[4]);
+      const userRoles = countOf(checks[2]);
+      const retention = countOf(checks[3]);
       const retentionRows =
-        dataOf<Array<{ data_type: string | null; retention_days: number | null }>>(checks[4]) ?? [];
-      const enabledPolicies = countOf(checks[5]);
-      const auditLogs = countOf(checks[6]);
+        dataOf<Array<{ data_type: string | null; retention_days: number | null }>>(checks[3]) ?? [];
+      const enabledPolicies = countOf(checks[4]);
+      const auditLogs = countOf(checks[5]);
       const deleteEdge =
-        checks[7].status === "fulfilled" ? (checks[7].value as boolean | null) : null;
+        checks[6].status === "fulfilled" ? (checks[6].value as boolean | null) : null;
       const chain =
-        checks[8].status === "fulfilled" ? (checks[8].value as AuditChainStatus | null) : null;
+        checks[7].status === "fulfilled" ? (checks[7].value as AuditChainStatus | null) : null;
 
       const semLeitura = "consulta negada ou indisponível (sem permissão ou tabela ausente)";
 
@@ -288,17 +287,17 @@ export function useCompliance() {
                 : "não foi possível consultar o gateway (VITE_SUPABASE_URL ausente ou rede bloqueada)",
         },
         {
-          name: "Geobloqueio",
-          category: "Segurança",
-          description: "Restrição de acesso por localização geográfica",
-          source: "medido",
-          status: geo?.enabled ? "compliant" : "partial",
+          name: "Bloqueio por Pais",
+          category: "Seguran?a",
+          description: "Restri??o de acesso por localiza??o geogr?fica",
+          // A funcao `is_country_blocked` existe no banco e NENHUMA edge a
+          // chama: nenhum login nem envio de agente passa pelo filtro. Mostrar
+          // como pendente fazia o painel cobrar uma protecao que nao depende de
+          // configuracao, e sim de codigo que ainda nao existe.
+          source: "nao_verificavel",
+          status: "nao-aplicavel",
           evidence:
-            geo === null
-              ? semLeitura
-              : geo.enabled
-                ? "geo_blocking_settings.enabled = true"
-                : "geo_blocking_settings.enabled = false",
+            "nada aplica o bloqueio: is_country_blocked nao tem chamador ? o filtro por pa?s n?o est? em uso",
         },
       ];
 
@@ -313,11 +312,13 @@ export function useCompliance() {
   const counts = useMemo(() => {
     const compliant = rules.filter((r) => r.status === "compliant").length;
     const nonCompliant = rules.filter((r) => r.status === "non-compliant").length;
+    const naoAplicavel = rules.filter((r) => r.status === "nao-aplicavel").length;
     return {
       total: rules.length,
       compliant,
-      partial: rules.length - compliant - nonCompliant,
+      partial: rules.length - compliant - nonCompliant - naoAplicavel,
       nonCompliant,
+      naoAplicavel,
       /** Itens cujo status vem de medicao real, nao de garantia da plataforma. */
       measured: rules.filter((r) => r.source === "medido").length,
     };

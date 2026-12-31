@@ -22,7 +22,7 @@ const LEVEL_CLASS: Record<string, string> = {
 
 /**
  * Nota da CONFIGURACAO GLOBAL de seguranca (user_roles, blocked_ips,
- * geo_blocking_settings, webauthn_credentials, security_policies,
+ * webauthn_credentials, security_policies,
  * settings_audit_log). Diferente da nota por usuario do
  * UnifiedSecurityPanel, que mede MFA/sessoes/dispositivos do proprio gestor.
  */

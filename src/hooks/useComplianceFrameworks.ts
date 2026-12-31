@@ -223,18 +223,12 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
     state: "met",
     detail: "garantia da plataforma (Supabase): TLS obrigatório e volume criptografado",
   }),
-  geo_blocking_enabled: async () => {
-    const { data, error } = await supabase
-      .from("geo_blocking_settings")
-      .select("enabled, mode")
-      .maybeSingle();
-    if (error) return { state: "unknown", detail: "geo_blocking_settings indisponível" };
-    const row = data as { enabled: boolean | null; mode: string | null } | null;
-    if (!row) return { state: "not_met", detail: "geobloqueio sem configuração" };
-    return row.enabled
-      ? { state: "met", detail: `geobloqueio ativo (modo ${row.mode ?? "?"})` }
-      : { state: "not_met", detail: "geobloqueio desligado" };
-  },
+  geo_blocking_enabled: async () => ({
+    // O controle existe na lista, mas nada o aplica: is_country_blocked nao tem
+    // chamador em edge nenhuma e o painel saiu da tela na E050.
+    state: "not_applicable",
+    detail: "bloqueio por pais nao e aplicado por nenhuma edge (funcao sem chamador)",
+  }),
   mitre_mapping: async () => {
     const { count, error } = await db
       .from("incident_mitre_mapping")

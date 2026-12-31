@@ -15,7 +15,6 @@ import {
   Key,
   Monitor,
   MapPin,
-  Globe,
   type LucideIcon,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
@@ -38,7 +37,6 @@ import { UnifiedMFAPanel } from "./UnifiedMFAPanel";
 import { KnownDevicesPanel } from "./KnownDevicesPanel";
 import { NotificationSettings } from "./NotificationSettings";
 import { IPWhitelistManager } from "./IPWhitelistManager";
-import { GeoBlockingManager } from "./GeoBlockingManager";
 import { queryKeys, queryPresets } from "@/lib/queryClient";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -87,7 +85,6 @@ const TABS = [
   { value: "sessions", label: "Sessões", icon: Activity },
   { value: "alerts", label: "Alertas", icon: Bell },
   { value: "whitelist", label: "IP Whitelist", icon: MapPin },
-  { value: "geo", label: "Geo", icon: Globe },
   { value: "notifications", label: "Push", icon: Bell },
 ] as const;
 
@@ -272,7 +269,7 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <ScrollArea className="w-full">
-          <TabsList className="inline-flex md:grid md:w-full md:grid-cols-9">
+          <TabsList className="inline-flex md:grid md:w-full md:grid-cols-8">
             {TABS.map(({ value, label, icon: Icon }) => (
               <TabsTrigger
                 key={value}
@@ -324,9 +321,6 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
         </TabsContent>
         <TabsContent value="whitelist">
           <IPWhitelistManager />
-        </TabsContent>
-        <TabsContent value="geo">
-          <GeoBlockingManager />
         </TabsContent>
         <TabsContent value="notifications">
           <NotificationSettings />

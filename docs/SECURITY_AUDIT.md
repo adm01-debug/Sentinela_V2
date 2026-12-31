@@ -64,3 +64,21 @@ nao descrevem o Sentinela. O que o repositorio tem de fato, com a evidencia:
 - **Snyk** — so roda se o secret `SNYK_TOKEN` existir.
 - **SonarQube, OWASP ZAP, Trivy** — listados na versao anterior deste doc, **nao existem** em nenhum
   workflow nem script.
+
+## Bloqueio por pais (E050)
+
+O painel `GeoBlockingManager` e o hook `useGeoBlocking` foram retirados da tela em 07/12/2026
+(etapa E050, decisao D02 pelo caminho seguro de retirada). O motivo e medido, nao suposto:
+`geo_blocking_settings` e gravada, mas a funcao `is_country_blocked` nao tem chamador em
+nenhuma edge function ? o bloqueio nunca era aplicado. No painel unificado de seguranca:
+
+- saiu a aba "Geo" (e as chaves de VPN, proxy e Tor);
+- o item "Bloqueio por Pais" do compliance deixou de contar como parcial e aparece como
+  `nao-aplicavel`;
+- `useSecurityScore` nao consulta mais `geo_blocking_settings` (o peso foi redistribuido
+  entre RBAC, IP Blocking, MFA, politicas e auditoria);
+- `geo_blocking_enabled` no `useComplianceFrameworks` responde `not_applicable`.
+
+As tabelas `geo_blocking_settings` e `geo_blocks` e a funcao `is_country_blocked` continuam no
+banco (a remocao de objeto sem uso e a etapa PI-0179). Para religar o bloqueio, primeiro medir
+em edge de teste qual cabecalho traz o pais e criar o chamador.

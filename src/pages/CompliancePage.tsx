@@ -49,6 +49,7 @@ export default function CompliancePage() {
         { name: "Conforme", value: counts.compliant, color: colors.success },
         { name: "Parcial", value: counts.partial, color: colors.warning },
         { name: "Não conforme", value: counts.nonCompliant, color: colors.destructive },
+        { name: "Não aplicável", value: counts.naoAplicavel, color: colors.muted },
       ].filter((d) => d.value > 0),
     [counts, colors]
   );
@@ -284,7 +285,9 @@ export default function CompliancePage() {
                   ? "Conforme"
                   : item.status === "non-compliant"
                     ? "Não conforme"
-                    : "Parcial"}
+                    : item.status === "nao-aplicavel"
+                      ? "Não aplicável"
+                      : "Parcial"}
               </Badge>
             </CardContent>
           </Card>
