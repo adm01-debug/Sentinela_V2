@@ -48,7 +48,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque o bloqueio ligado para todos apaga imagem copiada e barra pendrive de quem trabalha com arte.
 - **Etapas bloqueadas:** E029, E077, E093, E095
 - **Sem resposta:** Tudo só avisa, os bloqueios ficam desligados e a tela de sites continua com o aviso de que nada é bloqueado.
-- **Resposta:** (quem, quando)
+- **Resposta:** sem resposta do dono. Caminho seguro aplicado em E029 (ramo copilot/fix-e029-regras-honestas-261231-2000, commit 8d1eca799): tudo so avisa (opcao A), bloqueio desligado, tela de sites fora do menu e da paleta com a rota antiga redirecionando para /violations; a tabela internet_access_rules foi mantida.
 
 ## D05 — Quem será gravado, com que aviso na tela, e como cada pessoa confirma que sabe?
 
