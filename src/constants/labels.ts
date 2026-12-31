@@ -135,6 +135,7 @@ export const REPORT_TYPE: Record<string, string> = {
   custom: "Personalizado",
   summary: "Resumo",
   detail: "Detalhado",
+  forensic_case: "Caso forense",
 };
 
 export const REPORT_STATUS: Record<string, string> = {

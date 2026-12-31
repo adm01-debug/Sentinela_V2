@@ -168,7 +168,7 @@ export const AppRoutes = () => (
 
         {/* Portal PUBLICO de verificacao de relatorio. Estava dentro do bloco
             AuthGuard + MFAGuard, entao o QR impresso no PDF
-            (src/utils/violationsPdf.ts:495) levava o auditor externo para
+            (edge issue-forensic-report) levava o auditor externo para
             /auth. A verificacao em si passa pela edge publica `verify-report`,
             porque a tabela e fechada por RLS. */}
         <Route path="/verify-report" element={<VerifyReportPage />} />

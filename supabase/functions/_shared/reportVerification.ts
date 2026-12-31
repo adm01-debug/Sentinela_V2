@@ -1,8 +1,8 @@
 /**
  * Regras do portal publico de verificacao de relatorio.
  *
- * Por que existe: o PDF de violacoes imprime um QR apontando para
- * `/verify-report?id=...&sig=...` (src/utils/violationsPdf.ts:495), para um
+ * Por que existe: o laudo de caso forense (issue-forensic-report) leva um QR para
+ * `/verify-report?id=...&sig=...`, para um
  * auditor externo conferir que o documento nao foi adulterado. Duas coisas
  * impediam isso de funcionar:
  *
