@@ -82,9 +82,9 @@ interface OsmMapProps {
 
 const TONE_CLASS: Record<NonNullable<OsmMapMarker["tone"]>, string> = {
   default: "bg-primary text-primary-foreground",
-  online: "bg-emerald-600 text-white",
+  online: "bg-success text-success-foreground",
   offline: "bg-muted-foreground text-white",
-  activity: "bg-amber-500 text-white",
+  activity: "bg-warning text-warning-foreground",
 };
 
 function clamp(value: number, min: number, max: number) {
@@ -358,14 +358,14 @@ export function OsmMap({
     return (
       <div
         className={cn(
-          "bg-muted/40 flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-lg border text-center",
+          "bg-muted/40 flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-md border text-center",
           className
         )}
         data-testid="osm-map-empty"
       >
         <MapPin className="text-muted-foreground h-10 w-10" aria-hidden="true" />
         <p className="text-muted-foreground text-sm">
-          Nenhum ponto com localizacao para exibir no mapa.
+          Nenhum ponto com localização para exibir no mapa.
         </p>
       </div>
     );
@@ -374,7 +374,7 @@ export function OsmMap({
   return (
     <div
       className={cn(
-        "bg-muted relative aspect-video w-full touch-none overflow-hidden rounded-lg border",
+        "bg-muted relative aspect-video w-full touch-none overflow-hidden rounded-sm border",
         onMapClick && "cursor-crosshair",
         className
       )}
@@ -443,7 +443,7 @@ export function OsmMap({
             title={marker.description ? `${marker.label} - ${marker.description}` : marker.label}
             data-testid="osm-map-marker"
             className={cn(
-              "absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white text-[10px] font-medium shadow-md transition-transform",
+              "absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white text-xs font-medium shadow-md transition-transform",
               "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
               isSelected ? "ring-primary scale-125 ring-2 ring-offset-1" : "hover:scale-110",
               TONE_CLASS[marker.tone ?? "default"],
@@ -460,9 +460,9 @@ export function OsmMap({
       <div className="absolute top-2 right-2 flex flex-col gap-1">
         <Button
           type="button"
-          size="icon"
+          size="icon-sm"
           variant="secondary"
-          className="h-8 w-8"
+          className=""
           onClick={() => zoomBy(1)}
           disabled={zoom >= MAX_ZOOM}
           aria-label="Aproximar"
@@ -471,9 +471,9 @@ export function OsmMap({
         </Button>
         <Button
           type="button"
-          size="icon"
+          size="icon-sm"
           variant="secondary"
-          className="h-8 w-8"
+          className=""
           onClick={() => zoomBy(-1)}
           disabled={zoom <= MIN_ZOOM}
           aria-label="Afastar"
@@ -487,7 +487,7 @@ export function OsmMap({
         target="_blank"
         rel="noreferrer"
         data-testid="osm-map-attribution"
-        className="bg-background/80 text-muted-foreground absolute right-1 bottom-1 rounded px-1 text-[10px] hover:underline"
+        className="bg-background/80 text-muted-foreground absolute right-1 bottom-1 rounded-sm px-1 text-xs hover:underline"
       >
         {attribution.label}
       </a>

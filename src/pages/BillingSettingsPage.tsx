@@ -17,6 +17,7 @@ import {
   type PlanKey as PlanRequestKey,
   usePlanChangeRequests,
 } from "@/hooks/usePlanChangeRequests";
+import { label, PLAN } from "@/constants/labels";
 
 type PlanKey = "free" | "starter" | "professional" | "enterprise";
 
@@ -173,7 +174,7 @@ export default function BillingSettingsPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-1 text-sm">
-            <p className="font-medium capitalize">{subscription.plan}</p>
+            <p className="font-medium">{label(PLAN, subscription.plan)}</p>
             {subscription.currentPeriodEnd && (
               <p className="text-muted-foreground">
                 Período atual até{" "}
@@ -201,8 +202,7 @@ export default function BillingSettingsPage() {
           <CardContent className="flex flex-col gap-3 text-sm sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1">
               <p>
-                Plano solicitado:{" "}
-                <strong className="capitalize">{pendingRequest.requested_plan}</strong>
+                Plano solicitado: <strong>{label(PLAN, pendingRequest.requested_plan)}</strong>
               </p>
               <p className="text-muted-foreground">
                 Registrada em {new Date(pendingRequest.created_at).toLocaleString("pt-BR")}

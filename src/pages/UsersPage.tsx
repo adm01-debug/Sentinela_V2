@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Plus, Search, MoreVertical, Mail, Shield, Trash2, Download } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { Plus, MoreVertical, Mail, Shield, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -25,12 +25,32 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useUsers, useDeleteUser } from "@/hooks/useUsers";
 import { ErrorEmptyState } from "@/components/EmptyStates";
-import { useExport } from "@/hooks/useExport";
 import { useToast } from "@/hooks/use-toast";
 import { ROUTES, generateRoute } from "@/constants/routes";
+import { label, ROLE } from "@/constants/labels";
+
+import { SearchInput } from "@/components/ui/SearchInput";
+const roleNameOf = (user: { role?: unknown }) => {
+  const papel = user.role;
+  if (papel && typeof papel === "object") {
+    return String((papel as { name?: string }).name || "");
+  }
+  return String(papel || "");
+};
 
 export default function UsersPage() {
-  const [search, setSearch] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("q") ?? "";
+  const setSearch = (value: string) =>
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value) next.delete("q");
+        else next.set("q", value);
+        return next;
+      },
+      { replace: true }
+    );
   const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
   const { data: users, isError: usersError, refetch: refetchUsers } = useUsers();
   const { toast } = useToast();
@@ -38,20 +58,6 @@ export default function UsersPage() {
   const filtered = (users || []).filter(
     (u) => !search || u.name?.toLowerCase().includes(search.toLowerCase())
   );
-
-  const { exportCSV: exportarCSV } = useExport<Record<string, unknown>>();
-  const exportarUsuarios = (linhas: typeof filtered) =>
-    exportarCSV(
-      linhas.map((u) => ({
-        nome: u.name ?? "",
-        email: u.email ?? "",
-        perfil:
-          typeof u.role === "object"
-            ? String((u.role as { name?: string })?.name ?? "")
-            : String(u.role ?? ""),
-      })),
-      { filename: "usuarios" }
-    );
 
   const handleDelete = () => {
     if (!deletingUserId) return;
@@ -73,59 +79,45 @@ export default function UsersPage() {
         title="Usuários"
         showBackButton={false}
         actions={
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              className="h-9 gap-2"
-              onClick={() => exportarUsuarios(filtered)}
-              disabled={filtered.length === 0}
-            >
-              <Download className="h-4 w-4" />
-              Exportar
+          <Link to={ROUTES.ADMIN_USER_INVITE}>
+            <Button size="sm" className="gap-2">
+              <Plus className="h-4 w-4" />
+              Convidar
             </Button>
-            <Link to={ROUTES.ADMIN_USER_INVITE}>
-              <Button className="h-9 gap-2">
-                <Plus className="h-4 w-4" />
-                Convidar
-              </Button>
-            </Link>
-          </div>
+          </Link>
         }
       />
 
-      <div className="relative max-w-md">
-        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-        <Input
-          placeholder="Buscar usuários..."
-          className="pl-9"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
+      <SearchInput
+        className="max-w-md"
+        value={search}
+        onChange={(v) => setSearch(v)}
+        placeholder="Buscar usuários..."
+      />
 
       <Card>
         <CardContent className="divide-y p-0">
           {filtered.map((user) => (
-            <div key={user.id} className="hover:bg-accent/50 flex items-center justify-between p-4">
+            <div key={user.id} className="hover:bg-muted/50 flex items-center justify-between p-4">
               <Link
                 to={generateRoute.adminUser(user.id)}
-                className="flex flex-1 items-center gap-4"
+                className="flex min-w-0 flex-1 items-center gap-4"
               >
                 <Avatar>
                   <AvatarImage src={user.avatar ?? undefined} />
                   <AvatarFallback>{user.name?.charAt(0)}</AvatarFallback>
                 </Avatar>
-                <div>
-                  <p className="font-medium">{user.name}</p>
-                  <p className="text-muted-foreground text-sm">{user.email}</p>
+                <div className="min-w-0">
+                  <p className="truncate font-medium" title={user.name}>
+                    {user.name}
+                  </p>
+                  <p className="text-muted-foreground truncate text-sm" title={user.email}>
+                    {user.email}
+                  </p>
                 </div>
               </Link>
-              <div className="flex items-center gap-4">
-                <Badge>
-                  {typeof user.role === "object"
-                    ? String((user.role as { name?: string })?.name || "")
-                    : String(user.role || "")}
-                </Badge>
+              <div className="ml-4 flex shrink-0 items-center gap-4">
+                <Badge>{label(ROLE, roleNameOf(user))}</Badge>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon">
@@ -192,7 +184,7 @@ export default function UsersPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={handleDelete}
               disabled={deleteUser.isPending}
             >

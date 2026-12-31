@@ -4,7 +4,6 @@ import {
   Users,
   Package,
   RefreshCw,
-  Search,
   AlertCircle,
   CheckCircle2,
   UserRound,
@@ -12,7 +11,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -33,6 +32,8 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { DataError } from "@/components/ui/DataState";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   useEmpresasEspelho,
   useColaboradoresEspelho,
@@ -58,10 +59,10 @@ const PAPEL_VARIANTE: Record<PapelEmpresa, "default" | "secondary" | "outline"> 
 };
 
 const STATUS_RUN = {
-  sucesso: { icone: CheckCircle2, classe: "text-green-600", rotulo: "Sucesso" },
-  parcial: { icone: AlertCircle, classe: "text-amber-600", rotulo: "Parcial" },
-  falha: { icone: AlertCircle, classe: "text-red-600", rotulo: "Falha" },
-  em_andamento: { icone: RefreshCw, classe: "text-blue-600", rotulo: "Em andamento" },
+  sucesso: { icone: CheckCircle2, classe: "text-success-text", rotulo: "Sucesso" },
+  parcial: { icone: AlertCircle, classe: "text-warning-text", rotulo: "Parcial" },
+  falha: { icone: AlertCircle, classe: "text-destructive", rotulo: "Falha" },
+  em_andamento: { icone: RefreshCw, classe: "text-info-text", rotulo: "Em andamento" },
 } as const;
 
 function formatarData(iso: string | null): string {
@@ -204,7 +205,7 @@ export default function FontesSincronizacaoPage() {
   const [buscaProduto, setBuscaProduto] = useState("");
 
   const empresas = useEmpresasEspelho({ busca: buscaEmpresa });
-  const colaboradores = useColaboradoresEspelho(buscaColaborador);
+  const funcionários = useColaboradoresEspelho(buscaColaborador);
   const produtos = useProdutosEspelho(buscaProduto);
   const runs = useFontesSyncRuns();
 
@@ -220,7 +221,7 @@ export default function FontesSincronizacaoPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {[
           {
             fonte: "singu" as const,
@@ -231,7 +232,7 @@ export default function FontesSincronizacaoPage() {
           {
             fonte: "departamento_pessoal" as const,
             titulo: "Departamento Pessoal",
-            descricao: "Colaboradores e cargos",
+            descricao: "Funcionários e cargos",
             icone: Users,
           },
           {
@@ -257,6 +258,8 @@ export default function FontesSincronizacaoPage() {
               <CardContent className="text-sm">
                 {runs.isLoading ? (
                   <Skeleton className="h-4 w-32" />
+                ) : runs.isError ? (
+                  <p className="text-destructive text-xs">Não foi possível ler o status.</p>
                 ) : status && StatusIcone ? (
                   <div className="space-y-1">
                     <div className={`flex items-center gap-1.5 font-medium ${status.classe}`}>
@@ -269,7 +272,7 @@ export default function FontesSincronizacaoPage() {
                       {run?.registros_gravados ?? 0} registros ·{" "}
                       {formatarData(run?.finalizado_em ?? null)}
                     </p>
-                    {run?.erro && <p className="text-xs text-red-600">{run.erro}</p>}
+                    {run?.erro && <p className="text-destructive text-xs">{run.erro}</p>}
                   </div>
                 ) : (
                   <p className="text-muted-foreground">Nunca sincronizado</p>
@@ -283,7 +286,7 @@ export default function FontesSincronizacaoPage() {
       <Tabs defaultValue="empresas">
         <TabsList>
           <TabsTrigger value="empresas">Empresas e contatos</TabsTrigger>
-          <TabsTrigger value="colaboradores">Colaboradores</TabsTrigger>
+          <TabsTrigger value="funcionários">Funcionários</TabsTrigger>
           <TabsTrigger value="produtos">Catálogo</TabsTrigger>
           <TabsTrigger value="historico">Histórico</TabsTrigger>
         </TabsList>
@@ -295,15 +298,12 @@ export default function FontesSincronizacaoPage() {
               <CardDescription>
                 Clientes, fornecedores e transportadoras espelhados do Singu.
               </CardDescription>
-              <div className="relative mt-2 max-w-sm">
-                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
-                <Input
-                  placeholder="Buscar por razão social"
-                  className="pl-8"
-                  value={buscaEmpresa}
-                  onChange={(e) => setBuscaEmpresa(e.target.value)}
-                />
-              </div>
+              <SearchInput
+                className="mt-2 max-w-sm"
+                value={buscaEmpresa}
+                onChange={(v) => setBuscaEmpresa(v)}
+                placeholder="Buscar por razão social"
+              />
             </CardHeader>
             <CardContent>
               {empresas.isError ? (
@@ -326,7 +326,7 @@ export default function FontesSincronizacaoPage() {
                       <TableHead>Papéis</TableHead>
                       <TableHead>Contato</TableHead>
                       <TableHead>Local</TableHead>
-                      <TableHead>Contatos</TableHead>
+                      <TableHead>Ações</TableHead>
                       <TableHead>Sincronizado</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -376,36 +376,33 @@ export default function FontesSincronizacaoPage() {
           </Card>
         </TabsContent>
 
-        <TabsContent value="colaboradores">
+        <TabsContent value="funcionários">
           <Card>
             <CardHeader>
-              <CardTitle>Colaboradores</CardTitle>
+              <CardTitle>Funcionários</CardTitle>
               <CardDescription>
-                Colaboradores da Promo Brindes espelhados do Departamento Pessoal. CPF sempre
+                Funcionários da Promo Brindes espelhados do Departamento Pessoal. CPF sempre
                 mascarado.
               </CardDescription>
-              <div className="relative mt-2 max-w-sm">
-                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
-                <Input
-                  placeholder="Buscar por nome ou cargo"
-                  className="pl-8"
-                  value={buscaColaborador}
-                  onChange={(e) => setBuscaColaborador(e.target.value)}
-                />
-              </div>
+              <SearchInput
+                className="mt-2 max-w-sm"
+                value={buscaColaborador}
+                onChange={(v) => setBuscaColaborador(v)}
+                placeholder="Buscar por nome ou cargo"
+              />
             </CardHeader>
             <CardContent>
-              {colaboradores.isError ? (
+              {funcionários.isError ? (
                 <EmptyState
                   icon={<AlertCircle className="h-10 w-10" />}
-                  title="Não foi possível carregar os colaboradores"
+                  title="Não foi possível carregar os funcionários"
                   description="Verifique a conexão e tente novamente."
                 />
-              ) : !colaboradores.isLoading && (colaboradores.data ?? []).length === 0 ? (
+              ) : !funcionários.isLoading && (funcionários.data ?? []).length === 0 ? (
                 <EmptyState
                   icon={<Users className="h-10 w-10" />}
-                  title="Nenhum colaborador sincronizado"
-                  description="Os colaboradores aparecem aqui após a primeira sincronização do Departamento Pessoal."
+                  title="Nenhum funcionário sincronizado"
+                  description="Os funcionários aparecem aqui após a primeira sincronização do Departamento Pessoal."
                 />
               ) : (
                 <Table>
@@ -419,11 +416,11 @@ export default function FontesSincronizacaoPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {colaboradores.isLoading
+                    {funcionários.isLoading
                       ? Array.from({ length: 5 }).map((_, i) => (
                           <LinhaCarregando key={i} colunas={5} />
                         ))
-                      : (colaboradores.data ?? []).map((c) => (
+                      : (funcionários.data ?? []).map((c) => (
                           <TableRow key={c.id}>
                             <TableCell className="font-medium">{c.nome}</TableCell>
                             <TableCell className="text-sm">{c.cargo ?? "—"}</TableCell>
@@ -450,15 +447,12 @@ export default function FontesSincronizacaoPage() {
               <CardDescription>
                 Produtos e técnicas de personalização espelhados do Promo Gifts.
               </CardDescription>
-              <div className="relative mt-2 max-w-sm">
-                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
-                <Input
-                  placeholder="Buscar por nome ou SKU"
-                  className="pl-8"
-                  value={buscaProduto}
-                  onChange={(e) => setBuscaProduto(e.target.value)}
-                />
-              </div>
+              <SearchInput
+                className="mt-2 max-w-sm"
+                value={buscaProduto}
+                onChange={(v) => setBuscaProduto(v)}
+                placeholder="Buscar por nome ou SKU"
+              />
             </CardHeader>
             <CardContent>
               {produtos.isError ? (
@@ -530,6 +524,12 @@ export default function FontesSincronizacaoPage() {
                     <Skeleton key={i} className="h-10 w-full" />
                   ))}
                 </div>
+              ) : runs.isError ? (
+                <DataError
+                  title="Não foi possível ler o histórico"
+                  error={runs.error as Error}
+                  onRetry={() => void runs.refetch()}
+                />
               ) : (runs.data ?? []).length === 0 ? (
                 <EmptyState
                   icon={<RefreshCw className="h-10 w-10" />}

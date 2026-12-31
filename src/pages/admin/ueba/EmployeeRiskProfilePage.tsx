@@ -1,5 +1,5 @@
-import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, ExternalLink, Activity, Target } from "lucide-react";
+import { useParams } from "react-router-dom";
+import { ExternalLink, Activity, Target } from "lucide-react";
 import {
   LineChart,
   Line,
@@ -11,9 +11,10 @@ import {
   ReferenceLine,
 } from "recharts";
 import { format } from "date-fns";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorEmptyState } from "@/components/EmptyStates";
-import { Button } from "@/components/ui/button";
+
 import { Badge } from "@/components/ui/badge";
 import { PageTransition } from "@/components/PageTransition";
 import { RiskScoreBadge } from "@/components/ueba/RiskScoreBadge";
@@ -21,10 +22,10 @@ import { useRiskScores } from "@/hooks/useRiskScores";
 import { useBehavioralBaseline } from "@/hooks/useBehavioralBaseline";
 import { useMitreTechniques } from "@/hooks/useMitreTechniques";
 import { useChartColors } from "@/hooks/useChartColors";
+import { formatNumber } from "@/lib/utils/number";
 
 export const EmployeeRiskProfilePage = () => {
   const { employeeId } = useParams<{ employeeId: string }>();
-  const navigate = useNavigate();
   const colors = useChartColors();
   const { scores, loading, error, refresh } = useRiskScores(employeeId, 30);
   const { baselines } = useBehavioralBaseline(employeeId);
@@ -32,7 +33,7 @@ export const EmployeeRiskProfilePage = () => {
 
   const latest = scores[0];
   const timeline = [...scores].reverse().map((s) => ({
-    date: format(new Date(s.calculated_at), "MM/dd HH:mm"),
+    date: format(new Date(s.calculated_at), "dd/MM"),
     score: s.score,
   }));
 
@@ -42,35 +43,22 @@ export const EmployeeRiskProfilePage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => navigate("/admin/ueba")}
-            className="gap-2"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Voltar
-          </Button>
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">Perfil de Risco</h1>
-            <p className="text-muted-foreground text-sm">Análise comportamental detalhada</p>
-          </div>
-          {latest && (
-            <RiskScoreBadge
-              score={latest.score}
-              level={latest.level}
-              size="lg"
-              className="ml-auto"
-            />
-          )}
-        </div>
+        <PageHeader
+          title="Perfil de Risco"
+          description="Análise comportamental detalhada"
+          backFallback="/admin/ueba"
+          actions={
+            latest ? (
+              <RiskScoreBadge score={latest.score} level={latest.level} size="lg" />
+            ) : undefined
+          }
+        />
 
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-sm font-medium">
               <Activity className="h-4 w-4" />
-              Timeline de Risk Score (últimos {scores.length} cálculos)
+              Linha do tempo de pontuação de risco (últimos {scores.length} cálculos)
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -93,12 +81,12 @@ export const EmployeeRiskProfilePage = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                     <XAxis
                       dataKey="date"
-                      tick={{ fill: colors.muted, fontSize: 10 }}
+                      tick={{ fill: colors.muted, fontSize: 12 }}
                       stroke={colors.border}
                     />
                     <YAxis
                       domain={[0, 100]}
-                      tick={{ fill: colors.muted, fontSize: 11 }}
+                      tick={{ fill: colors.muted, fontSize: 12 }}
                       stroke={colors.border}
                     />
                     <Tooltip
@@ -109,7 +97,7 @@ export const EmployeeRiskProfilePage = () => {
                       }}
                     />
                     <ReferenceLine y={26} stroke={colors.warning} strokeDasharray="3 3" />
-                    <ReferenceLine y={51} stroke="#f97316" strokeDasharray="3 3" />
+                    <ReferenceLine y={51} stroke={colors.warning} strokeDasharray="3 3" />
                     <ReferenceLine y={76} stroke={colors.destructive} strokeDasharray="3 3" />
                     <Line
                       type="monotone"
@@ -150,8 +138,17 @@ export const EmployeeRiskProfilePage = () => {
                         </Badge>
                       </div>
                       <p className="text-muted-foreground text-xs">
-                        Atual: {f.current.toFixed(1)} · Baseline: {f.baseline_mean.toFixed(1)} ·
-                        Peso: {f.weight}
+                        Atual:{" "}
+                        {formatNumber(f.current, {
+                          minimumFractionDigits: 1,
+                          maximumFractionDigits: 1,
+                        })}{" "}
+                        · Baseline:{" "}
+                        {formatNumber(f.baseline_mean, {
+                          minimumFractionDigits: 1,
+                          maximumFractionDigits: 1,
+                        })}{" "}
+                        · Peso: {f.weight}
                       </p>
                     </div>
                   ))}
@@ -222,9 +219,19 @@ export const EmployeeRiskProfilePage = () => {
                       {b.feature_name.replace(/_/g, " ")}
                     </div>
                     <div className="text-muted-foreground mt-1">
-                      μ={b.mean.toFixed(1)} σ={b.std_dev.toFixed(1)} n={b.sample_size}
+                      μ=
+                      {formatNumber(b.mean, {
+                        minimumFractionDigits: 1,
+                        maximumFractionDigits: 1,
+                      })}{" "}
+                      σ=
+                      {formatNumber(b.std_dev, {
+                        minimumFractionDigits: 1,
+                        maximumFractionDigits: 1,
+                      })}{" "}
+                      n={b.sample_size}
                       {b.insufficient_data && (
-                        <Badge variant="outline" className="ml-1 text-[10px]">
+                        <Badge variant="outline" className="ml-1 text-xs">
                           low data
                         </Badge>
                       )}

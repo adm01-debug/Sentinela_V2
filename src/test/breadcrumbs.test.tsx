@@ -24,39 +24,54 @@ describe("Breadcrumbs Component", () => {
 
   it("shows home link on single-segment routes like /employees", () => {
     renderBreadcrumbs("/employees");
-    expect(screen.getByLabelText("breadcrumb")).toBeInTheDocument();
-    expect(screen.getByText("Colaboradores")).toBeInTheDocument();
+    expect(screen.getByLabelText("Trilha de navegação")).toBeInTheDocument();
+    expect(screen.getByText("Funcionários")).toBeInTheDocument();
   });
 
   it("shows home link on single-segment routes like /alerts", () => {
     renderBreadcrumbs("/alerts");
-    expect(screen.getByLabelText("breadcrumb")).toBeInTheDocument();
-    expect(screen.getByText("Alerts")).toBeInTheDocument();
+    expect(screen.getByLabelText("Trilha de navegação")).toBeInTheDocument();
+    expect(screen.getByText("Alertas")).toBeInTheDocument();
   });
 
   it("shows breadcrumbs for multi-segment routes", () => {
     renderBreadcrumbs("/admin/departments");
-    expect(screen.getByLabelText("breadcrumb")).toBeInTheDocument();
-    expect(screen.getByText("Departments")).toBeInTheDocument();
+    expect(screen.getByLabelText("Trilha de navegação")).toBeInTheDocument();
+    expect(screen.getByText("Departamentos")).toBeInTheDocument();
   });
 
   it("shows Home icon link", () => {
     renderBreadcrumbs("/admin/teams");
-    const homeLink = screen.getByLabelText("breadcrumb").querySelector('a[href="/"]');
+    const homeLink = screen.getByLabelText("Trilha de navegação").querySelector('a[href="/"]');
     expect(homeLink).toBeInTheDocument();
   });
 
   it("renders last crumb as non-link text", () => {
     renderBreadcrumbs("/admin/users");
-    const lastCrumb = screen.getByText("Users");
+    const lastCrumb = screen.getByText("Usuários");
     expect(lastCrumb.tagName).not.toBe("A");
     expect(lastCrumb).toHaveClass("font-medium");
   });
 
   it("renders intermediate crumbs as links", () => {
-    renderBreadcrumbs("/admin/roles");
-    const adminLink = screen.getByText("Admin");
-    expect(adminLink.tagName).toBe("A");
+    renderBreadcrumbs("/reports/123");
+    const reportsLink = screen.getByText("Relatórios");
+    expect(reportsLink.tagName).toBe("A");
+  });
+
+  it("nao transforma em link o trecho que nao tem pagina propria", () => {
+    renderBreadcrumbs("/admin/dlp/incidents");
+    // A trilha segue o mapa de pais (E125): grupo -> DLP -> tela.
+    expect(screen.queryByRole("link", { name: "Admin" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Dlp" })).toBeNull();
+    expect(screen.getByText("Monitoramento")).toBeInTheDocument();
+    expect(screen.getByText("Prevenção de vazamento (DLP)")).toBeInTheDocument();
+  });
+
+  it("mantem o link do caminho pai que existe de verdade", () => {
+    renderBreadcrumbs("/alerts/rules");
+    expect(screen.getByRole("link", { name: "Alertas" })).toBeInTheDocument();
+    expect(screen.getByText("Regras de alerta")).toBeInTheDocument();
   });
 
   it("handles unknown routes with capitalization", () => {
@@ -72,7 +87,7 @@ describe("Breadcrumbs Component", () => {
 
   it("has proper aria-label", () => {
     renderBreadcrumbs("/admin/teams");
-    expect(screen.getByLabelText("breadcrumb")).toBeInTheDocument();
+    expect(screen.getByLabelText("Trilha de navegação")).toBeInTheDocument();
   });
 
   it("accepts custom className", () => {

@@ -68,9 +68,9 @@ export function GeofenceMapEditor({
       <div className="flex flex-wrap items-center gap-2">
         <Button
           type="button"
-          size="sm"
+          size="icon-sm"
           variant={isDrawing ? "default" : "outline"}
-          className="h-7 gap-1 text-xs"
+          className="gap-1 text-xs"
           onClick={onToggleDrawing}
           aria-pressed={isDrawing}
         >
@@ -79,9 +79,9 @@ export function GeofenceMapEditor({
         </Button>
         <Button
           type="button"
-          size="sm"
+          size="xs"
           variant="outline"
-          className="h-7 gap-1 text-xs"
+          className="gap-1 text-xs"
           onClick={onRemoveLast}
           disabled={points.length === 0}
         >
@@ -90,9 +90,9 @@ export function GeofenceMapEditor({
         </Button>
         <Button
           type="button"
-          size="sm"
+          size="xs"
           variant="outline"
-          className="h-7 gap-1 text-xs"
+          className="gap-1 text-xs"
           onClick={onClear}
           disabled={points.length === 0}
         >

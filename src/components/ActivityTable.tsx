@@ -51,18 +51,20 @@ const ActivityTableBase = ({ activities, isLoading, isError, onRetry }: Props) =
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Time</TableHead>
-          <TableHead>Application</TableHead>
+          <TableHead>Horário</TableHead>
+          <TableHead>Aplicativo</TableHead>
           <TableHead>Funcionário</TableHead>
           <TableHead numeric>Duração</TableHead>
-          <TableHead>Type</TableHead>
+          <TableHead>Classificação</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {activities.map((a) => (
           <TableRow key={a.id}>
             <TableCell>{formatActivityTime(a.timestamp)}</TableCell>
-            <TableCell className="font-medium">{a.application || "Unknown app"}</TableCell>
+            <TableCell className="font-medium">
+              {a.application || "Aplicativo desconhecido"}
+            </TableCell>
             <TableCell
               className="text-muted-foreground max-w-[220px] truncate"
               title={a.employeeId}
@@ -74,7 +76,7 @@ const ActivityTableBase = ({ activities, isLoading, isError, onRetry }: Props) =
             </TableCell>
             <TableCell>
               <Badge variant={a.productive ? "success" : "secondary"}>
-                {a.productive ? "Productive" : "Unproductive"}
+                {a.productive ? "Produtivo" : "Improdutivo"}
               </Badge>
             </TableCell>
           </TableRow>

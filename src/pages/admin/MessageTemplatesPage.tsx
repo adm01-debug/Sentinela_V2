@@ -1,14 +1,5 @@
 import { useMemo, useState } from "react";
-import {
-  AlertCircle,
-  Copy,
-  Loader2,
-  MessageSquare,
-  Pencil,
-  Plus,
-  Search,
-  Trash2,
-} from "lucide-react";
+import { AlertCircle, Copy, Loader2, MessageSquare, Pencil, Plus, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import {
   AlertDialog,
@@ -51,6 +42,7 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   MessageTemplate,
   useCreateMessageTemplate,
@@ -63,27 +55,27 @@ import {
 
 const CHANNELS = [
   { value: "whatsapp", label: "WhatsApp" },
-  { value: "email", label: "E-mail" },
+  { value: "e-mail", label: "E-mail" },
   { value: "sms", label: "SMS" },
   { value: "push", label: "Push" },
 ];
 
 const TEMPLATE_TYPES = [
-  { value: "violation_alert", label: "Alerta de violacao" },
-  { value: "weekly_report", label: "Relatorio semanal" },
+  { value: "violation_alert", label: "Alerta de violação" },
+  { value: "weekly_report", label: "Relatório semanal" },
   { value: "welcome", label: "Boas-vindas" },
   { value: "reminder", label: "Lembrete" },
 ];
 
 const TEMPLATE_VARIABLES = [
-  { key: "{{employee_name}}", description: "Nome do funcionario" },
-  { key: "{{employee_email}}", description: "Email do funcionario" },
+  { key: "{{employee_name}}", description: "Nome do funcionário" },
+  { key: "{{employee_email}}", description: "E-mail do funcionário" },
   { key: "{{date}}", description: "Data atual" },
   { key: "{{time}}", description: "Hora atual" },
   { key: "{{company_name}}", description: "Nome da empresa" },
   { key: "{{manager_name}}", description: "Nome do gerente" },
-  { key: "{{violation_type}}", description: "Tipo de violacao" },
-  { key: "{{violation_date}}", description: "Data da violacao" },
+  { key: "{{violation_type}}", description: "Tipo de violação" },
+  { key: "{{violation_date}}", description: "Data da violação" },
 ];
 
 interface TemplateFormData {
@@ -199,7 +191,7 @@ export default function MessageTemplatesPage() {
     <div className="space-y-6">
       <PageHeader
         title="Modelos de Mensagem"
-        description="Textos usados nos avisos automaticos por WhatsApp, e-mail, SMS e push. Variaveis entre chaves duplas sao preenchidas no envio."
+        description="Textos usados nos avisos automáticos por WhatsApp, e-mail, SMS e push. Variáveis entre chaves duplas são preenchidas no envio."
         actions={
           <Button onClick={openCreate}>
             <Plus className="mr-2 h-4 w-4" />
@@ -215,18 +207,15 @@ export default function MessageTemplatesPage() {
             Modelos cadastrados
           </CardTitle>
           <CardDescription>
-            Desativar um modelo o remove da selecao do envio sem apagar o texto.
+            Desativar um modelo o remove da seleção do envio sem apagar o texto.
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
-            <div className="relative flex-1">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-              <Input
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Buscar por nome, descricao ou texto"
-                className="pl-9"
-              />
-            </div>
+            <SearchInput
+              className="flex-1"
+              value={search}
+              onChange={(v) => setSearch(v)}
+              placeholder="Buscar por nome, descrição ou texto"
+            />
             <Select value={channelFilter} onValueChange={setChannelFilter}>
               <SelectTrigger className="sm:w-52">
                 <SelectValue placeholder="Canal" />
@@ -250,7 +239,7 @@ export default function MessageTemplatesPage() {
           ) : isError ? (
             <div className="flex flex-col items-center gap-3 py-10 text-center">
               <AlertCircle className="text-destructive h-8 w-8" />
-              <p className="text-muted-foreground text-sm">Nao foi possivel carregar os modelos.</p>
+              <p className="text-muted-foreground text-sm">Não foi possível carregar os modelos.</p>
               <Button variant="outline" size="sm" onClick={() => void refetch()}>
                 Tentar novamente
               </Button>
@@ -261,7 +250,7 @@ export default function MessageTemplatesPage() {
               title={templates.length === 0 ? "Nenhum modelo cadastrado" : "Nada encontrado"}
               description={
                 templates.length === 0
-                  ? "Sem modelos os avisos automaticos nao tem texto para enviar."
+                  ? "Sem modelos os avisos automáticos não têm texto para enviar."
                   : "Ajuste a busca ou o filtro de canal."
               }
               primaryAction={
@@ -276,9 +265,9 @@ export default function MessageTemplatesPage() {
                 <TableRow>
                   <TableHead>Modelo</TableHead>
                   <TableHead>Canal</TableHead>
-                  <TableHead className="hidden md:table-cell">Variaveis</TableHead>
+                  <TableHead className="hidden md:table-cell">Variáveis</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Acoes</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -350,7 +339,7 @@ export default function MessageTemplatesPage() {
                   id="template-name"
                   value={form.name}
                   onChange={(event) => setForm({ ...form, name: event.target.value })}
-                  placeholder="Ex.: Alerta de violacao"
+                  placeholder="Ex.: Alerta de violação"
                 />
               </div>
               <div className="space-y-2">
@@ -400,7 +389,7 @@ export default function MessageTemplatesPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="template-description">Descricao</Label>
+              <Label htmlFor="template-description">Descrição</Label>
               <Input
                 id="template-description"
                 value={form.description}
@@ -419,9 +408,9 @@ export default function MessageTemplatesPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="template-variables">Variaveis disponiveis</Label>
+              <Label htmlFor="template-variables">Variáveis disponíveis</Label>
               <p className="text-muted-foreground text-xs">
-                Clique para inserir no texto. Tambem e possivel digitar manualmente.
+                Clique para inserir no texto. Também é possível digitar manualmente.
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {TEMPLATE_VARIABLES.map((variable) => (
@@ -429,9 +418,9 @@ export default function MessageTemplatesPage() {
                     key={variable.key}
                     type="button"
                     variant="outline"
-                    size="sm"
+                    size="xs"
                     title={variable.description}
-                    className="h-7 font-mono text-xs"
+                    className="font-mono text-xs"
                     onClick={() => {
                       setForm((current) => {
                         const nextBody = `${current.body}${current.body ? " " : ""}${variable.key}`;
@@ -457,7 +446,7 @@ export default function MessageTemplatesPage() {
                 onChange={(event) => setForm({ ...form, variablesText: event.target.value })}
                 placeholder="employee_name, violation_type, timestamp"
               />
-              <p className="text-muted-foreground text-xs">Separe por virgula.</p>
+              <p className="text-muted-foreground text-xs">Separe por vírgula.</p>
             </div>
             <div className="flex items-center justify-between rounded-md border p-3">
               <div>
@@ -489,12 +478,13 @@ export default function MessageTemplatesPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir modelo?</AlertDialogTitle>
             <AlertDialogDescription>
-              &quot;{deleting?.name}&quot; sera removido. Nao da para desfazer.
+              &quot;{deleting?.name}&quot; será removido. Não dá para desfazer.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               onClick={() => {
                 if (deleting) deleteTemplate.mutate(deleting.id);
                 setDeleting(null);

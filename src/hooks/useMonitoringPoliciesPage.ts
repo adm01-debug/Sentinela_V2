@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -59,7 +60,23 @@ export function useMonitoringPoliciesPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const [searchTerm, setSearchTerm] = useState("");
+  // Busca vive no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchTerm = searchParams.get("q") ?? "";
+  const setSearchTerm = useCallback(
+    (value: string) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value) next.delete("q");
+          else next.set("q", value);
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [editingPolicy, setEditingPolicy] = useState<MonitoringPolicy | null>(null);
@@ -141,7 +158,7 @@ export function useMonitoringPoliciesPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["monitoring-policies"] });
-      toast({ title: "Politica criada!" });
+      toast({ title: "Política criada!" });
       handleCloseDialog();
     },
     onError: (error: Error) => {
@@ -173,7 +190,7 @@ export function useMonitoringPoliciesPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["monitoring-policies"] });
-      toast({ title: "Politica atualizada!" });
+      toast({ title: "Política atualizada!" });
       handleCloseDialog();
     },
     onError: (error: Error) => {
@@ -202,7 +219,7 @@ export function useMonitoringPoliciesPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["monitoring-policies"] });
-      toast({ title: "Politica desativada" });
+      toast({ title: "Política desativada" });
       setIsDeleteDialogOpen(false);
     },
     onError: (error: Error) => {

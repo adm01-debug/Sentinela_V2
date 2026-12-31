@@ -105,7 +105,6 @@ function EmployeeTableComponent({
       {
         key: "employee",
         header: t("employees.name"),
-        width: "250px",
         render: (employee) => (
           <div className="flex items-center gap-3">
             <Avatar className="h-7 w-7">
@@ -132,7 +131,6 @@ function EmployeeTableComponent({
       {
         key: "contact",
         header: t("employees.email"),
-        width: "200px",
         render: (employee) => (
           <div className="min-w-0 space-y-0.5 leading-4">
             {employee.email && (
@@ -153,7 +151,6 @@ function EmployeeTableComponent({
       {
         key: "department",
         header: t("employees.department"),
-        width: "150px",
         render: (employee) =>
           employee.department ? (
             <span className="flex items-center gap-1 text-sm">
@@ -167,7 +164,6 @@ function EmployeeTableComponent({
       {
         key: "team",
         header: t("employees.team"),
-        width: "120px",
         render: (employee) => {
           const teamName = getTeamName(employee.team_id);
           return teamName ? (
@@ -182,7 +178,6 @@ function EmployeeTableComponent({
       {
         key: "status",
         header: t("employees.status"),
-        width: "100px",
         render: (employee) => {
           const status = statusConfig[employee.status as keyof typeof statusConfig];
           return (
@@ -195,7 +190,6 @@ function EmployeeTableComponent({
       {
         key: "devices",
         header: t("employees.devices"),
-        width: "200px",
         render: (employee) => (
           <div className="flex flex-wrap gap-1">
             {employee.devices && employee.devices.length > 0 ? (
@@ -217,7 +211,7 @@ function EmployeeTableComponent({
                           <button
                             type="button"
                             aria-label={`Desvincular ${device.device_name}`}
-                            className="text-muted-foreground hover:text-destructive -my-1 flex h-6 w-6 items-center justify-center rounded"
+                            className="text-muted-foreground hover:text-destructive -my-1 flex h-6 w-6 items-center justify-center rounded-sm"
                             onClick={(e) => {
                               e.stopPropagation();
                               setDesvincular({
@@ -253,7 +247,6 @@ function EmployeeTableComponent({
       {
         key: "actions",
         header: t("common.actions"),
-        width: "120px",
         className: "justify-end",
         render: (employee) => (
           <div className="flex justify-end gap-1">
@@ -262,8 +255,8 @@ function EmployeeTableComponent({
                 <TooltipTrigger asChild>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
+                    className=""
                     onClick={(e) => {
                       e.stopPropagation();
                       onAssignDevice(employee);
@@ -281,8 +274,8 @@ function EmployeeTableComponent({
                 <TooltipTrigger asChild>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
+                    className=""
                     onClick={(e) => {
                       e.stopPropagation();
                       onEdit(employee);
@@ -300,8 +293,8 @@ function EmployeeTableComponent({
                 <TooltipTrigger asChild>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
+                    className=""
                     onClick={(e) => {
                       e.stopPropagation();
                       onDelete(employee);
@@ -363,7 +356,7 @@ function EmployeeTableComponent({
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
           <AlertDialogAction
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            variant="destructive"
             onClick={() => {
               if (desvincular) {
                 onUnassignDevice(desvincular.employeeId, desvincular.deviceId);

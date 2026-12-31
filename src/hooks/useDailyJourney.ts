@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { JourneyEvent } from "@/components/timeline/DailyJourneyTimeline";
+import { severityLabel } from "@/lib/severity";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 function toMinuteOfDay(iso: string): number {
   const d = new Date(iso);
@@ -40,7 +42,7 @@ export interface DailyJourneyClick {
 /**
  * Combina presença (time_entries), violações (security_violations),
  * resumo diário de produtividade (productivity_logs) e os cliques
- * individuais (click_logs) para um colaborador em um dia específico.
+ * individuais (click_logs) para um funcionário em um dia específico.
  */
 export function useDailyJourney(employeeId: string, date: string) {
   return useQuery({
@@ -154,7 +156,7 @@ export function useDailyJourney(employeeId: string, date: string) {
           kind: "violation",
           startMinute: toMinuteOfDay(v.created_at),
           durationMinutes: 3,
-          label: `${v.violation_type ?? "Violação"} (${v.severity ?? "medium"})`,
+          label: `${violationTypeLabel(v.violation_type)} (${severityLabel(v.severity ?? "medium")})`,
           meta: { violationId: v.id },
         });
       }
@@ -184,7 +186,7 @@ export function useDailyJourney(employeeId: string, date: string) {
         });
       }
 
-      // Resumo diário agregando todos os dispositivos daquele colaborador.
+      // Resumo diário agregando todos os dispositivos daquele funcionário.
       let productiveSeconds = 0;
       let neutralSeconds = 0;
       let unproductiveSeconds = 0;

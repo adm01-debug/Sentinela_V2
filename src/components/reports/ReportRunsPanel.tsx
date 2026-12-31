@@ -117,7 +117,12 @@ export function ReportRunsPanel() {
                 ))}
               </SelectContent>
             </Select>
-            <Button variant="outline" className="h-9 gap-2" onClick={() => setIsGenerateOpen(true)}>
+            <Button
+              size="sm"
+              variant="outline"
+              className="gap-2"
+              onClick={() => setIsGenerateOpen(true)}
+            >
               <Plus className="h-4 w-4" />
               Gerar agora
             </Button>
@@ -132,7 +137,7 @@ export function ReportRunsPanel() {
             { rotulo: "Em andamento", valor: stats.pending },
             { rotulo: "Falhas", valor: stats.failed },
           ].map((item) => (
-            <div key={item.rotulo} className="rounded-lg border p-3">
+            <div key={item.rotulo} className="rounded-md border p-3">
               <p className="text-2xl font-semibold tabular-nums">{item.valor}</p>
               <p className="text-muted-foreground text-xs">{item.rotulo}</p>
             </div>
@@ -167,7 +172,7 @@ export function ReportRunsPanel() {
               return (
                 <li
                   key={relatorio.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-3"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-medium">
@@ -185,8 +190,8 @@ export function ReportRunsPanel() {
                     {relatorio.file_url && (
                       <Button
                         variant="outline"
-                        size="sm"
-                        className="h-8 gap-1"
+                        size="xs"
+                        className="gap-1"
                         onClick={() => handleDownload(relatorio.file_url as string)}
                       >
                         <Download className="h-3.5 w-3.5" />
@@ -196,8 +201,8 @@ export function ReportRunsPanel() {
                     {isAdmin && (
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="text-destructive h-8 gap-1"
+                        size="xs"
+                        className="text-destructive gap-1"
                         onClick={() =>
                           setConfirmarExclusao({
                             id: relatorio.id,
@@ -272,6 +277,7 @@ export function ReportRunsPanel() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               onClick={() => {
                 if (confirmarExclusao) handleDelete(confirmarExclusao.id);
                 setConfirmarExclusao(null);

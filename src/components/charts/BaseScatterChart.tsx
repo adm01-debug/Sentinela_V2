@@ -35,13 +35,6 @@ interface BaseScatterChartProps {
   emptyDescription?: string;
 }
 
-const DEFAULT_COLORS = [
-  'hsl(243, 75%, 59%)',
-  'hsl(142, 76%, 36%)',
-  'hsl(38, 92%, 50%)',
-  'hsl(0, 84%, 60%)',
-];
-
 export function BaseScatterChart({
   data,
   series,
@@ -55,7 +48,8 @@ export function BaseScatterChart({
   emptyTitle,
   emptyDescription,
 }: BaseScatterChartProps) {
-  const colors = useChartColors();
+  const chartColors = useChartColors();
+  const colors = chartColors.series;
 
   if (!data.length) {
     return <ChartEmptyState icon={Target} title={emptyTitle} description={emptyDescription} height={height} />;
@@ -64,30 +58,30 @@ export function BaseScatterChart({
   return (
     <ResponsiveContainer width="100%" height={height}>
       <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
-        {showGrid && <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />}
+        {showGrid && <CartesianGrid strokeDasharray="3 3" stroke={chartColors.border} />}
         <XAxis
           type="number"
           dataKey={xAxisKey}
           name={xAxisKey}
-          stroke={colors.muted}
-          tick={{ fill: colors.muted, fontSize: 12 }}
+          stroke={chartColors.muted}
+          tick={{ fill: chartColors.muted, fontSize: 12 }}
         />
         <YAxis
           type="number"
           dataKey={yAxisKey}
           name={yAxisKey}
-          stroke={colors.muted}
-          tick={{ fill: colors.muted, fontSize: 12 }}
+          stroke={chartColors.muted}
+          tick={{ fill: chartColors.muted, fontSize: 12 }}
         />
         {zAxisKey && <ZAxis type="number" dataKey={zAxisKey} range={[60, 400]} name={zAxisKey} />}
         <Tooltip content={<ChartTooltipContent valueFormatter={valueFormatter} />} />
-        {showLegend && <Legend wrapperStyle={{ paddingTop: 16 }} />}
+        {showLegend && <Legend wrapperStyle={{ paddingTop: 16, fontSize: 12 }} />}
         {series.map((s, i) => (
           <Scatter
             key={s.dataKey}
             name={s.name}
             data={data.filter(item => item.category === s.dataKey || !item.category)}
-            fill={s.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length]}
+            fill={s.color || colors[i % colors.length]}
           />
         ))}
       </ScatterChart>

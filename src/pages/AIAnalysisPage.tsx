@@ -39,15 +39,15 @@ const typeLabels: Record<string, string> = {
 };
 
 const typeColors: Record<string, string> = {
-  productivity: "bg-green-500/10 text-green-600",
-  behavior: "bg-blue-500/10 text-blue-600",
-  risk: "bg-red-500/10 text-red-600",
-  summary: "bg-purple-500/10 text-purple-600",
-  weekly_summary: "bg-purple-500/10 text-purple-600",
-  violations: "bg-red-500/10 text-red-600",
-  attendance: "bg-amber-500/10 text-amber-600",
-  activity: "bg-sky-500/10 text-sky-600",
-  keystroke: "bg-sky-500/10 text-sky-600",
+  productivity: "bg-success/10 text-success-text",
+  behavior: "bg-info/10 text-info-text",
+  risk: "bg-destructive/10 text-destructive",
+  summary: "bg-accent/10 text-accent",
+  weekly_summary: "bg-accent/10 text-accent",
+  violations: "bg-destructive/10 text-destructive",
+  attendance: "bg-warning/10 text-warning-text",
+  activity: "bg-info/10 text-info-text",
+  keystroke: "bg-info/10 text-info-text",
 };
 
 export default function AIAnalysisPage() {
@@ -71,7 +71,7 @@ export default function AIAnalysisPage() {
     return (
       <div className="space-y-6">
         <Skeleton className="h-8 w-48" />
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {[1, 2, 3, 4].map((i) => (
             <Skeleton key={i} className="h-24" />
           ))}
@@ -100,41 +100,41 @@ export default function AIAnalysisPage() {
       />
 
       {/* Stats */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
             <div className="flex items-center gap-2">
               <BarChart3 className="text-primary h-5 w-5" />
               <span className="text-muted-foreground text-sm">Análises</span>
             </div>
-            <p className="mt-2 text-3xl font-bold">{stats.total}</p>
+            <p className="mt-2 truncate text-3xl font-bold">{stats.total}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
             <div className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-green-500" />
+              <TrendingUp className="text-success h-5 w-5" />
               <span className="text-muted-foreground text-sm">Score Médio</span>
             </div>
-            <p className="mt-2 text-3xl font-bold">{stats.avgScore}</p>
+            <p className="mt-2 truncate text-3xl font-bold">{stats.avgScore}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-orange-500" />
+              <AlertTriangle className="text-warning h-5 w-5" />
               <span className="text-muted-foreground text-sm">Análises de Risco</span>
             </div>
-            <p className="mt-2 text-3xl font-bold">{stats.byType.risk}</p>
+            <p className="mt-2 truncate text-3xl font-bold">{stats.byType.risk}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
             <div className="flex items-center gap-2">
-              <Lightbulb className="h-5 w-5 text-yellow-500" />
+              <Lightbulb className="text-warning h-5 w-5" />
               <span className="text-muted-foreground text-sm">Insights</span>
             </div>
-            <p className="mt-2 text-3xl font-bold">{stats.recentInsights.length}</p>
+            <p className="mt-2 truncate text-3xl font-bold">{stats.recentInsights.length}</p>
           </CardContent>
         </Card>
       </div>
@@ -172,7 +172,7 @@ export default function AIAnalysisPage() {
       </div>
 
       {/* Análise em tempo real (não persistida em ai_analysis_reports) */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 lg:grid-cols-2">
         <BehaviorPatternsPanel employeeName={selectedEmployeeName} />
         <AIInsightsPanel />
       </div>
@@ -207,7 +207,7 @@ export default function AIAnalysisPage() {
                     </Badge>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline">Score: {analysis.score}</Badge>
+                    <Badge variant="outline">Pontuação: {analysis.score}</Badge>
                     <span className="text-muted-foreground text-xs">
                       {format(new Date(analysis.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}
                     </span>

@@ -142,7 +142,7 @@ export function useCompanyRegions(companyId: string | null) {
       isDefault: boolean;
       notes?: string;
     }) => {
-      if (!companyId) throw new Error("Selecione a empresa antes de definir a regiao.");
+      if (!companyId) throw new Error("Selecione a empresa antes de definir a região.");
 
       // Um bucket tem uma regiao so: upsert pela chave (company_id, bucket_id).
       if (input.isDefault) {
@@ -167,11 +167,11 @@ export function useCompanyRegions(companyId: string | null) {
     },
     onSuccess: () => {
       invalidate();
-      toast({ title: "Regiao salva", description: "O roteamento de uploads usa a nova regiao." });
+      toast({ title: "Região salva", description: "O roteamento de uploads usa a nova região." });
     },
     onError: (error: Error) => {
       toast({
-        title: "Nao foi possivel salvar a regiao",
+        title: "Não foi possível salvar a região",
         description: error.message,
         variant: "destructive",
       });
@@ -185,11 +185,11 @@ export function useCompanyRegions(companyId: string | null) {
     },
     onSuccess: () => {
       invalidate();
-      toast({ title: "Regiao removida", description: "A empresa volta a usar a regiao padrao." });
+      toast({ title: "Região removida", description: "A empresa volta a usar a região padrão." });
     },
     onError: (error: Error) => {
       toast({
-        title: "Nao foi possivel remover",
+        title: "Não foi possível remover",
         description: error.message,
         variant: "destructive",
       });
@@ -202,6 +202,10 @@ export function useCompanyRegions(companyId: string | null) {
     history: historyQuery.data ?? [],
     isLoading: regionsQuery.isLoading || companyRegionsQuery.isLoading,
     isError: regionsQuery.isError || companyRegionsQuery.isError,
+    error: regionsQuery.error ?? companyRegionsQuery.error,
+    refetch: async () => {
+      await Promise.all([regionsQuery.refetch(), companyRegionsQuery.refetch()]);
+    },
     saveRegion,
     removeRegion,
   };
@@ -252,11 +256,11 @@ export function useCompanyFinops(companyId: string | null, from: string, to: str
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: keys.snapshots(companyId) });
-      toast({ title: "Mes fechado", description: "O valor entrou no historico mensal." });
+      toast({ title: "Mes fechado", description: "O valor entrou no histórico mensal." });
     },
     onError: (error: Error) => {
       toast({
-        title: "Nao foi possivel fechar o mes",
+        title: "Não foi possível fechar o mes",
         description: error.message,
         variant: "destructive",
       });

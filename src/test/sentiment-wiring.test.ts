@@ -91,12 +91,12 @@ describe("sentimento de colaboracao - front", () => {
     expect(pagina).toContain("ErrorEmptyState");
     expect(pagina).toContain("Carregando sentimento");
     expect(pagina).toContain("Sem empresa vinculada");
-    expect(pagina).toContain("Nenhum sinal de sentimento no periodo");
+    expect(pagina).toContain("Nenhum sinal de sentimento no período");
   });
 
   it("a tela avisa quando nenhum colaborador tem leitura confiavel", () => {
     expect(pagina).toContain("confiaveis.length === 0");
-    expect(pagina).toContain("Nenhum colaborador tem sinal em metade dos eventos");
+    expect(pagina).toContain("Nenhum funcionário tem sinal em metade dos eventos");
   });
 
   it("a rota existe, esta protegida e aparece no menu", () => {

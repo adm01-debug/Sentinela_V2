@@ -13,7 +13,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useChartColors } from "@/hooks/useChartColors";
 import { BaseBarChart, BaseDonutChart } from "@/components/charts";
-import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { EmployeeFormDialog } from "@/components/employees/EmployeeFormDialog";
 import { DeviceAssignDialog } from "@/components/employees/DeviceAssignDialog";
 import {
@@ -83,17 +82,15 @@ export const EmployeesPage = () => {
   };
 
   // Department distribution — usa base completa (não filtrada) para métrica agregada estável
-  const departmentData = useMemo(() => {
-    const deptMap: Record<string, number> = {};
-    employees.forEach((emp) => {
-      const dept = String(emp.department || "Sem Departamento");
-      deptMap[dept] = (deptMap[dept] || 0) + 1;
-    });
-    return Object.entries(deptMap)
-      .map(([name, value]) => ({ name, value }))
-      .sort((a, b) => b.value - a.value)
-      .slice(0, 8);
-  }, [employees]);
+  const deptMap: Record<string, number> = {};
+  employees.forEach((emp) => {
+    const dept = String(emp.department || "Sem Departamento");
+    deptMap[dept] = (deptMap[dept] || 0) + 1;
+  });
+  const departmentData = Object.entries(deptMap)
+    .map(([name, value]) => ({ name, value }))
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 8);
 
   // Status distribution para pie chart — usa base completa
   const statusData = useMemo(() => {
@@ -119,7 +116,7 @@ export const EmployeesPage = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <PageHeader
         title={t("employees.title")}
         description={t("employees.subtitle")}
@@ -127,26 +124,7 @@ export const EmployeesPage = () => {
 
         actions={
           <div className="flex gap-2">
-            <XlsxExportButton
-              filename="funcionarios"
-              sheets={[
-                {
-                  name: "Funcionários",
-                  rows: filteredEmployees.map((e) => ({
-                    Nome: String(e.name ?? e.full_name ?? ""),
-                    Email: String(e.email ?? ""),
-                    Departamento: String(e.department ?? ""),
-                    Cargo: String(e.position ?? ""),
-                    Status: STATUS_LABELS[String(e.status ?? "")] ?? String(e.status ?? ""),
-                    "Contratado em": e.hire_date
-                      ? new Date(e.hire_date).toLocaleDateString("pt-BR")
-                      : "",
-                  })),
-                },
-              ]}
-              disabled={filteredEmployees.length === 0}
-            />
-            <Button onClick={() => navigate("/employees/new")} className="h-9 gap-2">
+            <Button size="sm" onClick={() => navigate("/employees/new")} className="gap-2">
               <Plus className="h-4 w-4" />
               {t("employees.addEmployee")}
             </Button>
@@ -156,16 +134,25 @@ export const EmployeesPage = () => {
 
       <EmployeeStatsCards stats={stats} isLoading={loading} />
 
-      <Collapsible defaultOpen={false}>
-        <div className="flex justify-end">
-          <CollapsibleTrigger asChild>
-            <Button variant="outline" size="sm" className="h-9 gap-2">
-              <BarChart3 className="h-4 w-4" />
-              Graficos
-            </Button>
-          </CollapsibleTrigger>
-        </div>
-        <CollapsibleContent>
+      <Collapsible defaultOpen={false} className="space-y-3">
+        <EmployeeFilters
+          filters={filters}
+          teams={safeTeams}
+          onSearchChange={setSearchTerm}
+          onStatusChange={setStatusFilter}
+          onTeamChange={setTeamFilter}
+          onClearFilters={clearFilters}
+          graficos={
+            <CollapsibleTrigger asChild>
+              <Button variant="outline" size="sm" className="gap-2">
+                <BarChart3 className="h-4 w-4" />
+                Graficos
+              </Button>
+            </CollapsibleTrigger>
+          }
+        />
+
+        <CollapsibleContent className="space-y-3">
           {/* Charts Row */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
             <Card className="lg:col-span-3">
@@ -216,15 +203,6 @@ export const EmployeesPage = () => {
           </div>
         </CollapsibleContent>
       </Collapsible>
-
-      <EmployeeFilters
-        filters={filters}
-        teams={safeTeams}
-        onSearchChange={setSearchTerm}
-        onStatusChange={setStatusFilter}
-        onTeamChange={setTeamFilter}
-        onClearFilters={clearFilters}
-      />
 
       {isError && employees.length === 0 && (
         <ErrorEmptyState
@@ -294,7 +272,7 @@ export const EmployeesPage = () => {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
+            <AlertDialogAction variant="destructive" onClick={handleDelete} disabled={isDeleting}>
               Excluir
             </AlertDialogAction>
           </AlertDialogFooter>

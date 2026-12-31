@@ -55,16 +55,16 @@ export function SessionDevicesPanel() {
         <AlertTitle>O que esta lista mostra</AlertTitle>
         <AlertDescription>
           Cada linha e um dispositivo que acessou sua conta. Encerrar uma linha remove o registro
-          desta trilha; o acesso ja autorizado naquele aparelho so deixa de valer quando o token
-          expira, porque a revogacao imediata do login depende do provedor de autenticacao. Use isto
-          para identificar acessos que voce nao reconhece e troque a senha em caso de duvida.
+          desta trilha; o acesso já autorizado naquele aparelho só deixa de valer quando o token
+          expira, porque a revogação imediata do login depende do provedor de autenticação. Use isto
+          para identificar acessos que você não reconhece e troque a senha em caso de dúvida.
         </AlertDescription>
       </Alert>
 
       {error && (
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
-          <AlertTitle>Nao foi possivel concluir</AlertTitle>
+          <AlertTitle>Não foi possível concluir</AlertTitle>
           <AlertDescription className="flex items-center justify-between gap-4">
             <span>{error}</span>
             <Button variant="outline" size="sm" onClick={clearError}>
@@ -86,12 +86,12 @@ export function SessionDevicesPanel() {
           <AlertDescription>{loadError ?? "Erro desconhecido"}</AlertDescription>
         </Alert>
       ) : sessions.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-6 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-md border border-dashed p-6 text-center">
           <Laptop className="text-muted-foreground h-6 w-6" aria-hidden="true" />
           <p className="text-sm font-medium">Nenhum dispositivo registrado ainda</p>
           <p className="text-muted-foreground text-sm">
-            O dispositivo que voce esta usando agora e registrado automaticamente na primeira carga
-            desta pagina.
+            O dispositivo que você está usando agora é registrado automaticamente na primeira carga
+            desta página.
           </p>
         </div>
       ) : (
@@ -104,8 +104,8 @@ export function SessionDevicesPanel() {
                   <TableHead>Navegador</TableHead>
                   <TableHead>IP</TableHead>
                   <TableHead>Local</TableHead>
-                  <TableHead>Ultimo acesso</TableHead>
-                  <TableHead className="text-right">Acoes</TableHead>
+                  <TableHead>Último acesso</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -161,13 +161,16 @@ export function SessionDevicesPanel() {
                 <AlertDialogHeader>
                   <AlertDialogTitle>Encerrar os outros dispositivos?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Os {others.length} dispositivos diferentes deste serao removidos da sua lista de
+                    Os {others.length} dispositivos diferentes deste serão removidos da sua lista de
                     acessos. O dispositivo atual continua registrado.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={() => void revokeAllOtherSessions()}>
+                  <AlertDialogAction
+                    variant="destructive"
+                    onClick={() => void revokeAllOtherSessions()}
+                  >
                     Encerrar
                   </AlertDialogAction>
                 </AlertDialogFooter>

@@ -1,4 +1,4 @@
-import { AlertCircle, Loader2, Pencil, Plus, Search, ShieldAlert, Trash2 } from "lucide-react";
+import { AlertCircle, Loader2, Pencil, Plus, ShieldAlert, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,6 +42,7 @@ import {
 import { EmptyState } from "@/components/EmptyStates";
 import { useSensitiveKeywordsPage } from "@/hooks/useSensitiveKeywordsPage";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 export default function SensitiveKeywordsPage() {
   const {
     searchTerm,
@@ -74,17 +75,18 @@ export default function SensitiveKeywordsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Palavras Sensiveis"
-        description="Termos que o monitoramento procura no texto capturado das telas. Uma deteccao gera alerta de vazamento."
+        title="Palavras Sensíveis"
+        description="Termos que o monitoramento procura no texto capturado das telas. Uma detecção gera alerta de vazamento."
         actions={
           <Button onClick={handleOpenCreate}>
+            showBackButton={false}
             <Plus className="mr-2 h-4 w-4" />
             Nova palavra
           </Button>
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Cadastradas</CardDescription>
@@ -112,18 +114,15 @@ export default function SensitiveKeywordsPage() {
             Lista de termos
           </CardTitle>
           <CardDescription>
-            A comparacao ignora maiusculas e minusculas. Termos repetidos sao bloqueados pelo banco.
+            A comparação ignora maiúsculas e minúsculas. Termos repetidos são bloqueados pelo banco.
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
-            <div className="relative flex-1">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-              <Input
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Buscar palavra-chave"
-                className="pl-9"
-              />
-            </div>
+            <SearchInput
+              className="flex-1"
+              value={searchTerm}
+              onChange={(v) => setSearchTerm(v)}
+              placeholder="Buscar palavra-chave"
+            />
             <Select
               value={statusFilter}
               onValueChange={(value) => setStatusFilter(value as "all" | "active" | "inactive")}
@@ -148,7 +147,7 @@ export default function SensitiveKeywordsPage() {
             <div className="flex flex-col items-center gap-3 py-10 text-center">
               <AlertCircle className="text-destructive h-8 w-8" />
               <p className="text-muted-foreground text-sm">
-                Nao foi possivel carregar as palavras.
+                Não foi possível carregar as palavras.
               </p>
               <Button variant="outline" size="sm" onClick={() => void refetch()}>
                 Tentar novamente
@@ -160,7 +159,7 @@ export default function SensitiveKeywordsPage() {
               title={totalKeywords === 0 ? "Nenhuma palavra cadastrada" : "Nada encontrado"}
               description={
                 totalKeywords === 0
-                  ? "Sem termos cadastrados o scan de tela nao detecta vazamento. Adicione o primeiro."
+                  ? "Sem termos cadastrados o scan de tela não detecta vazamento. Adicione o primeiro."
                   : "Ajuste a busca ou o filtro de status."
               }
               primaryAction={
@@ -176,7 +175,7 @@ export default function SensitiveKeywordsPage() {
                   <TableHead>Palavra-chave</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="hidden sm:table-cell">Criada em</TableHead>
-                  <TableHead className="text-right">Acoes</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -270,13 +269,13 @@ export default function SensitiveKeywordsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Remover palavra-chave?</AlertDialogTitle>
             <AlertDialogDescription>
-              &quot;{deletingKeyword?.keyword}&quot; deixa de ser detectada nas proximas capturas.
-              Nao da para desfazer.
+              &quot;{deletingKeyword?.keyword}&quot; deixa de ser detectada nas próximas capturas.
+              Não da para desfazer.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
+            <AlertDialogAction variant="destructive" onClick={handleDelete} disabled={isDeleting}>
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

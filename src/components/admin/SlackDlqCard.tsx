@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ErrorEmptyState } from "@/components/EmptyStates";
+import { severityLabel } from "@/lib/severity";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -227,7 +228,9 @@ export function SlackDlqCard() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium">{it.title}</span>
-                    <Badge variant={SEVERITY_VARIANT[it.severity]}>{it.severity}</Badge>
+                    <Badge variant={SEVERITY_VARIANT[it.severity]}>
+                      {severityLabel(it.severity)}
+                    </Badge>
                     {it.permanent && (
                       <Badge variant="destructive" className="gap-1">
                         <AlertOctagon className="h-3 w-3" />
@@ -292,8 +295,8 @@ export function SlackDlqCard() {
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deleteMutation.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               disabled={deleteMutation.isPending}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={() => {
                 if (!descartar) return;
                 deleteMutation.mutate(descartar.id, {

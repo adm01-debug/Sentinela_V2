@@ -51,10 +51,10 @@ import {
 } from "@/hooks/useRetentionPoliciesPage";
 
 const SOURCE_LABEL: Record<RetentionSource, string> = {
-  empresa: "Politica da empresa",
-  global: "Politica global",
-  padrao: "Padrao do sistema",
-  "sem-padrao": "Sem politica",
+  empresa: "Política da empresa",
+  global: "Política global",
+  padrao: "Padrão do sistema",
+  "sem-padrao": "Sem política",
 };
 
 const SOURCE_VARIANT: Record<RetentionSource, "default" | "secondary" | "outline" | "destructive"> =
@@ -123,20 +123,20 @@ export default function RetentionPoliciesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Retencao de dados"
-        description="Por quanto tempo o sistema guarda cada tipo de dado. Politica da empresa vence a global, que vence o padrao do codigo. Sem politica cadastrada, vale o padrao."
+        title="Retenção de dados"
+        description="Por quanto tempo o sistema guarda cada tipo de dado. Política da empresa vence a global, que vence o padrão do código. Sem política cadastrada, vale o padrão."
       />
 
       <div className="grid gap-3 sm:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Politicas cadastradas</CardDescription>
+            <CardDescription>Políticas cadastradas</CardDescription>
             <CardTitle className="text-2xl">{policies.length}</CardTitle>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Tipos com expurgo automatico</CardDescription>
+            <CardDescription>Tipos com expurgo automático</CardDescription>
             <CardTitle className="text-2xl">
               {applicable}/{RETENTION_DATA_TYPES.length}
             </CardTitle>
@@ -144,7 +144,7 @@ export default function RetentionPoliciesPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Escopo em exibicao</CardDescription>
+            <CardDescription>Escopo em exibição</CardDescription>
             <CardTitle className="truncate text-lg">{scopeLabel}</CardTitle>
           </CardHeader>
         </Card>
@@ -155,11 +155,11 @@ export default function RetentionPoliciesPage() {
           <div className="space-y-1">
             <CardTitle className="flex items-center gap-2 text-base">
               <CalendarClock className="h-4 w-4" />
-              Retencao vigente
+              Retenção vigente
             </CardTitle>
             <CardDescription>
-              O que o sistema aplica hoje para o escopo selecionado. Linha sem expurgo automatico
-              guarda a politica para quando o job existir.
+              O que o sistema aplica hoje para o escopo selecionado. Linha sem expurgo automático
+              guarda a política para quando o job existir.
             </CardDescription>
           </div>
           <div className="w-full sm:w-72">
@@ -189,8 +189,8 @@ export default function RetentionPoliciesPage() {
           ) : isError ? (
             <EmptyState
               icon={AlertTriangle}
-              title="Nao foi possivel carregar as politicas"
-              description="Tente novamente; se persistir, verifique as permissoes de administrador."
+              title="Não foi possível carregar as políticas"
+              description="Tente novamente; se persistir, verifique as permissões de administrador."
               primaryAction={{ label: "Tentar novamente", onClick: () => void refetch() }}
             />
           ) : (
@@ -202,7 +202,7 @@ export default function RetentionPoliciesPage() {
                     <TableHead>Vigente hoje</TableHead>
                     <TableHead className="hidden md:table-cell">Origem</TableHead>
                     <TableHead className="hidden lg:table-cell">Aplicada por</TableHead>
-                    <TableHead className="text-right">Acoes</TableHead>
+                    <TableHead className="text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -217,7 +217,7 @@ export default function RetentionPoliciesPage() {
                         </TableCell>
                         <TableCell className="whitespace-nowrap">
                           {row.days === null ? (
-                            <span className="text-muted-foreground">sem retencao definida</span>
+                            <span className="text-muted-foreground">sem retenção definida</span>
                           ) : (
                             <span className="inline-flex items-center gap-1 font-medium">
                               <Clock className="h-3.5 w-3.5" />
@@ -236,14 +236,14 @@ export default function RetentionPoliciesPage() {
                           </Badge>
                         </TableCell>
                         <TableCell className="text-muted-foreground hidden text-xs lg:table-cell">
-                          {meta.appliedBy ?? "Ainda nao aplicada por job automatico"}
+                          {meta.appliedBy ?? "Ainda não aplicada por job automático"}
                         </TableCell>
                         <TableCell className="text-right">
                           <div className="flex items-center justify-end gap-2">
                             {own && (
                               <Switch
                                 checked={own.is_active}
-                                aria-label={`Ativar politica de ${meta.label}`}
+                                aria-label={`Ativar política de ${meta.label}`}
                                 onCheckedChange={(checked) =>
                                   void toggleActive({ id: own.id, isActive: checked })
                                 }
@@ -270,7 +270,7 @@ export default function RetentionPoliciesPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                aria-label={`Remover politica de ${meta.label}`}
+                                aria-label={`Remover política de ${meta.label}`}
                                 onClick={() => setDeleting(own)}
                               >
                                 <Trash2 className="text-destructive h-4 w-4" />
@@ -292,16 +292,16 @@ export default function RetentionPoliciesPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {edit ? RETENTION_DATA_TYPE_META[edit.dataType].label : "Retencao"}
+              {edit ? RETENTION_DATA_TYPE_META[edit.dataType].label : "Retenção"}
             </DialogTitle>
             <DialogDescription>
-              Escopo: {scopeLabel}. Dias entre 1 e 3650; a alteracao vale no proximo ciclo do job.
+              Escopo: {scopeLabel}. Dias entre 1 e 3650; a alteração vale no próximo ciclo do job.
             </DialogDescription>
           </DialogHeader>
           {edit && (
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="retention-days">Dias de retencao</Label>
+                <Label htmlFor="retention-days">Dias de retenção</Label>
                 <Input
                   id="retention-days"
                   type="number"
@@ -313,11 +313,11 @@ export default function RetentionPoliciesPage() {
                   }
                 />
               </div>
-              <div className="flex items-center justify-between rounded-lg border p-3">
+              <div className="flex items-center justify-between rounded-md border p-3">
                 <div>
-                  <div className="text-sm font-medium">Politica ativa</div>
+                  <div className="text-sm font-medium">Política ativa</div>
                   <div className="text-muted-foreground text-xs">
-                    Inativa nao e lida pelas edges; o escopo cai para a global ou o padrao.
+                    Inativa não é lida pelas edges; o escopo cai para a global ou o padrão.
                   </div>
                 </div>
                 <Switch
@@ -351,16 +351,17 @@ export default function RetentionPoliciesPage() {
       <AlertDialog open={deleting !== null} onOpenChange={(open) => !open && setDeleting(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remover politica de retencao?</AlertDialogTitle>
+            <AlertDialogTitle>Remover política de retenção?</AlertDialogTitle>
             <AlertDialogDescription>
               {deleting
-                ? `A politica de ${RETENTION_DATA_TYPE_META[deleting.data_type].label} sera apagada e o escopo volta a usar a global ou o padrao. Nenhum dado ja expurgado volta.`
+                ? `A política de ${RETENTION_DATA_TYPE_META[deleting.data_type].label} será apagada e o escopo volta a usar a global ou o padrão. Nenhum dado já expurgado volta.`
                 : ""}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               disabled={isDeleting}
               onClick={() => {
                 if (deleting) void deletePolicy(deleting.id);

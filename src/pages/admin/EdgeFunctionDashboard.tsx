@@ -11,7 +11,9 @@ import {
   LineChart,
   Line,
 } from "recharts";
+import { format } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
+import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -22,9 +24,20 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { DataError } from "@/components/ui/DataState";
+import { formatPercent } from "@/lib/utils/number";
+import { formatDateTime } from "@/lib/utils/date";
+import { useChartColors } from "@/hooks/useChartColors";
 
 const EdgeFunctionDashboard = () => {
-  const { data: logs, isLoading } = useQuery({
+  const colors = useChartColors();
+  const {
+    data: logs,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ["edge-function-logs"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -49,6 +62,24 @@ const EdgeFunctionDashboard = () => {
     );
   }
 
+  // Sem os logs a tela mostrava "100% de sucesso" e "0 ms": o vazio passava por
+  // "tudo bem".
+  if (isError) {
+    return (
+      <div className="space-y-6 p-8">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Edge Functions</h1>
+          <p className="text-muted-foreground">Acompanhe a performance e erros em tempo real.</p>
+        </div>
+        <DataError
+          title="Não foi possível ler os logs das edge functions"
+          error={error as Error}
+          onRetry={() => void refetch()}
+        />
+      </div>
+    );
+  }
+
   // Dividir por logs.length sem checar vazio produzia NaN nos cards quando a
   // tabela nao tinha registro: a tela mostrava "NaN%" e "NaNms".
   const total = logs?.length ?? 0;
@@ -62,7 +93,7 @@ const EdgeFunctionDashboard = () => {
   return (
     <div className="space-y-8 p-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Monitoramento de Edge Functions</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Edge Functions</h1>
         <p className="text-muted-foreground">Acompanhe a performance e erros em tempo real.</p>
       </div>
 
@@ -82,7 +113,7 @@ const EdgeFunctionDashboard = () => {
             <AlertCircle className="text-destructive h-4 w-4" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{temDados ? `${errorRate.toFixed(1)}%` : "—"}</div>
+            <div className="text-2xl font-bold">{temDados ? formatPercent(errorRate, 1) : "—"}</div>
           </CardContent>
         </Card>
         <Card>
@@ -102,11 +133,11 @@ const EdgeFunctionDashboard = () => {
                 os logos permitem medir e a taxa de sucesso das ultimas 100
                 requisicoes — nao uptime —, entao o rotulo tambem mudou. */}
             <CardTitle className="text-sm font-medium">Taxa de Sucesso</CardTitle>
-            <Zap className="h-4 w-4 text-green-500" />
+            <Zap className="text-success h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {temDados ? `${successRate.toFixed(1)}%` : "—"}
+              {temDados ? formatPercent(successRate, 1) : "—"}
             </div>
           </CardContent>
         </Card>
@@ -120,11 +151,18 @@ const EdgeFunctionDashboard = () => {
           <CardContent className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={logs?.slice(0, 20).reverse()}>
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                 <XAxis dataKey="created_at" tick={false} />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="duration_ms" fill="#8884d8" name="Duração (ms)" />
+                <YAxis tick={colors.axisTick} stroke={colors.border} />
+                <Tooltip
+                  content={
+                    <ChartTooltipContent
+                      labelFormatter={(l) => `Requisição: ${format(new Date(l), "dd/MM HH:mm")}`}
+                      valueFormatter={(v) => `${Math.round(v)} ms`}
+                    />
+                  }
+                />
+                <Bar dataKey="duration_ms" fill={colors.primary} name="Duração (ms)" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -136,11 +174,18 @@ const EdgeFunctionDashboard = () => {
           <CardContent className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={logs?.slice(0, 20).reverse()}>
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                 <XAxis dataKey="created_at" tick={false} />
-                <YAxis />
-                <Tooltip />
-                <Line type="monotone" dataKey="duration_ms" stroke="#82ca9d" name="ms" />
+                <YAxis tick={colors.axisTick} stroke={colors.border} />
+                <Tooltip
+                  content={
+                    <ChartTooltipContent
+                      labelFormatter={(l) => `Requisição: ${format(new Date(l), "dd/MM HH:mm")}`}
+                      valueFormatter={(v) => `${Math.round(v)} ms`}
+                    />
+                  }
+                />
+                <Line type="monotone" dataKey="duration_ms" stroke={colors.info} name="ms" />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>
@@ -174,7 +219,7 @@ const EdgeFunctionDashboard = () => {
                   <TableCell numeric>{log.duration_ms}ms</TableCell>
                   <TableCell className="font-mono text-xs">{log.request_id}</TableCell>
                   <TableCell className="text-muted-foreground text-xs">
-                    {new Date(log.created_at).toLocaleString()}
+                    {formatDateTime(log.created_at)}
                   </TableCell>
                 </TableRow>
               ))}

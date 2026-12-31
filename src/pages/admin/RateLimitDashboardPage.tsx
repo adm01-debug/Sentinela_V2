@@ -51,6 +51,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/EmptyStates";
+import { DataError } from "@/components/ui/DataState";
 import {
   RateLimitOverride,
   RateLimitOverrideInput,
@@ -112,6 +113,7 @@ export default function RateLimitDashboardPage() {
     isLoading,
     isError,
     error,
+    overridesQuery,
     isRefreshing,
     handleFilterChange,
     handleUpdateSettings,
@@ -280,7 +282,7 @@ export default function RateLimitDashboardPage() {
     <div className="space-y-6">
       <PageHeader
         title="Rate Limiting"
-        description="Volume de requisicoes por identificador e os limites aplicados por endpoint nas edge functions."
+        description="Volume de requisições por identificador e os limites aplicados por endpoint nas edge functions."
         actions={
           <div className="flex gap-2">
             <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing}>
@@ -298,7 +300,7 @@ export default function RateLimitDashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Requisicoes observadas</CardDescription>
+            <CardDescription>Requisições observadas</CardDescription>
             <CardTitle className="text-2xl">
               {stats.totalRequests.toLocaleString("pt-BR")}
             </CardTitle>
@@ -309,11 +311,11 @@ export default function RateLimitDashboardPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Identificadores unicos</CardDescription>
+            <CardDescription>Identificadores únicos</CardDescription>
             <CardTitle className="text-2xl">{stats.uniqueIdentifiers}</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
-            IPs, usuarios ou agentes distintos
+            IPs, usuários ou agentes distintos
           </CardContent>
         </Card>
         <Card>
@@ -322,7 +324,7 @@ export default function RateLimitDashboardPage() {
           </CardHeader>
           <CardContent className="space-y-1 text-sm">
             {stats.topEndpoints.length === 0 ? (
-              <p className="text-muted-foreground text-xs">Sem dados no periodo</p>
+              <p className="text-muted-foreground text-xs">Sem dados no período</p>
             ) : (
               stats.topEndpoints.map(([endpoint, total]) => (
                 <div key={endpoint} className="flex items-center justify-between gap-2">
@@ -339,7 +341,7 @@ export default function RateLimitDashboardPage() {
           </CardHeader>
           <CardContent className="space-y-1 text-sm">
             {stats.topIdentifiers.length === 0 ? (
-              <p className="text-muted-foreground text-xs">Sem dados no periodo</p>
+              <p className="text-muted-foreground text-xs">Sem dados no período</p>
             ) : (
               stats.topIdentifiers.map(([identifier, total]) => (
                 <div key={identifier} className="flex items-center justify-between gap-2">
@@ -359,8 +361,8 @@ export default function RateLimitDashboardPage() {
             Limites por endpoint
           </CardTitle>
           <CardDescription>
-            O servidor resolve o teto nesta ordem: limite da empresa, limite global e, se nao houver
-            nenhum, o default do codigo. Sem empresa selecionada, o limite vale para todas.
+            O servidor resolve o teto nesta ordem: limite da empresa, limite global e, se não houver
+            nenhum, o default do código. Sem empresa selecionada, o limite vale para todas.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -368,11 +370,17 @@ export default function RateLimitDashboardPage() {
             <div className="flex justify-center py-10">
               <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             </div>
+          ) : isError ? (
+            <DataError
+              title="Não foi possível ler os limites"
+              error={error}
+              onRetry={handleRefresh}
+            />
           ) : settings.length === 0 ? (
             <EmptyState
               icon={Gauge}
               title="Nenhum limite configurado"
-              description="Crie um limite para reduzir abuso em um endpoint especifico."
+              description="Crie um limite para reduzir abuso em um endpoint específico."
               primaryAction={{ label: "Criar limite", onClick: openCreate, icon: Plus }}
             />
           ) : (
@@ -381,11 +389,11 @@ export default function RateLimitDashboardPage() {
                 <TableRow>
                   <TableHead>Endpoint</TableHead>
                   <TableHead>Escopo</TableHead>
-                  <TableHead>Requisicoes</TableHead>
+                  <TableHead>Requisições</TableHead>
                   <TableHead className="hidden md:table-cell">Janela</TableHead>
                   <TableHead className="hidden md:table-cell">Bloqueio</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Acoes</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -442,8 +450,8 @@ export default function RateLimitDashboardPage() {
               Override por empresa
             </CardTitle>
             <CardDescription>
-              Nivel mais alto da resolucao: um override vale acima do limite da empresa e do limite
-              global para o endpoint indicado. Janela vazia herda a do nivel de baixo.
+              Nível mais alto da resolução: um override vale acima do limite da empresa e do limite
+              global para o endpoint indicado. Janela vazia herda a do nível de baixo.
             </CardDescription>
           </div>
           <Button variant="outline" onClick={openCreateOverride}>
@@ -452,7 +460,17 @@ export default function RateLimitDashboardPage() {
           </Button>
         </CardHeader>
         <CardContent>
-          {overrides.length === 0 ? (
+          {overridesQuery.isError ? (
+            <DataError
+              title="Não foi possível ler as exceções por empresa"
+              error={overridesQuery.error as Error}
+              onRetry={() => void overridesQuery.refetch()}
+            />
+          ) : overridesQuery.isLoading ? (
+            <div className="flex justify-center py-10">
+              <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
+            </div>
+          ) : overrides.length === 0 ? (
             <EmptyState
               icon={Building2}
               title="Nenhum override por empresa"
@@ -469,10 +487,10 @@ export default function RateLimitDashboardPage() {
                 <TableRow>
                   <TableHead>Empresa</TableHead>
                   <TableHead>Endpoint</TableHead>
-                  <TableHead>Requisicoes</TableHead>
+                  <TableHead>Requisições</TableHead>
                   <TableHead className="hidden md:table-cell">Janela</TableHead>
-                  <TableHead className="hidden lg:table-cell">Observacao</TableHead>
-                  <TableHead className="text-right">Acoes</TableHead>
+                  <TableHead className="hidden lg:table-cell">Observação</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -511,10 +529,10 @@ export default function RateLimitDashboardPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Activity className="h-5 w-5" />
-            Requisicoes registradas
+            Requisições registradas
           </CardTitle>
           <CardDescription>
-            Ultimas 100 janelas de contagem registradas pelo rate limiter.
+            Últimas 100 janelas de contagem registradas pelo rate limiter.
           </CardDescription>
           <div className="grid gap-2 pt-4 sm:grid-cols-3">
             <Input
@@ -565,7 +583,7 @@ export default function RateLimitDashboardPage() {
             <div className="flex flex-col items-center gap-3 py-10 text-center">
               <AlertCircle className="text-destructive h-8 w-8" />
               <p className="text-muted-foreground text-sm">
-                {error?.message ?? "Nao foi possivel carregar os logs de rate limit."}
+                {error?.message ?? "Não foi possível carregar os logs de rate limit."}
               </p>
               <Button variant="outline" size="sm" onClick={handleRefresh}>
                 Tentar novamente
@@ -574,7 +592,7 @@ export default function RateLimitDashboardPage() {
           ) : logs.length === 0 ? (
             <EmptyState
               icon={Activity}
-              title="Nenhuma requisicao no periodo"
+              title="Nenhuma requisição no período"
               description="Ajuste os filtros ou aguarde novas chamadas as edge functions."
             />
           ) : (
@@ -584,7 +602,7 @@ export default function RateLimitDashboardPage() {
                   <TableHead>Identificador</TableHead>
                   <TableHead>Tipo</TableHead>
                   <TableHead>Endpoint</TableHead>
-                  <TableHead>Requisicoes</TableHead>
+                  <TableHead>Requisições</TableHead>
                   <TableHead className="hidden md:table-cell">Janela</TableHead>
                   <TableHead className="hidden lg:table-cell">Registrado em</TableHead>
                 </TableRow>
@@ -633,7 +651,7 @@ export default function RateLimitDashboardPage() {
               <AlertCircle className="text-destructive h-8 w-8" />
               <p className="text-muted-foreground text-sm">
                 {(alertsQuery.error as Error)?.message ??
-                  "Nao foi possivel carregar os estouros de limite."}
+                  "Não foi possível carregar os estouros de limite."}
               </p>
               <Button variant="outline" size="sm" onClick={() => void alertsQuery.refetch()}>
                 Tentar novamente
@@ -643,7 +661,7 @@ export default function RateLimitDashboardPage() {
             <EmptyState
               icon={AlertCircle}
               title="Nenhum estouro registrado"
-              description="Nenhum identificador ultrapassou o limite no periodo monitorado."
+              description="Nenhum identificador ultrapassou o limite no período monitorado."
             />
           ) : (
             <Table>
@@ -651,7 +669,7 @@ export default function RateLimitDashboardPage() {
                 <TableRow>
                   <TableHead>Identificador</TableHead>
                   <TableHead>Endpoint</TableHead>
-                  <TableHead>Requisicoes</TableHead>
+                  <TableHead>Requisições</TableHead>
                   <TableHead className="hidden md:table-cell">Limite</TableHead>
                   <TableHead className="hidden md:table-cell">Janela</TableHead>
                   <TableHead className="hidden lg:table-cell">Registrado em</TableHead>
@@ -714,7 +732,7 @@ export default function RateLimitDashboardPage() {
                 </SelectContent>
               </Select>
               <p className="text-muted-foreground text-xs">
-                O limite da empresa tem precedencia sobre o global.
+                O limite da empresa tem precedência sobre o global.
               </p>
             </div>
             <div className="space-y-2">
@@ -727,12 +745,12 @@ export default function RateLimitDashboardPage() {
                 disabled={!!editing}
               />
               {duplicateEndpoint && (
-                <p className="text-destructive text-xs">Ja existe um limite para este endpoint.</p>
+                <p className="text-destructive text-xs">Já existe um limite para este endpoint.</p>
               )}
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="space-y-2">
-                <Label htmlFor="rate-limit-max">Requisicoes</Label>
+                <Label htmlFor="rate-limit-max">Requisições</Label>
                 <Input
                   id="rate-limit-max"
                   type="number"
@@ -768,7 +786,7 @@ export default function RateLimitDashboardPage() {
               <div>
                 <p className="text-sm font-medium">Ativo</p>
                 <p className="text-muted-foreground text-xs">
-                  Desative para ignorar este limite sem apagar a configuracao.
+                  Desative para ignorar este limite sem apagar a configuração.
                 </p>
               </div>
               <Switch
@@ -834,13 +852,13 @@ export default function RateLimitDashboardPage() {
               />
               {duplicateOverride && (
                 <p className="text-destructive text-xs">
-                  Ja existe um override para esta empresa neste endpoint.
+                  Já existe um override para esta empresa neste endpoint.
                 </p>
               )}
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="override-max">Requisicoes</Label>
+                <Label htmlFor="override-max">Requisições</Label>
                 <Input
                   id="override-max"
                   type="number"
@@ -866,7 +884,7 @@ export default function RateLimitDashboardPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="override-note">Observacao</Label>
+              <Label htmlFor="override-note">Observação</Label>
               <Input
                 id="override-note"
                 value={overrideForm.note}
@@ -905,6 +923,7 @@ export default function RateLimitDashboardPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               onClick={() => {
                 if (deletingOverride) {
                   handleDeleteOverride({
@@ -927,12 +946,13 @@ export default function RateLimitDashboardPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir limite?</AlertDialogTitle>
             <AlertDialogDescription>
-              O endpoint &quot;{deleting?.endpoint}&quot; volta a usar o default do codigo.
+              O endpoint &quot;{deleting?.endpoint}&quot; volta a usar o default do código.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               onClick={() => {
                 if (deleting) handleDeleteSettings(deleting.id);
                 setDeleting(null);

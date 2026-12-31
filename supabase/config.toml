@@ -50,6 +50,10 @@ verify_jwt = false
 # externo, sem conta no sistema. Excecao registrada em edge-gate-baseline.json.
 [functions.verify-report]
 verify_jwt = false
+# Porta `indicadores-360` do Promo 360: autentica pela propria chave
+# (X-Indicadores-Chave), nao por JWT de usuario — mesma escolha do Finance.
+[functions.indicadores-360]
+verify_jwt = false
 [functions.ingest-file-transfer]
 verify_jwt = false
 [functions.ingest-collaboration-event]

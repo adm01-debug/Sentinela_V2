@@ -110,7 +110,7 @@ describe("parseIpList", () => {
     const result = parseIpList("200.10.20.30\nnao-e-ip");
     expect(result.ok).toBe(false);
     if (!result.ok)
-      expect((result as { error: string }).error).toBe("IP invalido na linha 2: nao-e-ip");
+      expect((result as { error: string }).error).toBe("IP inválido na linha 2: nao-e-ip");
   });
 
   it("recusa octeto fora da faixa", () => {
@@ -157,7 +157,7 @@ describe("validateAppConfigForm", () => {
       supportedLanguages: ["pt-BR"],
       defaultLanguage: "en",
     });
-    expect(errors.defaultLanguage).toContain("idioma padrao");
+    expect(errors.defaultLanguage).toContain("idioma padrão");
   });
 
   it("exige pelo menos um idioma suportado", () => {
@@ -320,7 +320,7 @@ describe("useAppConfigPage", () => {
     await waitFor(() => expect(result.current.isSaving).toBe(false));
 
     expect(toastMock).toHaveBeenCalledWith(
-      expect.objectContaining({ title: "Nao foi possivel salvar", variant: "destructive" })
+      expect.objectContaining({ title: "Não foi possível salvar", variant: "destructive" })
     );
   });
 

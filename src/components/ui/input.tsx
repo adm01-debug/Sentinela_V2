@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Eye, EyeOff, X, Search, AlertCircle, CheckCircle } from "lucide-react";
+import { Eye, EyeOff, X, AlertCircle, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
@@ -18,8 +18,8 @@ const inputVariants = cva(
         warning: "border-warning/50 bg-warning/5 focus-visible:ring-warning",
       },
       inputSize: {
-        sm: "h-8 px-2.5 py-1 text-xs",
-        default: "h-10 px-3 py-2 text-sm md:text-sm",
+        sm: "h-8 px-2.5 py-1 text-base max-md:min-h-11 md:text-xs",
+        default: "h-10 px-3 py-2 text-base max-md:min-h-11 md:text-sm",
         lg: "h-12 px-4 py-3 text-base",
         xl: "h-14 px-5 py-4 text-lg",
       },
@@ -57,13 +57,14 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       status,
       statusMessage,
       value,
+      defaultValue,
       onChange,
       ...props
     },
     ref
   ) => {
     const [showPassword, setShowPassword] = React.useState(false);
-    const [internalValue, setInternalValue] = React.useState(String(value ?? ""));
+    const [internalValue, setInternalValue] = React.useState(String(value ?? defaultValue ?? ""));
     const localRef = React.useRef<HTMLInputElement | null>(null);
 
     React.useEffect(() => {
@@ -133,7 +134,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               className
             )}
             ref={assignRefs}
-            value={value !== undefined ? value : internalValue}
+            value={value}
+            // Sem `value` quem manda no DOM e o usuario: o campo nao-controlado
+            // guarda o que foi digitado. internalValue apenas espelha para o
+            // botao de limpar e para o valor inicial (defaultValue).
+            defaultValue={value === undefined ? internalValue : undefined}
             onChange={handleChange}
           />
           {hasRightContent && (
@@ -182,19 +187,4 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 );
 Input.displayName = "Input";
 
-// Search Input variant
-const SearchInput = React.forwardRef<HTMLInputElement, Omit<InputProps, "leftIcon">>(
-  ({ className, ...props }, ref) => (
-    <Input
-      ref={ref}
-      leftIcon={<Search className="h-4 w-4" />}
-      clearable
-      placeholder="Search..."
-      className={className}
-      {...props}
-    />
-  )
-);
-SearchInput.displayName = "SearchInput";
-
-export { Input, SearchInput, inputVariants };
+export { Input, inputVariants };

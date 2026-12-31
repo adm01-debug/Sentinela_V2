@@ -1,14 +1,14 @@
-import { useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { Users, Plus, Search, UserMinus, Mail, Building2 } from 'lucide-react';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { PageTransition } from '@/components/PageTransition';
-import { Button } from '@/components/ui/button';
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Input } from '@/components/ui/input';
+import { useMemo, useState } from "react";
+import { useParams, useSearchParams } from "react-router-dom";
+import { Users, Plus, UserMinus, Mail, Building2 } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { PageTransition } from "@/components/PageTransition";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+
 import {
   Dialog,
   DialogContent,
@@ -16,7 +16,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
+} from "@/components/ui/dialog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,8 +26,9 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { NoDataEmptyState, NoResultsEmptyState } from '@/components/EmptyStates';
+} from "@/components/ui/alert-dialog";
+import { NoDataEmptyState, NoResultsEmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   useTeam,
   useTeamMembers,
@@ -35,15 +36,15 @@ import {
   useAddTeamMember,
   useRemoveTeamMember,
   type TeamMemberEmployee,
-} from '@/hooks/useTeams';
+} from "@/hooks/useTeams";
 
 function initials(name: string): string {
   return name
-    .split(' ')
+    .split(" ")
     .filter(Boolean)
     .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase() ?? '')
-    .join('');
+    .map((p) => p[0]?.toUpperCase() ?? "")
+    .join("");
 }
 
 export default function TeamDetailPage() {
@@ -56,9 +57,20 @@ export default function TeamDetailPage() {
   const addMember = useAddTeamMember();
   const removeMember = useRemoveTeamMember();
 
-  const [search, setSearch] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("q") ?? "";
+  const setSearch = (value: string) =>
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value) next.delete("q");
+        else next.set("q", value);
+        return next;
+      },
+      { replace: true }
+    );
   const [addOpen, setAddOpen] = useState(false);
-  const [addSearch, setAddSearch] = useState('');
+  const [addSearch, setAddSearch] = useState("");
   const [toRemove, setToRemove] = useState<TeamMemberEmployee | null>(null);
 
   const filteredMembers = useMemo(() => {
@@ -67,8 +79,8 @@ export default function TeamDetailPage() {
     return members.filter(
       (m) =>
         m.name.toLowerCase().includes(q) ||
-        (m.email ?? '').toLowerCase().includes(q) ||
-        (m.department ?? '').toLowerCase().includes(q),
+        (m.email ?? "").toLowerCase().includes(q) ||
+        (m.department ?? "").toLowerCase().includes(q)
     );
   }, [members, search]);
 
@@ -76,7 +88,7 @@ export default function TeamDetailPage() {
     const q = addSearch.trim().toLowerCase();
     if (!q) return available;
     return available.filter(
-      (m) => m.name.toLowerCase().includes(q) || (m.email ?? '').toLowerCase().includes(q),
+      (m) => m.name.toLowerCase().includes(q) || (m.email ?? "").toLowerCase().includes(q)
     );
   }, [available, addSearch]);
 
@@ -94,7 +106,7 @@ export default function TeamDetailPage() {
       <Card className="border-destructive/50 bg-destructive/5">
         <CardHeader>
           <CardTitle className="text-sm">Erro ao carregar equipe</CardTitle>
-          <CardDescription>{(error as Error)?.message || 'Tente novamente.'}</CardDescription>
+          <CardDescription>{(error as Error)?.message || "Tente novamente."}</CardDescription>
         </CardHeader>
       </Card>
     );
@@ -134,15 +146,15 @@ export default function TeamDetailPage() {
       <div className="space-y-6">
         <PageHeader
           title={team.name}
-          description={team.description || 'Detalhes e membros da equipe'}
+          description={team.description || "Detalhes e membros da equipe"}
           showBackButton
           actions={
             <div className="flex items-center gap-2">
               <Badge variant="secondary" className="gap-1">
                 <Users className="h-3 w-3" />
-                {members.length} {members.length === 1 ? 'membro' : 'membros'}
+                {members.length} {members.length === 1 ? "membro" : "membros"}
               </Badge>
-              <Button className="h-9 gap-2" onClick={() => setAddOpen(true)}>
+              <Button size="sm" className="gap-2" onClick={() => setAddOpen(true)}>
                 <Plus className="h-4 w-4" />
                 Adicionar membro
               </Button>
@@ -154,16 +166,13 @@ export default function TeamDetailPage() {
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between gap-4">
               <CardTitle className="text-base">Membros</CardTitle>
-              <div className="relative w-full max-w-xs">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  className="pl-9 h-9"
-                  placeholder="Buscar por nome, e-mail ou departamento"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  aria-label="Buscar membros"
-                />
-              </div>
+              <SearchInput
+                className="w-full max-w-xs"
+                value={search}
+                onChange={(v) => setSearch(v)}
+                aria-label="Buscar membros"
+                placeholder="Buscar por nome, e-mail ou departamento"
+              />
             </div>
           </CardHeader>
           <CardContent>
@@ -174,15 +183,19 @@ export default function TeamDetailPage() {
                 ))}
               </div>
             ) : filteredMembers.length === 0 && search ? (
-              <NoResultsEmptyState searchTerm={search} onClearSearch={() => setSearch('')} />
+              <NoResultsEmptyState searchTerm={search} onClearSearch={() => setSearch("")} />
             ) : filteredMembers.length === 0 ? (
               <NoDataEmptyState
                 title="Nenhum membro nesta equipe"
                 description="Adicione funcionários ativos para começar a organizar o time."
-                primaryAction={{ label: 'Adicionar membro', onClick: () => setAddOpen(true), icon: Plus }}
+                primaryAction={{
+                  label: "Adicionar membro",
+                  onClick: () => setAddOpen(true),
+                  icon: Plus,
+                }}
               />
             ) : (
-              <ul className="divide-y divide-border" role="list">
+              <ul className="divide-border divide-y">
                 {filteredMembers.map((m) => (
                   <li key={m.id} className="flex items-center gap-3 py-3">
                     <Avatar className="h-9 w-9">
@@ -190,8 +203,8 @@ export default function TeamDetailPage() {
                       <AvatarFallback>{initials(m.name)}</AvatarFallback>
                     </Avatar>
                     <div className="min-w-0 flex-1">
-                      <p className="font-medium truncate">{m.name}</p>
-                      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                      <p className="truncate font-medium">{m.name}</p>
+                      <div className="text-muted-foreground flex items-center gap-3 text-xs">
                         {m.email && (
                           <span className="flex items-center gap-1 truncate">
                             <Mail className="h-3 w-3 shrink-0" />
@@ -227,33 +240,35 @@ export default function TeamDetailPage() {
           </CardContent>
         </Card>
 
-        <Dialog open={addOpen} onOpenChange={(open) => { setAddOpen(open); if (!open) setAddSearch(''); }}>
+        <Dialog
+          open={addOpen}
+          onOpenChange={(open) => {
+            setAddOpen(open);
+            if (!open) setAddSearch("");
+          }}
+        >
           <DialogContent className="max-w-lg">
             <DialogHeader>
               <DialogTitle>Adicionar membro</DialogTitle>
               <DialogDescription>
-                Selecione funcionários ativos sem equipe para incluir em <strong>{team.name}</strong>.
+                Selecione funcionários ativos sem equipe para incluir em{" "}
+                <strong>{team.name}</strong>.
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-3">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  className="pl-9"
-                  placeholder="Buscar funcionário disponível"
-                  value={addSearch}
-                  onChange={(e) => setAddSearch(e.target.value)}
-                  autoFocus
-                  aria-label="Buscar funcionário disponível"
-                />
-              </div>
+              <SearchInput
+                value={addSearch}
+                onChange={(v) => setAddSearch(v)}
+                aria-label="Buscar funcionário disponível"
+                placeholder="Buscar funcionário disponível"
+              />
               <div className="max-h-72 overflow-y-auto rounded-md border">
                 {filteredAvailable.length === 0 ? (
-                  <p className="p-6 text-center text-sm text-muted-foreground">
+                  <p className="text-muted-foreground p-6 text-center text-sm">
                     Nenhum funcionário disponível.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-border" role="list">
+                  <ul className="divide-border divide-y">
                     {filteredAvailable.map((emp) => (
                       <li key={emp.id} className="flex items-center gap-3 p-3">
                         <Avatar className="h-8 w-8">
@@ -261,9 +276,9 @@ export default function TeamDetailPage() {
                           <AvatarFallback>{initials(emp.name)}</AvatarFallback>
                         </Avatar>
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-medium truncate">{emp.name}</p>
+                          <p className="truncate text-sm font-medium">{emp.name}</p>
                           {emp.email && (
-                            <p className="text-xs text-muted-foreground truncate">{emp.email}</p>
+                            <p className="text-muted-foreground truncate text-xs">{emp.email}</p>
                           )}
                         </div>
                         <Button
@@ -272,7 +287,7 @@ export default function TeamDetailPage() {
                           disabled={addMember.isPending}
                           onClick={() => handleAdd(emp.id)}
                         >
-                          <Plus className="h-3 w-3 mr-1" />
+                          <Plus className="mr-1 h-3 w-3" />
                           Adicionar
                         </Button>
                       </li>
@@ -296,17 +311,17 @@ export default function TeamDetailPage() {
               <AlertDialogDescription>
                 {toRemove
                   ? `${toRemove.name} deixará de pertencer a esta equipe. O funcionário não será excluído.`
-                  : ''}
+                  : ""}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel disabled={removeMember.isPending}>Cancelar</AlertDialogCancel>
               <AlertDialogAction
+                variant="destructive"
                 onClick={handleConfirmRemove}
                 disabled={removeMember.isPending}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               >
-                {removeMember.isPending ? 'Removendo...' : 'Remover'}
+                {removeMember.isPending ? "Removendo..." : "Remover"}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

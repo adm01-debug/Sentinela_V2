@@ -19,13 +19,12 @@ describe("EmployeeStatsPanel", () => {
   it("exibe as seis metricas reais em vez do texto 'em desenvolvimento'", () => {
     render(<EmployeeStatsPanel stats={stats} periodLabel="25/11/2026 a 02/12/2026" />);
 
-    // O StatCard anima o numero (useCountUp), entao o texto comeca em 0; o
-    // aria-label carrega o valor final e e o que o leitor de tela anuncia.
+    // O StatCard mostra o numero exato desde o primeiro quadro, sem animacao.
     expect(screen.getByLabelText("Produtividade: 73%")).toBeInTheDocument();
     expect(screen.getByLabelText("Dias com atividade: 5")).toBeInTheDocument();
-    expect(screen.getByLabelText("Média de horas por dia: 7.4h")).toBeInTheDocument();
+    expect(screen.getByLabelText("Média de horas por dia: 7,4h")).toBeInTheDocument();
     expect(screen.getByLabelText("Dias presentes: 4")).toBeInTheDocument();
-    expect(screen.getByLabelText("Teclas registradas: 12345")).toBeInTheDocument();
+    expect(screen.getByLabelText("Teclas registradas: 12.345")).toBeInTheDocument();
     expect(screen.getByLabelText("Violações: 2")).toBeInTheDocument();
     expect(screen.getByText(/25\/11\/2026 a 02\/12\/2026/)).toBeInTheDocument();
     expect(screen.queryByText(/em desenvolvimento/i)).not.toBeInTheDocument();

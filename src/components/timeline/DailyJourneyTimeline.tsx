@@ -28,7 +28,7 @@ const LANES: Array<{
   { kind: "click", label: "Cliques", color: "bg-warning", icon: MousePointerClick },
   { kind: "idle", label: "Ociosidade", color: "bg-muted-foreground", icon: Coffee },
   { kind: "violation", label: "Violações", color: "bg-destructive", icon: AlertTriangle },
-  { kind: "screenshot", label: "Screenshots", color: "bg-info", icon: Image },
+  { kind: "screenshot", label: "Capturas de tela", color: "bg-info", icon: Image },
 ];
 
 const TOTAL_MINUTES = 24 * 60;
@@ -41,7 +41,7 @@ export function DailyJourneyTimeline({ date, events, onScreenshotClick, onViolat
     return m;
   }, [events]);
 
-  const hourMarks = Array.from({ length: 25 }, (_, i) => i);
+  const hourMarks = Array.from({ length: 13 }, (_, i) => i * 2);
 
   return (
     <Card>
@@ -56,7 +56,7 @@ export function DailyJourneyTimeline({ date, events, onScreenshotClick, onViolat
               {hourMarks.map((h) => (
                 <div
                   key={h}
-                  className="text-muted-foreground absolute top-0 -translate-x-1/2 text-[10px]"
+                  className="text-muted-foreground absolute top-0 -translate-x-1/2 text-xs"
                   style={{ left: `${(h / 24) * 100}%` }}
                 >
                   {String(h).padStart(2, "0")}h
@@ -74,7 +74,7 @@ export function DailyJourneyTimeline({ date, events, onScreenshotClick, onViolat
                     {lane.label}
                   </div>
                   <div
-                    className="bg-muted/40 relative h-8 flex-1 rounded"
+                    className="bg-muted/40 relative h-8 flex-1 rounded-sm"
                     role="group"
                     aria-label={`Faixa ${lane.label}`}
                   >
@@ -96,7 +96,7 @@ export function DailyJourneyTimeline({ date, events, onScreenshotClick, onViolat
                           type="button"
                           onClick={clickable ? handle : undefined}
                           disabled={!clickable}
-                          className={`absolute top-1 bottom-1 rounded ${lane.color} focus-visible:ring-foreground opacity-80 hover:opacity-100 focus-visible:ring-2 focus-visible:outline-none ${
+                          className={`absolute top-1 bottom-1 rounded-sm ${lane.color} focus-visible:ring-foreground opacity-80 hover:opacity-100 focus-visible:ring-2 focus-visible:outline-none ${
                             clickable ? "cursor-pointer" : "cursor-default"
                           }`}
                           style={{ left: `${left}%`, width: `${width}%` }}

@@ -9,7 +9,6 @@ import {
   Plus,
   Power,
   RefreshCw,
-  Search,
   Trash2,
 } from "lucide-react";
 import { format } from "date-fns";
@@ -58,6 +57,7 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   CONNECTOR_TYPE_LABEL,
   DELIVERY_LIMIT,
@@ -156,6 +156,7 @@ export default function SIEMPage() {
         description="Envio dos eventos de segurança para Splunk, Sentinel, syslog CEF ou webhook, com fila e histórico de entrega."
         actions={
           <div className="flex gap-2">
+            showBackButton={false}
             <Button variant="outline" onClick={() => refetchAll()} disabled={isLoading}>
               <RefreshCw className={isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"} />
               Atualizar
@@ -178,7 +179,7 @@ export default function SIEMPage() {
         </AlertDescription>
       </Alert>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Conectores ativos</CardTitle>
@@ -266,15 +267,11 @@ export default function SIEMPage() {
                 </CardDescription>
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <div className="relative">
-                  <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                  <Input
-                    className="w-[220px] pl-9"
-                    placeholder="Buscar por nome, tipo ou endereço"
-                    value={term}
-                    onChange={(event) => setTerm(event.target.value)}
-                  />
-                </div>
+                <SearchInput
+                  value={term}
+                  onChange={(v) => setTerm(v)}
+                  placeholder="Buscar por nome, tipo ou endereço"
+                />
                 <div className="flex items-center gap-2">
                   <Switch
                     id="siem-only-active"
@@ -341,7 +338,7 @@ export default function SIEMPage() {
                           <TableCell>
                             <div className="flex flex-wrap gap-1">
                               {(connector.event_filters ?? []).map((eventType) => (
-                                <Badge key={eventType} variant="outline" className="text-[10px]">
+                                <Badge key={eventType} variant="outline" className="text-xs">
                                   {EVENT_TYPE_LABEL[eventType]}
                                 </Badge>
                               ))}
@@ -427,7 +424,7 @@ export default function SIEMPage() {
             </CardContent>
           </Card>
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">Fila de eventos</CardTitle>
@@ -456,7 +453,7 @@ export default function SIEMPage() {
                       {outbox.slice(0, OUTBOX_LIMIT).map((entry) => (
                         <TableRow key={entry.id}>
                           <TableCell className="text-xs whitespace-nowrap">
-                            <div>{format(new Date(entry.enqueued_at), "dd/MM HH:mm")}</div>
+                            <div>{format(new Date(entry.enqueued_at), "dd/MM/yyyy HH:mm")}</div>
                             <div className="text-muted-foreground">
                               {formatAge(entry.enqueued_at)}
                             </div>
@@ -466,7 +463,7 @@ export default function SIEMPage() {
                           </TableCell>
                           <TableCell>
                             <div className="text-xs">{EVENT_TYPE_LABEL[entry.event_type]}</div>
-                            <div className="text-muted-foreground text-[10px]">
+                            <div className="text-muted-foreground text-xs">
                               {entry.source_table ?? "—"}
                             </div>
                           </TableCell>
@@ -475,7 +472,7 @@ export default function SIEMPage() {
                               {OUTBOX_STATUS_LABEL[entry.status]}
                             </Badge>
                             {entry.last_error && (
-                              <div className="text-destructive mt-1 max-w-[160px] truncate text-[10px]">
+                              <div className="text-destructive mt-1 max-w-[160px] truncate text-xs">
                                 {entry.last_error}
                               </div>
                             )}
@@ -524,7 +521,7 @@ export default function SIEMPage() {
                       {deliveries.slice(0, DELIVERY_LIMIT).map((entry) => (
                         <TableRow key={entry.id}>
                           <TableCell className="text-xs whitespace-nowrap">
-                            {format(new Date(entry.delivered_at), "dd/MM HH:mm:ss")}
+                            {format(new Date(entry.delivered_at), "dd/MM/yyyy HH:mm:ss")}
                           </TableCell>
                           <TableCell className="text-xs">
                             {connectorName(entry.connector_id)}
@@ -540,7 +537,7 @@ export default function SIEMPage() {
                               {entry.status === "success" ? "Entregue" : "Falhou"}
                             </Badge>
                             {entry.error && (
-                              <div className="text-destructive mt-1 max-w-[160px] truncate text-[10px]">
+                              <div className="text-destructive mt-1 max-w-[160px] truncate text-xs">
                                 {entry.error}
                               </div>
                             )}
@@ -567,7 +564,7 @@ export default function SIEMPage() {
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               <div className="space-y-2">
                 <Label htmlFor="siem-name">Nome</Label>
                 <Input
@@ -634,7 +631,7 @@ export default function SIEMPage() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               <div className="space-y-2">
                 <Label htmlFor="siem-severity">Severidade mínima</Label>
                 <Select
@@ -700,7 +697,7 @@ export default function SIEMPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleRemove} disabled={isRemoving}>
+            <AlertDialogAction variant="destructive" onClick={handleRemove} disabled={isRemoving}>
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

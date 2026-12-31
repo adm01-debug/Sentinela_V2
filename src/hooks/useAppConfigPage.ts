@@ -78,7 +78,7 @@ export function parseIpList(text: string): IpParseResult {
   for (let index = 0; index < lines.length; index++) {
     const value = lines[index];
     if (!IPV4.test(value) && !(value.includes(":") && IPV6.test(value))) {
-      return { ok: false, error: `IP invalido na linha ${index + 1}: ${value}` };
+      return { ok: false, error: `IP inválido na linha ${index + 1}: ${value}` };
     }
     if (!unique.includes(value)) unique.push(value);
   }
@@ -107,9 +107,9 @@ export function validateAppConfigForm(form: AppConfigForm): AppConfigFormErrors 
   const message = form.maintenanceMessage.trim();
 
   if (form.maintenanceMode && message.length === 0) {
-    errors.maintenanceMessage = "Informe a mensagem que o usuario vera durante a manutencao";
+    errors.maintenanceMessage = "Informe a mensagem que o usuário vera durante a manutenção";
   } else if (message.length > MAINTENANCE_MESSAGE_MAX_LENGTH) {
-    errors.maintenanceMessage = `Mensagem deve ter no maximo ${MAINTENANCE_MESSAGE_MAX_LENGTH} caracteres`;
+    errors.maintenanceMessage = `Mensagem deve ter no máximo ${MAINTENANCE_MESSAGE_MAX_LENGTH} caracteres`;
   }
 
   const upload = parseBoundedInt(
@@ -124,7 +124,7 @@ export function validateAppConfigForm(form: AppConfigForm): AppConfigFormErrors 
     form.sessionTimeoutMinutes,
     MIN_SESSION_MINUTES,
     MAX_SESSION_MINUTES,
-    "Timeout de sessao (min)"
+    "Timeout de sessão (min)"
   );
   if (!timeout.ok) errors.sessionTimeoutMinutes = (timeout as { error: string }).error;
 
@@ -134,11 +134,11 @@ export function validateAppConfigForm(form: AppConfigForm): AppConfigFormErrors 
   if (form.supportedLanguages.length === 0) {
     errors.supportedLanguages = "Selecione pelo menos um idioma suportado";
   } else if (!form.supportedLanguages.includes(form.defaultLanguage)) {
-    errors.defaultLanguage = "O idioma padrao precisa estar entre os idiomas suportados";
+    errors.defaultLanguage = "O idioma padrão precisa estar entre os idiomas suportados";
   }
 
   if (!HEX_COLOR.test(form.primaryColor)) {
-    errors.primaryColor = "Cor primaria deve estar no formato #rrggbb";
+    errors.primaryColor = "Cor primária deve estar no formato #rrggbb";
   }
   if (!HEX_COLOR.test(form.secondaryColor)) {
     errors.secondaryColor = "Cor secundaria deve estar no formato #rrggbb";
@@ -271,13 +271,13 @@ export function useAppConfigPage() {
       setDraft(null);
       await configQuery.refetch();
       toast({
-        title: "Configuracoes salvas",
-        description: "As novas configuracoes ja valem para esta empresa.",
+        title: "Configurações salvas",
+        description: "As novas configurações já valem para esta empresa.",
       });
     },
     onError: (error: Error) => {
       toast({
-        title: "Nao foi possivel salvar",
+        title: "Não foi possível salvar",
         description: messageOf(error) ?? "Erro desconhecido",
         variant: "destructive",
       });

@@ -2,38 +2,41 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const page = readFileSync(resolve(__dirname, "../pages/DataExportPage.tsx"), "utf8");
-const edge = readFileSync(
-  resolve(__dirname, "../../supabase/functions/export-data/index.ts"),
-  "utf8"
-);
+const raiz = resolve(__dirname, "../..");
+const edge = readFileSync(resolve(raiz, "supabase/functions/export-data/index.ts"), "utf8");
+const regras = readFileSync(resolve(raiz, "supabase/functions/export-data/exportRules.ts"), "utf8");
 
 describe("exportacao de dados (wiring)", () => {
-  it("baixa o arquivo devolvido pela edge em vez de descartar o corpo", () => {
-    // `functions.invoke` descarta o corpo binario; a pagina precisa de fetch +
-    // blob + download.
-    expect(page).toContain("fetch(");
-    expect(page).toContain("res.blob()");
-    expect(page).toContain("URL.createObjectURL");
-    expect(page).toContain("link.download");
-    expect(page).not.toContain("functions.invoke('export-data'");
+  it("a tela solta de exportacao nao existe mais", () => {
+    // E174: a tela /export baixava a base da empresa por um clique. O arquivo,
+    // a rota e as entradas de menu sairam juntos.
+    expect(() => readFileSync(resolve(raiz, "src/pages/DataExportPage.tsx"), "utf8")).toThrow();
   });
 
-  it("envia o token da sessao e a apikey na chamada direta", () => {
-    expect(page).toContain("Bearer ${token}");
-    expect(page).toContain("apikey");
-    expect(page).toContain("/functions/v1/export-data");
+  it("a extracao exige o pedido do titular antes de tocar no banco", () => {
+    expect(edge).toContain("dsar_request_id");
+    expect(edge).toContain("portaoDoPedido");
+    expect(edge).toContain("recorteDoTitular");
+    // O portao tem de vir antes da consulta: sem isso o pedido seria enfeite.
+    expect(edge.indexOf("portaoDoPedido")).toBeLessThan(edge.indexOf(".from(resource)"));
+  });
+
+  it("nunca devolve linha sem o recorte do titular", () => {
+    expect(regras).toContain("COLUNA_DO_TITULAR");
+    expect(regras).toContain("recorteDoTitular");
+    // Sem recorte a extracao falha fechada, nao transborda para a empresa.
+    const trecho = edge.slice(edge.indexOf("recorteDoTitular"));
+    expect(trecho).toMatch(/if \(!recorte\)/);
+  });
+
+  it("so o administrador da empresa atende o pedido", () => {
+    expect(regras).toContain("ehAdminDaEmpresa");
+    expect(regras).toContain("TIPOS_DE_PEDIDO_QUE_AUTORIZAM");
+    expect(regras).toContain("STATUS_DE_PEDIDO_ABERTO");
   });
 
   it("so oferece formatos que a edge realmente produz", () => {
-    // A edge trata "csv" e qualquer outro valor como JSON. Oferecer "excel"
-    // geraria um arquivo JSON com extensao .excel.
-    expect(page).not.toContain('value="excel"');
     const formatos = [...edge.matchAll(/format === '(\w+)'/g)].map((m) => m[1]);
     expect(formatos).toContain("csv");
-  });
-
-  it("mostra o erro devolvido pela edge", () => {
-    expect(page).toContain("payload?.error");
   });
 });

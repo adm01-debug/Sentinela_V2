@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 export const useAlerts = (filters?: { severity?: string; acknowledged?: boolean }) => {
   return useQuery({
@@ -16,12 +17,14 @@ export const useAlerts = (filters?: { severity?: string; acknowledged?: boolean 
       if (error) throw error;
       const mapped = (data || []).map((row: Record<string, unknown>) => ({
         id: row.id,
-        title: row.policy_name ?? row.violation_type ?? "Alerta",
+        title: row.policy_name ?? violationTypeLabel(row.violation_type as string),
         message: row.description ?? "",
         severity: row.severity,
         acknowledged: !!row.read,
         createdAt: row.created_at,
         ...row,
+        // security_violations guarda o nome do funcionario na propria linha.
+        employeeName: (row.employee_name as string | null) ?? undefined,
       }));
       return { data: mapped, total: mapped.length };
     },
@@ -41,12 +44,13 @@ export const useAlert = (id: string) => {
       if (!data) return null;
       return {
         id: data.id,
-        title: data.policy_name ?? data.violation_type ?? "Alerta",
+        title: data.policy_name ?? violationTypeLabel(data.violation_type as string),
         message: data.description ?? "",
         severity: data.severity,
         acknowledged: !!data.read,
         createdAt: data.created_at,
         ...data,
+        employeeName: data.employee_name ?? undefined,
       };
     },
     enabled: !!id,
@@ -70,7 +74,7 @@ export const useAcknowledgeAlert = () => {
       toast.success("Alerta reconhecido");
     },
     onError: (error: Error) =>
-      toast.error(`Nao foi possivel reconhecer o alerta: ${error.message}`),
+      toast.error(`Não foi possível reconhecer o alerta: ${error.message}`),
   });
 };
 
@@ -89,7 +93,7 @@ export const useAcknowledgeAllAlerts = () => {
       queryClient.invalidateQueries({ queryKey: ["alert"] });
       toast.success("Todos os alertas pendentes foram reconhecidos");
     },
-    onError: (error: Error) => toast.error(`Nao foi possivel reconhecer todos: ${error.message}`),
+    onError: (error: Error) => toast.error(`Não foi possível reconhecer todos: ${error.message}`),
   });
 };
 

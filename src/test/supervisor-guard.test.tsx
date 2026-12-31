@@ -14,6 +14,12 @@ const authState: Record<string, unknown> = {
   isRoleLoading: false,
 };
 
+const toastError = vi.fn();
+
+vi.mock("sonner", () => ({
+  toast: { error: (...args: unknown[]) => toastError(...args) },
+}));
+
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => authState,
 }));
@@ -83,5 +89,33 @@ describe("AdminGuard", () => {
     await waitFor(() => {
       expect(screen.queryByText("area restrita")).not.toBeInTheDocument();
     });
+  });
+
+  it("avisa quem nao e admin antes de mandar para o dashboard", async () => {
+    toastError.mockClear();
+    authState.user = { id: "u5", role: "user", isAdmin: false };
+    authState.isAuthenticated = true;
+
+    renderWithGuard("admin");
+
+    await waitFor(() => {
+      expect(toastError).toHaveBeenCalledWith(
+        "Seu perfil não tem acesso a esta tela. Fale com o administrador.",
+        { id: "acesso-negado" }
+      );
+    });
+  });
+
+  it("nao avisa o admin que entra normalmente", async () => {
+    toastError.mockClear();
+    authState.user = { id: "u6", role: "admin", isAdmin: true };
+    authState.isAuthenticated = true;
+
+    renderWithGuard("admin");
+
+    await waitFor(() => {
+      expect(screen.getByText("area restrita")).toBeInTheDocument();
+    });
+    expect(toastError).not.toHaveBeenCalled();
   });
 });

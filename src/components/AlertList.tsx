@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import { CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { Alert } from "@/types";
@@ -8,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SEVERITY_BADGE_VARIANT, normalizeSeverity, severityLabel } from "@/lib/severity";
+import { generateRoute } from "@/constants/routes";
 
 interface Props {
   alerts: Alert[];
@@ -77,11 +79,19 @@ const AlertListBase = ({
         <div key={alert.id} className="flex items-center justify-between gap-3 px-4 py-2">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="truncate font-medium">{alert.title}</span>
+              <Link
+                to={generateRoute.alert(alert.id)}
+                className="hover:text-primary truncate font-medium underline-offset-4 hover:underline"
+              >
+                {alert.title}
+              </Link>
+              {alert.employeeName && (
+                <span className="text-muted-foreground truncate text-sm">{alert.employeeName}</span>
+              )}
               <Badge variant={variantOf(alert.severity)}>{severityLabel(alert.severity)}</Badge>
-              {alert.acknowledged && <Badge variant="secondary">Acknowledged</Badge>}
+              {alert.acknowledged && <Badge variant="secondary">Reconhecido</Badge>}
               <span className="text-muted-foreground ml-auto flex-shrink-0 text-xs tabular-nums">
-                {format(new Date(alert.createdAt), "MMM dd, yyyy HH:mm")}
+                {format(new Date(alert.createdAt), "dd/MM/yyyy HH:mm")}
               </span>
             </div>
             <p className="text-muted-foreground truncate text-sm" title={alert.message}>
@@ -90,9 +100,9 @@ const AlertListBase = ({
           </div>
           {!alert.acknowledged && (
             <Button
-              size="sm"
+              size="icon-sm"
               variant="outline"
-              className="h-8 flex-shrink-0 gap-2"
+              className="flex-shrink-0 gap-2"
               onClick={() => onAcknowledge(alert.id)}
               disabled={acknowledgingId === alert.id}
             >
@@ -101,7 +111,7 @@ const AlertListBase = ({
               ) : (
                 <CheckCircle2 className="h-3.5 w-3.5" />
               )}
-              Acknowledge
+              Reconhecer
             </Button>
           )}
         </div>

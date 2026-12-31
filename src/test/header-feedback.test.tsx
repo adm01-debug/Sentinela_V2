@@ -3,6 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
+import { FeatureFlagsProvider } from "@/lib/feature-flags/provider";
 import { Header } from "@/components/Header";
 
 const mockMutateAsync = vi.fn();
@@ -43,10 +44,11 @@ vi.mock("react-i18next", () => ({
   // expor o plugin, senao o import de @/i18n pela arvore do Header quebra.
   initReactI18next: { type: "3rdParty", init: () => {} },
   useTranslation: () => ({
-    t: (key: string) => {
+    t: (key: string, options?: Record<string, unknown>) => {
       const tr: Record<string, string> = {
         "header.help": "Ajuda e feedback",
         "header.userMenu": "Menu do usuario",
+        "header.userMenuWithInitials": `Menu do usuario, ${options?.initials ?? ""}`,
         "header.myProfile": "Meu perfil",
         "header.logout": "Sair",
         "header.changeTheme": "Mudar tema",
@@ -72,7 +74,11 @@ vi.mock("react-i18next", () => ({
 
 function renderComProviders(ui: React.ReactElement) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(<QueryClientProvider client={qc}>{ui}</QueryClientProvider>);
+  return render(
+    <QueryClientProvider client={qc}>
+      <FeatureFlagsProvider>{ui}</FeatureFlagsProvider>
+    </QueryClientProvider>
+  );
 }
 
 describe("Header - feedback", () => {

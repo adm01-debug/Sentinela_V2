@@ -1,17 +1,17 @@
 import { useMemo, useState } from "react";
 import {
-  Shield,
-  Plus,
-  Edit2,
-  Trash2,
   CheckCircle,
-  XCircle,
   Clock,
+  Edit2,
   Globe,
-  Zap,
-  Lock,
-  Search,
   Loader2,
+  Lock,
+  Plus,
+  Search,
+  Shield,
+  Trash2,
+  XCircle,
+  Zap,
 } from "lucide-react";
 import { formatDistanceToNow, isPast } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -158,7 +158,7 @@ function WhitelistForm({ value, onChange, errors }: WhitelistFormProps) {
           aria-describedby={expiresInvalid ? "wl-expires-warn" : undefined}
         />
         {expiresInvalid && (
-          <p id="wl-expires-warn" className="text-xs text-amber-600 dark:text-amber-500">
+          <p id="wl-expires-warn" className="text-warning-text text-xs">
             Data no passado — o IP será considerado expirado.
           </p>
         )}
@@ -548,8 +548,8 @@ export function IPWhitelistManager() {
                             <AlertDialogFooter>
                               <AlertDialogCancel>Cancelar</AlertDialogCancel>
                               <AlertDialogAction
+                                variant="destructive"
                                 onClick={() => deleteIP.mutate(ip.id)}
-                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                               >
                                 Remover
                               </AlertDialogAction>
@@ -571,7 +571,7 @@ export function IPWhitelistManager() {
         )}
 
         {/* Info */}
-        <div className="bg-muted/50 flex items-start gap-2 rounded-lg border p-4 text-sm">
+        <div className="bg-muted/50 flex items-start gap-2 rounded-md border p-4 text-sm">
           <Shield className="text-primary mt-0.5 h-4 w-4" aria-hidden="true" />
           <div>
             <p className="font-medium">Sobre a Whitelist</p>

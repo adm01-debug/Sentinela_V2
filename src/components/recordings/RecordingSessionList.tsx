@@ -76,7 +76,7 @@ function RecordingSessionListComponent({
                       onClick={() => onSelect(session)}
                       aria-current={isActive ? 'true' : undefined}
                       className={cn(
-                        'w-full rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                        'w-full rounded-md border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                         isActive
                           ? 'border-primary bg-primary/5'
                           : 'border-border/60 hover:bg-muted/60',
@@ -107,7 +107,7 @@ function RecordingSessionListComponent({
                             <span className="truncate text-muted-foreground">
                               {session.consent_signer_name ?? 'sem assinatura'}
                               {session.consent_accepted_at
-                                ? ` · ${format(new Date(session.consent_accepted_at), 'dd/MM HH:mm')}`
+                                ? ` · ${format(new Date(session.consent_accepted_at), 'dd/MM/yyyy HH:mm')}`
                                 : ''}
                             </span>
                           </>

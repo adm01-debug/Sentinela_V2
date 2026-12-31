@@ -115,7 +115,7 @@ export function useSessionManager() {
         userId: row.user_id,
         device: row.device || UNKNOWN_DEVICE,
         browser: row.browser || UNKNOWN_BROWSER,
-        ip: row.ip_address || "Nao registrado",
+        ip: row.ip_address || "Não registrado",
         location: row.location,
         createdAt: new Date(row.created_at),
         lastActivity: new Date(row.last_activity),
@@ -132,7 +132,7 @@ export function useSessionManager() {
   const revokeSessionMutation = useMutation({
     mutationFn: async (sessionId: string) => {
       if (sessionId === currentSessionId) {
-        throw new Error("O dispositivo atual nao pode ser encerrado");
+        throw new Error("O dispositivo atual não pode ser encerrado");
       }
       const { error: deleteError } = await supabase
         .from("user_sessions")
@@ -153,12 +153,12 @@ export function useSessionManager() {
   const revokeAllOthersMutation = useMutation({
     mutationFn: async () => {
       if (!currentSessionId) {
-        throw new Error("Nao foi possivel identificar o dispositivo atual");
+        throw new Error("Não foi possível identificar o dispositivo atual");
       }
       const {
         data: { session },
       } = await supabase.auth.getSession();
-      if (!session) throw new Error("Sessao expirada");
+      if (!session) throw new Error("Sessão expirada");
       const { error: deleteError } = await supabase
         .from("user_sessions")
         .delete()

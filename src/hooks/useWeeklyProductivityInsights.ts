@@ -142,7 +142,7 @@ export function useWeeklyProductivityInsights(days = 7) {
           id: 'team-up',
           severity: 'positive',
           title: `Equipe subiu ${teamDiffPoints} pts WoW`,
-          description: `Score coletivo passou de ${teamPreviousScore}% para ${teamCurrentScore}%.`,
+          description: `Pontuação coletiva passou de ${teamPreviousScore}% para ${teamCurrentScore}%.`,
           recommendation: 'Reconheça publicamente os destaques e documente as práticas que geraram o ganho.',
           metric: `${teamPreviousScore}% → ${teamCurrentScore}%`,
         });
@@ -151,7 +151,7 @@ export function useWeeklyProductivityInsights(days = 7) {
           id: 'team-down',
           severity: 'critical',
           title: `Equipe caiu ${Math.abs(teamDiffPoints)} pts WoW`,
-          description: `Score coletivo recuou de ${teamPreviousScore}% para ${teamCurrentScore}%.`,
+          description: `Pontuação coletiva recuou de ${teamPreviousScore}% para ${teamCurrentScore}%.`,
           recommendation: 'Investigue mudanças recentes (novas ferramentas, reuniões, turnover) e alinhe metas em 1:1.',
           metric: `${teamPreviousScore}% → ${teamCurrentScore}%`,
         });
@@ -176,7 +176,7 @@ export function useWeeklyProductivityInsights(days = 7) {
           id: `improver-${top.employeeName}`,
           severity: 'positive',
           title: `${top.employeeName} evoluiu +${top.diffPoints} pts`,
-          description: `Score subiu de ${top.previousScore}% para ${top.currentScore}%.`,
+          description: `Pontuação subiu de ${top.previousScore}% para ${top.currentScore}%.`,
           recommendation: 'Convide para compartilhar rotina/ferramentas em cerimônia da equipe.',
           employeeName: top.employeeName,
           metric: `+${top.diffPoints} pts`,
@@ -193,7 +193,7 @@ export function useWeeklyProductivityInsights(days = 7) {
           id: `drop-${drop.employeeName}`,
           severity: 'warning',
           title: `${drop.employeeName} recuou ${Math.abs(drop.diffPoints)} pts`,
-          description: `Score caiu de ${drop.previousScore}% para ${drop.currentScore}%.`,
+          description: `Pontuação caiu de ${drop.previousScore}% para ${drop.currentScore}%.`,
           recommendation: 'Agende 1:1 para entender bloqueios (carga, ferramentas, saúde) e ajustar plano.',
           employeeName: drop.employeeName,
           metric: `${drop.previousScore}% → ${drop.currentScore}%`,
@@ -206,7 +206,7 @@ export function useWeeklyProductivityInsights(days = 7) {
         insights.push({
           id: 'low-performers',
           severity: low.length >= 3 ? 'critical' : 'warning',
-          title: `${low.length} colaborador${low.length > 1 ? 'es' : ''} abaixo de 50%`,
+          title: `${low.length} funcionário${low.length > 1 ? 'es' : ''} abaixo de 50%`,
           description: `Nomes: ${low.slice(0, 3).map((l) => l.employeeName).join(', ')}${low.length > 3 ? ` e +${low.length - 3}` : ''}.`,
           recommendation: 'Revise categorização de apps, distribua carga e considere trilha de foco/pomodoro.',
           metric: `${low.length} pessoa${low.length > 1 ? 's' : ''}`,
@@ -244,7 +244,7 @@ export function useWeeklyProductivityInsights(days = 7) {
       const summary =
         employees.length === 0
           ? 'Sem base de comparação disponível.'
-          : `Equipe com ${employees.length} colaborador${employees.length > 1 ? 'es' : ''} monitorado${employees.length > 1 ? 's' : ''}. Score atual ${teamCurrentScore}% (${teamDiffPoints >= 0 ? '+' : ''}${teamDiffPoints} pts WoW).`;
+          : `Equipe com ${employees.length} funcionário${employees.length > 1 ? 's' : ''} monitorado${employees.length > 1 ? 's' : ''}. Pontuação atual ${teamCurrentScore}% (${teamDiffPoints >= 0 ? '+' : ''}${teamDiffPoints} pts WoW).`;
 
       return {
         insights,

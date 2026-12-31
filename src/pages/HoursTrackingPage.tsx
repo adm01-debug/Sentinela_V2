@@ -22,6 +22,7 @@ import {
   Line,
   Legend,
 } from "recharts";
+import { useChartColors } from "@/hooks/useChartColors";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { supabase } from "@/integrations/supabase/client";
@@ -35,8 +36,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SearchInput } from "@/components/ui/SearchInput";
+import { formatHours } from "@/lib/utils/number";
 
 function HoursTrackingPage() {
+  const colors = useChartColors();
   const [period, setPeriod] = useState("week");
   const [search, setSearch] = useState("");
 
@@ -121,7 +124,7 @@ function HoursTrackingPage() {
       if (!byProject[e.project_id])
         byProject[e.project_id] = {
           name: e.projects?.name || "Sem projeto",
-          color: e.projects?.color || "#94a3b8",
+          color: e.projects?.color || colors.muted,
           minutes: 0,
         };
       byProject[e.project_id].minutes += e.duration_minutes || 0;
@@ -129,7 +132,7 @@ function HoursTrackingPage() {
     return Object.entries(byProject)
       .map(([id, data]) => ({ id, ...data, hours: Math.round((data.minutes / 60) * 10) / 10 }))
       .sort((a, b) => b.hours - a.hours);
-  }, [timeEntries]);
+  }, [timeEntries, colors.muted]);
 
   const totalHours = Math.round(
     timeEntries.reduce(
@@ -165,9 +168,9 @@ function HoursTrackingPage() {
       />
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <CardContent className="flex items-center gap-3 p-3 md:p-4">
             <Clock className="text-primary h-8 w-8" />
             <div>
               <p className="text-muted-foreground text-sm">Total de Horas</p>
@@ -176,8 +179,8 @@ function HoursTrackingPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
-            <Users className="h-8 w-8 text-blue-600" />
+          <CardContent className="flex items-center gap-3 p-3 md:p-4">
+            <Users className="text-info-text h-8 w-8" />
             <div>
               <p className="text-muted-foreground text-sm">Funcionários Ativos</p>
               <p className="text-2xl font-bold">{isError ? "—" : uniqueEmployees}</p>
@@ -185,8 +188,8 @@ function HoursTrackingPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
-            <TrendingUp className="h-8 w-8 text-green-600" />
+          <CardContent className="flex items-center gap-3 p-3 md:p-4">
+            <TrendingUp className="text-success-text h-8 w-8" />
             <div>
               <p className="text-muted-foreground text-sm">Média por Funcionário</p>
               <p className="text-2xl font-bold">{isError ? "—" : `${avgPerEmployee}h`}</p>
@@ -194,8 +197,8 @@ function HoursTrackingPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
-            <Target className="h-8 w-8 text-orange-600" />
+          <CardContent className="flex items-center gap-3 p-3 md:p-4">
+            <Target className="text-warning-text h-8 w-8" />
             <div>
               <p className="text-muted-foreground text-sm">Projetos Ativos</p>
               <p className="text-2xl font-bold">{isError ? "—" : projectHours.length}</p>
@@ -226,19 +229,15 @@ function HoursTrackingPage() {
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={dailyData}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                <XAxis
-                  dataKey="date"
-                  className="text-xs"
-                  tick={{ fill: "hsl(var(--muted-foreground))" }}
-                />
-                <YAxis tick={{ fill: "hsl(var(--muted-foreground))" }} />
+                <XAxis dataKey="date" tick={colors.axisTick} stroke={colors.border} />
+                <YAxis tick={colors.axisTick} stroke={colors.border} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "hsl(var(--card))",
                     border: "1px solid hsl(var(--border))",
                   }}
                 />
-                <Legend />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Bar
                   dataKey="hours"
                   name="Horas Trabalhadas"
@@ -286,7 +285,7 @@ function HoursTrackingPage() {
                     <p className="text-muted-foreground text-xs">{emp.department || "—"}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-bold">{emp.hours}h</p>
+                    <p className="text-sm font-bold">{formatHours(emp.hours)}</p>
                     <div className="bg-muted h-1.5 w-24 overflow-hidden rounded-full">
                       <div
                         className="bg-primary h-full rounded-full"
@@ -324,7 +323,7 @@ function HoursTrackingPage() {
                     style={{ backgroundColor: proj.color }}
                   />
                   <p className="flex-1 text-sm font-medium">{proj.name}</p>
-                  <p className="text-sm font-bold">{proj.hours}h</p>
+                  <p className="text-sm font-bold">{formatHours(proj.hours)}</p>
                 </div>
               ))}
               {projectHours.length === 0 && (

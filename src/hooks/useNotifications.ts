@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { notificationService } from "@/services/notificationService";
 import { logger } from "@/lib/logger";
+import { violationTypeLabel } from "@/lib/violation-labels";
 import { queryKeys } from "@/lib/queryClient";
 
 export interface HeaderNotification {
@@ -35,9 +36,9 @@ export function useHeaderNotifications(limit = 8) {
       const data = await notificationService.getHeaderNotifications(limit);
       return data.map((v) => ({
         id: v.id,
-        title: v.violation_type || "Violação detectada",
+        title: violationTypeLabel(v.violation_type),
         description: v.employee_name
-          ? `${v.employee_name} — ${v.description || v.violation_type || ""}`
+          ? `${v.employee_name} — ${v.description || violationTypeLabel(v.violation_type)}`
           : v.description || "Detalhes indisponíveis",
         time: timeAgo(v.created_at),
         severity: (v.severity as HeaderNotification["severity"]) || "medium",

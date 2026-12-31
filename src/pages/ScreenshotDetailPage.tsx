@@ -29,7 +29,7 @@ export default function ScreenshotDetailPage() {
         onRetry={() => void refetch()}
       />
     );
-  if (!screenshot) return <div>Screenshot não encontrado</div>;
+  if (!screenshot) return <div>Captura de tela não encontrada</div>;
 
   return (
     <div className="space-y-6">
@@ -61,7 +61,7 @@ export default function ScreenshotDetailPage() {
           </button>
         </div>
         <Card>
-          <CardContent className="space-y-4 pt-6">
+          <CardContent className="space-y-4 pt-4">
             <div className="flex items-center gap-2">
               <User className="text-muted-foreground h-4 w-4" />
               <span className="font-medium">{screenshot.employee_name}</span>

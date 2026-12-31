@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import {
-  Search,
   Monitor,
   Wifi,
   WifiOff,
@@ -28,7 +27,7 @@ import {
 } from "recharts";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorEmptyState } from "@/components/EmptyStates";
-import { Input } from "@/components/ui/input";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -54,6 +53,7 @@ import { LiveViewCard } from "@/components/LiveViewCard";
 import { ScreenCapturesCard } from "@/components/ScreenCapturesCard";
 import { OcrTelemetriaCard } from "@/components/OcrTelemetriaCard";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const statusColors: Record<string, string> = {
   online: "bg-success",
   idle: "bg-warning",
@@ -154,16 +154,16 @@ export default function MonitoringPage() {
             <div className="bg-muted/50 flex gap-1 rounded-md p-1">
               <Button
                 variant={viewMode === "grid" ? "secondary" : "ghost"}
-                size="icon"
-                className="h-7 w-7"
+                size="icon-sm"
+                className=""
                 onClick={() => setViewMode("grid")}
               >
                 <Grid className="h-3.5 w-3.5" />
               </Button>
               <Button
                 variant={viewMode === "list" ? "secondary" : "ghost"}
-                size="icon"
-                className="h-7 w-7"
+                size="icon-sm"
+                className=""
                 onClick={() => setViewMode("list")}
               >
                 <List className="h-3.5 w-3.5" />
@@ -225,15 +225,12 @@ export default function MonitoringPage() {
       <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
         {/* Filters */}
         <div className="flex flex-wrap gap-2">
-          <div className="relative min-w-[200px] flex-1">
-            <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-            <Input
-              placeholder="Buscar funcionário..."
-              className="h-9 pl-9"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
+          <SearchInput
+            className="min-w-[200px] flex-1"
+            value={searchTerm}
+            onChange={(v) => setSearchTerm(v)}
+            placeholder="Buscar funcionário..."
+          />
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="h-9 w-[140px]">
               <SelectValue placeholder="Status" />
@@ -260,7 +257,7 @@ export default function MonitoringPage() {
             </SelectContent>
           </Select>
           <CollapsibleTrigger asChild>
-            <Button variant="outline" size="sm" className="h-9">
+            <Button variant="outline" size="sm" className="">
               <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
             </Button>
           </CollapsibleTrigger>
@@ -330,12 +327,12 @@ export default function MonitoringPage() {
                       <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                       <XAxis
                         dataKey="name"
-                        tick={{ fill: colors.muted, fontSize: 10 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                       />
                       <YAxis
                         domain={[0, 100]}
-                        tick={{ fill: colors.muted, fontSize: 11 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                       />
                       <Tooltip
@@ -431,7 +428,7 @@ export default function MonitoringPage() {
                 key={emp.id}
                 role="button"
                 tabIndex={0}
-                className="hover:bg-accent/50 focus-visible:ring-ring flex cursor-pointer items-center justify-between p-4 focus-visible:ring-2 focus-visible:outline-none"
+                className="hover:bg-muted/50 focus-visible:ring-ring flex cursor-pointer items-center justify-between p-4 focus-visible:ring-2 focus-visible:outline-none"
                 onClick={() => handleSelectEmployee(emp)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -467,7 +464,7 @@ export default function MonitoringPage() {
 
       {/* Employee Detail Sheet */}
       <Sheet open={!!selectedEmployee} onOpenChange={() => handleSelectEmployee(null)}>
-        <SheetContent className="w-[400px] sm:w-[540px]">
+        <SheetContent className="w-full sm:max-w-md">
           <SheetHeader>
             <SheetTitle>{selectedEmployee?.name}</SheetTitle>
           </SheetHeader>

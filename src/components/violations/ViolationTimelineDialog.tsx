@@ -27,6 +27,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { resolveDisplayUrls } from "@/hooks/useScreenshots";
 import { cn } from "@/lib/utils";
 import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
+import { violationStatusLabel, violationTypeLabel } from "@/lib/violation-labels";
 
 interface Props {
   violationId: string | null;
@@ -106,7 +107,7 @@ function offsetLabel(anchor: string, at: string) {
 
 /**
  * Timeline detalhada de uma violação: sequência cronológica de screenshots,
- * violações correlatas do mesmo colaborador e evidências ao redor do evento.
+ * violações correlatas do mesmo funcionário e evidências ao redor do evento.
  */
 export function ViolationTimelineDialog({
   violationId,
@@ -239,15 +240,17 @@ export function ViolationTimelineDialog({
         ) : (
           <div className="flex-1 space-y-5 overflow-y-auto pr-1">
             {/* Header meta */}
-            <div className="bg-card space-y-3 rounded-lg border p-4">
+            <div className="bg-card space-y-3 rounded-md border p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className={severityTone[main.severity ?? "medium"] ?? severityTone.medium}>
                   {severityLabel(main.severity ?? "medium")}
                 </Badge>
-                {main.status && <Badge variant="outline">{main.status}</Badge>}
+                {main.status && (
+                  <Badge variant="outline">{violationStatusLabel(main.status)}</Badge>
+                )}
                 {main.violation_type && (
                   <Badge variant="secondary" className="gap-1">
-                    <Shield className="h-3 w-3" /> {main.violation_type}
+                    <Shield className="h-3 w-3" /> {violationTypeLabel(main.violation_type)}
                   </Badge>
                 )}
                 <span className="text-muted-foreground ml-auto text-xs">
@@ -263,7 +266,7 @@ export function ViolationTimelineDialog({
               <div className="text-muted-foreground grid gap-2 text-xs sm:grid-cols-4">
                 {main.employee_name && (
                   <div>
-                    <div className="tracking-wide uppercase">Colaborador</div>
+                    <div className="tracking-wide uppercase">Funcionário</div>
                     <div className="text-foreground font-medium">{main.employee_name}</div>
                   </div>
                 )}
@@ -296,7 +299,12 @@ export function ViolationTimelineDialog({
 
             {/* Resumo correlações */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <StatChip icon={Camera} label="Screenshots" value={captureCount} tone="primary" />
+              <StatChip
+                icon={Camera}
+                label="Capturas de tela"
+                value={captureCount}
+                tone="primary"
+              />
               <StatChip
                 icon={AlertTriangle}
                 label="Violações correlatas"
@@ -351,7 +359,7 @@ export function ViolationTimelineDialog({
                 <img
                   src={selectedCapture.capture_url}
                   alt={`Captura ${selectedCapture.app_name ?? ""}`}
-                  className="bg-muted max-h-[65vh] w-full rounded border object-contain"
+                  className="bg-muted max-h-[65vh] w-full rounded-sm border object-contain"
                   loading="lazy"
                 />
               ) : (
@@ -360,7 +368,7 @@ export function ViolationTimelineDialog({
                 </div>
               )}
               {selectedCapture.extracted_text && (
-                <div className="bg-muted/30 text-muted-foreground max-h-40 overflow-y-auto rounded border p-3 text-xs whitespace-pre-wrap">
+                <div className="bg-muted/30 text-muted-foreground max-h-40 overflow-y-auto rounded-sm border p-3 text-xs whitespace-pre-wrap">
                   <div className="text-foreground mb-1 font-medium">OCR</div>
                   {selectedCapture.extracted_text}
                 </div>
@@ -396,7 +404,7 @@ function StatChip({
     <div className="bg-card flex items-center gap-2 rounded-md border px-3 py-2">
       <Icon className={cn("h-4 w-4", toneClass)} />
       <div className="min-w-0">
-        <div className="text-muted-foreground text-[10px] tracking-wide uppercase">{label}</div>
+        <div className="text-muted-foreground text-xs tracking-wide uppercase">{label}</div>
         <div className="text-foreground text-sm font-semibold">{value}</div>
       </div>
     </div>
@@ -421,10 +429,10 @@ function TimelineItem({
         <span className="bg-destructive ring-destructive/20 absolute top-2 left-2 flex h-5 w-5 items-center justify-center rounded-full ring-4">
           <Target className="text-destructive-foreground h-3 w-3" />
         </span>
-        <div className="border-destructive/40 bg-destructive/5 rounded-lg border-2 p-3">
+        <div className="border-destructive/40 bg-destructive/5 rounded-md border-2 p-3">
           <div className="flex items-center justify-between gap-2">
             <div className="text-foreground text-sm font-semibold">
-              {event.violation.violation_type ?? "Violação"}
+              {violationTypeLabel(event.violation.violation_type)}
             </div>
             <span className="text-muted-foreground font-mono text-xs">
               {time} · {offset}
@@ -457,10 +465,10 @@ function TimelineItem({
         <span className="bg-warning ring-warning/20 absolute top-2 left-2 flex h-5 w-5 items-center justify-center rounded-full ring-4">
           <AlertTriangle className="text-warning-foreground h-3 w-3" />
         </span>
-        <div className="bg-warning/5 rounded-lg border p-3">
+        <div className="bg-warning/5 rounded-md border p-3">
           <div className="flex items-center justify-between gap-2">
             <div className="text-foreground text-sm font-medium">
-              Violação correlata: {event.violation.violation_type ?? "evento"}
+              Violação correlata: {violationTypeLabel(event.violation.violation_type)}
             </div>
             <span className="text-muted-foreground font-mono text-xs">
               {time} · {offset}
@@ -469,7 +477,7 @@ function TimelineItem({
           <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
             {event.violation.severity && (
               <Badge className={severityTone[event.violation.severity] ?? severityTone.medium}>
-                {event.violation.severity}
+                {severityLabel(event.violation.severity)}
               </Badge>
             )}
             {event.violation.policy_name && (
@@ -493,12 +501,12 @@ function TimelineItem({
       <span className="bg-primary ring-primary/15 absolute top-2 left-2 flex h-5 w-5 items-center justify-center rounded-full ring-4">
         <Camera className="text-primary-foreground h-3 w-3" />
       </span>
-      <div className="bg-card flex gap-3 rounded-lg border p-3">
+      <div className="bg-card flex gap-3 rounded-md border p-3">
         {cap.capture_url ? (
           <button
             type="button"
             onClick={() => onOpenCapture(cap)}
-            className="bg-muted focus-visible:ring-primary shrink-0 overflow-hidden rounded border focus-visible:ring-2 focus-visible:outline-none"
+            className="bg-muted focus-visible:ring-primary shrink-0 overflow-hidden rounded-sm border focus-visible:ring-2 focus-visible:outline-none"
             aria-label="Ampliar captura"
           >
             <img
@@ -509,7 +517,7 @@ function TimelineItem({
             />
           </button>
         ) : (
-          <div className="bg-muted text-muted-foreground flex h-16 w-24 shrink-0 items-center justify-center rounded border">
+          <div className="bg-muted text-muted-foreground flex h-16 w-24 shrink-0 items-center justify-center rounded-sm border">
             <ImageIcon className="h-5 w-5" />
           </div>
         )}
@@ -533,9 +541,9 @@ function TimelineItem({
           {cap.capture_url && (
             <Button
               variant="ghost"
-              size="sm"
+              size="icon-sm"
               onClick={() => onOpenCapture(cap)}
-              className="mt-1 h-6 px-2 text-xs"
+              className="mt-1 px-2 text-xs"
             >
               Ampliar
             </Button>

@@ -38,7 +38,7 @@ export const generateGeofencePDFReport = (violations: GeofenceViolationRow[], pe
     head: [['Indicador', 'Valor']],
     body: [
       ['Total de Violações Detectadas', totalViolations.toString()],
-      ['Colaboradores Envolvidos', uniqueEmployees.toString()],
+      ['Funcionários Envolvidos', uniqueEmployees.toString()],
       ['Dispositivos Monitorados com Alertas', uniqueDevices.toString()],
     ],
     theme: 'striped',
@@ -48,11 +48,11 @@ export const generateGeofencePDFReport = (violations: GeofenceViolationRow[], pe
   // Detailed Table
   doc.addPage();
   doc.setFontSize(14);
-  doc.text('Detalhamento por Colaborador', 14, 22);
+  doc.text('Detalhamento por Funcionário', 14, 22);
 
   autoTable(doc, {
     startY: 30,
-    head: [['Data/Hora', 'Colaborador', 'Dispositivo', 'Distância', 'Ação']],
+    head: [['Data/Hora', 'Funcionário', 'Dispositivo', 'Distância', 'Ação']],
     body: violations.map(v => [
       format(new Date(v.created_at), "dd/MM/yy HH:mm"),
       v.employee_name,

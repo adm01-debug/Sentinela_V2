@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { format } from "date-fns";
+import { endOfDay, format, parseISO } from "date-fns";
 import { AlertTriangle, CalendarClock, FolderPlus, UserRound } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -59,7 +59,7 @@ function dataCurta(iso: string | null): string {
 
 /**
  * Casos forenses: agrupam eventos de origens diferentes num incidente com dono,
- * prazo e conclusao. A timeline diz o que aconteceu; o caso diz quem respondeu,
+ * prazo e conclusão. A timeline diz o que aconteceu; o caso diz quem respondeu,
  * ate quando e como terminou.
  */
 export function ForensicCasesTab() {
@@ -87,7 +87,7 @@ export function ForensicCasesTab() {
       summary: form.summary.trim() || null,
       employee_name: form.employee_name.trim() || null,
       severity: form.severity,
-      due_at: form.due_at ? new Date(form.due_at).toISOString() : null,
+      due_at: form.due_at ? endOfDay(parseISO(form.due_at)).toISOString() : null,
       event:
         form.source && form.sourceId.trim()
           ? { source: form.source, source_id: form.sourceId.trim() }
@@ -110,13 +110,13 @@ export function ForensicCasesTab() {
         <CardHeader>
           <CardTitle>Abrir caso</CardTitle>
           <CardDescription>
-            O caso e o que o juridico acompanha: um incidente pode juntar varias infracoes de fontes
+            O caso e o que o jurídico acompanha: um incidente pode juntar varias infrações de fontes
             diferentes. Sem caso, cada evento fica solto.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1">
-            <Label htmlFor="fc-title">Titulo</Label>
+            <Label htmlFor="fc-title">Título</Label>
             <Input
               id="fc-title"
               value={form.title}
@@ -125,12 +125,12 @@ export function ForensicCasesTab() {
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="fc-employee">Colaborador (opcional)</Label>
+            <Label htmlFor="fc-employee">Funcionário (opcional)</Label>
             <Input
               id="fc-employee"
               value={form.employee_name}
               onChange={(e) => setForm({ ...form, employee_name: e.target.value })}
-              placeholder="Nome do colaborador investigado"
+              placeholder="Nome do funcionário investigado"
             />
           </div>
           <div className="space-y-1">
@@ -155,9 +155,9 @@ export function ForensicCasesTab() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="low">Baixa</SelectItem>
-                  <SelectItem value="medium">Media</SelectItem>
+                  <SelectItem value="medium">Média</SelectItem>
                   <SelectItem value="high">Alta</SelectItem>
-                  <SelectItem value="critical">Critica</SelectItem>
+                  <SelectItem value="critical">Crítica</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -214,7 +214,7 @@ export function ForensicCasesTab() {
           <div>
             <CardTitle>Casos</CardTitle>
             <CardDescription>
-              Prazo vencido e caso sem dono sao o que trava a resposta.
+              Prazo vencido e caso sem dono são o que trava a resposta.
             </CardDescription>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -230,8 +230,8 @@ export function ForensicCasesTab() {
               <SelectContent>
                 <SelectItem value="all">Todos</SelectItem>
                 <SelectItem value="open">Aberto</SelectItem>
-                <SelectItem value="investigating">Em investigacao</SelectItem>
-                <SelectItem value="pending_action">Aguardando acao</SelectItem>
+                <SelectItem value="investigating">Em investigação</SelectItem>
+                <SelectItem value="pending_action">Aguardando ação</SelectItem>
                 <SelectItem value="closed">Encerrado</SelectItem>
               </SelectContent>
             </Select>
@@ -262,23 +262,23 @@ export function ForensicCasesTab() {
             </div>
           ) : error ? (
             <p className="text-destructive text-sm">
-              Nao foi possivel carregar os casos:{" "}
+              Não foi possível carregar os casos:{" "}
               {error instanceof Error ? error.message : String(error)}
             </p>
           ) : cases.length === 0 ? (
             <EmptyState
               icon={FolderPlus}
               title="Nenhum caso"
-              description="Abra o primeiro caso para agrupar os eventos de um incidente sob um responsavel e um prazo."
+              description="Abra o primeiro caso para agrupar os eventos de um incidente sob um responsável e um prazo."
             />
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Caso</TableHead>
-                  <TableHead>Colaborador</TableHead>
+                  <TableHead>Funcionário</TableHead>
                   <TableHead>Severidade</TableHead>
-                  <TableHead>Situacao</TableHead>
+                  <TableHead>Situação</TableHead>
                   <TableHead>Prazo</TableHead>
                   <TableHead>Aberto em</TableHead>
                 </TableRow>

@@ -35,7 +35,7 @@ interface DashboardChartsRowProps {
  * timestamp: a granularidade mais fina do banco e diaria, entao "Dia" mostra os
  * ultimos 7 dias e o titulo diz isso — nenhum ponto inventado.
  */
-const windowLabel = (period: Period) => (period === 'month' ? 'ultimos 30 dias' : 'ultimos 7 dias');
+const windowLabel = (period: Period) => (period === 'month' ? 'últimos 30 dias' : 'últimos 7 dias');
 
 const ChartShell = ({
   title,
@@ -64,7 +64,7 @@ const ChartShell = ({
 const ChartError = () => (
   <div className="h-full flex flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
     <AlertCircle className="h-5 w-5 text-destructive" aria-hidden="true" />
-    <span>Nao foi possivel carregar os dados de produtividade.</span>
+    <span>Não foi possível carregar os dados de produtividade.</span>
   </div>
 );
 
@@ -141,13 +141,13 @@ export const DepartmentPieChart = memo(({ departmentData, isLoading, isError }: 
         {isError ? (
           <div className="h-[120px] sm:h-[150px] flex flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
             <AlertCircle className="h-5 w-5 text-destructive" aria-hidden="true" />
-            <span>Nao foi possivel carregar os departamentos.</span>
+            <span>Não foi possível carregar os departamentos.</span>
           </div>
         ) : isLoading ? (
           <Skeleton className="h-[120px] sm:h-[150px] w-full" />
         ) : departmentData.length === 0 ? (
           <div className="h-[120px] sm:h-[150px] flex items-center justify-center text-center text-sm text-muted-foreground">
-            Nenhum funcionario ativo cadastrado.
+            Nenhum funcionário ativo cadastrado.
           </div>
         ) : (
           <>
@@ -161,8 +161,8 @@ export const DepartmentPieChart = memo(({ departmentData, isLoading, isError }: 
                 showLabel={false}
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-xl font-bold">{total}</span>
-                <span className="text-[10px] text-muted-foreground uppercase">total</span>
+                <span className="text-lg font-bold">{total}</span>
+                <span className="text-xs text-muted-foreground uppercase">total</span>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-1.5 mt-2">

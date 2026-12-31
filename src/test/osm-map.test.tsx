@@ -105,6 +105,6 @@ describe("MobileDevicesMap", () => {
 
   it("avisa quando nenhum aparelho enviou localizacao", () => {
     render(<MobileDevicesMap devices={[devices[1]]} />);
-    expect(screen.getByText(/Nenhum aparelho enviou localizacao/i)).toBeTruthy();
+    expect(screen.getByText(/Nenhum aparelho enviou localização/i)).toBeTruthy();
   });
 });

@@ -35,6 +35,7 @@ import {
   useBenchmarkSettings,
   useSalvarBenchmarkSettings,
 } from "@/hooks/useBenchmarking";
+import { formatNumber, formatPercent } from "@/lib/utils/number";
 
 const INDICE_VARIANT = {
   success: "default",
@@ -187,7 +188,7 @@ export default function BenchmarkingPage() {
               onChange={(e) => setMinimoEditado(Number(e.target.value))}
               title="Mínimo de registros por setor"
             />
-            <Button className="h-9" onClick={aplicarJanela} disabled={salvando || !empresa}>
+            <Button size="sm" className="" onClick={aplicarJanela} disabled={salvando || !empresa}>
               <Save />
               <span className="sr-only">Salvar janela</span>
             </Button>
@@ -197,10 +198,10 @@ export default function BenchmarkingPage() {
 
       {salvo && <p className="text-muted-foreground text-sm">{salvo}</p>}
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
-          <CardDescription className="text-xs">Colaboradores medidos</CardDescription>
-          <CardTitle className="text-xl">
+          <CardDescription className="text-xs">Funcionários medidos</CardDescription>
+          <CardTitle className="text-lg">
             {sectorsQuery.isLoading ? (
               <Skeleton className="h-8 w-20" />
             ) : sectorsQuery.isError ? (
@@ -213,17 +214,19 @@ export default function BenchmarkingPage() {
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Melhor setor</CardDescription>
           <CardTitle
-            className="max-w-[60%] truncate text-xl"
+            className="max-w-[60%] truncate text-lg"
             title={
-              melhor ? `${melhor.setor} · ${Number(melhor.produtivo_pct).toFixed(1)}%` : undefined
+              melhor
+                ? `${melhor.setor} · ${formatPercent(Number(melhor.produtivo_pct), 1)}`
+                : undefined
             }
           >
-            {melhor ? `${melhor.setor} · ${Number(melhor.produtivo_pct).toFixed(1)}%` : "—"}
+            {melhor ? `${melhor.setor} · ${formatPercent(Number(melhor.produtivo_pct), 1)}` : "—"}
           </CardTitle>
         </Card>
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Amplitude entre setores</CardDescription>
-          <CardTitle className="text-xl">
+          <CardTitle className="text-lg">
             {sectorsQuery.isLoading ? (
               <Skeleton className="h-8 w-20" />
             ) : sectorsQuery.isError ? (
@@ -240,7 +243,7 @@ export default function BenchmarkingPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <CardTitle className="text-base">Comparativo por setor</CardTitle>
             <span className="text-muted-foreground text-xs">
-              O setor vem das equipes cadastradas; colaborador sem equipe aparece como “Sem setor”.
+              O setor vem das equipes cadastradas; funcionário sem equipe aparece como “Sem setor”.
             </span>
           </div>
         </CardHeader>
@@ -283,7 +286,7 @@ export default function BenchmarkingPage() {
                       <TableCell className="text-right">{s.headcount}</TableCell>
                       <TableCell className="text-right">{s.dias_com_registro}</TableCell>
                       <TableCell className="text-right">
-                        {Number(s.produtivo_pct).toFixed(1)}%
+                        {formatPercent(Number(s.produtivo_pct), 1)}
                       </TableCell>
                       <TableCell className="text-right">
                         {formatarMinutos(Number(s.jornada_ativa_diaria_seg))}
@@ -295,7 +298,12 @@ export default function BenchmarkingPage() {
                           ) : cor === "warning" ? (
                             <TrendingDown className="h-3 w-3" />
                           ) : null}
-                          {s.indice === null ? "—" : Number(s.indice).toFixed(2)}
+                          {s.indice === null
+                            ? "—"
+                            : formatNumber(Number(s.indice), {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2,
+                              })}
                         </Badge>
                       </TableCell>
                     </TableRow>
@@ -345,7 +353,7 @@ export default function BenchmarkingPage() {
                       <TableCell>{p.dia}</TableCell>
                       <TableCell>{p.setor}</TableCell>
                       <TableCell className="text-right">
-                        {Number(p.produtivo_pct).toFixed(1)}%
+                        {formatPercent(Number(p.produtivo_pct), 1)}
                       </TableCell>
                       <TableCell className="text-right">{p.colaboradores}</TableCell>
                     </TableRow>

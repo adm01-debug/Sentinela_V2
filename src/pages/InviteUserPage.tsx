@@ -29,8 +29,8 @@ import { ROUTES } from "@/constants/routes";
 // `AdminGuard`/AuthProvider aceitam 'admin' e 'Admin'; o banco de producao usa
 // 'Admin'. A edge valida a lista completa de papeis do enum.
 const PAPERS = [
-  { value: "user", label: "Usuario", hint: "Acesso as telas do dia a dia" },
-  { value: "Admin", label: "Administrador", hint: "Gerencia usuarios, papeis e configuracoes" },
+  { value: "user", label: "Usuário", hint: "Acesso às telas do dia a dia" },
+  { value: "Admin", label: "Administrador", hint: "Gerencia usuários, papéis e configurações" },
 ];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -64,8 +64,8 @@ export default function InviteUserPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Convidar usuario"
-        description="Cria o acesso, define o papel e vincula a empresa do seu usuario."
+        title="Convidar usuário"
+        description="Cria o acesso, define o papel e vincula a empresa do seu usuário."
       />
 
       {enviado && (
@@ -82,7 +82,7 @@ export default function InviteUserPage() {
       {formError && (
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
-          <AlertTitle>Nao foi possivel convidar</AlertTitle>
+          <AlertTitle>Não foi possível convidar</AlertTitle>
           <AlertDescription>{formError}</AlertDescription>
         </Alert>
       )}
@@ -91,7 +91,7 @@ export default function InviteUserPage() {
         <CardHeader>
           <CardTitle>Dados do convidado</CardTitle>
           <CardDescription>
-            O e-mail precisa ser novo: um convite para e-mail ja cadastrado e recusado.
+            O e-mail precisa ser novo: um convite para e-mail já cadastrado é recusado.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -113,7 +113,7 @@ export default function InviteUserPage() {
               <Label htmlFor="invite-name">Nome (opcional)</Label>
               <Input
                 id="invite-name"
-                placeholder="Nome que aparece na lista de usuarios"
+                placeholder="Nome que aparece na lista de usuários"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 maxLength={120}
@@ -153,7 +153,7 @@ export default function InviteUserPage() {
               <Button type="button" variant="outline" className="gap-2" asChild>
                 <Link to={ROUTES.ADMIN_USERS}>
                   <ArrowLeft className="h-4 w-4" />
-                  Voltar para usuarios
+                  Voltar para usuários
                 </Link>
               </Button>
             </div>

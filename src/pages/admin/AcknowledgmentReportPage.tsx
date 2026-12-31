@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { format, subDays } from "date-fns";
-import { Download, FileText, ShieldCheck, Clock, BellOff, TrendingUp } from "lucide-react";
+import { ShieldCheck, Clock, BellOff, TrendingUp } from "lucide-react";
 import { Send } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ErrorEmptyState } from "@/components/EmptyStates";
@@ -28,12 +29,31 @@ import {
 } from "@/hooks/usePolicyAckPendings";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useAcknowledgmentReport, formatAckDuration } from "@/hooks/useAcknowledgmentReport";
-import { exportAcknowledgmentCsv, exportAcknowledgmentPdf } from "@/utils/acknowledgmentReportPdf";
+import { formatPercent } from "@/lib/utils/number";
 
 export default function AcknowledgmentReportPage() {
-  const [from, setFrom] = useState(format(subDays(new Date(), 30), "yyyy-MM-dd"));
-  const [to, setTo] = useState(format(new Date(), "yyyy-MM-dd"));
-  const [employee, setEmployee] = useState("");
+  // Janela e funcionario vivem no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setFilterParam = useCallback(
+    (key: string, value: string) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value) next.delete(key);
+          else next.set(key, value);
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
+  const from = searchParams.get("de") ?? format(subDays(new Date(), 30), "yyyy-MM-dd");
+  const to = searchParams.get("ate") ?? format(new Date(), "yyyy-MM-dd");
+  const employee = searchParams.get("empresa") ?? "";
+  const setFrom = useCallback((v: string) => setFilterParam("de", v), [setFilterParam]);
+  const setTo = useCallback((v: string) => setFilterParam("ate", v), [setFilterParam]);
+  const setEmployee = useCallback((v: string) => setFilterParam("empresa", v), [setFilterParam]);
 
   const params = useMemo(
     () => ({
@@ -89,7 +109,7 @@ export default function AcknowledgmentReportPage() {
     <PageLayout>
       <PageHeader
         title="Relatório de Ciência LGPD"
-        description="Taxa de reconhecimento das violações por colaborador com trilha assinada."
+        description="Taxa de reconhecimento das violações por funcionário com trilha assinada."
       />
 
       <Card>
@@ -106,30 +126,13 @@ export default function AcknowledgmentReportPage() {
             <Input id="to" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="emp">Colaborador (opcional)</Label>
+            <Label htmlFor="emp">Funcionário (opcional)</Label>
             <Input
               id="emp"
               placeholder="Nome exato"
               value={employee}
               onChange={(e) => setEmployee(e.target.value)}
             />
-          </div>
-          <div className="flex items-end gap-2">
-            <Button
-              variant="outline"
-              disabled={!data || data.rows.length === 0}
-              onClick={() => data && exportAcknowledgmentCsv(data)}
-              className="gap-2"
-            >
-              <Download className="h-4 w-4" /> CSV
-            </Button>
-            <Button
-              disabled={!data || data.rows.length === 0}
-              onClick={() => data && exportAcknowledgmentPdf(data, params)}
-              className="gap-2"
-            >
-              <FileText className="h-4 w-4" /> PDF
-            </Button>
           </div>
         </CardContent>
       </Card>
@@ -180,8 +183,7 @@ export default function AcknowledgmentReportPage() {
           <div>
             <span className="text-base leading-none font-semibold">Pendências de aceite</span>
             <p className="text-muted-foreground mt-1 text-sm">
-              Colaboradores ativos que ainda não assinaram as políticas vigentes. Isentos não
-              entram.
+              Funcionários ativos que ainda não assinaram as políticas vigentes. Isentos não entram.
             </p>
           </div>
           <Button
@@ -204,13 +206,13 @@ export default function AcknowledgmentReportPage() {
             </div>
           ) : pendingError ? (
             <p className="text-destructive py-8 text-center text-sm">
-              Nao foi possivel carregar as pendencias. Atualize a pagina.
+              Não foi possível carregar as pendências. Atualize a página.
             </p>
           ) : !pending || pending.rows.length === 0 ? (
             <p className="text-muted-foreground py-8 text-center text-sm">
               {pending && pending.activePoliciesCount === 0
                 ? "Nenhuma política ativa no momento."
-                : "Todos os colaboradores ativos já assinaram as políticas vigentes."}
+                : "Todos os funcionários ativos já assinaram as políticas vigentes."}
             </p>
           ) : (
             <Table>
@@ -223,7 +225,7 @@ export default function AcknowledgmentReportPage() {
                       aria-label="Selecionar todos"
                     />
                   </TableHead>
-                  <TableHead>Colaborador</TableHead>
+                  <TableHead>Funcionário</TableHead>
                   <TableHead>E-mail</TableHead>
                   <TableHead className="text-right">Políticas pendentes</TableHead>
                 </TableRow>
@@ -257,9 +259,9 @@ export default function AcknowledgmentReportPage() {
 
       <Card>
         <CardHeader>
-          <span className="text-base leading-none font-semibold">Aceite por politica</span>
+          <span className="text-base leading-none font-semibold">Aceite por política</span>
           <p className="text-muted-foreground mt-1 text-sm">
-            Abra uma politica para ver quem ja assinou. Aceites antigos, sem vinculo com a politica,
+            Abra uma política para ver quem já assinou. Aceites antigos, sem vínculo com a política,
             aparecem em todas.
           </p>
         </CardHeader>
@@ -268,7 +270,7 @@ export default function AcknowledgmentReportPage() {
             <Skeleton className="h-24 w-full" />
           ) : coverage.length === 0 ? (
             <p className="text-muted-foreground py-6 text-center text-sm">
-              Nenhuma politica ativa no momento.
+              Nenhuma política ativa no momento.
             </p>
           ) : (
             <div className="space-y-2">
@@ -296,7 +298,7 @@ export default function AcknowledgmentReportPage() {
                   <CollapsibleContent className="px-4 pb-3">
                     {item.signed.length === 0 ? (
                       <p className="text-muted-foreground text-sm">
-                        Nenhum aceite registrado para esta politica ainda.
+                        Nenhum aceite registrado para esta política ainda.
                       </p>
                     ) : (
                       <ul className="divide-border divide-y text-sm">
@@ -323,7 +325,7 @@ export default function AcknowledgmentReportPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Ranking por colaborador</CardTitle>
+          <CardTitle className="text-base">Ranking por funcionário</CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -340,7 +342,7 @@ export default function AcknowledgmentReportPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Colaborador</TableHead>
+                  <TableHead>Funcionário</TableHead>
                   <TableHead className="text-right">Total</TableHead>
                   <TableHead className="text-right">Notif.</TableHead>
                   <TableHead className="text-right">Ciência</TableHead>
@@ -359,7 +361,7 @@ export default function AcknowledgmentReportPage() {
                     <TableCell className="text-warning text-right">{e.pending}</TableCell>
                     <TableCell className="text-right">
                       <Badge variant={rateVariant(e.ackRate, e.notified)}>
-                        {e.notified === 0 ? "-" : `${e.ackRate.toFixed(1)}%`}
+                        {e.notified === 0 ? "-" : formatPercent(e.ackRate, 1)}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-muted-foreground text-right">

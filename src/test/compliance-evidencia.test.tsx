@@ -269,7 +269,7 @@ describe("useCompliance", () => {
     await waitFor(() => expect(result.current.rules.length).toBeGreaterThan(0));
 
     expect(regra(result.current.rules, "LGPD - Consentimento").evidence).toMatch(
-      /consulta negada ou indisponivel/
+      /consulta negada ou indisponível/
     );
   });
 });

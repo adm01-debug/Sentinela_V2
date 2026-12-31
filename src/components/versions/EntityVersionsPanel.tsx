@@ -44,10 +44,10 @@ function DiffRow({ diff }: { diff: VersionDiff }) {
         </Badge>
       </div>
       <div className="grid grid-cols-2 gap-2 text-xs">
-        <div className="bg-muted text-muted-foreground rounded p-2 line-through">
+        <div className="bg-muted text-muted-foreground rounded-sm p-2 line-through">
           {formatData(diff.oldValue)}
         </div>
-        <div className="bg-muted/60 rounded p-2">{formatData(diff.newValue)}</div>
+        <div className="bg-muted/60 rounded-sm p-2">{formatData(diff.newValue)}</div>
       </div>
     </div>
   );
@@ -80,7 +80,7 @@ export function EntityVersionsPanel({
     return (
       <EmptyState
         icon={<History className="h-8 w-8" />}
-        title="Nao foi possivel carregar o historico"
+        title="Não foi possível carregar o histórico"
         description={error instanceof Error ? error.message : "Erro desconhecido"}
       />
     );
@@ -90,8 +90,8 @@ export function EntityVersionsPanel({
     return (
       <EmptyState
         icon={<History className="h-8 w-8" />}
-        title="Sem versoes registradas"
-        description={`Alteracoes neste ${entityLabel} geram nova versao automaticamente.`}
+        title="Sem versões registradas"
+        description={`Alterações neste ${entityLabel} geram nova versão automaticamente.`}
       />
     );
   }
@@ -102,16 +102,16 @@ export function EntityVersionsPanel({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <History className="h-5 w-5" /> Historico de versoes
+          <History className="h-5 w-5" /> Histórico de versões
         </CardTitle>
         <CardDescription>
-          {versions.length} versao(ões) salvas para este {entityLabel}.
+          {versions.length} versão(ões) salvas para este {entityLabel}.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div>
-          <div className="mb-2 text-sm font-medium">Versao atual</div>
-          <div className="bg-card rounded-lg border p-4">
+          <div className="mb-2 text-sm font-medium">Versão atual</div>
+          <div className="bg-card rounded-md border p-4">
             <VersionRow
               version={versions[0]}
               isLatest
@@ -122,7 +122,7 @@ export function EntityVersionsPanel({
 
         {olderVersions.length > 0 && (
           <div>
-            <div className="mb-2 text-sm font-medium">Historico</div>
+            <div className="mb-2 text-sm font-medium">Histórico</div>
             <div className="space-y-2">
               {olderVersions.map((version) => (
                 <VersionRow
@@ -139,8 +139,8 @@ export function EntityVersionsPanel({
       <Dialog open={!!diffTarget} onOpenChange={(open) => !open && setDiffTarget(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Diferencas da versao {diffTarget?.version_number}</DialogTitle>
-            <DialogDescription>Comparacao com a versao mais recente.</DialogDescription>
+            <DialogTitle>Diferenças da versão {diffTarget?.version_number}</DialogTitle>
+            <DialogDescription>Comparação com a versão mais recente.</DialogDescription>
           </DialogHeader>
           <div className="max-h-80 space-y-2 overflow-y-auto">
             {diffTarget && versions.length > 0 ? (
@@ -148,7 +148,7 @@ export function EntityVersionsPanel({
                 <DiffRow key={i} diff={diff} />
               ))
             ) : (
-              <p className="text-muted-foreground text-sm">Sem diferencas.</p>
+              <p className="text-muted-foreground text-sm">Sem diferenças.</p>
             )}
           </div>
           <DialogFooter />
@@ -158,9 +158,9 @@ export function EntityVersionsPanel({
       <Dialog open={!!versionToRestore} onOpenChange={(open) => !open && setVersionToRestore(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Restaurar versao {versionToRestore?.version_number}?</DialogTitle>
+            <DialogTitle>Restaurar versão {versionToRestore?.version_number}?</DialogTitle>
             <DialogDescription>
-              O estado atual sera preservado como nova versao no historico antes da restauracao.
+              O estado atual será preservado como nova versão no histórico antes da restauração.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
@@ -197,7 +197,7 @@ export function EntityVersionsPanel({
   }) {
     const author = version.user?.full_name ?? version.user?.email ?? "Sistema";
     return (
-      <div className="flex flex-wrap items-center gap-3 rounded-lg border p-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-md border p-3">
         <div className="flex items-center gap-2">
           <span className="font-medium">v{version.version_number}</span>
           {isLatest && (

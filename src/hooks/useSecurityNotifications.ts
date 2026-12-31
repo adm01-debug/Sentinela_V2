@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { logger } from "@/lib/logger";
 import { severityLabel as SeverityLabel } from "@/lib/severity";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 interface SecurityViolation {
   id: string;
@@ -139,7 +140,7 @@ export function useSecurityNotifications() {
       // Also show a toast for in-app notification
       toast({
         title: `${severityEmoji} ${violation.policy_name}`,
-        description: `${violation.employee_name} - ${violation.description || violation.violation_type}`,
+        description: `${violation.employee_name} - ${violation.description || violationTypeLabel(violation.violation_type)}`,
         variant:
           violation.severity === "critical" || violation.severity === "high"
             ? "destructive"

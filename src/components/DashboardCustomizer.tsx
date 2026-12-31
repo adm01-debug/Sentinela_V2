@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { useDashboardLayout, DashboardWidget } from '@/hooks/useDashboardLayout';
 import { cn } from '@/lib/utils';
+import { label, DASHBOARD_WIDGET_TYPE } from "@/constants/labels";
 
 const widgetIcons: Record<DashboardWidget['type'], string> = {
   stats: '📊',
@@ -68,7 +69,7 @@ export function DashboardCustomizer() {
           Personalizar
         </Button>
       </SheetTrigger>
-      <SheetContent className="w-[400px] sm:w-[540px]">
+      <SheetContent className="w-full sm:max-w-md">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
             <LayoutDashboard className="h-5 w-5" />
@@ -85,7 +86,7 @@ export function DashboardCustomizer() {
             <div
               key={widget.id}
               className={cn(
-                'flex items-center gap-4 p-3 rounded-lg border transition-colors',
+                'flex items-center gap-4 p-3 rounded-md border transition-colors',
                 widget.visible ? 'bg-background' : 'bg-muted/50 opacity-60'
               )}
             >
@@ -99,7 +100,7 @@ export function DashboardCustomizer() {
                   <span className="font-medium truncate">{widget.title}</span>
                 </div>
                 <Badge variant="outline" className="text-xs mt-1">
-                  {widget.type}
+                  {label(DASHBOARD_WIDGET_TYPE, widget.type)}
                 </Badge>
               </div>
 

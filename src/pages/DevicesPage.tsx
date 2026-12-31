@@ -70,6 +70,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useDevicesPage } from "@/hooks/useDevicesPage";
 import { useChartColors } from "@/hooks/useChartColors";
+import { label, DEVICE_TYPE } from "@/constants/labels";
 
 const typeIcons: Record<string, React.ReactNode> = {
   desktop: <Monitor className="h-5 w-5" />,
@@ -164,7 +165,13 @@ export default function DevicesPage() {
         description="Gerencie dispositivos monitorados"
         showBackButton={false}
         actions={
-          <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing} className="h-9">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={handleRefresh}
+            disabled={isRefreshing}
+            className=""
+          >
             <RefreshCw className={`mr-2 h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
             Atualizar
           </Button>
@@ -202,7 +209,7 @@ export default function DevicesPage() {
         </Card>
         <Card>
           <CardContent className="flex items-center gap-2 p-3">
-            <Smartphone className="text-accent-foreground h-5 w-5 shrink-0" />
+            <Smartphone className="text-accent h-5 w-5 shrink-0" />
             <div className="min-w-0">
               <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.mobile}</p>
               <p className="text-muted-foreground truncate text-xs">Mobile</p>
@@ -315,14 +322,14 @@ export default function DevicesPage() {
                       <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                       <XAxis
                         type="number"
-                        tick={{ fill: colors.muted, fontSize: 11 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                         allowDecimals={false}
                       />
                       <YAxis
                         type="category"
                         dataKey="name"
-                        tick={{ fill: colors.muted, fontSize: 11 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                         width={80}
                       />
@@ -379,7 +386,7 @@ export default function DevicesPage() {
             </SelectContent>
           </Select>
           <CollapsibleTrigger asChild>
-            <Button variant="outline" className="h-9">
+            <Button size="sm" variant="outline" className="">
               <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
             </Button>
           </CollapsibleTrigger>
@@ -413,7 +420,7 @@ export default function DevicesPage() {
             {devices.map((device) => (
               <div
                 key={device.id}
-                className="hover:bg-accent/50 flex items-center justify-between px-4 py-2"
+                className="hover:bg-muted/50 flex items-center justify-between px-4 py-2"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-3">
                   <div className="bg-muted shrink-0 rounded-md p-1.5">
@@ -525,7 +532,7 @@ export default function DevicesPage() {
                 </div>
                 <div>
                   <span className="text-muted-foreground text-sm">Tipo</span>
-                  <p className="capitalize">{selectedDevice.device_type}</p>
+                  <p>{label(DEVICE_TYPE, selectedDevice.device_type)}</p>
                 </div>
                 <div>
                   <span className="text-muted-foreground text-sm">Sistema</span>
@@ -618,13 +625,13 @@ export default function DevicesPage() {
             <AlertDialogDescription>
               {pendingAction?.action === "delete"
                 ? "O cadastro do dispositivo e removido em definitivo. O computador para de aparecer na lista e o agente precisa ser cadastrado de novo para voltar a reportar."
-                : "O dispositivo fica inativo e deixa de receber politicas ate ser reativado. Voce pode reativar depois pelo mesmo menu."}
+                : "O dispositivo fica inativo e deixa de receber políticas até ser reativado. Você pode reativar depois pelo mesmo menu."}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (!pendingAction) return;
                 if (pendingAction.action === "delete") handleDelete(pendingAction.deviceId);

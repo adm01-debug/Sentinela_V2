@@ -6,15 +6,15 @@ import {
   Plus,
   Power,
   PowerOff,
-  Search,
   ShieldAlert,
+  Trash2,
 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { StatCard } from "@/components/StatCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -45,14 +45,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { useViolationRulesPage } from "@/hooks/useViolationRulesPage";
 import type { RuleFormData, RuleSeverity } from "@/hooks/useViolationRulesPage";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const SEVERITIES: Array<{
   value: RuleSeverity;
   label: string;
   variant: "outline" | "secondary" | "default" | "destructive";
 }> = [
-  { value: "critical", label: "Critica", variant: "destructive" },
+  { value: "critical", label: "Crítica", variant: "destructive" },
   { value: "high", label: "Alta", variant: "default" },
-  { value: "medium", label: "Media", variant: "secondary" },
+  { value: "medium", label: "Média", variant: "secondary" },
   { value: "low", label: "Baixa", variant: "outline" },
 ];
 
@@ -107,8 +108,8 @@ export default function ViolationRulesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Regras de violacao"
-        description="Define o que conta como violacao: sites, palavras-chave, aplicativos, extensoes de arquivo e horario de trabalho."
+        title="Regras de violação"
+        description="Define o que conta como violação: sites, palavras-chave, aplicativos, extensões de arquivo e horário de trabalho."
         showBackButton={false}
         actions={
           <Button onClick={handleOpenCreate}>
@@ -123,7 +124,7 @@ export default function ViolationRulesPage() {
         <StatCard compact title="Ativas" value={stats.active} icon={Power} />
         <StatCard
           compact
-          title="Criticas"
+          title="Críticas"
           value={stats.bySeverity.critical}
           icon={AlertTriangle}
           iconColor="destructive"
@@ -140,20 +141,13 @@ export default function ViolationRulesPage() {
       <Card>
         <CardHeader>
           <CardTitle>Regras cadastradas</CardTitle>
-          <CardDescription>
-            Cada regra e avaliada pelo motor de violacoes junto com os eventos coletados dos
-            aparelhos.
-          </CardDescription>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
-              <Input
-                placeholder="Buscar por valor ou descricao"
-                className="h-9 pl-8"
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-              />
-            </div>
+            <SearchInput
+              className="flex-1"
+              value={searchTerm}
+              onChange={(v) => setSearchTerm(v)}
+              placeholder="Buscar por valor ou descrição"
+            />
             <Select value={typeFilter} onValueChange={setTypeFilter}>
               <SelectTrigger className="h-9 w-full sm:w-52" aria-label="Filtrar por tipo">
                 <SelectValue placeholder="Tipo" />
@@ -210,7 +204,7 @@ export default function ViolationRulesPage() {
               severityFilter !== "all" ||
               statusFilter !== "all"
                 ? "Nenhuma regra encontrada com esses filtros."
-                : "Nenhuma regra cadastrada. Crie a primeira para o sistema saber o que e violacao."}
+                : "Nenhuma regra cadastrada. Crie a primeira para o sistema saber o que e violação."}
             </div>
           ) : (
             <Table>
@@ -221,7 +215,7 @@ export default function ViolationRulesPage() {
                   <TableHead>Severidade</TableHead>
                   <TableHead>Avisos</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Acoes</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -229,7 +223,9 @@ export default function ViolationRulesPage() {
                   const meta = severityMeta[rule.severity];
                   return (
                     <TableRow key={rule.id}>
-                      <TableCell className="whitespace-nowrap">{typeLabel(rule.type)}</TableCell>
+                      <TableCell className="py-1 whitespace-nowrap">
+                        {typeLabel(rule.type)}
+                      </TableCell>
                       <TableCell>
                         <div className="max-w-[280px] truncate font-medium" title={rule.name}>
                           {rule.name}
@@ -243,40 +239,44 @@ export default function ViolationRulesPage() {
                           </div>
                         ) : null}
                       </TableCell>
-                      <TableCell className="whitespace-nowrap">
+                      <TableCell className="py-1 whitespace-nowrap">
                         <Badge variant={meta?.variant ?? "secondary"}>
                           {meta?.label ?? rule.severity}
                         </Badge>
                       </TableCell>
-                      <TableCell className="whitespace-nowrap">
-                        <div className="flex flex-wrap gap-1">
-                          {rule.notify_employee && <Badge variant="outline">Colaborador</Badge>}
+                      <TableCell className="py-1 whitespace-nowrap">
+                        <div className="flex flex-nowrap gap-1">
+                          {rule.notify_employee && <Badge variant="outline">Funcionário</Badge>}
                           {rule.notify_admin && <Badge variant="outline">Admin</Badge>}
                           {!rule.notify_employee && !rule.notify_admin && (
                             <span className="text-muted-foreground text-xs">Sem aviso</span>
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="whitespace-nowrap">
+                      <TableCell className="py-1 whitespace-nowrap">
                         <Badge variant={rule.is_active ? "default" : "outline"}>
                           {rule.is_active ? "Ativa" : "Inativa"}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="py-1 text-right">
                         <div className="flex justify-end gap-2">
                           <Button
                             variant="ghost"
                             size="sm"
+                            className="h-8"
                             onClick={() => handleOpenEdit(rule)}
                             aria-label={`Editar ${rule.name}`}
+                            title={`Editar ${rule.name}`}
                           >
                             <Pencil className="h-4 w-4" />
                           </Button>
                           <Button
                             variant="ghost"
                             size="sm"
+                            className="h-8"
                             onClick={() => handleToggle(rule)}
                             aria-label={`${rule.is_active ? "Desativar" : "Ativar"} ${rule.name}`}
+                            title={`${rule.is_active ? "Desativar" : "Ativar"} ${rule.name}`}
                           >
                             {rule.is_active ? (
                               <PowerOff className="h-4 w-4" />
@@ -287,13 +287,15 @@ export default function ViolationRulesPage() {
                           <Button
                             variant="ghost"
                             size="sm"
+                            className="h-8"
                             onClick={() => {
                               setDeletingRule(rule);
                               setIsDeleteDialogOpen(true);
                             }}
                             aria-label={`Excluir ${rule.name}`}
+                            title={`Excluir ${rule.name}`}
                           >
-                            <AlertTriangle className="text-destructive h-4 w-4" />
+                            <Trash2 className="text-destructive h-4 w-4" />
                           </Button>
                         </div>
                       </TableCell>
@@ -309,9 +311,9 @@ export default function ViolationRulesPage() {
       <Dialog open={isDialogOpen} onOpenChange={(open) => !open && handleCloseDialog()}>
         <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{editingRule ? "Editar regra" : "Nova regra de violacao"}</DialogTitle>
+            <DialogTitle>{editingRule ? "Editar regra" : "Nova regra de violação"}</DialogTitle>
             <DialogDescription>
-              A regra entra em vigor na proxima avaliacao dos eventos coletados.
+              A regra entra em vigor na próxima avaliação dos eventos coletados.
             </DialogDescription>
           </DialogHeader>
 
@@ -346,12 +348,12 @@ export default function ViolationRulesPage() {
                 placeholder={valuePlaceholder[formData.type] ?? "valor"}
               />
               <p className="text-muted-foreground text-xs">
-                Para horario de trabalho, use o intervalo no formato 08:00-18:00.
+                Para horário de trabalho, use o intervalo no formato 08:00-18:00.
               </p>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="rule-description">Descricao</Label>
+              <Label htmlFor="rule-description">Descrição</Label>
               <Textarea
                 id="rule-description"
                 value={formData.description}
@@ -381,11 +383,11 @@ export default function ViolationRulesPage() {
               </Select>
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border p-3">
+            <div className="flex items-center justify-between rounded-md border p-3">
               <div>
-                <Label htmlFor="rule-notify-employee">Avisar o colaborador</Label>
+                <Label htmlFor="rule-notify-employee">Avisar o funcionário</Label>
                 <p className="text-muted-foreground text-xs">
-                  O colaborador recebe uma notificacao quando a regra e violada.
+                  O funcionário recebe uma notificação quando a regra é violada.
                 </p>
               </div>
               <Switch
@@ -397,7 +399,7 @@ export default function ViolationRulesPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border p-3">
+            <div className="flex items-center justify-between rounded-md border p-3">
               <div>
                 <Label htmlFor="rule-notify-admin">Avisar o administrador</Label>
                 <p className="text-muted-foreground text-xs">
@@ -411,11 +413,11 @@ export default function ViolationRulesPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border p-3">
+            <div className="flex items-center justify-between rounded-md border p-3">
               <div>
-                <Label htmlFor="rule-active">Regra ativa</Label>
+                <Label htmlFor="rule-active">regra ativa</Label>
                 <p className="text-muted-foreground text-xs">
-                  Regras inativas ficam guardadas mas nao geram violacoes.
+                  Regras inativas ficam guardadas mas não geram violações.
                 </p>
               </div>
               <Switch
@@ -449,8 +451,8 @@ export default function ViolationRulesPage() {
           <DialogHeader>
             <DialogTitle>Excluir regra</DialogTitle>
             <DialogDescription>
-              A regra &quot;{deletingRule?.name}&quot; sera apagada e deixa de gerar violacoes.
-              Violacoes ja registradas sao preservadas.
+              A regra &quot;{deletingRule?.name}&quot; será apagada e deixa de gerar violações.
+              Violações já registradas são preservadas.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

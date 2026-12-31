@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -160,8 +161,31 @@ export function usePolicyExemptionsPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [stateFilter, setStateFilter] = useState<ExemptionState | "all">("all");
+  // Filtros vivem no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setFilterParam = useCallback(
+    (key: string, value: string) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value || value === "all") next.delete(key);
+          else next.set(key, value);
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
+
+  const searchTerm = searchParams.get("q") ?? "";
+  const stateFilter = (searchParams.get("situacao") ?? "all") as ExemptionState | "all";
+
+  const setSearchTerm = useCallback((v: string) => setFilterParam("q", v), [setFilterParam]);
+  const setStateFilter = useCallback(
+    (v: ExemptionState | "all") => setFilterParam("situacao", v),
+    [setFilterParam]
+  );
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingExemption, setEditingExemption] = useState<PolicyExemption | null>(null);
   const [deletingExemption, setDeletingExemption] = useState<PolicyExemption | null>(null);
@@ -203,7 +227,7 @@ export function usePolicyExemptionsPage() {
         title: fallback,
         description:
           error.code === "23505"
-            ? "Esse funcionario ja tem isencao registrada. Edite a existente."
+            ? "Esse funcionário já tem isenção registrada. Edite a existente."
             : error.message,
         variant: "destructive",
       });
@@ -227,11 +251,11 @@ export function usePolicyExemptionsPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Isencao registrada" });
+      toast({ title: "Isenção registrada" });
       invalidate();
     },
     onError: (error: { code?: string; message: string }) =>
-      fail(error, "Erro ao registrar isencao"),
+      fail(error, "Erro ao registrar isenção"),
   });
 
   const updateMutation = useMutation({
@@ -251,11 +275,11 @@ export function usePolicyExemptionsPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Isencao atualizada" });
+      toast({ title: "Isenção atualizada" });
       invalidate();
     },
     onError: (error: { code?: string; message: string }) =>
-      fail(error, "Erro ao atualizar isencao"),
+      fail(error, "Erro ao atualizar isenção"),
   });
 
   const deleteMutation = useMutation({
@@ -264,10 +288,10 @@ export function usePolicyExemptionsPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Isencao removida" });
+      toast({ title: "Isenção removida" });
       invalidate();
     },
-    onError: (error: { code?: string; message: string }) => fail(error, "Erro ao remover isencao"),
+    onError: (error: { code?: string; message: string }) => fail(error, "Erro ao remover isenção"),
   });
 
   const exemptions = useMemo(() => exemptionsQuery.data ?? [], [exemptionsQuery.data]);
@@ -305,7 +329,7 @@ export function usePolicyExemptionsPage() {
   const handleSubmit = useCallback(() => {
     const key = formData.employeeKey.trim();
     if (!key) {
-      toast({ title: "Selecione o funcionario", variant: "destructive" });
+      toast({ title: "Selecione o funcionário", variant: "destructive" });
       return;
     }
     const expiresAt = expiresAtFromInput(formData.expiresAt);

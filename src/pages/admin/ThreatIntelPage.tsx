@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { AlertTriangle, Check, Copy, Network, RefreshCw, Share2, ShieldOff } from "lucide-react";
+import { AlertTriangle, Check, Copy, Network, RefreshCw, ShieldOff } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -100,7 +101,7 @@ export default function ThreatIntelPage() {
     return (
       <div className="space-y-4 p-6">
         <Skeleton className="h-8 w-64" />
-        <div className="grid gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {[0, 1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-28" />
           ))}
@@ -135,17 +136,12 @@ export default function ThreatIntelPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
-      <div>
-        <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <Share2 className="h-6 w-6" />
-          Inteligência de Ameaças (STIX/TAXII)
-        </h1>
-        <p className="text-muted-foreground text-sm">
-          As violações de compliance viram indicadores no formato que SIEM, MISP e EDR já leem. O
-          nome do colaborador nunca sai: só o ativo observado (IP ou máquina).
-        </p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Inteligência de Ameaças (STIX/TAXII)"
+        description="As violações de compliance viram indicadores no formato que SIEM, MISP e EDR já leem. O nome do colaborador nunca sai: só o ativo observado (IP ou máquina)."
+        showBackButton={false}
+      />
 
       <Tabs defaultValue="painel">
         <TabsList>
@@ -154,7 +150,7 @@ export default function ThreatIntelPage() {
         </TabsList>
 
         <TabsContent value="painel" className="space-y-6">
-          <div className="grid gap-4 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             <Cartao
               titulo="Violações no período"
               valor={resumo?.violacoes ?? 0}
@@ -174,9 +170,9 @@ export default function ThreatIntelPage() {
           </div>
 
           {resumo && resumo.sem_observavel > 0 ? (
-            <div className="border-warning/40 bg-warning/5 flex items-start gap-3 rounded-lg border p-4">
+            <div className="border-warning/40 bg-warning/5 flex items-start gap-3 rounded-md border p-4">
               <AlertTriangle className="text-warning mt-0.5 h-5 w-5 shrink-0" />
-              <div className="text-sm">
+              <div className="text-base md:text-sm">
                 <p className="font-medium">
                   {resumo.sem_observavel} violação(ões) ficam de fora do compartilhamento
                 </p>
@@ -240,7 +236,7 @@ export default function ThreatIntelPage() {
                     id="taxii-url"
                     readOnly
                     value={urlCollection ?? ""}
-                    className="font-mono text-xs"
+                    className="font-mono text-base md:text-xs"
                   />
                   <Button variant="outline" onClick={copiar} disabled={!urlCollection}>
                     {copiado ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -297,7 +293,7 @@ export default function ThreatIntelPage() {
                 alta 75, crítica 90.
               </p>
               <p>
-                <strong>Nunca sai</strong>: nome do colaborador, descrição livre da violação. Só a
+                <strong>Nunca sai</strong>: nome do funcionário, descrição livre da violação. Só a
                 política e o tipo, que descrevem o evento, não a pessoa.
               </p>
             </CardContent>

@@ -61,7 +61,6 @@ const WhatsAppIntegrationPage = lazy(() => import("@/pages/WhatsAppIntegrationPa
 const CalendarPage = lazy(() => import("@/pages/CalendarPage"));
 const GeofencingPage = lazy(() => import("@/pages/GeofencingPage"));
 const WorkSchedulesPage = lazy(() => import("@/pages/WorkSchedulesPage"));
-const DataExportPage = lazy(() => import("@/pages/DataExportPage"));
 const CompliancePage = lazy(() => import("@/pages/CompliancePage"));
 const AIAnalysisPage = lazy(() => import("@/pages/AIAnalysisPage"));
 const SmartRecommendationsPage = lazy(() => import("@/pages/SmartRecommendationsPage"));
@@ -120,6 +119,8 @@ const VerifyReportPage = lazy(() => import("@/pages/VerifyReportPage"));
 const MonitoringPoliciesPublicPage = lazy(() => import("@/pages/MonitoringPoliciesPage"));
 const LiveViewPage = lazy(() => import("@/pages/LiveViewPage"));
 const LiveViewSimulatorPage = lazy(() => import("@/pages/dev/LiveViewSimulatorPage"));
+const DesignSystemPage = lazy(() => import("@/pages/dev/DesignSystemPage"));
+const LayoutTableHarnessPage = lazy(() => import("@/pages/dev/LayoutTableHarnessPage"));
 const IceDiagnosticsPage = lazy(() => import("@/pages/admin/IceDiagnosticsPage"));
 const LiveViewReportPage = lazy(() => import("@/pages/admin/LiveViewReportPage"));
 const AcknowledgmentReportPage = lazy(() => import("@/pages/admin/AcknowledgmentReportPage"));
@@ -151,7 +152,8 @@ export const AppRoutes = () => (
       <Routes>
         {/* Simuladores de desenvolvimento. Ficam FORA de qualquer guard, entao
             em producao qualquer anonimo abria /dev/chart-simulation,
-            /dev/verify-simulator e /dev/live-view-simulator no dominio real.
+            /dev/verify-simulator, /dev/live-view-simulator, /dev/design-system e
+            /dev/layout-table no dominio real.
             `import.meta.env.DEV` e resolvido no build: no bundle de producao
             estas rotas nao existem, e os tres chunks saem do bundle. */}
         {import.meta.env.DEV && (
@@ -159,6 +161,8 @@ export const AppRoutes = () => (
             <Route path="/dev/chart-simulation" element={<ChartSimulationPage />} />
             <Route path="/dev/verify-simulator" element={<VerifyReportSimulatorPage />} />
             <Route path="/dev/live-view-simulator" element={<LiveViewSimulatorPage />} />
+            <Route path="/dev/design-system" element={<DesignSystemPage />} />
+            <Route path="/dev/layout-table" element={<LayoutTableHarnessPage />} />
           </>
         )}
 
@@ -172,7 +176,7 @@ export const AppRoutes = () => (
         {/* Politica de Monitoramento — PUBLICA de proposito. O PolicyGate linka
             para ca durante o aceite obrigatorio; a versao admin fica sob
             AdminGuard e o RLS de monitoring_settings e so para admin, entao o
-            colaborador monitorado nao conseguiria abrir. */}
+            funcionário monitorado nao conseguiria abrir. */}
         <Route path="/monitoring-policies" element={<MonitoringPoliciesPublicPage />} />
 
         {/* Auth */}
@@ -350,7 +354,6 @@ export const AppRoutes = () => (
             }
           />
           <Route path="/work-schedules" element={<WorkSchedulesPage />} />
-          <Route path="/export" element={<DataExportPage />} />
           <Route path="/compliance" element={<CompliancePage />} />
           <Route path="/ai-analysis" element={<AIAnalysisPage />} />
           <Route path={ROUTES.AI_RECOMMENDATIONS} element={<SmartRecommendationsPage />} />

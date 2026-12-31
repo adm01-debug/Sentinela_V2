@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DataError } from "@/components/ui/DataState";
 import { EmptyState } from "@/components/EmptyState";
 import {
   Select,
@@ -30,6 +31,8 @@ import {
   useRegisterDrill,
   type DrObjective,
 } from "@/hooks/useDisasterRecovery";
+import { label, DRILL_KIND } from "@/constants/labels";
+import { formatNumber } from "@/lib/utils/number";
 
 const TOM_BADGE: Record<
   DrObjective["conformance"],
@@ -44,7 +47,7 @@ const TOM_BADGE: Record<
 function minutos(valor: number | null): string {
   if (valor === null || valor === undefined) return "—";
   if (valor < 60) return `${valor.toFixed(0)} min`;
-  return `${(valor / 60).toFixed(1)} h`;
+  return `${formatNumber(valor / 60, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} h`;
 }
 
 function dataHora(iso: string | null): string {
@@ -107,7 +110,7 @@ export default function DisasterRecoveryPage() {
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-semibold">
             <ShieldAlert className="h-6 w-6" />
-            Alta Disponibilidade e Failover
+            Alta disponibilidade
           </h1>
           <p className="text-muted-foreground text-sm">
             RTO e RPO medidos do último drill — não é checklist em papel.
@@ -195,6 +198,12 @@ export default function DisasterRecoveryPage() {
         <CardContent className="space-y-4">
           {backups.isLoading ? (
             <Skeleton className="h-24 w-full" />
+          ) : backups.isError ? (
+            <DataError
+              title="Não foi possível ler a saúde do backup"
+              error={backups.error as Error}
+              onRetry={() => void backups.refetch()}
+            />
           ) : (backups.data ?? []).length === 0 ? (
             <p className="text-muted-foreground text-sm">
               Nenhum backup verificado ainda. Registre abaixo o primeiro teste de restauração.
@@ -371,9 +380,9 @@ export default function DisasterRecoveryPage() {
           {registrar.isSuccess && (
             <p className="flex items-center gap-2 text-sm">
               {registrar.data?.passed ? (
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                <CheckCircle2 className="text-success h-4 w-4" />
               ) : (
-                <AlertTriangle className="h-4 w-4 text-amber-500" />
+                <AlertTriangle className="text-warning h-4 w-4" />
               )}
               Registrado: RTO {minutos(Number(registrar.data?.rto_minutes))}, RPO{" "}
               {minutos(Number(registrar.data?.rpo_minutes))} —{" "}
@@ -393,6 +402,12 @@ export default function DisasterRecoveryPage() {
         <CardContent>
           {drills.isLoading ? (
             <Skeleton className="h-24 w-full" />
+          ) : drills.isError ? (
+            <DataError
+              title="Não foi possível ler os testes de recuperação"
+              error={drills.error as Error}
+              onRetry={() => void drills.refetch()}
+            />
           ) : (drills.data ?? []).length === 0 ? (
             <p className="text-muted-foreground text-sm">
               Nenhum drill registrado ainda. O primeiro deve ser o de banco.
@@ -414,7 +429,7 @@ export default function DisasterRecoveryPage() {
                   <TableRow key={d.id}>
                     <TableCell>{dataHora(d.started_at)}</TableCell>
                     <TableCell>{d.service}</TableCell>
-                    <TableCell>{d.kind}</TableCell>
+                    <TableCell>{label(DRILL_KIND, d.kind)}</TableCell>
                     <TableCell>{minutos(d.rto_minutes)}</TableCell>
                     <TableCell>{minutos(d.rpo_minutes)}</TableCell>
                     <TableCell>

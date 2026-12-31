@@ -3,12 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 import { BarChart, Bar, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { CheckCircle2, Coins, Globe2, History, Trash2, UserRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DataError } from "@/components/ui/DataState";
 import { EmptyState } from "@/components/EmptyState";
 import {
   AlertDialog,
@@ -39,6 +41,7 @@ import { ChartContainer } from "@/components/ui/chart";
 import { useCompanyFinops, useCompanyRegions } from "@/hooks/useFinops";
 import { RecordingStorageCostCard } from "@/components/recordings/RecordingStorageCostCard";
 import { useChartColors } from "@/hooks/useChartColors";
+import { formatBytes } from "@/lib/utils/number";
 
 const DEFAULT_BUCKETS = [
   { id: "session-recordings", label: "Gravações de sessão" },
@@ -66,9 +69,7 @@ function usd(value: number): string {
 }
 
 function bytes(value: number): string {
-  if (value >= 1024 ** 3) return `${(value / 1024 ** 3).toFixed(2)} GB`;
-  if (value >= 1024 ** 2) return `${(value / 1024 ** 2).toFixed(1)} MB`;
-  return `${value} B`;
+  return formatBytes(value, 2);
 }
 
 export default function FinopsPage() {
@@ -102,11 +103,14 @@ export default function FinopsPage() {
     companyRegions,
     history,
     isLoading: loadingRegions,
+    isError: regionsError,
+    error: regionsErrorObj,
+    refetch: refetchRegions,
     saveRegion,
     removeRegion,
   } = useCompanyRegions(companyId);
 
-  const { data, snapshots, isLoading, isError, error, closePeriod } = useCompanyFinops(
+  const { data, snapshots, isLoading, isError, error, refetch, closePeriod } = useCompanyFinops(
     companyId,
     from,
     to
@@ -228,6 +232,12 @@ export default function FinopsPage() {
 
           {loadingRegions ? (
             <Skeleton className="h-24 w-full" />
+          ) : regionsError ? (
+            <DataError
+              title="Não foi possível ler as regiões"
+              error={regionsErrorObj}
+              onRetry={() => void refetchRegions()}
+            />
           ) : companyRegions.length === 0 ? (
             <EmptyState
               icon={Globe2}
@@ -345,9 +355,11 @@ export default function FinopsPage() {
           ) : isLoading ? (
             <Skeleton className="h-32 w-full" />
           ) : isError ? (
-            <p className="text-destructive text-sm">
-              Não foi possível calcular o custo: {error?.message ?? "erro desconhecido"}
-            </p>
+            <DataError
+              title="Não foi possível calcular o custo"
+              error={error}
+              onRetry={() => void refetch()}
+            />
           ) : !data ? (
             <EmptyState icon={Coins} title="Sem dados no período" description="Ajuste as datas." />
           ) : (
@@ -390,17 +402,19 @@ export default function FinopsPage() {
                 </Card>
               </div>
 
-              <div className="grid gap-4 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <ChartContainer
                   config={{ valor: { label: "USD", color: colors.primary } }}
                   className="h-64"
                 >
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="nome" />
-                      <YAxis />
-                      <Tooltip formatter={(v) => usd(Number(v))} />
+                      <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
+                      <XAxis dataKey="nome" tick={colors.axisTick} stroke={colors.border} />
+                      <YAxis tick={colors.axisTick} stroke={colors.border} />
+                      <Tooltip
+                        content={<ChartTooltipContent valueFormatter={(v) => usd(Number(v))} />}
+                      />
                       <Bar dataKey="valor" fill={colors.primary} radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
@@ -489,7 +503,7 @@ export default function FinopsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (confirmar?.tipo === "regiao") removeRegion.mutate(confirmar.id);
                 else if (confirmar?.tipo === "mes") closePeriod.mutate();

@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Tree, TreeNode } from "react-organizational-chart";
-import { Building2, Users, User, ZoomIn, ZoomOut, Search, Loader2 } from "lucide-react";
+import { Building2, Users, User, ZoomIn, ZoomOut, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 interface Node {
   id: string;
   name: string;
@@ -40,7 +41,7 @@ function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) {
     <button
       type="button"
       onClick={onClick}
-      className={`bg-card focus-visible:ring-primary inline-flex flex-col items-center gap-1 rounded-lg border px-4 py-2 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:outline-none ${
+      className={`bg-card focus-visible:ring-primary inline-flex flex-col items-center gap-1 rounded-md border px-4 py-2 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:outline-none ${
         matches ? "ring-primary ring-2" : ""
       }`}
       aria-label={`${node.type} ${node.name}`}
@@ -56,7 +57,8 @@ function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) {
   );
 }
 
-type Empresa = { id?: string; name?: string };
+// `companies.id` e `companies.name` sao NOT NULL, entao o tipo nao pode ser opcional.
+type Empresa = { id: string; name: string };
 type Depto = { id: string; name: string | null };
 type Equipe = { id: string; name: string | null; company_id: string | null };
 type Funcionario = {
@@ -110,7 +112,7 @@ function montarArvore(dados: DadosOrganograma): Node | null {
   for (const t of dados.teams ?? []) {
     teamNodes.set(t.id, {
       id: t.id,
-      name: t.name,
+      name: t.name || "Equipe sem nome",
       type: "team",
       route: `/admin/teams/${t.id}`,
       children: [],
@@ -187,7 +189,18 @@ export default function OrgChartPage() {
   const nav = useNavigate();
   const [tree, setTree] = useState<Node | null>(null);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("q") ?? "";
+  const setSearch = (value: string) =>
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value) next.delete("q");
+        else next.set("q", value);
+        return next;
+      },
+      { replace: true }
+    );
   const [zoom, setZoom] = useState(1);
   const [falhou, setFalhou] = useState(false);
 
@@ -234,20 +247,16 @@ export default function OrgChartPage() {
         <div>
           <h1 className="text-2xl font-bold">Organograma</h1>
           <p className="text-muted-foreground text-sm">
-            {totalEmployees} colaborador(es) na estrutura
+            {totalEmployees} funcionários na estrutura
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="relative">
-            <Search className="text-muted-foreground absolute top-1/2 left-2 h-4 w-4 -translate-y-1/2" />
-            <Input
-              aria-label="Buscar no organograma"
-              className="w-64 pl-8"
-              placeholder="Buscar..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
+          <SearchInput
+            value={search}
+            onChange={(v) => setSearch(v)}
+            aria-label="Buscar no organograma"
+            placeholder="Buscar..."
+          />
           <Button
             size="icon"
             variant="outline"

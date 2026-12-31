@@ -1,14 +1,4 @@
-import {
-  AlertTriangle,
-  Flag,
-  Info,
-  Loader2,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Search,
-  Trash2,
-} from "lucide-react";
+import { AlertTriangle, Flag, Info, Loader2, Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
@@ -46,6 +36,7 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   DESCRIPTION_MAX_LENGTH,
   NAME_PATTERN,
@@ -89,7 +80,7 @@ export default function FeatureFlagsPage() {
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Flags cadastradas</CardDescription>
           <CardTitle
-            className="text-xl"
+            className="text-lg"
             title={`${page.summary.enabled} ativas, ${page.summary.disabled} desligadas`}
           >
             {page.summary.total}
@@ -97,13 +88,13 @@ export default function FeatureFlagsPage() {
         </Card>
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Recursos liberados</CardDescription>
-          <CardTitle className="text-xl" title="Visíveis para os usuários da empresa">
+          <CardTitle className="text-lg" title="Visíveis para os usuários da empresa">
             {page.summary.enabled}
           </CardTitle>
         </Card>
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Com condições</CardDescription>
-          <CardTitle className="text-xl" title="Regras extras gravadas em JSON">
+          <CardTitle className="text-lg" title="Regras extras gravadas em JSON">
             {page.flags.filter((flag) => flag.conditions !== null).length}
           </CardTitle>
         </Card>
@@ -131,15 +122,12 @@ export default function FeatureFlagsPage() {
       ) : (
         <>
           <div className="flex items-center gap-4">
-            <div className="relative flex-1 sm:max-w-[320px]">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-              <Input
-                className="pl-9"
-                placeholder="Buscar por nome ou descrição"
-                value={page.term}
-                onChange={(event) => page.setTerm(event.target.value)}
-              />
-            </div>
+            <SearchInput
+              className="flex-1 sm:max-w-[320px]"
+              value={page.term}
+              onChange={(v) => page.setTerm(v)}
+              placeholder="Buscar por nome ou descrição"
+            />
             <span className="text-muted-foreground text-sm whitespace-nowrap">
               {page.visibleFlags.length} de {page.flags.length} flags
             </span>
@@ -210,8 +198,8 @@ export default function FeatureFlagsPage() {
                       <div className="flex justify-end gap-1">
                         <Button
                           variant="ghost"
-                          size="sm"
-                          className="h-8 w-8 p-0"
+                          size="xs"
+                          className="w-8 p-0"
                           onClick={() => page.openEdit(flag)}
                         >
                           <Pencil className="h-4 w-4" />
@@ -219,8 +207,8 @@ export default function FeatureFlagsPage() {
                         </Button>
                         <Button
                           variant="ghost"
-                          size="sm"
-                          className="h-8 w-8 p-0"
+                          size="xs"
+                          className="w-8 p-0"
                           onClick={() => page.setRemoving(flag)}
                         >
                           <Trash2 className="h-4 w-4" />
@@ -295,7 +283,7 @@ export default function FeatureFlagsPage() {
               <Textarea
                 id="flag-conditions"
                 rows={4}
-                className="font-mono text-xs"
+                className="font-mono text-base md:text-xs"
                 placeholder={'{"plano": "enterprise"}'}
                 value={page.formData.conditions}
                 onChange={(event) =>
@@ -341,9 +329,9 @@ export default function FeatureFlagsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               onClick={page.handleRemove}
               disabled={page.isRemoving}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               Remover
             </AlertDialogAction>

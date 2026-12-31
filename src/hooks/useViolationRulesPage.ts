@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -35,8 +36,8 @@ export const RULE_TYPES: Array<{ value: RuleType; label: string; icon: string }>
   { value: "blocked_site", label: "Site bloqueado", icon: "Globe" },
   { value: "blocked_keyword", label: "Palavra-chave bloqueada", icon: "Search" },
   { value: "blocked_app", label: "Aplicativo bloqueado", icon: "AppWindow" },
-  { value: "blocked_file_extension", label: "Extensao de arquivo bloqueada", icon: "FileWarning" },
-  { value: "work_hours", label: "Fora do horario de trabalho", icon: "Clock" },
+  { value: "blocked_file_extension", label: "Extensão de arquivo bloqueada", icon: "FileWarning" },
+  { value: "work_hours", label: "Fora do horário de trabalho", icon: "Clock" },
 ];
 
 const initialFormData: RuleFormData = {
@@ -53,10 +54,38 @@ export function useViolationRulesPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [typeFilter, setTypeFilter] = useState<string>("all");
-  const [severityFilter, setSeverityFilter] = useState<string>("all");
-  const [statusFilter, setStatusFilter] = useState<string>("all");
+  // Filtros vivem no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setFilterParam = useCallback(
+    (key: string, value: string) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value || value === "all") next.delete(key);
+          else next.set(key, value);
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
+
+  const searchTerm = searchParams.get("q") ?? "";
+  const typeFilter = searchParams.get("tipo") ?? "all";
+  const severityFilter = searchParams.get("severidade") ?? "all";
+  const statusFilter = searchParams.get("situacao") ?? "all";
+
+  const setSearchTerm = useCallback((v: string) => setFilterParam("q", v), [setFilterParam]);
+  const setTypeFilter = useCallback((v: string) => setFilterParam("tipo", v), [setFilterParam]);
+  const setSeverityFilter = useCallback(
+    (v: string) => setFilterParam("severidade", v),
+    [setFilterParam]
+  );
+  const setStatusFilter = useCallback(
+    (v: string) => setFilterParam("situacao", v),
+    [setFilterParam]
+  );
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [editingRule, setEditingRule] = useState<ViolationRule | null>(null);

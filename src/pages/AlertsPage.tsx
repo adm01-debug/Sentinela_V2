@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { BarChart3, Loader2 } from "lucide-react";
 import {
@@ -36,7 +37,33 @@ import { SEVERITY_CHART_KEY, normalizeSeverity, severityLabel } from "@/lib/seve
 
 export const AlertsPage = () => {
   const { t } = useTranslation();
-  const [filters, setFilters] = useState<{ severity?: string; acknowledged?: boolean }>({});
+  // Filtros vivem no endereco para sobreviver ao voltar do alerta
+  const [searchParams, setSearchParams] = useSearchParams();
+  const filters = useMemo(() => {
+    const ack = searchParams.get("situacao");
+    return {
+      severity: searchParams.get("severidade") ?? undefined,
+      acknowledged: ack === null ? undefined : ack === "true",
+    };
+  }, [searchParams]);
+  const setFilters = useCallback(
+    (next: { severity?: string; acknowledged?: boolean }) => {
+      setSearchParams(
+        (prev) => {
+          const params = new URLSearchParams(prev);
+          const put = (key: string, value?: string) => {
+            if (!value || value === "all") params.delete(key);
+            else params.set(key, value);
+          };
+          put("severidade", next.severity);
+          put("situacao", next.acknowledged === undefined ? undefined : String(next.acknowledged));
+          return params;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
   const [confirmarTodos, setConfirmarTodos] = useState(false);
   const [reconhecendoId, setReconhecendoId] = useState<string | null>(null);
   const { data: alerts, isLoading, isError, error, refetch } = useAlerts(filters);
@@ -98,10 +125,10 @@ export const AlertsPage = () => {
           unacknowledgedCount > 0 && (
             <Button
               variant="outline"
-              size="sm"
+              size="icon"
               onClick={() => setConfirmarTodos(true)}
               disabled={acknowledgeAll.isPending}
-              className="h-9 gap-2"
+              className="gap-2"
             >
               {acknowledgeAll.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               Reconhecer Todos ({unacknowledgedCount})
@@ -115,7 +142,7 @@ export const AlertsPage = () => {
           <AlertDialogHeader>
             <AlertDialogTitle>Reconhecer todos os alertas pendentes?</AlertDialogTitle>
             <AlertDialogDescription>
-              Inclui os que nao aparecem nesta lista. Nao da para desfazer.
+              Inclui os que não aparecem nesta lista. Não dá para desfazer.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -126,16 +153,22 @@ export const AlertsPage = () => {
       </AlertDialog>
 
       {/* Charts — recolhidos para a lista de alertas caber na primeira tela */}
-      {alertsList.length > 0 && (
-        <Collapsible defaultOpen={false}>
-          <div className="flex justify-end">
-            <CollapsibleTrigger asChild>
-              <Button variant="outline" size="sm" className="h-9 gap-2">
-                <BarChart3 className="h-4 w-4" />
-                Graficos
-              </Button>
-            </CollapsibleTrigger>
-          </div>
+      <Collapsible defaultOpen={false} className="space-y-3">
+        <AlertFilters
+          filters={filters}
+          onChange={setFilters}
+          graficos={
+            alertsList.length > 0 ? (
+              <CollapsibleTrigger asChild>
+                <Button variant="outline" size="sm" className="gap-2">
+                  <BarChart3 className="h-4 w-4" />
+                  Graficos
+                </Button>
+              </CollapsibleTrigger>
+            ) : undefined
+          }
+        />
+        {alertsList.length > 0 && (
           <CollapsibleContent>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <Card>
@@ -152,11 +185,11 @@ export const AlertsPage = () => {
                         <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                         <XAxis
                           dataKey="name"
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                         />
                         <YAxis
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                           allowDecimals={false}
                         />
@@ -225,10 +258,9 @@ export const AlertsPage = () => {
               </Card>
             </div>
           </CollapsibleContent>
-        </Collapsible>
-      )}
+        )}
+      </Collapsible>
 
-      <AlertFilters filters={filters} onChange={setFilters} />
       {isError ? (
         <DataError
           title="Não foi possível carregar os alertas"

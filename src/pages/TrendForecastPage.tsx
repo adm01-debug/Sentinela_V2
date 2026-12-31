@@ -1,6 +1,8 @@
+import { format, parseISO } from "date-fns";
 import { Minus, RefreshCw, TrendingDown, TrendingUp } from "lucide-react";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,10 +22,11 @@ import {
   type TrendForecast,
 } from "@/hooks/useTrendForecastPage";
 import { useChartColors } from "@/hooks/useChartColors";
+import { formatPercent } from "@/lib/utils/number";
 
 function DirectionIcon({ direction }: { direction: TrendForecast["direction"] }) {
-  if (direction === "up") return <TrendingUp className="h-5 w-5 text-orange-500" />;
-  if (direction === "down") return <TrendingDown className="h-5 w-5 text-green-500" />;
+  if (direction === "up") return <TrendingUp className="text-warning h-5 w-5" />;
+  if (direction === "down") return <TrendingDown className="text-success h-5 w-5" />;
   return <Minus className="text-muted-foreground h-5 w-5" />;
 }
 
@@ -129,23 +132,23 @@ export default function TrendForecastPage() {
               <div className="grid grid-cols-3 gap-3 text-sm">
                 <div>
                   <p className="text-muted-foreground">Hoje</p>
-                  <p className="text-xl font-semibold">{forecast.currentValue ?? "-"}</p>
+                  <p className="text-lg font-semibold">{forecast.currentValue ?? "-"}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Previsto</p>
-                  <p className="text-xl font-semibold">{forecast.predictedValue ?? "-"}</p>
+                  <p className="text-lg font-semibold">{forecast.predictedValue ?? "-"}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Variação</p>
                   <p
                     className={
                       forecast.percentChange >= 0
-                        ? "text-xl font-semibold text-orange-500"
-                        : "text-xl font-semibold text-green-500"
+                        ? "text-foreground text-lg font-semibold"
+                        : "text-foreground text-lg font-semibold"
                     }
                   >
                     {forecast.percentChange >= 0 ? "+" : ""}
-                    {forecast.percentChange.toFixed(1)}%
+                    {formatPercent(forecast.percentChange, 1)}
                   </p>
                 </div>
               </div>
@@ -161,7 +164,15 @@ export default function TrendForecastPage() {
                     <LineChart data={forecast.dataPoints}>
                       <XAxis dataKey="date" hide />
                       <YAxis hide />
-                      <Tooltip labelFormatter={(label) => `Data: ${label}`} />
+                      <Tooltip
+                        content={
+                          <ChartTooltipContent
+                            labelFormatter={(label) =>
+                              `Data: ${format(parseISO(label), "dd/MM/yyyy")}`
+                            }
+                          />
+                        }
+                      />
                       <Line
                         type="monotone"
                         dataKey="value"

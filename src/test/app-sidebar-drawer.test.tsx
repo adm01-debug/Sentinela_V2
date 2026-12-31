@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AppSidebar } from "@/components/AppSidebar";
+import { FeatureFlagsProvider } from "@/lib/feature-flags/provider";
 import { useUIStore } from "@/stores/uiStore";
 
 vi.mock("@/hooks/useAuth", () => ({
@@ -20,7 +21,9 @@ function renderSidebar(embedded: boolean) {
       client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
     >
       <MemoryRouter initialEntries={["/dashboard"]}>
-        <AppSidebar embedded={embedded} />
+        <FeatureFlagsProvider>
+          <AppSidebar embedded={embedded} />
+        </FeatureFlagsProvider>
       </MemoryRouter>
     </QueryClientProvider>
   );
@@ -62,7 +65,9 @@ describe("AppSidebar no drawer mobile", () => {
     const { container } = render(
       <QueryClientProvider client={new QueryClient()}>
         <MemoryRouter initialEntries={["/dashboard"]}>
-          <AppSidebar embedded onNavigate={onNavigate} />
+          <FeatureFlagsProvider>
+            <AppSidebar embedded onNavigate={onNavigate} />
+          </FeatureFlagsProvider>
         </MemoryRouter>
       </QueryClientProvider>
     );

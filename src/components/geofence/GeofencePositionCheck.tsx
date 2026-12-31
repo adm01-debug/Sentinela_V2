@@ -14,6 +14,7 @@ import {
   useGeofencePositionCheck,
   type GeofencePositionArea,
 } from "@/hooks/useGeofencePositionCheck";
+import { label, GEOFENCE_EVENT } from "@/constants/labels";
 
 interface GeofencePositionCheckProps {
   areas?: GeofencePositionArea[];
@@ -145,7 +146,7 @@ export function GeofencePositionCheck({ areas = [] }: GeofencePositionCheckProps
                     >
                       <span className="flex items-center gap-2">
                         {row.is_inside ? (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                          <CheckCircle2 className="text-success-text h-4 w-4" />
                         ) : (
                           <XCircle className="text-destructive h-4 w-4" />
                         )}
@@ -153,7 +154,7 @@ export function GeofencePositionCheck({ areas = [] }: GeofencePositionCheckProps
                       </span>
                       <span className="text-muted-foreground text-xs">
                         {row.is_inside ? "Dentro da área" : "Fora da área"}
-                        {row.event_type ? ` · ${row.event_type}` : ""}
+                        {row.event_type ? ` · ${label(GEOFENCE_EVENT, row.event_type)}` : ""}
                       </span>
                     </li>
                   ))}

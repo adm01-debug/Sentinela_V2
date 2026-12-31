@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/Skeleton";
 import { useReport } from "@/hooks/useReports";
 import { exportAnalysisReportPdf } from "@/utils/analysisReportPdf";
+import { label, REPORT_STATUS, REPORT_TYPE } from "@/constants/labels";
 
 interface ReportData {
   id: string;
@@ -54,14 +55,14 @@ export default function ReportDetailPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={r.name || r.report_type || "Relatório"}
+        title={r.name || label(REPORT_TYPE, r.report_type)}
         showBackButton
         actions={
           <div className="flex items-center gap-2">
             <Badge variant={r.status === "completed" ? "default" : "secondary"}>
-              {r.status || "pending"}
+              {label(REPORT_STATUS, r.status)}
             </Badge>
-            <Button className="h-9 gap-2" onClick={() => exportAnalysisReportPdf(r)}>
+            <Button size="sm" className="gap-2" onClick={() => exportAnalysisReportPdf(r)}>
               <Download className="h-4 w-4" />
               Baixar
             </Button>
@@ -71,16 +72,16 @@ export default function ReportDetailPage() {
 
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="pt-4">
             <div className="text-muted-foreground flex items-center gap-2">
               <FileText className="h-4 w-4" />
               <span>Tipo</span>
             </div>
-            <p className="mt-2 font-medium">{r.type || r.report_type}</p>
+            <p className="mt-2 font-medium">{label(REPORT_TYPE, r.type || r.report_type)}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="pt-4">
             <div className="text-muted-foreground flex items-center gap-2">
               <Calendar className="h-4 w-4" />
               <span>Período</span>
@@ -101,7 +102,7 @@ export default function ReportDetailPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="pt-4">
             <div className="text-muted-foreground flex items-center gap-2">
               <User className="h-4 w-4" />
               <span>Criado por</span>
@@ -117,7 +118,7 @@ export default function ReportDetailPage() {
         </CardHeader>
         <CardContent>
           <div
-            className="prose max-w-none"
+            className="prose prose-sm dark:prose-invert break-words"
             dangerouslySetInnerHTML={{ __html: r.content || r.summary || "" }}
           />
         </CardContent>

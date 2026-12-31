@@ -10,13 +10,14 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGri
 import { useChartColors } from '@/hooks/useChartColors';
 import { useRecordingStorageCost } from '@/hooks/useRecordingStorageCost';
 import { cn } from '@/lib/utils';
+import { formatBytes, formatPercent } from "@/lib/utils/number";
 
 const GB = 1024 ** 3;
 
 function formatGb(bytes: number): string {
   const gb = bytes / GB;
-  if (gb >= 1) return `${gb.toFixed(2)} GB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  if (gb >= 1) return formatBytes(bytes, 2);
+  return formatBytes(bytes, 1);
 }
 
 function formatBRL(value: number): string {
@@ -64,17 +65,17 @@ export function RecordingStorageCostCard({ className }: RecordingStorageCostCard
               onChange={(e) => setPrice(Number(e.target.value))}
             />
           </div>
-          <div className="rounded-lg border border-border bg-muted/30 p-4">
+          <div className="rounded-md border border-border bg-muted/30 p-4">
             <p className="text-xs text-muted-foreground">Volume ativo</p>
             <p className="text-2xl font-semibold">{formatGb(totals.activeBytes)}</p>
           </div>
-          <div className="rounded-lg border border-border bg-muted/30 p-4">
+          <div className="rounded-md border border-border bg-muted/30 p-4">
             <p className="flex items-center gap-1 text-xs text-muted-foreground">
               <Coins className="h-3 w-3" aria-hidden="true" /> Custo mensal estimado
             </p>
             <p className="text-2xl font-semibold">{formatBRL(totals.monthlyCost)}</p>
           </div>
-          <div className="rounded-lg border border-border bg-muted/30 p-4">
+          <div className="rounded-md border border-border bg-muted/30 p-4">
             <p className="flex items-center gap-1 text-xs text-muted-foreground">
               <Recycle className="h-3 w-3" aria-hidden="true" /> Recuperado por retenção
             </p>
@@ -114,7 +115,7 @@ export function RecordingStorageCostCard({ className }: RecordingStorageCostCard
               </ResponsiveContainer>
             </div>
 
-            <ul className="divide-y divide-border rounded-lg border border-border">
+            <ul className="divide-y divide-border rounded-md border border-border">
               {usage.map((item) => (
                 <li
                   key={item.companyId}
@@ -128,7 +129,7 @@ export function RecordingStorageCostCard({ className }: RecordingStorageCostCard
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Badge variant="outline">{item.share.toFixed(1)}%</Badge>
+                    <Badge variant="outline">{formatPercent(item.share, 1)}</Badge>
                     <span className="font-semibold">{formatBRL(item.monthlyCost)}</span>
                   </div>
                 </li>

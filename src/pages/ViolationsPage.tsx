@@ -1,10 +1,9 @@
 import { useCallback, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  Search,
   ShieldAlert,
   AlertTriangle,
   CheckCircle,
@@ -13,7 +12,7 @@ import {
   Loader2,
   XCircle,
 } from "lucide-react";
-import { BarChart3, ExternalLink, FileDown, RefreshCw, Users } from "lucide-react";
+import { BarChart3, RefreshCw } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -32,7 +31,7 @@ import { ViolationTimelineDialog } from "@/components/violations/ViolationTimeli
 import { ViolationsByEmployeeChart } from "@/components/ViolationsByEmployeeChart";
 import { EmployeeViolationsRanking } from "@/components/EmployeeViolationsRanking";
 import { EmptyState } from "@/components/EmptyState";
-import { Input } from "@/components/ui/input";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -53,7 +52,6 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
-import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { useViolationsPage, type ViolationStatus } from "@/hooks/useViolationsPage";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { DataError } from "@/components/ui/DataState";
@@ -64,17 +62,11 @@ import { DotIndicator } from "@/components/ui/StatusBadge";
 import { useBulkActions } from "@/hooks/useBulkActions";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useViolationsRealtime } from "@/hooks/useViolationsRealtime";
-import { generateViolationsPdf } from "@/utils/violationsPdf";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
 import { useChartColors } from "@/hooks/useChartColors";
 import { SEVERITY_CLASS, severityClass, severityLabel } from "@/lib/severity";
+import { violationStatusLabel, violationTypeLabel } from "@/lib/violation-labels";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const severityColors: Record<string, string> = SEVERITY_CLASS;
 const statusIcons: Record<string, React.ReactNode> = {
   open: <AlertTriangle className="text-destructive h-4 w-4" />,
@@ -84,7 +76,6 @@ const statusIcons: Record<string, React.ReactNode> = {
 };
 
 export default function ViolationsPage() {
-  const navigate = useNavigate();
   const [chartsOpen, setChartsOpen] = useState(false);
   const {
     searchTerm,
@@ -200,7 +191,7 @@ export default function ViolationsPage() {
     return (
       <div className="p-6">
         <DataError
-          title="Nao foi possivel carregar as violacoes"
+          title="Não foi possível carregar as violações"
           error={error}
           onRetry={() => void atualizarLista()}
         />
@@ -225,12 +216,12 @@ export default function ViolationsPage() {
   return (
     <div className="min-h-full">
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <Button
               variant="ghost"
-              size="sm"
-              className="text-muted-foreground mb-1 -ml-2 h-7 px-2"
+              size="xs"
+              className="text-muted-foreground mb-1 -ml-2 px-2"
               onClick={() => void atualizarLista()}
               disabled={isLoading}
             >
@@ -241,77 +232,6 @@ export default function ViolationsPage() {
             <p className="text-muted-foreground mt-1">
               Gerencie incidentes e violações de políticas
             </p>
-          </div>
-          <div className="flex gap-2">
-            <XlsxExportButton
-              filename="violacoes"
-              sheets={[
-                {
-                  name: "Violações",
-                  rows: violations.map((v) => ({
-                    Funcionário: v.employee_name,
-                    Tipo:
-                      VIOLATION_TYPES.find((t) => t.value === v.violation_type)?.label ||
-                      v.violation_type,
-                    Severidade: v.severity,
-                    Status: v.status,
-                    Descrição: v.description || "",
-                    Data: format(new Date(v.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR }),
-                  })),
-                },
-              ]}
-              disabled={violations.length === 0}
-            />
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" disabled={violations.length === 0}>
-                  <FileDown className="mr-2 h-4 w-4" /> Exportar PDF
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem
-                  onClick={() => {
-                    const typeLabels = Object.fromEntries(
-                      VIOLATION_TYPES.map((t) => [t.value, t.label])
-                    );
-                    void generateViolationsPdf({
-                      violations,
-                      periodLabel: `${violations.length} violaç${violations.length === 1 ? "ão" : "ões"} • filtros ativos`,
-                      filters: {
-                        search: searchTerm,
-                        severity: severityFilter,
-                        status: statusFilter,
-                        type: typeFilter,
-                      },
-                      typeLabels,
-                    });
-                  }}
-                >
-                  <FileDown className="mr-2 h-4 w-4" /> Lista completa
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => {
-                    const typeLabels = Object.fromEntries(
-                      VIOLATION_TYPES.map((t) => [t.value, t.label])
-                    );
-                    void generateViolationsPdf({
-                      violations,
-                      periodLabel: `${violations.length} violaç${violations.length === 1 ? "ão" : "ões"} • agrupado por colaborador`,
-                      filters: {
-                        search: searchTerm,
-                        severity: severityFilter,
-                        status: statusFilter,
-                        type: typeFilter,
-                      },
-                      typeLabels,
-                      groupByEmployee: true,
-                    });
-                  }}
-                >
-                  <Users className="mr-2 h-4 w-4" /> Agrupado por colaborador
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
           </div>
         </div>
 
@@ -368,7 +288,7 @@ export default function ViolationsPage() {
         <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
           <div className="flex justify-end">
             <CollapsibleTrigger asChild>
-              <Button variant="outline" size="sm" className="h-9">
+              <Button variant="outline" size="sm" className="">
                 <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
               </Button>
             </CollapsibleTrigger>
@@ -395,11 +315,11 @@ export default function ViolationsPage() {
                         <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                         <XAxis
                           dataKey="date"
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                         />
                         <YAxis
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                           allowDecimals={false}
                         />
@@ -438,11 +358,11 @@ export default function ViolationsPage() {
                         <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                         <XAxis
                           dataKey="name"
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                         />
                         <YAxis
-                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          tick={{ fill: colors.muted, fontSize: 12 }}
                           stroke={colors.border}
                           allowDecimals={false}
                         />
@@ -495,9 +415,12 @@ export default function ViolationsPage() {
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="flex justify-center gap-3">
+                  <div className="flex flex-wrap justify-center gap-x-3 gap-y-1">
                     {statusChartData.map((d) => (
-                      <div key={d.name} className="flex items-center gap-1.5 text-xs">
+                      <div
+                        key={d.name}
+                        className="flex items-center gap-1.5 text-xs whitespace-nowrap"
+                      >
                         <span
                           className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: d.color }}
@@ -512,7 +435,7 @@ export default function ViolationsPage() {
 
               <Card>
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium">Por Funcionario</CardTitle>
+                  <CardTitle className="text-sm font-medium">Por Funcionário</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="h-[180px]">
@@ -526,17 +449,14 @@ export default function ViolationsPage() {
 
         {/* Filters */}
         <div className="flex flex-wrap gap-4">
-          <div className="relative min-w-[200px] flex-1">
-            <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-            <Input
-              placeholder="Buscar por funcionário ou descrição..."
-              className="pl-9"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
+          <SearchInput
+            className="min-w-[200px] flex-1"
+            value={searchTerm}
+            onChange={(v) => setSearchTerm(v)}
+            placeholder="Buscar por funcionário ou descrição..."
+          />
           <Select value={severityFilter} onValueChange={setSeverityFilter}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="w-[150px]" aria-label="Filtrar por severidade">
               <SelectValue placeholder="Severidade" />
             </SelectTrigger>
             <SelectContent>
@@ -548,7 +468,7 @@ export default function ViolationsPage() {
             </SelectContent>
           </Select>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="w-[150px]" aria-label="Filtrar por situação">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -560,7 +480,7 @@ export default function ViolationsPage() {
             </SelectContent>
           </Select>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-[180px]" aria-label="Filtrar por tipo">
               <SelectValue placeholder="Tipo" />
             </SelectTrigger>
             <SelectContent>
@@ -593,7 +513,7 @@ export default function ViolationsPage() {
                   id="select-all-violations"
                   checked={areAllViolationsSelected}
                   onCheckedChange={() => toggleSelectAllViolations(violations.map((v) => v.id))}
-                  aria-label="Selecionar todas as violacoes da lista"
+                  aria-label="Selecionar todas as violações da lista"
                 />
                 <label htmlFor="select-all-violations" className="cursor-pointer text-sm">
                   {hasViolationSelection
@@ -621,18 +541,23 @@ export default function ViolationsPage() {
               {violations.map((violation) => (
                 <div
                   key={violation.id}
-                  className="hover:bg-muted/40 flex items-center justify-between px-4 py-2 transition-colors"
+                  className="hover:bg-muted/40 flex flex-col gap-3 px-4 py-2 transition-colors sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div className="flex flex-1 items-center gap-4">
+                  <div className="flex min-w-0 flex-1 items-center gap-4">
                     <Checkbox
                       checked={isViolationSelected(violation.id)}
                       onCheckedChange={() => toggleViolationSelection(violation.id)}
-                      aria-label={`Selecionar violacao de ${violation.employee_name}`}
+                      aria-label={`Selecionar violação de ${violation.employee_name}`}
                     />
                     {statusIcons[violation.status]}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-medium">{violation.employee_name}</span>
+                        <Link
+                          to={`/violations/${violation.id}`}
+                          className="hover:text-primary font-medium underline-offset-4 hover:underline"
+                        >
+                          {violation.employee_name}
+                        </Link>
                         {violation.status === "open" && (
                           <DotIndicator status="error" pulse size="sm" aria-hidden="true" />
                         )}
@@ -640,8 +565,7 @@ export default function ViolationsPage() {
                           {severityLabel(violation.severity)}
                         </Badge>
                         <Badge variant="secondary">
-                          {VIOLATION_TYPES.find((t) => t.value === violation.violation_type)
-                            ?.label || violation.violation_type}
+                          {violationTypeLabel(violation.violation_type)}
                         </Badge>
                         <span className="text-muted-foreground ml-auto text-xs whitespace-nowrap">
                           {format(new Date(violation.created_at), "dd/MM/yyyy 'às' HH:mm", {
@@ -649,7 +573,10 @@ export default function ViolationsPage() {
                           })}
                         </span>
                       </div>
-                      <p className="text-muted-foreground mt-1 truncate text-sm">
+                      <p
+                        className="text-muted-foreground mt-1 truncate text-sm"
+                        title={violation.description || "Sem descrição"}
+                      >
                         {violation.description || "Sem descrição"}
                       </p>
                       <p className="text-muted-foreground mt-1 text-xs">
@@ -659,17 +586,14 @@ export default function ViolationsPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="ml-4 flex gap-2">
+                  <div className="flex shrink-0 justify-end gap-2 sm:ml-4">
                     <Button
                       variant="ghost"
                       size="sm"
-                      title="Ver página completa"
-                      aria-label="Ver página completa da violação"
-                      onClick={() => navigate(`/violations/${violation.id}`)}
+                      aria-label={`Ver resumo da violação de ${violation.employee_name}`}
+                      title="Ver resumo"
+                      onClick={() => handleViewDetails(violation)}
                     >
-                      <ExternalLink className="h-4 w-4" />
-                    </Button>
-                    <Button variant="ghost" size="sm" onClick={() => handleViewDetails(violation)}>
                       <Eye className="h-4 w-4" />
                     </Button>
                     {violation.status === "open" && (
@@ -720,7 +644,7 @@ export default function ViolationsPage() {
                     <dt className="text-muted-foreground text-sm">Status</dt>
                     <div className="flex items-center gap-1">
                       {statusIcons[selectedViolation.status]}{" "}
-                      <span className="capitalize">{selectedViolation.status}</span>
+                      <span>{violationStatusLabel(selectedViolation.status)}</span>
                     </div>
                   </div>
                   <div className="col-span-2">
@@ -803,7 +727,7 @@ export default function ViolationsPage() {
                 </label>
                 <RichTextEditor
                   id="resolution-notes"
-                  placeholder="Descreva as acoes tomadas..."
+                  placeholder="Descreva as ações tomadas..."
                   value={resolutionNotes}
                   onChange={setResolutionNotes}
                   minHeight={120}

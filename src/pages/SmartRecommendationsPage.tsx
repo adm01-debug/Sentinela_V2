@@ -63,23 +63,23 @@ export default function SmartRecommendationsPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
             <span className="text-muted-foreground text-sm">Recomendações ativas</span>
-            <p className="mt-2 text-3xl font-bold">{indicador(total)}</p>
+            <p className="mt-2 truncate text-3xl font-bold">{indicador(total)}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
             <span className="text-muted-foreground text-sm">Prioridade alta (85+)</span>
-            <p className="mt-2 text-3xl font-bold">{indicador(highPriorityCount)}</p>
+            <p className="mt-2 truncate text-3xl font-bold">{indicador(highPriorityCount)}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="p-3 pt-4 md:p-6 md:pt-4">
             <span className="text-muted-foreground text-sm">Tipos identificados</span>
-            <p className="mt-2 text-3xl font-bold">{indicador(types.length)}</p>
+            <p className="mt-2 truncate text-3xl font-bold">{indicador(types.length)}</p>
           </CardContent>
         </Card>
       </div>

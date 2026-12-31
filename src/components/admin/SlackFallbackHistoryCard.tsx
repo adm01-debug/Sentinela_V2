@@ -91,7 +91,7 @@ export function SlackFallbackHistoryCard() {
                       {fb?.delivered ?? 0}/{fb?.recipients ?? 0} destinatários
                     </span>
                     <Badge variant="outline" className="text-xs">
-                      {fb?.reason ?? "unknown"}
+                      {fb?.reason ?? "Motivo não informado"}
                     </Badge>
                   </div>
                   {log.error_message && (

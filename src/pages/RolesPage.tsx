@@ -37,6 +37,7 @@ import {
   useDeleteRole,
   type RoleWithPermissions,
 } from "@/hooks/useGranularPermissions";
+import { label, PERMISSION_MODULE, PERMISSION_ACTION } from "@/constants/labels";
 
 /**
  * Matriz de permissoes por role. Leitura para qualquer usuario com acesso a
@@ -149,13 +150,13 @@ export default function RolesPage() {
   return (
     <div className="space-y-6 p-6">
       <PageHeader
-        title="Funcoes e Permissoes"
-        description="Cada funcao define o que o usuario pode ver e fazer. Marque as permissoes por modulo."
+        title="Funções e Permissões"
+        description="Cada função define o que o usuário pode ver e fazer. Marque as permissões por módulo."
         actions={
           isAdmin ? (
             <Button onClick={openCreate} className="gap-1">
               <Plus className="h-4 w-4" />
-              Nova funcao
+              Nova função
             </Button>
           ) : undefined
         }
@@ -165,8 +166,8 @@ export default function RolesPage() {
         <Card>
           <CardContent>
             <ErrorEmptyState
-              title="Não foi possível carregar as funções"
-              errorMessage="A lista de funções e permissões não respondeu."
+              title="Não foi possível carregar os papéis"
+              errorMessage="A lista de papéis e permissões não respondeu."
               onRetry={() => void refetchRoles()}
               className="py-10"
             />
@@ -175,7 +176,7 @@ export default function RolesPage() {
       ) : roles.length === 0 ? (
         <Card>
           <CardContent className="text-muted-foreground py-10 text-center">
-            Nenhuma funcao encontrada no banco.
+            Nenhuma função encontrada no banco.
           </CardContent>
         </Card>
       ) : (
@@ -191,20 +192,20 @@ export default function RolesPage() {
                       {role.name}
                     </CardTitle>
                     <div className="flex shrink-0 items-center gap-1.5">
-                      <Badge variant="outline">{role.permissions.length} permissoes</Badge>
+                      <Badge variant="outline">{role.permissions.length} permissões</Badge>
                       <Badge variant="secondary" className="gap-1">
                         <Users className="h-3 w-3" />
                         {role.userCount}
                       </Badge>
                     </div>
                   </div>
-                  <CardDescription>{role.description ?? "Sem descricao"}</CardDescription>
+                  <CardDescription>{role.description ?? "Sem descrição"}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {role.is_system && (
                     <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
                       <Lock className="h-3 w-3" />
-                      Funcao do sistema
+                      Papel do sistema
                     </div>
                   )}
 
@@ -213,7 +214,7 @@ export default function RolesPage() {
                       {modules.map((module) => (
                         <div key={module}>
                           <p className="text-muted-foreground mb-1 text-xs font-medium uppercase">
-                            {module}
+                            {label(PERMISSION_MODULE, module)}
                           </p>
                           <div className="grid grid-cols-1 gap-1">
                             {permissionsByModule[module].map((perm) => (
@@ -225,7 +226,7 @@ export default function RolesPage() {
                                   checked={draft.has(perm.id)}
                                   onCheckedChange={() => togglePermission(perm.id)}
                                 />
-                                <span>{perm.action}</span>
+                                <span>{label(PERMISSION_ACTION, perm.action)}</span>
                               </label>
                             ))}
                           </div>
@@ -246,7 +247,7 @@ export default function RolesPage() {
                       <div className="flex flex-wrap gap-1">
                         {role.permissions.length === 0 && (
                           <span className="text-muted-foreground text-sm">
-                            Nenhuma permissao atribuida
+                            Nenhuma permissão atribuída
                           </span>
                         )}
                         {role.permissions.map((p) => (
@@ -258,7 +259,7 @@ export default function RolesPage() {
                       {isAdmin && (
                         <div className="flex flex-wrap gap-2">
                           <Button size="sm" variant="outline" onClick={() => startEdit(role)}>
-                            Editar permissoes
+                            Editar permissões
                           </Button>
                           <Button
                             size="sm"
@@ -298,9 +299,9 @@ export default function RolesPage() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{roleForm?.mode === "edit" ? "Editar funcao" : "Nova funcao"}</DialogTitle>
+            <DialogTitle>{roleForm?.mode === "edit" ? "Editar função" : "Nova função"}</DialogTitle>
             <DialogDescription>
-              Uma funcao agrupa permissoes. Depois de criar, marque as permissoes no card.
+              Uma função agrupa permissões. Depois de criar, marque as permissões no card.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
@@ -314,12 +315,12 @@ export default function RolesPage() {
               />
             </div>
             <div className="space-y-1">
-              <Label htmlFor="role-description">Descricao</Label>
+              <Label htmlFor="role-description">Descrição</Label>
               <Input
                 id="role-description"
                 value={formDescription}
                 onChange={(e) => setFormDescription(e.target.value)}
-                placeholder="O que esta funcao pode fazer"
+                placeholder="O que esta função pode fazer"
               />
             </div>
           </div>
@@ -347,16 +348,16 @@ export default function RolesPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir {deleteTarget?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              A funcao sera removida junto com as permissoes vinculadas a ela. Usuarios com esta
-              funcao perdem o acesso correspondente.
+              A função será removida junto com as permissões vinculadas a ela. Usuários com esta
+              função perdem o acesso correspondente.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => setDeleteTarget(null)}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               onClick={confirmDelete}
               disabled={deleteRole.isPending}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               {deleteRole.isPending ? "Excluindo..." : "Excluir definitivamente"}
             </AlertDialogAction>

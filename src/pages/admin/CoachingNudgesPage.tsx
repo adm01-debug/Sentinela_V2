@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,
@@ -64,7 +65,7 @@ function CartaoNudge({
       </CardHeader>
       <CardContent className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-muted-foreground text-sm">
-          <span className="text-foreground font-medium">Proximo passo: </span>
+          <span className="text-foreground font-medium">Próximo passo: </span>
           {nudge.acao}
         </p>
         <Button
@@ -108,7 +109,7 @@ export default function CoachingNudgesPage() {
     <div className="space-y-6">
       <PageHeader
         title="Coaching e nudges"
-        description="Sinais de desgaste, foco e risco de saida viram um empurrao curto com o que fazer nas proximas 24h."
+        description="Sinais de desgaste, foco e risco de saída viram um empurrão curto com o que fazer nas próximas 24h."
         actions={
           <Button
             variant="outline"
@@ -121,20 +122,32 @@ export default function CoachingNudgesPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      {empresa.isError && (
+        <ErrorEmptyState
+          title="Não foi possível ler a empresa"
+          errorMessage={(empresa.error as Error)?.message}
+          onRetry={() => void empresa.refetch()}
+        />
+      )}
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Pausa</CardDescription>
-            <CardTitle className="text-2xl">{resumo.pausa}</CardTitle>
+            <CardTitle className="text-2xl">
+              {empresa.isLoading ? <Skeleton className="h-8 w-10" /> : resumo.pausa}
+            </CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
-            Ritmo de trabalho fora do saudavel
+            Ritmo de trabalho fora do saudável
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Foco</CardDescription>
-            <CardTitle className="text-2xl">{resumo.foco}</CardTitle>
+            <CardTitle className="text-2xl">
+              {empresa.isLoading ? <Skeleton className="h-8 w-10" /> : resumo.foco}
+            </CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
             Blocos de trabalho profundo sumiram
@@ -143,10 +156,12 @@ export default function CoachingNudgesPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Conversa</CardDescription>
-            <CardTitle className="text-2xl">{resumo.conversa}</CardTitle>
+            <CardTitle className="text-2xl">
+              {empresa.isLoading ? <Skeleton className="h-8 w-10" /> : resumo.conversa}
+            </CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
-            Risco de saida alto ou 1:1 atrasado
+            Risco de saída alto ou 1:1 atrasado
           </CardContent>
         </Card>
       </div>
@@ -173,17 +188,27 @@ export default function CoachingNudgesPage() {
           </Select>
         </CardHeader>
         <CardContent className="space-y-3">
-          {nudges.isError ? (
+          {empresa.isError ? (
+            <ErrorEmptyState
+              title="Não foi possível ler a empresa"
+              errorMessage={(empresa.error as Error)?.message}
+              onRetry={() => void empresa.refetch()}
+            />
+          ) : nudges.isError ? (
             <ErrorEmptyState
               errorMessage={(nudges.error as Error).message}
               onRetry={() => void nudges.refetch()}
             />
-          ) : nudges.isLoading ? (
-            <p className="text-muted-foreground py-6 text-center text-sm">Carregando nudges...</p>
+          ) : empresa.isLoading || nudges.isLoading ? (
+            <div className="space-y-3">
+              <p className="sr-only">Carregando nudges...</p>
+              <Skeleton className="h-24 w-full" />
+              <Skeleton className="h-24 w-full" />
+            </div>
           ) : lista.length === 0 ? (
             <EmptyState
               title="Nada para empurrar agora"
-              description="Quando desgaste, quebra de foco ou risco de saida aparecerem, o nudge entra aqui."
+              description="Quando desgaste, quebra de foco ou risco de saída aparecerem, o nudge entra aqui."
             />
           ) : (
             lista.map((n) => (
@@ -207,9 +232,9 @@ export default function CoachingNudgesPage() {
         <TabsContent value="como-funciona">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">De medida para acao</CardTitle>
+              <CardTitle className="text-base">De medida para ação</CardTitle>
               <CardDescription>
-                Cada nudge vem de um sinal que o sistema ja mede — nao ha caixa-preta.
+                Cada nudge vem de um sinal que o sistema já mede — não ha caixa-preta.
               </CardDescription>
             </CardHeader>
             <CardContent className="text-muted-foreground space-y-2 text-sm">
@@ -220,10 +245,10 @@ export default function CoachingNudgesPage() {
               </p>
               <p>
                 <strong className="text-foreground">Foco</strong> — tres dias ou mais sem nenhum
-                bloco de foco e media abaixo de 1h no periodo.
+                bloco de foco e média abaixo de 1h no período.
               </p>
               <p>
-                <strong className="text-foreground">Conversa</strong> — risco de saida em 60/100 ou
+                <strong className="text-foreground">Conversa</strong> — risco de saída em 60/100 ou
                 mais, ou 1:1 sem acontecer ha 30 dias.
               </p>
             </CardContent>

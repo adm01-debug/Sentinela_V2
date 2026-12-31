@@ -224,16 +224,23 @@ export function SlackFallbackSettingsCard() {
         )}
 
         <div className="space-y-2">
-          <Label>Destinatários</Label>
+          <Label htmlFor="fallback-recipient-email">Destinatários</Label>
           <div className="flex gap-2">
             <Input
+              id="fallback-recipient-email"
               type="email"
               placeholder="alerta@empresa.com"
               value={emailInput}
               onChange={(e) => setEmailInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addEmail())}
             />
-            <Button type="button" variant="secondary" onClick={addEmail}>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={addEmail}
+              aria-label="Adicionar destinatário"
+              title="Adicionar destinatário"
+            >
               <Plus className="h-4 w-4" />
             </Button>
           </div>
@@ -290,7 +297,7 @@ export function SlackFallbackSettingsCard() {
             auditoria.
           </p>
           <Select value={chaosMode} onValueChange={(v) => setChaosMode(v as ChaosMode)}>
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full" aria-label="Modo de simulação">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

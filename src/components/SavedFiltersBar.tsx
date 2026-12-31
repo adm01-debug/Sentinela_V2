@@ -230,14 +230,14 @@ function SavedFiltersBarBase({
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir filtro {filterToDelete?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              O filtro salvo sai da barra e deixa de aparecer para todo mundo que usa este modulo.
-              Os outros filtros nao mudam.
+              O filtro salvo sai da barra e deixa de aparecer para todo mundo que usa este módulo.
+              Os outros filtros não mudam.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (filterToDelete) deleteFilter(filterToDelete.id);
                 setFilterToDelete(null);

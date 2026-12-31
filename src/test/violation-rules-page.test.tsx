@@ -128,7 +128,7 @@ describe("ViolationRulesPage", () => {
     renderPage();
     expect(screen.getByText("linkedin.com")).toBeInTheDocument();
     expect(screen.getByText("Site bloqueado")).toBeInTheDocument();
-    expect(screen.getByText("Critica")).toBeInTheDocument();
+    expect(screen.getByText("Crítica")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Desativar linkedin.com" }));
     expect(handleToggle).toHaveBeenCalledWith(rule);
   });

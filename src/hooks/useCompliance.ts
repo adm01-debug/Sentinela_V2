@@ -148,7 +148,7 @@ export function useCompliance() {
       const chain =
         checks[8].status === "fulfilled" ? (checks[8].value as AuditChainStatus | null) : null;
 
-      const semLeitura = "consulta negada ou indisponivel (sem permissao ou tabela ausente)";
+      const semLeitura = "consulta negada ou indisponível (sem permissão ou tabela ausente)";
 
       const rules: ComplianceRule[] = [
         {

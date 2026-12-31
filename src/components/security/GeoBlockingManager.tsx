@@ -167,7 +167,7 @@ export function GeoBlockingManager() {
           </div>
 
           {/* Mode Info */}
-          <div className="flex items-center gap-2 p-3 rounded-lg bg-primary/5 border border-primary/20">
+          <div className="flex items-center gap-2 p-3 rounded-md bg-primary/5 border border-primary/20">
             <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" />
             <div className="text-sm">
               <span className="font-medium text-foreground">Modo Whitelist Ativo:</span>
@@ -184,7 +184,7 @@ export function GeoBlockingManager() {
               { id: 'block-proxy', label: 'Bloquear Proxy', key: 'block_proxy' as const },
               { id: 'block-tor', label: 'Bloquear Tor', key: 'block_tor' as const },
             ].map((opt) => (
-              <div key={opt.id} className="flex items-center justify-between p-3 rounded-lg border">
+              <div key={opt.id} className="flex items-center justify-between p-3 rounded-md border">
                 <Label htmlFor={opt.id} className="flex items-center gap-2 cursor-pointer">
                   <AlertTriangle className="h-4 w-4 text-warning" aria-hidden="true" />
                   {opt.label}
@@ -201,7 +201,7 @@ export function GeoBlockingManager() {
           </div>
 
           {/* Log Option */}
-          <div className="flex items-center justify-between p-3 rounded-lg border">
+          <div className="flex items-center justify-between p-3 rounded-md border">
             <Label htmlFor="log-blocked" className="flex items-center gap-2 cursor-pointer">
               <MapPin className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
               <span>
@@ -342,7 +342,7 @@ export function GeoBlockingManager() {
                 {filteredWhitelist.map((block) => (
                   <div
                     key={block.id}
-                    className="flex items-center justify-between p-3 rounded-lg border bg-card hover:bg-muted/50 transition-colors"
+                    className="flex items-center justify-between p-3 rounded-md border bg-card hover:bg-muted/50 transition-colors"
                   >
                     <div className="flex items-center gap-3">
                       <span className="text-2xl" aria-hidden="true">
@@ -388,7 +388,6 @@ export function GeoBlockingManager() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="text-destructive hover:text-destructive hover:bg-destructive/10"
                         onClick={() => setDeleteTarget(block.id)}
                         aria-label={`Remover ${block.country_name} da whitelist`}
                       >
@@ -460,7 +459,6 @@ export function GeoBlockingManager() {
             <AlertDialogAction
               onClick={handleConfirmDelete}
               disabled={isRemoving}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               {isRemoving && (
                 <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />

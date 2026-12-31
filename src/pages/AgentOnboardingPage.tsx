@@ -164,7 +164,7 @@ export default function AgentOnboardingPage() {
               <KeyRound className="h-5 w-5 text-primary" /> Passo 1 · Gerar Agent Key
             </CardTitle>
             <CardDescription>
-              A chave vincula o agente a um colaborador ou dispositivo específico da sua empresa. Ela
+              A chave vincula o agente a um funcionário ou dispositivo específico da sua empresa. Ela
               é única, sensível e trafega apenas via HTTPS.
             </CardDescription>
           </CardHeader>
@@ -180,7 +180,7 @@ export default function AgentOnboardingPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="employee_name">Colaborador</Label>
+                <Label htmlFor="employee_name">Funcionário</Label>
                 <Input
                   id="employee_name"
                   placeholder="Nome do funcionário"
@@ -224,11 +224,11 @@ export default function AgentOnboardingPage() {
             </CardTitle>
             <CardDescription>
               Copie a chave gerada e baixe o pacote correspondente ao sistema operacional do
-              colaborador.
+              funcionário.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="rounded-lg border bg-muted/30 p-4">
+            <div className="rounded-md border bg-muted/30 p-4">
               <Label className="text-xs uppercase tracking-wide text-muted-foreground">
                 Agent Key
               </Label>
@@ -303,7 +303,7 @@ export default function AgentOnboardingPage() {
 
             <div>
               <h3 className="mb-2 text-sm font-semibold">Instalação silenciosa (enterprise / GPO / Intune)</h3>
-              <div className="rounded-lg border bg-muted/30 p-3">
+              <div className="rounded-md border bg-muted/30 p-3">
                 <code className="block break-all font-mono text-xs">{silentInstallCommand}</code>
               </div>
               <Button
@@ -365,7 +365,7 @@ export default function AgentOnboardingPage() {
                 </AlertDescription>
               </Alert>
             ) : (
-              <div className="flex items-center gap-3 rounded-lg border bg-muted/30 p-4">
+              <div className="flex items-center gap-3 rounded-md border bg-muted/30 p-4">
                 <Loader2 className="h-5 w-5 animate-spin text-primary" />
                 <div className="text-sm">
                   <div className="font-medium">Aguardando primeiro sinal…</div>
@@ -377,10 +377,10 @@ export default function AgentOnboardingPage() {
               </div>
             )}
 
-            <div className="grid gap-3 rounded-lg border p-4 text-sm md:grid-cols-2">
+            <div className="grid gap-3 rounded-md border p-4 text-sm md:grid-cols-2">
               <InfoRow label="Chave" value={generatedKey.key_name} />
               <InfoRow label="Status" value={<Badge variant={isConnected ? 'default' : 'secondary'}>{isConnected ? 'Conectado' : 'Aguardando'}</Badge>} />
-              <InfoRow label="Colaborador" value={generatedKey.employee_name || '—'} />
+              <InfoRow label="Funcionário" value={generatedKey.employee_name || '—'} />
               <InfoRow label="Dispositivo" value={generatedKey.device_name || '—'} />
             </div>
 
@@ -423,7 +423,7 @@ function DownloadCard({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="group flex items-center gap-3 rounded-lg border bg-card p-4 transition-colors hover:border-primary hover:bg-primary/5"
+      className="group flex items-center gap-3 rounded-md border bg-card p-4 transition-colors hover:border-primary hover:bg-primary/5"
     >
       <div className="rounded-md bg-primary/10 p-2 text-primary">{icon}</div>
       <div className="flex-1">

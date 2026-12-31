@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { queryKeys, queryPresets } from "@/lib/queryClient";
 
 /**
- * Postura de seguranca para a tela inicial: risco por colaborador (UEBA) e
+ * Postura de seguranca para a tela inicial: risco por funcionário (UEBA) e
  * incidentes DLP do periodo.
  *
  * Por que: o UEBA grava `user_risk_scores` e as telas /admin/ueba* existem; o
@@ -41,7 +41,7 @@ export interface TopRiskResult {
   employees: TopRiskEmployee[];
   /** Linhas de `user_risk_scores` lidas na varredura. */
   scanned: number;
-  /** Colaboradores distintos com score na janela. */
+  /** Funcionários distintos com score na janela. */
   consideredEmployees: number;
   /** `true` quando o teto de paginas foi atingido: a janela ficou incompleta. */
   truncated: boolean;
@@ -108,7 +108,7 @@ const sinceISO = (days: number) => {
 };
 
 /**
- * Colaboradores com maior risco, pelo score MAIS RECENTE de cada um.
+ * Funcionários com maior risco, pelo score MAIS RECENTE de cada um.
  *
  * `user_risk_scores` e append-only (uma linha por execucao do calculo), entao
  * pegar os maiores scores da tabela misturaria historico: um pico de ha duas
@@ -120,9 +120,9 @@ export const useTopRiskEmployees = (limit = 5, lookbackDays = 14) => {
     queryKey: [...queryKeys.dashboard.all, "top-risk", limit, lookbackDays],
     queryFn: async () => {
       // A janela e varrida POR PAGINAS. Antes era um `.limit(500)` unico, e o
-      // corte acontecia ANTES do dedup por colaborador: com ate 100 linhas por
+      // corte acontecia ANTES do dedup por funcionário: com ate 100 linhas por
       // execucao do calculo, 500 linhas cobrem cinco execucoes — quem nao
-      // estava nelas ficava invisivel, inclusive o unico colaborador critico,
+      // estava nelas ficava invisivel, inclusive o unico funcionário critico,
       // enquanto o card prometia 14 dias.
       const since = sinceISO(lookbackDays);
       const rows: Array<{
@@ -195,7 +195,7 @@ export const useTopRiskEmployees = (limit = 5, lookbackDays = 14) => {
         employees: [...latestByEmployee.entries()]
           .map(([employeeId, v]) => ({
             employeeId,
-            name: names.get(employeeId) || "Colaborador removido",
+            name: names.get(employeeId) || "Funcionário removido",
             score: v.score,
             level: v.level,
             calculatedAt: v.calculatedAt,
@@ -282,7 +282,7 @@ export const useDlpIncidentSummary = (days = 7, latestLimit = 5) => {
       const contarAcao = new Map<string, number>();
       const contarDia = new Map<string, number>();
       for (const row of aggRows) {
-        const classificador = row.classifier_code || "nao classificado";
+        const classificador = row.classifier_code || "não classificado";
         contarClassificador.set(classificador, (contarClassificador.get(classificador) ?? 0) + 1);
         const acao = (row.action_taken || "alert").toLowerCase();
         contarAcao.set(acao, (contarAcao.get(acao) ?? 0) + 1);

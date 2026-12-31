@@ -168,7 +168,7 @@ describe("validateMappingForm", () => {
   });
 
   it("rejeita incidente com identificador invalido", () => {
-    expect(validateMappingForm({ ...valid, incidentId: "123" }).incidentId).toContain("invalido");
+    expect(validateMappingForm({ ...valid, incidentId: "123" }).incidentId).toContain("inválido");
   });
 
   it("exige tecnica", () => {

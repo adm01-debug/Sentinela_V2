@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { useViolation, useUpdateViolationStatus } from "@/hooks/useSecurityViolations";
 import { ViolationCommentsPanel } from "@/components/ViolationCommentsPanel";
 import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
+import { violationStatusLabel, violationTypeLabel } from "@/lib/violation-labels";
 
 import { ViolationActionsTimeline } from "@/components/ViolationActionsTimeline";
 import { ViolationTimelineDialog } from "@/components/violations/ViolationTimelineDialog";
@@ -66,8 +67,8 @@ export default function ViolationDetailPage() {
             <div className="flex flex-wrap items-center gap-2">
               {(violation.status === "open" || violation.status === "investigating") && (
                 <Button
-                  size="sm"
-                  className="h-9"
+                  size="icon"
+                  className=""
                   onClick={() => setAckOpen(true)}
                   disabled={acknowledging}
                 >
@@ -78,8 +79,8 @@ export default function ViolationDetailPage() {
               {violation.status !== "resolved" && (
                 <Button
                   variant="outline"
-                  size="sm"
-                  className="h-9"
+                  size="icon"
+                  className=""
                   onClick={handleResolve}
                   disabled={resolving}
                 >
@@ -90,15 +91,15 @@ export default function ViolationDetailPage() {
               <Button
                 variant="outline"
                 size="sm"
-                className="h-9"
+                className=""
                 onClick={() => setTimelineOpen(true)}
               >
-                Timeline
+                Linha do tempo
               </Button>
               <Button
                 variant="outline"
-                size="sm"
-                className="h-9"
+                size="icon"
+                className=""
                 onClick={() => setDisputeOpen(true)}
               >
                 {violation.dispute_status ? "Ver contestação" : "Contestar"}
@@ -135,10 +136,12 @@ export default function ViolationDetailPage() {
                   >
                     {severityLabel(violation.severity ?? "medium")}
                   </Badge>
-                  {violation.status && <Badge variant="outline">{violation.status}</Badge>}
+                  {violation.status && (
+                    <Badge variant="outline">{violationStatusLabel(violation.status)}</Badge>
+                  )}
                   {violation.violation_type && (
                     <Badge variant="secondary" className="gap-1">
-                      <Shield className="h-3 w-3" /> {violation.violation_type}
+                      <Shield className="h-3 w-3" /> {violationTypeLabel(violation.violation_type)}
                     </Badge>
                   )}
                 </div>
@@ -171,12 +174,12 @@ export default function ViolationDetailPage() {
                   </div>
                 )}
 
-                <div className="bg-muted/40 overflow-hidden rounded-lg border">
+                <div className="bg-muted/40 overflow-hidden rounded-sm border">
                   {violation.screenshot_url ? (
                     <a href={violation.screenshot_url} target="_blank" rel="noopener noreferrer">
                       <img
                         src={violation.screenshot_url}
-                        alt={`Screenshot da violação ${violation.violation_type ?? ""}`}
+                        alt={`Captura de tela da violação ${violationTypeLabel(violation.violation_type)}`}
                         className="bg-muted max-h-[320px] w-full object-contain"
                         loading="lazy"
                       />
@@ -191,7 +194,7 @@ export default function ViolationDetailPage() {
                 <div className="grid gap-3 text-sm sm:grid-cols-2">
                   {violation.employee_name && (
                     <div>
-                      <div className="text-muted-foreground text-xs">Colaborador</div>
+                      <div className="text-muted-foreground text-xs">Funcionário</div>
                       <div className="text-foreground font-medium">{violation.employee_name}</div>
                     </div>
                   )}

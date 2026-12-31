@@ -53,14 +53,14 @@ interface DataTypeMeta {
 
 export const RETENTION_DATA_TYPE_META: Record<RetentionDataType, DataTypeMeta> = {
   recordings: {
-    label: "Gravacoes de sessao",
-    description: "Videos das sessoes de tela; o binario e apagado e os metadados ficam.",
+    label: "Gravações de sessão",
+    description: "Vídeos das sessões de tela; o binário e apagado e os metadados ficam.",
     fallbackDays: 30,
     appliedBy: "upload-recording-chunk + expire-recordings",
   },
   screenshots: {
-    label: "Screenshots",
-    description: "Capturas periodicas de tela enviadas pelo agente.",
+    label: "Capturas de tela",
+    description: "Capturas periódicas de tela enviadas pelo agente.",
     fallbackDays: null,
     appliedBy: null,
   },
@@ -77,13 +77,13 @@ export const RETENTION_DATA_TYPE_META: Record<RetentionDataType, DataTypeMeta> =
     appliedBy: null,
   },
   violations: {
-    label: "Violacoes",
-    description: "Ocorrencias de politica registradas pelo monitoramento.",
+    label: "Violações",
+    description: "Ocorrências de política registradas pelo monitoramento.",
     fallbackDays: null,
     appliedBy: null,
   },
   file_transfers: {
-    label: "Transferencias de arquivo",
+    label: "Transferências de arquivo",
     description: "Eventos de envio/recebimento de arquivo entre dispositivos.",
     fallbackDays: 90,
     appliedBy: "expire-recordings",
@@ -220,10 +220,10 @@ export function useRetentionPoliciesPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Politica de retencao salva" });
+      toast({ title: "Política de retenção salva" });
       invalidate();
     },
-    onError: (error: { code?: string; message: string }) => fail(error, "Erro ao salvar politica"),
+    onError: (error: { code?: string; message: string }) => fail(error, "Erro ao salvar política"),
   });
 
   const { mutateAsync: deletePolicy, isPending: isDeleting } = useMutation({
@@ -232,10 +232,10 @@ export function useRetentionPoliciesPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Politica removida" });
+      toast({ title: "Política removida" });
       invalidate();
     },
-    onError: (error: { code?: string; message: string }) => fail(error, "Erro ao remover politica"),
+    onError: (error: { code?: string; message: string }) => fail(error, "Erro ao remover política"),
   });
 
   const { mutateAsync: toggleActive } = useMutation({
@@ -247,7 +247,7 @@ export function useRetentionPoliciesPage() {
       if (error) throw error;
     },
     onSuccess: () => invalidate(),
-    onError: (error: { code?: string; message: string }) => fail(error, "Erro ao alterar politica"),
+    onError: (error: { code?: string; message: string }) => fail(error, "Erro ao alterar política"),
   });
 
   const scopeCompanyId = selectedCompanyId === "__global__" ? null : selectedCompanyId;

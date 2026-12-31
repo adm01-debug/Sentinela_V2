@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "command": "eslint . --format json",
   "eslintVersion": "9.39.5",
-  "eslintConfigSha256": "8f88c33074523a21a7e8a9c60af66f4fef6accda734a5106d48dfc98fbe3c55d",
+  "eslintConfigSha256": "707775faf900e854ce616eca2638c0ca73934c97a52a196c142371c7d457117a",
   "files": [
     {
       "path": "benchmarks/render-performance.ts",
@@ -42,7 +42,7 @@
     },
     {
       "path": "src/components/ActivityChart.tsx",
-      "sha256": "28d86310dc7dd6c4dd919b2aa6cca808b843d48f480808afeb19d80990766e9d"
+      "sha256": "c5ad3a17f9dd3c6f82bd4ef2081c1f679a2101caf40863ec39c542e485b9bba5"
     },
     {
       "path": "src/components/AddApplicationDialog.tsx",
@@ -50,31 +50,27 @@
     },
     {
       "path": "src/components/admin/telemetry/TelemetryCharts.tsx",
-      "sha256": "db8d2582f76e9d5b8aa61c69196ed091836124eaa44f31ec9aa50eaa4325e011"
-    },
-    {
-      "path": "src/components/AlertFilters.tsx",
-      "sha256": "2d33a83a56e6daab763e68faef0f9b63b54788f1891da7ab3738997c13f50188"
+      "sha256": "2047712f0513dabe0d7e0492e598a4a63eaefbf54524ea45e6de979420934f8e"
     },
     {
       "path": "src/components/ApplicationRuleRow.tsx",
-      "sha256": "fa7ccdba09b96dca5a3890799d46d10bb6d4f6d36939ccad5ea50bc6a26e3e32"
+      "sha256": "8d3839a0a70ce66ecaa782b754a1b289f0ad210b0f1d990eed3b12f6e7ebd204"
     },
     {
       "path": "src/components/auth/PasswordResetApprovalPanel.tsx",
-      "sha256": "44b31ac684fff006fd1d449c41e4a95fea7c44b69c2abf0aa61ee1b776f054cb"
+      "sha256": "e2c080d72d76886861cb8625d1e44a680946f40bdde936d3df3e901094f8a635"
     },
     {
       "path": "src/components/auth/PasswordResetRequestForm.tsx",
-      "sha256": "6b0621ae33dd8f99229aeec5686b8314ddcecb15e12de3253bd2872de8d4eb02"
+      "sha256": "b78fbae7f161da8759e2162f9e883d4a72dece2a51f4160ba5560cc36c532233"
     },
     {
       "path": "src/components/auth/PasswordStrengthChecker.tsx",
-      "sha256": "12f8ee8957d7cc0b3241fecf0c13b6f69e70c8d0cfffadc41a2c68c3bd58e4b0"
+      "sha256": "4e748a42262b7ab86a2e7f74a67cea6ef56386e4a797166cf2bd1a2e1e4c9615"
     },
     {
       "path": "src/components/BlockedIPsPanel.tsx",
-      "sha256": "98a794c1efe5a0f20e5da8495c3059de4058568eee07642519e2cbda77ee0d54"
+      "sha256": "5f45ad9c6a167238177243c786cc8f6b85d1d6cedb29654c22eab6dec969511b"
     },
     {
       "path": "src/components/charts/__tests__/AreaChart.test.tsx",
@@ -98,35 +94,35 @@
     },
     {
       "path": "src/components/charts/BaseAreaChart.tsx",
-      "sha256": "44413fd7b79f38b4c9563f58daad04b7dd3478a19723128e35eaacc0c12fe6be"
+      "sha256": "bccef04a28f0c2d7a032885843dad88a28e8dbdccf597be90682ceb244f6169f"
     },
     {
       "path": "src/components/charts/BaseBarChart.tsx",
-      "sha256": "732079ca061e8086f5b470972461232e84c55dd7f120afe6a899f38b8ad36a4f"
+      "sha256": "30a35edd5071ac85c0fa19cc82e8acbdc1b3e0bcc07ec6cde7f69bfdac3f4b9d"
     },
     {
       "path": "src/components/charts/BaseDonutChart.tsx",
-      "sha256": "98e0cf84de798a6d95f5979fd650e2afe162aa8529f7366ac64fa491ac66d90a"
+      "sha256": "69c2e4b6add58a685f9c6e0f89bc071d927f9987b7194306b7f02768b51275cf"
     },
     {
       "path": "src/components/charts/BaseHeatmap.tsx",
-      "sha256": "7a676a30c015ba8736746d83d975ece4e31826a3e602e3a505662a09ba77b1d0"
+      "sha256": "81d344d4af19e974e1f85345e45cf53fe1b080625f63f4f53ac21266d61a2107"
     },
     {
       "path": "src/components/charts/BaseLineChart.tsx",
-      "sha256": "304482934f8922ba32f3c5c89927171872a2c04e928214060709f6cc235ad162"
+      "sha256": "62cf8e6b88559a7614607a6c1c849aac47ea035e46e9805be4abd4b82157d32d"
     },
     {
       "path": "src/components/charts/BasePieChart.tsx",
-      "sha256": "90168cf012f4c4408f94085d71665c674febad9f0f66b7ad514575d9acc9c37f"
+      "sha256": "06326975c39ea629c5fa79cc7fec028efd267e153a32368fcb308e354560ca94"
     },
     {
       "path": "src/components/charts/BaseRadarChart.tsx",
-      "sha256": "d9a371d7e17ff7c50f17497fa70b1c19aba1bc48f4f274c4a488661cdb0e7b9c"
+      "sha256": "32045f0f92f4f8428aa5952f1d859375a4f48ad40f1e9bcf31c5dc6c9c169d5a"
     },
     {
       "path": "src/components/charts/BaseScatterChart.tsx",
-      "sha256": "ed3e2115a0e6fdc0d4291039ac5f9f3dfc7726e55e8deb005d53fea04d6f8f83"
+      "sha256": "9e3acbcc4d0643fa46bfcbb84af24021b50081e7c706a349a2bead3337afce6a"
     },
     {
       "path": "src/components/charts/charts.types.ts",
@@ -142,19 +138,23 @@
     },
     {
       "path": "src/components/dashboard/chart/ChartWrapper.tsx",
-      "sha256": "be54e9cd05153033bf8f2828c51888b3cfa3ea2d2760b45040011362bcbf2790"
+      "sha256": "6fe1613b540206b1908494358eb17a954632ee60de7f5c4843eb8a178c094943"
     },
     {
       "path": "src/components/dashboard/DashboardSkeleton.tsx",
-      "sha256": "931724c6c543aa414347a8f1435ef6219d140bc4a0efc5825d0416de7b06fdd7"
+      "sha256": "eb8f767e9acf0a6ce4a7f98e6ad7826f578d11d095bee1866aeb88967bbbdbe6"
     },
     {
-      "path": "src/components/dashboard/heatmaps.tsx",
-      "sha256": "e7fa9f26a59163741b26ec77df55b5f9e41da677ed8c19bfa229e31c30c0a559"
+      "path": "src/components/dashboard/NotificationsWidget.tsx",
+      "sha256": "40fc0bcccecd9f63ba7a0280d91d2a4ce952061c6c7167f819f351e7ba70ea3e"
+    },
+    {
+      "path": "src/components/dashboard/SystemStatusWidget.tsx",
+      "sha256": "c3eb7e6dc2f69602245671f95ee1d05d07b33ad8805359da38727a28ee97ceee"
     },
     {
       "path": "src/components/DashboardCustomizer.tsx",
-      "sha256": "63c3b3fd9ddefd7fe5c8c873687ced06214329524fee0ef88e3f8a7ee710785c"
+      "sha256": "2f6001c12d9aa396d2ce60cffece0664f95ae5fd26af7bea179b7207fbd709df"
     },
     {
       "path": "src/components/DateRangePicker.tsx",
@@ -166,15 +166,15 @@
     },
     {
       "path": "src/components/EmployeeHeader.tsx",
-      "sha256": "a5737d373540e7c09d2567ab6fa800df2f1cd9695f417d7e67cf9710fd77c407"
+      "sha256": "404cffe9c2869ade874fdef35dd666f25456f7b6cf072020ec3da1f85c5bae23"
     },
     {
       "path": "src/components/exports/XlsxExportButton.tsx",
-      "sha256": "8f7f450abb07af91a32d4d62772fecea3b0cba289f53a994fad9d60b820b8d15"
+      "sha256": "a851a7917cbe5aa0987bfacbcbc25e0eff6b11c28ed9cda963f4e5338a500345"
     },
     {
       "path": "src/components/geofence/PolygonUpload.tsx",
-      "sha256": "42043636b7c9b4f5928eb3a318746f5348b1e1a10c5e181d8279fddcb6386ee0"
+      "sha256": "9e44c841bcc608b25aebd6bed89b5790a175bfb8bc39890d338ccc57e44c2527"
     },
     {
       "path": "src/components/HealthMonitor.tsx",
@@ -182,63 +182,55 @@
     },
     {
       "path": "src/components/layout/BottomNav.tsx",
-      "sha256": "b02006d5ebcdc1f32319b1d211f10b0f2caedd5792a4d41375ee48b0bc92ff1c"
+      "sha256": "41bcc7e9e3b159a90cb2461a8ec072118e12331dfacd3e2b69ce902925240d72"
     },
     {
       "path": "src/components/LiveViewCard.tsx",
-      "sha256": "0c5884172445b51610f9bb7a47b915a759730891ddbc4226744a43c3e675b5ba"
+      "sha256": "f30a3c21fc1e3cc47a3a760ee788d63fff0d99e7f3f327febfcc9fd6046814d2"
     },
     {
       "path": "src/components/MFAEnroll.tsx",
-      "sha256": "e3166b833654c0ecde00be5749e7726cd013f8e871d9b97f541301e1b0bc7edb"
+      "sha256": "fbb0d103abe472d3a7205ed1a56f319c665b87bfb955065a909198aa8d80b666"
     },
     {
       "path": "src/components/MFAVerify.tsx",
       "sha256": "a3626c48d6117520110ec9924b5099762341adc1d439540be52e2c15e051fc3b"
     },
     {
-      "path": "src/components/MonitoringNotice.tsx",
-      "sha256": "99e5924aecc2aa36fc6f793d3ea1a9f1b88c9d1284e31641e30c719698b4f727"
-    },
-    {
       "path": "src/components/PolicyToggle.tsx",
-      "sha256": "dd763dcde2dc7d37e7a3b240d98ed6143bc7f8ecc05176789d0090386ba753dc"
+      "sha256": "0e93cbb1f9998b10b60a1e0d075b2cbb503a415589ef7381dc0e80459c279ab5"
     },
     {
       "path": "src/components/productivity/ProductivityCategoryDonut.tsx",
-      "sha256": "83f7c7b72ab9c9384f4872db5525407d42c9e834fd66f6c4e92cb49090e7c0b9"
-    },
-    {
-      "path": "src/components/productivity/WeeklyRankingCard.tsx",
-      "sha256": "531ebe0b87bd06902d4225ebdcf4c5277d2f7ef912c55a2f050e28d9d0e0590e"
+      "sha256": "7e6dcf7063f51864bbcd746ff9014d4453f99e41b901bd254de799f361ce486c"
     },
     {
       "path": "src/components/PWAInstallPrompt.tsx",
-      "sha256": "73c349a928fb3719e67e0d8e8255d672a3018ef75465bdaa20bfdfc8b69597f5"
+      "sha256": "6d235735c9ddb216b290b842ec2d957219d336dc743537d204a519a25f8bbc79"
     },
     {
       "path": "src/components/recordings/RecordingEventTimeline.tsx",
-      "sha256": "3104abe43f1d18c4ee52d6dc839b0d07b3222788e8ce1b36055e84111f66fe5d"
+      "sha256": "06280b35403f64e267b6f684f363b5e273433e531610e7908a0a23d42ce60cf2"
     },
     {
       "path": "src/components/recordings/RecordingPlayer.tsx",
-      "sha256": "2b85d15d02fb8664085e2c658e22840c8d9549901245e153d772a2d54c1c6a57"
+      "sha256": "44dad8ea9ddf998054976230f0d7c318570923424714916b5097d142a4b4260d"
     },
     {
       "path": "src/components/recordings/RecordingSessionList.tsx",
-      "sha256": "a80a70b8420b5e7d1d6369265a68ea3ff26ee08167f71a59eea876b794171d29"
+      "sha256": "9e50bef1774d71c748457252ae7fde7d4397ce5df2844183371324d7b8ed56ed"
     },
     {
       "path": "src/components/recordings/RecordingStorageCostCard.tsx",
-      "sha256": "c2742d69169afcb8f68c461476391d15deb5c9c2f96ad85172a9b7214e6c6f0c"
+      "sha256": "6d8a575e80e462f917d27c6a42a3541fa5e44b39fd07e958f239c6e21d1ad762"
     },
     {
       "path": "src/components/security/GeoBlockingManager.tsx",
-      "sha256": "a24e1bf050118a5b79b37808f0214501f242dfd5f21a2687674f43bd9d89f1f8"
+      "sha256": "bcf6ec4bf7e9fb29153ff67055fdffaf2a04045413a287ef89b5f41e563e0888"
     },
     {
       "path": "src/components/security/KnownDevicesPanel.tsx",
-      "sha256": "02901e1c68d3d3e979b80b940ff7a0cffad62248b0561da9b3c22aeba5f32c3b"
+      "sha256": "bd3ec10998dbc1bd6920a55a98aacbe1aa6b98ebf8d967ed37286554b1f27a46"
     },
     {
       "path": "src/components/security/MFAPhoneEnroll.tsx",
@@ -246,15 +238,15 @@
     },
     {
       "path": "src/components/security/MFAStatusTab.tsx",
-      "sha256": "bedfd89301bc8a0ec8e34ba978f1ebfb6f257205631ee965ed6867f0eca24550"
+      "sha256": "209602736c7e10986ca888f77cd2de746767f2ae7e2774a4f34f7f71afa258db"
     },
     {
       "path": "src/components/security/NotificationSettings.tsx",
-      "sha256": "1e55d42557fa8f2cb8cefd5a125deeb7fc71597750d25446d494eccd4faed143"
+      "sha256": "c541643e42f43402a14d2cf8d6c047fa2ed47601c0753fd41ddae29b2e961989"
     },
     {
       "path": "src/components/security/ReauthDialog.tsx",
-      "sha256": "5deda16956db5b9a4587f9599ab515bd88885f47c364f86323e5f73bdff42c44"
+      "sha256": "06a90fe9fd043cb2786451fc2074b9ddd8ed11c037b3b2960405267480855575"
     },
     {
       "path": "src/components/security/SecurityScoreCard.tsx",
@@ -262,7 +254,7 @@
     },
     {
       "path": "src/components/security/SessionHistoryTab.tsx",
-      "sha256": "c5bb98600c1bd7bbfab7d29ff46146da10232034d75c0ca2e6eee0d36b11a32e"
+      "sha256": "fd1972f449094734a4cfe840b6bf92282c9e69dc105702935fa86c8a89fe78ea"
     },
     {
       "path": "src/components/security/SessionTimeoutWarning.tsx",
@@ -270,19 +262,19 @@
     },
     {
       "path": "src/components/security/UnifiedMFAPanel.tsx",
-      "sha256": "5d36120a8bb1dbf48270d1bfa6e6b6a8b1e8ed58b684f08195d8a303ff5b0a81"
+      "sha256": "11558774bea824614be6e34e98035f47f98b1d9e9d93d113612c697f7d36cacd"
     },
     {
       "path": "src/components/security/WebAuthnSettings.tsx",
-      "sha256": "565489c4b7e501bab217e3d808a389a81221f6c96e62848ba35f3ddbf02e1652"
+      "sha256": "c213eb23005151c5fad38f5603e23a2f6072c3deb04fbbaaae194dbf3341af9c"
     },
     {
       "path": "src/components/SettingsAuditLog.tsx",
-      "sha256": "92c868352236608e45a81ef58b2ccd8add8cca3403e71b2665ba1cf9876bbbde"
+      "sha256": "36c72229c32681bb01424598c4884ddcbe3803ac5a80db6533fea8e6210c475a"
     },
     {
       "path": "src/components/timeline/TeamComparisonCard.tsx",
-      "sha256": "62514bd1567d196defd6c8695acc3f0579a73f95a74793191bb129ae207585d0"
+      "sha256": "57ff141690ba35ff986a8c9e93a1922357871a854f754858dac47d56fd7acab8"
     },
     {
       "path": "src/components/ueba/RiskScoreBadge.tsx",
@@ -294,15 +286,15 @@
     },
     {
       "path": "src/components/ui/calendar.tsx",
-      "sha256": "ab01c860afabbec3548149663421732eb18b3c45161b1415ec470b767b1a4a16"
+      "sha256": "76ca7323dd7956a5dc46d6f66effab2410490c82c53ce9c46350287abc19e71b"
     },
     {
       "path": "src/components/ui/card.tsx",
-      "sha256": "fda9354c8e144757756fff6a90d8dcffa625afd7c44ffb873184ccdafe78ac78"
+      "sha256": "4ce1a507a2a3d31d2bb149c6e12b3253634c250b50cd91d89a1aa48be46ad23d"
     },
     {
       "path": "src/components/ui/command.tsx",
-      "sha256": "2b640fee593528d494ca19b2888db68a396a96950ea0bb6f1b50536e26e26019"
+      "sha256": "dea5ab2a6b9ca0a034577725689e31abd8f0f14ed022df4c99e449dda5900503"
     },
     {
       "path": "src/components/ui/DataState.tsx",
@@ -310,27 +302,27 @@
     },
     {
       "path": "src/components/ui/DatePicker.tsx",
-      "sha256": "3be44f475e791c91127c692fdb31868d18dbc21a691768a91e27b57856fa8d5d"
+      "sha256": "b05db9d0c7c8bdcfd30e0ea84af4038c9c8aca1fecb4314d0c6e74b02d84d509"
     },
     {
       "path": "src/components/ui/Feedback.tsx",
-      "sha256": "ce8ec949987d0a41b3f831247df46b41c6c4ac3a9aaacf7a302e3ac11987468e"
+      "sha256": "63cc1081f3dc6a8ae79ac76ce6b7c2eb54489e10dfaf490572ffc9e6dcb4dcda"
     },
     {
       "path": "src/components/ui/Lightbox.tsx",
-      "sha256": "fad1ee6be252bfd17ec9a42b6dd1a40e26eb8734a56f5b71c93aea7690327150"
+      "sha256": "114ab70cbd3fb772fb2ee53aee86f585b62a4052991469f0effee5c3578647db"
     },
     {
       "path": "src/components/ui/LoadingStates.tsx",
-      "sha256": "aae386e58870e3d771fe9cea9217f1749db7ee4497b1c32dc1bd08d2230830b0"
+      "sha256": "88dcc9300904a96d31a7ac8c8d89e44c841b6cce0b3bdcba3fcc311cc63fe081"
     },
     {
       "path": "src/components/ui/pagination.tsx",
-      "sha256": "ac9da1e191c3485524c1e8d8cdbe0b9fa4ea2729c9554f796e2516485c839260"
+      "sha256": "193eda8b4620df5f5abcd4618ba5077e88a2eb91721ae5304de4b841baa2d0f8"
     },
     {
       "path": "src/components/ui/progress.tsx",
-      "sha256": "b476354f9305c0eb27610e4e39dd90405e521a7d1a3caf884071c9c3bfad766d"
+      "sha256": "fa56e95808070219e4d956b7736ddc6d1bbf91662b272367995e7edef3956ee0"
     },
     {
       "path": "src/components/ui/PullToRefresh.tsx",
@@ -338,39 +330,19 @@
     },
     {
       "path": "src/components/ui/StatusBadge.tsx",
-      "sha256": "67b9ff54a636c5549da04168d2e0901679d8dc351dea1a893358869d0da1b0d0"
-    },
-    {
-      "path": "src/components/ui/TrendIndicators.tsx",
-      "sha256": "883200fcf9bdee5d3793685966204e35b09affb92810e9427a9c4c7be2cb2430"
-    },
-    {
-      "path": "src/components/ViolationCommentsPanel.tsx",
-      "sha256": "161a00dc8e2ce03500a8526b185bdf00a3f7f56252568805c139f4286f52647a"
+      "sha256": "d80293c207ff5b49b37625d68a1e0bf4195226d06afcbcb0b24b9521ad2e0194"
     },
     {
       "path": "src/components/violations/ViolationDisputeDialog.tsx",
-      "sha256": "0ac2278c2d5817812ce795109889b8bd5eebe292f3c294c2d9cb547815714517"
+      "sha256": "7e9d7d9d5d50b49bd1b4aa2a2a63d0c8a9b77c4ed27fa682fed822bf7cfcdea8"
     },
     {
       "path": "src/components/ViolationsByTypeChart.tsx",
-      "sha256": "c48724c6d6a3467a223436e5c8b94bc274f8f490c5feae98d1d1327478b70ab0"
+      "sha256": "e6609790fc15efe6250e539b44e9defde677549dcc6040b6ba0b81a438b0f382"
     },
     {
       "path": "src/components/ViolationsDrilldownDialog.tsx",
-      "sha256": "73aeec6d4708e400978f43b465e51f7515a7bf9519971514719c7844e6ec677e"
-    },
-    {
-      "path": "src/components/VirtualizedTable.tsx",
-      "sha256": "77da398946dd6c0f21649f9dd8eb6ebbca0d7933c6fb7884d137e536d3ae2b21"
-    },
-    {
-      "path": "src/components/WelcomeBanner.tsx",
-      "sha256": "071425d0c7d8b8278e30729e1fc0e99816d3fc485919637053043de08ddbfe9c"
-    },
-    {
-      "path": "src/hooks/use-toast.ts",
-      "sha256": "0602ac84d95719f2a27075ce60333db73128e09c0b07365dce7f9c77441c9d7c"
+      "sha256": "7387b1e9cc327f4ac664c9383a9ea6a3f8ddc3cb6564743ea8ca4ba55e8f2101"
     },
     {
       "path": "src/hooks/useAnalytics.ts",
@@ -410,11 +382,11 @@
     },
     {
       "path": "src/hooks/useChartColors.ts",
-      "sha256": "1fb4adf1829237baf299781d2c1a35144e9dbbfbe971a17b8f7b34c598554aa1"
+      "sha256": "27a176890900f59189ed5e15aa17c903844cd5a538cf158fcfa526be686df72c"
     },
     {
       "path": "src/hooks/useCompanyAppUsage.ts",
-      "sha256": "30bd3ce56abfeca2b457a363a6e3ebe1d02eee8290f04745f6627eeb48479c9a"
+      "sha256": "41f31eb7005139b75fd29b629eec108dcdd14ded18fa06e580c8fd198fbbc1e8"
     },
     {
       "path": "src/hooks/useDisputeMetrics.ts",
@@ -427,10 +399,6 @@
     {
       "path": "src/hooks/useEmployees.ts",
       "sha256": "f86e2eb35943dfc8a01df8ae6301a9cca65367dd84e0567c7d1ecfa12559a662"
-    },
-    {
-      "path": "src/hooks/useEmployeesPage.ts",
-      "sha256": "60547bbba997adffdec23d1b0bef683052211b0eafd0ecd02b09bdc5548f4c12"
     },
     {
       "path": "src/hooks/useGeofenceDashboardStats.ts",
@@ -470,7 +438,7 @@
     },
     {
       "path": "src/hooks/useSecurityNotifications.ts",
-      "sha256": "5afee906d470f6e0d3196ee0f0fdee61cb199487d71202a3e9deff0d7bf6a839"
+      "sha256": "b75a97f81c2157811eca08792465e708e56df22b2f94041cf0399305828c6455"
     },
     {
       "path": "src/hooks/useSecurityScore.ts",
@@ -521,10 +489,6 @@
       "sha256": "26a8b0408471437934094d80eacd8fe80e5d11cdf618281e1306ae5f1138164d"
     },
     {
-      "path": "src/pages/__tests__/Employees.test.tsx",
-      "sha256": "23c6e9bc6312f01ca51fbb9ce49f6062883eb1e684b21495d5151828916d6d6a"
-    },
-    {
       "path": "src/pages/__tests__/Geofencing.test.tsx",
       "sha256": "1374416c0a655ff024cd37231ad53ce4bfac3e6bf22caa52b12e86d85e8eecbb"
     },
@@ -538,43 +502,39 @@
     },
     {
       "path": "src/pages/__tests__/Users.test.tsx",
-      "sha256": "e47a5b88df6e5301996ae294b49b5d6ef975a51bc11d8da9a80a08e5c3e66dcc"
+      "sha256": "b624c8cdc03ff2bb9ba391114eedcafbf5ae1321b2fa19e03ea3c4287a42e370"
     },
     {
       "path": "src/pages/__tests__/Violations.test.tsx",
-      "sha256": "d9514c2d8927a4098864d6d6015b8df4f9193a857ccd32edd533872aa84a5d72"
+      "sha256": "35282df3350f1d63ee7a2d9ff4d4b543cfa8be0b9065282351ba7b8f3adef2b2"
+    },
+    {
+      "path": "src/pages/admin/EdrConsolesPage.tsx",
+      "sha256": "d0cc0f3ba0e3dbb779f5035d5c121b50946bd2d57ead55fd9f6c2ea5c4370609"
     },
     {
       "path": "src/pages/admin/IceDiagnosticsPage.tsx",
-      "sha256": "45ba69f9009f6e793b8f843e8cd356f9316b6bf538c2ff4844332dead3fa444c"
-    },
-    {
-      "path": "src/pages/admin/TelemetryComponents.tsx",
-      "sha256": "9f356fd8a226628debce5560ec14414c7672293a463988f39ec79bb8761e6766"
-    },
-    {
-      "path": "src/pages/admin/TelemetryTable.tsx",
-      "sha256": "bb0cf7747355e9b937d347ed979367da6ef768e0f38eb792c543137f67c38d77"
+      "sha256": "c057f8336e42afc1e53726cb1bc01b0d0b342bda8e65f5e1130d7dccef63995c"
     },
     {
       "path": "src/pages/AuditLogPage.tsx",
-      "sha256": "a3c3709fcb123e189f4946feb09c14d6870a448ca3e64f180b77848c08c38d62"
+      "sha256": "85e3ca5bb2cb5209bbb184581544f194669afcd88ed10e87433a2a62b201bc59"
     },
     {
       "path": "src/pages/dev/LiveViewSimulatorPage.tsx",
-      "sha256": "dfbdc2aecf4400debdc88bd1d7a9ef7434402d6945d260a7d3ad34785bbf6ef7"
+      "sha256": "da11dca882ed6d0c5425dd6ac57cbfa6d615fac8e0653f7a30970563dc7aff2f"
     },
     {
       "path": "src/pages/dev/VerifyReportSimulatorPage.tsx",
-      "sha256": "b085aa08697c7591370e45bc317bf7c2fae25f68b2541c14cda89be3d4bc11b4"
+      "sha256": "05a810e6ebab9b4d2f6f099ab0ecd83992836d6825f587f98d6434d2a227ffc5"
     },
     {
-      "path": "src/pages/TeamDetailPage.tsx",
-      "sha256": "f6fc12d544aec83e14e40613e8f5c1c26721e6943b79b147144dcaf991363484"
+      "path": "src/pages/NotFoundPage.tsx",
+      "sha256": "ddddc81085f8c5e7f872cc2b0781af5d0e8dde459964134b567acbf66a16a851"
     },
     {
       "path": "src/pages/TeamsPage.tsx",
-      "sha256": "76d28fe19d656f74218ebdda421a08bf2d3dae233e3a45c71437f9cc5912f695"
+      "sha256": "25f90a9139ebaedc36f0a638bbe982f6dc18d24f793acb1add6ce0e7293d49e2"
     },
     {
       "path": "src/test/auth.test.ts",
@@ -582,7 +542,7 @@
     },
     {
       "path": "src/test/base-donut-chart.test.tsx",
-      "sha256": "ffcc5a047e1a65a787d185c7a13a40d4bce313924e853a57042289641f32faaa"
+      "sha256": "c4cf87380524374619eb5b6e79944b62a9c80c2b63424d8285c2c801b276fd9c"
     },
     {
       "path": "src/test/data-operations.test.ts",
@@ -650,7 +610,7 @@
     },
     {
       "path": "src/utils/geofenceReport.ts",
-      "sha256": "90f7bfa9a98fec3ecef33e8f8717f65ffaf9541010270c2eba8f0b92d9e31e1d"
+      "sha256": "ab211eeaebe087f546036223e1c13bb3a5b7cccfec8a8f5a44bc8acc1f11b338"
     },
     {
       "path": "src/utils/logger.ts",
@@ -943,20 +903,6 @@
       "contextHash": "5f275ba5cf6005c81a7214f988d657c8a11214f0ef5b72f9d8c79177575dfe75"
     },
     {
-      "file": "src/components/AlertFilters.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 34,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/select`",
-      "spanHash": "63858c3f5ddd140f15f188e3bf032523a0761e0ca97534c80afae6c4de68a7d9",
-      "lineHash": "63858c3f5ddd140f15f188e3bf032523a0761e0ca97534c80afae6c4de68a7d9",
-      "contextHash": "cff1af97cf407377330321cebb035fe1b04a573bddc50be1fd175d3ccf0e421f"
-    },
-    {
       "file": "src/components/ApplicationRuleRow.tsx",
       "line": 119,
       "column": 50,
@@ -1000,23 +946,9 @@
     },
     {
       "file": "src/components/auth/PasswordResetApprovalPanel.tsx",
-      "line": 28,
-      "column": 1,
-      "endLine": 43,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/hooks/usePasswordResetRequests`",
-      "spanHash": "5ab3343c03433af2549a4cf21f57a90a624117fc6df6832dacc67d124a03adbd",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "44df44e297b9bc0631d5c718155ae6a3eb6597a49f682676c32a94b8f2b54e8f"
-    },
-    {
-      "file": "src/components/auth/PasswordResetApprovalPanel.tsx",
-      "line": 358,
+      "line": 379,
       "column": 17,
-      "endLine": 358,
+      "endLine": 379,
       "endColumn": 56,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -1025,62 +957,6 @@
       "spanHash": "7874f87d2830485f8650a7bdaec17e96c20a1187a4e0ca65cba1a658016c164a",
       "lineHash": "1103188123332defb610088428bfd6d649ab66aa82b6d55c149621944fa3361a",
       "contextHash": "6c0be2eef40b28e71ab27405dafa25f60d58adf7ba676f32c75bac6cd83a2417"
-    },
-    {
-      "file": "src/components/auth/PasswordResetApprovalPanel.tsx",
-      "line": 44,
-      "column": 1,
-      "endLine": 44,
-      "endColumn": 56,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/hooks/usePasswordResetRequests`",
-      "spanHash": "3bb9ef954cad674a4a1475f52a0f7e30c29daa332250b40137290a87be0d789a",
-      "lineHash": "3bb9ef954cad674a4a1475f52a0f7e30c29daa332250b40137290a87be0d789a",
-      "contextHash": "11ee857767bf2bea4e915a510ea91139478d1828bd9be51a236da56929d2cb05"
-    },
-    {
-      "file": "src/components/auth/PasswordResetApprovalPanel.tsx",
-      "line": 44,
-      "column": 31,
-      "endLine": 44,
-      "endColumn": 37,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'format' is defined but never used.",
-      "spanHash": "e904c9ccfa425ff0b055d2c533462314d35a529b055e8abe41d49bb46d827427",
-      "lineHash": "3bb9ef954cad674a4a1475f52a0f7e30c29daa332250b40137290a87be0d789a",
-      "contextHash": "11ee857767bf2bea4e915a510ea91139478d1828bd9be51a236da56929d2cb05"
-    },
-    {
-      "file": "src/components/auth/PasswordResetApprovalPanel.tsx",
-      "line": 45,
-      "column": 1,
-      "endLine": 45,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/hooks/usePasswordResetRequests`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "474567c1ed66057b1ad591d5999f6ecebdd86cb1a989e3072b51e8e57e4c1cb7"
-    },
-    {
-      "file": "src/components/auth/PasswordResetApprovalPanel.tsx",
-      "line": 62,
-      "column": 5,
-      "endLine": 62,
-      "endColumn": 13,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'requests' is assigned a value but never used.",
-      "spanHash": "ec72420df5dfbdce4111f715c96338df3b7cb75f58e478d2449c9720e560de8c",
-      "lineHash": "bb85002b3ba4812a434ce34baccb39d7e2775d1ed30cae56ab2bd7ad027143c8",
-      "contextHash": "181646ad491ff155123663c8f4d91dff8330e9095bd19b2388dfd5cb0888557c"
     },
     {
       "file": "src/components/auth/PasswordResetRequestForm.tsx",
@@ -1140,59 +1016,17 @@
     },
     {
       "file": "src/components/BlockedIPsPanel.tsx",
-      "line": 12,
-      "column": 1,
-      "endLine": 12,
-      "endColumn": 92,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "cf43914ee75e10d49e68798a571955d0674548943a9b8028c9ca560dbbbaf020",
-      "lineHash": "cf43914ee75e10d49e68798a571955d0674548943a9b8028c9ca560dbbbaf020",
-      "contextHash": "5374481956776ded2b3a149cc1ca7bc2bea4b275407d81696049b9834908fda2"
-    },
-    {
-      "file": "src/components/BlockedIPsPanel.tsx",
-      "line": 14,
-      "column": 1,
-      "endLine": 14,
-      "endColumn": 54,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/card`",
-      "spanHash": "cc0adda07697640c89e2513ef3c2f098a3cb138adb5a252921a04351b57fd685",
-      "lineHash": "cc0adda07697640c89e2513ef3c2f098a3cb138adb5a252921a04351b57fd685",
-      "contextHash": "4b0b8cf65a77fb1410c697bf9b2c27e9ff79d43dc007398cd8cd1936c4f50e76"
-    },
-    {
-      "file": "src/components/BlockedIPsPanel.tsx",
-      "line": 15,
-      "column": 1,
-      "endLine": 15,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ef945ff6acd939ecf763b049d5ba2dc2439bd1711f02545eb7c605baf060846c",
-      "lineHash": "ef945ff6acd939ecf763b049d5ba2dc2439bd1711f02545eb7c605baf060846c",
-      "contextHash": "66338c14abe48f13c09aae9596fe6bf763eb123870c1b7ff4385f8188f168f6b"
-    },
-    {
-      "file": "src/components/BlockedIPsPanel.tsx",
-      "line": 56,
+      "line": 89,
       "column": 7,
-      "endLine": 56,
+      "endLine": 89,
       "endColumn": 19,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/BlockedIPsPanel.tsx:56:7 54 | useEffect(() => { 55 | if (open) { > 56 | setIpAddress(prefillIP); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 57 | setReason(''); 58 | setExpiration('permanent'); 59 | setTouched(false);",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/BlockedIPsPanel.tsx:89:7 87 | useEffect(() => { 88 | if (open) { > 89 | setIpAddress(prefillIP); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 90 | setReason(\"\"); 91 | setExpiration(\"permanent\"); 92 | setTouched(false);",
       "spanHash": "f485db9c560703d48fc554de1cc1b07ef3485dd2c91f20e71b267d6329bd73a5",
       "lineHash": "840fab842be1549fcc6a2410eb84bb8a260152b5890f31528a6c191348920ee7",
-      "contextHash": "a70dec337466d3f20cc39a8925071a843d216ea2ee8e3a1d1628ed87b609ef6e"
+      "contextHash": "33d230bfadb7cfc0cbb4ac091c3e87f6f397bda79f8e33fd63d183ac5b38e2f1"
     },
     {
       "file": "src/components/charts/__tests__/AreaChart.test.tsx",
@@ -1378,20 +1212,6 @@
     },
     {
       "file": "src/components/charts/BaseDonutChart.tsx",
-      "line": 44,
-      "column": 9,
-      "endLine": 44,
-      "endColumn": 20,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'chartColors' is assigned a value but never used.",
-      "spanHash": "ed422a0bf260c6161bdf72a1a3533eb07fc2a3bcc4414a9af71384d9e54233ab",
-      "lineHash": "088ebc000bb2e596aec2daec9f979707839ba1f40181ef7a40f8c274c88ecec1",
-      "contextHash": "086c6013b0f52f3902b01e324b99c5c18be7aff90e9bc8a26d504e61a5bfe24d"
-    },
-    {
-      "file": "src/components/charts/BaseDonutChart.tsx",
       "line": 5,
       "column": 1,
       "endLine": 5,
@@ -1448,9 +1268,9 @@
     },
     {
       "file": "src/components/charts/BaseHeatmap.tsx",
-      "line": 51,
+      "line": 49,
       "column": 9,
-      "endLine": 51,
+      "endLine": 49,
       "endColumn": 16,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1462,9 +1282,9 @@
     },
     {
       "file": "src/components/charts/BaseHeatmap.tsx",
-      "line": 52,
+      "line": 50,
       "column": 9,
-      "endLine": 52,
+      "endLine": 50,
       "endColumn": 16,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1543,20 +1363,6 @@
       "spanHash": "2591e9eff0a1d02e951285103343b900724c38b3d16f743b3c179a29e8761f44",
       "lineHash": "2591e9eff0a1d02e951285103343b900724c38b3d16f743b3c179a29e8761f44",
       "contextHash": "fb8b824513d9b47f4ab3107e7acbf669cfd44173796138bfa91ed74c585e15da"
-    },
-    {
-      "file": "src/components/charts/BasePieChart.tsx",
-      "line": 44,
-      "column": 9,
-      "endLine": 44,
-      "endColumn": 20,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'chartColors' is assigned a value but never used.",
-      "spanHash": "ed422a0bf260c6161bdf72a1a3533eb07fc2a3bcc4414a9af71384d9e54233ab",
-      "lineHash": "088ebc000bb2e596aec2daec9f979707839ba1f40181ef7a40f8c274c88ecec1",
-      "contextHash": "65c6b0fa2543cc2a5796d348c4488e13ffd5f46f8c70e11535870754a2599944"
     },
     {
       "file": "src/components/charts/BasePieChart.tsx",
@@ -1755,46 +1561,144 @@
       "contextHash": "95095ed406bab93e18e25fc4556cba684819620837d633a63f6fc9304c476ac2"
     },
     {
-      "file": "src/components/dashboard/heatmaps.tsx",
-      "line": 1,
-      "column": 16,
-      "endLine": 1,
-      "endColumn": 24,
+      "file": "src/components/dashboard/NotificationsWidget.tsx",
+      "line": 36,
+      "column": 11,
+      "endLine": 36,
+      "endColumn": 54,
       "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useState' is defined but never used.",
-      "spanHash": "2d15bcb160433286d6e0a1f858bc932a0b63e5715c0b9fe595e6b33cabe088ae",
-      "lineHash": "af5d2f55790685acd9ec18798805d158326a50979cf7f677dd01c272001383c1",
-      "contextHash": "d29932a1dc41f615e7c7330bf9c7e870c5c89a63f12f5db0d49cf6bedaf47e7f"
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "a258610de491a5f779bb42790c12dc8f05670995777e2670615ef128133b88af",
+      "lineHash": "de9256a666e05dba3578a6f9b63ab2b81bbb76486d1f9e5ed7a6f9592ae6275c",
+      "contextHash": "6d784f381f14706bbd5db65974a98bff292f82021da0509a0b61b1ae397635b0"
     },
     {
-      "file": "src/components/dashboard/heatmaps.tsx",
-      "line": 1,
-      "column": 26,
-      "endLine": 1,
-      "endColumn": 37,
+      "file": "src/components/dashboard/NotificationsWidget.tsx",
+      "line": 37,
+      "column": 14,
+      "endLine": 37,
+      "endColumn": 63,
       "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useCallback' is defined but never used.",
-      "spanHash": "8974ebfc8056c2fbd72f15825d8b68fbfe7be930388e4aa8dcedd6cfc937b089",
-      "lineHash": "af5d2f55790685acd9ec18798805d158326a50979cf7f677dd01c272001383c1",
-      "contextHash": "d29932a1dc41f615e7c7330bf9c7e870c5c89a63f12f5db0d49cf6bedaf47e7f"
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "6cf5057ff9cbe6a99045f29b0288e80d917610ba4d13b0e7ba4fc15be9cdf9a3",
+      "lineHash": "e270a9f84cc1d6d8cbb9e7bac0214531e2be73ecf6166deb0c4e695c974cc953",
+      "contextHash": "270ff1905bb4fa8bee4ee996cee9241110b200c7cfc0ede347e2a8c721487d56"
     },
     {
-      "file": "src/components/dashboard/heatmaps.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 40,
+      "file": "src/components/dashboard/NotificationsWidget.tsx",
+      "line": 38,
+      "column": 14,
+      "endLine": 38,
+      "endColumn": 60,
       "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`framer-motion` import should occur before import of `@/lib/utils`",
-      "spanHash": "04baf0accb9cdac0b9006ce27a10329f2a822151c4a3efffeec862fb654fce9a",
-      "lineHash": "04baf0accb9cdac0b9006ce27a10329f2a822151c4a3efffeec862fb654fce9a",
-      "contextHash": "f0cc2e1252e6c8a2194dd1a6fad276ff82d59295916ea03d311af9c2f21a3457"
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "be99f5bc52792724cbf0d39960fd519332a69d633a43a97008e86ec7b771b795",
+      "lineHash": "d36f79fa2e548784a9ce1a105f65a181aa577d2da1a82552f185f5468042ee3a",
+      "contextHash": "e8a1ef5bf90417579546e158da5835a03fef0c9023d950cf1c18ef38a6f3f45c"
+    },
+    {
+      "file": "src/components/dashboard/NotificationsWidget.tsx",
+      "line": 39,
+      "column": 12,
+      "endLine": 39,
+      "endColumn": 52,
+      "severity": 2,
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "9ff9201a0e296d915d0e27d8b9a480cfa5b15defadd203dc0a4fb9bacd87ffa2",
+      "lineHash": "390061a439d28305dee2c0c7e91c20832e3db3a3058db032e25483d7d4becc21",
+      "contextHash": "ea7f58b82cb861e52f07f9f0ddd4c5e7538ac4fe258f840cd510575f2f552ef2"
+    },
+    {
+      "file": "src/components/dashboard/SystemStatusWidget.tsx",
+      "line": 10,
+      "column": 39,
+      "endLine": 10,
+      "endColumn": 55,
+      "severity": 2,
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "666fdfbcb324201369ef5dbcfe05f34d2c89899d275ddb1a0ff5d367f305e539",
+      "lineHash": "f66a146e13a76ce03ae1a6c29fe768cb19dc64f200a1a67c177248bdc6487952",
+      "contextHash": "f008995365a906b96257294bf67f8108d427bbc83a9a79f19ff97d128a910965"
+    },
+    {
+      "file": "src/components/dashboard/SystemStatusWidget.tsx",
+      "line": 10,
+      "column": 67,
+      "endLine": 10,
+      "endColumn": 84,
+      "severity": 2,
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "adf4f7bd83f192783f97fe11723513b9a0be247a5db798f1b5872195a27b85e9",
+      "lineHash": "f66a146e13a76ce03ae1a6c29fe768cb19dc64f200a1a67c177248bdc6487952",
+      "contextHash": "f008995365a906b96257294bf67f8108d427bbc83a9a79f19ff97d128a910965"
+    },
+    {
+      "file": "src/components/dashboard/SystemStatusWidget.tsx",
+      "line": 10,
+      "column": 92,
+      "endLine": 10,
+      "endColumn": 106,
+      "severity": 2,
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "398e1e8933659f08fbf3fca0213510eb8c712f50e7529c1ea4689729bc4d09b6",
+      "lineHash": "f66a146e13a76ce03ae1a6c29fe768cb19dc64f200a1a67c177248bdc6487952",
+      "contextHash": "f008995365a906b96257294bf67f8108d427bbc83a9a79f19ff97d128a910965"
+    },
+    {
+      "file": "src/components/dashboard/SystemStatusWidget.tsx",
+      "line": 19,
+      "column": 143,
+      "endLine": 19,
+      "endColumn": 174,
+      "severity": 2,
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "b1e48fdc7b340667414f9baff3817334292fdbb51d5c90d4b1f938c54d791d08",
+      "lineHash": "bf305864d95bbd585b87102048c4cbf85b9b290156192027c1828ee17257b9ce",
+      "contextHash": "4b21de7b8164a8d8239b1be8f79bab921d96779333237e3891e59f0a10ea9da6"
+    },
+    {
+      "file": "src/components/dashboard/SystemStatusWidget.tsx",
+      "line": 19,
+      "column": 177,
+      "endLine": 19,
+      "endColumn": 202,
+      "severity": 2,
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "ef650364ff1d0b55ffc3e3686ce7c8b0b37f404e8dca49360a392508aa5f6991",
+      "lineHash": "bf305864d95bbd585b87102048c4cbf85b9b290156192027c1828ee17257b9ce",
+      "contextHash": "4b21de7b8164a8d8239b1be8f79bab921d96779333237e3891e59f0a10ea9da6"
+    },
+    {
+      "file": "src/components/dashboard/SystemStatusWidget.tsx",
+      "line": 19,
+      "column": 80,
+      "endLine": 19,
+      "endColumn": 109,
+      "severity": 2,
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "d591721da110543f1886538c5d4b9b695875fd7e7155653d54d430a9e6d0df6f",
+      "lineHash": "bf305864d95bbd585b87102048c4cbf85b9b290156192027c1828ee17257b9ce",
+      "contextHash": "4b21de7b8164a8d8239b1be8f79bab921d96779333237e3891e59f0a10ea9da6"
     },
     {
       "file": "src/components/DashboardCustomizer.tsx",
@@ -1812,9 +1716,9 @@
     },
     {
       "file": "src/components/DashboardCustomizer.tsx",
-      "line": 52,
+      "line": 53,
       "column": 5,
-      "endLine": 52,
+      "endLine": 53,
       "endColumn": 15,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1826,9 +1730,9 @@
     },
     {
       "file": "src/components/DashboardCustomizer.tsx",
-      "line": 53,
+      "line": 54,
       "column": 5,
-      "endLine": 53,
+      "endLine": 54,
       "endColumn": 18,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1868,9 +1772,9 @@
     },
     {
       "file": "src/components/EmployeeHeader.tsx",
-      "line": 100,
+      "line": 124,
       "column": 31,
-      "endLine": 100,
+      "endLine": 124,
       "endColumn": 34,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -2049,62 +1953,6 @@
       "contextHash": "30635aed5027deb5d938ad23398bc3db234ef6002eefb5c9fc385ca40c0bc728"
     },
     {
-      "file": "src/components/MonitoringNotice.tsx",
-      "line": 102,
-      "column": 5,
-      "endLine": 105,
-      "endColumn": 6,
-      "severity": 2,
-      "ruleId": "jsx-a11y/click-events-have-key-events",
-      "messageId": null,
-      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "spanHash": "31435a1ea611abd764a9e7a0399d4c9b7c5532259a7fc8ecb2ee947a7ab8547d",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "e0d7bac4da6269f11f2932ded8f909095f6697e24ab843a6da99884654388273"
-    },
-    {
-      "file": "src/components/MonitoringNotice.tsx",
-      "line": 102,
-      "column": 5,
-      "endLine": 105,
-      "endColumn": 6,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-static-element-interactions",
-      "messageId": null,
-      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
-      "spanHash": "31435a1ea611abd764a9e7a0399d4c9b7c5532259a7fc8ecb2ee947a7ab8547d",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "e0d7bac4da6269f11f2932ded8f909095f6697e24ab843a6da99884654388273"
-    },
-    {
-      "file": "src/components/MonitoringNotice.tsx",
-      "line": 35,
-      "column": 5,
-      "endLine": 45,
-      "endColumn": 6,
-      "severity": 2,
-      "ruleId": "jsx-a11y/click-events-have-key-events",
-      "messageId": null,
-      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "spanHash": "3a9a42e94844c0f889ece4c7c3f4e70dc57cf058e397187a51abc5984cb60b85",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "e0d7bac4da6269f11f2932ded8f909095f6697e24ab843a6da99884654388273"
-    },
-    {
-      "file": "src/components/MonitoringNotice.tsx",
-      "line": 35,
-      "column": 5,
-      "endLine": 45,
-      "endColumn": 6,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-static-element-interactions",
-      "messageId": null,
-      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
-      "spanHash": "3a9a42e94844c0f889ece4c7c3f4e70dc57cf058e397187a51abc5984cb60b85",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "e0d7bac4da6269f11f2932ded8f909095f6697e24ab843a6da99884654388273"
-    },
-    {
       "file": "src/components/PolicyToggle.tsx",
       "line": 3,
       "column": 1,
@@ -2131,20 +1979,6 @@
       "spanHash": "9a1923417bc7e8939ffb1075acb89d4cb1f9731d3435e18bcad43cddffccaa1b",
       "lineHash": "9a1923417bc7e8939ffb1075acb89d4cb1f9731d3435e18bcad43cddffccaa1b",
       "contextHash": "4286ad1836902daf69f24417882a848fda3fa02e2613074778a740e40662333d"
-    },
-    {
-      "file": "src/components/productivity/WeeklyRankingCard.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 60,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "be548c2edf5924d08314da37bbbd9c87a732619dfcdf503ffdc3ec35025895b0",
-      "lineHash": "be548c2edf5924d08314da37bbbd9c87a732619dfcdf503ffdc3ec35025895b0",
-      "contextHash": "4de2b7b4269ef427e6013e36907489fb25c250dc1eff9a2117c8ca3ff4f70b78"
     },
     {
       "file": "src/components/PWAInstallPrompt.tsx",
@@ -2736,7 +2570,7 @@
     },
     {
       "file": "src/components/security/WebAuthnSettings.tsx",
-      "line": 343,
+      "line": 345,
       "column": 36,
       "endLine": 0,
       "endColumn": 0,
@@ -2750,7 +2584,7 @@
     },
     {
       "file": "src/components/security/WebAuthnSettings.tsx",
-      "line": 343,
+      "line": 345,
       "column": 46,
       "endLine": 0,
       "endColumn": 0,
@@ -2788,7 +2622,7 @@
       "message": "`date-fns/locale` import should occur before import of `@/hooks/useWebAuthn`",
       "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
       "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "c03db2dd1aecce21c713feb0d92c1c4d66e26e0ce473f466f2782381ada3e87e"
+      "contextHash": "d8368f1b0bb5458e3ef37beb07d1e52e809b266ebada29b9d6fe5baea1363ed9"
     },
     {
       "file": "src/components/SettingsAuditLog.tsx",
@@ -2890,9 +2724,9 @@
     },
     {
       "file": "src/components/ui/card.tsx",
-      "line": 69,
+      "line": 63,
       "column": 3,
-      "endLine": 76,
+      "endLine": 70,
       "endColumn": 5,
       "severity": 2,
       "ruleId": "jsx-a11y/heading-has-content",
@@ -3099,104 +2933,6 @@
       "contextHash": "32ee543ed1b5e241b39224350f114965123fa0c2324fdf83c416d7e85d9f198e"
     },
     {
-      "file": "src/components/ui/TrendIndicators.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 96,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/lib/utils`",
-      "spanHash": "c365bd865a98f7387d162d8a87fe711c51ff9a093340728082122bf51fc1ff0e",
-      "lineHash": "c365bd865a98f7387d162d8a87fe711c51ff9a093340728082122bf51fc1ff0e",
-      "contextHash": "301430fb0738e773ec75d01a1cc31ea83678f2eba1a4aa3859afcbd4b671102a"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 24,
-      "column": 1,
-      "endLine": 37,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/button`",
-      "spanHash": "bdda02ab25b5abb5116e6ad649d5f9bb54e8bbeb707b7f63157c81c7c5d84906",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "b32cef3fd852e306554e28b46d04516b23be45dc89c0e3a2eea8abb46cb60c40"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 43,
-      "column": 3,
-      "endLine": 43,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'ViolationComment' is defined but never used.",
-      "spanHash": "0aead554b1b60029266399fba9eb07381e9417a6df8c661e80a043228439318e",
-      "lineHash": "f24b1f81501f11f6abec4023fba29992a4d2d157456226649a812e9e54f821dd",
-      "contextHash": "336d7a8eb73b69b9e2bce761d501938577a1d19f3c69ee6ade017b792d2b2d57"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 46,
-      "column": 10,
-      "endLine": 46,
-      "endColumn": 12,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'cn' is defined but never used.",
-      "spanHash": "ff2082aa78aea80a27cb4fb91f0350153702c16dce790a77f0bb0bfbf6899977",
-      "lineHash": "6a53c542c35dd1bcbb5d4854fc5f08561fa1ddfbc21f97438a5eb1a3758ea7c0",
-      "contextHash": "78e84d7e9f6de1ebd1c23beedd07d1a2f3a5dd850a471c51ff9521448de55e44"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 47,
-      "column": 1,
-      "endLine": 47,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/button`",
-      "spanHash": "d47a9981aece1dccb0bcbceb49bf3589c93c2ff9d5d9cbb0d838f69eaf00c399",
-      "lineHash": "d47a9981aece1dccb0bcbceb49bf3589c93c2ff9d5d9cbb0d838f69eaf00c399",
-      "contextHash": "5f6b17b3b5e887075ac30c13531e321672f134bbb6c13457530c1e248e109576"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 48,
-      "column": 1,
-      "endLine": 48,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/button`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "f6fdfe5d7651c5dc0721aa45b7acf26e44f175399b802a23400e37976b66a8b7"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 51,
-      "column": 7,
-      "endLine": 51,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'actionConfig' is assigned a value but never used.",
-      "spanHash": "750d33c0225dad7ac3f56224d6e9da892297098c5c01445417a208cf84bf9897",
-      "lineHash": "93998dec6c7cb28fd5e4890cd3ab7275e078c0d2c95ca1be2c47f6f4cf58df9b",
-      "contextHash": "36e31776bc6612f5c7c81b6e7182c8fa7c4255e91ee62366c425f6aba03b0ecb"
-    },
-    {
       "file": "src/components/violations/ViolationDisputeDialog.tsx",
       "line": 32,
       "column": 1,
@@ -3236,91 +2972,35 @@
       "message": "`./ViolationsDrilldownDialog` import should occur before import of `@/hooks/useSecurityViolations`",
       "spanHash": "045507283d411c5dde5fa063205ddea37978cb595968ac87a943d82c8d54e447",
       "lineHash": "045507283d411c5dde5fa063205ddea37978cb595968ac87a943d82c8d54e447",
-      "contextHash": "4caf4ff163b89644e6a43e9c2d14b39d6c31f4065cb520f7d9d914c8ca1a5d6a"
+      "contextHash": "a50903f4c695733f004951da9f1b2b82c3cb897b5cbf6389d0f15e76ffc531b3"
     },
     {
       "file": "src/components/ViolationsDrilldownDialog.tsx",
-      "line": 126,
+      "line": 127,
       "column": 5,
-      "endLine": 126,
+      "endLine": 127,
       "endColumn": 12,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ViolationsDrilldownDialog.tsx:126:5 124 | 125 | useEffect(() => { > 126 | setPage(1); | ^^^^^^^ Avoid calling setState() directly within an effect 127 | }, [severity, status, search]); 128 | 129 | const title = useMemo(() => {",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ViolationsDrilldownDialog.tsx:127:5 125 | 126 | useEffect(() => { > 127 | setPage(1); | ^^^^^^^ Avoid calling setState() directly within an effect 128 | }, [severity, status, search]); 129 | 130 | const title = useMemo(() => {",
       "spanHash": "6a854c4be2bf65f3bfe3a097d3ccd2444468567dd01f67d2406b8517a3d36647",
       "lineHash": "27e2e23abcac2aecce357526ff04e69359c4b859c4b38e7fb4ba8ee4a86573b4",
       "contextHash": "3ba58b4e1dcc00edcaf5cf036b293777189a1ae6b318bd4d30ca6f40d773182d"
     },
     {
       "file": "src/components/ViolationsDrilldownDialog.tsx",
-      "line": 93,
+      "line": 94,
       "column": 7,
-      "endLine": 93,
+      "endLine": 94,
       "endColumn": 18,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ViolationsDrilldownDialog.tsx:93:7 91 | useEffect(() => { 92 | if (open) { > 93 | setSeverity(initialSeverity ?? \"all\"); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 94 | setStatus(\"all\"); 95 | setSearch(\"\"); 96 | setPage(1);",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ViolationsDrilldownDialog.tsx:94:7 92 | useEffect(() => { 93 | if (open) { > 94 | setSeverity(initialSeverity ?? \"all\"); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 95 | setStatus(\"all\"); 96 | setSearch(\"\"); 97 | setPage(1);",
       "spanHash": "f33994df8b81fe807d5d06d48a25b53a3b6fc5b4d8429edb28f168097a43cfaf",
       "lineHash": "b0edc690d18aacc5c75a9d9f75cd3a6293fd0bc49a0eddc272497ddb5bccaccb",
       "contextHash": "3be0d92fdbe18e59c757260894ce5010c160e089503727c1ba4dae453d76cee2"
-    },
-    {
-      "file": "src/components/VirtualizedTable.tsx",
-      "line": 58,
-      "column": 9,
-      "endLine": 66,
-      "endColumn": 10,
-      "severity": 2,
-      "ruleId": "jsx-a11y/click-events-have-key-events",
-      "messageId": null,
-      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "spanHash": "4ce402173effd274b13549342d016194069ddb44438165eabc1f17bf0fc58ea0",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "cc41f7b806701271fa4eea0780eda3877bfbfd284ca6808a59c55d55f283d650"
-    },
-    {
-      "file": "src/components/VirtualizedTable.tsx",
-      "line": 58,
-      "column": 9,
-      "endLine": 66,
-      "endColumn": 10,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-static-element-interactions",
-      "messageId": null,
-      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
-      "spanHash": "4ce402173effd274b13549342d016194069ddb44438165eabc1f17bf0fc58ea0",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "cc41f7b806701271fa4eea0780eda3877bfbfd284ca6808a59c55d55f283d650"
-    },
-    {
-      "file": "src/components/WelcomeBanner.tsx",
-      "line": 2,
-      "column": 50,
-      "endLine": 2,
-      "endColumn": 58,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Activity' is defined but never used.",
-      "spanHash": "38da1505ca8373288489495101b14f24ac95078f520ad64df18272aa6054f750",
-      "lineHash": "f14aa523fd4dcd24eb6be5bbae1158db7166600121688b7f732612e99c48ac25",
-      "contextHash": "f5625edd5ef2decd17bdea9e59ad7cabae3d8454e039c1527e400af9e8eca48f"
-    },
-    {
-      "file": "src/hooks/use-toast.ts",
-      "line": 15,
-      "column": 7,
-      "endLine": 15,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "usedOnlyAsType",
-      "message": "'actionTypes' is assigned a value but only used as a type.",
-      "spanHash": "5d0a01283d299ba0f9e8d4f60ff3824eb019191e7598752e9e678cfa95c1afb5",
-      "lineHash": "beb3ad46ec05ccdb6fe12994823317ce6486216fd4285781f35eb1de36479cc6",
-      "contextHash": "1dfb1ef826847b4b1b902b8b157c987b1dd09b8ef810195b5596c88aacce99cc"
     },
     {
       "file": "src/hooks/useAnalytics.ts",
@@ -3604,9 +3284,9 @@
     },
     {
       "file": "src/hooks/useChartColors.ts",
-      "line": 34,
+      "line": 40,
       "column": 6,
-      "endLine": 34,
+      "endLine": 40,
       "endColumn": 13,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -3685,76 +3365,6 @@
       "spanHash": "00640b0427844f25ad0710e00284096233aea9c32276e370bb24867232948665",
       "lineHash": "ac1410904b62ea48a5fcda6ca7a3615ffbba82f7385d8fbcbbf681721e59362a",
       "contextHash": "7fdac901da70c4b51c75c9ac3af50e970b28bef2f1f15113aa12cf8559af48fc"
-    },
-    {
-      "file": "src/hooks/useEmployeesPage.ts",
-      "line": 75,
-      "column": 9,
-      "endLine": 75,
-      "endColumn": 73,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 138) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
-      "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
-      "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
-      "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
-    },
-    {
-      "file": "src/hooks/useEmployeesPage.ts",
-      "line": 75,
-      "column": 9,
-      "endLine": 75,
-      "endColumn": 73,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 148) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
-      "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
-      "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
-      "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
-    },
-    {
-      "file": "src/hooks/useEmployeesPage.ts",
-      "line": 86,
-      "column": 9,
-      "endLine": 86,
-      "endColumn": 95,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'createEmployee' function makes the dependencies of useCallback Hook (at line 203) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'createEmployee' in its own useCallback() Hook.",
-      "spanHash": "990e3ffc969fda15f638187cdc236691796923b0ec21ab544014da10c67bafeb",
-      "lineHash": "a91dfd1aa9961b8ef1e88019049e671408454f96bf117ac2f3e4923f63a1761a",
-      "contextHash": "10908b10e8586da636055677cef4c680d531832dae45840b39cff3aab08d4302"
-    },
-    {
-      "file": "src/hooks/useEmployeesPage.ts",
-      "line": 87,
-      "column": 9,
-      "endLine": 88,
-      "endColumn": 74,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'updateEmployee' function makes the dependencies of useCallback Hook (at line 231) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'updateEmployee' in its own useCallback() Hook.",
-      "spanHash": "a98e97f408112131291faea19fe4a7cee2575e8850426664a90e7a84e25ea998",
-      "lineHash": "00f1d0df6347636c99abc951532fb76ced207ceaaf77730928f0696f7b2e01cd",
-      "contextHash": "52fa2bfa3cea7502d6ef614818b508f8bf7ad98bba531877fcd83b80a1b12333"
-    },
-    {
-      "file": "src/hooks/useEmployeesPage.ts",
-      "line": 89,
-      "column": 9,
-      "endLine": 89,
-      "endColumn": 78,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'deleteEmployee' function makes the dependencies of useCallback Hook (at line 243) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'deleteEmployee' in its own useCallback() Hook.",
-      "spanHash": "5dfc8c5331e4ab77ec00c0bcd86a1ab21a81928563a39d8d15d2135c5991fb36",
-      "lineHash": "49b079c9fd81e95a559f8f14111685f2aace7d9dedc620c6bf33e30c1e853ec5",
-      "contextHash": "e9e294e830ea8a784c5abcd4cda19cc3edf4c037c425e793042f115843894146"
     },
     {
       "file": "src/hooks/useGeofenceDashboardStats.ts",
@@ -3912,37 +3522,37 @@
     },
     {
       "file": "src/hooks/useSecurityNotifications.ts",
-      "line": 30,
+      "line": 31,
       "column": 5,
-      "endLine": 30,
+      "endLine": 31,
       "endColumn": 19,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useSecurityNotifications.ts:30:5 28 | useEffect(() => { 29 | const supported = \"Notification\" in window; > 30 | setIsSupported(supported); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 31 | 32 | if (supported) { 33 | setPermission(Notification.permission as NotificationPermission);",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useSecurityNotifications.ts:31:5 29 | useEffect(() => { 30 | const supported = \"Notification\" in window; > 31 | setIsSupported(supported); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 32 | 33 | if (supported) { 34 | setPermission(Notification.permission as NotificationPermission);",
       "spanHash": "3b722e24a3670db75c1ea6cd7411ec2a1267922b7f6e96de494442e54df3f52f",
       "lineHash": "f46a9e9845be1c0ee09f0648e0fedf58a1d3e46be073c776d566f7fed59fbcf4",
       "contextHash": "77c71fd5e34c4003b6137d589323556bfd26b2870239a4c4e2717f0b37c424c3"
     },
     {
       "file": "src/hooks/useSecurityNotifications.ts",
-      "line": 61,
+      "line": 62,
       "column": 9,
-      "endLine": 61,
+      "endLine": 62,
       "endColumn": 25,
       "severity": 2,
       "ruleId": "react-hooks/immutability",
       "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `showNotification` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useSecurityNotifications.ts:61:9 59 | 60 | // Send test notification > 61 | showNotification(\"Notificações ativadas\", { | ^^^^^^^^^^^^^^^^ `showNotification` accessed before it is declared 62 | body: \"Você receberá alertas de segurança em tempo real.\", 63 | icon: \"/favicon.ico\", 64 | tag: \"test-notification\", <ROOT>/src/hooks/useSecurityNotifications.ts:90:3 88 | 89 | // Show a notification > 90 | const showNotification = useCallback( | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 91 | (title: string, options?: NotificationOptions) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 92 | if (!isSupported || permission !== \"granted\") { … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 116 | [isSupported, permission] | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 117 | ); | ^^^^^ `showNotification` is declared here 118 | 119 | // Show security alert notification 120 | const showSecurityAlert = useCallback(",
+      "message": "Error: Cannot access variable before it is declared `showNotification` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useSecurityNotifications.ts:62:9 60 | 61 | // Send test notification > 62 | showNotification(\"Notificações ativadas\", { | ^^^^^^^^^^^^^^^^ `showNotification` accessed before it is declared 63 | body: \"Você receberá alertas de segurança em tempo real.\", 64 | icon: \"/favicon.ico\", 65 | tag: \"test-notification\", <ROOT>/src/hooks/useSecurityNotifications.ts:91:3 89 | 90 | // Show a notification > 91 | const showNotification = useCallback( | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 92 | (title: string, options?: NotificationOptions) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 93 | if (!isSupported || permission !== \"granted\") { … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 117 | [isSupported, permission] | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 118 | ); | ^^^^^ `showNotification` is declared here 119 | 120 | // Show security alert notification 121 | const showSecurityAlert = useCallback(",
       "spanHash": "e665a1c5e6875ca5421b3d887814e2ae184901e9c75dd4995ebdf07ef7f44682",
       "lineHash": "55fcdf0f0be99cb3e9cc43ba8ec8955018b31f4ee25a49bea2c80ccd604b6b28",
       "contextHash": "ad33473703ebf079f5d6a58873705ab532fc6c0039de973dce002339f6ed3772"
     },
     {
       "file": "src/hooks/useSecurityNotifications.ts",
-      "line": 87,
+      "line": 88,
       "column": 6,
-      "endLine": 87,
+      "endLine": 88,
       "endColumn": 26,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -3954,14 +3564,14 @@
     },
     {
       "file": "src/hooks/useSecurityNotifications.ts",
-      "line": 91,
+      "line": 92,
       "column": 5,
-      "endLine": 115,
+      "endLine": 116,
       "endColumn": 6,
       "severity": 2,
       "ruleId": "react-hooks/preserve-manual-memoization",
       "messageId": null,
-      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useSecurityNotifications.ts:91:5 89 | // Show a notification 90 | const showNotification = useCallback( > 91 | (title: string, options?: NotificationOptions) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 92 | if (!isSupported || permission !== \"granted\") { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 93 | logger.info(\"Notifications not available or not permitted\"); … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 114 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 115 | }, | ^^^^^^ Could not preserve existing memoization 116 | [isSupported, permission] 117 | ); 118 |",
+      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useSecurityNotifications.ts:92:5 90 | // Show a notification 91 | const showNotification = useCallback( > 92 | (title: string, options?: NotificationOptions) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 93 | if (!isSupported || permission !== \"granted\") { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 94 | logger.info(\"Notifications not available or not permitted\"); … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 115 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 116 | }, | ^^^^^^ Could not preserve existing memoization 117 | [isSupported, permission] 118 | ); 119 |",
       "spanHash": "fea4f9d48066fd54568045dfd6b4297af7ce0fccc5412a2d4e10214827252ceb",
       "lineHash": "242677e03d254f9f3211e220c72b45da02cd88911d0e66b0c0587ea5a8fa63e5",
       "contextHash": "b55dfddd486a37b44fe39c64eab5fdd908426b79a8f88d605a1815886caf4fda"
@@ -4401,62 +4011,6 @@
       "contextHash": "16a00db1321dca0391872e8443eba962e65d914941bb2af65446de76e3699c6d"
     },
     {
-      "file": "src/pages/__tests__/Employees.test.tsx",
-      "line": 100,
-      "column": 34,
-      "endLine": 100,
-      "endColumn": 37,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "016a59ea2ee2161014141587fb5653bdada8d8ee716cc0f43de59e52973718d3",
-      "contextHash": "7afb3a414f55d4cce9d946887e781393d55f439bd7549642a578668ccaf8dea4"
-    },
-    {
-      "file": "src/pages/__tests__/Employees.test.tsx",
-      "line": 87,
-      "column": 39,
-      "endLine": 87,
-      "endColumn": 42,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "f8cfe7c47210b8d6b7aa86155e318638e7c4c62c6d9d0e1c5b7541cb3673c4ea",
-      "contextHash": "7a103025068ba21b2149df872f65371d5c52217f4aa8637057f0da7f436ffebc"
-    },
-    {
-      "file": "src/pages/__tests__/Employees.test.tsx",
-      "line": 88,
-      "column": 28,
-      "endLine": 88,
-      "endColumn": 31,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "e4fedb86002c7a597cb28da9585b883a467711e7d530f575b19d0a64d0ef62ec",
-      "contextHash": "a3ae3903f405ac973b55d581cbb7c8de2f4089ac53be0491b2e119ec3793141e"
-    },
-    {
-      "file": "src/pages/__tests__/Employees.test.tsx",
-      "line": 94,
-      "column": 28,
-      "endLine": 94,
-      "endColumn": 31,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "efb5edf330c54e8c4e19346d4aa295a3684335b873b15b3a18218d14724d163c",
-      "contextHash": "c26894d42c566347aa5e780d1ce30943c0d4c99e89d1db7721cb7f59f5272dc2"
-    },
-    {
       "file": "src/pages/__tests__/Geofencing.test.tsx",
       "line": 48,
       "column": 10,
@@ -4654,9 +4208,9 @@
     },
     {
       "file": "src/pages/__tests__/Users.test.tsx",
-      "line": 33,
+      "line": 34,
       "column": 10,
-      "endLine": 33,
+      "endLine": 34,
       "endColumn": 13,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -4723,6 +4277,20 @@
       "contextHash": "9d182a5d72468d03aeb5aeeb3a79fa1c0b507365a1b83bd9f8eead170a452f60"
     },
     {
+      "file": "src/pages/admin/EdrConsolesPage.tsx",
+      "line": 281,
+      "column": 44,
+      "endLine": 281,
+      "endColumn": 97,
+      "severity": 2,
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Cor solta do Tailwind. Use as cores do tema (primary, secondary, success, warning, destructive, muted, card, popover) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "e7efa1e7bc7f75d92aad371e769d4bdb744ce821db4f1893a9023e80b306f99a",
+      "lineHash": "656a990cd3393dc81d82dcd38eee78180dd3db2bfd1e76354da3bb31bdbdd1c6",
+      "contextHash": "909dd63c3ab37c9bd74962ee09449963ee97a2c70d4a9d30d107ce5ec21183e1"
+    },
+    {
       "file": "src/pages/admin/IceDiagnosticsPage.tsx",
       "line": 10,
       "column": 1,
@@ -4751,57 +4319,15 @@
       "contextHash": "d2c4b4fa20431cccd8631f72641da4be50ea4608c0b4820553b5c8a0aa99d83d"
     },
     {
-      "file": "src/pages/admin/TelemetryComponents.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 68,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "04fc9e38f3c6f31cdb5126ed2ac2033e2e221c4156a1b2eb02339c1fb854e788",
-      "lineHash": "04fc9e38f3c6f31cdb5126ed2ac2033e2e221c4156a1b2eb02339c1fb854e788",
-      "contextHash": "711dfec45b7a2046ebefe28b5d0d0fc11d503641c424148088a399ea757256da"
-    },
-    {
-      "file": "src/pages/admin/TelemetryTable.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 41,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/badge`",
-      "spanHash": "89331ea4d92cc8abe0f6e9b404b57b1a5a6de2037de7e009b01925c341a10540",
-      "lineHash": "89331ea4d92cc8abe0f6e9b404b57b1a5a6de2037de7e009b01925c341a10540",
-      "contextHash": "8f3781757b72cbd80e2857ea57cb1c27cff81fa92e8b505a6f4b4dd994091a0e"
-    },
-    {
-      "file": "src/pages/admin/TelemetryTable.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 58,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./TelemetryComponents` import should occur before import of `@/components/ui/badge`",
-      "spanHash": "1bf4a42726869d9cd9cab608cccabe2b89673350a8d25bc47d08569e5ee83194",
-      "lineHash": "1bf4a42726869d9cd9cab608cccabe2b89673350a8d25bc47d08569e5ee83194",
-      "contextHash": "59c8110615c7af9fa71ab48e94fe1e25a0581adf3eb0db05b62413def533d15a"
-    },
-    {
       "file": "src/pages/AuditLogPage.tsx",
-      "line": 119,
+      "line": 120,
       "column": 26,
-      "endLine": 119,
+      "endLine": 120,
       "endColumn": 40,
       "severity": 1,
       "ruleId": "react-hooks/incompatible-library",
       "messageId": null,
-      "message": "Compilation Skipped: Use of incompatible library This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized. <ROOT>/src/pages/AuditLogPage.tsx:119:26 117 | const parentRef = useRef<HTMLDivElement>(null); 118 | > 119 | const rowVirtualizer = useVirtualizer({ | ^^^^^^^^^^^^^^ TanStack Virtual's `useVirtualizer()` API returns functions that cannot be memoized safely 120 | count: filtered.length, 121 | getScrollElement: () => parentRef.current, 122 | estimateSize: () => 40,",
+      "message": "Compilation Skipped: Use of incompatible library This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized. <ROOT>/src/pages/AuditLogPage.tsx:120:26 118 | const parentRef = useRef<HTMLDivElement>(null); 119 | > 120 | const rowVirtualizer = useVirtualizer({ | ^^^^^^^^^^^^^^ TanStack Virtual's `useVirtualizer()` API returns functions that cannot be memoized safely 121 | count: filtered.length, 122 | getScrollElement: () => parentRef.current, 123 | estimateSize: () => 40,",
       "spanHash": "f4e0eaa448a4a05be7d6db80323e491f2377e2c17a034e8f2ee6e2bd44a923b0",
       "lineHash": "2b1842344d3ee5542486260ec8bd225ad34f9118ae7ed3bea7fcad22a2011884",
       "contextHash": "f04d2516669fa2df7214c229659e02c5c7b754c60e828f26399b87771ed1919d"
@@ -4835,52 +4361,24 @@
       "contextHash": "29ed0a8d456837a7f69e6c4d120c0e33fcd387a85656713be19deaf740e81ded"
     },
     {
-      "file": "src/pages/TeamDetailPage.tsx",
-      "line": 185,
-      "column": 15,
-      "endLine": 185,
-      "endColumn": 66,
+      "file": "src/pages/NotFoundPage.tsx",
+      "line": 31,
+      "column": 27,
+      "endLine": 31,
+      "endColumn": 107,
       "severity": 2,
-      "ruleId": "jsx-a11y/no-redundant-roles",
-      "messageId": null,
-      "message": "The element ul has an implicit role of list. Defining this explicitly is redundant and should be avoided.",
-      "spanHash": "4753d267b3a51495aba0a600a4c4db3db5f1e4bcaf343e384096ebee9b4a9535",
-      "lineHash": "4753d267b3a51495aba0a600a4c4db3db5f1e4bcaf343e384096ebee9b4a9535",
-      "contextHash": "512f12c381fb878202d12d8fda2f5200b0d1b74deae3b8706dc33319d83bdc1d"
-    },
-    {
-      "file": "src/pages/TeamDetailPage.tsx",
-      "line": 246,
-      "column": 19,
-      "endLine": 246,
-      "endColumn": 28,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-autofocus",
-      "messageId": null,
-      "message": "The autoFocus prop should not be used, as it can reduce usability and accessibility for users.",
-      "spanHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "lineHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "contextHash": "d4ae6256e40618dd3ca65c8f6fbfb8c1a14413362376522c271a2b67415d0aca"
-    },
-    {
-      "file": "src/pages/TeamDetailPage.tsx",
-      "line": 256,
-      "column": 19,
-      "endLine": 256,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-redundant-roles",
-      "messageId": null,
-      "message": "The element ul has an implicit role of list. Defining this explicitly is redundant and should be avoided.",
-      "spanHash": "4753d267b3a51495aba0a600a4c4db3db5f1e4bcaf343e384096ebee9b4a9535",
-      "lineHash": "4753d267b3a51495aba0a600a4c4db3db5f1e4bcaf343e384096ebee9b4a9535",
-      "contextHash": "e36ed5d93f3f66e9f316235a5a078b70956a756dfded8620464580b613dd384b"
+      "ruleId": "no-restricted-syntax",
+      "messageId": "restrictedSyntax",
+      "message": "Tamanho de letra avulso. Use a escala do tema (text-2xs, text-xs, text-sm, text-base, text-lg, text-xl, text-2xl) — ver docs/auditoria-design/PADRAO-ALVO.md.",
+      "spanHash": "2dc212661ba5548e23b98e970b5b5d1ce14609d8718b5c826df227b5782c06ea",
+      "lineHash": "f4c2764243c6ad933a520b07c92cdeaa1d045e6650a4a1aafe5062ab939c0d41",
+      "contextHash": "6a43b5090e99a120f9dce4b8cf996c13d5e47fe84dd22fcdea791dc1adaeb0c9"
     },
     {
       "file": "src/pages/TeamsPage.tsx",
-      "line": 287,
+      "line": 290,
       "column": 17,
-      "endLine": 287,
+      "endLine": 290,
       "endColumn": 26,
       "severity": 2,
       "ruleId": "jsx-a11y/no-autofocus",

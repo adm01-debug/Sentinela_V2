@@ -72,7 +72,7 @@ export function ViolationsBySeverityChart({
       <ResponsiveContainer width="100%" height={250}>
         <BarChart data={data} layout="vertical" margin={{ top: 5, right: 30, left: 60, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" stroke={c.border} />
-          <XAxis type="number" stroke={c.muted} />
+          <XAxis type="number" tick={c.axisTick} stroke={c.border} />
           <YAxis
             type="category"
             dataKey="severity"

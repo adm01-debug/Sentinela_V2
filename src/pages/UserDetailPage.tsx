@@ -17,6 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useUserDetail } from "@/hooks/useUsers";
 import { ROUTES } from "@/constants/routes";
+import { label, ROLE } from "@/constants/labels";
 
 const formatDate = (iso: string) => {
   const date = new Date(iso);
@@ -30,14 +31,14 @@ export default function UserDetailPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={user?.name ?? "Detalhe do usuario"}
+        title={user?.name ?? "Detalhe do usuário"}
         description={user?.email}
         showBackButton={false}
         actions={
           <Button variant="outline" className="gap-2" asChild>
             <Link to={ROUTES.ADMIN_USERS}>
               <ArrowLeft className="h-4 w-4" />
-              Usuarios
+              Usuários
             </Link>
           </Button>
         }
@@ -46,7 +47,7 @@ export default function UserDetailPage() {
       {isError && (
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
-          <AlertTitle>Nao foi possivel carregar o usuario</AlertTitle>
+          <AlertTitle>Não foi possível carregar o usuário</AlertTitle>
           <AlertDescription>
             {(error as Error)?.message ?? "Tente novamente em alguns instantes."}
           </AlertDescription>
@@ -68,9 +69,11 @@ export default function UserDetailPage() {
                 <AvatarImage src={user.avatar ?? undefined} alt={user.name} />
                 <AvatarFallback>{user.name.charAt(0).toUpperCase()}</AvatarFallback>
               </Avatar>
-              <div className="space-y-1">
-                <p className="text-lg font-semibold">{user.name}</p>
-                <p className="text-muted-foreground text-sm">{user.email || "sem e-mail"}</p>
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="text-lg font-semibold break-words">{user.name}</p>
+                <p className="text-muted-foreground text-sm break-words">
+                  {user.email || "sem e-mail"}
+                </p>
               </div>
             </CardContent>
           </Card>
@@ -80,26 +83,26 @@ export default function UserDetailPage() {
               <CardHeader className="flex flex-row items-center justify-between space-y-0">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <ShieldCheck className="h-4 w-4" />
-                  Acesso e papeis
+                  Acesso e papéis
                 </CardTitle>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link to={ROUTES.ADMIN_ROLES}>Permissoes</Link>
+                  <Link to={ROUTES.ADMIN_ROLES}>Permissões</Link>
                 </Button>
               </CardHeader>
               <CardContent className="space-y-2">
                 {user.roles.length ? (
                   <div className="flex flex-wrap gap-2">
                     {user.roles.map((role) => (
-                      <Badge key={role}>{role}</Badge>
+                      <Badge key={role}>{label(ROLE, role)}</Badge>
                     ))}
                   </div>
                 ) : (
                   <p className="text-muted-foreground text-sm">
-                    Sem papel em <code>user_roles</code> - o usuario nao passa nos guards de admin.
+                    Sem papel atribuído - o usuário não passa nas verificações de administrador.
                   </p>
                 )}
                 <p className="text-muted-foreground text-xs">
-                  O papel vem de <code>user_roles</code>, a mesma tabela lida pelo AuthProvider.
+                  O papel vem do cadastro de permissões, a mesma fonte usada pelo sistema ao entrar.
                 </p>
               </CardContent>
             </Card>
@@ -123,7 +126,7 @@ export default function UserDetailPage() {
                   </ul>
                 ) : (
                   <p className="text-muted-foreground text-sm">
-                    Nenhuma empresa vinculada em <code>user_companies</code>.
+                    Nenhuma empresa vinculada a este usuário.
                   </p>
                 )}
               </CardContent>

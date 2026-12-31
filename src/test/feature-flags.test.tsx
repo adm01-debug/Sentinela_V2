@@ -101,7 +101,7 @@ describe("parseConditions", () => {
   it("recusa JSON invalido", () => {
     const parsed = parseConditions("{plano:}");
     expect(parsed.ok).toBe(false);
-    if (!parsed.ok) expect((parsed as { error: string }).error).toContain("JSON invalido");
+    if (!parsed.ok) expect((parsed as { error: string }).error).toContain("JSON inválido");
   });
 
   it("recusa valores que nao sao objeto", () => {
@@ -142,7 +142,7 @@ describe("validateFlagForm", () => {
 
   it("bloqueia nome repetido", () => {
     const form = { ...EMPTY_FLAG_FORM, name: "novo_dashboard" };
-    expect(validateFlagForm(form, [flag()]).name).toContain("Ja existe");
+    expect(validateFlagForm(form, [flag()]).name).toContain("Já existe");
     expect(validateFlagForm(form, [flag()], "flag-1")).toEqual({});
   });
 

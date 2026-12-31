@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { ShieldAlert, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorEmptyState } from "@/components/EmptyStates";
@@ -15,6 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
+import { humanizeCode } from "@/lib/violation-labels";
 
 interface Incident {
   id: string;
@@ -82,13 +84,12 @@ export default function DLPIncidentsPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
-      <header>
-        <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <ShieldAlert className="text-destructive h-6 w-6" /> DLP — Incidentes
-        </h1>
-        <p className="text-muted-foreground text-sm">Detecções de dados sensíveis em tempo real.</p>
-      </header>
+    <div className="space-y-6">
+      <PageHeader
+        title="DLP — Incidentes"
+        description="Detecções em tempo real da política de proteção de dados."
+        showBackButton={false}
+      />
 
       <Card>
         <CardHeader>
@@ -134,7 +135,7 @@ export default function DLPIncidentsPage() {
                     </TableCell>
                     <TableCell>{i.employee_name || "—"}</TableCell>
                     <TableCell>
-                      <Badge variant="outline">{i.source_type}</Badge>
+                      <Badge variant="outline">{humanizeCode(i.source_type)}</Badge>
                     </TableCell>
                     <TableCell className="font-mono text-xs">{i.classifier_code || "—"}</TableCell>
                     <TableCell>

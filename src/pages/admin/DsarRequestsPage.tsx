@@ -1,5 +1,6 @@
+import { toast } from "sonner";
 import { useState } from "react";
-import { AlertCircle, AlertTriangle, Clock, Loader2, ShieldCheck } from "lucide-react";
+import { AlertCircle, AlertTriangle, Clock, Download, Loader2, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StatCard } from "@/components/StatCard";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Table,
   TableBody,
@@ -42,6 +44,17 @@ const STATUS_STYLE: Record<string, string> = {
 };
 
 const dataBR = (iso: string) => new Date(iso).toLocaleDateString("pt-BR");
+
+// Direito de acesso e portabilidade sao os unicos que entregam copia do dado
+// (art. 18, II e V). Eliminacao, correcao e oposicao nao geram arquivo.
+const PEDE_COPIA = ["access", "portability"];
+
+const pedeCopia = (req: DsarRequest): boolean =>
+  PEDE_COPIA.includes(req.request_type) &&
+  (req.status === "pending" || req.status === "in_progress");
+
+const nomeDoArquivo = (req: DsarRequest, extensao: string) =>
+  `titular-${req.request_type}-${req.id.slice(0, 8)}.${extensao}`;
 
 /** Vermelho no prazo vencido: e o unico estado com consequencia legal. */
 function PrazoCell({ req }: { req: DsarRequest }) {
@@ -81,6 +94,7 @@ export default function DsarRequestsPage() {
     review,
     isReviewing,
   } = useAdminDsarRequests();
+  const [entregando, setEntregando] = useState<string | null>(null);
   const [emEdicao, setEmEdicao] = useState<string | null>(null);
   const [notas, setNotas] = useState("");
   const [evidencia, setEvidencia] = useState("");
@@ -89,6 +103,58 @@ export default function DsarRequestsPage() {
     setEmEdicao(req.id);
     setNotas(req.resolution_notes ?? "");
     setEvidencia(req.evidence_ref ?? "");
+  };
+
+  // A extracao so existe amarrada ao pedido: a edge confere que ele esta aberto,
+  // que e do titular e da empresa de quem pede, e recorta as linhas pela pessoa.
+  // `functions.invoke` descarta o corpo binario, entao a chamada vai por fetch.
+  const entregarCopia = async (req: DsarRequest, formato: "csv" | "json") => {
+    setEntregando(req.id);
+    try {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (!session) throw new Error("Sessão expirada: entre de novo para entregar a cópia.");
+
+      const url = `${import.meta.env.VITE_SUPABASE_URL as string}/functions/v1/export-data`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string,
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({
+          dsar_request_id: req.id,
+          type: "employees",
+          format: formato,
+        }),
+      });
+
+      if (!res.ok) {
+        const payload = await res.json().catch(() => null);
+        throw new Error(payload?.error ?? `A extração foi recusada (${res.status}).`);
+      }
+
+      const blob = await res.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = nomeDoArquivo(req, formato);
+      link.click();
+      URL.revokeObjectURL(link.href);
+
+      // A evidencia e o que fecha o prazo legal: sem ela o pedido fica sem prova.
+      setEvidencia(`exportacao ${link.download}`);
+      toast("Cópia entregue", {
+        description: `${link.download} foi baixado. A prova já está preenchida para você confirmar.`,
+      });
+    } catch (e) {
+      toast.error("Não foi possível entregar a cópia", {
+        description: e instanceof Error ? e.message : String(e),
+      });
+    } finally {
+      setEntregando(null);
+    }
   };
 
   const aplicar = async (id: string, status: "in_progress" | "fulfilled" | "rejected") => {
@@ -201,7 +267,7 @@ export default function DsarRequestsPage() {
                           </span>
                         )}
                       </TableCell>
-                      <TableCell className="text-sm">
+                      <TableCell className="py-1 text-sm">
                         {dsarTypeLabel(req.request_type)}
                         {req.details && (
                           <span
@@ -212,20 +278,25 @@ export default function DsarRequestsPage() {
                           </span>
                         )}
                       </TableCell>
-                      <TableCell className="whitespace-nowrap">
+                      <TableCell className="py-1 whitespace-nowrap">
                         <Badge variant="outline" className={STATUS_STYLE[req.status]}>
                           {DSAR_STATUS_LABEL[req.status]}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
+                      <TableCell className="text-muted-foreground py-1 text-sm whitespace-nowrap">
                         {dataBR(req.created_at)}
                       </TableCell>
                       <TableCell>
                         <PrazoCell req={req} />
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="py-1 text-right">
                         {req.status === "pending" || req.status === "in_progress" ? (
-                          <Button variant="outline" size="sm" onClick={() => abrirTriagem(req)}>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-8"
+                            onClick={() => abrirTriagem(req)}
+                          >
                             Triar
                           </Button>
                         ) : (
@@ -263,6 +334,36 @@ export default function DsarRequestsPage() {
                                 />
                               </div>
                             </div>
+                            {pedeCopia(req) && (
+                              <div className="border-border bg-background flex flex-wrap items-center gap-2 rounded-md border p-2">
+                                <span className="text-muted-foreground text-xs">
+                                  Entregar a cópia ao titular (só o dado desta pessoa):
+                                </span>
+                                <Button
+                                  size="sm"
+                                  variant="secondary"
+                                  className="h-7"
+                                  disabled={entregando === req.id}
+                                  onClick={() => entregarCopia(req, "csv")}
+                                >
+                                  {entregando === req.id ? (
+                                    <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                                  ) : (
+                                    <Download className="mr-1.5 h-3.5 w-3.5" />
+                                  )}
+                                  CSV
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="secondary"
+                                  className="h-7"
+                                  disabled={entregando === req.id}
+                                  onClick={() => entregarCopia(req, "json")}
+                                >
+                                  JSON
+                                </Button>
+                              </div>
+                            )}
                             <div className="flex flex-wrap gap-2">
                               <Button
                                 size="sm"

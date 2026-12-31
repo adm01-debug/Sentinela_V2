@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 /**
  * Linha do tempo forense unificada.
  *
- * O detalhe do colaborador mostra cada fonte numa aba propria (acoes, infracoes,
+ * O detalhe do funcionário mostra cada fonte numa aba propria (acoes, infracoes,
  * capturas). Para investigar um incidente o RH/juridico precisa da historia em
  * ordem cronologica, com a origem de cada evento — e o que este hook monta.
  *
@@ -29,7 +29,7 @@ export interface ForensicTimeline {
   eventos: ForensicEvent[];
   /** Motivo de cada fonte que nao respondeu, na ordem das fontes consultadas. */
   falhas: string[];
-  filtros: { colaborador: string | null };
+  filtros: { funcionário: string | null };
 }
 
 const SEVERIDADES = ["low", "medium", "high", "critical"] as const;
@@ -106,7 +106,7 @@ async function dlp(employeeName: string, janela: number): Promise<Fonte> {
       id: `dlp:${row.id}`,
       fonte: "dlp" as const,
       quando: row.detected_at,
-      titulo: row.classifier_code ?? "Classificador nao informado",
+      titulo: row.classifier_code ?? "Classificador não informado",
       detalhe: [row.action_taken, row.match_summary].filter(Boolean).join(" · ") || null,
       severidade: severidade(row.severity),
     })),
@@ -129,7 +129,7 @@ async function capturas(employeeName: string, janela: number): Promise<Fonte> {
       fonte: "capturas" as const,
       quando: row.captured_at,
       titulo: row.app_name ?? "Captura de tela",
-      detalhe: row.window_title ?? (row.redacted ? "conteudo mascarado" : null),
+      detalhe: row.window_title ?? (row.redacted ? "conteúdo mascarado" : null),
       severidade: null,
     })),
   };
@@ -159,7 +159,7 @@ async function sessoes(employeeName: string, janela: number): Promise<Fonte> {
       id: `sessao:${row.id}`,
       fonte: "sessoes" as const,
       quando: row.last_activity,
-      titulo: [row.device, row.browser].filter(Boolean).join(" · ") || "Sessao sem identificacao",
+      titulo: [row.device, row.browser].filter(Boolean).join(" · ") || "Sessão sem identificação",
       detalhe: row.ip_address,
       severidade: null,
     })),
@@ -174,7 +174,7 @@ export function useForensicTimeline(
   return useQuery({
     queryKey: ["forensic-timeline", employeeId, employeeName, janela],
     queryFn: async (): Promise<ForensicTimeline> => {
-      if (!employeeId) throw new Error("Colaborador sem id");
+      if (!employeeId) throw new Error("Funcionário sem id");
 
       const consultas: Promise<Fonte>[] = [ações(employeeId, janela)];
       if (employeeName) {
@@ -196,7 +196,7 @@ export function useForensicTimeline(
       return {
         eventos: fontes.flatMap((f) => f.eventos).sort(ordenar),
         falhas,
-        filtros: { colaborador: employeeName ?? null },
+        filtros: { funcionário: employeeName ?? null },
       };
     },
     enabled: !!employeeId,

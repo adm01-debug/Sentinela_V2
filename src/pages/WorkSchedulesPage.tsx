@@ -1,3 +1,4 @@
+import { format, parseISO } from "date-fns";
 import {
   Clock,
   Plus,
@@ -5,7 +6,6 @@ import {
   Trash2,
   Users,
   Calendar,
-  Search,
   CheckCircle,
   XCircle,
   Loader2,
@@ -46,6 +46,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkSchedulesPage, formatWorkDays, WEEKDAYS } from "@/hooks/useWorkSchedulesPage";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const rotuloSituacao: Record<string, string> = {
   vigente: "Vigente nesta data",
   substituida: "Fora de vigência",
@@ -125,11 +126,11 @@ export default function WorkSchedulesPage() {
         showBackButton={false}
         actions={
           <div className="flex gap-2">
-            <Button variant="outline" onClick={openAssignDialog} className="h-9 gap-2">
+            <Button size="sm" variant="outline" onClick={openAssignDialog} className="gap-2">
               <Users className="h-4 w-4" />
               Atribuir
             </Button>
-            <Button onClick={openCreateScheduleDialog} className="h-9 gap-2">
+            <Button size="sm" onClick={openCreateScheduleDialog} className="gap-2">
               <Plus className="h-4 w-4" />
               Nova Escala
             </Button>
@@ -169,15 +170,12 @@ export default function WorkSchedulesPage() {
         </Card>
       </div>
 
-      <div className="relative max-w-md">
-        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-        <Input
-          placeholder="Buscar escalas..."
-          className="pl-9"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-      </div>
+      <SearchInput
+        className="max-w-md"
+        value={searchTerm}
+        onChange={(v) => setSearchTerm(v)}
+        placeholder="Buscar escalas..."
+      />
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
@@ -221,16 +219,16 @@ export default function WorkSchedulesPage() {
                       <div className="flex gap-1">
                         <Button
                           variant="ghost"
-                          size="icon"
-                          className="h-8 w-8"
+                          size="icon-sm"
+                          className=""
                           onClick={() => openEditScheduleDialog(s)}
                         >
                           <Edit className="h-3 w-3" />
                         </Button>
                         <Button
                           variant="ghost"
-                          size="icon"
-                          className="h-8 w-8"
+                          size="icon-sm"
+                          className=""
                           onClick={() => openDeleteDialog(s)}
                         >
                           <Trash2 className="h-3 w-3" />
@@ -282,7 +280,7 @@ export default function WorkSchedulesPage() {
               </div>
               <p className="text-muted-foreground pb-2 text-sm">
                 {funcionariosComVigente} de {Object.keys(vigentesPorFuncionario).length}{" "}
-                funcionário(s) com escala vigente em {dataVigente}.
+                funcionários com escala válida em {format(parseISO(dataVigente), "dd/MM/yyyy")}.
               </p>
             </CardContent>
           </Card>
@@ -315,13 +313,17 @@ export default function WorkSchedulesPage() {
                       {es.schedule_name || "Escala removida"}
                     </p>
                     <p className="text-muted-foreground text-xs">
-                      A partir de {es.effective_from}
-                      {es.effective_until ? ` até ${es.effective_until}` : ""}
+                      A partir de {format(parseISO(es.effective_from), "dd/MM/yyyy")}
+                      {es.effective_until
+                        ? ` até ${format(parseISO(es.effective_until), "dd/MM/yyyy")}`
+                        : ""}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
                     {vigentesPorFuncionario[es.employee_id]?.id === es.id && (
-                      <span className="text-xs text-green-600">Vale em {dataVigente}</span>
+                      <span className="text-success-text text-xs">
+                        Válida em {format(parseISO(dataVigente), "dd/MM/yyyy")}
+                      </span>
                     )}
                     <Button
                       variant="outline"
@@ -563,12 +565,16 @@ export default function WorkSchedulesPage() {
             </AlertDialogTitle>
             <AlertDialogDescription>
               Esta ação é irreversível. A escala será removida e deixará de valer para os
-              colaboradores atribuídos a ela.
+              funcionários atribuídos a ela.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeleteSchedule} disabled={isDeletingSchedule}>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={handleDeleteSchedule}
+              disabled={isDeletingSchedule}
+            >
               Excluir
             </AlertDialogAction>
           </AlertDialogFooter>

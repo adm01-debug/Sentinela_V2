@@ -10,7 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
  * nenhum produtor; ler dela deixava os heatmaps sempre vazios.
  *
  * O RLS de `settings_audit_log` libera SELECT apenas para admin (policy
- * "Admins can view audit log"), entao um colaborador comum recebe lista vazia
+ * "Admins can view audit log"), entao um funcionário comum recebe lista vazia
  * em vez de erro.
  */
 export interface ActivityHeatmapPoint {

@@ -133,7 +133,7 @@ export function useAIAnalysisPage() {
       const anomalies = Array.isArray(analysis.anomalies) ? (analysis.anomalies as string[]) : [];
       const insights = [
         ...(typeof productivity?.score === "number"
-          ? [`Score de produtividade: ${productivity.score}%`]
+          ? [`Pontuação de produtividade: ${productivity.score}%`]
           : []),
         ...anomalies,
       ];
@@ -152,7 +152,7 @@ export function useAIAnalysisPage() {
       if (insertError) throw insertError;
     },
     onSuccess: () => {
-      toast({ title: "Analise concluida!" });
+      toast({ title: "Análise concluída!" });
       refetch();
       setIsAnalyzing(false);
     },

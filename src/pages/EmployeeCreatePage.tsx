@@ -113,7 +113,7 @@ export default function EmployeeCreatePage() {
                     <FileText className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <textarea 
                       id="notes" 
-                      className="min-h-[100px] w-full rounded-md border border-input bg-transparent px-10 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                      className="min-h-[100px] w-full rounded-md border border-input bg-transparent px-10 py-2 text-base md:text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                       placeholder="Informações adicionais..."
                       {...register('notes')}
                     />

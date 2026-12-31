@@ -8,6 +8,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { StatCard } from "@/components/StatCard";
+import { formatNumber } from "@/lib/utils/number";
 
 export interface EmployeeStatsData {
   productivity: number;
@@ -42,7 +43,7 @@ export function EmployeeStatsPanel({
     return (
       <div
         role="alert"
-        className="bg-card text-muted-foreground flex flex-col items-center gap-2 rounded-lg border p-12 text-center"
+        className="bg-card text-muted-foreground flex flex-col items-center gap-2 rounded-md border p-12 text-center"
       >
         <AlertCircle className="text-destructive h-6 w-6" aria-hidden="true" />
         <span>Não foi possível carregar as estatísticas deste funcionário.</span>
@@ -62,7 +63,7 @@ export function EmployeeStatsPanel({
 
   if (!stats) {
     return (
-      <div className="bg-card text-muted-foreground rounded-lg border p-12 text-center">
+      <div className="bg-card text-muted-foreground rounded-md border p-12 text-center">
         Sem estatísticas no período ({periodLabel}).
       </div>
     );
@@ -92,7 +93,7 @@ export function EmployeeStatsPanel({
         />
         <StatCard
           title="Média de horas por dia"
-          value={`${stats.avgHoursPerDay}h`}
+          value={`${formatNumber(stats.avgHoursPerDay, { maximumFractionDigits: 1 })}h`}
           icon={Clock}
           iconColor="bg-info/10 text-info"
           accentColor="info"
@@ -108,8 +109,8 @@ export function EmployeeStatsPanel({
         />
         <StatCard
           title="Teclas registradas"
-          // Numero puro: o StatCard anima o valor com `parseFloat`, e o
-          // separador de milhar pt-BR ("12.345") seria lido como 12,345.
+          // Numero puro: o StatCard formata em pt-BR ("12.345"); mandar o
+          // texto pronto duplicaria a formatacao se ela mudasse.
           value={stats.totalKeystrokes}
           icon={Keyboard}
           iconColor="bg-accent/10 text-accent"

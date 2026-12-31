@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, act, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MemoryRouter } from "react-router-dom";
 import type { ReactNode } from "react";
 import {
   EMPTY_EXEMPTION_FORM,
@@ -162,7 +163,11 @@ const wrapper = ({ children }: { children: ReactNode }) => {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false, gcTime: 0 }, mutations: { retry: false } },
   });
-  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+  return (
+    <MemoryRouter>
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+    </MemoryRouter>
+  );
 };
 
 describe("usePolicyExemptionsPage", () => {
@@ -252,7 +257,7 @@ describe("usePolicyExemptionsPage", () => {
 
     expect(writes.filter((w) => w.method === "insert")).toHaveLength(0);
     expect(toastMock).toHaveBeenCalledWith(
-      expect.objectContaining({ title: "Selecione o funcionario", variant: "destructive" })
+      expect.objectContaining({ title: "Selecione o funcionário", variant: "destructive" })
     );
   });
 
@@ -272,8 +277,8 @@ describe("usePolicyExemptionsPage", () => {
     await waitFor(() =>
       expect(toastMock).toHaveBeenCalledWith(
         expect.objectContaining({
-          title: "Erro ao registrar isencao",
-          description: expect.stringContaining("ja tem isencao"),
+          title: "Erro ao registrar isenção",
+          description: expect.stringContaining("já tem isenção"),
         })
       )
     );

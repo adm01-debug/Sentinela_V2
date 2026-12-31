@@ -1,16 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  Plus,
-  Clock,
-  ListTodo,
-  Search,
-  CheckCircle2,
-  Circle,
-  Timer,
-  Pencil,
-  Trash2,
-} from "lucide-react";
+import { Plus, Clock, ListTodo, CheckCircle2, Circle, Timer, Pencil, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { ErrorEmptyState } from "@/components/EmptyStates";
@@ -45,7 +35,9 @@ import {
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { ListSkeleton } from "@/components/skeletons";
+import { label, PROJECT_STATUS, TASK_PRIORITY } from "@/constants/labels";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const statusColors: Record<string, string> = {
   active: "bg-success/10 text-success",
   completed: "bg-info/10 text-info",
@@ -292,7 +284,7 @@ function ProjectsPage() {
   return (
     <>
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Projetos & Tarefas</h1>
             <p className="text-muted-foreground">Gerencie projetos e rastreie tempo por tarefa</p>
@@ -364,15 +356,12 @@ function ProjectsPage() {
           </Dialog>
         </div>
 
-        <div className="relative max-w-md">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
-            placeholder="Buscar projeto..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
-          />
-        </div>
+        <SearchInput
+          className="max-w-md"
+          value={search}
+          onChange={(v) => setSearch(v)}
+          placeholder="Buscar projeto..."
+        />
 
         <div className="grid gap-4 lg:grid-cols-3">
           {/* Projects list */}
@@ -412,8 +401,8 @@ function ProjectsPage() {
                             <p className="text-muted-foreground text-xs">{project.client_name}</p>
                           )}
                           <div className="mt-2 flex items-center gap-2">
-                            <Badge className={`text-[10px] ${statusColors[project.status] || ""}`}>
-                              {project.status}
+                            <Badge className={`text-xs ${statusColors[project.status] || ""}`}>
+                              {label(PROJECT_STATUS, project.status)}
                             </Badge>
                             <span className="text-muted-foreground flex items-center gap-1 text-xs">
                               <Clock className="h-3 w-3" /> {hours}h{" "}
@@ -429,8 +418,8 @@ function ProjectsPage() {
                         >
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="h-7 w-7"
+                            size="icon-sm"
+                            className=""
                             onClick={() =>
                               setEditingProject({
                                 ...project,
@@ -442,8 +431,8 @@ function ProjectsPage() {
                           </Button>
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="text-destructive hover:text-destructive h-7 w-7"
+                            size="icon-sm"
+                            className="text-destructive hover:text-destructive"
                             onClick={() => setDeletingProjectId(project.id)}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -462,7 +451,7 @@ function ProjectsPage() {
 
           {/* Tasks */}
           <div className="space-y-4 lg:sticky lg:top-4 lg:col-span-2 lg:self-start">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="flex items-center gap-2 text-lg font-semibold">
                 <ListTodo className="h-5 w-5" />
                 Tarefas{projetoAtivo ? ` (${tasks.length})` : ""}
@@ -592,10 +581,8 @@ function ProjectsPage() {
                                 )}
                               </div>
                               <div className="flex items-center gap-2">
-                                <Badge
-                                  className={`text-[10px] ${priorityColors[task.priority] || ""}`}
-                                >
-                                  {task.priority}
+                                <Badge className={`text-xs ${priorityColors[task.priority] || ""}`}>
+                                  {label(TASK_PRIORITY, task.priority)}
                                 </Badge>
                                 {task.estimated_hours && (
                                   <span className="text-muted-foreground text-xs">
@@ -604,8 +591,8 @@ function ProjectsPage() {
                                 )}
                                 <Button
                                   variant="ghost"
-                                  size="icon"
-                                  className="text-destructive hover:text-destructive h-6 w-6"
+                                  size="icon-sm"
+                                  className="text-destructive hover:text-destructive"
                                   onClick={() => setDeletingTaskId(task.id)}
                                 >
                                   <Trash2 className="h-3 w-3" />
@@ -740,7 +727,7 @@ function ProjectsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => deletingProjectId && deleteProject.mutate(deletingProjectId)}
             >
               Excluir
@@ -766,7 +753,7 @@ function ProjectsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => deletingTaskId && deleteTask.mutate(deletingTaskId)}
             >
               Excluir

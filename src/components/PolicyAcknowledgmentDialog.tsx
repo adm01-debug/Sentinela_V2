@@ -221,7 +221,7 @@ function PolicyAcknowledgmentDialogBase({
       // Upload photo to storage
       // A policy de storage exige que o arquivo fique em "<auth.uid()>/<arquivo>".
       if (!user?.id) {
-        throw new Error("Sessao sem usuario para registrar o aceite");
+        throw new Error("Sessão sem usuário para registrar o aceite");
       }
       const fileName = `${user.id}/${employeeName.replace(/\s+/g, "-")}-${Date.now()}.jpg`;
       const { error: uploadError } = await supabase.storage
@@ -364,12 +364,16 @@ function PolicyAcknowledgmentDialogBase({
                     Obtendo localização...
                   </span>
                 ) : locationError ? (
-                  <span className="text-destructive flex items-center gap-1">
-                    {locationError}
-                    <Button variant="ghost" size="sm" className="h-auto p-1" onClick={getLocation}>
-                      <RefreshCw className="h-3 w-3" />
+                  <div className="space-y-2">
+                    <p className="text-destructive">{locationError}</p>
+                    <p className="text-muted-foreground text-xs">
+                      Libere a localização no navegador e tente de novo.
+                    </p>
+                    <Button variant="outline" size="sm" className="h-9 gap-1" onClick={getLocation}>
+                      <RefreshCw className="h-4 w-4" />
+                      Tentar de novo
                     </Button>
-                  </span>
+                  </div>
                 ) : location ? (
                   <span className="text-muted-foreground truncate">{location.address}</span>
                 ) : null}
@@ -417,7 +421,7 @@ function PolicyAcknowledgmentDialogBase({
           {step === "camera" && !cameraError && (
             <Button onClick={capturePhoto} className="w-full gap-2" disabled={!location}>
               <Camera className="h-4 w-4" />
-              Capturar Foto
+              {location ? "Capturar Foto" : "Aguardando localização…"}
             </Button>
           )}
 

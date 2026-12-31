@@ -87,7 +87,7 @@ describe("GeofenceOccupancyMap", () => {
 
     renderMap();
 
-    expect(await screen.findByText("1 pessoa(s) dentro no ultimo check.")).toBeTruthy();
+    expect(await screen.findByText("1 pessoa(s) dentro no último check.")).toBeTruthy();
     expect(screen.getByRole("listitem")).toBeTruthy();
     expect(screen.queryByText(/sem evento anterior com coordenada/)).toBeNull();
   });
@@ -111,7 +111,7 @@ describe("GeofenceOccupancyMap", () => {
 
     expect(
       await screen.findByText(
-        /1 funcionario\(s\) estao dentro, mas sem evento anterior com coordenada/
+        /1 funcionário\(s\) estão dentro, mas sem evento anterior com coordenada/
       )
     ).toBeTruthy();
   });

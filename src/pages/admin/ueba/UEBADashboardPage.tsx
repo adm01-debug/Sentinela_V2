@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Brain, RefreshCw, Settings, TrendingUp, Users, AlertTriangle } from "lucide-react";
+import { RefreshCw, Settings, TrendingUp, Users, AlertTriangle } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -12,6 +12,7 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
@@ -37,9 +38,9 @@ export const UEBADashboardPage = () => {
         body: { period: "24h" },
       });
       if (error) throw error;
-      toast.success("Risk scores recalculated");
+      toast.success("Pontuações de risco recalculadas");
     } catch (e) {
-      toast.error("Failed to recalculate", {
+      toast.error("Não foi possível recalcular", {
         description: e instanceof Error ? e.message : "Unknown",
       });
     } finally {
@@ -58,40 +59,36 @@ export const UEBADashboardPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold tracking-tight">
-              <Brain className="text-primary h-6 w-6" />
-              UEBA — Análise Comportamental
-            </h1>
-            <p className="text-muted-foreground text-sm">
-              Detecção de anomalias com Half-Space Trees + Z-score multi-feature
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Button
-              onClick={handleRecalculate}
-              disabled={recalculating}
-              variant="outline"
-              size="sm"
-              className="gap-2"
-            >
-              <RefreshCw className={`h-4 w-4 ${recalculating ? "animate-spin" : ""}`} />
-              Recalcular
-            </Button>
-            <Button
-              onClick={() => navigate("/admin/ueba/settings")}
-              variant="outline"
-              size="sm"
-              className="gap-2"
-            >
-              <Settings className="h-4 w-4" />
-              Configurações
-            </Button>
-          </div>
-        </div>
+        <PageHeader
+          title="UEBA — Análise Comportamental"
+          showBackButton={false}
+          description="Detecção de anomalias com Half-Space Trees + Z-score multi-feature"
+          actions={
+            <div className="flex gap-2">
+              <Button
+                onClick={handleRecalculate}
+                disabled={recalculating}
+                variant="outline"
+                size="sm"
+                className="gap-2"
+              >
+                <RefreshCw className={`h-4 w-4 ${recalculating ? "animate-spin" : ""}`} />
+                Recalcular
+              </Button>
+              <Button
+                onClick={() => navigate("/admin/ueba/settings")}
+                variant="outline"
+                size="sm"
+                className="gap-2"
+              >
+                <Settings className="h-4 w-4" />
+                Configurações
+              </Button>
+            </div>
+          }
+        />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
           {RISK_LEVEL_ORDER.map((lvl) => {
             const meta = getLevelMeta(lvl);
             const count = users.filter((u) => u.level === lvl).length;
@@ -111,7 +108,7 @@ export const UEBADashboardPage = () => {
           })}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 lg:grid-cols-3">
           <Card className="lg:col-span-2">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-sm font-medium">
@@ -169,11 +166,11 @@ export const UEBADashboardPage = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                     <XAxis
                       dataKey="label"
-                      tick={{ fill: colors.muted, fontSize: 11 }}
+                      tick={{ fill: colors.muted, fontSize: 12 }}
                       stroke={colors.border}
                     />
                     <YAxis
-                      tick={{ fill: colors.muted, fontSize: 11 }}
+                      tick={{ fill: colors.muted, fontSize: 12 }}
                       stroke={colors.border}
                       allowDecimals={false}
                     />

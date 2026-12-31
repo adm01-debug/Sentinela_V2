@@ -6,7 +6,7 @@
  * "Ver Políticas de Monitoramento" durante o aceite obrigatório e caça no catch-all
  * do 404. A tela de administração (`/admin/monitoring-policies`) não serve de
  * destino: fica sob `AdminGuard` e o `monitoring_settings` tem RLS só para admin,
- * então quem precisa ler a política (o colaborador monitorado) não consegue abrir.
+ * então quem precisa ler a política (o funcionário monitorado) não consegue abrir.
  *
  * Por isso o conteúdo aqui é fixo e público: é a declaração de transparência, não
  * a configuração operacional. A configuração real (intervalo de captura, apps,
@@ -53,7 +53,7 @@ const sections: Section[] = [
     icon: MapPin,
     title: "Localização",
     paragraphs: [
-      "O registro de localização só ocorre quando a empresa habilita essa opção e o colaborador autoriza expressamente no momento do aceite. É usado para validar acessos remotos e pontos de trabalho, nunca para rastreamento fora do expediente.",
+      "O registro de localização só ocorre quando a empresa habilita essa opção e o funcionário autoriza expressamente no momento do aceite. É usado para validar acessos remotos e pontos de trabalho, nunca para rastreamento fora do expediente.",
     ],
   },
   {
@@ -114,7 +114,7 @@ export default function MonitoringPoliciesPage() {
           ))}
         </div>
 
-        <div className="bg-muted/50 mt-6 flex items-start gap-3 rounded-lg border p-4">
+        <div className="bg-muted/50 mt-6 flex items-start gap-3 rounded-md border p-4">
           <Lock className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
           <p className="text-muted-foreground text-sm">
             As informações coletadas são tratadas como confidenciais, com controle de acesso por

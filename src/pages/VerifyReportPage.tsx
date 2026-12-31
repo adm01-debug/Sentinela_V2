@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { supabase } from "@/integrations/supabase/client";
+import { label, REPORT_TYPE } from "@/constants/labels";
 
 interface VerificationResponse {
   found: boolean;
@@ -105,7 +106,7 @@ export default function VerifyReportPage() {
           <ShieldCheck className="text-primary h-6 w-6" aria-hidden />
         </div>
         <h1 className="text-2xl font-bold tracking-tight">Verificar integridade de relatório</h1>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-base md:text-sm">
           Informe o ID do relatório impresso no rodapé do PDF. Opcionalmente, cole a assinatura
           SHA-256 completa da última página para verificação estrita.
         </p>
@@ -133,7 +134,7 @@ export default function VerifyReportPage() {
               placeholder="Cole aqui os 64 caracteres da assinatura"
               value={expected}
               onChange={(e) => setExpected(e.target.value)}
-              className="font-mono text-xs"
+              className="font-mono text-base md:text-xs"
               autoComplete="off"
             />
           </div>
@@ -193,17 +194,17 @@ export default function VerifyReportPage() {
             aria-hidden
             className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.08]"
           >
-            <span className="text-success rotate-[-24deg] text-[6rem] font-black tracking-widest whitespace-nowrap select-none">
+            <span className="text-success rotate-[-24deg] text-5xl font-black tracking-widest whitespace-nowrap select-none">
               VERIFICADO
             </span>
           </div>
           {/* Selo circular no canto */}
-          <div className="border-success/70 text-success/80 pointer-events-none absolute top-4 right-4 flex h-20 w-20 rotate-[-12deg] items-center justify-center rounded-full border-4 text-center text-[10px] leading-tight font-black tracking-wider uppercase">
+          <div className="border-success/70 text-success pointer-events-none absolute top-4 right-4 flex h-20 w-20 rotate-[-12deg] items-center justify-center rounded-full border-4 text-center text-xs leading-tight font-black tracking-wider uppercase">
             Sentinela
             <br />
             Autêntico
             <br />
-            <span className="text-[8px] font-bold">
+            <span className="text-xs font-bold">
               {row.created_at ? format(new Date(row.created_at), "dd/MM/yy") : "—"}
             </span>
           </div>
@@ -228,7 +229,7 @@ export default function VerifyReportPage() {
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Tipo:</span>
-              <span>{row.report_type}</span>
+              <span>{label(REPORT_TYPE, row.report_type)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Eventos:</span>
@@ -256,7 +257,7 @@ export default function VerifyReportPage() {
                 <div className="text-muted-foreground mb-1 text-xs">
                   SHA-256 informado, confirmado pelo registro:
                 </div>
-                <div className="bg-muted rounded p-2 font-mono text-[10px] break-all">
+                <div className="bg-muted rounded-sm p-2 font-mono text-xs break-all">
                   {expected.trim().toLowerCase()}
                 </div>
               </div>

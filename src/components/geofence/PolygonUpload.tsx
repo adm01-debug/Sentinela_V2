@@ -133,7 +133,7 @@ export function PolygonUpload({ isOpen, onClose, onUpload }: PolygonUploadProps)
 
         <div className="grid gap-4 py-4">
           <div 
-            className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+            className={`border-2 border-dashed rounded-md p-8 text-center transition-colors ${
               dragActive ? 'border-primary bg-primary/5' : 'border-muted'
             }`}
             onDragEnter={handleDrag}
@@ -169,7 +169,7 @@ export function PolygonUpload({ isOpen, onClose, onUpload }: PolygonUploadProps)
             <Label htmlFor="json-input">Conteúdo JSON</Label>
             <textarea
               id="json-input"
-              className="flex min-h-[150px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 font-mono"
+              className="flex min-h-[150px] w-full rounded-md border border-input bg-background px-3 py-2 text-base md:text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 font-mono"
               placeholder='[[ -46.6, -23.5 ], [ -46.7, -23.6 ], ...]'
               value={jsonInput}
               onChange={(e) => setJsonInput(e.target.value)}

@@ -23,7 +23,7 @@ export const AttritionRiskCard = ({ assessment }: AttritionRiskCardProps) => {
 
   return (
     <div
-      className="mt-3 rounded-lg border p-3"
+      className="mt-3 rounded-md border p-3"
       data-testid="attrition-risk-card"
       data-level={assessment.level}
     >

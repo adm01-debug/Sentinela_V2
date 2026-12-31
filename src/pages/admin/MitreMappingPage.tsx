@@ -7,7 +7,6 @@ import {
   Pencil,
   Plus,
   RefreshCw,
-  Search,
   ShieldCheck,
   Target,
   Trash2,
@@ -57,6 +56,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
 import { useMitreTechniques } from "@/hooks/useMitreTechniques";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   INCIDENT_TYPES,
   INCIDENT_TYPE_LABEL,
@@ -93,6 +93,7 @@ export default function MitreMappingPage() {
         description="Vincule as técnicas do framework a incidentes DLP e violações de política para saber quais ameaças já apareceram na empresa."
         actions={
           <div className="flex gap-2">
+            showBackButton={false}
             <Button variant="outline" onClick={page.refetchAll} disabled={page.isLoading}>
               <RefreshCw
                 className={page.isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"}
@@ -228,15 +229,11 @@ export default function MitreMappingPage() {
                   {page.visibleMappings.length} de {page.mappings.length} classificações
                 </CardDescription>
               </div>
-              <div className="relative">
-                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                <Input
-                  className="w-[280px] pl-9"
-                  placeholder="Buscar por incidente, técnica ou observação"
-                  value={page.term}
-                  onChange={(event) => page.setTerm(event.target.value)}
-                />
-              </div>
+              <SearchInput
+                value={page.term}
+                onChange={(v) => page.setTerm(v)}
+                placeholder="Buscar por incidente, técnica ou observação"
+              />
             </CardHeader>
             <CardContent className="p-0">
               {page.visibleMappings.length === 0 ? (
@@ -347,15 +344,11 @@ export default function MitreMappingPage() {
                 </CardDescription>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <div className="relative">
-                  <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                  <Input
-                    className="w-[220px] pl-9"
-                    placeholder="Buscar técnica ou tática"
-                    value={page.techniqueTerm}
-                    onChange={(event) => page.setTechniqueTerm(event.target.value)}
-                  />
-                </div>
+                <SearchInput
+                  value={page.techniqueTerm}
+                  onChange={(v) => page.setTechniqueTerm(v)}
+                  placeholder="Buscar técnica ou tática"
+                />
                 <Select
                   value={page.tactic || "all"}
                   onValueChange={(value) => page.setTactic(value === "all" ? "" : value)}
@@ -447,7 +440,7 @@ export default function MitreMappingPage() {
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4">
               <div className="space-y-2">
                 <Label htmlFor="mitre-incident-type">Tipo de incidente</Label>
                 <Select
@@ -591,7 +584,9 @@ export default function MitreMappingPage() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remover classificação?</AlertDialogTitle>
+            <AlertDialogTitle>
+              Remover a classificação {page.removing?.technique_id} deste incidente?
+            </AlertDialogTitle>
             <AlertDialogDescription>
               A técnica deixa de contar para este incidente e a cobertura por tática é recalculada.
               O incidente em si não é alterado.
@@ -599,10 +594,7 @@ export default function MitreMappingPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={page.handleRemove}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
+            <AlertDialogAction variant="destructive" onClick={page.handleRemove}>
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -35,10 +35,9 @@ export function BackButton({ className, label = 'Voltar', fallbackPath }: BackBu
         <TooltipTrigger asChild>
           <Button
             variant="ghost"
-            size="sm"
+            size="icon-sm"
             onClick={handleBack}
-            className={cn(
-              'h-8 gap-1.5 px-2 text-muted-foreground hover:text-foreground hover:bg-muted transition-all active:scale-95 group',
+            className={cn("gap-1.5 px-2 text-muted-foreground hover:text-foreground hover:bg-muted transition-all active:scale-95 group",
               className
             )}
             aria-label={label}
@@ -48,7 +47,7 @@ export function BackButton({ className, label = 'Voltar', fallbackPath }: BackBu
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom">
-          <p className="text-[10px]">Atalho: Esc</p>
+          <p className="text-xs">Atalho: Esc</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

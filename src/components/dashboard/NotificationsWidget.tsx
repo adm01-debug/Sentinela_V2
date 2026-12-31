@@ -70,7 +70,7 @@ export function NotificationsWidget({
             {notifications.map((n) => (
               <div
                 key={n.id}
-                className={`rounded-lg border p-3 ${typeColors[n.type]} ${!n.read ? "ring-primary/20 ring-2" : "opacity-75"}`}
+                className={`rounded-md border p-3 ${typeColors[n.type]} ${!n.read ? "ring-primary/20 ring-2" : "opacity-75"}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1">
@@ -81,8 +81,8 @@ export function NotificationsWidget({
                     {!n.read && (
                       <Button
                         variant="ghost"
-                        size="icon"
-                        className="h-6 w-6"
+                        size="icon-sm"
+                        className=""
                         onClick={() => onMarkRead?.(n.id)}
                       >
                         <Check className="h-3 w-3" />
@@ -90,8 +90,8 @@ export function NotificationsWidget({
                     )}
                     <Button
                       variant="ghost"
-                      size="icon"
-                      className="h-6 w-6"
+                      size="icon-sm"
+                      className=""
                       onClick={() => onDismiss?.(n.id)}
                     >
                       <X className="h-3 w-3" />

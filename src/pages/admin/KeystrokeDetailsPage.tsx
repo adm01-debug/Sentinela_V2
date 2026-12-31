@@ -1,12 +1,4 @@
-import {
-  Activity,
-  AlertCircle,
-  Clock,
-  Keyboard,
-  RefreshCw,
-  Search,
-  ShieldAlert,
-} from "lucide-react";
+import { Activity, AlertCircle, Clock, Keyboard, RefreshCw, ShieldAlert } from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
@@ -32,6 +24,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   KEYSTROKE_LIMIT,
   formatKeystroke,
@@ -79,6 +72,7 @@ export default function KeystrokeDetailsPage() {
             Atualizar
           </Button>
         }
+        showBackButton={false}
       />
 
       <Card>
@@ -152,16 +146,11 @@ export default function KeystrokeDetailsPage() {
           <div className="flex flex-wrap items-end gap-4">
             <div className="min-w-[200px] flex-1 space-y-2">
               <Label htmlFor="keystroke-key">Buscar tecla</Label>
-              <div className="relative">
-                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                <Input
-                  id="keystroke-key"
-                  className="pl-9"
-                  placeholder="Ex.: Enter, Ctrl, a"
-                  value={key}
-                  onChange={(event) => setKey(event.target.value)}
-                />
-              </div>
+              <SearchInput
+                value={key}
+                onChange={(v) => setKey(v)}
+                placeholder="Ex.: Enter, Ctrl, a"
+              />
             </div>
             <div className="flex items-center gap-2 pb-2">
               <Switch
@@ -276,7 +265,7 @@ export default function KeystrokeDetailsPage() {
                 {entries.map((entry) => (
                   <TableRow key={entry.id}>
                     <TableCell className="font-mono text-xs whitespace-nowrap">
-                      {format(new Date(entry.recorded_at), "dd/MM HH:mm:ss")}
+                      {format(new Date(entry.recorded_at), "dd/MM/yyyy HH:mm:ss")}
                     </TableCell>
                     <TableCell>{entry.employee_name}</TableCell>
                     <TableCell>
@@ -288,7 +277,7 @@ export default function KeystrokeDetailsPage() {
                       )}
                     </TableCell>
                     <TableCell>
-                      <kbd className="bg-muted rounded border px-2 py-0.5 font-mono text-xs">
+                      <kbd className="bg-muted rounded-sm border px-2 py-0.5 font-mono text-xs">
                         {formatKeystroke(entry)}
                       </kbd>
                     </TableCell>

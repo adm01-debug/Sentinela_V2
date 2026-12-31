@@ -179,8 +179,8 @@ export default function MobileMonitoringPage() {
             Frota completa de dispositivos
           </CardTitle>
           <CardDescription>
-            Computadores e aparelhos moveis com o agente instalado, cruzados com os alertas de
-            seguranca registrados hoje.
+            Computadores e aparelhos móveis com o agente instalado, cruzados com os alertas de
+            segurança registrados hoje.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -190,30 +190,30 @@ export default function MobileMonitoringPage() {
             </div>
           ) : !deviceStats ? (
             <p className="text-muted-foreground py-6 text-center text-sm">
-              Nao foi possivel carregar as estatisticas de dispositivos.
+              Não foi possível carregar as estatísticas de dispositivos.
             </p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <div className="rounded-lg border p-4">
+              <div className="rounded-md border p-4">
                 <p className="text-muted-foreground text-xs">Total de dispositivos</p>
                 <p className="text-2xl font-semibold">{deviceStats.totalDevices}</p>
                 <p className="text-muted-foreground mt-1 text-xs">
-                  {deviceStats.desktops} computadores · {deviceStats.mobiles} moveis
+                  {deviceStats.desktops} computadores · {deviceStats.mobiles} móveis
                 </p>
               </div>
-              <div className="rounded-lg border p-4">
+              <div className="rounded-md border p-4">
                 <p className="text-muted-foreground text-xs">Online agora</p>
                 <p className="text-2xl font-semibold">{deviceStats.online}</p>
                 <p className="text-muted-foreground mt-1 text-xs">
                   {deviceStats.offline} sem sinal
                 </p>
               </div>
-              <div className="rounded-lg border p-4">
+              <div className="rounded-md border p-4">
                 <p className="text-muted-foreground text-xs">Alertas hoje</p>
                 <p className="text-2xl font-semibold">{deviceStats.alertsToday}</p>
-                <p className="text-muted-foreground mt-1 text-xs">violacoes de seguranca</p>
+                <p className="text-muted-foreground mt-1 text-xs">violações de segurança</p>
               </div>
-              <div className="rounded-lg border p-4">
+              <div className="rounded-md border p-4">
                 <p className="text-muted-foreground text-xs">Bloqueios</p>
                 <p className="text-2xl font-semibold">{deviceStats.blockedAttempts}</p>
                 <p className="text-muted-foreground mt-1 text-xs">tentativas barradas</p>
@@ -262,7 +262,7 @@ export default function MobileMonitoringPage() {
             <Input
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="Buscar por colaborador, modelo ou identificador"
+              placeholder="Buscar por funcionário, modelo ou identificador"
               className="sm:flex-1"
             />
             <Select value={statusFilter} onValueChange={setStatusFilter}>
@@ -303,7 +303,7 @@ export default function MobileMonitoringPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Colaborador</TableHead>
+                  <TableHead>Funcionário</TableHead>
                   <TableHead>Aparelho</TableHead>
                   <TableHead className="hidden md:table-cell">Versão do app</TableHead>
                   <TableHead>Localização</TableHead>
@@ -422,7 +422,7 @@ export default function MobileMonitoringPage() {
             <DialogTitle>{selectedDevice?.employee_name}</DialogTitle>
             <DialogDescription>
               {selectedDevice?.device_model} - {selectedDevice?.os} {selectedDevice?.os_version} -
-              ultimo sinal {formatDateTime(selectedDevice?.last_seen ?? null)}
+              último sinal {formatDateTime(selectedDevice?.last_seen ?? null)}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
@@ -541,13 +541,13 @@ export default function MobileMonitoringPage() {
           <DialogHeader>
             <DialogTitle>Editar cadastro do aparelho</DialogTitle>
             <DialogDescription>
-              Corrigir o colaborador ou o modelo nao altera o historico ja registrado por este
+              Corrigir o funcionário ou o modelo não altera o histórico já registrado por este
               aparelho.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-1.5">
-              <Label htmlFor="device-employee">Colaborador</Label>
+              <Label htmlFor="device-employee">Funcionário</Label>
               <Input
                 id="device-employee"
                 value={editName}

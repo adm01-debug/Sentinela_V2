@@ -8,6 +8,7 @@ import { AlertTriangle, Camera, Clock } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
+import { severityLabel } from '@/lib/severity';
 import type { RecordingSession, RecordingTimelineEvent } from '@/hooks/useRecordingSessions';
 
 interface RecordingEventTimelineProps {
@@ -74,7 +75,7 @@ function RecordingEventTimelineComponent({
                     <Button
                       variant="ghost"
                       onClick={() => onSeek(offset)}
-                      className="h-auto w-full justify-start gap-3 rounded-lg border border-border/60 p-3 text-left hover:bg-muted/60"
+                      className="h-auto w-full justify-start gap-3 rounded-md border border-border/60 p-3 text-left hover:bg-muted/60"
                     >
                       <Icon
                         className={cn(
@@ -88,7 +89,7 @@ function RecordingEventTimelineComponent({
                           <span className="truncate text-sm font-medium">{event.label}</span>
                           {event.severity && (
                             <Badge variant={severityVariant(event.severity)} className="shrink-0">
-                              {event.severity}
+                              {severityLabel(event.severity)}
                             </Badge>
                           )}
                         </span>

@@ -23,8 +23,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
-import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { ReportRunsPanel } from "@/components/reports/ReportRunsPanel";
+import { label, REPORT_TYPE } from "@/constants/labels";
 
 interface ReportItem {
   id: string;
@@ -78,28 +78,10 @@ export const ReportsPage = () => {
         description="Gere e visualize relatórios detalhados de atividades e produtividade."
         showBackButton={false}
         actions={
-          <div className="flex gap-2">
-            <XlsxExportButton
-              filename="relatorios"
-              size="sm"
-              sheets={[
-                {
-                  name: "Relatórios",
-                  rows: reports.map((r) => ({
-                    Nome: r.name || r.report_type || "Sem título",
-                    Tipo: r.report_type ?? "",
-                    Status: STATUS_LABEL[r.status ?? "pending"] ?? r.status ?? "",
-                    "Criado em": fmtData(r.created_at),
-                  })),
-                },
-              ]}
-              disabled={reports.length === 0}
-            />
-            <Button onClick={() => navigate("/reports/custom")} className="h-9 gap-2">
-              <Plus className="h-4 w-4" />
-              Novo Relatório
-            </Button>
-          </div>
+          <Button size="sm" onClick={() => navigate("/reports/custom")} className="gap-2">
+            <Plus className="h-4 w-4" />
+            Novo Relatório
+          </Button>
         }
       />
 
@@ -145,8 +127,7 @@ export const ReportsPage = () => {
               <TableBody>
                 {pageRows.map((report) => {
                   const status = report.status || "pending";
-                  const nome =
-                    report.name || report.report_type || "Relat\u00f3rio sem t\u00edtulo";
+                  const nome = report.name || label(REPORT_TYPE, report.report_type);
                   return (
                     <TableRow
                       key={report.id}

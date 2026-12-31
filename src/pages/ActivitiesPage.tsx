@@ -15,7 +15,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 
 export const ActivitiesPage = () => {
   const { t } = useTranslation();
@@ -55,25 +54,13 @@ export const ActivitiesPage = () => {
         title={t("nav.activities")}
         description="Visualize e analise todas as atividades registradas no sistema."
         showBackButton={false}
-        actions={
-          <XlsxExportButton
-            filename="atividades"
-            sheets={[
-              {
-                name: "Atividades",
-                rows: (activityList as Array<Record<string, unknown>>).map((a) => ({ ...a })),
-              },
-            ]}
-            disabled={activityList.length === 0}
-          />
-        }
       />
       <ActivityFilters filters={filters} onChange={setFilters} />
 
       <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
         <div className="flex justify-end">
           <CollapsibleTrigger asChild>
-            <Button variant="outline" size="sm" className="h-9">
+            <Button variant="outline" size="sm" className="">
               <BarChart3 className="mr-2 h-4 w-4" /> Gráficos e anomalias
             </Button>
           </CollapsibleTrigger>

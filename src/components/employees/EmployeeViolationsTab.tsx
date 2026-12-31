@@ -9,6 +9,7 @@ import {
   type SeverityKey,
 } from "@/hooks/useEmployeeViolations";
 import { SEVERITY_CLASS, SEVERITY_LABEL } from "@/lib/severity";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 const SEVERIDADE_LABEL: Record<SeverityKey, string> = SEVERITY_LABEL as Record<SeverityKey, string>;
 const SEVERIDADE_TONE: Record<SeverityKey, string> = SEVERITY_CLASS;
@@ -32,10 +33,10 @@ interface Props {
 }
 
 /**
- * Infrações de segurança do colaborador no detalhe dele.
+ * Infrações de segurança do funcionário no detalhe dele.
  *
  * Antes só existia a visão global (`ViolationsPage`) e a lista por jornada do
- * dia; a ficha do colaborador não mostrava o histórico de violações ligado ao
+ * dia; a ficha do funcionário não mostrava o histórico de violações ligado ao
  * nome dele. Os dados vêm de `security_violations.employee_name`.
  */
 export function EmployeeViolationsTab({ employeeName, onOpenViolation, violations }: Props) {
@@ -56,8 +57,8 @@ export function EmployeeViolationsTab({ employeeName, onOpenViolation, violation
 
   if (error) {
     return (
-      <div className="bg-card text-destructive rounded-lg border p-4 text-sm">
-        Não foi possível carregar as infrações de {employeeName}.{" "}
+      <div className="bg-card text-destructive rounded-md border p-4 text-sm">
+        Não foi possível carregar as violações de {employeeName}.{" "}
         {error instanceof Error ? error.message : String(error)}
       </div>
     );
@@ -65,9 +66,9 @@ export function EmployeeViolationsTab({ employeeName, onOpenViolation, violation
 
   if (lista.length === 0) {
     return (
-      <div className="bg-card rounded-lg border p-6 text-center">
+      <div className="bg-card rounded-md border p-6 text-center">
         <ShieldAlert className="text-muted-foreground mx-auto mb-2 h-8 w-8" />
-        <p className="text-foreground text-sm font-medium">Nenhuma infração registrada</p>
+        <p className="text-foreground text-sm font-medium">Nenhuma violação registrada</p>
         <p className="text-muted-foreground text-xs">
           {employeeName} não possui violações de segurança no período consultado.
         </p>
@@ -79,16 +80,16 @@ export function EmployeeViolationsTab({ employeeName, onOpenViolation, violation
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {(Object.keys(SEVERIDADE_LABEL) as SeverityKey[]).map((sev) => (
-          <div key={sev} className="bg-card rounded-lg border p-4">
+          <div key={sev} className="bg-card rounded-md border p-4">
             <div className="text-muted-foreground text-xs">{SEVERIDADE_LABEL[sev]}</div>
             <div className="text-2xl font-bold">{totais[sev]}</div>
           </div>
         ))}
       </div>
 
-      <div className="bg-card rounded-lg border">
+      <div className="bg-card rounded-md border">
         <div className="flex items-center justify-between border-b p-4">
-          <span className="text-sm font-semibold">Últimas infrações</span>
+          <span className="text-sm font-semibold">Últimas violações</span>
           <span className="text-muted-foreground text-xs">{lista.length} registro(s)</span>
         </div>
         <ul className="divide-y">
@@ -109,7 +110,8 @@ export function EmployeeViolationsTab({ employeeName, onOpenViolation, violation
                     <Badge variant="outline">{STATUS_LABEL[v.status] ?? v.status}</Badge>
                   </span>
                   <span className="text-muted-foreground block text-xs">
-                    {v.violation_type} · {format(new Date(v.created_at), "dd/MM/yyyy HH:mm")}
+                    {violationTypeLabel(v.violation_type)} ·{" "}
+                    {format(new Date(v.created_at), "dd/MM/yyyy HH:mm")}
                   </span>
                   {v.description && (
                     <span className="text-muted-foreground mt-1 line-clamp-2 block text-xs">

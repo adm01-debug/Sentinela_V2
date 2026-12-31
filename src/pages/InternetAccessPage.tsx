@@ -85,9 +85,9 @@ export default function InternetAccessPage() {
         description="Gerencie regras de acesso a sites e aplicações web"
         showBackButton={false}
         actions={
-          <Button onClick={handleOpenCreate} className="h-9 gap-2">
+          <Button size="sm" onClick={handleOpenCreate} className="gap-2">
             <Plus className="h-4 w-4" />
-            Nova Regra
+            Nova regra
           </Button>
         }
       />
@@ -103,28 +103,28 @@ export default function InternetAccessPage() {
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
-            <ShieldCheck className="mx-auto h-5 w-5 text-green-500" />
+            <ShieldCheck className="text-success mx-auto h-5 w-5" />
             <p className="mt-1 text-2xl font-bold">{stats.active}</p>
             <p className="text-muted-foreground text-xs">Ativas</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
-            <ShieldOff className="mx-auto h-5 w-5 text-red-500" />
+            <ShieldOff className="text-destructive mx-auto h-5 w-5" />
             <p className="mt-1 text-2xl font-bold">{stats.blocked}</p>
             <p className="text-muted-foreground text-xs">Bloqueios</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
-            <Shield className="mx-auto h-5 w-5 text-blue-500" />
+            <Shield className="text-info mx-auto h-5 w-5" />
             <p className="mt-1 text-2xl font-bold">{stats.allowed}</p>
             <p className="text-muted-foreground text-xs">Permissões</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
-            <Globe className="mx-auto h-5 w-5 text-orange-500" />
+            <Globe className="text-warning mx-auto h-5 w-5" />
             <p className="mt-1 text-2xl font-bold">{stats.totalBlocks}</p>
             <p className="text-muted-foreground text-xs">Total Bloqueados</p>
           </CardContent>
@@ -179,9 +179,9 @@ export default function InternetAccessPage() {
               <CardContent className="flex items-center justify-between p-4">
                 <div className="flex flex-1 items-center gap-4">
                   {rule.type === "block" ? (
-                    <ShieldOff className="h-5 w-5 shrink-0 text-red-500" />
+                    <ShieldOff className="text-destructive h-5 w-5 shrink-0" />
                   ) : (
-                    <ShieldCheck className="h-5 w-5 shrink-0 text-green-500" />
+                    <ShieldCheck className="text-success h-5 w-5 shrink-0" />
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -222,7 +222,7 @@ export default function InternetAccessPage() {
       <Dialog open={isDialogOpen} onOpenChange={handleCloseDialog}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{editingRule ? "Editar Regra" : "Nova Regra de Acesso"}</DialogTitle>
+            <DialogTitle>{editingRule ? "Editar regra" : "Nova regra de acesso"}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div>
@@ -276,7 +276,7 @@ export default function InternetAccessPage() {
                   <SelectContent>
                     <SelectItem value="domain">Domínio</SelectItem>
                     <SelectItem value="url">URL</SelectItem>
-                    <SelectItem value="regex">Expressao regular</SelectItem>
+                    <SelectItem value="regex">Expressão regular</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -284,10 +284,10 @@ export default function InternetAccessPage() {
             <div>
               <Label>
                 {formData.target_type === "domain"
-                  ? "Dominio"
+                  ? "Domínio"
                   : formData.target_type === "url"
                     ? "URL"
-                    : "Expressao regular"}
+                    : "Expressão regular"}
               </Label>
               <Input
                 value={formData.target_value}
@@ -348,14 +348,14 @@ export default function InternetAccessPage() {
       <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir Regra?</AlertDialogTitle>
+            <AlertDialogTitle>Excluir regra?</AlertDialogTitle>
             <AlertDialogDescription>
               A regra {deletingRule?.name} será removida permanentemente.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
+            <AlertDialogAction variant="destructive" onClick={handleDelete} disabled={isDeleting}>
               {isDeleting ? "Excluindo..." : "Excluir"}
             </AlertDialogAction>
           </AlertDialogFooter>

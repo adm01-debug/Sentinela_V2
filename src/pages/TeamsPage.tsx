@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
-import { Plus, Search, Users, MoreVertical, Edit, Trash2, AlertCircle } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { Plus, Users, MoreVertical, Edit, Trash2, AlertCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PageTransition } from "@/components/PageTransition";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -37,9 +37,21 @@ import { BaseBarChart } from "@/components/charts";
 import { NoDataEmptyState, NoResultsEmptyState } from "@/components/EmptyStates";
 import { generateRoute } from "@/constants/routes";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 export default function TeamsPage() {
   const { t } = useTranslation();
-  const [search, setSearch] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("q") ?? "";
+  const setSearch = (value: string) =>
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value) next.delete("q");
+        else next.set("q", value);
+        return next;
+      },
+      { replace: true }
+    );
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [teamName, setTeamName] = useState("");
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -49,7 +61,7 @@ export default function TeamsPage() {
   const [renameName, setRenameName] = useState("");
 
   const { data: teams, isLoading, isError, error, refetch } = useTeams();
-  const deletingTeam = (teams ?? []).find((team) => team.id === confirmDeleteId);
+  const deletingTeam = (teams ?? []).find((tm) => tm.id === confirmDeleteId);
   const createTeam = useCreateTeam();
   const deleteTeam = useDeleteTeam();
   const updateTeam = useUpdateTeam();
@@ -139,23 +151,14 @@ export default function TeamsPage() {
           title={t("nav.teams")}
           description="Gerencie as equipes e seus membros"
           actions={
-            <Button onClick={() => setIsDialogOpen(true)} className="h-9 gap-2">
+            <Button size="icon" onClick={() => setIsDialogOpen(true)} className="gap-2">
               <Plus className="h-4 w-4" />
               {t("common.add")}
             </Button>
           }
         />
 
-        <div className="relative max-w-md">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
-            placeholder={t("common.search")}
-            className="h-10 pl-9"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            aria-label={t("common.search")}
-          />
-        </div>
+        <SearchInput className="max-w-md" value={search} onChange={(v) => setSearch(v)} />
 
         {isError && (
           <Card className="border-destructive/50 bg-destructive/5">
@@ -217,8 +220,8 @@ export default function TeamsPage() {
                     <DropdownMenuTrigger asChild>
                       <Button
                         variant="ghost"
-                        size="icon"
-                        className="h-8 w-8"
+                        size="icon-sm"
+                        className=""
                         aria-label={t("teams.actions", "Ações da equipe") + " " + team.name}
                       >
                         <MoreVertical className="h-4 w-4" />
@@ -363,9 +366,7 @@ export default function TeamsPage() {
         >
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>
-                {deletingTeam ? `Excluir ${deletingTeam.name}?` : "Excluir equipe?"}
-              </AlertDialogTitle>
+              <AlertDialogTitle>Excluir a equipe {deletingTeam?.name ?? ""}?</AlertDialogTitle>
               <AlertDialogDescription>
                 Esta ação não pode ser desfeita. Os membros perderão o vínculo com esta equipe.
               </AlertDialogDescription>
@@ -375,9 +376,9 @@ export default function TeamsPage() {
                 {t("common.cancel")}
               </AlertDialogCancel>
               <AlertDialogAction
+                variant="destructive"
                 onClick={handleConfirmDelete}
                 disabled={deleteTeam.isPending}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               >
                 {deleteTeam.isPending ? t("common.saving") : t("common.delete")}
               </AlertDialogAction>

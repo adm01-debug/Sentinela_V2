@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format, differenceInMinutes, subHours, startOfHour } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -7,13 +8,11 @@ import {
   ShieldAlert,
   Activity,
   Heart,
-  Download,
   PlayCircle,
   Gauge,
   Loader2,
   BarChart3,
   XCircle,
-  FileText,
   LineChart as LineChartIcon,
 } from "lucide-react";
 import {
@@ -52,7 +51,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useChartColors } from "@/hooks/useChartColors";
-import { exportEscalationAuditPdf } from "@/utils/escalationAuditPdf";
 import { SlackIntegrationsCard } from "@/components/admin/SlackIntegrationsCard";
 import { SlackDlqCard } from "@/components/admin/SlackDlqCard";
 import { SlackWebhookMttrCard } from "@/components/admin/SlackWebhookMttrCard";
@@ -101,7 +99,23 @@ export default function DisputeEscalationAuditPage() {
   const queryClient = useQueryClient();
   const chartColors = useChartColors();
   const [invoking, setInvoking] = useState(false);
-  const [severityFilter, setSeverityFilter] = useState<"all" | Severity>("all");
+  // Severidade vive no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const severityFilter = (searchParams.get("severidade") ?? "all") as "all" | Severity;
+  const setSeverityFilter = useCallback(
+    (value: "all" | Severity) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value || value === "all") next.delete("severidade");
+          else next.set("severidade", value);
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["dispute-escalation-audit"],
@@ -171,7 +185,7 @@ export default function DisputeEscalationAuditPage() {
   const recentErrors = errors24h.slice(0, 5);
 
   // Timeline de execuções por hora (últimas 24h) — expõe gaps do cron.
-  const timeline = useMemo(() => {
+  const timeline = (() => {
     const bucketMap = new Map<number, { ok: number; fail: number }>();
     for (let i = 23; i >= 0; i -= 1) {
       const ts = startOfHour(subHours(new Date(), i)).getTime();
@@ -190,7 +204,7 @@ export default function DisputeEscalationAuditPage() {
       fail: v.fail,
       total: v.ok + v.fail,
     }));
-  }, [last24h]);
+  })();
 
   // Filtro de severidade aplicado à tabela.
   const filteredRows = useMemo(
@@ -237,82 +251,13 @@ export default function DisputeEscalationAuditPage() {
     }
   }
 
-  function handleExportCsv() {
-    const header = [
-      "created_at",
-      "severity",
-      "dispute_id",
-      "hours_until_breach",
-      "push_delivered",
-      "status",
-      "duration_ms",
-      "error_message",
-    ];
-    const escape = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const lines = [
-      header.join(","),
-      ...rows.map((r) =>
-        [
-          r.created_at,
-          r.payload_summary?.severity ?? "",
-          r.payload_summary?.dispute_id ?? "",
-          r.payload_summary?.hours_until_breach ?? "",
-          r.payload_summary?.push_delivered ?? 0,
-          r.status ?? "",
-          r.duration_ms ?? "",
-          r.error_message ?? r.payload_summary?.title ?? "",
-        ]
-          .map(escape)
-          .join(",")
-      ),
-    ];
-    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `escalacoes-sla-${format(new Date(), "yyyy-MM-dd-HHmm")}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function handleExportPdf() {
-    try {
-      exportEscalationAuditPdf({
-        generatedAt: new Date(),
-        heartbeat: {
-          status: heartbeatStatus,
-          lastRun,
-          minutesSinceLastRun,
-        },
-        performance: { p50, p95, successRate, sampleSize: durations.length },
-        counts: { breached, critical, warning, total: rows.length },
-        errors24h: {
-          errorRate: errorRate24h,
-          total: last24h.length,
-          failed: errors24h.length,
-          recent: recentErrors.map((e) => ({
-            created_at: e.created_at,
-            status: e.status,
-            message: e.error_message ?? e.payload_summary?.title ?? "Falha desconhecida",
-          })),
-        },
-        histogram: histogram.map((h) => ({ label: h.label, count: h.count })),
-      });
-      toast.success("PDF gerado com sucesso");
-    } catch (err) {
-      toast.error("Falha ao gerar PDF", {
-        description: err instanceof Error ? err.message : "Erro desconhecido",
-      });
-    }
-  }
-
   return (
     <PageLayout>
       <PageHeader
         title="Auditoria de Escalações de SLA"
         description="Histórico das escalações da função escalate-dispute-sla (cron a cada 15min)."
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button size="sm" onClick={handleManualTrigger} disabled={invoking}>
               {invoking ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -320,24 +265,6 @@ export default function DisputeEscalationAuditPage() {
                 <PlayCircle className="mr-2 h-4 w-4" />
               )}
               Executar agora
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportCsv}
-              disabled={rows.length === 0}
-            >
-              <Download className="mr-2 h-4 w-4" />
-              Exportar CSV
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportPdf}
-              disabled={rows.length === 0}
-            >
-              <FileText className="mr-2 h-4 w-4" />
-              Exportar PDF
             </Button>
           </div>
         }
@@ -350,7 +277,7 @@ export default function DisputeEscalationAuditPage() {
           onRetry={() => void refetch()}
         />
       )}
-      <div className="mb-6 grid gap-4 md:grid-cols-2">
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="flex items-center gap-2 text-sm font-medium">
@@ -428,7 +355,7 @@ export default function DisputeEscalationAuditPage() {
         </Card>
       </div>
 
-      <div className="mb-6 grid gap-4 md:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">SLAs Violados</CardTitle>
@@ -469,8 +396,8 @@ export default function DisputeEscalationAuditPage() {
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={timeline} margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke={chartColors.border} />
-              <XAxis dataKey="hour" tick={{ fill: chartColors.muted, fontSize: 11 }} />
-              <YAxis allowDecimals={false} tick={{ fill: chartColors.muted, fontSize: 11 }} />
+              <XAxis dataKey="hour" tick={{ fill: chartColors.muted, fontSize: 12 }} />
+              <YAxis allowDecimals={false} tick={{ fill: chartColors.muted, fontSize: 12 }} />
               <Tooltip
                 contentStyle={{
                   backgroundColor: chartColors.card,
@@ -503,7 +430,7 @@ export default function DisputeEscalationAuditPage() {
         </CardContent>
       </Card>
 
-      <div className="mb-6 grid gap-4 lg:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-sm font-medium">
@@ -520,8 +447,8 @@ export default function DisputeEscalationAuditPage() {
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={histogram} margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={chartColors.border} />
-                  <XAxis dataKey="label" tick={{ fill: chartColors.muted, fontSize: 11 }} />
-                  <YAxis allowDecimals={false} tick={{ fill: chartColors.muted, fontSize: 11 }} />
+                  <XAxis dataKey="label" tick={{ fill: chartColors.muted, fontSize: 12 }} />
+                  <YAxis allowDecimals={false} tick={{ fill: chartColors.muted, fontSize: 12 }} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: chartColors.card,
@@ -581,7 +508,7 @@ export default function DisputeEscalationAuditPage() {
                 recentErrors.map((e) => (
                   <div key={e.id} className="border-destructive/60 border-l-2 pl-2 text-xs">
                     <div className="text-muted-foreground">
-                      {format(new Date(e.created_at), "dd/MM HH:mm", { locale: ptBR })} · HTTP{" "}
+                      {format(new Date(e.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })} · HTTP{" "}
                       {e.status ?? "?"}
                     </div>
                     <div className="text-foreground truncate">
@@ -595,7 +522,7 @@ export default function DisputeEscalationAuditPage() {
         </Card>
       </div>
 
-      <div className="mb-6 grid gap-6 lg:grid-cols-2">
+      <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <SlackIntegrationsCard />
         <SlackDlqCard />
         <SlackWebhookMttrCard />
@@ -613,7 +540,7 @@ export default function DisputeEscalationAuditPage() {
               value={severityFilter}
               onValueChange={(v) => setSeverityFilter(v as "all" | Severity)}
             >
-              <SelectTrigger className="h-8 w-40">
+              <SelectTrigger className="h-8 w-40" aria-label="Filtrar por severidade">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

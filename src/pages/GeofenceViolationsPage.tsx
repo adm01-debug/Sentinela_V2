@@ -2,7 +2,6 @@ import { useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
-  Search,
   MapPin,
   Smartphone,
   Calendar as CalendarIcon,
@@ -31,6 +30,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useGeofenceViolations } from "@/hooks/useGeofenceViolations";
 import { generateGeofencePDFReport } from "@/utils/geofenceReport";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 export default function GeofenceViolationsPage() {
   const { toast } = useToast();
   const [employeeFilter, setEmployeeFilter] = useState("");
@@ -78,21 +78,21 @@ export default function GeofenceViolationsPage() {
         actions={
           <Button variant="outline" onClick={handleExport} className="gap-2">
             <Download className="h-4 w-4" />
-            Exportar
+            Baixar PDF
           </Button>
         }
       />
 
       {/* Indicadores em faixa: numero e legenda lado a lado, 72 px de altura */}
-      <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
-        <div className="bg-card flex items-center gap-3 rounded-lg border p-3">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+        <div className="bg-card flex items-center gap-3 rounded-md border p-3">
           <AlertTriangle className="text-destructive h-5 w-5 shrink-0" />
           <div className="min-w-0">
             <p className="text-2xl leading-7 font-semibold tabular-nums">{violations.length}</p>
             <p className="text-muted-foreground truncate text-xs">Total de Violações</p>
           </div>
         </div>
-        <div className="bg-card flex items-center gap-3 rounded-lg border p-3">
+        <div className="bg-card flex items-center gap-3 rounded-md border p-3">
           <Smartphone className="text-primary h-5 w-5 shrink-0" />
           <div className="min-w-0">
             <p className="text-2xl leading-7 font-semibold tabular-nums">
@@ -101,7 +101,7 @@ export default function GeofenceViolationsPage() {
             <p className="text-muted-foreground truncate text-xs">Dispositivos Ativos</p>
           </div>
         </div>
-        <div className="bg-card flex items-center gap-3 rounded-lg border p-3">
+        <div className="bg-card flex items-center gap-3 rounded-md border p-3">
           <MapPin className="text-warning h-5 w-5 shrink-0" />
           <div className="min-w-0">
             <p className="text-2xl leading-7 font-semibold tabular-nums">
@@ -114,16 +114,12 @@ export default function GeofenceViolationsPage() {
 
       {/* Filtros em uma linha, sem cartao: o rotulo vive no aria-label */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative">
-          <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
-          <Input
-            placeholder="Colaborador"
-            aria-label="Colaborador"
-            className="h-9 w-[200px] pl-8"
-            value={employeeFilter}
-            onChange={(e) => setEmployeeFilter(e.target.value)}
-          />
-        </div>
+        <SearchInput
+          value={employeeFilter}
+          onChange={(v) => setEmployeeFilter(v)}
+          aria-label="Funcionário"
+          placeholder="Funcionário"
+        />
         <div className="relative">
           <Smartphone className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
           <Input
@@ -177,12 +173,12 @@ export default function GeofenceViolationsPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Data/Hora</TableHead>
-                    <TableHead>Colaborador</TableHead>
+                    <TableHead>Funcionário</TableHead>
                     <TableHead>Dispositivo</TableHead>
                     <TableHead>Localização</TableHead>
                     <TableHead>Distância</TableHead>
-                    <TableHead>Ação</TableHead>
-                    <TableHead className="text-right">Ações</TableHead>
+                    <TableHead>Medida tomada</TableHead>
+                    <TableHead className="text-right">Mapa</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>

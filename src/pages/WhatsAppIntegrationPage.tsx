@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
+import { label, MESSAGE_STATUS } from "@/constants/labels";
 
 const STATUS_LABEL: Record<string, string> = {
   approved: "Aprovado",
@@ -86,7 +87,8 @@ export default function WhatsAppIntegrationPage() {
         showBackButton={false}
         actions={
           <Button
-            className="h-9 gap-2"
+            size="icon"
+            className="gap-2"
             onClick={handleSyncTemplates}
             disabled={isSyncingTemplates}
             variant={isSyncingTemplates ? "secondary" : "default"}
@@ -205,9 +207,10 @@ export default function WhatsAppIntegrationPage() {
                   className="flex-1"
                 />
                 <Button
+                  size="icon"
                   type="button"
                   variant="outline"
-                  className="h-9 shrink-0"
+                  className="shrink-0"
                   onClick={() => setShowSecret((v) => !v)}
                 >
                   {showSecret ? "Ocultar" : "Mostrar"}
@@ -255,9 +258,10 @@ export default function WhatsAppIntegrationPage() {
                       className="flex-1"
                     />
                     <Button
+                      size="icon"
                       type="button"
                       variant="outline"
-                      className="h-9 shrink-0"
+                      className="shrink-0"
                       onClick={() => setShowSecret((v) => !v)}
                     >
                       {showSecret ? "Ocultar" : "Mostrar"}
@@ -315,7 +319,7 @@ export default function WhatsAppIntegrationPage() {
               <Label htmlFor="template_select">Template (opcional)</Label>
               <select
                 id="template_select"
-                className="border-input bg-background flex h-9 w-full rounded-md border px-3 py-1 text-sm"
+                className="border-input bg-background flex h-9 w-full rounded-md border px-3 py-1 text-base md:text-sm"
                 value={selectedTemplate}
                 onChange={(e) => setSelectedTemplate(e.target.value)}
               >
@@ -344,7 +348,7 @@ export default function WhatsAppIntegrationPage() {
           ) : (
             <div className="space-y-3">
               {templates.map((t) => (
-                <div key={t.id} className="flex items-center justify-between rounded-lg border p-3">
+                <div key={t.id} className="flex items-center justify-between rounded-md border p-3">
                   <div>
                     <p className="font-medium">{t.name}</p>
                     <p className="text-muted-foreground max-w-md truncate text-sm">
@@ -383,7 +387,7 @@ export default function WhatsAppIntegrationPage() {
           ) : (
             <div className="space-y-3">
               {messages.map((m) => (
-                <div key={m.id} className="flex items-start justify-between rounded-lg border p-3">
+                <div key={m.id} className="flex items-start justify-between rounded-md border p-3">
                   <div>
                     <p className="font-medium">{m.to}</p>
                     <p className="text-muted-foreground max-w-md truncate text-sm">{m.content}</p>
@@ -392,7 +396,7 @@ export default function WhatsAppIntegrationPage() {
                     </p>
                   </div>
                   <Badge variant={m.status === "failed" ? "destructive" : "default"}>
-                    {m.status}
+                    {label(MESSAGE_STATUS, m.status)}
                   </Badge>
                 </div>
               ))}

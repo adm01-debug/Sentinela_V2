@@ -145,16 +145,16 @@ export const PasswordStrengthChecker: React.FC<PasswordStrengthCheckerProps> = (
       colorClass = 'text-destructive';
     } else if (score < 60) {
       label = 'Fraca';
-      colorClass = 'text-orange-500';
+      colorClass = 'text-warning-text';
     } else if (score < 80) {
       label = 'Média';
-      colorClass = 'text-yellow-500';
+      colorClass = 'text-warning-text';
     } else if (score < 100) {
       label = 'Forte';
-      colorClass = 'text-green-500';
+      colorClass = 'text-success-text';
     } else {
       label = 'Muito forte';
-      colorClass = 'text-emerald-500';
+      colorClass = 'text-success-text';
     }
     
     return { score, label, colorClass, allRequiredMet };
@@ -197,10 +197,10 @@ export const PasswordStrengthChecker: React.FC<PasswordStrengthCheckerProps> = (
 
   const getProgressColor = () => {
     if (strength.score < 40) return 'bg-destructive';
-    if (strength.score < 60) return 'bg-orange-500';
-    if (strength.score < 80) return 'bg-yellow-500';
-    if (strength.score < 100) return 'bg-green-500';
-    return 'bg-emerald-500';
+    if (strength.score < 60) return 'bg-warning';
+    if (strength.score < 80) return 'bg-warning';
+    if (strength.score < 100) return 'bg-success';
+    return 'bg-success';
   };
 
   return (
@@ -209,11 +209,11 @@ export const PasswordStrengthChecker: React.FC<PasswordStrengthCheckerProps> = (
       <div className="space-y-1.5">
         <div className="flex justify-between items-center text-xs">
           <span className="text-muted-foreground">Força da senha</span>
-          <span className={cn('font-medium', strength.colorClass)}>{strength.label}</span>
+          <span className="font-medium text-foreground">{strength.label}</span>
         </div>
         <div className="h-2 bg-muted rounded-full overflow-hidden">
           <div
-            className={cn('h-full transition-all duration-300 rounded-full', getProgressColor())}
+            className={cn('h-full transition-all duration-200 rounded-full', getProgressColor())}
             style={{ width: `${strength.score}%` }}
           />
         </div>
@@ -228,13 +228,13 @@ export const PasswordStrengthChecker: React.FC<PasswordStrengthCheckerProps> = (
               key={req.id}
               className={cn(
                 'flex items-center gap-2 text-xs transition-colors',
-                met ? 'text-green-600 dark:text-green-400' : 'text-muted-foreground'
+                met ? 'text-success-text' : 'text-muted-foreground'
               )}
             >
               {met ? (
                 <Check className="h-3.5 w-3.5 flex-shrink-0" />
               ) : (
-                <X className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground/50" />
+                <X className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground" />
               )}
               <span className={cn(req.priority === 'recommended' && 'italic')}>
                 {req.label}
@@ -258,14 +258,14 @@ export const PasswordStrengthChecker: React.FC<PasswordStrengthCheckerProps> = (
                 <ShieldAlert className="h-4 w-4 flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium">Senha comprometida!</p>
-                  <p className="text-destructive/80">
+                  <p className="text-destructive">
                     Esta senha apareceu em {leakStatus.count.toLocaleString('pt-BR')} vazamentos de dados. 
                     Escolha outra senha.
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-2 text-xs text-green-600 dark:text-green-400">
+              <div className="flex items-center gap-2 text-xs text-success-text">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>Senha não encontrada em vazamentos conhecidos</span>
               </div>

@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useScreenCapturePrivacy } from "@/hooks/useScreenCapturePrivacy";
+import { DataError } from "@/components/ui/DataState";
 
 /**
  * Configuracao do modo privacy-first das capturas de tela.
@@ -21,7 +22,7 @@ import { useScreenCapturePrivacy } from "@/hooks/useScreenCapturePrivacy";
  *    sem precisar reinstalar nem reiniciar.
  */
 export default function ScreenCapturePrivacyPage() {
-  const { policy, isLoading, save, isSaving } = useScreenCapturePrivacy();
+  const { policy, isLoading, isError, error, refetch, save, isSaving } = useScreenCapturePrivacy();
   // O que o admin mexeu vence o que veio do servidor; o resto segue a politica
   // salva. Assim nao precisa de `useEffect` sincronizando estado.
   const [draft, setDraft] = useState<{
@@ -44,11 +45,29 @@ export default function ScreenCapturePrivacyPage() {
     );
   }
 
+  // Sem a politica do servidor o formulario mostraria os defaults e gravaria por
+  // cima da configuracao real: no erro, a tela nao abre para edicao.
+  if (isError) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title="Privacidade das Capturas"
+          description="Controla se o agente redige regiões sensíveis antes de enviar a captura de tela."
+        />
+        <DataError
+          title="Não foi possível ler a política de captura"
+          error={error}
+          onRetry={() => void refetch()}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Privacidade das Capturas"
-        description="Controla se o agente redige regioes sensiveis antes de enviar a captura de tela."
+        description="Controla se o agente redige regiões sensíveis antes de enviar a captura de tela."
       />
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -75,7 +94,7 @@ export default function ScreenCapturePrivacyPage() {
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-emerald-500" />
+              <ShieldCheck className="text-success h-5 w-5" />
               <span className="text-2xl font-semibold">Sempre ativa</span>
             </div>
             <p className="text-muted-foreground mt-1 text-xs">
@@ -104,7 +123,7 @@ export default function ScreenCapturePrivacyPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
+          <div className="flex items-center justify-between gap-4 rounded-md border p-4">
             <div className="space-y-1">
               <Label htmlFor="blur-sensitive" className="text-base">
                 Modo privacy-first (blur_sensitive)
@@ -136,8 +155,8 @@ export default function ScreenCapturePrivacyPage() {
           </div>
 
           {!blurSensitive && (
-            <div className="flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-500/5 p-3">
-              <AlertTriangle className="mt-0.5 h-4 w-4 text-amber-500" />
+            <div className="border-warning/40 bg-warning/10 flex items-start gap-2 rounded-md border p-3">
+              <AlertTriangle className="text-warning mt-0.5 h-4 w-4" />
               <p className="text-muted-foreground text-sm">
                 Com o modo desligado a captura sobe a tela inteira, sem redação, apenas com a marca
                 d&apos;água de procedência.

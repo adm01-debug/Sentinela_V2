@@ -24,7 +24,7 @@ export function PolicyToggle({ policy, onToggle }: PolicyToggleProps) {
 
   return (
     <div className={cn(
-      'flex items-center justify-between gap-4 rounded-lg border p-4 transition-colors',
+      'flex items-center justify-between gap-4 rounded-md border p-4 transition-colors',
       policy.enabled ? 'border-primary/30 bg-primary/5' : 'border-border bg-card'
     )}>
       <div className="flex items-center gap-4">

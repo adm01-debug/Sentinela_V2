@@ -23,13 +23,14 @@ import {
   Gamepad2,
   UserCog,
   ScrollText,
-  Download,
   Webhook,
   Settings,
   Key,
   Loader2,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { PATH_BY_RESULT_TYPE, useCommandSearch } from "@/hooks/useCommandSearch";
+import { getRouteName } from "@/constants/route-names";
 import {
   CommandDialog,
   CommandEmpty,
@@ -49,72 +50,72 @@ const commandGroups = [
   {
     heading: "Principal",
     items: [
-      { icon: Home, label: "Dashboard", path: "/dashboard" },
-      { icon: Users, label: "Funcionários", path: "/employees" },
-      { icon: Activity, label: "Atividades", path: "/activities" },
-      { icon: Monitor, label: "Monitoramento", path: "/monitoring" },
+      { icon: Home, path: "/dashboard" },
+      { icon: Users, path: "/employees" },
+      { icon: Activity, path: "/activities" },
+      { icon: Monitor, path: "/monitoring" },
     ],
   },
   {
     heading: "Ponto & Horas",
     items: [
-      { icon: Timer, label: "Ponto Digital", path: "/time-clock" },
-      { icon: FolderKanban, label: "Projetos & Tarefas", path: "/projects" },
-      { icon: ClipboardList, label: "Folhas de Ponto", path: "/timesheets" },
-      { icon: UserCheck, label: "Assiduidade", path: "/attendance" },
-      { icon: BarChart, label: "Tracking de Horas", path: "/hours-tracking" },
+      { icon: Timer, path: "/time-clock" },
+      { icon: FolderKanban, path: "/projects" },
+      { icon: ClipboardList, path: "/timesheets" },
+      { icon: UserCheck, path: "/attendance" },
+      { icon: BarChart, path: "/hours-tracking" },
     ],
   },
   {
     heading: "Segurança",
     items: [
-      { icon: Shield, label: "Violações", path: "/violations" },
-      { icon: Bell, label: "Alertas", path: "/alerts" },
-      { icon: Camera, label: "Screenshots", path: "/screenshots" },
-      { icon: Globe, label: "Acesso Internet", path: "/internet-access" },
+      { icon: Shield, path: "/violations" },
+      { icon: Bell, path: "/alerts" },
+      { icon: Camera, path: "/screenshots" },
+      { icon: Globe, path: "/internet-access" },
     ],
   },
   {
     heading: "Análises",
     items: [
-      { icon: BarChart3, label: "Analytics", path: "/analytics" },
-      { icon: FileText, label: "Relatórios", path: "/reports" },
-      { icon: Brain, label: "Análise IA", path: "/ai-analysis" },
-      { icon: Brain, label: "Recomendações IA", path: "/ai/recommendations" },
-      { icon: BarChart3, label: "Previsão de Tendências", path: "/ai/trends" },
+      { icon: BarChart3, path: "/analytics" },
+      { icon: FileText, path: "/reports" },
+      { icon: Brain, path: "/ai-analysis" },
+      { icon: Brain, path: "/ai/recommendations" },
+      { icon: BarChart3, path: "/ai/trends" },
     ],
   },
   {
     heading: "Organização",
     items: [
-      { icon: Building2, label: "Departamentos", path: "/admin/departments" },
-      { icon: Users, label: "Equipes", path: "/admin/teams" },
-      { icon: Calendar, label: "Calendário", path: "/calendar" },
-      { icon: Clock, label: "Horários", path: "/work-schedules" },
-      { icon: Gamepad2, label: "Gamificação", path: "/gamification" },
+      { icon: Building2, path: "/admin/departments" },
+      { icon: Users, path: "/admin/teams" },
+      { icon: Calendar, path: "/calendar" },
+      { icon: Clock, path: "/work-schedules" },
+      { icon: Gamepad2, path: "/gamification" },
     ],
   },
   {
     heading: "Administração",
     items: [
-      { icon: UserCog, label: "Usuários", path: "/admin/users" },
-      { icon: Shield, label: "Papéis", path: "/admin/roles" },
-      { icon: ScrollText, label: "Auditoria", path: "/admin/audit" },
-      { icon: Download, label: "Exportação", path: "/export" },
+      { icon: UserCog, path: "/admin/users" },
+      { icon: Shield, path: "/admin/roles" },
+      { icon: ScrollText, path: "/admin/audit" },
     ],
   },
   {
     heading: "Configurações",
     items: [
-      { icon: Settings, label: "Configurações", path: "/settings" },
-      { icon: Key, label: "Chaves API", path: "/settings/api" },
-      { icon: Webhook, label: "Integrações", path: "/integrations" },
+      { icon: Settings, path: "/settings" },
+      { icon: Key, path: "/settings/api" },
+      { icon: Webhook, path: "/integrations" },
     ],
   },
 ];
 
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const { results, loading } = useCommandSearch(query);
 
@@ -184,7 +185,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   className="cursor-pointer gap-2"
                 >
                   <item.icon className="text-muted-foreground h-4 w-4" />
-                  <span>{item.label}</span>
+                  <span>{getRouteName(item.path, t) ?? item.path}</span>
                 </CommandItem>
               ))}
             </CommandGroup>

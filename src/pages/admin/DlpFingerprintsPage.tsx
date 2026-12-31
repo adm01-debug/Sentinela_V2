@@ -5,7 +5,6 @@ import {
   Lock,
   Plus,
   RefreshCw,
-  Search,
   SlidersHorizontal,
   Trash2,
   Upload,
@@ -56,6 +55,7 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyStates";
+import { SearchInput } from "@/components/ui/SearchInput";
 import {
   ACTIONS,
   ACTION_LABEL,
@@ -86,10 +86,11 @@ export default function DlpFingerprintsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Fingerprints de Documentos"
+        title="Documentos protegidos (DLP)"
         description="Registre documentos sigilosos por hash SHA-256 dos chunks para detectar vazamento por comparação de conteúdo (Exact Data Match)."
         actions={
           <div className="flex gap-2">
+            showBackButton={false}
             <Button variant="outline" onClick={page.refetch} disabled={page.isLoading}>
               <RefreshCw
                 className={page.isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"}
@@ -114,7 +115,7 @@ export default function DlpFingerprintsPage() {
         </AlertDescription>
       </Alert>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Documentos registrados</CardDescription>
@@ -176,15 +177,11 @@ export default function DlpFingerprintsPage() {
                 {page.visibleDocuments.length} de {page.documents.length} documentos
               </CardDescription>
             </div>
-            <div className="relative">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-              <Input
-                className="w-[260px] pl-9"
-                placeholder="Buscar por nome, tipo ou ação"
-                value={page.term}
-                onChange={(event) => page.setTerm(event.target.value)}
-              />
-            </div>
+            <SearchInput
+              value={page.term}
+              onChange={(v) => page.setTerm(v)}
+              placeholder="Buscar por nome, tipo ou ação"
+            />
           </CardHeader>
           <CardContent className="p-0">
             {page.visibleDocuments.length === 0 ? (
@@ -297,7 +294,7 @@ export default function DlpFingerprintsPage() {
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               <div className="space-y-2">
                 <Label htmlFor="fp-name">Nome do documento</Label>
                 <Input
@@ -325,7 +322,7 @@ export default function DlpFingerprintsPage() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               <div className="space-y-2">
                 <Label htmlFor="fp-severity">Severidade ao detectar</Label>
                 <Select
@@ -512,10 +509,7 @@ export default function DlpFingerprintsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={page.handleRemove}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
+            <AlertDialogAction variant="destructive" onClick={page.handleRemove}>
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

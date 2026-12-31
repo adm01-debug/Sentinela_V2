@@ -1,4 +1,4 @@
-import { Plus, Clock, Calendar, Mail, Play, Pencil, Trash2, Search, History } from "lucide-react";
+import { Plus, Clock, Calendar, Mail, Play, Pencil, Trash2, History } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -35,7 +35,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useScheduledReportsPage, REPORT_TYPES } from "@/hooks/useScheduledReportsPage";
+import { label, REPORT_STATUS } from "@/constants/labels";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const scheduleLabels: Record<string, string> = {
   daily: "Diário",
   weekly: "Semanal",
@@ -97,7 +99,7 @@ export default function ScheduledReportsPage() {
         description="Configure relatórios automáticos e periódicos por e-mail"
         showBackButton={false}
         actions={
-          <Button onClick={handleOpenCreate} className="h-9 gap-2">
+          <Button size="sm" onClick={handleOpenCreate} className="gap-2">
             <Plus className="h-4 w-4" />
             Novo Agendamento
           </Button>
@@ -138,15 +140,12 @@ export default function ScheduledReportsPage() {
 
       {/* Filters */}
       <div className="flex flex-wrap gap-4">
-        <div className="relative min-w-[200px] flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
-            placeholder="Buscar relatório..."
-            className="pl-9"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
+        <SearchInput
+          className="min-w-[200px] flex-1"
+          value={searchTerm}
+          onChange={(v) => setSearchTerm(v)}
+          placeholder="Buscar relatório..."
+        />
         <Select value={typeFilter} onValueChange={setTypeFilter}>
           <SelectTrigger className="w-[180px]">
             <SelectValue placeholder="Tipo" />
@@ -187,13 +186,13 @@ export default function ScheduledReportsPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="truncate font-medium">{r.name}</p>
-                    <Badge variant={r.is_active ? "default" : "secondary"} className="text-[10px]">
+                    <Badge variant={r.is_active ? "default" : "secondary"} className="text-xs">
                       {r.is_active ? "Ativo" : "Inativo"}
                     </Badge>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-xs">
                       {scheduleLabels[r.schedule] || r.schedule}
                     </Badge>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-xs">
                       {formatLabels[r.format] || r.format}
                     </Badge>
                   </div>
@@ -220,8 +219,8 @@ export default function ScheduledReportsPage() {
                 <div className="flex shrink-0 items-center gap-2">
                   <Button
                     variant="outline"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
+                    className=""
                     disabled={isRunning}
                     onClick={() => handleRunNow(r.id)}
                     title="Executar agora"
@@ -230,16 +229,16 @@ export default function ScheduledReportsPage() {
                   </Button>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
+                    size="icon-sm"
+                    className=""
                     onClick={() => handleOpenEdit(r)}
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </Button>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="text-destructive hover:text-destructive h-8 w-8"
+                    size="icon-sm"
+                    className="text-destructive hover:text-destructive"
                     onClick={() => {
                       setDeletingReport(r);
                       setIsDeleteDialogOpen(true);
@@ -303,7 +302,7 @@ export default function ScheduledReportsPage() {
                     )}
                   </div>
                   <Badge variant={execution.status === "success" ? "secondary" : "destructive"}>
-                    {execution.status === "success" ? "Sucesso" : execution.status}
+                    {label(REPORT_STATUS, execution.status)}
                   </Badge>
                 </CardContent>
               </Card>
@@ -454,11 +453,7 @@ export default function ScheduledReportsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              onClick={handleDelete}
-              disabled={isDeleting}
-            >
+            <AlertDialogAction variant="destructive" onClick={handleDelete} disabled={isDeleting}>
               {isDeleting ? "Excluindo..." : "Excluir"}
             </AlertDialogAction>
           </AlertDialogFooter>

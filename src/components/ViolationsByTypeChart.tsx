@@ -3,6 +3,7 @@ import { SecurityViolation } from '@/hooks/useSecurityViolations';
 import { useMemo, useState } from 'react';
 import { useChartColors } from '@/hooks/useChartColors';
 import { ViolationsDrilldownDialog } from './ViolationsDrilldownDialog';
+import { violationTypeLabel } from '@/lib/violation-labels';
 
 interface ViolationsByTypeChartProps {
   violations: SecurityViolation[];
@@ -32,13 +33,15 @@ export function ViolationsByTypeChart({
       return acc;
     }, {} as Record<string, number>);
 
+    // O rotulo vai traduzido; o codigo do banco fica em `type` para o clique.
     return Object.entries(typeCounts)
-      .map(([name, value]) => ({ name, value }))
+      .map(([type, value]) => ({ name: violationTypeLabel(type), type, value }))
       .sort((a, b) => b.value - a.value);
   }, [violations]);
 
-  const handleSliceClick = (payload: { name?: string } | undefined) => {
-    const type = payload?.name;
+  // recharts tipa o evento como PieSectorDataItem; o campo extra vem do `data`.
+  const handleSliceClick = (payload?: { payload?: { type?: string } }) => {
+    const type = payload?.payload?.type;
     if (!type) return;
     onTypeSelect?.(type);
     if (!disableInternalDrilldown) {

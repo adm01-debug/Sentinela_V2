@@ -37,6 +37,7 @@ import {
 } from "@/components/ui/pagination";
 import type { SecurityViolation } from "@/hooks/useSecurityViolations";
 import { SEVERITY_CLASS, SEVERITY_LABEL } from "@/lib/severity";
+import { violationStatusLabel } from "@/lib/violation-labels";
 
 type Severity = SecurityViolation["severity"];
 type Status = SecurityViolation["status"];
@@ -157,7 +158,7 @@ export function ViolationsDrilldownDialog({
             </Label>
             <Input
               id="drill-search"
-              placeholder="Colaborador, e-mail ou descrição"
+              placeholder="Funcionário, e-mail ou descrição"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -195,12 +196,12 @@ export function ViolationsDrilldownDialog({
           </div>
         </div>
 
-        <div className="max-h-[70vh] min-h-[400px] rounded-md border">
-          <Table containerClassName="h-full">
+        <div className="min-h-[400px] rounded-md border">
+          <Table containerClassName="max-h-[70vh]">
             <TableHeader>
               <TableRow>
                 <TableHead>Data</TableHead>
-                <TableHead>Colaborador</TableHead>
+                <TableHead>Funcionário</TableHead>
                 <TableHead>Severidade</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Descrição</TableHead>
@@ -229,7 +230,7 @@ export function ViolationsDrilldownDialog({
                     </TableCell>
                     <TableCell>
                       <Badge variant="outline" className={STATUS_TOKEN[v.status]}>
-                        {v.status}
+                        {violationStatusLabel(v.status)}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-muted-foreground max-w-[320px] truncate text-sm">

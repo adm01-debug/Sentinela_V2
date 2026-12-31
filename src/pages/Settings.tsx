@@ -1,11 +1,11 @@
 import React, { Suspense, memo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { Shield, AppWindow, Bell, BellRing, UserCog, Search } from "lucide-react";
+import { Shield, AppWindow, Bell, BellRing, UserCog } from "lucide-react";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PolicyToggle } from "@/components/PolicyToggle";
 import { ApplicationRuleRow } from "@/components/ApplicationRuleRow";
@@ -22,6 +22,7 @@ import { useApplicationRules } from "@/hooks/useApplicationRules";
 import { type SecurityPolicy, categoryLabels } from "@/data/settingsData";
 import { SettingsSkeleton } from "@/components/skeletons/SettingsSkeleton";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const SettingsContent = memo(function SettingsContent() {
   const { t } = useTranslation();
 
@@ -108,7 +109,7 @@ const SettingsContent = memo(function SettingsContent() {
           </TabsList>
 
           <TabsContent value="policies" className="space-y-6">
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-4 text-lg font-semibold">{categoryLabels.device}</h3>
               <div className="space-y-3">
                 {devicePolicies.map((policy) => (
@@ -117,7 +118,7 @@ const SettingsContent = memo(function SettingsContent() {
               </div>
             </div>
 
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-4 text-lg font-semibold">{categoryLabels.screen}</h3>
               <div className="space-y-3">
                 {screenPolicies.map((policy) => (
@@ -126,7 +127,7 @@ const SettingsContent = memo(function SettingsContent() {
               </div>
             </div>
 
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-4 text-lg font-semibold">{categoryLabels.network}</h3>
               <div className="space-y-3">
                 {networkPolicies.map((policy) => (
@@ -135,7 +136,7 @@ const SettingsContent = memo(function SettingsContent() {
               </div>
             </div>
 
-            <div className="border-primary/30 bg-primary/5 rounded-xl border p-6">
+            <div className="border-primary/30 bg-primary/5 rounded-md border p-6">
               <h3 className="mb-2 text-lg font-semibold">{t("common.details")}</h3>
               <p className="text-muted-foreground text-sm">
                 <span className="text-success font-medium">
@@ -148,7 +149,7 @@ const SettingsContent = memo(function SettingsContent() {
 
           <TabsContent value="notifications" className="space-y-6">
             <BrowserPushCard />
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-2 text-lg font-semibold">
                 {t("nav.notifications", "Notificações")}
               </h3>
@@ -166,15 +167,12 @@ const SettingsContent = memo(function SettingsContent() {
 
           <TabsContent value="apps" className="space-y-6">
             <div className="flex flex-col gap-4 sm:flex-row">
-              <div className="relative flex-1">
-                <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-                <Input
-                  placeholder={t("common.search")}
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
+              <SearchInput
+                className="flex-1"
+                value={searchTerm}
+                onChange={(v) => setSearchTerm(v)}
+                placeholder={t("common.search")}
+              />
               <div className="flex flex-wrap gap-2">
                 {appCategories.map((cat) => (
                   <Button
@@ -189,7 +187,7 @@ const SettingsContent = memo(function SettingsContent() {
               </div>
             </div>
 
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="text-lg font-semibold">{t("monitoring.applications")}</h3>
                 <AddApplicationDialog onAdd={addAppRule} />
@@ -218,19 +216,19 @@ const SettingsContent = memo(function SettingsContent() {
             />
 
             <div className="grid grid-cols-3 gap-4">
-              <div className="border-success/30 bg-success/5 rounded-xl border p-4 text-center">
+              <div className="border-success/30 bg-success/5 rounded-md border p-4 text-center">
                 <p className="text-success text-2xl font-bold">
                   {appRules.filter((r) => r.status === "allowed").length}
                 </p>
                 <p className="text-muted-foreground text-sm">{t("common.enabled")}</p>
               </div>
-              <div className="border-warning/30 bg-warning/5 rounded-xl border p-4 text-center">
+              <div className="border-warning/30 bg-warning/5 rounded-md border p-4 text-center">
                 <p className="text-warning text-2xl font-bold">
                   {appRules.filter((r) => r.status === "monitored").length}
                 </p>
                 <p className="text-muted-foreground text-sm">{t("monitoring.title")}</p>
               </div>
-              <div className="border-destructive/30 bg-destructive/5 rounded-xl border p-4 text-center">
+              <div className="border-destructive/30 bg-destructive/5 rounded-md border p-4 text-center">
                 <p className="text-destructive text-2xl font-bold">
                   {appRules.filter((r) => r.status === "blocked").length}
                 </p>
@@ -240,7 +238,7 @@ const SettingsContent = memo(function SettingsContent() {
           </TabsContent>
 
           <TabsContent value="alerts" className="space-y-6">
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-4 text-lg font-semibold">{t("settings.emailNotifications")}</h3>
               <AlertSettingsPanel />
             </div>
@@ -249,7 +247,7 @@ const SettingsContent = memo(function SettingsContent() {
           <TabsContent value="account" className="space-y-6">
             <MFASettings />
 
-            <div className="border-border bg-card rounded-xl border p-6">
+            <div className="border-border bg-card rounded-md border p-6">
               <h3 className="mb-4 text-lg font-semibold">{t("settings.security")}</h3>
               <div className="text-muted-foreground space-y-4 text-sm">
                 <p>• {t("auth.password")}</p>

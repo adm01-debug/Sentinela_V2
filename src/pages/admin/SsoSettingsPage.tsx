@@ -353,12 +353,12 @@ export default function SsoSettingsPage() {
               ].map((item) => (
                 <div key={item.key} className="flex items-center gap-2">
                   <span className="text-muted-foreground w-20 shrink-0">{item.label}</span>
-                  <code className="bg-muted flex-1 truncate rounded px-2 py-1 text-xs">
+                  <code className="bg-muted flex-1 truncate rounded-sm px-2 py-1 text-xs">
                     {item.value}
                   </code>
                   <Button size="icon" variant="ghost" onClick={() => copiar(item.value, item.key)}>
                     {copiado === item.key ? (
-                      <Check className="h-4 w-4 text-emerald-600" />
+                      <Check className="text-success-text h-4 w-4" />
                     ) : (
                       <Copy className="h-4 w-4" />
                     )}
@@ -393,8 +393,8 @@ export default function SsoSettingsPage() {
                 Gerar token
               </Button>
               {novoToken && (
-                <div className="flex w-full items-center gap-2 rounded border border-amber-500/40 bg-amber-500/10 p-2">
-                  <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+                <div className="border-warning/40 bg-warning/10 flex w-full items-center gap-2 rounded border p-2">
+                  <AlertTriangle className="text-warning-text h-4 w-4 shrink-0" />
                   <code className="flex-1 truncate text-xs">{novoToken}</code>
                   <Button size="sm" variant="outline" onClick={() => copiar(novoToken, "novo")}>
                     {copiado === "novo" ? "Copiado" : "Copiar"}
@@ -682,7 +682,7 @@ export default function SsoSettingsPage() {
                   <Label>Certificado do IdP (PEM)</Label>
                   <Textarea
                     rows={4}
-                    className="font-mono text-xs"
+                    className="font-mono text-base md:text-xs"
                     value={form.idp_certificate}
                     onChange={(e) => setForm((f) => ({ ...f, idp_certificate: e.target.value }))}
                     placeholder="-----BEGIN CERTIFICATE-----"
@@ -776,7 +776,7 @@ export default function SsoSettingsPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               onClick={() => {
                 if (!confirmar) return;
                 if (confirmar.tipo === "provedor") removeProvider.mutate(confirmar.id);

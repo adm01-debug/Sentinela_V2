@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle, Search, Calendar, Loader2 } from "lucide-react";
+import { CheckCircle, Calendar, Loader2 } from "lucide-react";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, subWeeks } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
+
 import {
   Select,
   SelectContent,
@@ -26,7 +27,9 @@ import {
 } from "@/components/ui/table";
 import { TableSkeleton } from "@/components/skeletons";
 import { useToast } from "@/hooks/use-toast";
+import { formatHours } from "@/lib/utils/number";
 
+import { SearchInput } from "@/components/ui/SearchInput";
 const statusConfig: Record<
   string,
   { label: string; variant: "default" | "secondary" | "outline" | "destructive" }
@@ -170,14 +173,12 @@ function TimesheetsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Folhas de Ponto</h1>
-          <p className="text-muted-foreground">
-            Timesheets gerados automaticamente dos registros de ponto
-          </p>
-        </div>
-        <div className="flex gap-2">
+      <PageHeader
+        title="Folhas de Ponto"
+        description="Timesheets gerados automaticamente dos registros de ponto"
+        showBackButton={false}
+      >
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
             onClick={() => generateTimesheets.mutate("weekly")}
@@ -192,30 +193,30 @@ function TimesheetsPage() {
             <Calendar className="mr-2 h-4 w-4" /> Gerar Mensal
           </Button>
         </div>
-      </div>
+      </PageHeader>
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="p-3 md:p-4">
             <p className="text-muted-foreground text-sm">Total</p>
             <p className="text-2xl font-bold">{stats.total}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="p-3 md:p-4">
             <p className="text-muted-foreground text-sm">Pendentes</p>
             <p className="text-warning text-2xl font-bold">{stats.pending}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="p-3 md:p-4">
             <p className="text-muted-foreground text-sm">Aprovadas</p>
             <p className="text-success text-2xl font-bold">{stats.approved}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="p-3 md:p-4">
             <p className="text-muted-foreground text-sm">Horas Totais</p>
             <p className="text-2xl font-bold">{Math.round(stats.totalHours)}h</p>
           </CardContent>
@@ -224,17 +225,14 @@ function TimesheetsPage() {
 
       {/* Filters */}
       <div className="flex gap-4">
-        <div className="relative max-w-md flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
-            placeholder="Buscar funcionário..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
-          />
-        </div>
+        <SearchInput
+          className="max-w-md flex-1"
+          value={search}
+          onChange={(v) => setSearch(v)}
+          placeholder="Buscar funcionário..."
+        />
         <Select value={periodFilter} onValueChange={setPeriodFilter}>
-          <SelectTrigger className="w-40">
+          <SelectTrigger className="h-9 w-40">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -289,7 +287,12 @@ function TimesheetsPage() {
                   const stCfg = statusConfig[ts.status] || statusConfig.pending;
                   return (
                     <TableRow key={ts.id}>
-                      <TableCell className="font-medium">{ts.employees?.name || "—"}</TableCell>
+                      <TableCell
+                        className="max-w-[220px] truncate font-medium"
+                        title={ts.employees?.name || ""}
+                      >
+                        {ts.employees?.name || "—"}
+                      </TableCell>
                       <TableCell className="text-sm">
                         {format(new Date(ts.period_start), "dd/MM", { locale: ptBR })} -{" "}
                         {format(new Date(ts.period_end), "dd/MM/yyyy", { locale: ptBR })}
@@ -299,19 +302,25 @@ function TimesheetsPage() {
                           {ts.period_type === "weekly" ? "Semanal" : "Mensal"}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-right">{ts.regular_hours}h</TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {formatHours(ts.regular_hours)}
+                      </TableCell>
                       <TableCell className="text-right">
                         {ts.overtime_hours > 0 ? (
-                          <span className="text-warning">{ts.overtime_hours}h</span>
+                          <span className="text-warning tabular-nums">
+                            {formatHours(ts.overtime_hours)}
+                          </span>
                         ) : (
                           "0h"
                         )}
                       </TableCell>
-                      <TableCell className="text-right font-medium">{ts.total_hours}h</TableCell>
+                      <TableCell className="text-right font-medium tabular-nums">
+                        {formatHours(ts.total_hours)}
+                      </TableCell>
                       <TableCell>
                         <Badge variant={stCfg.variant}>{stCfg.label}</Badge>
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="py-1 text-right">
                         {ts.status === "pending" && (
                           <Button
                             size="sm"
@@ -320,7 +329,7 @@ function TimesheetsPage() {
                             disabled={
                               approveTimesheet.isPending && approveTimesheet.variables === ts.id
                             }
-                            className="gap-1"
+                            className="h-8 gap-1 px-2"
                           >
                             {approveTimesheet.isPending && approveTimesheet.variables === ts.id ? (
                               <Loader2 className="h-4 w-4 animate-spin" />

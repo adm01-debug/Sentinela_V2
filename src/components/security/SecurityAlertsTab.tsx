@@ -15,6 +15,7 @@ import {
   normalizeSeverity,
   type SeverityBadgeVariant,
 } from "@/lib/severity";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 export type AlertSeverity = "critical" | "high" | "medium" | "low" | (string & {});
 
@@ -111,12 +112,12 @@ export const SecurityAlertsTab = React.memo(function SecurityAlertsTab({
                 const description =
                   alert.description ||
                   (alert.violation_type
-                    ? `Violação do tipo ${alert.violation_type}`
+                    ? `Violação do tipo ${violationTypeLabel(alert.violation_type)}`
                     : "Sem descrição");
                 return (
                   <li
                     key={alert.id}
-                    className={`flex items-start gap-4 rounded-lg border p-3 ${
+                    className={`flex items-start gap-4 rounded-md border p-3 ${
                       !alert.read ? "bg-muted/50 border-primary/30" : ""
                     }`}
                   >
@@ -147,7 +148,7 @@ export const SecurityAlertsTab = React.memo(function SecurityAlertsTab({
                         {alert.employee_name && (
                           <span className="flex items-center gap-1">
                             <Users className="h-3 w-3" aria-hidden="true" />
-                            <span className="sr-only">Colaborador: </span>
+                            <span className="sr-only">Funcionário: </span>
                             {alert.employee_name}
                           </span>
                         )}
@@ -168,8 +169,8 @@ export const SecurityAlertsTab = React.memo(function SecurityAlertsTab({
                         {!alert.read && onMarkAsRead && (
                           <Button
                             variant="ghost"
-                            size="sm"
-                            className="ml-auto h-7 gap-1 text-xs"
+                            size="xs"
+                            className="ml-auto gap-1 text-xs"
                             disabled={isMarkingAsRead}
                             onClick={() => onMarkAsRead(alert.id)}
                           >

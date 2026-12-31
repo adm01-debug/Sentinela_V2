@@ -27,6 +27,7 @@ import { Skeleton } from "@/components/Skeleton";
 import { supabase } from "@/integrations/supabase/client";
 import { DISPUTE_STATUS_LABEL, type DisputeStatus } from "@/hooks/useViolationDisputes";
 import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
+import { violationStatusLabel, violationTypeLabel } from "@/lib/violation-labels";
 
 interface Props {
   violationId: string | null;
@@ -111,10 +112,10 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
               <Badge className={severityTone[data.severity ?? "medium"] ?? severityTone.medium}>
                 {severityLabel(data.severity ?? "medium")}
               </Badge>
-              {data.status && <Badge variant="outline">{data.status}</Badge>}
+              {data.status && <Badge variant="outline">{violationStatusLabel(data.status)}</Badge>}
               {data.violation_type && (
                 <Badge variant="secondary" className="gap-1">
-                  <Shield className="h-3 w-3" /> {data.violation_type}
+                  <Shield className="h-3 w-3" /> {violationTypeLabel(data.violation_type)}
                 </Badge>
               )}
               <span className="text-muted-foreground ml-auto text-xs">
@@ -136,7 +137,7 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
               </div>
             )}
 
-            <div className="bg-muted/40 overflow-hidden rounded-lg border">
+            <div className="bg-muted/40 overflow-hidden rounded-sm border">
               {data.screenshot_url ? (
                 <a
                   href={data.screenshot_url}
@@ -146,7 +147,7 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
                 >
                   <img
                     src={data.screenshot_url}
-                    alt={`Screenshot da violação ${data.violation_type ?? ""}`}
+                    alt={`Screenshot da violação ${violationTypeLabel(data.violation_type)}`}
                     className="bg-muted max-h-[420px] w-full object-contain"
                     loading="lazy"
                   />
@@ -162,7 +163,7 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
             <div className="grid gap-3 text-sm sm:grid-cols-2">
               {data.employee_name && (
                 <div>
-                  <div className="text-muted-foreground text-xs">Colaborador</div>
+                  <div className="text-muted-foreground text-xs">Funcionário</div>
                   <div className="text-foreground font-medium">{data.employee_name}</div>
                 </div>
               )}
@@ -203,7 +204,7 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
 
             <div className="space-y-2 rounded-md border p-3">
               <div className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-                Ciência do Colaborador (LGPD)
+                Ciência do Funcionário (LGPD)
               </div>
               {data.employee_acknowledged_at ? (
                 <div className="space-y-1">
@@ -225,7 +226,7 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
                     </div>
                   )}
                   {data.employee_ack_signature && (
-                    <div className="text-muted-foreground font-mono text-[10px] break-all">
+                    <div className="text-muted-foreground font-mono text-xs break-all">
                       SHA-256: {data.employee_ack_signature}
                     </div>
                   )}

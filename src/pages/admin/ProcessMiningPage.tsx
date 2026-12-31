@@ -38,11 +38,12 @@ import {
   useProcessSettings,
   useSalvarProcessSettings,
 } from "@/hooks/useProcessMining";
+import { formatPercent } from "@/lib/utils/number";
 
 const ETAPA_LABEL: Record<string, string> = {
   detectado: "Detectado",
-  notificado: "Empregado notificado",
-  reconhecido: "Ciência do empregado",
+  notificado: "Funcionário notificado",
+  reconhecido: "Ciência do funcionário",
   resolvido: "Resolvido",
 };
 
@@ -224,7 +225,7 @@ export default function ProcessMiningPage() {
               ) : roi?.pct_dentro_do_sla === null || roi?.pct_dentro_do_sla === undefined ? (
                 "—"
               ) : (
-                `${Number(roi.pct_dentro_do_sla).toFixed(1)}%`
+                formatPercent(Number(roi.pct_dentro_do_sla), 1)
               )}
             </CardTitle>
             <p className="text-muted-foreground text-xs">
@@ -279,10 +280,10 @@ export default function ProcessMiningPage() {
       </div>
 
       {riscosAbertos.length > 0 && (
-        <Card className="border-amber-500/40">
+        <Card className="border-warning/40">
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-base">
-              <AlertTriangle className="h-4 w-4 text-amber-500" />
+              <AlertTriangle className="text-warning h-4 w-4" />
               Riscos de processo
             </CardTitle>
           </CardHeader>
@@ -349,7 +350,7 @@ export default function ProcessMiningPage() {
                         </TableCell>
                         <TableCell className="text-right">{f.incidentes}</TableCell>
                         <TableCell className="text-right">
-                          {Number(f.pct_do_anterior).toFixed(1)}%
+                          {formatPercent(Number(f.pct_do_anterior), 1)}
                         </TableCell>
                         <TableCell className="text-right">
                           {formatarHoras(f.media_horas_etapa)}

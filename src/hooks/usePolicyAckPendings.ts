@@ -191,7 +191,7 @@ export function useRequestAcknowledgment() {
 
   return useMutation({
     mutationFn: async (employeeIds: string[]) => {
-      if (employeeIds.length === 0) throw new Error("Selecione pelo menos um colaborador");
+      if (employeeIds.length === 0) throw new Error("Selecione pelo menos um funcionário");
 
       const { data, error } = await supabase.functions.invoke("send-push-notification", {
         body: {
@@ -210,8 +210,8 @@ export function useRequestAcknowledgment() {
         title: sent > 0 ? "Pedido de aceite enviado" : "Nenhum dispositivo notificado",
         description:
           sent > 0
-            ? `${sent} push enviado(s).${unresolved > 0 ? ` ${unresolved} colaborador(es) sem login vinculado.` : ""}`
-            : "Os colaboradores selecionados nao tem login vinculado ou nao assinaram push no navegador.",
+            ? `${sent} push enviado(s).${unresolved > 0 ? ` ${unresolved} funcionários sem login vinculado.` : ""}`
+            : "Os funcionários selecionados não têm login vinculado ou não assinaram push no navegador.",
       });
       void queryClient.invalidateQueries({ queryKey: POLICY_ACK_PENDING_QUERY_KEY });
     },

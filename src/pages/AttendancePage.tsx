@@ -19,7 +19,6 @@ import {
 } from "recharts";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
-import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -44,6 +43,7 @@ import {
 } from "@/components/ui/table";
 import { TableSkeleton } from "@/components/skeletons";
 import { useChartColors } from "@/hooks/useChartColors";
+import { formatHours } from "@/lib/utils/number";
 
 const statusConfig: Record<string, { label: string; color: string }> = {
   present: { label: "Presente", color: "bg-success/10 text-success" },
@@ -207,35 +207,10 @@ function AttendancePage() {
         title="Controle de Assiduidade"
         description="Atrasos, faltas, presença e horas extras"
         showBackButton={false}
-        actions={
-          <XlsxExportButton
-            filename="assiduidade"
-            sheets={[
-              {
-                name: "Registros",
-                rows: filtered.map((r) => ({
-                  Funcionário: r.employees?.name ?? "",
-                  Departamento: r.employees?.department ?? "",
-                  Data: r.date ?? "",
-                  Entrada: r.actual_start
-                    ? new Date(r.actual_start).toLocaleTimeString("pt-BR")
-                    : "",
-                  Saída: r.actual_end ? new Date(r.actual_end).toLocaleTimeString("pt-BR") : "",
-                  "Minutos trabalhados": r.total_worked_minutes ?? 0,
-                  "Atraso (min)": r.late_minutes ?? 0,
-                  "Saída antecipada (min)": r.early_departure_minutes ?? 0,
-                  "Hora extra (min)": r.overtime_minutes ?? 0,
-                  Status: statusConfig[String(r.status ?? "")]?.label ?? String(r.status ?? ""),
-                })),
-              },
-            ]}
-            disabled={(isError && records.length === 0) || filtered.length === 0}
-          />
-        }
       />
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-6">
         <Card>
           <CardContent className="flex items-center gap-2 p-3">
             <UserCheck className="text-success h-5 w-5 shrink-0" />
@@ -324,7 +299,7 @@ function AttendancePage() {
 
       <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
         <CollapsibleContent>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 lg:grid-cols-3">
             <Card className="lg:col-span-1">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium">Presença Diária</CardTitle>
@@ -345,11 +320,11 @@ function AttendancePage() {
                       <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                       <XAxis
                         dataKey="date"
-                        tick={{ fill: colors.muted, fontSize: 10 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                       />
                       <YAxis
-                        tick={{ fill: colors.muted, fontSize: 11 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                         allowDecimals={false}
                       />
@@ -428,11 +403,11 @@ function AttendancePage() {
                       <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                       <XAxis
                         dataKey="name"
-                        tick={{ fill: colors.muted, fontSize: 11 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                       />
                       <YAxis
-                        tick={{ fill: colors.muted, fontSize: 11 }}
+                        tick={{ fill: colors.muted, fontSize: 12 }}
                         stroke={colors.border}
                         allowDecimals={false}
                       />
@@ -488,7 +463,7 @@ function AttendancePage() {
           </Select>
         </div>
         <CollapsibleTrigger asChild>
-          <Button variant="outline" className="h-9">
+          <Button size="sm" variant="outline" className="">
             <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
           </Button>
         </CollapsibleTrigger>
@@ -550,7 +525,7 @@ function AttendancePage() {
                       <TableCell>
                         {record.actual_end ? format(new Date(record.actual_end), "HH:mm") : "—"}
                       </TableCell>
-                      <TableCell className="text-right">{workedHours}h</TableCell>
+                      <TableCell className="text-right">{formatHours(workedHours)}</TableCell>
                       <TableCell className="text-right">
                         {(record.late_minutes || 0) > 0 ? (
                           <span className="text-warning">{record.late_minutes}min</span>
@@ -561,14 +536,14 @@ function AttendancePage() {
                       <TableCell className="text-right">
                         {(record.overtime_minutes || 0) > 0 ? (
                           <span className="text-info">
-                            {Math.round((record.overtime_minutes / 60) * 10) / 10}h
+                            {formatHours(record.overtime_minutes / 60)}
                           </span>
                         ) : (
                           "—"
                         )}
                       </TableCell>
                       <TableCell>
-                        <Badge className={`text-[10px] ${cfg.color}`}>{cfg.label}</Badge>
+                        <Badge className={`text-xs ${cfg.color}`}>{cfg.label}</Badge>
                       </TableCell>
                     </TableRow>
                   );
