@@ -156,7 +156,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque a tela de permissões já existe e só falta fazê-la valer; o gestor pode ganhar acesso depois, por marcação.
 - **Etapas bloqueadas:** E039, E040, E042
 - **Sem resposta:** As PRs do banco ficam abertas, sem aplicar. O convite de usuário é corrigido mesmo assim.
-- **Resposta:** (quem, quando)
+- **Resposta:** sem resposta do dono ate 31/12. E038 feito no ramo `copilot/fix-e038-convite-papel-261232-0130`, commit `351a93865`: o convite grava o papel por upsert (user_roles e user_companies) e a tela e a borda usam 'admin' minusculo. Escopo de papeis (E039/E040/E042) segue esperando a escolha entre (A), (B) e (C).
 
 ## D14 — O Sentinela é só da Promo Brindes ou será vendido a outras empresas?
 
