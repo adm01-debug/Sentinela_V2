@@ -21,7 +21,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | AG-0155 | 9 alvos do Makefile chamam comandos que não existem | ⬛ | E188 |
 | AG-0161 | Retrato do código para agentes está congelado desde 08/12 e o… | 🟨 | E007 |
 | AJ-0008 | Duas numerações de decisões de arquitetura que se contradizem | 📄 | E182 |
-| AM-0016 | Guia do Linux usa pasta de instalação errada: o comando do… | 📄 | E028 |
+| AM-0016 | RESOLVIDO (E028) | E028 | E028 |
 | AQ-0015 | Visão de arquitetura está com números velhos | 📄 | E182 |
 | AR-0011 | Registro diz que criar regra de alerta tem página; a rota só… | 📄 | E184 |
 | AT-0003 | `AUDIT_TRAIL` diz que não há SIEM e COMPLIANCE diz que a… | 📄 | E179 |
@@ -50,7 +50,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | CW-0013 | Documentação dos workflows diz que o Deploy "não publica nada"… | 📄 | E165 |
 | CX-0003 | 547 arquivos do retrato gerado foram parar na main e estão… | 🟨 | E184 |
 | CX-0027 | Regras de negócio escritas por humano nunca foram preenchidas | ❌ | D43 (registro em E005 e E196) |
-| DA-0013 | Manual do agente aponta para README antigo, só Windows, com… | 📄 | E028 |
+| DA-0013 | RESOLVIDO (E028) | E028 | E028 |
 | DE-0017 | Guia de deploy manda usar `--include-all`, retirado por aplicar… | 📄 | E010, E011 |
 | DI-0038 | Site parado na versão de 27/12 e documentação explica com… | 🔑 | E006 · D28 |
 | DI-0060 | Catálogo de chaves do servidor tem nome errado e está incompleto | 📄 | E108 |
@@ -64,7 +64,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | DK-0022 | O funcionário assina que a gravação some em 7 dias, mas nada… | ❔ | E012 · D20 |
 | DK-0030 | Gravação interrompida fica "gravando" para sempre | 🟨 | E078 |
 | DK-0036 | Agente nunca provado em máquina real: gravação, captura e ao… | ⚠️ | E080, E081, E082 · D10 |
-| DK-0047 | `desktop-agent.md` e o README do agente com referências vencidas | 📄 | E028 |
+| DK-0047 | RESOLVIDO (E028) | E028 | E028 |
 | DK-0050 | Instalador .rpm falha no CI e o passo fica verde | 🟨 | E015, E089 · D07 |
 | DP-0024 | Eliminação de dados do titular sempre falha: consulta coluna… | 🟨 | E053 |
 | DP-0024b | Lista de expurgo LGPD está desatualizada e pula tabelas em… | 🟨 | E054, E055 · D18 |
@@ -205,7 +205,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | GI-0100 | Oito planos e roteiros de 2025 que se contradizem na raiz de… | ⬛ | E175, E177 |
 | GI-0101 | Issues abertas sem triagem do dono | ❔ | E006, E165 |
 | GI-0111 | Lista do garimpo chama de 'ausentes hoje' 100 arquivos que… | 📄 | E184 |
-| GM-0003 | Guia do agente manda baixar em tela que não existe e omite o… | 📄 | E028 |
+| GM-0003 | RESOLVIDO (E028) | E028 | E028 |
 | GS-0007 | Botão "Entrar com SSO" aparece, mas o SAML está desligado no… | 🟨 | E044 · D02 |
 | GW-0005 | Guia de webhooks lista 4 eventos; o sistema só envia 1 | 📄 | E183, E186 |
 

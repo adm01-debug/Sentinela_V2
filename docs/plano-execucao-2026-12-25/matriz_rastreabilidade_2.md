@@ -140,7 +140,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LO-0020 | Guia de logs descreve pino, Express e ELK, que não fazem parte… | 📄 | E181 |
 | LP-0005 | Plano do Lovable diz que não há rastreamento de arquivos, mas… | 📄 | E177 |
 | LP-0013 | Envio por navegador, anexo de e-mail e pasta de rede não são… | 🟨 | E016, E101 |
-| LV-0060 | Documento diz que o agente entra no canal com a Agent Key; usa… | 📄 | E028 |
+| LV-0060 | RESOLVIDO (E028) | E028 | E028 |
 | LV-0073 | Visão ao vivo nunca foi provada com instalador e não atravessa… | ⚠️ | E082 · D24 |
 | MG-0001 | Plano de migração antigo na raiz, já superado | ⬛ | E010 |
 | MO-0003 | Aplicativo móvel não existe, mas há tela, edge e tabelas… | ❔ | E147 · D09 |
