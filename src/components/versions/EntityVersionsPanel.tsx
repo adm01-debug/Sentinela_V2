@@ -79,7 +79,7 @@ export function EntityVersionsPanel({
   if (error) {
     return (
       <EmptyState
-        icon={<History className="h-8 w-8" />}
+        icon={History}
         title="Não foi possível carregar o histórico"
         description={error instanceof Error ? error.message : "Erro desconhecido"}
       />
@@ -89,7 +89,7 @@ export function EntityVersionsPanel({
   if (versions.length === 0) {
     return (
       <EmptyState
-        icon={<History className="h-8 w-8" />}
+        icon={History}
         title="Sem versões registradas"
         description={`Alterações neste ${entityLabel} geram nova versão automaticamente.`}
       />

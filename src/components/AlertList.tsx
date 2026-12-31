@@ -51,7 +51,7 @@ const AlertListBase = ({
       <Card>
         {filtered ? (
           <EmptyState
-            icon={<ShieldCheck className="h-10 w-10" />}
+            icon={ShieldCheck}
             title="Nenhum alerta com este filtro"
             description="Os filtros esconderam todos os alertas desta lista."
             action={
@@ -64,7 +64,7 @@ const AlertListBase = ({
           />
         ) : (
           <EmptyState
-            icon={<ShieldCheck className="h-10 w-10" />}
+            icon={ShieldCheck}
             title="Nenhum alerta"
             description="Nada pendente por aqui — o ambiente esta sem alertas de seguranca."
           />
