@@ -239,7 +239,7 @@ begin
      and (select ultimo_erro from public.e302_alerta_pedidos where alerta_id = v_ana) = 'barramento fora', 'falha nao pontuou';
   update public.kit_cenario set modo = 'ok';
   v_res := public.eventos_reenfileirar_alerta(v_ana);
-  assert (v_res->>'resultado') = 'publicado' and v_res->>'evento_id' like 'ev-%', v_res::text;
+  assert (v_res->>'resultado') = 'publicado' and v_res->>'evento_id' ~ '^[0-9a-f-]{36}$', v_res::text;
   assert (select count(*) from public.kit_calls where fn = 'publicado' and ids->>'alerta_id' = v_ana::text) = 1,
     'reatentativa duplicou tarefa';
   -- reentregar o mesmo alerta de novo nao cria segunda tarefa

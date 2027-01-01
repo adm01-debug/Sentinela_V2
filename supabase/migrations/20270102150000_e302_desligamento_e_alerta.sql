@@ -314,17 +314,14 @@ begin
   end if;
   if v_ped.evento_id is not null
      and to_regprocedure('public.eventos_reenfileirar(uuid,text)') is not null then
-    -- o id do evento pode vir em formato que nao e uuid (ex.: dublê ou kit
-    -- antigo); nesse caso o reenfilar do kit nao se aplica e cai na publicacao nova,
-    -- que e idempotente pela chave do alerta.
-    if v_ped.evento_id ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
-      begin
-        execute 'select public.eventos_reenfileirar($1::uuid, null)' into v_n using v_ped.evento_id;
-      exception when others then
-        raise warning 'E302 falha ao reenfilar alerta %: %', p_alerta_id, sqlerrm;
-        v_n := 0;
-      end;
-    end if;
+    -- o reenfilar do kit recebe o id do evento (uuid); falhou (id em formato
+    -- antigo, barramento fora), cai na publicacao nova, idempotente pela chave.
+    begin
+      execute 'select public.eventos_reenfileirar($1::uuid, null)' into v_n using v_ped.evento_id;
+    exception when others then
+      raise warning 'E302 falha ao reenfilar alerta %: %', p_alerta_id, sqlerrm;
+      v_n := 0;
+    end;
     if v_n > 0 then
       update public.e302_alerta_pedidos set estado = 'publicado', atualizado_em = now() where alerta_id = p_alerta_id;
       return jsonb_build_object('ok', true, 'resultado', 'reenfileirado', 'alerta_id', p_alerta_id,
