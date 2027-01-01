@@ -275,8 +275,10 @@ end $$;
 \setenv A_CMD :A_CMD
 \setenv B_CMD :B_CMD
 \! bash -c 'psql -Atq -v ON_ERROR_STOP=1 -c "$A_CMD" > /tmp/e302_a.txt 2>/tmp/e302_a.err & sleep 0.3; psql -Atq -v ON_ERROR_STOP=1 -c "$B_CMD" > /tmp/e302_b.txt 2>/tmp/e302_b.err & wait'
-\set a_txt `cat /tmp/e302_a.txt | tr -d '\n' | tr '"' '~'`
-\set b_txt `cat /tmp/e302_b.txt | tr -d '\n' | tr '"' '~'`
+-- -q silencia o eco do comando (verbosidade) no psql; scripts/sql-tests/run.sh
+-- roda psql com -q. Aqui a leitura usa o JSON devolvido por cada sessao.
+\set a_txt `cat /tmp/e302_a.txt | grep -v '^BEGIN$' | tr -d '\n' | sed 's/"/\\"/g'`
+\set b_txt `cat /tmp/e302_b.txt | grep -v '^BEGIN$' | tr -d '\n' | sed 's/"/\\"/g'`
 create temp table e302_res_a as select :'a_txt'::jsonb as v;
 create temp table e302_res_b as select :'b_txt'::jsonb as v;
 
