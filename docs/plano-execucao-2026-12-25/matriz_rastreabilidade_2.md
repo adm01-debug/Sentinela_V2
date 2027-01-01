@@ -50,7 +50,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-0788 | Nenhuma restauração de backup foi testada | ❌ | E163 · D15 |
 | LB-0807 | Entrar com SSO e SCIM prontos, sem provedor cadastrado nem… | RESOLVIDO (E044) | E044 |
 | LB-0811 | Instalador do agente não é publicado nem assinado; atualização… | 🟨 | E077, E087, E088 · D07 |
-| LB-0815 | Interruptores '2FA obrigatório' e 'lista de IP' ainda sem efeito | PARCIAL | E049 fez o bloqueio nas edges e retirou o bypass de autenticacao (8cfcc26); E046 ligou o interruptor de 2FA ao MFAGuard (app_config.mfa_required, 4d8aaeec); lista de IP depende da E047 |
+| LB-0815 | Interruptores '2FA obrigatório' e 'lista de IP' ainda sem efeito | PARCIAL (E048: tela sem os campos; fecha em E049) | E049 fez o bloqueio nas edges e retirou o bypass de autenticacao (8cfcc26); E046 ligou o interruptor de 2FA ao MFAGuard (app_config.mfa_required, 4d8aaeec); lista de IP depende da E047 |
 | LB-0843 | Tela e documentos ainda citam expurgo automático diário que não… | 📄 | E017 |
 | LB-0877 | Renomear departamento desliga os funcionários dele em silêncio | 🟨 | E141 |
 | LB-0948 | LiveViewCard repete a resolução de URL da captura em vez de… | 🟨 | E172 |

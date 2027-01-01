@@ -44,15 +44,15 @@
 - **Escopo, NÃO fazer:** Não criar migration nem apagar colunas; não mexer em features, usado por process-violation-alert.
 - **Arquivos/objetos:** `src/pages/admin/AppConfigPage.tsx`, `src/hooks/useAppConfigPage.ts`, `src/hooks/useAppConfig.ts`, `src/hooks/useSecurity.ts`, `src/layouts/MainLayout.tsx`, `src/components/security/UnifiedSecurityPanel.tsx`, `src/test/app-config.test.tsx`, `docs/SECURITY_AUDIT.md`
 - **Checklist de conclusão:**
-  - [ ] Teste: `maintenance_mode`=true e papel user → tela de manutenção; papel admin → app
-  - [ ] Teste: `session_timeout`=1800 → inatividade em 30 min
-  - [ ] `rg -n 'allowed-ips|max-upload|primary-color|default-language' src/pages/admin/AppConfigPage.tsx` → 0 linhas
-  - [ ] `npx vitest run src/test/app-config.test.tsx` → 0 falhas
+  - [x] Teste: `maintenance_mode`=true e papel user → tela de manutenção; papel admin → app
+  - [x] Teste: `session_timeout`=1800 → inatividade em 30 min
+  - [x] `rg -n 'allowed-ips|max-upload|primary-color|default-language' src/pages/admin/AppConfigPage.tsx` → 0 linhas
+  - [x] `npx vitest run src/test/app-config.test.tsx` → 0 falhas
   - [ ] PR mergeada na `main` com os 17 checks obrigatórios verdes
   - [ ] Vercel: deploy de produção READY no commit do merge → id registrado
   - [ ] Em produção: Com manutenção ligada por 1 minuto, conta comum vê a mensagem e a do dono navega
-  - [ ] Inventário atualizado: LB-0184, EA-0383, SC-0052 → resolvido (E048)
-  - [ ] Inventário atualizado: LB-0815 → parcial, fecha em E049
+  - [x] Inventário atualizado: LB-0184, EA-0383, SC-0052 → resolvido (E048)
+  - [x] Inventário atualizado: LB-0815 → parcial, fecha em E049
 - **Evidência a anexar:** link da PR e saídas do checklist, id do deploy ou da run.
 - **Rollback:** Desligar `maintenance_mode` e reverter o commit.
 - **Se travar:** marcar ⛔ com o motivo; não pular nem ampliar o escopo.
