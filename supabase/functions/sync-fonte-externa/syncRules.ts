@@ -60,6 +60,18 @@ export function nomeDoContato(contato: Record<string, unknown>): string | null {
 
 export const FONTES_VALIDAS = ["singu", "departamento_pessoal", "promo_gifts"] as const;
 
+/**
+ * Situacao do funcionario no Sentinela a partir do status do DP.
+ *
+ * O DP devolve `desligado` para quem saiu; `employees` usa `active`/`inactive`
+ * (o formulario ainda oferece ferias e afastamento, mas o DP nao manda esses).
+ * Desligado no DP aparece desligado aqui; qualquer outro status continua ativo.
+ */
+export function situacaoDoColaborador(status: unknown): "active" | "inactive" {
+  const texto = typeof status === "string" ? status.trim().toLowerCase() : "";
+  return texto === "desligado" ? "inactive" : "active";
+}
+
 export type Fonte = (typeof FONTES_VALIDAS)[number];
 
 export function fonteValida(valor: unknown): valor is Fonte {
