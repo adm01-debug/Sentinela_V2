@@ -38,7 +38,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-0451 | 10 tabelas vivas sem CREATE TABLE em migration | 🟨 | E161 |
 | LB-0464 | `types.ts` desatualizado: 3 tabelas de casos forenses fora e 76… | 🟨 | E159 |
 | LB-0486 | Nenhuma guarda barra consulta do front a tabela inexistente | ❌ | E160 |
-| LB-0670 | 'Solicitar aceite' de política não chega a ninguém | 🟨 | E059 · D05 |
+| LB-0670 | 'Solicitar aceite' de política não chega a ninguém | RESOLVIDO (E059) | E059 · D05 |
 | LB-0679 | Pedido de mudança de plano é gravado e ninguém é avisado | 🟨 | E149 · D14 |
 | LB-0720 | Pontuação de risco só é calculada quando alguém clica em… | 🟨 | E121 |
 | LB-0743 | Tempo produtivo será sempre zero: o agente não classifica os… | 🟨 | E092 |

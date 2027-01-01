@@ -78,7 +78,7 @@
   - [ ] PR mergeada na `main` com os 17 checks obrigatórios verdes; Deploy do merge: job `deploy-functions` → success
   - [ ] Vercel: deploy de produção READY no commit do merge → id registrado
   - [ ] Em produção: Aceite do funcionário de teste pelo link → 1 linha em `policy_acknowledgments`
-  - [ ] Inventário atualizado: LB-0670 → resolvido (E059)
+  - [x] Inventário atualizado: LB-0670 → resolvido (E059)
 - **Evidência a anexar:** link da PR e saídas do checklist, id do deploy ou da run.
 - **Rollback:** Reverter o commit e republicar a edge; links pendentes deixam de valer.
 - **Se travar:** marcar ⛔ com o motivo; não pular nem ampliar o escopo.
