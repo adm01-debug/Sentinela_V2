@@ -2,24 +2,15 @@
 // Security Score Card - Header component for UnifiedSecurityPanel
 // ============================================================
 
-import React from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
+import React from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 import {
-  Shield,
-  ShieldCheck,
-  ShieldAlert,
-  Monitor,
-  Key,
-  Lock,
-  AlertTriangle,
-  CheckCircle2,
-  Activity,
-  Bell,
-  RefreshCw,
-} from "lucide-react";
+  Shield, ShieldCheck, ShieldAlert, Monitor, Key, Lock,
+  AlertTriangle, CheckCircle2, Activity, Bell, RefreshCw,
+} from 'lucide-react';
 
 export interface SecurityScore {
   total: number;
@@ -47,19 +38,16 @@ export function calculateSecurityScore(
 }
 
 export function getScoreColor(score: number): string {
-  if (score >= 80) return "text-success";
-  if (score >= 40) return "text-warning";
-  return "text-destructive";
+  if (score >= 80) return 'text-success';
+  if (score >= 40) return 'text-warning';
+  return 'text-destructive';
 }
 
-export function getScoreBadge(score: number): {
-  label: string;
-  variant: "default" | "secondary" | "destructive" | "outline";
-} {
-  if (score >= 80) return { label: "Excelente", variant: "default" };
-  if (score >= 60) return { label: "Bom", variant: "secondary" };
-  if (score >= 40) return { label: "Moderado", variant: "outline" };
-  return { label: "Crítico", variant: "destructive" };
+export function getScoreBadge(score: number): { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' } {
+  if (score >= 80) return { label: 'Excelente', variant: 'default' };
+  if (score >= 60) return { label: 'Bom', variant: 'secondary' };
+  if (score >= 40) return { label: 'Moderado', variant: 'outline' };
+  return { label: 'Crítico', variant: 'destructive' };
 }
 
 interface SecurityScoreCardProps {
@@ -74,28 +62,22 @@ interface SecurityScoreCardProps {
 }
 
 export const SecurityScoreCard = React.memo(function SecurityScoreCard({
-  score,
-  isEnrolled,
-  devicesCount,
-  trustedDevices,
-  loginEventsCount,
-  unresolvedAlerts,
-  isLoading,
-  onRefresh,
+  score, isEnrolled, devicesCount, trustedDevices,
+  loginEventsCount, unresolvedAlerts, isLoading, onRefresh,
 }: SecurityScoreCardProps) {
   const scoreBadge = getScoreBadge(score.total);
 
   return (
     <Card
-      className="border-primary/20 from-background to-muted/30 border-2 bg-gradient-to-br"
+      className="border-2 border-primary/20 bg-gradient-to-br from-background to-muted/30"
       role="region"
       aria-label="Painel de segurança"
     >
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="bg-primary/10 rounded-full p-3" aria-hidden="true">
-              <Shield className="text-primary h-8 w-8" />
+            <div className="p-3 rounded-full bg-primary/10" aria-hidden="true">
+              <Shield className="h-8 w-8 text-primary" />
             </div>
             <div>
               <CardTitle className="text-2xl">Painel de Segurança</CardTitle>
@@ -107,14 +89,9 @@ export const SecurityScoreCard = React.memo(function SecurityScoreCard({
             size="sm"
             onClick={onRefresh}
             disabled={isLoading}
-            aria-label={
-              isLoading ? "Atualizando painel de segurança" : "Atualizar painel de segurança"
-            }
+            aria-label={isLoading ? 'Atualizando painel de segurança' : 'Atualizar painel de segurança'}
           >
-            <RefreshCw
-              className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
-              aria-hidden="true"
-            />
+            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
             Atualizar
           </Button>
         </div>
@@ -123,9 +100,7 @@ export const SecurityScoreCard = React.memo(function SecurityScoreCard({
         <div className="grid gap-6 md:grid-cols-2">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-sm font-medium">
-                Pontuação de Segurança
-              </span>
+              <span className="text-sm font-medium text-muted-foreground">Pontuação de Segurança</span>
               <Badge variant={scoreBadge.variant}>{scoreBadge.label}</Badge>
             </div>
             <div className="flex items-baseline gap-4">
@@ -135,7 +110,7 @@ export const SecurityScoreCard = React.memo(function SecurityScoreCard({
               >
                 {score.total}
               </div>
-              <div className="text-muted-foreground text-sm">de 100 pontos</div>
+              <div className="text-sm text-muted-foreground">de 100 pontos</div>
             </div>
             <Progress
               value={clamp(score.total, 0, 100)}
@@ -144,18 +119,16 @@ export const SecurityScoreCard = React.memo(function SecurityScoreCard({
             />
             <dl className="grid grid-cols-2 gap-2 pt-2">
               {[
-                { icon: Key, label: "MFA", value: score.mfa },
-                { icon: Lock, label: "Sessões", value: score.sessions },
-                { icon: Monitor, label: "Dispositivos", value: score.devices },
-                { icon: Bell, label: "Alertas", value: score.alerts },
+                { icon: Key, label: 'MFA', value: score.mfa },
+                { icon: Lock, label: 'Sessões', value: score.sessions },
+                { icon: Monitor, label: 'Dispositivos', value: score.devices },
+                { icon: Bell, label: 'Alertas', value: score.alerts },
               ].map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex items-center gap-2 text-sm">
-                  <Icon className="text-muted-foreground h-4 w-4" aria-hidden="true" />
+                  <Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                   <dt className="sr-only">{label}</dt>
                   <dd>
-                    <span>
-                      {label}: {value}/25
-                    </span>
+                    <span>{label}: {value}/25</span>
                   </dd>
                 </div>
               ))}
@@ -164,9 +137,9 @@ export const SecurityScoreCard = React.memo(function SecurityScoreCard({
           <div className="grid grid-cols-2 gap-3">
             <StatTile
               icon={isEnrolled ? ShieldCheck : ShieldAlert}
-              tone={isEnrolled ? "text-success" : "text-warning"}
+              tone={isEnrolled ? 'text-success' : 'text-warning'}
               label="MFA"
-              value={isEnrolled ? "Ativo" : "Inativo"}
+              value={isEnrolled ? 'Ativo' : 'Inativo'}
             />
             <StatTile
               icon={Monitor}
@@ -182,7 +155,7 @@ export const SecurityScoreCard = React.memo(function SecurityScoreCard({
             />
             <StatTile
               icon={unresolvedAlerts > 0 ? AlertTriangle : CheckCircle2}
-              tone={unresolvedAlerts > 0 ? "text-destructive" : "text-success"}
+              tone={unresolvedAlerts > 0 ? 'text-destructive' : 'text-success'}
               label="Alertas"
               value={`${unresolvedAlerts} pendentes`}
             />
@@ -194,7 +167,7 @@ export const SecurityScoreCard = React.memo(function SecurityScoreCard({
 });
 
 interface StatTileProps {
-  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
+  icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
   tone: string;
   label: string;
   value: string;
@@ -207,7 +180,7 @@ function StatTile({ icon: Icon, tone, label, value }: StatTileProps) {
         <div className="flex items-center gap-3">
           <Icon className={`h-8 w-8 ${tone}`} aria-hidden="true" />
           <div>
-            <p className="text-muted-foreground text-sm">{label}</p>
+            <p className="text-sm text-muted-foreground">{label}</p>
             <p className="font-semibold">{value}</p>
           </div>
         </div>

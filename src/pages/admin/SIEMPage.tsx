@@ -158,7 +158,7 @@ export default function SIEMPage() {
           <div className="flex gap-2">
             showBackButton={false}
             <Button variant="outline" onClick={() => refetchAll()} disabled={isLoading}>
-              <RefreshCw className={isLoading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
+              <RefreshCw className={isLoading ?"h-4 w-4 animate-spin":"h-4 w-4"} />
               Atualizar
             </Button>
             <Button onClick={handleOpenCreate}>
