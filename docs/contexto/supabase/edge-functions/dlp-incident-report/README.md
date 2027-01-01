@@ -4,9 +4,9 @@
 |---|---|
 | nome | dlp-incident-report |
 | status | ACTIVE |
-| versão | 783 |
+| versão | 785 |
 | verify_jwt | não |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_10b2de2d-f951-4358-87e0-ea2ba08ce1cf_783/source/supabase/functions/dlp-incident-report/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_10b2de2d-f951-4358-87e0-ea2ba08ce1cf_785/source/supabase/functions/dlp-incident-report/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/dlp-incident-report |
 | fonte no repo | `supabase/functions/dlp-incident-report/` |
