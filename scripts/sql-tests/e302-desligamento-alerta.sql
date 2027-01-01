@@ -305,6 +305,7 @@ end $$;
 \i supabase/rollbacks/20270102150000_e302_desligamento_e_alerta.volta.sql
 
 do $$
+declare v_pub bigint;
 begin
   assert to_regclass('public.e302_alerta_pedidos') is null, 'tabela de pedidos ficou';
   assert to_regclass('public.e302_eventos_recebidos') is null, 'tabela de eventos ficou';
@@ -319,9 +320,10 @@ begin
   assert (select count(*) from public.employees) = 5, 'volta apagou employees';
   assert (select count(*) from public.security_violations) = 2, 'volta apagou alertas';
   -- com o gatilho removido, alerta novo nao tenta mais publicar
+  v_pub := (select count(*) from public.kit_calls where fn = 'publicado');
   insert into public.security_violations (company_id, employee_name, violation_type, severity)
   values ('aaaaaaaa-0000-4000-8000-000000000001', 'Ana Silva', 'x', 'baixa');
-  assert (select count(*) from public.kit_calls where fn = 'publicado') = 3, 'volta deixou gatilho ativo';
+  assert (select count(*) from public.kit_calls where fn = 'publicado') = v_pub, 'volta deixou gatilho ativo';
   delete from public.security_violations where violation_type = 'x';
 end $$;
 
