@@ -1,12 +1,14 @@
 # public.report_signatures
 
+> Assinaturas de laudo conferidas em /verify-report. Escrita so por service_role (edge issue-forensic-report).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 1 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -50,16 +52,6 @@
 
 ## Policies (RLS)
 
-### `Users insert their own signatures`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | {authenticated} |
-| USING |  |
-| WITH CHECK | `(generated_by = auth.uid())` |
-
 ### `report_signatures_select_company`
 
 | campo | valor |
@@ -81,5 +73,5 @@ _nenhum_
 | role | privilégios |
 |---|---|
 | anon | SELECT |
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

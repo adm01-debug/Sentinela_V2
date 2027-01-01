@@ -325,7 +325,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.report_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.report_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.report_signatures | anon | SELECT |
-| public.report_signatures | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.report_signatures | authenticated | SELECT |
 | public.report_signatures | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.reports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.reports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

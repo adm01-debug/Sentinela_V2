@@ -208,3 +208,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261230120000 | [vigia_indicadores_360](migrations/20261230120000_vigia_indicadores_360.sql) | 21 |
 | 20270101010000 | [recusa_chave_360_devolvida](migrations/20270101010000_recusa_chave_360_devolvida.sql) | 5 |
 | 20270102090000 | [cron_coaching_diario](migrations/20270102090000_cron_coaching_diario.sql) | 2 |
+| 20270102100000 | [assinatura_de_laudo_so_pelo_servidor](migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql) | 3 |

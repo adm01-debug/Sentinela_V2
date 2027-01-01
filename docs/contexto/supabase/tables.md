@@ -122,7 +122,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.recording_chunks](tables/public/recording_chunks.md) | table | sim | 2 | 13 | não |  |
 | [public.recording_sessions](tables/public/recording_sessions.md) | table | sim | 2 | 21 | não |  |
 | [public.report_logs](tables/public/report_logs.md) | table | sim | 1 | 8 | não |  |
-| [public.report_signatures](tables/public/report_signatures.md) | table | sim | 2 | 10 | não |  |
+| [public.report_signatures](tables/public/report_signatures.md) | table | sim | 1 | 10 | não | Assinaturas de laudo conferidas em /verify-report. Escrita so por service_role (edge issue-forensic-report). |
 | [public.reports](tables/public/reports.md) | table | sim | 2 | 9 | não |  |
 | [public.risk_score_factors](tables/public/risk_score_factors.md) | table | sim | 2 | 9 | não |  |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 2 | 4 | não |  |

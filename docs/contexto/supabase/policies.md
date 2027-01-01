@@ -289,7 +289,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.recording_sessions | recording_sessions_admin_write | ALL | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.recording_sessions | recording_sessions_select_company | SELECT | PERMISSIVE | {authenticated} | `((company_id IS NULL) OR user_in_company(auth.uid(), company_id))` |  |
 | public.report_logs | report_logs_select_admin | SELECT | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.report_signatures | Users insert their own signatures | INSERT | PERMISSIVE | {authenticated} |  | `(generated_by = auth.uid())` |
 | public.report_signatures | report_signatures_select_company | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) OR (company_id = get_user_company_id(auth.uid())))` |  |
 | public.reports | Admins can manage reports | ALL | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.reports | Users can view own reports | SELECT | PERMISSIVE | {authenticated} | `(requested_by = auth.uid())` |  |
