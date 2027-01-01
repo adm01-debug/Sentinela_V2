@@ -275,22 +275,26 @@ end $$;
 \setenv A_CMD :A_CMD
 \setenv B_CMD :B_CMD
 \! bash -c 'psql -At -v ON_ERROR_STOP=1 -c "$A_CMD" > /tmp/e302_a.txt 2>/tmp/e302_a.err & sleep 0.3; psql -At -v ON_ERROR_STOP=1 -c "$B_CMD" > /tmp/e302_b.txt 2>/tmp/e302_b.err & wait'
-\set a_txt `cat /tmp/e302_a.txt | tr '\n' ' '`
-\set b_txt `cat /tmp/e302_b.txt | tr '\n' ' '`
+\set a_txt `cat /tmp/e302_a.txt | tr -d '\n' | tr '"' '~'`
+\set b_txt `cat /tmp/e302_b.txt | tr -d '\n' | tr '"' '~'`
+create temp table e302_res_a as select :'a_txt'::jsonb as v;
+create temp table e302_res_b as select :'b_txt'::jsonb as v;
 
 do $$
+declare ra jsonb; rb jsonb;
 begin
-  assert :'a_txt' like '%"resultado": "processado"%' or :'b_txt' like '%"resultado": "processado"%', 'nenhuma das duas processou: ' || :'a_txt' || ' | ' || :'b_txt';
-  assert (:'a_txt' like '%"resultado": "processado"%') <> (:'b_txt' like '%"resultado": "processado"%'), 'as duas processaram (duplicou): ' || :'a_txt' || ' | ' || :'b_txt';
-  assert :'a_txt' like '%"resultado": "repetido"%' or :'b_txt' like '%"resultado": "repetido"%', 'nenhuma recebeu repetido: ' || :'a_txt' || ' | ' || :'b_txt';
+  select v into ra from e302_res_a;
+  select v into rb from e302_res_b;
+  assert (ra->>'resultado') = 'processado' or (rb->>'resultado') = 'processado', 'nenhuma das duas processou: ' || ra::text || ' | ' || rb::text;
+  assert ((ra->>'resultado') = 'processado') <> ((rb->>'resultado') = 'processado'), 'as duas processaram (duplicou): ' || ra::text || ' | ' || rb::text;
+  assert (ra->>'resultado') = 'repetido' or (rb->>'resultado') = 'repetido', 'nenhuma recebeu repetido: ' || ra::text || ' | ' || rb::text;
   assert (select status from public.employees where name = 'Duda Lima') = 'inactive', 'Duda nao desativada';
   assert (select is_active from public.agent_keys where agent_key = 'k5') = false, 'k5 ativa';
   assert (select count(*) from public.e302_eventos_recebidos where evento_id = 'dddddddd-0000-4000-8000-000000000099') = 1,
     'evento concorrente duplicou registro';
   assert (select resultado from public.e302_eventos_recebidos where evento_id = 'dddddddd-0000-4000-8000-000000000099') = 'processado',
     'evento concorrente nao ficou processado';
-end $$;
--- 10. DESFAZER: a volta remove funcoes, gatilhos e tabelas novas e PRESERVA o
+end $$;-- 10. DESFAZER: a volta remove funcoes, gatilhos e tabelas novas e PRESERVA o
 --     que ja foi desativado e o historico (nada e apagado).
 \i supabase/rollbacks/20270102150000_e302_desligamento_e_alerta.volta.sql
 
