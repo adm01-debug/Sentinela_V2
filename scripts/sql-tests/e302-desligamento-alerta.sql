@@ -127,8 +127,7 @@ begin
     'gatilhos E302 ausentes';
 
   -- 1. NORMAL: evento valido do DP desativa a pessoa e as chaves dela na empresa
-  --    (empresa com vinculo ao DP: companies.origem_id = dp_empresa_id)
-  update public.companies set origem_id = v_dp_emp where id = v_emp;
+  --    (empresa ainda sem vinculo ao DP: dp_empresa_id nao bloqueia; o vinculo e gravado no passo 6)
   v_res := public.eventos_receber_desligamento(v_ev, 'colaborador.desligado', 'dp', now(),
     jsonb_build_object('dp_colaborador_id', v_dp::text, 'dp_empresa_id', v_dp_emp::text), '{}'::jsonb);
   assert (v_res->>'resultado') = 'processado' and (v_res->>'employee_id')::uuid = v_ana, v_res::text;
@@ -181,6 +180,7 @@ begin
   assert (select count(*) from public.employees where status = 'active' and company_id = v_emp) = 1, 'alguem mudou';
 
   -- 6. SEM PERMISSAO: empresa divergente (quando a empresa tem vinculo com o DP)
+  --    com a empresa vinculada ao DP, evento com dp_empresa_id ERRADO -> recusado
   update public.companies set origem_id = v_dp_emp where id = v_emp;
   v_res := public.eventos_receber_desligamento('dddddddd-0000-4000-8000-000000000008', 'colaborador.desligado', 'dp', now(),
     jsonb_build_object('dp_colaborador_id', 'bbbbbbbb-0000-4000-8000-000000000002', 'dp_empresa_id', 'cccccccc-0000-4000-8000-0000000000ff'), '{}'::jsonb);

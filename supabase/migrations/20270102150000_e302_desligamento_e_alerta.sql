@@ -113,6 +113,7 @@ declare
   v_emp public.employees;
 
   v_empresa_ok boolean := false;
+  v_empresa_tem_vinculo boolean := false;
   v_n int;
   v_res public.e302_eventos_recebidos;
   v_motivo text;
@@ -154,16 +155,16 @@ begin
                                 'motivo', 'pessoa_nao_encontrada');
     end if;
     -- empresa: o id do DP so e comparavel se a empresa tiver vinculo com o DP
-    -- (companies.origem_id, quando a coluna existir). Sem vinculo gravado, a
-    -- pessoa ja prova a empresa (employees.origem_id e unico e vem do DP).
+    -- (companies.origem_id, quando a coluna e o vinculo existirem). Sem vinculo
+    -- gravado, a pessoa ja prova a empresa (employees.origem_id e unico e vem do
+    -- DP) e o evento segue; com vinculo gravado, ele tem de bater com o evento.
     if v_empresa_ok and v_dp_empresa is not null then
-      v_empresa_ok := false;
-      select exists (
-        select 1 from public.companies c
-         where c.id = v_emp.company_id
-           and (c.id::text = v_dp_empresa or c.origem_id::text = v_dp_empresa)
-      ) into v_empresa_ok;
-      if not v_empresa_ok then
+      select c.origem_id is not null,
+             (c.id::text = v_dp_empresa or c.origem_id::text = v_dp_empresa)
+        into v_empresa_tem_vinculo, v_empresa_ok
+        from public.companies c
+       where c.id = v_emp.company_id;
+      if coalesce(v_empresa_tem_vinculo, false) and not coalesce(v_empresa_ok, false) then
         v_motivo := 'empresa_divergente';
       end if;
     end if;
