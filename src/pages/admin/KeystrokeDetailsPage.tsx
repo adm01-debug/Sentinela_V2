@@ -68,7 +68,7 @@ export default function KeystrokeDetailsPage() {
         description="Teclas individuais enviadas pelo agente no período selecionado. Registros de campos sensíveis aparecem mascarados."
         actions={
           <Button variant="outline" onClick={() => refetch()} disabled={isLoading}>
-            <RefreshCw className={isLoading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
+            <RefreshCw className={isLoading ?"h-4 w-4 animate-spin":"h-4 w-4"} />
             Atualizar
           </Button>
         }

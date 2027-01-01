@@ -71,7 +71,7 @@ export default function TrendForecastPage() {
               </SelectContent>
             </Select>
             <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing}>
-              <RefreshCw className={isRefreshing ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
+              <RefreshCw className={isRefreshing ?"h-4 w-4 animate-spin":"h-4 w-4"} />
               {isRefreshing ? "Calculando..." : "Atualizar"}
             </Button>
           </>

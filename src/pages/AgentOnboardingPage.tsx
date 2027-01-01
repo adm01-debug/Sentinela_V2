@@ -321,7 +321,7 @@ export default function AgentOnboardingPage() {
                 }}
               >
                 <Copy className="h-4 w-4" />
-                Copiar instrução
+                Copiar instru??o
               </Button>
             </div>
           </CardContent>

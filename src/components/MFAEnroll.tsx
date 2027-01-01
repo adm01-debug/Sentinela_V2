@@ -1,14 +1,14 @@
-import { memo, useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Loader2, Shield, Copy, Check, QrCode, Smartphone, Phone } from "lucide-react";
-import { useMFA } from "@/hooks/useMFA";
-import { MFAPhoneEnroll } from "@/components/security/MFAPhoneEnroll";
-import { toast } from "sonner";
+import { memo, useState, type FormEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Loader2, Shield, Copy, Check, QrCode, Smartphone, Phone } from 'lucide-react';
+import { useMFA } from '@/hooks/useMFA';
+import { MFAPhoneEnroll } from '@/components/security/MFAPhoneEnroll';
+import { toast } from 'sonner';
 
 interface MFAEnrollProps {
   onEnrolled: () => void;
@@ -21,39 +21,30 @@ interface StepItem {
 }
 
 const TOTP_STEPS: readonly StepItem[] = [
-  {
-    title: "Instale um app autenticador",
-    description: "Google Authenticator, Microsoft Authenticator, ou similar",
-  },
-  { title: "Escaneie o QR code", description: "Use o app para escanear o código que será exibido" },
-  {
-    title: "Digite o código de verificação",
-    description: "Confirme a configuração com o código gerado",
-  },
+  { title: 'Instale um app autenticador', description: 'Google Authenticator, Microsoft Authenticator, ou similar' },
+  { title: 'Escaneie o QR code', description: 'Use o app para escanear o código que será exibido' },
+  { title: 'Digite o código de verificação', description: 'Confirme a configuração com o código gerado' },
 ] as const;
 
 const SMS_STEPS: readonly StepItem[] = [
-  {
-    title: "Informe seu número de celular",
-    description: "Usaremos este número para enviar códigos de verificação",
-  },
-  { title: "Receba o código por SMS", description: "Um código será enviado para seu celular" },
-  { title: "Confirme o código", description: "Digite o código recebido para ativar" },
+  { title: 'Informe seu número de celular', description: 'Usaremos este número para enviar códigos de verificação' },
+  { title: 'Receba o código por SMS', description: 'Um código será enviado para seu celular' },
+  { title: 'Confirme o código', description: 'Digite o código recebido para ativar' },
 ] as const;
 
 const StepList = ({ steps }: { steps: readonly StepItem[] }) => (
-  <ol className="bg-muted/50 space-y-3 rounded-lg p-4" aria-label="Etapas de configuração">
+  <ol className="bg-muted/50 rounded-lg p-4 space-y-3" aria-label="Etapas de configuração">
     {steps.map((s, i) => (
       <li key={s.title} className="flex items-start gap-3">
         <div
-          className="bg-primary/20 text-primary flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-medium"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary text-sm font-medium"
           aria-hidden="true"
         >
           {i + 1}
         </div>
         <div className="min-w-0">
           <p className="font-medium">{s.title}</p>
-          <p className="text-muted-foreground text-sm">{s.description}</p>
+          <p className="text-sm text-muted-foreground">{s.description}</p>
         </div>
       </li>
     ))}
@@ -62,21 +53,21 @@ const StepList = ({ steps }: { steps: readonly StepItem[] }) => (
 
 function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
   const { enroll, verify } = useMFA();
-  const [method, setMethod] = useState<"totp" | "sms">("totp");
-  const [step, setStep] = useState<"choose" | "qrcode" | "verify">("choose");
-  const [qrCodeUri, setQrCodeUri] = useState("");
-  const [secret, setSecret] = useState("");
-  const [factorId, setFactorId] = useState("");
-  const [verifyCode, setVerifyCode] = useState("");
-  const [error, setError] = useState("");
+  const [method, setMethod] = useState<'totp' | 'sms'>('totp');
+  const [step, setStep] = useState<'choose' | 'qrcode' | 'verify'>('choose');
+  const [qrCodeUri, setQrCodeUri] = useState('');
+  const [secret, setSecret] = useState('');
+  const [factorId, setFactorId] = useState('');
+  const [verifyCode, setVerifyCode] = useState('');
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const handleStartEnroll = async () => {
     setLoading(true);
-    setError("");
+    setError('');
 
-    const response = await enroll("SecureWatch 2FA");
+    const response = await enroll('SecureWatch 2FA');
 
     if (response.error) {
       setError(response.error.message);
@@ -84,11 +75,11 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
       return;
     }
 
-    if (response.data && response.data.type === "totp") {
+    if (response.data && response.data.type === 'totp') {
       setFactorId(response.data.id);
       setQrCodeUri(response.data.totp.qr_code);
       setSecret(response.data.totp.secret);
-      setStep("qrcode");
+      setStep('qrcode');
     }
 
     setLoading(false);
@@ -97,22 +88,22 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
   const handleVerify = async (e?: FormEvent) => {
     e?.preventDefault();
     if (verifyCode.length !== 6) {
-      setError("O código deve ter 6 dígitos");
+      setError('O código deve ter 6 dígitos');
       return;
     }
 
     setLoading(true);
-    setError("");
+    setError('');
 
     const { error: verifyError } = await verify(factorId, verifyCode);
 
     if (verifyError) {
-      setError("Código inválido. Tente novamente.");
+      setError('Código inválido. Tente novamente.');
       setLoading(false);
       return;
     }
 
-    toast.success("2FA ativado com sucesso!");
+    toast.success('2FA ativado com sucesso!');
     onEnrolled();
   };
 
@@ -120,29 +111,31 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
     try {
       await navigator.clipboard.writeText(secret);
       setCopied(true);
-      toast.success("Código copiado");
+      toast.success('Código copiado');
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error("Não foi possível copiar. Copie manualmente.");
+      toast.error('Não foi possível copiar. Copie manualmente.');
     }
   };
 
   // Step 1: Choose method
-  if (step === "choose") {
+  if (step === 'choose') {
     return (
       <Card className="border-border/50">
         <CardHeader className="text-center">
           <div
-            className="bg-primary/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full"
+            className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4"
             aria-hidden="true"
           >
-            <Shield className="text-primary h-8 w-8" />
+            <Shield className="h-8 w-8 text-primary" />
           </div>
           <CardTitle>Escolha o Método de 2FA</CardTitle>
-          <CardDescription>Selecione como deseja receber os códigos de verificação</CardDescription>
+          <CardDescription>
+            Selecione como deseja receber os códigos de verificação
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Tabs value={method} onValueChange={(v) => setMethod(v as "totp" | "sms")}>
+          <Tabs value={method} onValueChange={(v) => setMethod(v as 'totp' | 'sms')}>
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="totp" className="flex items-center gap-2">
                 <Smartphone className="h-4 w-4" aria-hidden="true" />
@@ -170,8 +163,8 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
             <Button
               type="button"
               onClick={() => {
-                if (method === "sms") {
-                  setStep("verify"); // delegated to MFAPhoneEnroll below
+                if (method === 'sms') {
+                  setStep('verify'); // delegated to MFAPhoneEnroll below
                 } else {
                   handleStartEnroll();
                 }
@@ -189,20 +182,20 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
   }
 
   // SMS Flow - Delegate to MFAPhoneEnroll
-  if (method === "sms") {
+  if (method === 'sms') {
     return <MFAPhoneEnroll onEnrolled={onEnrolled} onCancel={onCancel} />;
   }
 
   // TOTP Flow - Step 2: QR Code
-  if (step === "qrcode") {
+  if (step === 'qrcode') {
     return (
       <Card className="border-border/50">
         <CardHeader className="text-center">
           <div
-            className="bg-primary/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full"
+            className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4"
             aria-hidden="true"
           >
-            <QrCode className="text-primary h-8 w-8" />
+            <QrCode className="h-8 w-8 text-primary" />
           </div>
           <CardTitle>Escaneie o QR Code</CardTitle>
           <CardDescription>
@@ -212,11 +205,11 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
         <CardContent className="space-y-6">
           {/* QR Code */}
           <div className="flex justify-center">
-            <div className="rounded-lg bg-white p-4">
+            <div className="bg-white p-4 rounded-lg">
               <img
                 src={qrCodeUri}
                 alt="QR Code para configuração da autenticação de dois fatores"
-                className="h-48 w-48"
+                className="w-48 h-48"
                 width={192}
                 height={192}
               />
@@ -225,16 +218,13 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
 
           {/* Manual entry */}
           <div className="space-y-2">
-            <Label
-              htmlFor="totp-secret"
-              className="text-muted-foreground block text-center text-sm"
-            >
+            <Label htmlFor="totp-secret" className="text-sm text-center block text-muted-foreground">
               Ou digite o código manualmente:
             </Label>
             <div className="flex items-center gap-2">
               <code
                 id="totp-secret"
-                className="bg-muted flex-1 rounded-sm px-3 py-2 font-mono text-sm break-all select-all"
+                className="flex-1 bg-muted px-3 py-2 rounded-sm text-sm font-mono break-all select-all"
               >
                 {secret}
               </code>
@@ -243,10 +233,10 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
                 size="icon"
                 onClick={copySecret}
                 type="button"
-                aria-label={copied ? "Código copiado" : "Copiar código secreto"}
+                aria-label={copied ? 'Código copiado' : 'Copiar código secreto'}
               >
                 {copied ? (
-                  <Check className="text-success h-4 w-4" aria-hidden="true" />
+                  <Check className="h-4 w-4 text-success" aria-hidden="true" />
                 ) : (
                   <Copy className="h-4 w-4" aria-hidden="true" />
                 )}
@@ -258,7 +248,7 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
             <Button variant="outline" onClick={onCancel} className="flex-1" type="button">
               Cancelar
             </Button>
-            <Button onClick={() => setStep("verify")} className="flex-1" type="button">
+            <Button onClick={() => setStep('verify')} className="flex-1" type="button">
               Próximo
             </Button>
           </div>
@@ -272,10 +262,10 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
     <Card className="border-border/50">
       <CardHeader className="text-center">
         <div
-          className="bg-primary/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full"
+          className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4"
           aria-hidden="true"
         >
-          <Smartphone className="text-primary h-8 w-8" />
+          <Smartphone className="h-8 w-8 text-primary" />
         </div>
         <CardTitle>Verificar Configuração</CardTitle>
         <CardDescription>
@@ -300,25 +290,29 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
               maxLength={6}
               placeholder="000000"
               value={verifyCode}
-              onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ""))}
-              className="text-center font-mono text-2xl tracking-widest tabular-nums"
+              onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ''))}
+              className="text-center text-2xl tracking-widest font-mono tabular-nums"
               autoComplete="one-time-code"
               autoFocus
               aria-invalid={!!error}
-              aria-describedby={error ? "verify-code-error" : undefined}
+              aria-describedby={error ? 'verify-code-error' : undefined}
             />
           </div>
 
           <div className="flex gap-3 pt-4">
             <Button
               variant="outline"
-              onClick={() => setStep("qrcode")}
+              onClick={() => setStep('qrcode')}
               className="flex-1"
               type="button"
             >
               Voltar
             </Button>
-            <Button type="submit" disabled={loading || verifyCode.length !== 6} className="flex-1">
+            <Button
+              type="submit"
+              disabled={loading || verifyCode.length !== 6}
+              className="flex-1"
+            >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
               Ativar 2FA
             </Button>

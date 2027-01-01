@@ -1,11 +1,11 @@
-import { memo, useEffect, useRef, useState, type FormEvent } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Loader2, Phone, MessageSquare, ArrowLeft, RefreshCw } from "lucide-react";
-import { useMFAPhone } from "@/hooks/useMFAPhone";
+import { memo, useEffect, useRef, useState, type FormEvent } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Loader2, Phone, MessageSquare, ArrowLeft, RefreshCw } from 'lucide-react';
+import { useMFAPhone } from '@/hooks/useMFAPhone';
 
 interface MFAPhoneEnrollProps {
   onEnrolled: () => void;
@@ -18,7 +18,7 @@ const PHONE_MAX_LEN = 16;
 const CODE_LEN = 6;
 
 function formatPhoneInput(value: string): string {
-  const digits = value.replace(/\D/g, "").slice(0, 11);
+  const digits = value.replace(/\D/g, '').slice(0, 11);
   if (digits.length <= 2) return digits;
   if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
   return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7, 11)}`;
@@ -36,13 +36,13 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
     reset,
   } = useMFAPhone();
 
-  const [inputPhone, setInputPhone] = useState("");
-  const [verifyCode, setVerifyCode] = useState("");
-  const [step, setStep] = useState<"phone" | "verify">("phone");
+  const [inputPhone, setInputPhone] = useState('');
+  const [verifyCode, setVerifyCode] = useState('');
+  const [step, setStep] = useState<'phone' | 'verify'>('phone');
   const [resendCooldown, setResendCooldown] = useState(0);
   const codeInputRef = useRef<HTMLInputElement>(null);
 
-  const phoneDigits = inputPhone.replace(/\D/g, "");
+  const phoneDigits = inputPhone.replace(/\D/g, '');
   const canSubmitPhone = phoneDigits.length === 11 && !isEnrolling;
   const canSubmitCode = verifyCode.length === CODE_LEN && !isVerifying;
 
@@ -55,7 +55,7 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
 
   // Autofocus code input when switching to verify step
   useEffect(() => {
-    if (step === "verify") codeInputRef.current?.focus();
+    if (step === 'verify') codeInputRef.current?.focus();
   }, [step]);
 
   const handleEnrollPhone = async (e?: FormEvent) => {
@@ -63,7 +63,7 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
     if (!canSubmitPhone) return;
     const result = await enrollPhone(inputPhone);
     if (result.data) {
-      setStep("verify");
+      setStep('verify');
       setResendCooldown(RESEND_COOLDOWN_SECONDS);
     }
   };
@@ -83,21 +83,21 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
 
   const handleBack = () => {
     reset();
-    setStep("phone");
-    setInputPhone("");
-    setVerifyCode("");
+    setStep('phone');
+    setInputPhone('');
+    setVerifyCode('');
     setResendCooldown(0);
   };
 
-  if (step === "phone") {
+  if (step === 'phone') {
     return (
       <Card className="border-border/50">
         <CardHeader className="text-center">
           <div
-            className="bg-primary/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full"
+            className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4"
             aria-hidden="true"
           >
-            <Phone className="text-primary h-8 w-8" />
+            <Phone className="h-8 w-8 text-primary" />
           </div>
           <CardTitle>Configurar MFA por SMS</CardTitle>
           <CardDescription>Receba códigos de verificação por mensagem de texto</CardDescription>
@@ -114,10 +114,10 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
               <Label htmlFor="phone">Número de celular</Label>
               <div className="flex gap-0">
                 <div
-                  className="bg-muted flex items-center rounded-l-md border border-r-0 px-3"
+                  className="flex items-center px-3 bg-muted rounded-l-md border border-r-0"
                   aria-hidden="true"
                 >
-                  <span className="text-muted-foreground text-sm">+55</span>
+                  <span className="text-sm text-muted-foreground">+55</span>
                 </div>
                 <Input
                   id="phone"
@@ -133,7 +133,7 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
                   required
                 />
               </div>
-              <p id="phone-help" className="text-muted-foreground text-xs">
+              <p id="phone-help" className="text-xs text-muted-foreground">
                 Será enviado um código de verificação para este número
               </p>
             </div>
@@ -157,10 +157,10 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
     <Card className="border-border/50">
       <CardHeader className="text-center">
         <div
-          className="bg-primary/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full"
+          className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4"
           aria-hidden="true"
         >
-          <MessageSquare className="text-primary h-8 w-8" />
+          <MessageSquare className="h-8 w-8 text-primary" />
         </div>
         <CardTitle>Verificar código SMS</CardTitle>
         <CardDescription>
@@ -186,9 +186,9 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
               autoComplete="one-time-code"
               maxLength={CODE_LEN}
               value={verifyCode}
-              onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, "").slice(0, CODE_LEN))}
+              onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, '').slice(0, CODE_LEN))}
               placeholder="000000"
-              className="text-center font-mono text-2xl tracking-widest tabular-nums"
+              className="text-center text-2xl tracking-widest font-mono tabular-nums"
               aria-label="Código de 6 dígitos"
               required
             />
@@ -203,11 +203,13 @@ function MFAPhoneEnrollBase({ onEnrolled, onCancel }: MFAPhoneEnrollProps) {
             aria-label={
               resendCooldown > 0
                 ? `Reenviar código em ${resendCooldown} segundos`
-                : "Reenviar código"
+                : 'Reenviar código'
             }
           >
             <RefreshCw className="h-4 w-4" aria-hidden="true" />
-            {resendCooldown > 0 ? `Reenviar em ${resendCooldown}s` : "Reenviar código"}
+            {resendCooldown > 0
+              ? `Reenviar em ${resendCooldown}s`
+              : 'Reenviar código'}
           </Button>
 
           <div className="flex gap-3 pt-4">

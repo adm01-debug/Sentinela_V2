@@ -637,7 +637,11 @@ function ScreenCapturesCardBase() {
                           variant="ghost"
                           onClick={() => copyText(selectedCapture.extracted_text!)}
                         >
-                          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                          {copied ? (
+                            <Check className="h-4 w-4" />
+                          ) : (
+                            <Copy className="h-4 w-4" />
+                          )}
                           Copiar
                         </Button>
                       </div>

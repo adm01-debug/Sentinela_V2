@@ -1,11 +1,11 @@
-import { useState, useEffect, useRef, type FormEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Loader2, Shield, ArrowLeft } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { useState, useEffect, useRef, type FormEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Loader2, Shield, ArrowLeft } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
 
 interface MFAVerifyProps {
   onVerified: () => void;
@@ -16,24 +16,24 @@ const CODE_LENGTH = 6;
 
 function humanizeVerifyError(message: string): string {
   const normalized = message.toLowerCase();
-  if (normalized.includes("invalid") || normalized.includes("incorrect")) {
-    return "Código inválido. Tente novamente.";
+  if (normalized.includes('invalid') || normalized.includes('incorrect')) {
+    return 'Código inválido. Tente novamente.';
   }
-  if (normalized.includes("expired")) {
-    return "Código expirado. Aguarde um novo código no aplicativo.";
+  if (normalized.includes('expired')) {
+    return 'Código expirado. Aguarde um novo código no aplicativo.';
   }
-  if (normalized.includes("rate") || normalized.includes("too many")) {
-    return "Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.";
+  if (normalized.includes('rate') || normalized.includes('too many')) {
+    return 'Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.';
   }
-  if (normalized.includes("network") || normalized.includes("fetch")) {
-    return "Falha de conexão. Verifique sua internet e tente novamente.";
+  if (normalized.includes('network') || normalized.includes('fetch')) {
+    return 'Falha de conexão. Verifique sua internet e tente novamente.';
   }
-  return "Não foi possível verificar o código. Tente novamente.";
+  return 'Não foi possível verificar o código. Tente novamente.';
 }
 
 export function MFAVerify({ onVerified, onBack }: MFAVerifyProps) {
-  const [verifyCode, setVerifyCode] = useState("");
-  const [error, setError] = useState("");
+  const [verifyCode, setVerifyCode] = useState('');
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [factorId, setFactorId] = useState<string | null>(null);
   const [factorsLoading, setFactorsLoading] = useState(true);
@@ -45,13 +45,13 @@ export function MFAVerify({ onVerified, onBack }: MFAVerifyProps) {
       const { data: factors, error: listError } = await supabase.auth.mfa.listFactors();
       if (cancelled) return;
       if (listError) {
-        setError("Não foi possível carregar os fatores 2FA.");
+        setError('Não foi possível carregar os fatores 2FA.');
       } else {
         const totpFactor = factors?.totp?.[0];
         if (totpFactor) {
           setFactorId(totpFactor.id);
         } else {
-          setError("Nenhum fator 2FA encontrado nesta conta.");
+          setError('Nenhum fator 2FA encontrado nesta conta.');
         }
       }
       setFactorsLoading(false);
@@ -71,7 +71,7 @@ export function MFAVerify({ onVerified, onBack }: MFAVerifyProps) {
     event?.preventDefault();
 
     if (!factorId) {
-      setError("Nenhum fator 2FA encontrado.");
+      setError('Nenhum fator 2FA encontrado.');
       return;
     }
     if (verifyCode.length !== CODE_LENGTH) {
@@ -80,7 +80,7 @@ export function MFAVerify({ onVerified, onBack }: MFAVerifyProps) {
     }
 
     setLoading(true);
-    setError("");
+    setError('');
 
     try {
       const { data: challengeData, error: challengeError } = await supabase.auth.mfa.challenge({
@@ -99,14 +99,14 @@ export function MFAVerify({ onVerified, onBack }: MFAVerifyProps) {
 
       if (verifyError) {
         setError(humanizeVerifyError(verifyError.message));
-        setVerifyCode("");
+        setVerifyCode('');
         inputRef.current?.focus();
         return;
       }
 
       onVerified();
     } catch {
-      setError("Erro ao verificar código. Tente novamente.");
+      setError('Erro ao verificar código. Tente novamente.');
     } finally {
       setLoading(false);
     }
@@ -115,13 +115,13 @@ export function MFAVerify({ onVerified, onBack }: MFAVerifyProps) {
   const canSubmit = !loading && !factorsLoading && !!factorId && verifyCode.length === CODE_LENGTH;
 
   return (
-    <Card className="border-border/50 bg-card/50 w-full max-w-md backdrop-blur">
+    <Card className="w-full max-w-md border-border/50 bg-card/50 backdrop-blur">
       <CardHeader className="text-center">
         <div
-          className="bg-primary/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full"
+          className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4"
           aria-hidden="true"
         >
-          <Shield className="text-primary h-8 w-8" />
+          <Shield className="h-8 w-8 text-primary" />
         </div>
         <CardTitle>Verificação em Duas Etapas</CardTitle>
         <CardDescription>
@@ -148,17 +148,14 @@ export function MFAVerify({ onVerified, onBack }: MFAVerifyProps) {
               maxLength={CODE_LENGTH}
               placeholder="000000"
               value={verifyCode}
-              onChange={(e) =>
-                setVerifyCode(e.target.value.replace(/\D/g, "").slice(0, CODE_LENGTH))
-              }
+              onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, '').slice(0, CODE_LENGTH))}
               disabled={loading || factorsLoading}
               aria-invalid={!!error}
-              aria-describedby={error ? "mfa-code-error" : "mfa-code-hint"}
-              className="text-center font-mono text-2xl tracking-widest tabular-nums"
+              aria-describedby={error ? 'mfa-code-error' : 'mfa-code-hint'}
+              className="text-center text-2xl tracking-widest font-mono tabular-nums"
             />
-            <p id="mfa-code-hint" className="text-muted-foreground text-center text-xs">
-              Abra seu app autenticador (Google Authenticator, Microsoft Authenticator, etc.) e
-              digite o código exibido
+            <p id="mfa-code-hint" className="text-xs text-muted-foreground text-center">
+              Abra seu app autenticador (Google Authenticator, Microsoft Authenticator, etc.) e digite o código exibido
             </p>
             {error && (
               <p id="mfa-code-error" className="sr-only">
@@ -174,13 +171,7 @@ export function MFAVerify({ onVerified, onBack }: MFAVerifyProps) {
             </Button>
 
             {onBack && (
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={onBack}
-                className="w-full"
-                disabled={loading}
-              >
+              <Button type="button" variant="ghost" onClick={onBack} className="w-full" disabled={loading}>
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Voltar ao login
               </Button>
