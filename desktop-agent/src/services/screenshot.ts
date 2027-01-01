@@ -16,12 +16,17 @@ import { extractText, sensitiveRegions, type OcrEngine } from "./ocrService";
 import { detectDisplayServer } from "./displayServer";
 import { decidirFallbackNuvem, extractTextCloud } from "./ocrCloud";
 import { capturarPeloPortal } from "./portalScreenshot";
+import { decidirGatePorResposta, type AceiteGate, type DecisaoGate } from "./consentGate";
 
 export class ScreenshotService {
   private dataSender: DataSender;
   private timer: NodeJS.Timeout | null = null;
   private blurSensitive = false;
   private captureIntervalMs = CONFIG.SCREENSHOT_INTERVAL_MS;
+  private consentAgentKey: string | null = null;
+  // E112: ultima decisao do servidor sobre o aceite de captura. null = ainda
+  // nao perguntou; falha de rede/consulta zera para NAO capturar ate confirmar.
+  private decisaoAceite: DecisaoGate | null = null;
   private habilitada = true;
   private companyName: string | null = null;
   private employeeName: string | null = null;
@@ -42,6 +47,32 @@ export class ScreenshotService {
    */
   setAgentKey(key: string): void {
     this.agentKey = key;
+    this.consentAgentKey = key;
+  }
+
+  /** E112: pergunta ao servidor se ha politica publicada e aceite vigente. */
+  private async confirmarAceite(): Promise<AceiteGate | null> {
+    if (!this.consentAgentKey) return null;
+    try {
+      const resp = await fetch(`${CONFIG.API_URL}/agent-collector`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-agent-key": this.consentAgentKey },
+        body: JSON.stringify({ data_type: "consent_check", data: {} }),
+      });
+      let corpo: unknown = null;
+      try {
+        corpo = await resp.json();
+      } catch {
+        corpo = null;
+      }
+      const decisao = decidirGatePorResposta(resp.status, corpo);
+      this.decisaoAceite = decisao;
+      return decisao.permite ? decisao.aceite : null;
+    } catch (e) {
+      this.decisaoAceite = { permite: false, motivo: "falha_consulta" };
+      log.warn("Aceite de captura nao confirmado:", e instanceof Error ? e.message : e);
+      return null;
+    }
   }
 
   constructor(dataSender: DataSender) {
@@ -178,6 +209,13 @@ export class ScreenshotService {
 
   private async capture(): Promise<void> {
     try {
+      // E112: sem aceite vigente e politica publicada nao captura nem envia.
+      const aceite = await this.confirmarAceite();
+      if (!aceite) {
+        const d = this.decisaoAceite;
+        log.debug(`Captura bloqueada sem aceite vigente (${d && !d.permite ? d.motivo : "sem_aceite"})`);
+        return;
+      }
       const imgBuffer = await this.capturarTela();
       const capturedAt = new Date();
 

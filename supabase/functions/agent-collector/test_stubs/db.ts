@@ -12,6 +12,8 @@ export const state: {
   userId: string;
   companyId: string | null;
   tokenValido: boolean;
+  // E112: simula falha na funcao aceite_captura_vigente (mensagem do erro).
+  aceiteRpcErro: string | null;
 } = {
   tables: {},
   erros: {},
@@ -19,6 +21,7 @@ export const state: {
   userId: "11111111-1111-4111-8111-111111111111",
   companyId: "company-1",
   tokenValido: true,
+  aceiteRpcErro: null,
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -30,6 +33,7 @@ export function seed(tables: Record<string, Row[]>) {
   state.userId = "11111111-1111-4111-8111-111111111111";
   state.companyId = "company-1";
   state.tokenValido = true;
+  state.aceiteRpcErro = null;
 }
 
 export function resetState(tables: Record<string, Row[]> = {}) {
@@ -192,11 +196,37 @@ export function createClient() {
       }),
     },
     // get_user_company_id e o unico rpc que _shared/auth usa para o tenant.
-    rpc: (fn: string) =>
-      Promise.resolve({
+    rpc: (fn: string, args?: Record<string, unknown>) => {
+      if (fn === "aceite_captura_vigente") {
+        if (state.aceiteRpcErro) return Promise.resolve({ data: null, error: { message: state.aceiteRpcErro } });
+        // Espelha a funcao SQL: politica publicada mais recente da empresa +
+        // aceite nao revogado da mesma versao (o indice unico garante 1).
+        const empresa = args?.p_company_id;
+        const pub = (state.tables.monitoring_policies ?? [])
+          .filter((x) => x.company_id === empresa && x.published === true)
+          .sort((a, b) => String(b.version).localeCompare(String(a.version)))[0];
+        if (!pub) return Promise.resolve({ data: [], error: null });
+        const aceite = (state.tables.monitoring_policy_consents ?? []).find(
+          (x) => x.company_id === empresa && x.policy_version === pub.version && !x.revoked_at
+        );
+        return Promise.resolve({
+          data: [{
+            policy_id: pub.id,
+            policy_version: pub.version,
+            collected_items: pub.collected_items ?? null,
+            consent_id: aceite?.id ?? null,
+            signer_name: aceite?.signer_name ?? null,
+            employee_name: aceite?.employee_name ?? null,
+            accepted_at: aceite?.accepted_at ?? null,
+          }],
+          error: null,
+        });
+      }
+      return Promise.resolve({
         data: fn === "get_user_company_id" ? state.companyId : null,
         error: null,
-      }),
+      });
+    },
     auth: {
       getUser: () =>
         Promise.resolve(
