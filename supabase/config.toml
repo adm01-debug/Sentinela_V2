@@ -54,6 +54,8 @@ verify_jwt = false
 # (X-Indicadores-Chave), nao por JWT de usuario — mesma escolha do Finance.
 [functions.indicadores-360]
 verify_jwt = false
+[functions.vigia-360]
+verify_jwt = true
 [functions.ingest-file-transfer]
 verify_jwt = false
 [functions.ingest-collaboration-event]
