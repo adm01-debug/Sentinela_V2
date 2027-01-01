@@ -5,9 +5,38 @@ import { handleRequest } from "./index.ts";
 
 const CHAVE = "chave-coletor-123456";
 
-function bancoCom(opcoes: { ativa?: boolean; funcionarios?: Row[] } = {}) {
+function bancoCom(
+  opcoes: {
+    ativa?: boolean;
+    funcionarios?: Row[];
+    // E112: por padrao a empresa tem politica publicada e aceite vigente;
+    // semPolitica / semAceite / rpcErro simulam os bloqueios.
+    semPolitica?: boolean;
+    semAceite?: boolean;
+    rpcErro?: string;
+    versaoPolitica?: string;
+  } = {}
+) {
   storage.uploads = [];
+  const versao = opcoes.versaoPolitica ?? "2026-12";
+  const politicas: Row[] = opcoes.semPolitica
+    ? []
+    : [{ id: "pol-1", company_id: "c1", version: versao, collected_items: ["screenshot"], published: true }];
+  const aceites: Row[] = opcoes.semAceite || opcoes.semPolitica
+    ? []
+    : [{
+      id: "ace-1",
+      company_id: "c1",
+      policy_id: "pol-1",
+      policy_version: versao,
+      employee_name: "Ana Silva",
+      signer_name: "Ana Silva",
+      accepted_at: "2027-01-01T12:00:00.000Z",
+      revoked_at: null,
+    }];
   resetState({
+    monitoring_policies: politicas,
+    monitoring_policy_consents: aceites,
     agent_keys: [
       {
         id: "k1",
@@ -24,6 +53,9 @@ function bancoCom(opcoes: { ativa?: boolean; funcionarios?: Row[] } = {}) {
     security_violations: [],
     dlp_incidents: [],
   });
+  if (opcoes.rpcErro) state.aceiteRpcErro = opcoes.rpcErro;
+  if (opcoes.semAceite) state.tables.monitoring_policy_consents = [];
+  if (opcoes.semPolitica) state.tables.monitoring_policies = [];
 }
 
 function req(corpo: unknown, chave: string | null = CHAVE): Request {
@@ -139,4 +171,83 @@ Deno.test("evento sem heartbeat obrigatorio ainda grava o dado", async () => {
   );
   assertEquals(res.status, 200);
   assertEquals((state.tables.keystroke_logs ?? []).length, 1);
+});
+
+const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3];
+const captura = (extra: Record<string, unknown> = {}) =>
+  req({ data_type: "screenshot", data: { image_base64: btoa(String.fromCharCode(...PNG)) }, ...extra });
+
+Deno.test("E112: sem politica publicada a captura e recusada sem gravar", async () => {
+  bancoCom({ semPolitica: true });
+  const res = await handleRequest(captura());
+  assertEquals(res.status, 403);
+  assertEquals((await res.json()).code, "POLICY_NOT_PUBLISHED");
+  assertEquals(storage.uploads.length, 0);
+  assertEquals((state.tables.screen_captures ?? []).length, 0);
+});
+
+Deno.test("E112: sem aceite vigente a captura e recusada sem gravar", async () => {
+  bancoCom({ semAceite: true });
+  const res = await handleRequest(captura());
+  assertEquals(res.status, 403);
+  assertEquals((await res.json()).code, "CONSENT_REQUIRED");
+  assertEquals(storage.uploads.length, 0);
+  assertEquals((state.tables.screen_captures ?? []).length, 0);
+});
+
+Deno.test("E112: aceite revogado volta a bloquear", async () => {
+  bancoCom();
+  state.tables.monitoring_policy_consents![0].revoked_at = "2027-01-01T13:00:00.000Z";
+  const res = await handleRequest(captura());
+  assertEquals(res.status, 403);
+  assertEquals((await res.json()).code, "CONSENT_REQUIRED");
+  assertEquals(storage.uploads.length, 0);
+});
+
+Deno.test("E112: aceite de versao antiga nao vale para a politica nova", async () => {
+  bancoCom({ versaoPolitica: "2027-01" });
+  state.tables.monitoring_policy_consents![0].policy_version = "2026-12";
+  const res = await handleRequest(captura());
+  assertEquals(res.status, 403);
+  assertEquals((await res.json()).code, "CONSENT_REQUIRED");
+  assertEquals(storage.uploads.length, 0);
+});
+
+Deno.test("E112: falha ao consultar o aceite nao grava", async () => {
+  bancoCom({ rpcErro: "connection reset" });
+  const res = await handleRequest(captura());
+  assertEquals(res.status, 403);
+  assertEquals((await res.json()).code, "CONSENT_CHECK_FAILED");
+  assertEquals(storage.uploads.length, 0);
+});
+
+Deno.test("E112: com aceite vigente grava quem, quando e versao", async () => {
+  bancoCom();
+  const res = await handleRequest(captura());
+  assertEquals(res.status, 200);
+  const gravada = (state.tables.screen_captures ?? [])[0];
+  assertEquals(gravada.consent_id, "ace-1");
+  assertEquals(gravada.policy_version, "2026-12");
+  assertEquals(storage.uploads.length, 1);
+  assertEquals(state.tables.monitoring_policy_consents![0].accepted_at, "2027-01-01T12:00:00.000Z");
+  assertEquals(state.tables.monitoring_policy_consents![0].signer_name, "Ana Silva");
+});
+
+Deno.test("E112: consent_check responde o aceite vigente ou lista vazia", async () => {
+  bancoCom();
+  const ok = await handleRequest(req({ data_type: "consent_check", data: {} }));
+  assertEquals(ok.status, 200);
+  const corpo = await ok.json();
+  assertEquals(corpo.aceite[0].consent_id, "ace-1");
+  assertEquals(corpo.aceite[0].policy_version, "2026-12");
+  // sem aceite vigente o servidor devolve erro (o agente trata como "nao
+  // capturar"): consent_check nao devolve lista com aceite de outra versao.
+  bancoCom({ semAceite: true });
+  const vazio = await handleRequest(req({ data_type: "consent_check", data: {} }));
+  assertEquals(vazio.status, 200);
+  assertEquals((await vazio.json()).aceite, []);
+  bancoCom({ semPolitica: true });
+  const semPol = await handleRequest(req({ data_type: "consent_check", data: {} }));
+  assertEquals(semPol.status, 200);
+  assertEquals((await semPol.json()).aceite, []);
 });

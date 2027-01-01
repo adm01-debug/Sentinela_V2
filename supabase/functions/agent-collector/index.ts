@@ -4,6 +4,7 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
 import { ipBloqueado } from "../_shared/ipGuard.ts";
 import { Logger } from "../_shared/logger.ts";
+import { consultarAceite } from "./consentRules.ts";
 import {
   validateInput,
   createValidationErrorResponse,
@@ -141,6 +142,8 @@ const AgentDataSchema = z.object({
     "login",
     "logout",
     "dlp_incident",
+    // E112: consulta de aceite feita pelo agente antes de cada captura.
+    "consent_check",
   ]),
   data: z.record(z.unknown()),
   timestamp: z.string().datetime().optional(),
@@ -296,11 +299,49 @@ export async function handleRequest(
     const { data_type, data, timestamp } = validation.data;
     const now = timestamp || new Date().toISOString();
 
+    // E112: o agente pergunta se pode capturar; resposta = politica publicada
+    // mais recente + aceite vigente (null quando nao ha).
+    if (data_type === "consent_check") {
+      const decisao = await consultarAceite(supabase, companyId as string);
+      if (!decisao.ok) {
+        // Falha de consulta e "nao posso confirmar" (503); falta de politica
+        // ou de aceite e ausencia confirmada (200 com lista vazia) ? o agente
+        // nao captura em nenhum dos dois casos.
+        const semAceite = decisao.code === "POLICY_NOT_PUBLISHED" || decisao.code === "CONSENT_REQUIRED";
+        return new Response(JSON.stringify({ aceite: [], code: decisao.code }), {
+          status: semAceite ? 200 : 503,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      return new Response(
+        JSON.stringify({ aceite: [decisao.aceite] }),
+        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     // 5. Type-specific processing
     let result: { error: any } | null = null;
 
     switch (data_type) {
       case "screenshot": {
+        // E112: sem politica publicada e aceite vigente (quem, quando, versao)
+        // a captura nao e guardada ? nem o arquivo nem a linha. Vale tambem para
+        // o envio direto de um agente que ignore a trava local.
+        const decisao = await consultarAceite(supabase, companyId as string);
+        if (!decisao.ok) {
+          await logger.log(supabase, {
+            status: 403,
+            method: req.method,
+            agent_key_id: agentKeyId,
+            company_id: companyId,
+            error_message: `Captura recusada: ${decisao.code} (${decisao.motivo})`,
+          });
+          return new Response(
+            JSON.stringify({ error: "Captura recusada: aceite de captura ausente ou revogado", code: decisao.code }),
+            { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
         const sValidation = ScreenshotDataSchema.safeParse(data);
         if (!sValidation.success) throw new Error("Invalid screenshot data");
         const sData = sValidation.data;
@@ -363,6 +404,8 @@ export async function handleRequest(
             ocr_ms: sData.ocr_ms ?? null,
             ocr_cloud_ms: sData.ocr_cloud_ms ?? null,
             ocr_cloud_reason: sData.ocr_cloud_reason ?? null,
+            consent_id: decisao.aceite.consent_id,
+            policy_version: decisao.aceite.policy_version,
           });
         } else {
           result = { error: uploadError };
