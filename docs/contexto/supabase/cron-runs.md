@@ -17,9 +17,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 23:30:00 | succeeded | 0.03 | 1 row |
 | 2027-01-01 23:15:00 | succeeded | 0.04 | 1 row |
 | 2027-01-01 23:00:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 22:45:00 | succeeded | 0.02 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
@@ -51,9 +51,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 23:22:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 23:17:00 | succeeded | 0.01 | 1 row |
-| 2027-01-01 23:12:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 23:42:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 23:37:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 23:32:00 | succeeded | 0.02 | 1 row |
 
 
 ## 46 · vigia-indicadores-360-hourly

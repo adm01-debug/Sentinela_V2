@@ -14,7 +14,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.app_categories](tables/public/app_categories.md) | table | sim | 4 | 9 | não |  |
 | [public.app_config](tables/public/app_config.md) | table | sim | 2 | 15 | não |  |
 | [public.application_rules](tables/public/application_rules.md) | table | sim | 4 | 6 | não |  |
-| [public.attendance_records](tables/public/attendance_records.md) | table | sim | 1 | 15 | não |  |
+| [public.attendance_records](tables/public/attendance_records.md) | table | sim | 1 | 15 | não | Historico, somente leitura desde a E661: o registro de ponto e feito no Departamento Pessoal (DP). Escrita so por service_role/banco. |
 | [public.attrition_risk_snapshots](tables/public/attrition_risk_snapshots.md) | table | sim | 1 | 10 | não |  |
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 23 | não |  |
 | [public.backup_probes](tables/public/backup_probes.md) | table | sim | 2 | 8 | não |  |
@@ -61,7 +61,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.employee_locations](tables/public/employee_locations.md) | table | sim | 2 | 7 | não |  |
 | [public.employee_points](tables/public/employee_points.md) | table | sim | 4 | 10 | não |  |
 | [public.employee_schedules](tables/public/employee_schedules.md) | table | sim | 4 | 7 | não |  |
-| [public.employee_status](tables/public/employee_status.md) | table | sim | 1 | 10 | sim |  |
+| [public.employee_status](tables/public/employee_status.md) | table | sim | 1 | 10 | sim | Historico, somente leitura desde a E661: o registro de ponto e feito no Departamento Pessoal (DP). Escrita so por service_role/banco. |
 | [public.employees](tables/public/employees.md) | table | sim | 5 | 16 | não |  |
 | [public.empresas_espelho](tables/public/empresas_espelho.md) | table | sim | 1 | 21 | não | Espelho somente-leitura de companies (Singu_V2). Fonte da verdade permanece no Singu; nunca editar aqui. |
 | [public.entity_versions](tables/public/entity_versions.md) | table | sim | 2 | 8 | não |  |
@@ -154,8 +154,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.team_members](tables/public/team_members.md) | table | sim | 4 | 5 | não |  |
 | [public.teams](tables/public/teams.md) | table | sim | 5 | 10 | não |  |
 | [public.threat_intel_settings](tables/public/threat_intel_settings.md) | table | sim | 3 | 8 | não | Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin. |
-| [public.time_entries](tables/public/time_entries.md) | table | sim | 1 | 14 | não |  |
-| [public.timesheets](tables/public/timesheets.md) | table | sim | 1 | 15 | não |  |
+| [public.time_entries](tables/public/time_entries.md) | table | sim | 1 | 14 | não | Historico, somente leitura desde a E661: o registro de ponto e feito no Departamento Pessoal (DP). Escrita so por service_role/banco. |
+| [public.timesheets](tables/public/timesheets.md) | table | sim | 1 | 15 | não | Historico, somente leitura desde a E661: o registro de ponto e feito no Departamento Pessoal (DP). Escrita so por service_role/banco. |
 | [public.user_companies](tables/public/user_companies.md) | table | sim | 3 | 5 | não |  |
 | [public.user_known_devices](tables/public/user_known_devices.md) | table | sim | 4 | 13 | não |  |
 | [public.user_risk_scores](tables/public/user_risk_scores.md) | table | sim | 2 | 14 | sim |  |

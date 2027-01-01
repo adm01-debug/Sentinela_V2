@@ -1,5 +1,7 @@
 # public.attendance_records
 
+> Historico, somente leitura desde a E661: o registro de ponto e feito no Departamento Pessoal (DP). Escrita so por service_role/banco.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
