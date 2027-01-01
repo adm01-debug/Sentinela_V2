@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3e984a27fa` · branch `main` · 2027-01-01 02:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `222fbab328` · branch `main` · 2027-01-01 02:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3331,7 +3331,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2780 testes em 246 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2781 testes em 246 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3489,6 +3489,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Monitoring.test.tsx` | 5 | MonitoringPage · renders correctly · renders stats · renders employee grid … |
 | `src/services/__tests__/analyticsService.test.ts` | 5 | analyticsService · calcula produtividade a partir dos tempos produtivo e improdutivo · retorna zeros quando não há registros · agrupa top performers por colaborador … |
 | `src/test/app-sidebar-drawer.test.tsx` | 5 | AppSidebar no drawer mobile · sem embedded continua fixed na viewport · embedded nao usa fixed e ocupa a largura do drawer · embedded ignora o colapso do desktop e mostra os rotulos … |
+| `src/test/app-sidebar-feature-flags.test.tsx` | 5 | AppSidebar governada por feature flags · padrao do modulo liga relatorios avancados (advanced_reports) · esconde os itens avancados quando as flags estao desligadas · mostra os itens quando as flags estao ligadas … |
 | `src/test/color-blind-mode.test.tsx` | 5 | useColorBlindMode · comeca em none e expoe os cinco modos · aplica o filtro SVG no root e persiste no localStorage · ColorBlindModePanel … |
 | `src/test/dashboard-operational-widgets.test.ts` | 5 | widgets operacionais do dashboard (wiring) · o dashboard renderiza os quatro widgets · cada widget orfao ganhou um consumidor no wrapper · os widgets apontam para a fonte real, nao para estado local … |
 | `src/test/data-contract.test.ts` | 5 | Contrato de dados front x banco · os nomes extraidos do tipo gerado e das migrations sao plausiveis · toda tabela consultada pelo front existe no banco · toda funcao RPC chamada pelo front existe no banco … |
@@ -3526,7 +3527,6 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Users.test.tsx` | 4 | UsersPage · renders users list correctly · filters users by search · links de convidar e de detalhe apontam para rotas que existem |
 | `src/test/analysis-report-pdf.test.ts` | 4 | analysisReportPdf · gera o PDF com os dados do relatorio sem lancar · lida com relatorio sem summary, insights nem recommendations · nao quebra quando as datas sao invalidas |
 | `src/test/api-docs-page.test.tsx` | 4 | ApiDocsPage · avisa que a API publica v1 nao esta publicada · mostra o caminho de integracao disponivel hoje · marca os endpoints como previstos, nao como disponiveis |
-| `src/test/app-sidebar-feature-flags.test.tsx` | 4 | AppSidebar governada por feature flags · esconde os itens avancados quando as flags estao desligadas · mostra os itens quando as flags estao ligadas · liga cada item pela sua propria flag, e nao por qualquer uma |
 | `src/test/command-palette-search.test.tsx` | 4 | CommandPalette - busca em dados · nao chama a busca para termo curto · mostra o resultado da busca e fecha a paleta ao selecionar · ignora resultado de tipo desconhecido |
 | `src/test/compliance-frameworks.test.ts` | 4 | frameworks de conformidade · todo check_key do seed tem checador no hook · todo checador do hook esta referenciado no catalogo · a migration e reexecutavel e protege a evidencia |
 | `src/test/compliance-policy-gate.test.tsx` | 4 | CompliancePage · oferece o aceite de politicas com o nome do usuario logado · explica que o aceite muda a regra LGPD de parcial para conforme · leva o gestor ao caminho de exclusao de dados do titular |
