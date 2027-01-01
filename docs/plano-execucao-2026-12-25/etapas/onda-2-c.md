@@ -45,9 +45,9 @@
 - **Checklist de conclusão:**
   - [ ] Aprovação humana registrada (quem/quando) antes de aplicar ou mergear
   - [ ] Estado anterior registrado (definição atual e contagem de linhas) antes de mergear
-  - [ ] `deno test` de `avisoRules_test.ts` → 3 cenários verdes
-  - [ ] POST dsar-avisos sem o segredo do cron → 401
-  - [ ] `node scripts/ci/edge-functions-covered.mjs` → código 0
+  - [x] `deno test` de `avisoRules_test.ts` → 3 cenários verdes
+  - [x] POST dsar-avisos sem o segredo do cron → 401
+  - [x] `node scripts/ci/edge-functions-covered.mjs` → código 0
   - [ ] PR mergeada na `main` com os 17 checks obrigatórios verdes; Deploy do merge: job `migrate` e job `deploy-functions` → success
   - [ ] Em produção: `select active from cron.job where jobname='dsar-avisos-hourly'` → true, e um pedido de teste gera 1 e-mail ao dono
   - [ ] Inventário atualizado: RM-0078b → resolvido (E058)
