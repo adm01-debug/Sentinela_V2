@@ -111,6 +111,7 @@ declare
   v_dp_id text := btrim(coalesce(v_ids->>'dp_colaborador_id', ''));
   v_dp_empresa text := nullif(btrim(coalesce(v_ids->>'dp_empresa_id', '')), '');
   v_emp public.employees;
+  v_emp_id uuid;
 
   v_empresa_ok boolean := false;
   v_empresa_tem_vinculo boolean := false;
@@ -145,7 +146,19 @@ begin
 
   if v_motivo is null then
     -- procura SO pelo vinculo com o DP; homonimo nunca e tocado
-    select * into v_emp from public.employees e where e.origem_id::text = v_dp_id limit 1;    if v_emp.id is null then
+    -- Leitura dinamica: `employees.origem_id` pode nao existir numa base
+    -- anterior ao vinculo com o DP, e SQL fixo com a coluna quebra a funcao no
+    -- planejamento mesmo num ramo que nao executaria.
+    begin
+      execute 'select e.id from public.employees e where e.origem_id::text = $1 limit 1'
+        into v_emp_id using v_dp_id;
+    exception when undefined_column then
+      v_emp_id := null;
+    end;
+    if v_emp_id is not null then
+      select * into v_emp from public.employees e where e.id = v_emp_id;
+    end if;
+    if v_emp.id is null then
       update public.e302_eventos_recebidos
          set resultado = 'pessoa_nao_encontrada', motivo = 'pessoa_nao_encontrada',
              processado_em = now()
@@ -272,8 +285,11 @@ begin
   end if;
 
   begin
-    select public.eventos_publicar_em('tarefa.solicitada', 'sentinela', v_ped.dados, v_ped.ids, v_chave, 1, now(), false)
-      into v_publicado;
+    -- Chamada dinamica: com o kit ausente, a chamada estatica quebra a funcao
+    -- no planejamento antes de o bloco de excecao poder tratar.
+    execute $q$
+      select public.eventos_publicar_em('tarefa.solicitada', 'sentinela', $1, $2, $3, 1, now(), false)
+    $q$ into v_publicado using v_ped.dados, v_ped.ids, v_chave;
   exception when others then
     update public.e302_alerta_pedidos
        set estado = 'sem_destino', tentativas = tentativas + 1, ultimo_erro = sqlerrm, atualizado_em = now()
@@ -311,14 +327,19 @@ as $$
 declare
   v_ped public.e302_alerta_pedidos;
   v_n bigint := 0;
+  v_r jsonb;
 begin
   select * into v_ped from public.e302_alerta_pedidos where alerta_id = p_alerta_id;
   if not found then
-    return public.eventos_receber_alerta(p_alerta_id);
+    -- Chamada dinamica: sem o kit instalado, a chamada estatica quebraria a
+    -- funcao no planejamento.
+    execute 'select public.eventos_receber_alerta($1)' into v_r using p_alerta_id;
+    return v_r;
   end if;
   if v_ped.evento_id is not null then
     if to_regprocedure('public.eventos_reenfileirar(uuid,text)') is null then
-      return public.eventos_receber_alerta(p_alerta_id);
+      execute 'select public.eventos_receber_alerta($1)' into v_r using p_alerta_id;
+      return v_r;
     end if;
     -- o reenfilar do kit recebe o id do evento (uuid); falhou (id em formato
     -- antigo, barramento fora), cai na publicacao nova, idempotente pela chave.
@@ -334,7 +355,8 @@ begin
                                 'evento_id', v_ped.evento_id, 'entregas', v_n);
     end if;
   end if;
-  return public.eventos_receber_alerta(p_alerta_id);
+  execute 'select public.eventos_receber_alerta($1)' into v_r using p_alerta_id;
+  return v_r;
 end;
 $$;
 revoke all on function public.eventos_reenfileirar_alerta(uuid) from public, anon, authenticated;
@@ -347,7 +369,7 @@ set search_path = ''
 as $$
 begin
   begin
-    perform public.eventos_receber_alerta(new.id);
+    execute 'select public.eventos_receber_alerta($1)' using new.id;
   exception when others then
     raise warning 'E302 alerta %: %', new.id, sqlerrm;
   end;

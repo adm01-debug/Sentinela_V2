@@ -381,3 +381,18 @@ begin
   v_res := public.eventos_reenfileirar_alerta(v_nid);
   assert (v_res->>'resultado') = 'sem_destino', v_res::text;
 end $$;
+-- 13. SEM employees.origem_id: base anterior ao vinculo com o DP. O
+--     desligamento nao acha a pessoa (nao ha como casar), responde
+--     `pessoa_nao_encontrada` e NAO estoura no planejamento.
+alter table public.employees drop column origem_id;
+
+do $$
+declare v_res jsonb;
+begin
+  v_res := public.eventos_receber_desligamento('dddddddd-0000-4000-8000-0000000000a2', 'colaborador.desligado', 'dp', now(),
+    '{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000001"}'::jsonb, '{}'::jsonb);
+  assert (v_res->>'ok') = 'false' and (v_res->>'resultado') = 'pessoa_nao_encontrada', v_res::text;
+  -- e o alerta continua respondendo sem erro
+  v_res := public.eventos_receber_alerta((select id from public.security_violations limit 1));
+  assert (v_res->>'resultado') is not null, v_res::text;
+end $$;
