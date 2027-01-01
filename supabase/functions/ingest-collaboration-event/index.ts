@@ -5,6 +5,7 @@ import { checkRateLimit } from "../_shared/rateLimiting.ts";
 import { Logger } from "../_shared/logger.ts";
 import { validateInput, createValidationErrorResponse } from "../_shared/validation.ts";
 import { normalizarParticipantes, validarEvento } from "./collaborationEventRules.ts";
+import { ipBloqueado, ipDaRequisicao } from "../_shared/ipGuard.ts";
 
 /**
  * Entrada de evento de colaboracao vindo das ferramentas que a empresa usa
@@ -21,6 +22,14 @@ import { normalizarParticipantes, validarEvento } from "./collaborationEventRule
  * - Participante e normalizado aqui (`lower(trim)`), para "Ana Souza" e
  *   "ana souza " caírem no mesmo no da rede.
  */
+
+// E049: resposta unica para IP bloqueado no painel de seguranca.
+export function respostaIpBloqueado(): Response {
+  return new Response(JSON.stringify({ error: "IP blocked", code: "IP_BLOCKED" }), {
+    status: 403,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -91,7 +100,7 @@ function tokenConfere(enviado: string, esperado: string | undefined): boolean {
   return dif === 0;
 }
 
-serve(async (req) => {
+export async function handleRequest(req: Request): Promise<Response> {
   const logger = new Logger("ingest-collaboration-event");
 
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -110,6 +119,16 @@ serve(async (req) => {
       error_message: "Connector token required",
     });
     return json({ error: "Connector token required", code: "AUTH_REQUIRED" }, 401);
+  }
+
+  // IP bloqueado no painel de seguranca (E049) nao passa daqui.
+  if (await ipBloqueado(supabase, ipDaRequisicao(req))) {
+    await logger.log(supabase, {
+      status: 403,
+      method: req.method,
+      error_message: "IP blocked",
+    });
+    return respostaIpBloqueado();
   }
 
   const rateLimit = await checkRateLimit(
@@ -259,4 +278,8 @@ serve(async (req) => {
     duplicados: eventos.length - gravados - recusados.length,
     recusados,
   });
-});
+}
+
+if (import.meta.main) {
+  serve(handleRequest);
+}

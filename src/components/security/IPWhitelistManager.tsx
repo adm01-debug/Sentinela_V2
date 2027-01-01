@@ -5,7 +5,6 @@ import {
   Edit2,
   Globe,
   Loader2,
-  Lock,
   Plus,
   Search,
   Shield,
@@ -87,7 +86,6 @@ interface FormState extends CreateWhitelistData {
   description: string;
   expires_at: string | null;
   bypass_rate_limit: boolean;
-  bypass_auth: boolean;
   allowed_endpoints: string[];
 }
 
@@ -96,7 +94,6 @@ const emptyForm = (): FormState => ({
   description: "",
   expires_at: null,
   bypass_rate_limit: true,
-  bypass_auth: false,
   allowed_endpoints: [],
 });
 
@@ -179,19 +176,6 @@ function WhitelistForm({ value, onChange, errors }: WhitelistFormProps) {
           />
         </div>
 
-        <div className="flex items-center justify-between">
-          <div className="space-y-0.5">
-            <Label htmlFor="wl-bypass-auth">Bypass Autenticação</Label>
-            <p className="text-muted-foreground text-xs">
-              ⚠️ Acesso sem autenticação (use com cuidado)
-            </p>
-          </div>
-          <Switch
-            id="wl-bypass-auth"
-            checked={value.bypass_auth}
-            onCheckedChange={(checked) => onChange({ bypass_auth: checked })}
-          />
-        </div>
       </div>
     </div>
   );
@@ -293,7 +277,6 @@ export function IPWhitelistManager() {
       description: ip.description || "",
       expires_at: ip.expires_at,
       bypass_rate_limit: ip.bypass_rate_limit,
-      bypass_auth: ip.bypass_auth,
       allowed_endpoints: ip.allowed_endpoints || [],
     });
     setFormErrors({});
@@ -430,12 +413,6 @@ export function IPWhitelistManager() {
                           <Badge variant="outline" className="gap-1 text-xs">
                             <Zap className="h-3 w-3" aria-hidden="true" />
                             Rate
-                          </Badge>
-                        )}
-                        {ip.bypass_auth && (
-                          <Badge variant="outline" className="text-warning gap-1 text-xs">
-                            <Lock className="h-3 w-3" aria-hidden="true" />
-                            Auth
                           </Badge>
                         )}
                       </div>

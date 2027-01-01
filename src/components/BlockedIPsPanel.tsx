@@ -283,6 +283,10 @@ export const BlockedIPsPanel = memo(() => {
               <CardDescription>
                 Gerencie IPs bloqueados manualmente. {activeBlocks.length} IP(s) atualmente
                 bloqueado(s).
+                <span className="block">
+                  Vale para o envio de dados dos agentes e integra??es. N?o bloqueia o login no
+                  site.
+                </span>
               </CardDescription>
             </div>
           </div>
