@@ -48,9 +48,9 @@
   - [x] Teste: `session_timeout`=1800 → inatividade em 30 min
   - [x] `rg -n 'allowed-ips|max-upload|primary-color|default-language' src/pages/admin/AppConfigPage.tsx` → 0 linhas
   - [x] `npx vitest run src/test/app-config.test.tsx` → 0 falhas
-  - [ ] PR mergeada na `main` com os 17 checks obrigatórios verdes
-  - [ ] Vercel: deploy de produção READY no commit do merge → id registrado
-  - [ ] Em produção: Com manutenção ligada por 1 minuto, conta comum vê a mensagem e a do dono navega
+  - [x] PR mergeada na `main` com os 17 checks obrigatórios verdes
+  - [x] Vercel: deploy de produção READY no commit do merge → id registrado
+  - [x] Em produção: Com manutenção ligada por 1 minuto, conta comum vê a mensagem e a do dono navega
   - [x] Inventário atualizado: LB-0184, EA-0383, SC-0052 → resolvido (E048)
   - [x] Inventário atualizado: LB-0815 → parcial, fecha em E049
 - **Evidência a anexar:** link da PR e saídas do checklist, id do deploy ou da run.
