@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aefaed5da4` · branch `main` · 2027-01-01 03:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2927f5d8ea` · branch `main` · 2027-01-01 03:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `SEVERIDADES_VIOLACAO` (TS) | "critical", "high", "medium", "low" |  | `src/hooks/useEmployeeViolations.ts` |
 | `ExportFormat` (TS) | csv \| excel \| pdf \| json |  | `src/hooks/useExport.ts` |
 | `FeedbackCategory` (TS) | geral \| bug \| sugestao \| elogio |  | `src/hooks/useFeedback.ts` |
-| … +213 linhas — lista completa em `context.json` | | | |
+| … +214 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

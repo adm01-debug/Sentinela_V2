@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aefaed5da40013d75ffb29fe143bf30213e676e1",
+  "sha": "2927f5d8ea95940e461c4b040dcf7050ef19eb5a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 03:03 UTC",
-  "files_total": 2544,
-  "code_files": 1856,
-  "code_lines": 283382
+  "generated_at": "2027-01-01 03:20 UTC",
+  "files_total": 2546,
+  "code_files": 1858,
+  "code_lines": 283522
  },
  "version": "1.3.2",
- "facts_hash": "81bd6e625fe39f34",
+ "facts_hash": "e08689a38dbcda05",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 793,
-   ".tsx": 512,
+   ".tsx": 514,
    ".sql": 494,
    ".mjs": 43,
    ".py": 6,
@@ -39954,7 +39954,7 @@
   {
    "module": "src/components",
    "files": 261,
-   "lines": 38009,
+   "lines": 38013,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40235,7 +40235,7 @@
   {
    "module": "src/hooks",
    "files": 191,
-   "lines": 32818,
+   "lines": 32836,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40724,7 +40724,7 @@
   {
    "module": "src/pages",
    "files": 144,
-   "lines": 43244,
+   "lines": 43266,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41051,8 +41051,8 @@
   },
   {
    "module": "src/test",
-   "files": 159,
-   "lines": 25574,
+   "files": 161,
+   "lines": 25665,
    "tables": [
     "application_rules",
     "badges",
@@ -41122,6 +41122,7 @@
     "src/test/app-sidebar-drawer.test.tsx",
     "src/test/app-sidebar-feature-flags.test.tsx",
     "src/test/audit-trail.test.tsx",
+    "src/test/auth-textos-verdadeiros.test.tsx",
     "src/test/auth.test.ts",
     "src/test/avisos-use-toast-visiveis.test.tsx",
     "src/test/base-donut-chart.test.tsx",
@@ -41166,6 +41167,7 @@
     "src/test/escopo-service-role.test.ts",
     "src/test/expanded-validation.test.ts",
     "src/test/feature-flags.test.tsx",
+    "src/test/file-transfers-channels.test.tsx",
     "src/test/focus-time-wiring.test.ts",
     "src/test/fontes-sincronizacao.test.tsx",
     "src/test/forensic-cases-wiring.test.ts",
@@ -41188,9 +41190,7 @@
     "src/test/integrations-health-edges.test.tsx",
     "src/test/internet-access-rules-contract.test.tsx",
     "src/test/keyboard-shortcuts-dialog.test.tsx",
-    "src/test/keystroke-details.test.tsx",
-    "src/test/language-switcher.test.tsx",
-    "src/test/lgpd-flow.test.ts"
+    "src/test/keystroke-details.test.tsx"
    ]
   },
   {
@@ -41387,7 +41387,7 @@
   {
    "module": "supabase/functions",
    "files": 333,
-   "lines": 51482,
+   "lines": 51487,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -47643,6 +47643,11 @@
     "file": "src/hooks/useFileTransfers.ts",
     "name": "TRANSFER_CHANNELS",
     "values": "\"usb\", \"browser_upload\", \"browser_download\", \"cloud_sync\", \"email_attach\", \"network_share\", \"print\","
+   },
+   {
+    "file": "src/hooks/useFileTransfers.ts",
+    "name": "DETECTED_TRANSFER_CHANNELS",
+    "values": "\"usb\", \"browser_download\", \"cloud_sync\", \"print\","
    },
    {
     "file": "src/hooks/useFontesEspelho.ts",
@@ -73394,6 +73399,18 @@
     "name": "mostra estado vazio explicando quais tabelas alimentam a trilha"
    },
    {
+    "file": "src/test/auth-textos-verdadeiros.test.tsx",
+    "name": "E025 - cartao do login fala a verdade"
+   },
+   {
+    "file": "src/test/auth-textos-verdadeiros.test.tsx",
+    "name": "nao promete criptografia ponta a ponta nem 24/7"
+   },
+   {
+    "file": "src/test/auth-textos-verdadeiros.test.tsx",
+    "name": "descreve o que o sistema faz de fato"
+   },
+   {
     "file": "src/test/auth.test.ts",
     "name": "Authentication System"
    },
@@ -76268,6 +76285,22 @@
    {
     "file": "src/test/feature-flags.test.tsx",
     "name": "filtra pela busca"
+   },
+   {
+    "file": "src/test/file-transfers-channels.test.tsx",
+    "name": "FileTransfersPage - canais que o agente enxerga"
+   },
+   {
+    "file": "src/test/file-transfers-channels.test.tsx",
+    "name": "lista exatamente os quatro canais detectados"
+   },
+   {
+    "file": "src/test/file-transfers-channels.test.tsx",
+    "name": "os canais nao detectados continuam no schema, so nao aparecem na tela"
+   },
+   {
+    "file": "src/test/file-transfers-channels.test.tsx",
+    "name": "avisa que upload, anexo de e-mail e pasta de rede nao sao detectados"
    },
    {
     "file": "src/test/focus-time-wiring.test.ts",
@@ -106473,7 +106506,7 @@
   },
   "src/components/file-transfers/FileTransferCharts.tsx": {
    "path": "src/components/file-transfers/FileTransferCharts.tsx",
-   "lines": 164,
+   "lines": 168,
    "exports": [
     "interface FileTransferChartsProps",
     "function FileTransferCharts"
@@ -112212,10 +112245,12 @@
   },
   "src/hooks/useFileTransfers.ts": {
    "path": "src/hooks/useFileTransfers.ts",
-   "lines": 208,
+   "lines": 226,
    "exports": [
     "const TRANSFER_CHANNELS",
     "type TransferChannel",
+    "const DETECTED_TRANSFER_CHANNELS",
+    "const UNDETECTED_TRANSFER_CHANNELS",
     "type TransferVerdict",
     "type TransferSensitivity",
     "const CHANNEL_LABELS",
@@ -112249,6 +112284,10 @@
     {
      "name": "TRANSFER_CHANNELS",
      "values": "\"usb\", \"browser_upload\", \"browser_download\", \"cloud_sync\", \"email_attach\", \"network_share\", \"print\","
+    },
+    {
+     "name": "DETECTED_TRANSFER_CHANNELS",
+     "values": "\"usb\", \"browser_download\", \"cloud_sync\", \"print\","
     }
    ],
    "params": [
@@ -120151,7 +120190,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 566,
+   "lines": 574,
    "exports": [
     "function Auth"
    ],
@@ -122172,7 +122211,7 @@
   },
   "src/pages/admin/FileTransfersPage.tsx": {
    "path": "src/pages/admin/FileTransfersPage.tsx",
-   "lines": 190,
+   "lines": 204,
    "exports": [
     "function FileTransfersPage"
    ]
@@ -124642,6 +124681,16 @@
     "mostra estado vazio explicando quais tabelas alimentam a trilha"
    ]
   },
+  "src/test/auth-textos-verdadeiros.test.tsx": {
+   "path": "src/test/auth-textos-verdadeiros.test.tsx",
+   "lines": 20,
+   "is_test": true,
+   "tests": [
+    "E025 - cartao do login fala a verdade",
+    "nao promete criptografia ponta a ponta nem 24/7",
+    "descreve o que o sistema faz de fato"
+   ]
+  },
   "src/test/auth.test.ts": {
    "path": "src/test/auth.test.ts",
    "lines": 122,
@@ -126005,6 +126054,17 @@
     "remove a flag pelo id",
     "mantem o dialogo aberto quando o banco recusa",
     "filtra pela busca"
+   ]
+  },
+  "src/test/file-transfers-channels.test.tsx": {
+   "path": "src/test/file-transfers-channels.test.tsx",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "FileTransfersPage - canais que o agente enxerga",
+    "lista exatamente os quatro canais detectados",
+    "os canais nao detectados continuam no schema, so nao aparecem na tela",
+    "avisa que upload, anexo de e-mail e pasta de rede nao sao detectados"
    ]
   },
   "src/test/focus-time-wiring.test.ts": {
@@ -135872,7 +135932,7 @@
   },
   "supabase/functions/ingest-file-transfer/dlpTransferRules_test.ts": {
    "path": "supabase/functions/ingest-file-transfer/dlpTransferRules_test.ts",
-   "lines": 169,
+   "lines": 174,
    "errors": [
     " });\n  const bloqueio = pol({ id: ",
     " });\nconst arquivo = { file_name: ",
@@ -142274,10 +142334,35 @@
   }
  },
  "git": {
-  "sha": "aefaed5da40013d75ffb29fe143bf30213e676e1",
+  "sha": "2927f5d8ea95940e461c4b040dcf7050ef19eb5a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "2927f5d8e",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(file-transfers): sinaliza em vez de inventar bloqueio e lista so os canais detectados (E016) (#1101)",
+    "files": [
+     "docs/GAP_ANALYSIS_ENTERPRISE.md",
+     "src/components/file-transfers/FileTransferCharts.tsx",
+     "src/hooks/useFileTransfers.ts",
+     "src/pages/admin/FileTransfersPage.tsx",
+     "src/test/file-transfers-channels.test.tsx",
+     "supabase/functions/ingest-file-transfer/dlpTransferRules.ts",
+     "supabase/functions/ingest-file-transfer/dlpTransferRules_test.ts"
+    ]
+   },
+   {
+    "sha": "771f77b7b",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e025): cartao do login fala a verdade sobre cifra, monitoramento e LGPD (#1094)",
+    "files": [
+     "src/pages/Auth.tsx",
+     "src/test/auth-textos-verdadeiros.test.tsx"
+    ]
+   },
    {
     "sha": "aefaed5da",
     "date": "2026-12-31",
@@ -142617,31 +142702,12 @@
     "author": "adm01-debug",
     "subject": "style(garimpo): formata o inventario da onda 1 para o ratchet de formatacao (#1053)",
     "files": []
-   },
-   {
-    "sha": "16ac0a957",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(testes): locale pt-BR fixo no setup ? teste dos indicadores passa em qualquer runner (#1054)",
-    "files": [
-     "docs/garimpo/INVENTARIO.md",
-     "src/test/setup.ts"
-    ]
-   },
-   {
-    "sha": "eee419b60",
-    "date": "2026-12-30",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump azure/setup-helm (#959)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/garimpo/INVENTARIO.md",
-    5
+    4
    ],
    [
     "src/components/AlertSettingsPanel.tsx",
@@ -142680,43 +142746,43 @@
     2
    ],
    [
+    "docs/GAP_ANALYSIS_ENTERPRISE.md",
+    1
+   ],
+   [
+    "src/components/file-transfers/FileTransferCharts.tsx",
+    1
+   ],
+   [
+    "src/hooks/useFileTransfers.ts",
+    1
+   ],
+   [
+    "src/pages/admin/FileTransfersPage.tsx",
+    1
+   ],
+   [
+    "src/test/file-transfers-channels.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/ingest-file-transfer/dlpTransferRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/ingest-file-transfer/dlpTransferRules_test.ts",
+    1
+   ],
+   [
+    "src/pages/Auth.tsx",
+    1
+   ],
+   [
+    "src/test/auth-textos-verdadeiros.test.tsx",
+    1
+   ],
+   [
     "src/lib/agentDownloads.ts",
-    1
-   ],
-   [
-    "src/pages/AgentOnboardingPage.tsx",
-    1
-   ],
-   [
-    "src/test/agent-onboarding-downloads.test.tsx",
-    1
-   ],
-   [
-    "docs/agentes/desktop-agent.md",
-    1
-   ],
-   [
-    "src/hooks/useRetentionPoliciesPage.ts",
-    1
-   ],
-   [
-    "src/pages/admin/RetentionPoliciesPage.tsx",
-    1
-   ],
-   [
-    "src/test/retention-policies.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useScheduledReportsPage.ts",
-    1
-   ],
-   [
-    "src/lib/feature-flags/index.ts",
-    1
-   ],
-   [
-    "src/pages/ScheduledReportsPage.tsx",
     1
    ]
   ]

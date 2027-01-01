@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aefaed5da4` · branch `main` · 2027-01-01 03:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2927f5d8ea` · branch `main` · 2027-01-01 03:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1131,6 +1131,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TransferVerdict | allowed \| blocked \| flagged | `src/hooks/useFileTransfers.ts` |
 | TransferSensitivity | unclassified \| public \| internal \| confidential \| restricted | `src/hooks/useFileTransfers.ts` |
 | TRANSFER_CHANNELS | "usb", "browser_upload", "browser_download", "cloud_sync", "email_attach", "network_share", "print", | `src/hooks/useFileTransfers.ts` |
+| DETECTED_TRANSFER_CHANNELS | "usb", "browser_download", "cloud_sync", "print", | `src/hooks/useFileTransfers.ts` |
 | PapelEmpresa | cliente \| fornecedor \| transportadora | `src/hooks/useFontesEspelho.ts` |
 | ForensicCaseStatus | open \| investigating \| pending_action \| closed | `src/hooks/useForensicCases.ts` |
 | ForensicCaseSeverity | low \| medium \| high \| critical | `src/hooks/useForensicCases.ts` |
@@ -3331,7 +3332,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2789 testes em 247 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2796 testes em 249 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3536,6 +3537,7 @@ _nenhum item encontrado_
 | `src/test/department-detail-dados-reais.test.tsx` | 4 | DepartmentDetailPage — metricas reais · mostra funcionarios ativos do departamento em vez de employee_count inexistente · consulta as estatisticas do departamento na janela do dia · mostra ausencia de registro quando nao ha produtividade no dia |
 | `src/test/edge-rate-limit-guard.test.ts` | 4 | rate limit das edge functions · declara os campos esperados em RateLimitResult · encontra as edge functions que aplicam rate limit · consome o resultado de checkRateLimit apenas por campos existentes |
 | `src/test/error-tracker.test.ts` | 4 | captureError · captures error without throwing · accepts severity levels · accepts context metadata |
+| `src/test/file-transfers-channels.test.tsx` | 4 | FileTransfersPage - canais que o agente enxerga · lista exatamente os quatro canais detectados · os canais nao detectados continuam no schema, so nao aparecem na tela · avisa que upload, anexo de e-mail e pasta de rede nao sao detectados |
 | `src/test/header-feedback.test.tsx` | 4 | Header - feedback · o item de ajuda abre o formulario de feedback · envia nota e texto ao backend e fecha o dialogo · mostra o erro quando o envio falha |
 | `src/test/integrations-health-edges.test.tsx` | 4 | IntegrationsHealthPage · verifica no gateway toda funcao de push monitorada · mostra o canal de funcoes fora do ar e expoe quais quebraram · confere no gateway todas as funções publicadas do catálogo |
 | `src/test/monitoring-policies-page.test.tsx` | 4 | MonitoringPoliciesPage · mostra estado vazio quando nao ha politica cadastrada · lista as politicas com captura, aplicacao e coleta · mostra loading enquanto carrega |
@@ -3562,6 +3564,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/AuditLog.test.tsx` | 3 | AuditLogPage · renders correctly after loading · shows empty state when no events |
 | `src/pages/__tests__/Geofencing.test.tsx` | 3 | GeofencingPage · renders correctly · opens create dialog |
 | `src/pages/__tests__/Reports.test.tsx` | 3 | ReportsPage · renders correctly · shows empty state when no reports |
+| `src/test/auth-textos-verdadeiros.test.tsx` | 3 | E025 - cartao do login fala a verdade · nao promete criptografia ponta a ponta nem 24/7 · descreve o que o sistema faz de fato |
 | `src/test/edge-function-dashboard-metricas.test.tsx` | 3 | EdgeFunctionDashboard · deriva a taxa de sucesso dos logs em vez do literal 99.9% · mostra tracos em vez de NaN quando nao ha nenhum log |
 | `src/test/gamification-period.test.tsx` | 3 | useGamificationPage -- recorte por periodo · semana e mes somam points_history e reordenam o ranking · periodo Geral usa total_points acumulado e nao consulta points_history |
 | `src/test/geofence-occupancy-map.test.tsx` | 3 | GeofenceOccupancyMap · plota quem esta dentro usando a ultima coordenada do evento · explica quando quem esta dentro nao tem coordenada registrada |
