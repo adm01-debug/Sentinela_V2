@@ -4,10 +4,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Loader2, Shield, Copy, Check, QrCode, Smartphone, Phone } from 'lucide-react';
+import { Loader2, Shield, Copy, Check, QrCode, Smartphone } from 'lucide-react';
 import { useMFA } from '@/hooks/useMFA';
-import { MFAPhoneEnroll } from '@/components/security/MFAPhoneEnroll';
 import { toast } from 'sonner';
 
 interface MFAEnrollProps {
@@ -26,11 +24,6 @@ const TOTP_STEPS: readonly StepItem[] = [
   { title: 'Digite o código de verificação', description: 'Confirme a configuração com o código gerado' },
 ] as const;
 
-const SMS_STEPS: readonly StepItem[] = [
-  { title: 'Informe seu número de celular', description: 'Usaremos este número para enviar códigos de verificação' },
-  { title: 'Receba o código por SMS', description: 'Um código será enviado para seu celular' },
-  { title: 'Confirme o código', description: 'Digite o código recebido para ativar' },
-] as const;
 
 const StepList = ({ steps }: { steps: readonly StepItem[] }) => (
   <ol className="bg-muted/50 rounded-lg p-4 space-y-3" aria-label="Etapas de configuração">
@@ -53,8 +46,7 @@ const StepList = ({ steps }: { steps: readonly StepItem[] }) => (
 
 function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
   const { enroll, verify } = useMFA();
-  const [method, setMethod] = useState<'totp' | 'sms'>('totp');
-  const [step, setStep] = useState<'choose' | 'qrcode' | 'verify'>('choose');
+    const [step, setStep] = useState<'choose' | 'qrcode' | 'verify'>('choose');
   const [qrCodeUri, setQrCodeUri] = useState('');
   const [secret, setSecret] = useState('');
   const [factorId, setFactorId] = useState('');
@@ -118,7 +110,7 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
     }
   };
 
-  // Step 1: Choose method
+  // Step 1: aplicativo autenticador
   if (step === 'choose') {
     return (
       <Card className="border-border/50">
@@ -135,26 +127,9 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Tabs value={method} onValueChange={(v) => setMethod(v as 'totp' | 'sms')}>
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="totp" className="flex items-center gap-2">
-                <Smartphone className="h-4 w-4" aria-hidden="true" />
-                App Autenticador
-              </TabsTrigger>
-              <TabsTrigger value="sms" className="flex items-center gap-2">
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                SMS
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="totp" className="mt-4 space-y-3">
-              <StepList steps={TOTP_STEPS} />
-            </TabsContent>
-
-            <TabsContent value="sms" className="mt-4 space-y-3">
-              <StepList steps={SMS_STEPS} />
-            </TabsContent>
-          </Tabs>
+          <div className="mt-4 space-y-3">
+            <StepList steps={TOTP_STEPS} />
+          </div>
 
           <div className="flex gap-3 pt-4">
             <Button variant="outline" onClick={onCancel} className="flex-1" type="button">
@@ -162,13 +137,7 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
             </Button>
             <Button
               type="button"
-              onClick={() => {
-                if (method === 'sms') {
-                  setStep('verify'); // delegated to MFAPhoneEnroll below
-                } else {
-                  handleStartEnroll();
-                }
-              }}
+              onClick={handleStartEnroll}
               disabled={loading}
               className="flex-1"
             >
@@ -179,11 +148,6 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
         </CardContent>
       </Card>
     );
-  }
-
-  // SMS Flow - Delegate to MFAPhoneEnroll
-  if (method === 'sms') {
-    return <MFAPhoneEnroll onEnrolled={onEnrolled} onCancel={onCancel} />;
   }
 
   // TOTP Flow - Step 2: QR Code

@@ -1,6 +1,6 @@
 // ============================================================
 // UNIFIED MFA PANEL
-// Consolida enroll, verify e unenroll de fatores MFA (TOTP + SMS)
+// Consolida enroll, verify e unenroll do fator MFA (aplicativo autenticador)
 // em uma única interface com navegação por views e confirmações.
 // ============================================================
 
@@ -21,7 +21,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Key, Plus, ShieldAlert, ShieldCheck, Smartphone, Trash2 } from 'lucide-react';
+import { Key, Plus, ShieldAlert, ShieldCheck, Trash2 } from 'lucide-react';
 import { MFAEnroll } from '@/components/MFAEnroll';
 import { toast } from 'sonner';
 
@@ -44,12 +44,11 @@ interface FactorRow {
 
 function factorLabel(type: FactorRow['factor_type']): string {
   if (type === 'totp') return 'App Autenticador (TOTP)';
-  if (type === 'phone') return 'SMS';
   return String(type).toUpperCase();
 }
 
 function FactorIcon({ type }: { type: FactorRow['factor_type'] }) {
-  const Icon = type === 'phone' ? Smartphone : Key;
+  const Icon = Key;
   return <Icon className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />;
 }
 

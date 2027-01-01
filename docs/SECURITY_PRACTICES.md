@@ -12,7 +12,7 @@ Supabase Auth (GoTrue). O front nunca valida senha: `src/services/authService.ts
 ## MFA
 
 - TOTP: `src/components/MFAEnroll.tsx` e `src/components/MFAVerify.tsx` (`supabase.auth.mfa.*` em `MFAVerify.tsx:45-94`).
-- Telefone: `src/hooks/useMFAPhone.ts:71-172`.
+- SMS e passkey nao sao oferecidos: o fator e so o aplicativo autenticador.
 - Painel unico: `src/components/security/UnifiedMFAPanel.tsx`.
 - Operacoes sensiveis pedem reautenticacao: `src/hooks/useReauthentication.ts:112`.
 

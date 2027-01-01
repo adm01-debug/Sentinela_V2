@@ -28,8 +28,9 @@ sessao no front vem de `src/hooks/useAuth.ts`, e as rotas protegidas passam pelo
 
 - **TOTP**: `src/components/MFAEnroll.tsx` (enroll + QR) e `src/components/MFAVerify.tsx:45-94`
   (`listFactors` / `challenge` / `verify`).
-- **Telefone (SMS)**: `src/hooks/useMFAPhone.ts:71-172`, incluindo `unenroll` de fator orfao.
-- **Painel**: `src/components/security/UnifiedMFAPanel.tsx` unifica os dois.
+- **Fator unico**: o aplicativo autenticador. SMS e passkey (WebAuthn) nao sao oferecidos: o
+  cadastro por telefone esta desligado no Auth e a passkey nao tem login que a use.
+- **Painel**: `src/components/security/UnifiedMFAPanel.tsx` cadastra, verifica e remove so o TOTP.
 
 ## Politica de senha
 

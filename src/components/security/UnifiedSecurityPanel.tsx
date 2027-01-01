@@ -16,7 +16,6 @@ import {
   Monitor,
   MapPin,
   Globe,
-  Fingerprint,
   type LucideIcon,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
@@ -38,7 +37,6 @@ import { MFAStatusTab } from "./MFAStatusTab";
 import { UnifiedMFAPanel } from "./UnifiedMFAPanel";
 import { KnownDevicesPanel } from "./KnownDevicesPanel";
 import { NotificationSettings } from "./NotificationSettings";
-import { WebAuthnSettings } from "./WebAuthnSettings";
 import { IPWhitelistManager } from "./IPWhitelistManager";
 import { GeoBlockingManager } from "./GeoBlockingManager";
 import { queryKeys, queryPresets } from "@/lib/queryClient";
@@ -85,7 +83,6 @@ interface SecurityAlert {
 const TABS = [
   { value: "overview", label: "Visão Geral", icon: Eye },
   { value: "mfa", label: "MFA", icon: Key },
-  { value: "passkeys", label: "Passkeys", icon: Fingerprint },
   { value: "devices", label: "Dispositivos", icon: Monitor },
   { value: "sessions", label: "Sessões", icon: Activity },
   { value: "alerts", label: "Alertas", icon: Bell },
@@ -313,9 +310,6 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
         <TabsContent value="mfa" className="space-y-4">
           <MFAStatusTab isEnrolled={isEnrolled} factors={Array.isArray(factors) ? factors : []} />
           <UnifiedMFAPanel />
-        </TabsContent>
-        <TabsContent value="passkeys">
-          <WebAuthnSettings />
         </TabsContent>
         <TabsContent value="devices">{userId && <KnownDevicesPanel />}</TabsContent>
         <TabsContent value="sessions">
