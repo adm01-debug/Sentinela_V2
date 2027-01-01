@@ -62,7 +62,7 @@ begin
   end if;
   select evento_id into v_id from public.kit_calls where fn = 'publicado' and chave = p_chave_unica limit 1;
   if v_id is null then
-    v_id := 'ev-' || (select count(*) + 1 from public.kit_calls)::text;
+    v_id := gen_random_uuid()::text;
     insert into public.kit_calls (fn, tipo, chave, dados, ids, evento_id)
     values ('publicado', p_tipo, p_chave_unica, p_dados, p_ids, v_id);
   end if;
@@ -75,6 +75,9 @@ end $$;
 create or replace function public.eventos_reenfileirar(p_evento_id uuid, p_motivo text)
 returns bigint language plpgsql as $$
 begin
+  if not exists (select 1 from public.kit_calls where fn = 'publicado' and evento_id = p_evento_id::text) then
+    return 0;
+  end if;
   insert into public.kit_calls (fn, tipo, evento_id) values ('reenfileirado', null, p_evento_id::text);
   return 1;
 end $$;
