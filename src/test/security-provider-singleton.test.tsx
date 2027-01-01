@@ -1,5 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, act } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 
 const signOut = vi.fn().mockResolvedValue(undefined);
 const toast = vi.fn();
@@ -18,8 +20,22 @@ vi.mock("@/hooks/use-toast", () => ({
 }));
 
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { auth: { getSession: vi.fn() } },
+  supabase: {
+    auth: { getSession: vi.fn(), getUser: vi.fn().mockResolvedValue({ data: { user: { id: "u1" } } }) },
+    rpc: vi.fn().mockResolvedValue({ data: null, error: null }),
+    from: vi.fn(() => {
+      const b: Record<string, unknown> = {};
+      for (const m of ["select", "eq", "is", "order", "limit", "maybeSingle"]) b[m] = vi.fn(() => b);
+      b.then = (ok: (v: unknown) => unknown) => Promise.resolve({ data: null, error: null }).then(ok);
+      return b;
+    }),
+  },
 }));
+
+const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+const QueryWrapper = ({ children }: { children: ReactNode }) => (
+  <QueryClientProvider client={client}>{children}</QueryClientProvider>
+);
 
 describe("SecurityProvider - instancia unica do useSecurity", () => {
   beforeEach(() => {
@@ -39,10 +55,12 @@ describe("SecurityProvider - instancia unica do useSecurity", () => {
     const { SecurityBadge } = await import("@/components/security/SecurityBadge");
 
     render(
-      <SecurityProvider>
-        <SecurityBadge />
-        <SessionTimeoutGuard />
-      </SecurityProvider>
+      <QueryWrapper>
+        <SecurityProvider>
+          <SecurityBadge />
+          <SessionTimeoutGuard />
+        </SecurityProvider>
+      </QueryWrapper>
     );
 
     await act(async () => {
@@ -66,9 +84,11 @@ describe("SecurityProvider - instancia unica do useSecurity", () => {
     };
 
     render(
-      <SecurityProvider>
-        <Probe />
-      </SecurityProvider>
+      <QueryWrapper>
+        <SecurityProvider>
+          <Probe />
+        </SecurityProvider>
+      </QueryWrapper>
     );
 
     await act(async () => {

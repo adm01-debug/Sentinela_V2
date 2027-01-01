@@ -17,6 +17,8 @@ import { ServiceWorkerUpdateNotice } from "@/components/ServiceWorkerUpdateNotic
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { RouteErrorBoundary } from "@/components/layout/RouteErrorBoundary";
+import { MaintenanceNotice } from "@/components/layout/MaintenanceNotice";
+import { useMaintenanceGuard } from "@/hooks/useMaintenanceGuard";
 
 export const MainLayout = () => {
   useDocumentTitle();
@@ -25,6 +27,7 @@ export const MainLayout = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  const maintenance = useMaintenanceGuard();
 
   const handleMobileMenuToggle = useCallback(() => {
     setIsMobileMenuOpen((prev) => !prev);
@@ -33,6 +36,12 @@ export const MainLayout = () => {
   const handleCommandPaletteOpen = useCallback(() => {
     setIsCommandPaletteOpen(true);
   }, []);
+
+  // O `maintenance_mode` de /admin/app-config fechava so o cartao da tela: a
+  // conta comum navegava o sistema inteiro. Admin segue abaixo para desligar.
+  if (maintenance.active && !maintenance.canBypass) {
+    return <MaintenanceNotice message={maintenance.message} />;
+  }
 
   return (
     <KeyboardShortcutsProvider>

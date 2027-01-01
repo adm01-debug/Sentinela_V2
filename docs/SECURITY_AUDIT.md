@@ -49,7 +49,7 @@ nao descrevem o Sentinela. O que o repositorio tem de fato, com a evidencia:
 
 | Item do checklist           | Estado       | Evidencia no `main`                                                                                                                                |
 | --------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2FA                         | existe       | `src/guards/MFAGuard.tsx`, montado em `src/routes/AppRoutes.tsx`, teste `src/test/mfa-guard.test.tsx`; ligado por `mfa_required` em `useAppConfig` |
+| 2FA                         | existe       | `src/guards/MFAGuard.tsx`, montado em `src/routes/AppRoutes.tsx`, teste `src/test/mfa-guard.test.tsx`; ligado por `mfa_required` em `useAppConfig`; modo de manutencao em `src/hooks/useMaintenanceGuard.ts` (MainLayout) e tempo de sessao em `src/hooks/useSecurity.ts` |
 | RBAC                        | existe       | roles no banco + RLS; 188 `ENABLE ROW LEVEL SECURITY` nas migrations                                                                               |
 | API key security            | existe       | tabela `agent_keys` (`src/integrations/supabase/types.ts:159`), tela `useAgentKeysPage`                                                            |
 | Retencao de dados           | existe       | `data_retention_policies` + cron em `20261212210000_gravacao_continua_retencao_7_dias.sql`                                                         |

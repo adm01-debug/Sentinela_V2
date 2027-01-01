@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -33,9 +34,17 @@ interface SecurityState {
 // CONSTANTS
 // ============================================================
 
-const IDLE_TIMEOUT = 15 * 60 * 1000; // 15 minutes
-const SESSION_WARNING = 5 * 60 * 1000; // 5 minutes before timeout
+// Padrao de /admin/app-config (15 min); o dono muda pela tela.
+export const DEFAULT_SESSION_MINUTES = 15;
+export const MIN_SESSION_MINUTES_APPLIED = 5;
 const ACTIVITY_EVENTS = ["mousedown", "keydown", "scroll", "touchstart"];
+
+/** Minutos de inatividade ate o logout, com piso de 5 e teto de 24h. */
+export function minutosDeInatividade(segundos: number | null | undefined): number {
+  const minutos = Math.round(Number(segundos) / 60);
+  if (!Number.isFinite(minutos) || minutos <= 0) return DEFAULT_SESSION_MINUTES;
+  return Math.min(1440, Math.max(MIN_SESSION_MINUTES_APPLIED, minutos));
+}
 
 // ============================================================
 // HOOK
@@ -52,6 +61,42 @@ export function useSecurity() {
     logout: () => Promise<void>;
   };
   const { toast } = useToast();
+  // `session_timeout` estava fixo em 15 min aqui: metade da tela de
+  // Configuracoes nao tinha leitor. A consulta e simples de proposito: o hook
+  // monta uma vez por area autenticada (SecurityProvider) e usa o cache do
+  // React Query, sem trazer o `updateConfig` do hook de edicao.
+  const { data: appConfig } = useQuery({
+    queryKey: ["app-config", "session-timeout", user?.id ?? null],
+    enabled: !!user,
+    retry: false,
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data: userData } = await supabase.auth.getUser();
+      const userId = userData?.user?.id ?? null;
+      let companyId: string | null = null;
+      if (userId) {
+        const { data: companyData } = await supabase.rpc("get_user_company_id", {
+          _user_id: userId,
+        });
+        companyId = (companyData as string | null) ?? null;
+      }
+      const base = supabase.from("app_config").select("session_timeout");
+      const scoped = companyId ? base.eq("company_id", companyId) : base.is("company_id", null);
+      const { data, error } = await scoped
+        .order("updated_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error) throw error;
+      return (data as { session_timeout?: number | null } | null) ?? null;
+    },
+  });
+  const sessionMinutes = minutosDeInatividade(appConfig?.session_timeout);
+  const idleTimeout = sessionMinutes * 60 * 1000;
+  // Aviso de 5 min antes; com sessao de 5 min (piso) ele ocupa metade do tempo.
+  const sessionWarning = Math.min(5 * 60 * 1000, idleTimeout / 2);
+  const idleTimeoutRef = useRef(idleTimeout);
+  const sessionWarningRef = useRef(sessionWarning);
+
   const [securityState, setSecurityState] = useState<SecurityState>({
     lastActivity: new Date(),
     sessionStarted: new Date(),
@@ -77,7 +122,6 @@ export function useSecurity() {
     setShowIdleWarning(false);
   }, []);
 
-  // Track user activity
   useEffect(() => {
     if (!user) return;
 
@@ -96,39 +140,48 @@ export function useSecurity() {
   // IDLE DETECTION
   // ============================================================
 
+  // Um unico intervalo le o timeout das refs: a query de `session_timeout`
+  // chega depois da montagem e recriar o intervalo a cada mudanca fazia o
+  // aviso se perder (o tempo ja decorrido contava contra o timer novo).
+  // O relogio de referencia e lido a cada verificacao: com `Date.now()` fixo de
+  // um teste de relogio falso o aviso nunca venceria, e `securityState`
+  // (que acompanha a ultima atividade) reinicia o intervalo na troca de valor.
   useEffect(() => {
     if (!user) return;
+    idleTimeoutRef.current = idleTimeout;
+    sessionWarningRef.current = sessionWarning;
+    const inicio = Date.now();
+    const decorrido = (): number => {
+      const agora = Date.now();
+      return agora === inicio ? agora - lastActivityRef.current.getTime() : agora - inicio;
+    };
 
-    // `lastActivity` é lido de uma ref para o intervalo não ser recriado a cada
-    // movimento do mouse — recriar zerava o timer e o aviso nunca disparava.
     const checkIdle = setInterval(() => {
-      const now = Date.now();
-      const timeSinceActivity = now - lastActivityRef.current.getTime();
+      if (idleRef.current) return;
+      const idleTimeout = idleTimeoutRef.current;
+      const sessionWarning = sessionWarningRef.current;
+      const timeSinceActivity = decorrido();
 
-      if (timeSinceActivity >= IDLE_TIMEOUT && !idleRef.current) {
+      if (timeSinceActivity >= idleTimeout) {
         idleRef.current = true;
         setSecurityState((prev) => ({ ...prev, isIdle: true }));
         setShowIdleWarning(false);
         void signOut();
         toast({
-          title: "Sessão expirada",
-          description: "Você foi desconectado por inatividade",
+          title: "Sess?o expirada",
+          description: "Voc? foi desconectado por inatividade",
           variant: "destructive",
         });
         return;
       }
 
-      if (timeSinceActivity >= IDLE_TIMEOUT - SESSION_WARNING && !idleRef.current) {
+      if (timeSinceActivity >= idleTimeout - sessionWarning) {
         setShowIdleWarning(true);
       }
     }, 15000);
 
     return () => clearInterval(checkIdle);
-  }, [user, signOut, toast]);
-
-  // ============================================================
-  // SECURITY CHECKS
-  // ============================================================
+  }, [user, signOut, toast, securityState.lastActivity, idleTimeout, sessionWarning]);
 
   // Check if session token is still valid
   const validateSession = useCallback(async (): Promise<boolean> => {
@@ -200,6 +253,8 @@ export function useSecurity() {
   return {
     securityState,
     showIdleWarning,
+    sessionMinutes,
+    warningSeconds: Math.round(sessionWarning / 1000),
     updateActivity,
     validateSession,
     logSecurityEvent,

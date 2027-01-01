@@ -10,21 +10,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  LANGUAGES,
   MAINTENANCE_MESSAGE_MAX_LENGTH,
   MAX_SESSION_MINUTES,
-  MAX_UPLOAD_MB,
   MIN_SESSION_MINUTES,
-  MIN_UPLOAD_MB,
   summarizeAppConfig,
   useAppConfigPage,
 } from "@/hooks/useAppConfigPage";
-
-const LANGUAGE_LABELS: Record<string, string> = {
-  "pt-BR": "Português (Brasil)",
-  en: "Inglês",
-  es: "Espanhol",
-};
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
@@ -53,29 +44,22 @@ export default function AppConfigPage() {
   const summary = config ? summarizeAppConfig(config) : null;
   const visibleErrors = showErrors ? errors : {};
 
-  const toggleLanguage = (language: string) => {
-    const next = form.supportedLanguages.includes(language)
-      ? form.supportedLanguages.filter((item) => item !== language)
-      : [...form.supportedLanguages, language];
-    setForm({ supportedLanguages: next });
-  };
-
   return (
     <div className="space-y-6">
       <PageHeader
         title="Configurações Globais"
-        description="Modo de manutenção, segurança de sessão, limites de upload, IPs permitidos, idiomas e tema desta empresa."
+        description="Modo de manuten??o, tempo de sess?o e exig?ncia de segundo fator desta empresa."
       />
 
       <Alert>
         <ShieldCheck className="h-4 w-4" />
         <AlertTitle>Onde esta configuração e aplicada</AlertTitle>
         <AlertDescription>
-          A leitura desta configuração e restrita a administradores pelo proprio banco (RLS); a
-          escrita também. Os valores ficam guardados por empresa (uma linha por tenant) e são a
-          fonte oficial para o modo de manutenção, o tempo de sessão, o limite de upload e o MFA
-          obrigatório. Hoje nenhuma tela do produto le estes campos automaticamente: esta tela e o
-          cadastro oficial, e a aplicação em runtime depende de ligar cada consumidor.
+          Leitura e escrita ficam restritas a administradores pelo proprio banco (RLS). Os valores
+          ficam guardados por empresa (uma linha por tenant) e s?o a fonte oficial de tr?s coisas:
+          o modo de manuten??o (conta comum v? a mensagem salva; administrador continua entrando),
+          o tempo de inatividade antes de encerrar a sess?o (usado pelo aviso de sess?o) e a
+          exig?ncia de segundo fator.
         </AlertDescription>
       </Alert>
 
@@ -162,8 +146,8 @@ export default function AppConfigPage() {
                 <div>
                   <Label htmlFor="maintenance-mode">Modo de manutenção</Label>
                   <p className="text-muted-foreground text-sm">
-                    Quando ligado, o sistema deve entrar em manutenção para os usuários desta
-                    empresa.
+                    Quando ligado, os usu?rios desta empresa veem a mensagem abaixo no lugar do
+                    sistema. Administradores continuam entrando para poder desligar.
                   </p>
                 </div>
                 <Switch
@@ -206,27 +190,13 @@ export default function AppConfigPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Limites e IPs permitidos</CardTitle>
+              <CardTitle>Tempo de sess?o</CardTitle>
               <CardDescription>
-                Tamanho máximo de arquivo, tempo de inatividade da sessão e origens de rede
-                autorizadas.
+                Depois deste tempo sem atividade o usu?rio ? desconectado.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="max-upload">Limite de upload (MB)</Label>
-                  <Input
-                    id="max-upload"
-                    inputMode="numeric"
-                    value={form.maxUploadMb}
-                    onChange={(event) => setForm({ maxUploadMb: event.target.value })}
-                  />
-                  <p className="text-muted-foreground text-xs">
-                    Entre {MIN_UPLOAD_MB} e {MAX_UPLOAD_MB} MB
-                  </p>
-                  <FieldError message={visibleErrors.maxUploadMb} />
-                </div>
                 <div className="space-y-2">
                   <Label htmlFor="session-timeout">Timeout de sessão (min)</Label>
                   <Input
@@ -239,108 +209,6 @@ export default function AppConfigPage() {
                     Entre {MIN_SESSION_MINUTES} e {MAX_SESSION_MINUTES} minutos
                   </p>
                   <FieldError message={visibleErrors.sessionTimeoutMinutes} />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="allowed-ips">IPs permitidos</Label>
-                <Textarea
-                  id="allowed-ips"
-                  value={form.allowedIps}
-                  onChange={(event) => setForm({ allowedIps: event.target.value })}
-                  placeholder={"200.10.20.30\n177.40.0.1"}
-                />
-                <p className="text-muted-foreground text-xs">
-                  Um IP por linha. Deixe vazio para não restringir por origem.
-                </p>
-                <FieldError message={visibleErrors.allowedIps} />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Idiomas e aparência</CardTitle>
-              <CardDescription>
-                Idioma padrão da interface e cores usadas pelo tema.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label>Idiomas suportados</Label>
-                <div className="flex flex-wrap gap-2">
-                  {LANGUAGES.map((language) => {
-                    const active = form.supportedLanguages.includes(language);
-                    return (
-                      <Button
-                        key={language}
-                        type="button"
-                        size="sm"
-                        variant={active ? "default" : "outline"}
-                        aria-pressed={active}
-                        onClick={() => toggleLanguage(language)}
-                      >
-                        {LANGUAGE_LABELS[language] ?? language}
-                      </Button>
-                    );
-                  })}
-                </div>
-                <FieldError message={visibleErrors.supportedLanguages} />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="default-language">Idioma padrão</Label>
-                <div className="flex flex-wrap gap-2">
-                  {form.supportedLanguages.map((language) => (
-                    <Button
-                      key={language}
-                      type="button"
-                      size="sm"
-                      variant={form.defaultLanguage === language ? "default" : "outline"}
-                      aria-pressed={form.defaultLanguage === language}
-                      onClick={() => setForm({ defaultLanguage: language })}
-                    >
-                      {LANGUAGE_LABELS[language] ?? language}
-                    </Button>
-                  ))}
-                </div>
-                <FieldError message={visibleErrors.defaultLanguage} />
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="primary-color">Cor primária</Label>
-                  <div className="flex items-center gap-3">
-                    <Input
-                      id="primary-color"
-                      type="color"
-                      className="h-10 w-16 p-1"
-                      value={form.primaryColor}
-                      onChange={(event) => setForm({ primaryColor: event.target.value })}
-                    />
-                    <Input
-                      value={form.primaryColor}
-                      onChange={(event) => setForm({ primaryColor: event.target.value })}
-                    />
-                  </div>
-                  <FieldError message={visibleErrors.primaryColor} />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="secondary-color">Cor secundaria</Label>
-                  <div className="flex items-center gap-3">
-                    <Input
-                      id="secondary-color"
-                      type="color"
-                      className="h-10 w-16 p-1"
-                      value={form.secondaryColor}
-                      onChange={(event) => setForm({ secondaryColor: event.target.value })}
-                    />
-                    <Input
-                      value={form.secondaryColor}
-                      onChange={(event) => setForm({ secondaryColor: event.target.value })}
-                    />
-                  </div>
-                  <FieldError message={visibleErrors.secondaryColor} />
                 </div>
               </div>
             </CardContent>
