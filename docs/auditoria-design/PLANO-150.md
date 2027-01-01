@@ -2801,3 +2801,10 @@ Medida em 2027-01-01 00:35 UTC (Bras?lia, 31/12 21:35), sem alterar as 150 marca
 **Rotas removidas por essas PRs:** nenhuma (`gh pr diff` de #1045, #1050, #1058 e #1063 n?o tem linha `-` com `Route`/`path=`).
 
 **Lacuna de dom?nio:** n?o h? regra de quais telas cada papel v?; a confer?ncia logada depende de acesso de leitura (ainda n?o h?) e do site no ar.
+
+### Remedi??o 2027-01-01 12:36 UTC (Bras?lia 09:36) ? mesma confer?ncia, sem alterar as 150 marca??es
+
+- **Integra??o:** `#1045` (`d13258fa1`), `#1050` (`5b177e16d`), `#1058` (`5a686f946`) e `#1063` (`9241dc6c8`) continuam ancestrais da `main` (`c9d070840`); #904 a #916 tamb?m.
+- **Produ??o:** `curl -sS -o /dev/null -w "%{http_code}"` ? **503**, header `x-vercel-error: DEPLOYMENT_PAUSED`. ?ltimo deployment em Production: `9004897042` (`c9d070840`, 2027-01-01T12:28Z), estado `failure` (2027-01-01T12:28:39Z); run `53138474857` vermelho na `main` (`Performance`), sem rela??o com estas PRs.
+- **Telas:** a tabela acima segue valendo ? todas as telas alteradas pela #1045 e a linha global de tokens (#1050/#1063) permanecem bloqueadas pela pausa; a confer?ncia logada depende de o site voltar ao ar e de acesso de leitura autorizado (n?o h?).
+- **Rotas removidas:** nenhuma nas quatro PRs integradas (diff sem `-` com `<Route`/`path=`/`to=`) e nenhuma nas PRs #904 a #916 (diffs de 26/12 n?o mexem em `AppRoutes.tsx`/`routes.ts`).
