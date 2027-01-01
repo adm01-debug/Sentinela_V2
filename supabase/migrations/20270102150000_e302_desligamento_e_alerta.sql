@@ -203,6 +203,10 @@ $$;
 revoke all on function public.eventos_receber_desligamento(uuid, text, text, timestamptz, jsonb, jsonb) from public, anon, authenticated;
 grant execute on function public.eventos_receber_desligamento(uuid, text, text, timestamptz, jsonb, jsonb) to service_role;
 
+-- pedido que nasce de um alerta. Garante a linha do pedido (chave unica por
+-- alerta) e publica `tarefa.solicitada` no barramento pelo kit. Idempotente:
+-- pedido ja publicado devolve o mesmo evento; falha de destino deixa
+-- `sem_destino` com motivo e pode ser repetida por eventos_reenfileirar_alerta.
 create or replace function public.eventos_receber_alerta(p_alerta_id uuid)
 returns jsonb
 language plpgsql
@@ -212,73 +216,81 @@ as $$
 declare
   v_a public.security_violations;
   v_chave text := 'sentinela:alerta:' || p_alerta_id::text;
-  v_dados jsonb;
-  v_ids jsonb;
-  v_publicado text;
   v_ped public.e302_alerta_pedidos;
+  v_publicado text;
+  v_titulo text;
+  v_desc text;
 begin
+  if p_alerta_id is null then
+    return jsonb_build_object('ok', false, 'resultado', 'alerta_sem_id');
+  end if;
   select * into v_a from public.security_violations where id = p_alerta_id;
-  if v_a.id is null then
+  if not found then
     return jsonb_build_object('ok', false, 'resultado', 'alerta_nao_encontrado');
   end if;
 
-  insert into public.e302_alerta_pedidos (alerta_id, company_id)
-  values (p_alerta_id, v_a.company_id)
+  v_titulo := left('Alerta de seguranca: ' || coalesce(v_a.violation_type, 'violacao')
+                     || coalesce(' - ' || v_a.employee_name, ''), 200);
+  v_desc := coalesce(v_a.description, '');
+
+  insert into public.e302_alerta_pedidos (alerta_id, company_id, chave_negocio, dados, ids)
+  values (p_alerta_id, v_a.company_id, v_chave,
+          jsonb_build_object(
+            'titulo', v_titulo,
+            'descricao', v_desc,
+            'sistema_dono', 'sentinela',
+            'alerta_id', p_alerta_id::text,
+            'company_id', v_a.company_id,
+            'employee_name', v_a.employee_name,
+            'violation_type', v_a.violation_type,
+            'severity', v_a.severity,
+            'device', v_a.device
+          ),
+          jsonb_strip_nulls(jsonb_build_object(
+            'alerta_id', p_alerta_id::text,
+            'security_violation_id', p_alerta_id::text,
+            'company_id', v_a.company_id::text
+          )))
   on conflict (alerta_id) do nothing;
   select * into v_ped from public.e302_alerta_pedidos where alerta_id = p_alerta_id for update;
 
-  v_dados := jsonb_build_object(
-    'titulo', left('Alerta de seguranca: ' || coalesce(v_a.violation_type, 'violacao') || coalesce(' - ' || v_a.employee_name, ''), 200),
-    'descricao', coalesce(v_a.description, ''),
-    'sistema_dono', 'sentinela',
-    'alerta_id', p_alerta_id::text,
-    'company_id', v_a.company_id,
-    'severidade', v_a.severity,
-    'employee_name', v_a.employee_name,
-    'violation_type', v_a.violation_type,
-    'device', v_a.device
-  );
-  v_ids := jsonb_strip_nulls(jsonb_build_object(
-    'alerta_id', p_alerta_id::text,
-    'security_violation_id', p_alerta_id::text,
-    'company_id', v_a.company_id::text
-  ));
+  if v_ped.estado = 'publicado' and v_ped.evento_id is not null then
+    return jsonb_build_object('ok', true, 'resultado', 'publicado', 'alerta_id', p_alerta_id,
+                              'chave', v_chave, 'evento_id', v_ped.evento_id, 'repetido', true);
+  end if;
 
   -- destino do Sentinela: a outbox do kit, quando existir (adocao do kit);
-  -- senao o pedido fica pendente com motivo, sem sumir.
+  -- senao o pedido fica sem_destino com motivo, sem sumir.
   if to_regprocedure('public.eventos_publicar_em(text,text,jsonb,jsonb,text,int,timestamptz,boolean)') is null then
     update public.e302_alerta_pedidos
-       set envios = envios + 1, ultimo_envio_em = now(), ultimo_erro = 'barramento_ausente',
-           atualizado_em = now()
+       set estado = 'sem_destino', tentativas = tentativas + 1, ultimo_erro = 'barramento_ausente', atualizado_em = now()
      where alerta_id = p_alerta_id;
     return jsonb_build_object('ok', false, 'resultado', 'sem_destino', 'motivo', 'barramento_ausente',
                               'alerta_id', p_alerta_id, 'chave', v_chave);
   end if;
 
   begin
-    select public.eventos_publicar_em('tarefa.solicitada', 'sentinela', v_dados, v_ids, v_chave, 1, now(), false)
+    select public.eventos_publicar_em('tarefa.solicitada', 'sentinela', v_ped.dados, v_ped.ids, v_chave, 1, now(), false)
       into v_publicado;
   exception when others then
     update public.e302_alerta_pedidos
-       set envios = envios + 1, ultimo_envio_em = now(), ultimo_erro = sqlerrm, atualizado_em = now()
+       set estado = 'sem_destino', tentativas = tentativas + 1, ultimo_erro = sqlerrm, atualizado_em = now()
      where alerta_id = p_alerta_id;
     raise warning 'E302 falha ao publicar alerta %: %', p_alerta_id, sqlerrm;
     return jsonb_build_object('ok', false, 'resultado', 'falha_publicacao', 'motivo', sqlerrm,
                               'alerta_id', p_alerta_id, 'chave', v_chave);
   end;
 
-  if v_publicado = 'sem_destino_ativo' then
+  if v_publicado is null or v_publicado = 'sem_destino_ativo' then
     update public.e302_alerta_pedidos
-       set envios = envios + 1, ultimo_envio_em = now(), pedido = 'sem_destino',
-           ultimo_erro = 'sem_destino_ativo', atualizado_em = now()
+       set estado = 'sem_destino', tentativas = tentativas + 1, ultimo_erro = 'sem_destino_ativo', atualizado_em = now()
      where alerta_id = p_alerta_id;
     return jsonb_build_object('ok', false, 'resultado', 'sem_destino', 'motivo', 'sem_destino_ativo',
                               'alerta_id', p_alerta_id, 'chave', v_chave);
   end if;
 
   update public.e302_alerta_pedidos
-     set envios = envios + 1, ultimo_envio_em = now(), pedido = 'publicado', evento_id = v_publicado,
-         ultimo_erro = null, atualizado_em = now()
+     set estado = 'publicado', evento_id = v_publicado, tentativas = tentativas + 1, ultimo_erro = null, atualizado_em = now()
    where alerta_id = p_alerta_id;
   return jsonb_build_object('ok', true, 'resultado', 'publicado', 'alerta_id', p_alerta_id,
                             'chave', v_chave, 'evento_id', v_publicado);
@@ -286,9 +298,8 @@ end;
 $$;
 revoke all on function public.eventos_receber_alerta(uuid) from public, anon, authenticated;
 grant execute on function public.eventos_receber_alerta(uuid) to service_role;
-
--- nova tentativa: reenfileira o evento (erro/morto -> pendente) ou republica
--- (sem destino na 1a vez). O indice unico (tipo, chave) garante um so evento.
+-- nova tentativa de entrega do pedido de alerta: reenfila o evento existente
+-- no kit (eventos_reenfileirar) ou, sem evento, publica de novo.
 create or replace function public.eventos_reenfileirar_alerta(p_alerta_id uuid)
 returns jsonb
 language plpgsql
@@ -297,31 +308,26 @@ set search_path = ''
 as $$
 declare
   v_ped public.e302_alerta_pedidos;
-  v_n int := 0;
-  v_res jsonb;
+  v_n bigint := 0;
 begin
   select * into v_ped from public.e302_alerta_pedidos where alerta_id = p_alerta_id;
-  if v_ped.alerta_id is null then
+  if not found then
     return public.eventos_receber_alerta(p_alerta_id);
   end if;
-  if to_regprocedure('public.eventos_reenfileirar(uuid,text)') is not null and v_ped.evento_id is not null then
+  if v_ped.evento_id is not null
+     and to_regprocedure('public.eventos_reenfileirar(uuid,text)') is not null then
     execute 'select public.eventos_reenfileirar($1::uuid, null)' into v_n using v_ped.evento_id;
     if v_n > 0 then
-      update public.e302_alerta_pedidos set pedido = 'pendente', atualizado_em = now() where alerta_id = p_alerta_id;
-      return jsonb_build_object('ok', true, 'resultado', 'reenfileirado', 'evento_id', v_ped.evento_id, 'entregas', v_n);
+      update public.e302_alerta_pedidos set estado = 'publicado', atualizado_em = now() where alerta_id = p_alerta_id;
+      return jsonb_build_object('ok', true, 'resultado', 'reenfileirado', 'alerta_id', p_alerta_id,
+                                'evento_id', v_ped.evento_id, 'entregas', v_n);
     end if;
   end if;
-  v_res := public.eventos_receber_alerta(p_alerta_id);
-  return v_res;
+  return public.eventos_receber_alerta(p_alerta_id);
 end;
 $$;
 revoke all on function public.eventos_reenfileirar_alerta(uuid) from public, anon, authenticated;
 grant execute on function public.eventos_reenfileirar_alerta(uuid) to service_role;
-
--- Gatilho 1: alerta novo -> pedido de tarefa (chave unica por alerta). Falha
--- aqui nunca derruba o insert do alerta: o alerta preservado e o pedido fica
--- pendente para nova tentativa. `darwin`/pg_trigger_depth guarda contra
--- reentrancia da propria publicacao.
 create or replace function public.e302_alerta_ao_inserir()
 returns trigger
 language plpgsql
