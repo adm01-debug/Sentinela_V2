@@ -24,7 +24,10 @@ vi.mock("./privacy/screenRedaction", () => ({
   findSensitiveScreenMatches: vi.fn(() => []),
   fullScreenRegion: vi.fn(() => ({ x: 0, y: 0, width: 1, height: 1 })),
 }));
-vi.mock("./ocrService", () => ({ extractText: vi.fn(async () => ""), sensitiveRegions: vi.fn(() => []) }));
+vi.mock("./ocrService", () => ({
+  extractText: vi.fn(async () => ""),
+  sensitiveRegions: vi.fn(() => []),
+}));
 vi.mock("./displayServer", () => ({ detectDisplayServer: vi.fn(() => "x11") }));
 vi.mock("./ocrCloud", () => ({
   decidirFallbackNuvem: vi.fn(() => ({ usar: false, motivo: null })),
