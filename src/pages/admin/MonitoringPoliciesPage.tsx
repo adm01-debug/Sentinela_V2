@@ -22,6 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { CapturaConsentCard } from "@/components/monitoring/CapturaConsentCard";
 import { useMonitoringPoliciesPage } from "@/hooks/useMonitoringPoliciesPage";
 
 import { SearchInput } from "@/components/ui/SearchInput";
@@ -78,6 +79,8 @@ export default function MonitoringPoliciesPage() {
         <StatCard compact title="Ativas" value={stats.active} icon={Power} />
         <StatCard compact title="Com captura de tela" value={stats.withScreenshots} icon={Camera} />
       </div>
+
+      <CapturaConsentCard />
 
       <Card>
         <CardHeader>
