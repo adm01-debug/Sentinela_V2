@@ -51,9 +51,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 03:42:00 | succeeded | 0.03 | 1 row |
 | 2027-01-01 03:37:00 | succeeded | 0.03 | 1 row |
 | 2027-01-01 03:32:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 03:27:00 | succeeded | 0.03 | 1 row |
 
 
 ## 43 · sync-singu-every-6h

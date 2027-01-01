@@ -4,9 +4,9 @@
 |---|---|
 | nome | acknowledge-violation |
 | status | ACTIVE |
-| versão | 782 |
+| versão | 783 |
 | verify_jwt | não |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f9925d13-9d16-446d-bfbb-8295f2385458_782/source/supabase/functions/acknowledge-violation/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f9925d13-9d16-446d-bfbb-8295f2385458_783/source/supabase/functions/acknowledge-violation/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/acknowledge-violation |
 | fonte no repo | `supabase/functions/acknowledge-violation/` |
