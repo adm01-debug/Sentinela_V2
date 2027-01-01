@@ -17,18 +17,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 06:15:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 06:00:00 | succeeded | 0.04 | 1 row |
-| 2027-01-01 05:45:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 10:00:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:45:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:30:00 | succeeded | 0.04 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 06:20:00 | succeeded | 0.06 | 1 row |
-| 2027-01-01 05:20:00 | succeeded | 0.01 | 1 row |
-| 2027-01-01 04:20:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:20:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 08:20:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 07:20:00 | succeeded | 0.03 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -51,9 +51,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 06:22:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 06:17:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 06:12:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 10:07:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 10:02:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 09:57:00 | succeeded | 0.03 | 1 row |
 
 
 ## 43 · sync-singu-every-6h
@@ -78,20 +78,22 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 06:27:00 | succeeded | 0.03 | 1 row |
 | 2027-01-01 00:27:00 | succeeded | 0.09 | 1 row |
 | 2026-12-31 18:27:00 | succeeded | 0.11 | 1 row |
-| 2026-12-31 12:27:00 | succeeded | 0.10 | 1 row |
 
 
 ## 46 · vigia-indicadores-360-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 06:09:00 | succeeded | 0.06 | 1 row |
-| 2027-01-01 05:09:00 | succeeded | 0.07 | 1 row |
-| 2027-01-01 04:09:00 | succeeded | 0.05 | 1 row |
+| 2027-01-01 09:09:00 | succeeded | 0.06 | 1 row |
+| 2027-01-01 08:09:00 | succeeded | 0.08 | 1 row |
+| 2027-01-01 07:09:00 | succeeded | 0.06 | 1 row |
 
 
 ## 47 · coaching-nudge-daily
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2027-01-01 08:47:00 | succeeded | 0.02 | 1 row |

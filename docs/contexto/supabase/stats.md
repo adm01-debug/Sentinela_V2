@@ -6,7 +6,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 125.4 MB |
+| tamanho | 125.5 MB |
 | schema public | 84.1 MB |
 
 
@@ -16,9 +16,9 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 |---|---|---|---|---|---|---|---|---|
 | public.empresas_espelho | ~58.3k | 51.7 MB | 33.8 MB | 17.9 MB | 0 | 5 | ~582.9k | 2027-01-01 |
 | public.contatos_empresa_espelho | ~21.6k | 11.4 MB | 7.0 MB | 4.4 MB | 0 | 5 | ~205.7k | 2027-01-01 |
-| public.produtos_espelho | ~8.7k | 5.1 MB | 3.4 MB | 1.7 MB | 0 | ~10 | ~78.2k | 2027-01-01 |
-| public.edge_function_logs | ~9.5k | 4.8 MB | 3.1 MB | 1.7 MB | 0 | 8 | 1 |  |
-| public.produto_tecnicas_espelho | ~3.8k | 2.2 MB | 1.2 MB | 976.0 KB | 0 | ~10 | ~34.4k | 2027-01-01 |
+| public.produtos_espelho | ~8.7k | 5.1 MB | 3.4 MB | 1.7 MB | 0 | ~10 | ~86.8k | 2027-01-01 |
+| public.edge_function_logs | ~9.5k | 4.9 MB | 3.2 MB | 1.7 MB | 0 | 8 | 1 |  |
+| public.produto_tecnicas_espelho | ~3.8k | 2.2 MB | 1.2 MB | 976.0 KB | 0 | ~20 | ~38.3k | 2027-01-01 |
 | public.slack_delivery_events | ~500 | 1.2 MB | 560.0 KB | 600.0 KB | 0 | 5 | 0 |  |
 | public.whatsapp_message_logs | ~480 | 160.0 KB | 80.0 KB | 40.0 KB | 0 | 2 | 0 |  |
 | public.recording_sessions | 0 | 152.0 KB | 8.0 KB | 136.0 KB | 8 | ~10 | 0 |  |
@@ -29,20 +29,20 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.slack_integrations | 3 | 112.0 KB | 16.0 KB | 64.0 KB | ~40 | 6 | 0 |  |
 | public.compliance_controls | ~30 | 104.0 KB | 24.0 KB | 48.0 KB | ~30 | 4 | 0 |  |
 | public.devices | 6 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~10 | 1 |  |
-| public.employees | 8 | 96.0 KB | 8.0 KB | 80.0 KB | 3 | ~10 | 0 |  |
+| public.employees | 8 | 96.0 KB | 8.0 KB | 80.0 KB | 3 | ~20 | 0 |  |
 | public.entity_versions | 2 | 96.0 KB | 8.0 KB | 80.0 KB | 3 | 6 | 0 |  |
 | public.error_reports | ~10 | 96.0 KB | 16.0 KB | 48.0 KB | 0 | 3 | 0 |  |
 | public.recording_chunks | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 2 | 7 | 0 |  |
-| public.screen_captures | 0 | 96.0 KB | 0 B | 88.0 KB | 0 | 9 | 0 |  |
+| public.screen_captures | 0 | 96.0 KB | 0 B | 88.0 KB | 0 | ~10 | 0 |  |
 | public.time_entries | ~40 | 96.0 KB | 8.0 KB | 80.0 KB | ~30 | 8 | 0 |  |
 | public.timesheets | 6 | 96.0 KB | 8.0 KB | 80.0 KB | ~20 | 6 | 0 |  |
 | public.attendance_records | ~30 | 80.0 KB | 8.0 KB | 64.0 KB | ~20 | 5 | 0 |  |
 | public.compliance_evidence | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 3 | 7 | 0 |  |
 | public.tasks | ~10 | 80.0 KB | 8.0 KB | 64.0 KB | 1 | 6 | 0 |  |
 | public.user_companies | 2 | 80.0 KB | 8.0 KB | 64.0 KB | 3 | 5 | 0 |  |
-| public.violation_disputes | 0 | 80.0 KB | 0 B | 72.0 KB | 0 | ~240 | 0 |  |
-| public.slack_notification_dlq | 0 | 72.0 KB | 0 B | 48.0 KB | 0 | ~60 | 0 |  |
-| public.activity_logs | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | 8 | 0 |  |
+| public.violation_disputes | 0 | 80.0 KB | 0 B | 72.0 KB | 0 | ~260 | 0 |  |
+| public.slack_notification_dlq | 0 | 72.0 KB | 0 B | 48.0 KB | 0 | ~70 | 0 |  |
+| public.activity_logs | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~10 | 0 |  |
 | public.agent_keys | 5 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | 5 | 0 |  |
 | public.ai_analysis_reports | ~20 | 64.0 KB | 16.0 KB | 16.0 KB | 1 | 2 | 0 |  |
 | public.alert_notification_settings | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 4 | 0 |  |
@@ -68,7 +68,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.app_config | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | 4 | 0 |  |
 | public.click_logs | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~30 | 0 |  |
 | public.collaboration_events | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | 6 | 0 |  |
-| public.companies | 1 | 48.0 KB | 8.0 KB | 32.0 KB | 8 | 2 | 0 |  |
+| public.companies | 1 | 48.0 KB | 8.0 KB | 32.0 KB | 8 | 3 | 0 |  |
 | public.compliance_frameworks | 5 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | 2 | 0 |  |
 | public.cost_rates | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 3 | 0 |  |
 | public.departments | 8 | 48.0 KB | 8.0 KB | 32.0 KB | ~10 | 3 | 0 |  |
@@ -79,7 +79,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.geofence_states | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 2 | 0 |  |
 | public.geofences | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 4 | 0 |  |
 | public.indicadores_360_chaves | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~10 | ~20 |  |
-| public.indicadores_360_leituras | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~30 | ~60 |  |
+| public.indicadores_360_leituras | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~40 | ~70 |  |
 | public.internet_access_settings | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 2 | 3 | 0 |  |
 | public.live_view_sessions | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | 8 | 0 |  |
 | public.login_security_events | ~10 | 48.0 KB | 8.0 KB | 32.0 KB | ~10 | 4 | 0 |  |
@@ -102,27 +102,27 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.work_schedules | 2 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 3 | 0 |  |
 | public.app_categories | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 6 | 0 |  |
 | public.behavioral_baselines | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 6 | 0 |  |
-| public.coaching_nudges | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 5 | 0 |  |
+| public.coaching_nudges | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | 0 |  |
 | public.dsar_requests | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 8 | 0 |  |
 | public.employee_schedules | 7 | 40.0 KB | 8.0 KB | 32.0 KB | ~10 | 4 | 0 |  |
 | public.forensic_case_events | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 7 | 0 |  |
 | public.forensic_cases | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 8 | 0 |  |
-| public.keystroke_logs | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
-| public.monitoring_policies | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 6 | 0 |  |
-| public.monitoring_policy_consents | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 5 | 0 |  |
+| public.keystroke_logs | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~30 | 0 |  |
+| public.monitoring_policies | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 7 | 0 |  |
+| public.monitoring_policy_consents | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 6 | 1 |  |
 | public.profiles | 2 | 40.0 KB | 8.0 KB | 24.0 KB | ~20 | 5 | 0 |  |
 | public.query_telemetry | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 4 | 0 |  |
 | public.role_permissions | ~60 | 40.0 KB | 8.0 KB | 32.0 KB | 0 | 6 | 0 |  |
 | public.siem_event_outbox | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 5 | 0 |  |
 | public.user_risk_scores | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 6 | 0 |  |
-| public.user_roles | 4 | 40.0 KB | 8.0 KB | 32.0 KB | ~20 | 6 | 1 |  |
+| public.user_roles | 4 | 40.0 KB | 8.0 KB | 32.0 KB | ~20 | 7 | 1 |  |
 | public.webauthn_credentials | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 5 | 0 |  |
 | public.application_rules | ~20 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 1 | 0 |  |
 | public.attrition_risk_snapshots | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 5 | 0 |  |
 | public.badges | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 1 | 1 | 0 |  |
 | public.company_rate_limit_overrides | 0 | 32.0 KB | 8.0 KB | 16.0 KB | ~10 | 2 | 0 |  |
 | public.company_regions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 5 | 0 |  |
-| public.cron_secrets | 9 | 32.0 KB | 8.0 KB | 16.0 KB | 1 | ~3k | 1 |  |
+| public.cron_secrets | 9 | 32.0 KB | 8.0 KB | 16.0 KB | 1 | ~3.2k | 1 |  |
 | public.data_regions | 3 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 1 | 0 |  |
 | public.dlp_incidents | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | 0 |  |
 | public.edr_consoles | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 4 | 0 |  |
@@ -142,7 +142,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.scim_tokens | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 4 | 0 |  |
 | public.security_policies | 8 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 2 | 0 |  |
 | public.settings_audit_log | ~10 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 1 | 0 |  |
-| public.siem_connectors | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~690 | 0 |  |
+| public.siem_connectors | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~740 | 0 |  |
 | public.siem_delivery_log | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 4 | 0 |  |
 | public.violation_comments | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 5 | 0 |  |
 | public.webhook_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 4 | 0 |  |
@@ -179,7 +179,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.overtime_requests | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 2 | 0 |  |
 | public.station_block_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 1 | 0 |  |
 | public.threat_intel_settings | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 2 | 0 |  |
-| public.violation_rules | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 3 | 0 |  |
+| public.violation_rules | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 5 | 0 |  |
 | public.benchmark_settings | 0 | 8.0 KB | 0 B | 8.0 KB | 0 | 2 | 0 |  |
 | public.collaboration_settings | 0 | 8.0 KB | 0 B | 8.0 KB | 0 | 2 | 0 |  |
 | public.focus_settings | 0 | 8.0 KB | 0 B | 8.0 KB | 0 | 2 | 0 |  |
@@ -194,7 +194,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | idx_contatos_espelho_empresa | public.contatos_empresa_espelho | 736.0 KB |
 | idx_edge_function_logs_created | public.edge_function_logs | 240.0 KB |
 | idx_edge_function_logs_function | public.edge_function_logs | 120.0 KB |
-| idx_edge_logs_function_created | public.edge_function_logs | 760.0 KB |
+| idx_edge_logs_function_created | public.edge_function_logs | 768.0 KB |
 | empresas_espelho_cnpj_idx | public.empresas_espelho | 4.1 MB |
 | empresas_espelho_papeis_idx | public.empresas_espelho | 1.4 MB |
 | empresas_espelho_razao_idx | public.empresas_espelho | 4.2 MB |
@@ -226,30 +226,30 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~130 | ~8.5M | 67019.73 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
-| postgres | ~130 | ~217.6k | 1713.47 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($1 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $2) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~140 | ~9.1M | 67070.45 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
+| postgres | ~140 | ~233.6k | 1717.56 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($1 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $2) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
 | service_role | ~1.2k | ~82.9k | 70.85 | `WITH pgrst_source AS (INSERT INTO "public"."empresas_espelho"("ativo", "cnpj", "fonte", "metadata_json", "nome_fantasia", "observacoes", "origem_atualizada_em", "origem_id", "origem_user_id", "papeis", "razao_social", "s` |
-| postgres | ~130 | ~31.6k | 248.72 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| postgres | ~130 | ~31.3k | 246.83 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~140 | ~33.8k | 248.88 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| postgres | ~140 | ~33.6k | 247.16 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
 | service_role | ~10 | ~24k | 2397.89 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_fonte" FROM json_to_record(pgrst_payload.json_data) AS _("p_fonte" text) LIMIT $4) pgrst_body , LATERAL` |
-| postgres | ~950 | ~19.4k | 20.38 | `select net.http_post(url:=$1, headers:=jsonb_build_object($2,$3,$4,(select secret from public.cron_secrets where name=$5),$6,(select secret from public.cron_secrets where name=$7)), timeout_milliseconds:=$8, body:=$9::js` |
+| postgres | ~1k | ~20.6k | 20.36 | `select net.http_post(url:=$1, headers:=jsonb_build_object($2,$3,$4,(select secret from public.cron_secrets where name=$5),$6,(select secret from public.cron_secrets where name=$7)), timeout_milliseconds:=$8, body:=$9::js` |
 | service_role | ~420 | ~19.3k | 45.97 | `WITH pgrst_source AS (INSERT INTO "public"."contatos_empresa_espelho"("aniversario", "ativo", "cargo", "email", "empresa_origem_id", "fonte", "linkedin", "nome", "observacoes", "origem_id", "papel", "sincronizado_em", "s` |
-| postgres | ~130 | ~17.2k | 135.77 | `SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version -- source: POST /v1/projects/:ref/database/query -- user: pat:2696419 -- date: 2026-12-29T21:00:38.879Z` |
-| postgres | ~130 | ~14.9k | 117.14 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
-| postgres | ~130 | ~9.6k | 75.98 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
-| postgres | ~130 | ~8.4k | 65.79 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
-| postgres | ~130 | ~8.3k | 65.69 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)` |
-| postgres | ~130 | ~7.3k | 57.74 | `SELECT n.nspname AS schema, t.relname AS "table", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth` |
-| service_role | ~690 | ~7.1k | 10.23 | `WITH pgrst_source AS (INSERT INTO "public"."edge_function_logs"("duration_ms", "function_name", "method", "payload_summary", "request_id", "status") SELECT "pgrst_body"."duration_ms", "pgrst_body"."function_name", "pgrst` |
+| postgres | ~140 | ~18.2k | 134.04 | `SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version -- source: POST /v1/projects/:ref/database/query -- user: pat:2696419 -- date: 2026-12-29T21:00:38.879Z` |
+| postgres | ~140 | ~16k | 117.89 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| postgres | ~140 | ~10.3k | 76.02 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
+| postgres | ~140 | ~9k | 65.85 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)` |
+| postgres | ~140 | ~8.9k | 65.40 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
+| service_role | ~180 | ~7.9k | 43.78 | `WITH pgrst_source AS (INSERT INTO "public"."produtos_espelho"("ativo", "categoria", "fonte", "material", "nome", "origem_atualizada_em", "origem_id", "sincronizado_em", "sku") SELECT "pgrst_body"."ativo", "pgrst_body"."c` |
+| postgres | ~140 | ~7.9k | 57.82 | `SELECT n.nspname AS schema, t.relname AS "table", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth` |
 
 
 ## Conexões
 | usuário | estado | n |
 |---|---|---|
 | authenticator | idle | 1 |
-| pgbouncer | idle | 1 |
+| pgbouncer | idle | 2 |
 | postgres | active | 1 |
-| postgres | idle | 1 |
+| postgres | idle | 2 |
 | supabase_admin | idle | 2 |
 | supabase_admin |  | 1 |
 
@@ -283,7 +283,7 @@ _nenhum_
       "connected_cluster": 0,
       "db_connected": false,
       "healthy": true,
-      "node": "realtime@2600:1f18:67fc:ac01:8336:dcd0:fcbc:e191",
+      "node": "realtime@2600:1f18:67fc:ac00:e5a7:1bbb:9b25:c3c6",
       "region": "us-east-1",
       "replication_connected": false
     },

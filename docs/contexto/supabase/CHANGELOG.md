@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 10:07 UTC
+
+- **edge functions** alterado (64): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `edr-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `indicadores-360`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification` … (+24)
+
 ## 2027-01-01 06:25 UTC
 
 - **colunas** adicionado (23): `public.monitoring_policies.collected_items`, `public.monitoring_policies.company_id`, `public.monitoring_policies.created_at`, `public.monitoring_policies.id`, `public.monitoring_policies.published`, `public.monitoring_policies.published_at`, `public.monitoring_policies.published_by`, `public.monitoring_policies.updated_at`, `public.monitoring_policies.version`, `public.monitoring_policy_consents.accepted_at`, `public.monitoring_policy_consents.actor_user_id`, `public.monitoring_policy_consents.company_id`, `public.monitoring_policy_consents.created_at`, `public.monitoring_policy_consents.employee_name`, `public.monitoring_policy_consents.id`, `public.monitoring_policy_consents.policy_id`, `public.monitoring_policy_consents.policy_version`, `public.monitoring_policy_consents.revoked_at`, `public.monitoring_policy_consents.revoked_by`, `public.monitoring_policy_consents.signer_name`, `public.monitoring_policy_consents.terms_hash`, `public.screen_captures.consent_id`, `public.screen_captures.policy_version`
