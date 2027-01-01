@@ -88,7 +88,7 @@ create table if not exists public.e302_eventos_recebidos (
   recebido_em timestamptz not null default now(),
   processado_em timestamptz
 );
-comment on table public.e302_eventos_recebidos is 'E302: eventos do barramento recebidos pelo Sentinela (um por evento_id). resultado: processado | repetido | recusado | pessoa_nao_encontrada.';
+comment on table public.e302_eventos_recebidos is 'E302: eventos do barramento recebidos pelo Sentinela (um por evento_id). resultado: pendente | processado | recusado | pessoa_nao_encontrada.';
 alter table public.e302_eventos_recebidos enable row level security;
 revoke all on public.e302_eventos_recebidos from public, anon, authenticated;
 grant select, insert, update, delete on public.e302_eventos_recebidos to service_role;
@@ -122,8 +122,8 @@ begin
     return jsonb_build_object('ok', false, 'resultado', 'recusado', 'motivo', 'evento_sem_id');
   end if;
 
-  insert into public.e302_eventos_recebidos (evento_id, tipo, origem, ocorrido_em, ids)
-  values (p_evento_id, coalesce(p_tipo, ''), p_origem, p_ocorrido_em, v_ids)
+  insert into public.e302_eventos_recebidos (evento_id, tipo, origem, ocorrido_em, ids, resultado)
+  values (p_evento_id, coalesce(p_tipo, ''), p_origem, p_ocorrido_em, v_ids, 'pendente')
   on conflict (evento_id) do nothing;
 
   -- trava de linha: duas entregas simultaneas do mesmo evento esperam aqui; a
@@ -132,7 +132,7 @@ begin
     select evento_id, tipo, origem, ids, resultado, motivo, employee_id, agent_keys_desativadas, processado_em
       from public.e302_eventos_recebidos where evento_id = p_evento_id for update
   ) x;
-  if v_res.processado_em is not null or v_res.resultado = 'repetido' then
+  if v_res.processado_em is not null then
     return jsonb_build_object('ok', v_res.resultado = 'processado', 'resultado', 'repetido',
                               'motivo', v_res.motivo, 'employee_id', v_res.employee_id);
   end if;
