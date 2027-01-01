@@ -127,6 +127,8 @@ begin
     'gatilhos E302 ausentes';
 
   -- 1. NORMAL: evento valido do DP desativa a pessoa e as chaves dela na empresa
+  --    (empresa com vinculo ao DP: companies.origem_id = dp_empresa_id)
+  update public.companies set origem_id = v_dp_emp where id = v_emp;
   v_res := public.eventos_receber_desligamento(v_ev, 'colaborador.desligado', 'dp', now(),
     jsonb_build_object('dp_colaborador_id', v_dp::text, 'dp_empresa_id', v_dp_emp::text), '{}'::jsonb);
   assert (v_res->>'resultado') = 'processado' and (v_res->>'employee_id')::uuid = v_ana, v_res::text;
