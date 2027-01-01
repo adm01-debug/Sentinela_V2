@@ -12,14 +12,23 @@
 
 export const RECURSOS_PERMITIDOS = [
   "employees",
-  "activities",
-  "violations",
   "devices",
+  "security_violations",
+  "screen_captures",
+  "recording_sessions",
   "keystroke_logs",
   "click_logs",
+  "time_entries",
+  "policy_acknowledgments",
 ] as const;
 
 export type Recurso = (typeof RECURSOS_PERMITIDOS)[number];
+
+/** Tipo que pede o pacote com todas as fontes do titular. */
+export const TIPO_COMPLETO = "completo";
+
+/** Fontes que o pacote completo entrega, derivadas de RECURSOS_PERMITIDOS. */
+export const FONTES_DO_COMPLETO: readonly Recurso[] = RECURSOS_PERMITIDOS;
 
 // So estas colunas podem ser filtradas. `company_id`, `id`, `user_id` e
 // qualquer coisa fora daqui fica de fora: nao e dado a que o chamador tenha
@@ -154,11 +163,14 @@ export function portaoDoPedido(opts: {
 // captura guardam o NOME (`employee_name`), nao o id.
 const COLUNA_DO_TITULAR: Record<Recurso, ColunaDoTitular | null> = {
   employees: "email",
-  activities: "employee_id",
-  violations: "employee_name",
   devices: "employee_id",
+  security_violations: "employee_name",
+  screen_captures: "employee_name",
+  recording_sessions: "employee_id",
   keystroke_logs: "employee_name",
   click_logs: "employee_name",
+  time_entries: "employee_id",
+  policy_acknowledgments: "employee_name",
 };
 
 type ColunaDoTitular = "employee_id" | "email" | "employee_name";
@@ -177,9 +189,31 @@ export function recorteDoTitular(pedido: PedidoDoTitular, recurso: Recurso): Rec
   const email = limpo(pedido.subject_email);
   const nome = limpo(pedido.subject_name);
 
+  // recording_sessions e time_entries tem employee_id; os 4 que usam o nome
+  // (security_violations, screen_captures, keystroke_logs, click_logs) e
+  // policy_acknowledgments ficam por employee_name.
   if (coluna === "employee_id") return employeeId ? { coluna, valor: employeeId } : null;
   if (coluna === "email") return email ? { coluna, valor: email } : null;
   return nome ? { coluna, valor: nome } : null;
+}
+
+/**
+ * Coluna de data usada no filtro de intervalo. A tabela de captura grava
+ * captured_at e nao created_at; as demais usam created_at. Manter a
+ * diferenca aqui evita erro de SQL em producao.
+ */
+export function colunaDeData(recurso: Recurso): "created_at" | "captured_at" {
+  return recurso === "screen_captures" ? "captured_at" : "created_at";
+}
+
+/** Fontes do pacote completo que o titular recebe quando o pedido pede tudo. */
+export function fontesDoPacote(tipo: string | null | undefined): readonly Recurso[] | null {
+  return String(tipo ?? "") === TIPO_COMPLETO ? FONTES_DO_COMPLETO : null;
+}
+
+/** Nome do arquivo de uma fonte dentro do pacote (sem acento, sem barra). */
+export function nomeDoArquivoDaFonte(recurso: Recurso, formato: "json" | "csv"): string {
+  return `${recurso}.${formato}`;
 }
 
 export function csvEscape(v: unknown): string {

@@ -27,6 +27,17 @@ describe("exportacao de dados (wiring)", () => {
     // Sem recorte a extracao falha fechada, nao transborda para a empresa.
     const trecho = edge.slice(edge.indexOf("recorteDoTitular"));
     expect(trecho).toMatch(/if \(!recorte\)/);
+    // E057: todas as fontes reais do titular, sem tabela inventada.
+    expect(edge).toContain("fontesDoPacote");
+    expect(edge).toContain("colunaDeData");
+    expect(edge).toContain("nomeDoArquivoDaFonte");
+  });
+
+  it("a tela entrega o pacote completo em ZIP com manifesto", () => {
+    const tela = readFileSync(resolve(raiz, "src/pages/admin/DsarRequestsPage.tsx"), "utf8");
+    expect(tela).toContain('type: "completo"');
+    expect(tela).toContain("montarZipDoPacote");
+    expect(tela).toContain("manifest.json");
   });
 
   it("so o administrador da empresa atende o pedido", () => {

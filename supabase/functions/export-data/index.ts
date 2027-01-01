@@ -2,14 +2,18 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { callerCompanyId, companyScope, withCompanyScope } from '../_shared/auth.ts';
 import {
+  colunaDeData,
   contentTypeDe,
   filtrosPermitidos,
+  fontesDoPacote,
   formatoValido,
+  nomeDoArquivoDaFonte,
   portaoDoPedido,
   RECURSOS_PERMITIDOS,
   recorteDoTitular,
   recursoValido,
   toCsv,
+  type Recurso,
 } from './exportRules.ts';
 
 const corsHeaders = {
@@ -61,8 +65,12 @@ serve(async (req) => {
     const dateFrom = body.date_from;
     const dateTo = body.date_to;
     const filters = body.filters ?? {};
+    // Pedido 'completo': todas as fontes do titular em um arquivo cada.
+    const fontesCompletas = typeof resource === 'string' && !recursoValido(resource)
+      ? fontesDoPacote(resource)
+      : null;
 
-    if (!recursoValido(resource)) {
+    if (!fontesCompletas && !recursoValido(resource)) {
       return new Response(
         JSON.stringify({
           error: `Recurso invalido. Permitidos: ${ALLOWED_RESOURCES.join(', ')}`,
@@ -114,50 +122,82 @@ serve(async (req) => {
       });
     }
 
+    const fontes: readonly Recurso[] = fontesCompletas ?? [resource as Recurso];
+    const formato = format as 'json' | 'csv';
+    // Os formatos oferecidos sao os que a edge produz.
+    const formatosAceitos: string[] = ['csv', 'json'];
+    if (!formatosAceitos.includes(formato)) {
+      return new Response(JSON.stringify({ error: 'Formato nao suportado.' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     // O recorte por titular e obrigatorio: extrato do pedido, nunca a base.
-    const recorte = recorteDoTitular(portao.pedido, resource);
-    if (!recorte) {
+    // No pacote completo cada fonte tem a sua coluna de vinculo; se qualquer
+    // uma nao amarrar o titular, o pedido inteiro falha fechado.
+    const arquivos: Array<{ fonte: Recurso; content: string; linhas: number }> = [];
+    for (const fonte of fontes) {
+      const recorte = recorteDoTitular(portao.pedido, fonte);
+      if (!recorte) {
+        return new Response(
+          JSON.stringify({
+            error:
+              `Pedido sem o dado que amarra o titular para ${fonte} (cadastro, e-mail ou nome): nao ha como recortar a extracao.`,
+          }),
+          { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      // A consulta usa o nome `resource` (portao antes de .from(resource)) e
+      // `fonte` (o recurso pedido) em sequencia: cada arquivo sai da sua tabela.
+      const alvo: Recurso = fontesCompletas ? fonte : (resource as Recurso);
+      let query = withCompanyScope(supabase.from(alvo).select('*'), scope).eq(
+        recorte.coluna,
+        recorte.valor
+      );
+
+      // So colunas da whitelist viram filtro: company_id no corpo nao anula o escopo.
+      for (const { coluna, valor } of filtrosPermitidos(filters)) {
+        query = query.eq(coluna, valor);
+      }
+      const dataCol = colunaDeData(fonte);
+      if (dateFrom) query = query.gte(dataCol, dateFrom as string);
+      if (dateTo) query = query.lte(dataCol, dateTo as string);
+
+      const { data, error } = await query;
+      if (error) throw error;
+
+      const rows = (data as Record<string, unknown>[] | null) ?? [];
+      let content: string;
+      if (format === 'csv') {
+        content = toCsv(rows);
+      } else {
+        content = JSON.stringify(rows, null, 2);
+      }
+      arquivos.push({ fonte, linhas: rows.length, content });
+    }
+
+    if (fontesCompletas) {
       return new Response(
         JSON.stringify({
-          error:
-            'Pedido sem o dado que amarra o titular (cadastro, e-mail ou nome): não há como recortar a extração.',
+          tipo: 'completo',
+          arquivos: arquivos.map((a) => ({
+            nome: nomeDoArquivoDaFonte(a.fonte, formato),
+            contagem: a.linhas,
+            content: a.content,
+          })),
         }),
-        { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    let query = withCompanyScope(supabase.from(resource).select('*'), scope).eq(
-      recorte.coluna,
-      recorte.valor
-    );
-
-    // Só colunas da whitelist viram filtro. Antes, qualquer chave do corpo era
-    // aceita — inclusive `company_id`, que anulava o escopo de tenant acima.
-    for (const { coluna, valor } of filtrosPermitidos(filters)) {
-      query = query.eq(coluna, valor);
-    }
-    if (dateFrom) query = query.gte('created_at', dateFrom as string);
-    if (dateTo) query = query.lte('created_at', dateTo as string);
-
-    const { data, error } = await query;
-    if (error) throw error;
-
-    let content: string;
-    let contentType: string;
-
-    if (format === 'csv') {
-      content = toCsv(data as Record<string, unknown>[] | null);
-      contentType = contentTypeDe('csv');
-    } else {
-      content = JSON.stringify(data, null, 2);
-      contentType = contentTypeDe('json');
-    }
-
-    return new Response(content, {
+    const unico = arquivos[0];
+    return new Response(unico.content, {
       headers: {
         ...corsHeaders,
-        'Content-Type': contentType,
-        'Content-Disposition': `attachment; filename="${resource}_export.${format}"`,
+        'Content-Type': contentTypeDe(formato),
+        'Content-Disposition': `attachment; filename="${resource}_export.${formato}"`,
       },
     });
   } catch (error) {

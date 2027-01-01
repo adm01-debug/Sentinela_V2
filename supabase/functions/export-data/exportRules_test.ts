@@ -1,5 +1,10 @@
 import { assert, assertEquals, assertFalse } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
+  FONTES_DO_COMPLETO,
+  RECURSOS_PERMITIDOS,
+  colunaDeData,
+  fontesDoPacote,
+  nomeDoArquivoDaFonte,
   COLUNAS_FILTRAVEIS,
   portaoDoPedido,
   recorteDoTitular,
@@ -20,11 +25,14 @@ Deno.test("recurso fora da whitelist e recusado", () => {
 Deno.test("recursos da whitelist passam", () => {
   for (const r of [
     "employees",
-    "activities",
-    "violations",
     "devices",
+    "security_violations",
+    "screen_captures",
+    "recording_sessions",
     "keystroke_logs",
     "click_logs",
+    "time_entries",
+    "policy_acknowledgments",
   ]) {
     assert(recursoValido(r), `deveria aceitar ${r}`);
   }
@@ -202,16 +210,13 @@ Deno.test("pedido aberto de acesso ou portabilidade passa", () => {
 // Cada tabela amarra o titular por coluna propria; com a coluna errada a
 // consulta quebraria em SQL ou, pior, traria a base inteira da empresa.
 
-Deno.test("atividades, acessos e violacoes sao recortados pelo titular", () => {
-  assertEquals(recorteDoTitular(pedidoAberto(), "activities"), {
-    coluna: "employee_id",
-    valor: "e1",
-  });
+Deno.test("telemetria e recortada pela coluna real de cada tabela", () => {
   assertEquals(recorteDoTitular(pedidoAberto(), "devices"), { coluna: "employee_id", valor: "e1" });
-  assertEquals(recorteDoTitular(pedidoAberto(), "violations"), {
-    coluna: "employee_name",
-    valor: "Fulano",
-  });
+  assertEquals(recorteDoTitular(pedidoAberto(), "security_violations"), { coluna: "employee_name", valor: "Fulano" });
+  assertEquals(recorteDoTitular(pedidoAberto(), "screen_captures"), { coluna: "employee_name", valor: "Fulano" });
+  assertEquals(recorteDoTitular(pedidoAberto(), "recording_sessions"), { coluna: "employee_id", valor: "e1" });
+  assertEquals(recorteDoTitular(pedidoAberto(), "time_entries"), { coluna: "employee_id", valor: "e1" });
+  assertEquals(recorteDoTitular(pedidoAberto(), "policy_acknowledgments"), { coluna: "employee_name", valor: "Fulano" });
 });
 
 Deno.test("cadastro e recortado pelo e-mail do titular", () => {
@@ -235,8 +240,42 @@ Deno.test("captura de teclado e clique usam o nome, como estao na tabela", () =>
 Deno.test("sem o dado que amarra o titular o recorte falha fechado", () => {
   assertEquals(recorteDoTitular(pedidoAberto({ subject_name: null }), "keystroke_logs"), null);
   assertEquals(recorteDoTitular(pedidoAberto({ subject_email: null }), "employees"), null);
-  assertEquals(recorteDoTitular(pedidoAberto({ employee_id: null }), "activities"), null);
+  assertEquals(recorteDoTitular(pedidoAberto({ employee_id: null }), "recording_sessions"), null);
+  assertEquals(recorteDoTitular(pedidoAberto({ employee_id: null }), "time_entries"), null);
   // Violacao e captura usam o nome; sem nome nao ha como recortar.
-  assertEquals(recorteDoTitular(pedidoAberto({ subject_name: null }), "violations"), null);
+  assertEquals(recorteDoTitular(pedidoAberto({ subject_name: null }), "security_violations"), null);
+  assertEquals(recorteDoTitular(pedidoAberto({ subject_name: null }), "screen_captures"), null);
+  assertEquals(recorteDoTitular(pedidoAberto({ subject_name: null }), "policy_acknowledgments"), null);
   assertEquals(recorteDoTitular(pedidoAberto({ subject_name: null }), "click_logs"), null);
+});
+
+Deno.test("recursos antigos que nao existem como tabela sao recusados", () => {
+  for (const r of ["activities", "violations"]) {
+    assertFalse(recursoValido(r), `deveria recusar ${r}`);
+  }
+});
+
+Deno.test("pacote completo entrega todas as fontes permitidas", () => {
+  assertEquals(fontesDoPacote("completo"), FONTES_DO_COMPLETO);
+  assertEquals(fontesDoPacote("access"), null);
+  assertEquals(fontesDoPacote(null), null);
+  assert(RECURSOS_PERMITIDOS.includes("security_violations"));
+  assert(RECURSOS_PERMITIDOS.includes("screen_captures"));
+  assert(RECURSOS_PERMITIDOS.includes("recording_sessions"));
+  assert(RECURSOS_PERMITIDOS.includes("time_entries"));
+  assert(RECURSOS_PERMITIDOS.includes("policy_acknowledgments"));
+});
+
+Deno.test("coluna de data respeita captured_at em screen_captures", () => {
+  assertEquals(colunaDeData("screen_captures"), "captured_at");
+  assertEquals(colunaDeData("employees"), "created_at");
+  assertEquals(colunaDeData("security_violations"), "created_at");
+});
+
+Deno.test("nome do arquivo da fonte nao tem barra nem acento", () => {
+  for (const r of RECURSOS_PERMITIDOS) {
+    const nome = nomeDoArquivoDaFonte(r, "json");
+    assertEquals(nome, `${r}.json`);
+    assert(!/[^a-z_.]/.test(nome), `nome invalido: ${nome}`);
+  }
 });

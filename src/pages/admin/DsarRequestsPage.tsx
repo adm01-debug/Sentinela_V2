@@ -26,6 +26,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
+import { gerarZip, sha256Hex } from "@/lib/pacotePericial";
 import {
   DSAR_STATUS_LABEL,
   diasRestantes,
@@ -55,6 +56,33 @@ const pedeCopia = (req: DsarRequest): boolean =>
 
 const nomeDoArquivo = (req: DsarRequest, extensao: string) =>
   `titular-${req.request_type}-${req.id.slice(0, 8)}.${extensao}`;
+
+type ArquivoDoPacote = { nome: string; contagem: number; content: string };
+
+/**
+ * Monta o ZIP do titular: um arquivo por fonte + manifest.json com o SHA-256
+ * de cada um. O manifesto tem de ser byte a byte igual ao conteudo emitido.
+ */
+export async function montarZipDoPacote(
+  req: DsarRequest,
+  arquivos: ArquivoDoPacote[]
+): Promise<Blob> {
+  const manifesto = [];
+  for (const a of [...arquivos].sort((x, y) => x.nome.localeCompare(y.nome))) {
+    manifesto.push({ nome: a.nome, linhas: a.contagem, sha256: await sha256Hex(a.content) });
+  }
+  const manifest = {
+    pedido: req.id,
+    tipo: req.request_type,
+    titular: req.subject_name ?? null,
+    gerado_em: new Date().toISOString(),
+    arquivos: manifesto,
+  };
+  return gerarZip([
+    ...arquivos.map((a) => ({ nome: a.nome, conteudo: a.content })),
+    { nome: "manifest.json", conteudo: JSON.stringify(manifest, null, 2) },
+  ]);
+}
 
 /** Vermelho no prazo vencido: e o unico estado com consequencia legal. */
 function PrazoCell({ req }: { req: DsarRequest }) {
@@ -126,20 +154,28 @@ export default function DsarRequestsPage() {
         },
         body: JSON.stringify({
           dsar_request_id: req.id,
-          type: "employees",
+          // Pacote completo: todas as fontes do titular, uma por arquivo, com
+          // manifest.json (SHA-256 de cada um) dentro do ZIP.
+          type: "completo",
           format: formato,
         }),
       });
 
       if (!res.ok) {
         const payload = await res.json().catch(() => null);
-        throw new Error(payload?.error ?? `A extração foi recusada (${res.status}).`);
+        throw new Error(payload?.error ?? `A extra??o foi recusada (${res.status}).`);
       }
 
-      const blob = await res.blob();
+      const pacote = (await res.json()) as { arquivos?: ArquivoDoPacote[] };
+      const arquivos = Array.isArray(pacote.arquivos) ? pacote.arquivos : [];
+      if (arquivos.length === 0) {
+        throw new Error("A extra??o voltou sem nenhuma fonte do titular.");
+      }
+
+      const blob = await montarZipDoPacote(req, arquivos);
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = nomeDoArquivo(req, formato);
+      link.download = nomeDoArquivo(req, "zip");
       link.click();
       URL.revokeObjectURL(link.href);
 
