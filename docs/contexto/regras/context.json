@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7cc2db9a27eae8b47db84ae2ce04bb19c5b5194d",
+  "sha": "07ff9c415f05c59368b05135d4382cbaef55ce29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 23:25 UTC",
+  "generated_at": "2027-01-01 23:44 UTC",
   "files_total": 2578,
   "code_files": 1887,
   "code_lines": 287635
@@ -143793,10 +143793,19 @@
   }
  },
  "git": {
-  "sha": "7cc2db9a27eae8b47db84ae2ce04bb19c5b5194d",
+  "sha": "07ff9c415f05c59368b05135d4382cbaef55ce29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "07ff9c415",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "docs(design): E528 mede a conferencia em producao no commit atual (#1118)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "7cc2db9a2",
     "date": "2027-01-01",
@@ -144315,24 +144324,15 @@
      "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
      "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql"
     ]
-   },
-   {
-    "sha": "9a027e254",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "docs(garimpo): destino do PullToRefresh fechado no inventario (#1068)",
-    "files": [
-     "docs/garimpo/INVENTARIO.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/pages/admin/MonitoringPoliciesPage.tsx",
-    3
+    "docs/auditoria-design/PLANO-150.md",
+    4
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
+    "src/pages/admin/MonitoringPoliciesPage.tsx",
     3
    ],
    [
