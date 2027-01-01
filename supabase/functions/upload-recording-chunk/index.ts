@@ -156,7 +156,7 @@ serve(async (req) => {
         error_message: `chunk_base64 recusado: ${decodificado.motivo}`,
       });
       return json(
-        { error: "chunk_base64 inv?lido", motivo: decodificado.motivo },
+        { error: "chunk_base64 inválido", motivo: decodificado.motivo },
         statusDaRecusa(decodificado.motivo)
       );
     }

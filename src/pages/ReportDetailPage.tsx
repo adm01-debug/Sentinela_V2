@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/Skeleton";
 import { useReport } from "@/hooks/useReports";
 import { exportAnalysisReportPdf } from "@/utils/analysisReportPdf";
 import { label, REPORT_STATUS, REPORT_TYPE } from "@/constants/labels";
+import { sanitizeHtml } from "@/lib/sanitizeHtml";
 
 interface ReportData {
   id: string;
@@ -118,8 +119,9 @@ export default function ReportDetailPage() {
         </CardHeader>
         <CardContent>
           <div
-            className="prose prose-sm dark:prose-invert break-words"
-            dangerouslySetInnerHTML={{ __html: r.content || r.summary || "" }}
+            // contain:paint prende `position: fixed` do relatorio dentro deste quadro.
+            className="prose prose-sm dark:prose-invert overflow-x-auto break-words [contain:paint]"
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(r.content || r.summary || "") }}
           />
         </CardContent>
       </Card>

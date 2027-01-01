@@ -14,7 +14,7 @@ const defaultFlags = {
   dark_mode: true,
   export_pdf: true,
   real_time_updates: true,
-  advanced_reports: false,
+  advanced_reports: true,
   mobile_app: false,
 } as const;
 

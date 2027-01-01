@@ -159,6 +159,10 @@ export function useSessionManager() {
         data: { session },
       } = await supabase.auth.getSession();
       if (!session) throw new Error("Sessão expirada");
+      // Apagar as linhas so limpa a lista; e o signOut que invalida o login
+      // dos outros aparelhos (o token atual deles ainda vale ate expirar).
+      const { error: signOutError } = await supabase.auth.signOut({ scope: "others" });
+      if (signOutError) throw signOutError;
       const { error: deleteError } = await supabase
         .from("user_sessions")
         .delete()

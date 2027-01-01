@@ -136,8 +136,8 @@ describe("Feature Flags", () => {
     expect(mod.isFeatureEnabled("exportPDF")).toBe(true);
   });
 
-  it("advancedReports is disabled by default", () => {
-    expect(mod.isFeatureEnabled("advancedReports")).toBe(false);
+  it("advancedReports is enabled by default", () => {
+    expect(mod.isFeatureEnabled("advancedReports")).toBe(true);
   });
 
   it("mobileApp is disabled by default", () => {

@@ -65,6 +65,11 @@ const links = (c: HTMLElement) =>
   Array.from(c.querySelectorAll("a[href]")).map((a) => a.getAttribute("href"));
 
 describe("AppSidebar governada por feature flags", () => {
+  it("padrao do modulo liga relatorios avancados (advanced_reports)", async () => {
+    const mod = await vi.importActual<typeof import("@/lib/feature-flags")>("@/lib/feature-flags");
+    expect(mod.isFeatureEnabled("advanced_reports")).toBe(true);
+  });
+
   it("esconde os itens avancados quando as flags estao desligadas", async () => {
     flags.atual = { advanced_reports: false, mobile_app: false };
     const { container } = await renderSidebar();

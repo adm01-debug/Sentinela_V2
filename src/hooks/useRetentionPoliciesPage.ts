@@ -6,20 +6,24 @@ import { useToast } from "@/hooks/use-toast";
 /**
  * Retencao de dados por empresa (LGPD).
  *
- * Quem le a tabela em producao:
- *  - `upload-recording-chunk` (resolveRetentionDays) usa `data_type = 'recordings'`
- *    e grava `recording_sessions.expires_at`; sem politica, cai para 30 dias.
- *  - `expire-recordings` usa `data_type = 'file_transfers'` para apagar eventos
- *    vencidos; sem politica, cai para 90 dias (DEFAULT_FILE_TRANSFER_DAYS).
- *  - `data-retention-enforcer` (cron diario 03:40 UTC) aplica os outros quatro:
- *    `screenshots` -> screen_captures, `keystrokes` -> keystroke_logs,
- *    `activity_logs` -> activities e `violations` -> security_violations.
- *    Diferente dos dois acima, ele NAO tem padrao embutido: sem politica ativa
- *    nada e descartado, porque dado apagado nao volta.
+ * Estado atual: o descarte automatico esta PAUSADO por decisao da empresa
+ * (`EXPURGO_PAUSADO`). Nenhum job roda na agenda -- `expire-recordings-hourly` e
+ * `data-retention-enforcer-daily` foram retirados pelo migration
+ * `20261221120000_limpezas_automaticas_fora_da_agenda.sql` (regra: guardar para
+ * sempre; no maximo soft delete). A tela continua lendo e gravando os prazos que
+ * o titular declarou, mas nenhum deles apaga dado hoje.
+ *
+ * Enquanto o expurgo estiver pausado, `resolveEffectiveRetention` devolve
+ * `appliedBy: null` para todos os tipos. Para religar um job, basta
+ * `cron.schedule` de novo com o mesmo comando e virar a constante: as edges
+ * `upload-recording-chunk`, `expire-recordings` e `data-retention-enforcer`
+ * continuam no repositorio e leem a mesma tabela.
  *
  * Regra de precedencia (identica a das edges): politica ativa da empresa vence a
  * global (`company_id IS NULL`), que vence o padrao embutido no codigo.
  */
+export const EXPURGO_PAUSADO = true;
+
 export const RETENTION_DATA_TYPES = [
   "recordings",
   "screenshots",
@@ -47,7 +51,11 @@ interface DataTypeMeta {
   description: string;
   /** Dias aplicados quando nao existe politica nenhuma; `null` = sem job de expurgo. */
   fallbackDays: number | null;
-  /** Origem do expurgo, para a tela dizer quem aplica de fato. */
+  /**
+   * Origem do expurgo, para a tela dizer quem aplica de fato. `null` = nenhum
+   * job descarta este tipo hoje (seja porque nunca existiu, seja porque a rotina
+   * saiu da agenda pelo `EXPURGO_PAUSADO`).
+   */
   appliedBy: string | null;
 }
 
@@ -255,6 +263,9 @@ export function useRetentionPoliciesPage() {
   const effective = RETENTION_DATA_TYPES.map((dataType) => ({
     dataType,
     ...resolveEffectiveRetention(policies, scopeCompanyId, dataType),
+    // Com o expurgo pausado, nenhum job aplica o prazo: a tela nao pode nomear
+    // uma rotina que saiu da agenda.
+    appliedBy: EXPURGO_PAUSADO ? null : RETENTION_DATA_TYPE_META[dataType].appliedBy,
   }));
 
   const companyOptions = [{ id: "__global__", name: "Global (todas as empresas)" }, ...companies];

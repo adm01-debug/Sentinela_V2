@@ -30,6 +30,7 @@ import {
   useCollaborationSentiment,
   useCollaborationSentimentDaily,
   type SentimentoPessoa,
+  type SentimentoTom,
 } from "@/hooks/useCollaborationSentiment";
 import { formatNumber } from "@/lib/utils/number";
 
@@ -46,15 +47,7 @@ function formatarDia(dia: string): string {
   return `${d}/${mes}/${ano.slice(2)}`;
 }
 
-function CartaoTom({
-  titulo,
-  valor,
-  tom,
-}: {
-  titulo: string;
-  valor: number;
-  tom: "positivo" | "tensionado" | "crítico" | "neutro";
-}) {
+function CartaoTom({ titulo, valor, tom }: { titulo: string; valor: number; tom: SentimentoTom }) {
   return (
     <Card>
       <CardHeader className="pb-2">
@@ -171,7 +164,7 @@ export default function SentimentPage() {
       ) : semConexao ? (
         <EmptyState
           title="Sem empresa vinculada"
-          description="Seu usuário não esta ligado a uma empresa. Fale com o administrador do Sentinela."
+          description="Seu usuário não está ligado a uma empresa. Fale com o administrador do Sentinela."
         />
       ) : sentimentosQuery.isError ? (
         <ErrorEmptyState
@@ -187,7 +180,7 @@ export default function SentimentPage() {
       ) : pessoas.length === 0 ? (
         <EmptyState
           title="Nenhum sinal de sentimento no período"
-          description="Os conectores ligados não publicaram reação, tom declarado, prazo ou bloqueio nos eventos deste período. Sem sinal não ha leitura — o Sentinela não inventa tom."
+          description="Os conectores ligados não publicaram reação, tom declarado, prazo ou bloqueio nos eventos deste período. Sem sinal não há leitura — o Sentinela não inventa tom."
         />
       ) : (
         <>
@@ -195,7 +188,7 @@ export default function SentimentPage() {
             <CartaoTom titulo="Funcionários com sinal" valor={resumo.total} tom="neutro" />
             <CartaoTom titulo="Leitura confiável" valor={resumo.confiaveis} tom="positivo" />
             <CartaoTom titulo="Tensionados" valor={resumo.tensionadas} tom="tensionado" />
-            <CartaoTom titulo="Críticos" valor={resumo.criticas} tom="crítico" />
+            <CartaoTom titulo="Críticos" valor={resumo.criticas} tom="critico" />
           </div>
 
           {resumo.criticas > 0 && (
@@ -216,7 +209,7 @@ export default function SentimentPage() {
           <Tabs defaultValue="pessoas">
             <TabsList>
               <TabsTrigger value="pessoas">Por funcionário</TabsTrigger>
-              <TabsTrigger value="serie">Evolucao diaria</TabsTrigger>
+              <TabsTrigger value="serie">Evolução diária</TabsTrigger>
               <TabsTrigger value="como">Como funciona</TabsTrigger>
             </TabsList>
 
@@ -234,7 +227,7 @@ export default function SentimentPage() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Funcionário</TableHead>
-                        <TableHead>Media</TableHead>
+                        <TableHead>Média</TableHead>
                         <TableHead>Tom</TableHead>
                         <TableHead>Sinais</TableHead>
                         <TableHead>Cobertura</TableHead>
@@ -257,19 +250,19 @@ export default function SentimentPage() {
                     <Info className="text-warning-text mt-0.5 h-4 w-4 shrink-0" />
                     <p>
                       Nenhum funcionário tem sinal em metade dos eventos do período. Os conectores
-                      provavelmente publicam reação só em parte das interacoes. Nesse caso o numero
-                      descreve uma minoria, entao a tela nao trata nenhum tom como conclusao.
+                      provavelmente publicam reação só em parte das interações. Nesse caso o número
+                      descreve uma minoria, então a tela não trata nenhum tom como conclusão.
                     </p>
                   </CardContent>
                 </Card>
               )}
             </TabsContent>
 
-            <TabsContent value="série" className="space-y-4">
+            <TabsContent value="serie" className="space-y-4">
               {diarioQuery.isError ? (
                 <ErrorEmptyState
                   errorMessage={
-                    (diarioQuery.error as Error)?.message ?? "Falha ao ler a evolução diaria."
+                    (diarioQuery.error as Error)?.message ?? "Falha ao ler a evolução diária."
                   }
                   onRetry={() => void diarioQuery.refetch()}
                 />
@@ -346,7 +339,7 @@ export default function SentimentPage() {
                   <p className="flex items-start gap-2">
                     <ShieldCheck className="text-success-text mt-0.5 h-4 w-4 shrink-0" />
                     <span>
-                      <strong>Nenhum texto de conversa e lido.</strong> A entrada de eventos recusa
+                      <strong>Nenhum texto de conversa é lido.</strong> A entrada de eventos recusa
                       qualquer payload que traga o conteúdo da mensagem. O tom sai do que a
                       ferramenta publica como metadado: reação, tom declarado, prazo estourado,
                       bloqueio e conversa longa.
@@ -357,16 +350,15 @@ export default function SentimentPage() {
                     <span>
                       <strong>Ausência não é neutralidade.</strong> Evento sem sinal não entra na
                       média. Se poucos eventos trazem sinal, a leitura aparece como não confiável em
-                      vez de virar um “neutro” que ninguem pode defender.
+                      vez de virar um “neutro” que ninguém pode defender.
                     </span>
                   </p>
                   <p className="flex items-start gap-2">
                     <Info className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       <strong>Peso dos sinais:</strong> bloqueio -3, prazo estourado -2, tom
-                      declarado +-3, cada reação +-2, conversa com mais de 8 idas e voltas -1. A
-                      nota de um evento e limitada a -10..+10 para um caso isolado não dominar o
-                      período.
+                      declarado ±3, cada reação ±2, conversa com mais de 8 idas e voltas -1. A nota
+                      de um evento é limitada a -10..+10 para um caso isolado não dominar o período.
                     </span>
                   </p>
                   <p className="flex items-start gap-2">

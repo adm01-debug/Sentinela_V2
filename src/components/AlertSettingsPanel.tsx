@@ -33,9 +33,9 @@ export function AlertSettingsPanel() {
     try {
       const success = await addEmail(newEmail.trim());
       if (success) setNewEmail("");
-      else show("warning", "Esse email j? est? na lista de destinat?rios.");
+      else show("warning", "Esse email já está na lista de destinatários.");
     } catch (e) {
-      show("error", e instanceof Error ? e.message : "N?o foi poss?vel adicionar o email.");
+      show("error", e instanceof Error ? e.message : "Não foi possível adicionar o email.");
     } finally {
       setAdding(false);
     }
@@ -51,9 +51,9 @@ export function AlertSettingsPanel() {
         onSuccess: () =>
           show(
             "success",
-            checked ? "Severidade inclu?da nos avisos." : "Severidade removida dos avisos."
+            checked ? "Severidade incluída nos avisos." : "Severidade removida dos avisos."
           ),
-        onError: (e: Error) => show("error", `N?o foi poss?vel salvar: ${e.message}`),
+        onError: (e: Error) => show("error", `Não foi possível salvar: ${e.message}`),
       }
     );
   };
@@ -62,7 +62,7 @@ export function AlertSettingsPanel() {
     try {
       await removeEmail(email);
     } catch (e) {
-      show("error", e instanceof Error ? e.message : "N?o foi poss?vel remover o email.");
+      show("error", e instanceof Error ? e.message : "Não foi possível remover o email.");
     }
   };
 
@@ -73,11 +73,11 @@ export function AlertSettingsPanel() {
       show(
         "info",
         enviados > 1
-          ? `Email de teste enviado para ${enviados} destinatarios.`
+          ? `Email de teste enviado para ${enviados} destinatários.`
           : "Email de teste enviado."
       );
     } catch (e) {
-      show("error", e instanceof Error ? e.message : "N?o foi poss?vel enviar o email de teste.");
+      show("error", e instanceof Error ? e.message : "Não foi possível enviar o email de teste.");
     } finally {
       setTesting(false);
     }
@@ -146,7 +146,7 @@ export function AlertSettingsPanel() {
                     "success",
                     checked ? "Alertas por email ativados." : "Alertas por email desativados."
                   ),
-                onError: (e: Error) => show("error", `N?o foi poss?vel salvar: ${e.message}`),
+                onError: (e: Error) => show("error", `Não foi possível salvar: ${e.message}`),
               }
             )
           }

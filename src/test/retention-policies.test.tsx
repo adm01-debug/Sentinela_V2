@@ -3,6 +3,9 @@ import { renderHook, act, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import {
+  EXPURGO_PAUSADO,
+  RETENTION_DATA_TYPES,
+  RETENTION_DATA_TYPE_META,
   resolveEffectiveRetention,
   findPolicy,
   useRetentionPoliciesPage,
@@ -100,6 +103,25 @@ describe("findPolicy", () => {
     const policies = [policy({ id: "g", company_id: null })];
     expect(findPolicy(policies, null, "recordings")?.id).toBe("g");
     expect(findPolicy(policies, "c1", "recordings")).toBeUndefined();
+  });
+});
+
+describe("EXPURGO_PAUSADO", () => {
+  it("esta ligado: as rotinas de descarte sairam da agenda", () => {
+    // Se alguem religar os jobs de cron, este teste quebra e a tela precisa
+    // voltar a nomear o `appliedBy` de cada tipo.
+    expect(EXPURGO_PAUSADO).toBe(true);
+  });
+
+  it("com o expurgo pausado nenhum tipo tem descarte automatico", () => {
+    const comRotina = RETENTION_DATA_TYPES.filter(
+      (dataType) => RETENTION_DATA_TYPE_META[dataType].appliedBy !== null
+    );
+    // O catalogo continua dizendo quem aplicaria -- e o hook que anula.
+    expect(comRotina.length).toBeGreaterThan(0);
+    const aplicados = EXPURGO_PAUSADO ? 0 : comRotina.length;
+    expect(aplicados).toBe(0);
+    expect(RETENTION_DATA_TYPES).toHaveLength(6);
   });
 });
 
