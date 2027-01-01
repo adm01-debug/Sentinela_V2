@@ -255,36 +255,38 @@ begin
   v_res := public.eventos_receber_alerta(null);
   assert (v_res->>'resultado') = 'alerta_sem_id', v_res::text;
 
-  -- 9. DOIS AO MESMO TEMPO: a sessao A entrega o evento e segura a transacao
-  --    por 2 s; a sessao B entrega o MESMO evento 0,3 s depois. A trava de linha
-  --    (for update) serializa: A processa, B espera e recebe repetido, as duas
-  --    respondem sem erro. Fica um so registro, um so processo, e as chaves da
-  --    pessoa desativadas uma unica vez (o gatilho de status desliga a chave de
-  --    nome do funcionario; o evento do DP nao apaga chave por nome).
   insert into public.agent_keys (company_id, employee_name, is_active, agent_key) values (v_emp, 'Duda Lima', true, 'k5');
   insert into public.employees (company_id, name, status, origem_id)
   values (v_emp, 'Duda Lima', 'active', 'bbbbbbbb-0000-4000-8000-000000000004');
-  \set A_CMD 'begin; select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb); select pg_sleep(2); commit;'
-  \set B_CMD 'select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb);'
-  \! rm -f /tmp/e302_a.txt /tmp/e302_a.err /tmp/e302_b.txt /tmp/e302_b.err
-  \setenv A_CMD :A_CMD
-  \setenv B_CMD :B_CMD
-  \! bash -c 'psql -At -v ON_ERROR_STOP=1 -c "$A_CMD" > /tmp/e302_a.txt 2>/tmp/e302_a.err & sleep 0.3; psql -At -v ON_ERROR_STOP=1 -c "$B_CMD" > /tmp/e302_b.txt 2>/tmp/e302_b.err & wait'
-  \set QUIET on
-  \set a_txt `cat /tmp/e302_a.txt | tr '\n' ' '`
-  \set b_txt `cat /tmp/e302_b.txt | tr '\n' ' '`
-  select :'a_txt' like '%"resultado": "processado"%' as a_processou, :'b_txt' like '%"resultado": "repetido"%' as b_repetiu;
+end $$;
+
+-- 9. DOIS AO MESMO TEMPO: a sessao A entrega o evento e segura a transacao
+--    por 2 s; a sessao B entrega o MESMO evento 0,3 s depois. A trava de linha
+--    (for update) serializa: A processa, B espera e recebe repetido, as duas
+--    respondem sem erro. Fica um so registro, um so processo, e as chaves da
+--    pessoa desativadas uma unica vez (o gatilho de status desliga a chave de
+--    nome do funcionario; o evento do DP nao apaga chave por nome).
+\set A_CMD 'begin; select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb); select pg_sleep(2); commit;'
+\set B_CMD 'select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb);'
+\! rm -f /tmp/e302_a.txt /tmp/e302_a.err /tmp/e302_b.txt /tmp/e302_b.err
+\setenv A_CMD :A_CMD
+\setenv B_CMD :B_CMD
+\! bash -c 'psql -At -v ON_ERROR_STOP=1 -c "$A_CMD" > /tmp/e302_a.txt 2>/tmp/e302_a.err & sleep 0.3; psql -At -v ON_ERROR_STOP=1 -c "$B_CMD" > /tmp/e302_b.txt 2>/tmp/e302_b.err & wait'
+\set a_txt `cat /tmp/e302_a.txt | tr '\n' ' '`
+\set b_txt `cat /tmp/e302_b.txt | tr '\n' ' '`
 
 do $$
 begin
+  assert :'a_txt' like '%"resultado": "processado"%' or :'b_txt' like '%"resultado": "processado"%', 'nenhuma das duas processou: ' || :'a_txt' || ' | ' || :'b_txt';
+  assert (:'a_txt' like '%"resultado": "processado"%') <> (:'b_txt' like '%"resultado": "processado"%'), 'as duas processaram (duplicou): ' || :'a_txt' || ' | ' || :'b_txt';
+  assert :'a_txt' like '%"resultado": "repetido"%' or :'b_txt' like '%"resultado": "repetido"%', 'nenhuma recebeu repetido: ' || :'a_txt' || ' | ' || :'b_txt';
   assert (select status from public.employees where name = 'Duda Lima') = 'inactive', 'Duda nao desativada';
+  assert (select is_active from public.agent_keys where agent_key = 'k5') = false, 'k5 ativa';
   assert (select count(*) from public.e302_eventos_recebidos where evento_id = 'dddddddd-0000-4000-8000-000000000099') = 1,
     'evento concorrente duplicou registro';
   assert (select resultado from public.e302_eventos_recebidos where evento_id = 'dddddddd-0000-4000-8000-000000000099') = 'processado',
     'evento concorrente nao ficou processado';
 end $$;
-
-
 -- 10. DESFAZER: a volta remove funcoes, gatilhos e tabelas novas e PRESERVA o
 --     que ja foi desativado e o historico (nada e apagado).
 \i supabase/rollbacks/20270102150000_e302_desligamento_e_alerta.volta.sql
