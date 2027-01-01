@@ -20,22 +20,46 @@ import {
  * tabelas de espelho nascem nesta mesma migration (sem tipos gerados ainda).
  */
 /** Resposta do PostgREST que usamos: `{ data, error }`. */
-type Resposta = PromiseLike<{ data?: any; error?: { code?: string; message?: string } | null }>;
+type Retorno = { data?: any; error?: { code?: string; message?: string } | null };
 /** Consulta ja encadeada (filtros/ordenacao/paginacao) antes de ser aguardada. */
-type Filtro = Resposta & Record<string, (...args: any[]) => any> & { single: () => Resposta };
-type Consulta = {
-  select: (colunas?: string) => Filtro;
-  insert: (valores: Record<string, unknown>) => Filtro;
-  update: (valores: Record<string, unknown>) => Filtro;
-  upsert: (
-    valores: Record<string, unknown>[],
-    opcoes?: { onConflict?: string; defaultToNull?: boolean }
-  ) => Resposta;
+type Filtro = PromiseLike<Retorno> & {
+  eq: (...args: any[]) => Filtro;
+  is: (...args: any[]) => Filtro;
+  gt: (...args: any[]) => Filtro;
+  order: (...args: any[]) => Filtro;
+  limit: (...args: any[]) => Filtro;
+  maybeSingle: () => PromiseLike<Retorno>;
+  single: () => PromiseLike<Retorno>;
 };
 type Cliente = {
-  from: (tabela: string) => Consulta;
-  rpc: (funcao: string, args?: Record<string, unknown>) => Resposta;
+  from: (tabela: string) => {
+    select: (colunas?: string) => Filtro;
+    insert: (valores: Record<string, unknown>) => {
+      select: (colunas?: string) => { single: () => PromiseLike<Retorno> };
+    };
+    update: (valores: Record<string, unknown>) => Filtro;
+    upsert: (
+      valores: Record<string, unknown>[],
+      opcoes?: { onConflict?: string; defaultToNull?: boolean }
+    ) => PromiseLike<Retorno>;
+  };
+  rpc: (funcao: string, args?: Record<string, unknown>) => PromiseLike<Retorno>;
 };
+
+interface Resultado {
+  lidos: number;
+  gravados: number;
+  ignorados: number;
+  detalhes: Record<string, number>;
+  /** Primeira mensagem de erro de escrita, quando algum lote falhou. */
+  erro?: string | null;
+}
+
+/** Credenciais da fonte: URL e chave de servico do projeto de origem. */
+function envDaFonte(fonte: Fonte): { url?: string; key?: string } {
+  const nomes = nomeDasVariaveis(fonte);
+  return { url: Deno.env.get(nomes.url), key: Deno.env.get(nomes.key) };
+}
 
 function json(body: unknown, status: number): Response {
   return new Response(JSON.stringify(body), {
@@ -73,7 +97,7 @@ export async function handleRequest(req: Request): Promise<Response> {
   const destino = createClient(
     Deno.env.get("SUPABASE_URL") ?? "",
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
-  );
+  ) as unknown as Cliente;
 
   let run: { id: string } | null;
   try {
@@ -101,7 +125,7 @@ export async function handleRequest(req: Request): Promise<Response> {
   }
 
   try {
-    const origem = createClient(url, key);
+    const origem = createClient(url, key) as unknown as Cliente;
     const resultado = await sincronizar(fonte, origem, destino);
 
     await destino
