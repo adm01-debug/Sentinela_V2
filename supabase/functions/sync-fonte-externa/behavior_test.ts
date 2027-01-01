@@ -799,7 +799,7 @@ Deno.test(
     assertEquals(servico.status, 200);
     assertEquals(tabela("fonte_sync_runs").length, 1);
 
-    const invalida = await chamar("bitrix24");
+    const invalida = await chamar("fonte_inexistente");
     assertEquals(invalida.status, 400);
     assertEquals(invalida.corpo.error, "fonte invalida");
     assertEquals(tabela("fonte_sync_runs").length, 1);
