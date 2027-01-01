@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "68cb144fd597167eeb092bb30358717ed4437a41",
+  "sha": "20fcfd5469c99b4de08beed8fb0fec0513efc2cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 14:43 UTC",
+  "generated_at": "2027-01-01 15:06 UTC",
   "files_total": 2564,
   "code_files": 1874,
-  "code_lines": 285232
+  "code_lines": 285219
  },
  "version": "1.3.2",
- "facts_hash": "008b8115c378e877",
+ "facts_hash": "4db50404efd36560",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -40176,7 +40176,7 @@
   {
    "module": "src/components",
    "files": 259,
-   "lines": 38044,
+   "lines": 38037,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40948,7 +40948,7 @@
   {
    "module": "src/pages",
    "files": 144,
-   "lines": 43106,
+   "lines": 43100,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -69869,7 +69869,7 @@
     "file": "src/components/ui/Feedback.tsx",
     "name": "FeedbackDialog",
     "params": "{ onSubmit, trigger, title = 'Enviar feedback', }: FeedbackDialogProps",
-    "body": "const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant=\"outline\" size=\"sm\"> <MessageSquare className=\"h-4 w-4 mr-2\" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </D …"
+    "body": "const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant=\"outline\" size=\"sm\"> <MessageSquare className=\"h-4 w-4\" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </Dialog …"
    },
    {
     "file": "src/hooks/useAppConfigPage.ts",
@@ -105981,7 +105981,7 @@
   },
   "src/components/ScreenCapturesCard.tsx": {
    "path": "src/components/ScreenCapturesCard.tsx",
-   "lines": 667,
+   "lines": 663,
    "exports": [
     "const ScreenCapturesCard"
    ],
@@ -107786,7 +107786,7 @@
   },
   "src/components/security/IPWhitelistManager.tsx": {
    "path": "src/components/security/IPWhitelistManager.tsx",
-   "lines": 588,
+   "lines": 585,
    "exports": [
     "function IPWhitelistManager"
    ],
@@ -108302,7 +108302,7 @@
     {
      "name": "FeedbackDialog",
      "params": "{ onSubmit, trigger, title = 'Enviar feedback', }: FeedbackDialogProps",
-     "body": "const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant=\"outline\" size=\"sm\"> <MessageSquare className=\"h-4 w-4 mr-2\" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </D …"
+     "body": "const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant=\"outline\" size=\"sm\"> <MessageSquare className=\"h-4 w-4\" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </Dialog …"
     }
    ]
   },
@@ -122845,7 +122845,7 @@
   },
   "src/pages/admin/DlpFingerprintsPage.tsx": {
    "path": "src/pages/admin/DlpFingerprintsPage.tsx",
-   "lines": 521,
+   "lines": 519,
    "exports": [
     "function DlpFingerprintsPage"
    ],
@@ -122982,7 +122982,7 @@
   },
   "src/pages/admin/FeatureFlagsPage.tsx": {
    "path": "src/pages/admin/FeatureFlagsPage.tsx",
-   "lines": 344,
+   "lines": 342,
    "exports": [
     "function FeatureFlagsPage"
    ]
@@ -123426,7 +123426,7 @@
   },
   "src/pages/admin/MitreMappingPage.tsx": {
    "path": "src/pages/admin/MitreMappingPage.tsx",
-   "lines": 606,
+   "lines": 604,
    "exports": [
     "function MitreMappingPage"
    ],
@@ -143227,10 +143227,127 @@
   }
  },
  "git": {
-  "sha": "68cb144fd597167eeb092bb30358717ed4437a41",
+  "sha": "20fcfd5469c99b4de08beed8fb0fec0513efc2cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "20fcfd546",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(ui): E062 tira a margem extra entre icone e texto dos botoes (#1072)",
+    "files": [
+     "src/components/AIInsightsPanel.tsx",
+     "src/components/AnomalyDetectionPanel.tsx",
+     "src/components/BehaviorPatternsPanel.tsx",
+     "src/components/BlockedIPsPanel.tsx",
+     "src/components/DateRangePicker.tsx",
+     "src/components/MFAEnroll.tsx",
+     "src/components/MFASettings.tsx",
+     "src/components/MFAVerify.tsx",
+     "src/components/PWAInstallPrompt.tsx",
+     "src/components/SavedFiltersBar.tsx",
+     "src/components/ScreenCapturesCard.tsx",
+     "src/components/ViolationActionsTimeline.tsx",
+     "src/components/admin/ForensicCasesTab.tsx",
+     "src/components/admin/SlackWebhookMttrCard.tsx",
+     "src/components/auth/PasswordResetApprovalPanel.tsx",
+     "src/components/auth/PasswordResetRequestForm.tsx",
+     "src/components/auth/SsoLoginButton.tsx",
+     "src/components/compliance/DeleteSubjectDataDialog.tsx",
+     "src/components/compliance/MyDsarRequestsCard.tsx",
+     "src/components/dashboard/NotificationsWidget.tsx",
+     "src/components/employees/DeviceAssignDialog.tsx",
+     "src/components/employees/EmployeeFormDialog.tsx",
+     "src/components/employees/ForensicTimelineTab.tsx",
+     "src/components/geofence/GeofencePositionCheck.tsx",
+     "src/components/security/ChangePasswordForm.tsx",
+     "src/components/security/GeoBlockingManager.tsx",
+     "src/components/security/IPWhitelistManager.tsx",
+     "src/components/security/KnownDevicesPanel.tsx",
+     "src/components/security/MFAPhoneEnroll.tsx",
+     "src/components/security/MFAStatusTab.tsx",
+     "src/components/security/NotificationSettings.tsx",
+     "src/components/security/ReauthDialog.tsx",
+     "src/components/security/SecurityScoreCard.tsx",
+     "src/components/security/SessionDevicesPanel.tsx",
+     "src/components/security/UnifiedMFAPanel.tsx",
+     "src/components/security/WebAuthnSettings.tsx",
+     "src/components/settings/BrowserPushCard.tsx",
+     "src/components/ui/DatePicker.tsx",
+     "src/components/ui/ErrorFallback.tsx",
+     "src/components/ui/Feedback.tsx",
+     "src/components/ui/button.tsx",
+     "src/components/versions/EntityVersionsPanel.tsx",
+     "src/components/violations/ViolationAcknowledgeDialog.tsx",
+     "src/pages/AIAnalysisPage.tsx",
+     "src/pages/ActivitiesPage.tsx",
+     "src/pages/ActivityDetailPage.tsx",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/AgentOnboardingPage.tsx",
+     "src/pages/AnalyticsProductivityPage.tsx",
+     "src/pages/ApiDocsPage.tsx",
+     "src/pages/AttendancePage.tsx",
+     "src/pages/Auth.tsx",
+     "src/pages/BillingSettingsPage.tsx",
+     "src/pages/CompliancePage.tsx",
+     "src/pages/CustomMetricsPage.tsx",
+     "src/pages/CustomReportsPage.tsx",
+     "src/pages/DashboardPage.tsx",
+     "src/pages/DepartmentsPage.tsx",
+     "src/pages/DevicesPage.tsx",
+     "src/pages/EmployeeDetailPage.tsx",
+     "src/pages/LiveViewPage.tsx",
+     "src/pages/MonitoringPage.tsx",
+     "src/pages/MonitoringPoliciesPage.tsx",
+     "src/pages/NotificationSettingsPage.tsx",
+     "src/pages/ProfileSettingsPage.tsx",
+     "src/pages/ProjectsPage.tsx",
+     "src/pages/ResetPasswordPage.tsx",
+     "src/pages/RolesPage.tsx",
+     "src/pages/ScreenshotDetailPage.tsx",
+     "src/pages/SmartRecommendationsPage.tsx",
+     "src/pages/TeamDetailPage.tsx",
+     "src/pages/TimesheetsPage.tsx",
+     "src/pages/TrendForecastPage.tsx",
+     "src/pages/VerifyReportPage.tsx",
+     "src/pages/ViolationDetailPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/WorkSchedulesPage.tsx",
+     "src/pages/admin/AppConfigPage.tsx",
+     "src/pages/admin/CoachingNudgesPage.tsx",
+     "src/pages/admin/ComplianceFrameworksPage.tsx",
+     "src/pages/admin/DLPPoliciesPage.tsx",
+     "src/pages/admin/DLPRedactionLogPage.tsx",
+     "src/pages/admin/DisputeEscalationAuditPage.tsx",
+     "src/pages/admin/DisputeMetricsPage.tsx",
+     "src/pages/admin/DlpFingerprintsPage.tsx",
+     "src/pages/admin/DsarRequestsPage.tsx",
+     "src/pages/admin/EdrConsolesPage.tsx",
+     "src/pages/admin/FeatureFlagsPage.tsx",
+     "src/pages/admin/FileTransfersPage.tsx",
+     "src/pages/admin/ForensicsPage.tsx",
+     "src/pages/admin/IceDiagnosticsPage.tsx",
+     "src/pages/admin/KeystrokeDetailsPage.tsx",
+     "src/pages/admin/MessageTemplatesPage.tsx",
+     "src/pages/admin/MitreMappingPage.tsx",
+     "src/pages/admin/MobileMonitoringPage.tsx",
+     "src/pages/admin/MonitoringPoliciesPage.tsx",
+     "src/pages/admin/PlanRequestsPage.tsx",
+     "src/pages/admin/PolicyExemptionsPage.tsx",
+     "src/pages/admin/RateLimitDashboardPage.tsx",
+     "src/pages/admin/RetentionPoliciesPage.tsx",
+     "src/pages/admin/SIEMPage.tsx",
+     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
+     "src/pages/admin/SensitiveKeywordsPage.tsx",
+     "src/pages/admin/SessionRecordingsPage.tsx",
+     "src/pages/admin/SsoSettingsPage.tsx",
+     "src/pages/admin/ThreatIntelPage.tsx",
+     "src/pages/admin/ViolationRulesPage.tsx",
+     "src/pages/dev/DesignSystemPage.tsx",
+     "src/pages/dev/VerifyReportSimulatorPage.tsx"
+    ]
+   },
    {
     "sha": "68cb144fd",
     "date": "2027-01-01",
@@ -143611,28 +143728,15 @@
     "files": [
      "docs/garimpo/INVENTARIO.md"
     ]
-   },
-   {
-    "sha": "9aa969bd5",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "feat(alertas): ligar a fila de avisos na tela de configuracoes de alerta (#1065)",
-    "files": [
-     "scripts/ci/orphan-baseline.json",
-     "src/components/AlertSettingsPanel.tsx",
-     "src/components/__tests__/AlertSettingsPanel.test.tsx",
-     "src/hooks/useAlert.ts",
-     "src/hooks/useAlertSettings.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/auditoria-design/PLANO-150.md",
+    "src/pages/admin/MonitoringPoliciesPage.tsx",
     3
    ],
    [
-    "src/components/AlertSettingsPanel.tsx",
+    "docs/auditoria-design/PLANO-150.md",
     3
    ],
    [
@@ -143640,72 +143744,72 @@
     3
    ],
    [
-    "src/pages/admin/IntegrationsHealthPage.tsx",
+    "src/components/PWAInstallPrompt.tsx",
     2
    ],
    [
-    "src/components/EmptyStates.tsx",
+    "src/components/admin/ForensicCasesTab.tsx",
     2
    ],
    [
-    "src/components/file-transfers/FileTransferCharts.tsx",
+    "src/components/employees/ForensicTimelineTab.tsx",
     2
    ],
    [
-    "src/pages/admin/MonitoringPoliciesPage.tsx",
+    "src/components/versions/EntityVersionsPanel.tsx",
     2
    ],
    [
-    "src/test/monitoring-policies-page.test.tsx",
+    "src/pages/AgentOnboardingPage.tsx",
     2
    ],
    [
-    "supabase/functions/coaching-nudge/index.ts",
+    "src/pages/Auth.tsx",
     2
    ],
    [
-    "src/components/__tests__/AlertSettingsPanel.test.tsx",
+    "src/pages/DevicesPage.tsx",
     2
    ],
    [
-    "src/hooks/useAlertSettings.ts",
+    "src/pages/MonitoringPage.tsx",
     2
    ],
    [
-    "src/config/edge-functions.ts",
-    1
+    "src/pages/MonitoringPoliciesPage.tsx",
+    2
    ],
    [
-    "supabase/config.toml",
-    1
+    "src/pages/ViolationsPage.tsx",
+    2
    ],
    [
-    "supabase/functions/vigia-360/behavior_test.ts",
-    1
+    "src/pages/admin/FileTransfersPage.tsx",
+    2
    ],
    [
-    "supabase/functions/vigia-360/index.ts",
-    1
+    "src/pages/admin/ForensicsPage.tsx",
+    2
    ],
    [
-    "supabase/functions/vigia-360/test_stubs/import_map.json",
-    1
+    "src/pages/admin/RateLimitDashboardPage.tsx",
+    2
    ],
    [
-    "supabase/functions/vigia-360/test_stubs/supabase_js.ts",
-    1
+    "src/pages/admin/RetentionPoliciesPage.tsx",
+    2
    ],
    [
-    "docs/e2e-login-real.md",
-    1
+    "src/pages/admin/ScreenCapturePrivacyPage.tsx",
+    2
    ],
    [
-    "e2e/login-real.spec.ts",
-    1
+    "src/pages/admin/ThreatIntelPage.tsx",
+    2
    ],
    [
-    "playwright.config.ts",
-    1
+    "src/pages/dev/DesignSystemPage.tsx",
+    2
    ]
   ]
  }
