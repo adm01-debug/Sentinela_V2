@@ -86,6 +86,9 @@
         "@supabase/postgrest-js",
         "@supabase/realtime-js",
         "@supabase/storage-js"
+      ],
+      "optionalPeers": [
+        "@opentelemetry/api@>=1.0.0"
       ]
     },
     "iceberg-js@0.8.1": {

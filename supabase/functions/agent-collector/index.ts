@@ -4,7 +4,6 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
 import { ipBloqueado } from "../_shared/ipGuard.ts";
 import { Logger } from "../_shared/logger.ts";
-import { consultarAceite } from "./consentRules.ts";
 import {
   validateInput,
   createValidationErrorResponse,
@@ -17,6 +16,7 @@ import {
   keystrokeRow,
   violationFromActiveWindow,
 } from "../_shared/agentEvents.ts";
+import { consultarAceite } from "./consentRules.ts";
 import {
   caminhoDaCaptura,
   chaveDoAgente,
