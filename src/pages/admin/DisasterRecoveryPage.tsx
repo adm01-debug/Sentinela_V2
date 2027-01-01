@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DataError } from "@/components/ui/DataState";
-import { EmptyState } from "@/components/EmptyState";
+import { DataError } from "@/components/EmptyStates";
+import { EmptyState } from "@/components/EmptyStates";
 import {
   Select,
   SelectContent,
