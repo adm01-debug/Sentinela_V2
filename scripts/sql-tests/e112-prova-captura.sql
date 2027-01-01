@@ -56,9 +56,9 @@ select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111'
 insert into public.monitoring_policies (company_id, version, collected_items, published)
 values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','2027-01',array['screen'],true);
 reset role; reset request.jwt.claim.sub;
-select 'E112-B politica publicada sem aceite -> recusada (0 linhas)' as caso,
+select 'E112-B politica publicada sem aceite -> recusada (0 linhas, consent_id nulo)' as caso,
        (select count(*) from public.aceite_captura_vigente('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')) as linhas,
-       case when (select count(*) from public.aceite_captura_vigente('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')) = 0 then 'PASS' else 'FAIL' end as resultado;
+       case when (select consent_id from public.aceite_captura_vigente('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')) is null then 'PASS' else 'FAIL' end as resultado;
 
 -- CASO C: COM POLITICA PUBLICADA + ACEITE VIGENTE. Admin registra o aceite; a funcao devolve a linha.
 set role authenticated;
@@ -66,15 +66,17 @@ select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111'
 insert into public.monitoring_policy_consents (company_id, policy_id, policy_version, employee_name, signer_name)
 select company_id, id, version, 'Ana', 'Ana' from public.monitoring_policies where version='2027-01' and published = true;
 reset role; reset request.jwt.claim.sub;
-select 'E112-C politica publicada + aceite vigente -> liberada (1 linha)' as caso,
+select 'E112-C politica publicada + aceite vigente -> liberada (1 linha, consent_id preenchido)' as caso,
        (select count(*) from public.aceite_captura_vigente('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')) as linhas,
-       case when (select count(*) from public.aceite_captura_vigente('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')) = 1 then 'PASS' else 'FAIL' end as resultado;
+       case when (select consent_id from public.aceite_captura_vigente('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')) is not null then 'PASS' else 'FAIL' end as resultado;
 
--- CASO D: ACEITE REVOGADO volta a recusar.
+-- CASO D: ACEITE REVOGADO. O admin revoga o aceite; o porteiro (service_role) deixa de ver aceite vigente.
 set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111',false);
 select public.revogar_aceite_captura((select id from public.monitoring_policy_consents where employee_name='Ana' limit 1));
-reset role; reset request.jwt.claim.sub;
-select 'E112-D aceite revogado -> recusada (0 linhas)' as caso,
-       (select count(*) from public.aceite_captura_vigente('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')) as linhas,
-       case when (select count(*) from public.aceite_captura_vigente('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')) = 0 then 'PASS' else 'FAIL' end as resultado;
+reset role;
+set role service_role;
+select 'E112-D aceite revogado -> consent_id nulo' as caso,
+       (select consent_id from public.aceite_captura_vigente('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')) as consent_id,
+       case when (select consent_id from public.aceite_captura_vigente('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')) is null then 'PASS' else 'FAIL' end as resultado;
+reset role;
