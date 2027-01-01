@@ -315,7 +315,7 @@ end $$;
 \i supabase/migrations/20270102150000_e302_desligamento_e_alerta.sql
 
 do $$
-declare v_res jsonb;
+declare v_res jsonb; v_nid uuid;
 begin
   assert to_regclass('public.e302_alerta_pedidos') is not null and to_regclass('public.e302_eventos_recebidos') is not null,
     'reaplicacao nao recriou as tabelas';
@@ -323,8 +323,10 @@ begin
     'reaplicacao nao recriou os gatilhos';
   -- o gatilho de alerta volta a funcionar
   insert into public.security_violations (company_id, employee_name, violation_type, severity)
-  values ('aaaaaaaa-0000-4000-8000-000000000001', 'Ana Silva', 'novo', 'alta') returning id into v_res;
-  assert (v_res->>'resultado') = 'publicado', v_res::text;
+  values ('aaaaaaaa-0000-4000-8000-000000000001', 'Ana Silva', 'novo', 'alta') returning id into v_nid;
+  assert (select estado from public.e302_alerta_pedidos where alerta_id = v_nid) = 'publicado', 'gatilho nao publicou apos reaplicar';
+  v_res := public.eventos_receber_alerta(v_nid);
+  assert (v_res->>'resultado') = 'publicado' and v_res->>'repetido' = 'true', v_res::text;
   -- e o desligamento de novo sobre a pessoa ja desativada e processado sem erro
   update public.agent_keys set is_active = true where agent_key = 'k5';
   v_res := public.eventos_receber_desligamento('dddddddd-0000-4000-8000-000000000099', 'colaborador.desligado', 'dp', now(),

@@ -114,7 +114,7 @@ declare
 
   v_empresa_ok boolean := false;
   v_n int;
-  v_res jsonb;
+  v_res public.e302_eventos_recebidos;
   v_motivo text;
 begin
   v_empresa_ok := exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'companies' and column_name = 'origem_id');
