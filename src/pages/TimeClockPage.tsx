@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Clock, Loader2, Play, Search, Square, UserX, Users } from "lucide-react";
-import { format, differenceInMinutes } from "date-fns";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Clock, Search, UserX, Users } from "lucide-react";
+import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,8 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useToast } from "@/hooks/use-toast";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PontoNoDp } from "@/components/ponto/PontoNoDp";
 
 interface EmployeeStatusRow {
   id: string;
@@ -109,7 +109,6 @@ function TimeClockSkeleton() {
 }
 
 function TimeClockPage() {
-  const { toast } = useToast();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState<StatusKey | null>(null);
@@ -165,72 +164,6 @@ function TimeClockPage() {
       return (data || []) as TimeEntry[];
     },
     refetchInterval: 30000,
-  });
-
-  const clockIn = useMutation({
-    mutationFn: async (employeeId: string) => {
-      const { error: teError } = await supabase.from("time_entries").insert({
-        employee_id: employeeId,
-        clock_in: new Date().toISOString(),
-        status: "active",
-      });
-      if (teError) throw teError;
-
-      const { error: esError } = await supabase.from("employee_status").upsert(
-        {
-          employee_id: employeeId,
-          status: "online",
-          clock_in_at: new Date().toISOString(),
-          last_activity_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: "employee_id" }
-      );
-      if (esError) throw esError;
-    },
-    onSuccess: (_data, employeeId) => {
-      queryClient.invalidateQueries({ queryKey: ["employee-status"] });
-      queryClient.invalidateQueries({ queryKey: ["active-time-entries"] });
-      toast({ title: `Entrada registrada: ${nomeDoFuncionario(employeeId)}` });
-    },
-    onError: (err: Error) =>
-      toast({ title: "Erro ao fazer clock-in", description: err.message, variant: "destructive" }),
-  });
-
-  const clockOut = useMutation({
-    mutationFn: async (employeeId: string) => {
-      const activeEntry = activeEntries.find((e) => e.employee_id === employeeId);
-      if (activeEntry) {
-        const duration = differenceInMinutes(new Date(), new Date(activeEntry.clock_in));
-        const { error } = await supabase
-          .from("time_entries")
-          .update({
-            clock_out: new Date().toISOString(),
-            duration_minutes: duration,
-            status: "completed",
-            updated_at: new Date().toISOString(),
-          })
-          .eq("id", activeEntry.id);
-        if (error) throw error;
-      }
-
-      const { error: esError } = await supabase.from("employee_status").upsert(
-        {
-          employee_id: employeeId,
-          status: "offline",
-          clock_in_at: null,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: "employee_id" }
-      );
-      if (esError) throw esError;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["employee-status"] });
-      queryClient.invalidateQueries({ queryKey: ["active-time-entries"] });
-    },
-    onError: (err: Error) =>
-      toast({ title: "Erro ao fazer clock-out", description: err.message, variant: "destructive" }),
   });
 
   useEffect(() => {
@@ -290,9 +223,11 @@ function TimeClockPage() {
     <div className="space-y-6">
       <PageHeader
         title="Ponto Digital"
-        description="Controle de entrada/saída e status em tempo real"
+        description="Histórico, somente leitura. O registro de ponto agora é feito no Departamento Pessoal."
         showBackButton={false}
       />
+
+      <PontoNoDp />
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
@@ -429,42 +364,6 @@ function TimeClockPage() {
                       <Badge variant="outline" className={`text-xs ${cfg.colorClass}`}>
                         {cfg.label}
                       </Badge>
-                      {emp.isClockedIn ? (
-                        <Button
-                          size="xs"
-                          variant="outline"
-                          className="text-destructive hover:text-destructive gap-1"
-                          onClick={() => clockOut.mutate(emp.id)}
-                          // Sem os registros abertos nao ha o que fechar.
-                          disabled={
-                            entriesError || (clockOut.isPending && clockOut.variables === emp.id)
-                          }
-                          aria-label={`Registrar saída de ${emp.name}`}
-                        >
-                          {clockOut.isPending && clockOut.variables === emp.id ? (
-                            <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
-                          ) : (
-                            <Square className="h-3 w-3" aria-hidden="true" />
-                          )}
-                          Saída
-                        </Button>
-                      ) : (
-                        <Button
-                          size="xs"
-                          variant="outline"
-                          className="text-primary hover:text-primary gap-1"
-                          onClick={() => clockIn.mutate(emp.id)}
-                          disabled={clockIn.isPending && clockIn.variables === emp.id}
-                          aria-label={`Registrar entrada de ${emp.name}`}
-                        >
-                          {clockIn.isPending && clockIn.variables === emp.id ? (
-                            <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
-                          ) : (
-                            <Play className="h-3 w-3" aria-hidden="true" />
-                          )}
-                          Entrada
-                        </Button>
-                      )}
                     </div>
                   </div>
                 );

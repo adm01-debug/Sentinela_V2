@@ -18,6 +18,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PontoNoDp } from "@/components/ponto/PontoNoDp";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -205,9 +206,11 @@ function AttendancePage() {
     <div className="space-y-6">
       <PageHeader
         title="Controle de Assiduidade"
-        description="Atrasos, faltas, presença e horas extras"
+        description="Histórico de atrasos, faltas, presença e horas extras (somente leitura). O registro de ponto agora é feito no Departamento Pessoal."
         showBackButton={false}
       />
+
+      <PontoNoDp />
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-6">
