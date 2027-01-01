@@ -74,7 +74,12 @@ export async function handleRequest(req: Request): Promise<Response> {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
   );
 
-  const run = await abrirExecucao(destino, fonte);
+  let run: { id: string } | null;
+  try {
+    run = await abrirExecucao(destino, fonte);
+  } catch {
+    return json({ error: "ledger_open_failed" }, 500);
+  }
   if (!run) {
     // Ja existe execucao em andamento desta fonte: nao grava nada e nao conta
     // como falha (a outra execucao e que registra o resultado).
@@ -118,11 +123,6 @@ export async function handleRequest(req: Request): Promise<Response> {
     return json({ ok: true, run_id: run.id, ...resultado }, 200);
   } catch (erro) {
     const mensagem = erro instanceof Error ? erro.message : String(erro);
-    // `ledger_open_failed` e falha de infraestrutura, nao da fonte: 500 sem
-    // detalhe interno na resposta.
-    if (mensagem.startsWith("ledger_open_failed")) {
-      return json({ error: "ledger_open_failed" }, 500);
-    }
     await destino
       .from("fonte_sync_runs")
       .update({ status: "falha", finalizado_em: new Date().toISOString(), erro: mensagem })
@@ -142,19 +142,19 @@ if (!(globalThis as Record<string, unknown>).__syncFonteExternaSemServir) {
  * da mesma fonte ainda esta `em_andamento`.
  *
  * O indice unico parcial `fonte_sync_runs_uma_em_andamento` (migration
- * 20270102120000) recusa a segunda linha e o `ignoreDuplicates` transforma a
- * recusa em ausencia de linha, sem erro. Assim duas cargas simultaneas da mesma
- * origem nao disputam a fonte nem duplicam registro.
+ * 20270102140000) recusa uma segunda linha `em_andamento` para a mesma fonte
+ * com `23505` (unique_violation), mesmo que as duas chamadas cheguem no mesmo
+ * instante: quem perde a corrida recebe `null` e responde 409 sem gravar nada.
  */
 async function abrirExecucao(destino: Cliente, fonte: Fonte): Promise<{ id: string } | null> {
-  const linha = { fonte, entidade: "execucao", status: "em_andamento" as const };
   const { data, error } = await destino
     .from("fonte_sync_runs")
-    .upsert(linha, { onConflict: "fonte", ignoreDuplicates: true })
+    .insert({ fonte, entidade: "execucao", status: "em_andamento" })
     .select("id")
-    .maybeSingle();
+    .single();
   if (error) {
-    throw new Error(`ledger_open_failed: ${error.message}`);
+    if (error.code === "23505") return null;
+    throw new Error(`ledger_open_failed: ${String(error.code ?? "erro")}`);
   }
   return (data as { id: string } | null) ?? null;
 }
@@ -427,6 +427,7 @@ async function sincronizarDepartamentoPessoal(
     ignorados: ignorados + escrita.ignorados + funcionarios.ignorados,
     detalhes: {
       colaboradores: escrita.gravados,
+      origem_vazia: colaboradores.length === 0 ? 1 : 0,
       funcionarios: funcionarios.gravados,
       funcionarios_desligados: funcionarios.desligados,
       funcionarios_ignorados: funcionarios.ignorados,
