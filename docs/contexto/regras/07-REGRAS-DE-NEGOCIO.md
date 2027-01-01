@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `222fbab328` · branch `main` · 2027-01-01 02:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4389d15e24` · branch `main` · 2027-01-01 02:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3331,7 +3331,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2781 testes em 246 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2784 testes em 246 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3384,6 +3384,7 @@ _nenhum item encontrado_
 | `src/test/breadcrumbs.test.tsx` | 15 | Breadcrumbs Component · hides on dashboard route · hides on root route · shows home link on single-segment routes like /employees … |
 | `src/test/forms.test.tsx` | 15 | Form Components · FormInput · renders with label and required indicator · shows error state … |
 | `src/test/lgpd-flow.test.ts` | 15 | LGPD — assinatura de contestação · gera hash SHA-256 determinístico para o mesmo payload · não colide entre categorias diferentes · preserva integridade com unicode (êã 中文) … |
+| `src/test/retention-policies.test.tsx` | 15 | resolveEffectiveRetention · usa o fallback do codigo quando nao existe politica nenhuma · nao inventa retencao para tipo sem job de expurgo · politica ativa da empresa vence a global … |
 | `src/test/security-score.test.ts` | 15 | calculateSecurityScore · returns 100 when all conditions are perfect · returns 0 for mfa when not enrolled · calculates device score proportionally … |
 | `desktop-agent/src/services/ocrService.test.ts` | 14 | extractText · devolve texto e palavras quando o motor funciona · falha sem motor em vez de fingir sucesso · falha com buffer vazio … |
 | `desktop-agent/src/services/permissions.test.ts` | 14 | mapMediaAccess · granted vira granted · %s conta como negado · unknown e preservado para nao mentir … |
@@ -3397,7 +3398,6 @@ _nenhum item encontrado_
 | `desktop-agent/src/services/onboarding.test.ts` | 12 | pendingPermissionSteps · nao pede nada fora do macOS · nao pede nada quando ja esta pronto · lista tela antes de acessibilidade … |
 | `src/test/osm-map.test.tsx` | 12 | OsmMap · valida coordenadas dentro do intervalo do Web Mercator · projeta o centro do mundo no meio da imagem de tiles · escolhe o zoom para caber todos os marcadores … |
 | `src/test/policy-ack-pendings.test.ts` | 12 | normalizePersonName · ignora acento, caixa e espaco nas pontas · trata nulo como vazio · buildPendingAcks … |
-| `src/test/retention-policies.test.tsx` | 12 | resolveEffectiveRetention · usa o fallback do codigo quando nao existe politica nenhuma · nao inventa retencao para tipo sem job de expurgo · politica ativa da empresa vence a global … |
 | `src/test/route-names.test.ts` | 12 | route-names · toda rota do menu tem nome na lista · toda rota do menu resolve um nome nao vazio · cada entrada tem o texto em portugues (name) … |
 | `src/test/telas-erro-vs-vazio.test.tsx` | 12 | Log de Auditoria · falha de permissão não vira  · falha na segunda consulta também é reportada · sem evento e sem erro continua dizendo que não há evento … |
 | `src/test/validators.test.ts` | 12 | employeeCreateSchema · validates correct employee data · rejects empty name · rejects invalid email … |
@@ -3846,7 +3846,10 @@ _nenhum item encontrado_
 | limite configurado" quando a consulta tinha falhado. | `src/hooks/useRateLimitDashboardPage.ts` |
 | Reauth required every 5 minutes for sensitive actions | `src/hooks/useReauthentication.ts` |
 | - RLS por company_id no banco; aqui apenas consultamos. | `src/hooks/useRecordingSessions.ts` |
+| `20261221120000_limpezas_automaticas_fora_da_agenda.sql` (regra: guardar para | `src/hooks/useRetentionPoliciesPage.ts` |
+| sempre; no maximo soft delete). A tela continua lendo e gravando os prazos que | `src/hooks/useRetentionPoliciesPage.ts` |
 | * Regra de precedencia (identica a das edges): politica ativa da empresa vence a | `src/hooks/useRetentionPoliciesPage.ts` |
+| Com o expurgo pausado, nenhum job aplica o prazo: a tela nao pode nomear | `src/hooks/useRetentionPoliciesPage.ts` |
 | Request notification permission | `src/hooks/useSecurityNotifications.ts` |
 | A janela e varrida POR PAGINAS. Antes era um `.limit(500)` unico, e o | `src/hooks/useSecurityPosture.ts` |
 | Antes isto era UMA consulta com `.limit(1000)` e `total: rows.length`: | `src/hooks/useSecurityPosture.ts` |
@@ -4051,7 +4054,4 @@ _nenhum item encontrado_
 | exportaveis tem company_id; quem nao tem empresa ve apenas as linhas | `supabase/functions/export-data/index.ts` |
 | Corpo invalido nao pode derrubar a chamada: sem tipos vai a regra padrao. | `supabase/functions/generate-insights/index.ts` |
 | - `insightTypes` do corpo nao tinha validacao: `"trend"` no lugar de | `supabase/functions/generate-insights/insightRules.ts` |
-| edge roda com service_role, entao a mesma regra e aplicada aqui. | `supabase/functions/generate-report/index.ts` |
-| empurrava o limite superior para o dia seguinte em UTC e o ultimo dia do | `supabase/functions/generate-report/index.ts` |
-| inicio do dia em UTC no limite superior, entao o dia final ficava de fora | `supabase/functions/generate-report/reportRules.ts` |
-| … +150 linhas — lista completa em `context.json` | |
+| … +153 linhas — lista completa em `context.json` | |

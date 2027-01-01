@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "222fbab32812e2b7ca382b1a5b586d9128f747fd",
+  "sha": "4389d15e24c93b8a7092ac018b57e9137ba4fa54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 02:45 UTC",
+  "generated_at": "2027-01-01 02:54 UTC",
   "files_total": 2542,
   "code_files": 1854,
-  "code_lines": 283242
+  "code_lines": 283289
  },
  "version": "1.3.2",
- "facts_hash": "e36331f6abee58b9",
+ "facts_hash": "f0b16b0c2be3dc50",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -40235,7 +40235,7 @@
   {
    "module": "src/hooks",
    "files": 191,
-   "lines": 32807,
+   "lines": 32818,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40722,7 +40722,7 @@
   {
    "module": "src/pages",
    "files": 144,
-   "lines": 43222,
+   "lines": 43236,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41050,7 +41050,7 @@
   {
    "module": "src/test",
    "files": 158,
-   "lines": 25505,
+   "lines": 25527,
    "tables": [
     "application_rules",
     "badges",
@@ -51744,7 +51744,19 @@
    },
    {
     "file": "src/hooks/useRetentionPoliciesPage.ts",
+    "text": "`20261221120000_limpezas_automaticas_fora_da_agenda.sql` (regra: guardar para"
+   },
+   {
+    "file": "src/hooks/useRetentionPoliciesPage.ts",
+    "text": "sempre; no maximo soft delete). A tela continua lendo e gravando os prazos que"
+   },
+   {
+    "file": "src/hooks/useRetentionPoliciesPage.ts",
     "text": "* Regra de precedencia (identica a das edges): politica ativa da empresa vence a"
+   },
+   {
+    "file": "src/hooks/useRetentionPoliciesPage.ts",
+    "text": "Com o expurgo pausado, nenhum job aplica o prazo: a tela nao pode nomear"
    },
    {
     "file": "src/hooks/useSecurityNotifications.ts",
@@ -79142,6 +79154,18 @@
    {
     "file": "src/test/retention-policies.test.tsx",
     "name": "casa escopo global por company_id NULL"
+   },
+   {
+    "file": "src/test/retention-policies.test.tsx",
+    "name": "EXPURGO_PAUSADO"
+   },
+   {
+    "file": "src/test/retention-policies.test.tsx",
+    "name": "esta ligado: as rotinas de descarte sairam da agenda"
+   },
+   {
+    "file": "src/test/retention-policies.test.tsx",
+    "name": "com o expurgo pausado nenhum tipo tem descarte automatico"
    },
    {
     "file": "src/test/retention-policies.test.tsx",
@@ -116016,8 +116040,9 @@
   },
   "src/hooks/useRetentionPoliciesPage.ts": {
    "path": "src/hooks/useRetentionPoliciesPage.ts",
-   "lines": 281,
+   "lines": 292,
    "exports": [
+    "const EXPURGO_PAUSADO",
     "const RETENTION_DATA_TYPES",
     "type RetentionDataType",
     "interface RetentionPolicy",
@@ -116077,7 +116102,10 @@
     }
    ],
    "rule_comments": [
-    "* Regra de precedencia (identica a das edges): politica ativa da empresa vence a"
+    "`20261221120000_limpezas_automaticas_fora_da_agenda.sql` (regra: guardar para",
+    "sempre; no maximo soft delete). A tela continua lendo e gravando os prazos que",
+    "* Regra de precedencia (identica a das edges): politica ativa da empresa vence a",
+    "Com o expurgo pausado, nenhum job aplica o prazo: a tela nao pode nomear"
    ],
    "hooks": [
     "useRetentionPoliciesPage"
@@ -122699,7 +122727,7 @@
   },
   "src/pages/admin/RetentionPoliciesPage.tsx": {
    "path": "src/pages/admin/RetentionPoliciesPage.tsx",
-   "lines": 379,
+   "lines": 393,
    "exports": [
     "function RetentionPoliciesPage"
    ],
@@ -127116,7 +127144,7 @@
   },
   "src/test/retention-policies.test.tsx": {
    "path": "src/test/retention-policies.test.tsx",
-   "lines": 219,
+   "lines": 241,
    "is_test": true,
    "tests": [
     "resolveEffectiveRetention",
@@ -127127,6 +127155,9 @@
     "nao mistura tipo de dado diferente",
     "findPolicy",
     "casa escopo global por company_id NULL",
+    "EXPURGO_PAUSADO",
+    "esta ligado: as rotinas de descarte sairam da agenda",
+    "com o expurgo pausado nenhum tipo tem descarte automatico",
     "useRetentionPoliciesPage",
     "cria a politica quando o escopo ainda nao tem linha",
     "atualiza a linha existente em vez de duplicar o escopo global",
@@ -142198,10 +142229,22 @@
   }
  },
  "git": {
-  "sha": "222fbab32812e2b7ca382b1a5b586d9128f747fd",
+  "sha": "4389d15e24c93b8a7092ac018b57e9137ba4fa54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "4389d15e2",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(retention): tela diz que o descarte automatico esta pausado (E017) (#1102)",
+    "files": [
+     "docs/agentes/desktop-agent.md",
+     "src/hooks/useRetentionPoliciesPage.ts",
+     "src/pages/admin/RetentionPoliciesPage.tsx",
+     "src/test/retention-policies.test.tsx"
+    ]
+   },
    {
     "sha": "222fbab32",
     "date": "2026-12-31",
@@ -142546,15 +142589,6 @@
     "files": [
      "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
     ]
-   },
-   {
-    "sha": "61d002481",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(infra): deploy deixa de aplicar migrations de branch nao mergeada (#1048)",
-    "files": [
-     ".github/workflows/deploy.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -142599,6 +142633,22 @@
     2
    ],
    [
+    "docs/agentes/desktop-agent.md",
+    1
+   ],
+   [
+    "src/hooks/useRetentionPoliciesPage.ts",
+    1
+   ],
+   [
+    "src/pages/admin/RetentionPoliciesPage.tsx",
+    1
+   ],
+   [
+    "src/test/retention-policies.test.tsx",
+    1
+   ],
+   [
     "src/hooks/useScheduledReportsPage.ts",
     1
    ],
@@ -142620,22 +142670,6 @@
    ],
    [
     "src/components/EmptyStates.tsx",
-    1
-   ],
-   [
-    "src/pages/EmployeeCreatePage.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCollaborationSentiment.ts",
-    1
-   ],
-   [
-    "src/pages/admin/SentimentPage.tsx",
-    1
-   ],
-   [
-    "src/test/sentiment-page-abas.test.tsx",
     1
    ]
   ]
