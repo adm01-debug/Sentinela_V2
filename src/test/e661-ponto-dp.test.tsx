@@ -148,7 +148,11 @@ describe("E661 - ponto somente no Departamento Pessoal", () => {
       expect(screen.getByTestId("ponto-no-dp")).toBeInTheDocument();
       expect(screen.getByRole("link", { name: /Abrir o ponto no DP/i })).toBeInTheDocument();
       expect(screen.getByText(/Quadro de Status/)).toBeInTheDocument();
-      expect(screen.getByText("Histórico, somente leitura. O registro de ponto agora é feito no Departamento Pessoal.")).toBeInTheDocument();
+      expect(
+        screen.getByText(
+          "Histórico, somente leitura. O registro de ponto agora é feito no Departamento Pessoal."
+        )
+      ).toBeInTheDocument();
     });
   });
 
@@ -186,7 +190,11 @@ describe("E661 - ponto somente no Departamento Pessoal", () => {
       renderPage(<TimesheetsPage />);
       await waitFor(() => expect(screen.getByText("Ana Souza")).toBeInTheDocument());
       expect(screen.getByTestId("ponto-no-dp")).toBeInTheDocument();
-      expect(screen.getByText(/Histórico, somente leitura. O registro de ponto agora é feito no Departamento Pessoal./)).toBeInTheDocument();
+      expect(
+        screen.getByText(
+          /Histórico, somente leitura. O registro de ponto agora é feito no Departamento Pessoal./
+        )
+      ).toBeInTheDocument();
       expect(screen.getByText("Pendente")).toBeInTheDocument();
       expect(screen.getByText("Semanal")).toBeInTheDocument();
     });
@@ -201,4 +209,3 @@ describe("E661 - ponto somente no Departamento Pessoal", () => {
     });
   });
 });
-
