@@ -314,7 +314,8 @@ for (const rota of ROTAS_COM_LISTA) {
     // numero de linhas parar de mudar entre dois quadros.
     const visiveis = await page.evaluate(async () => {
       const contar = () => {
-        const alvo = (document.getElementById("main-content") as HTMLElement | null) ?? document.body;
+        const alvo =
+          (document.getElementById("main-content") as HTMLElement | null) ?? document.body;
         const limite = alvo.getBoundingClientRect();
         let contados = 0;
         for (const linha of Array.from(alvo.querySelectorAll("tbody tr"))) {
