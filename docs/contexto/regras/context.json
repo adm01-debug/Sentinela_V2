@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2927f5d8ea95940e461c4b040dcf7050ef19eb5a",
+  "sha": "350a3ec6a5a1f00460dc2733816984803bff46ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 03:20 UTC",
-  "files_total": 2546,
-  "code_files": 1858,
-  "code_lines": 283522
+  "generated_at": "2027-01-01 03:40 UTC",
+  "files_total": 2549,
+  "code_files": 1861,
+  "code_lines": 283679
  },
  "version": "1.3.2",
- "facts_hash": "e08689a38dbcda05",
+ "facts_hash": "bebf39627f2b2368",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -271,7 +271,7 @@
   "languages": {
    ".ts": 793,
    ".tsx": 514,
-   ".sql": 494,
+   ".sql": 497,
    ".mjs": 43,
    ".py": 6,
    ".js": 5,
@@ -30379,9 +30379,11 @@
    "supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql",
    "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
    "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
+   "supabase/migrations/20270102090000_cron_coaching_diario.sql",
    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
+   "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -39726,8 +39728,8 @@
   },
   {
    "module": "scripts",
-   "files": 62,
-   "lines": 19315,
+   "files": 63,
+   "lines": 19367,
    "tables": [
     "a",
     "agent_keys",
@@ -39874,6 +39876,7 @@
     "scripts/regras_negocio/test_generate.py",
     "scripts/sql-tests/alert-settings-empresa.sql",
     "scripts/sql-tests/audit-chain.sql",
+    "scripts/sql-tests/cron-coaching-diario.sql",
     "scripts/sql-tests/departamento-normalizado.sql",
     "scripts/sql-tests/dsar-requests.sql",
     "scripts/sql-tests/escopo-logs-volume.sql",
@@ -41387,7 +41390,7 @@
   {
    "module": "supabase/functions",
    "files": 333,
-   "lines": 51487,
+   "lines": 51538,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41609,8 +41612,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 203,
-   "lines": 19683,
+   "files": 204,
+   "lines": 19722,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41701,8 +41704,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 3,
-   "lines": 394,
+   "files": 4,
+   "lines": 409,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41711,7 +41714,8 @@
    "file_list": [
     "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
     "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
-    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql"
+    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
+    "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql"
    ]
   }
  ],
@@ -43845,6 +43849,7 @@
     "company_id",
     "employee_id",
     "id",
+    "ja_enviado_at",
     "nudge_id",
     "resolvido_at"
    ],
@@ -68035,6 +68040,12 @@
     "field": "type",
     "value": "Polygon",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/coaching-nudge/index.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/coaching-nudge/index.ts",
@@ -104279,6 +104290,10 @@
    "path": "scripts/sql-tests/audit-chain.sql",
    "lines": 173
   },
+  "scripts/sql-tests/cron-coaching-diario.sql": {
+   "path": "scripts/sql-tests/cron-coaching-diario.sql",
+   "lines": 52
+  },
   "scripts/sql-tests/departamento-normalizado.sql": {
    "path": "scripts/sql-tests/departamento-normalizado.sql",
    "lines": 92
@@ -134133,7 +134148,7 @@
   },
   "supabase/functions/coaching-nudge/index.ts": {
    "path": "supabase/functions/coaching-nudge/index.ts",
-   "lines": 225,
+   "lines": 276,
    "tables": [
     {
      "table": "employees",
@@ -134149,10 +134164,18 @@
     },
     {
      "table": "coaching_nudges",
+     "op": "select"
+    },
+    {
+     "table": "coaching_nudges",
      "op": "upsert"
     },
     {
      "table": "coaching_nudges",
+     "op": "update"
+    },
+    {
+     "table": "employees",
      "op": "select"
     },
     {
@@ -134178,6 +134201,7 @@
      "company_id",
      "employee_id",
      "id",
+     "ja_enviado_at",
      "nudge_id",
      "resolvido_at"
     ]
@@ -134201,6 +134225,11 @@
     }
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "filtra"
+    },
     {
      "field": "status",
      "value": "active",
@@ -142316,6 +142345,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20270102090000_cron_coaching_diario.sql": {
+   "path": "supabase/migrations/20270102090000_cron_coaching_diario.sql",
+   "lines": 39
+  },
   "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql": {
    "path": "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "lines": 42
@@ -142331,13 +142364,29 @@
     "c_agente_parado constant interval := interval '24 hours';"
    ],
    "uses_service_role": true
+  },
+  "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql": {
+   "path": "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
+   "lines": 15
   }
  },
  "git": {
-  "sha": "2927f5d8ea95940e461c4b040dcf7050ef19eb5a",
+  "sha": "350a3ec6a5a1f00460dc2733816984803bff46ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "350a3ec6a",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(coaching): gerar os avisos uma vez por dia (#1087)",
+    "files": [
+     "scripts/sql-tests/cron-coaching-diario.sql",
+     "supabase/functions/coaching-nudge/index.ts",
+     "supabase/migrations/20270102090000_cron_coaching_diario.sql",
+     "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql"
+    ]
+   },
    {
     "sha": "2927f5d8e",
     "date": "2027-01-01",
@@ -142695,13 +142744,6 @@
      "src/components/StatCard.tsx",
      "src/components/__tests__/StatCard.countup.test.tsx"
     ]
-   },
-   {
-    "sha": "b1bb628f5",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "style(garimpo): formata o inventario da onda 1 para o ratchet de formatacao (#1053)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -142712,6 +142754,10 @@
    [
     "src/components/AlertSettingsPanel.tsx",
     3
+   ],
+   [
+    "supabase/functions/coaching-nudge/index.ts",
+    2
    ],
    [
     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
@@ -142746,6 +142792,18 @@
     2
    ],
    [
+    "scripts/sql-tests/cron-coaching-diario.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20270102090000_cron_coaching_diario.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
+    1
+   ],
+   [
     "docs/GAP_ANALYSIS_ENTERPRISE.md",
     1
    ],
@@ -142767,22 +142825,6 @@
    ],
    [
     "supabase/functions/ingest-file-transfer/dlpTransferRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/ingest-file-transfer/dlpTransferRules_test.ts",
-    1
-   ],
-   [
-    "src/pages/Auth.tsx",
-    1
-   ],
-   [
-    "src/test/auth-textos-verdadeiros.test.tsx",
-    1
-   ],
-   [
-    "src/lib/agentDownloads.ts",
     1
    ]
   ]
