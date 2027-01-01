@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c0461b177` · branch `main` · 2027-01-01 09:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41a8f7748b` · branch `main` · 2027-01-01 09:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1879,8 +1879,6 @@ _nenhum item encontrado_
 | `from` | type=date | `src/pages/admin/LiveViewReportPage.tsx` |
 | `to` | type=date | `src/pages/admin/LiveViewReportPage.tsx` |
 | `mitre-notes` | max | `src/pages/admin/MitreMappingPage.tsx` |
-| `policy-interval` | type=number, min=0 | `src/pages/admin/MonitoringPoliciesPage.tsx` |
-| `policy-idle` | type=number, min=0 | `src/pages/admin/MonitoringPoliciesPage.tsx` |
 | `exemption-expires` | type=date | `src/pages/admin/PolicyExemptionsPage.tsx` |
 | `rate-limit-max` | max, type=number, min=1, max | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | `rate-limit-window` | type=number, min=1 | `src/pages/admin/RateLimitDashboardPage.tsx` |
@@ -3343,7 +3341,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2802 testes em 250 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2807 testes em 251 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3477,6 +3475,7 @@ _nenhum item encontrado_
 | `src/test/dataexport-wiring.test.ts` | 6 | exportacao de dados (wiring) · a tela solta de exportacao nao existe mais · a extracao exige o pedido do titular antes de tocar no banco · nunca devolve linha sem o recorte do titular … |
 | `src/test/fontes-sincronizacao.test.tsx` | 6 | FontesSincronizacaoPage — contatos e técnicas · nao consulta contato nem tecnica antes de o usuario abrir o dialogo · pede os contatos da empresa pelo origem_id do Singu · pede as tecnicas do produto pelo origem_id do Promo Gifts … |
 | `src/test/live-view-card.test.tsx` | 6 | LiveViewCard lê a tabela certa · mostra a captura real de screen_captures, não  · resolve caminho de bucket (linha do agente) para URL assinada · URL absoluta (linha antiga) não chama o storage … |
+| `src/test/monitoring-policies-page.test.tsx` | 6 | MonitoringPoliciesPage · mostra estado vazio quando nao ha politica cadastrada · lista as politicas com captura, teclado e status · nao mostra controles que o agente nao le (local, sites, aplicativos, horario, equipe) … |
 | `src/test/performance-budget.test.ts` | 6 | performanceBudget · auditPerformanceBudget · returns empty array when DOM is within budget · createRenderTracker … |
 | `src/test/permission-guard.test.tsx` | 6 | PermissionGuard · libera quando a permissao configurada esta atribuida · manda para o dashboard quando falta a permissao · avisa que falta permissao em vez de sumir sem explicacao … |
 | `src/test/request-dedup.test.ts` | 6 | requestDedup · deduplicates concurrent identical requests · allows new request after previous completes · does not deduplicate different keys … |
@@ -3552,7 +3551,6 @@ _nenhum item encontrado_
 | `src/test/file-transfers-channels.test.tsx` | 4 | FileTransfersPage - canais que o agente enxerga · lista exatamente os quatro canais detectados · os canais nao detectados continuam no schema, so nao aparecem na tela · avisa que upload, anexo de e-mail e pasta de rede nao sao detectados |
 | `src/test/header-feedback.test.tsx` | 4 | Header - feedback · o item de ajuda abre o formulario de feedback · envia nota e texto ao backend e fecha o dialogo · mostra o erro quando o envio falha |
 | `src/test/integrations-health-edges.test.tsx` | 4 | IntegrationsHealthPage · verifica no gateway toda funcao de push monitorada · mostra o canal de funcoes fora do ar e expoe quais quebraram · confere no gateway todas as funções publicadas do catálogo |
-| `src/test/monitoring-policies-page.test.tsx` | 4 | MonitoringPoliciesPage · mostra estado vazio quando nao ha politica cadastrada · lista as politicas com captura, aplicacao e coleta · mostra loading enquanto carrega |
 | `src/test/policy-acknowledgment-upload.test.tsx` | 4 | PolicyAcknowledgmentDialog - caminho do upload · envia a foto para a pasta do usuario autenticado · grava a URL assinada, e nao a URL publica de um bucket privado · grava o user_id do funcionario, senao o aceite fica anonimo e o gate nunca destrava |
 | `src/test/saved-filters-default.test.tsx` | 4 | useSavedFilters - um unico filtro padrao · salvar como padrao limpa o padrao anterior antes de inserir · salvar sem marcar como padrao nao mexe nos outros filtros · definir padrao limpa so os filtros do proprio usuario e da mesma entidade |
 | `src/test/session-timeout-guard.test.tsx` | 4 | useSecurity - inatividade · avisa faltando 5 min e nao desloga cedo demais · desloga uma unica vez ao expirar (antes chamava signOut duas vezes) · atividade do usuario desfaz o aviso |
@@ -3583,6 +3581,7 @@ _nenhum item encontrado_
 | `src/test/internet-access-rules-contract.test.tsx` | 3 | internet_access_rules - contrato com o banco · grava somente colunas que existem na tabela · le a tabela de regras e nao a tabela por colaborador |
 | `src/test/language-switcher.test.tsx` | 3 | LanguageSwitcher · normaliza variante fora do mapa para o idioma suportado · lista os 6 idiomas e troca o idioma do i18n gravando a preferencia |
 | `src/test/lightbox-screenshot.test.tsx` | 3 | ScreenshotDetailPage · abre a captura num lightbox com zoom · descreve a imagem para quem nao ve a foto |
+| `src/test/monitoring-policies-contrato.test.ts` | 3 | E014 - politicas de monitoramento so com o que o agente respeita · o agente le exatamente screen_capture e keystroke_monitoring · captura desligada zera o intervalo e teclado desligado nao coleta |
 | `src/test/report-runs-panel.test.tsx` | 3 | Painel de execucoes do gerador de relatorios · lista as execucoes da tabela reports com status e estatisticas · dispara o gerador cria registro em reports e invoca a edge generate-report |
 | `src/test/roles-crud.test.tsx` | 3 | funcoes e permissoes - cadastro · cria uma funcao nova com nome e descricao · nao oferece excluir para funcao do sistema |
 | `src/test/route-error-boundary.test.tsx` | 3 | RouteErrorBoundary · mostra o aviso e preserva o resto da tela · tentar novamente remove apenas as consultas inativas |
@@ -3902,7 +3901,7 @@ _nenhum item encontrado_
 | nao pode ver os eventos" sao coisas diferentes, e confundir as duas e | `src/pages/AuditLogPage.tsx` |
 | Somente tabelas com policy de SELECT para `authenticated` nas migrations. | `src/pages/CustomMetricsPage.tsx` |
 | permissao — por isso o widget so existe para admin. | `src/pages/DashboardPage.tsx` |
-| horário) continua em monitoring_settings, visível apenas para administradores. | `src/pages/MonitoringPoliciesPage.tsx` |
+| em monitoring_settings, visível apenas para administradores. | `src/pages/MonitoringPoliciesPage.tsx` |
 | Antes: `.select("*").limit(1)` sem filtro nenhum — devolvia uma linha | `src/pages/NotificationSettingsPage.tsx` |
 | `companies.id` e `companies.name` sao NOT NULL, entao o tipo nao pode ser opcional. | `src/pages/OrgChartPage.tsx` |
 | rota; edicao apenas para admin (as policies de roles/role_permissions no | `src/pages/RolesPage.tsx` |
