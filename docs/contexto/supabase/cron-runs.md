@@ -17,9 +17,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 10:15:00 | succeeded | 0.03 | 1 row |
 | 2027-01-01 10:00:00 | succeeded | 0.03 | 1 row |
 | 2027-01-01 09:45:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 09:30:00 | succeeded | 0.04 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
@@ -51,9 +51,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 10:12:00 | succeeded | 0.05 | 1 row |
 | 2027-01-01 10:07:00 | succeeded | 0.03 | 1 row |
 | 2027-01-01 10:02:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 09:57:00 | succeeded | 0.03 | 1 row |
 
 
 ## 43 · sync-singu-every-6h
@@ -87,9 +87,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 10:09:00 | succeeded | 0.03 | 1 row |
 | 2027-01-01 09:09:00 | succeeded | 0.06 | 1 row |
 | 2027-01-01 08:09:00 | succeeded | 0.08 | 1 row |
-| 2027-01-01 07:09:00 | succeeded | 0.06 | 1 row |
 
 
 ## 47 · coaching-nudge-daily
