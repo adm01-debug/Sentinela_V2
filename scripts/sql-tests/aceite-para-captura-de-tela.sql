@@ -147,12 +147,7 @@ select 'OK 9 aceite revogado' where (select count(*) from public.monitoring_poli
 select 'OK 9b vigente sem aceite' where (select count(*) from public.monitoring_policy_consents where revoked_at is null) = 0;
 
 
--- 10) com dados a volta inteira (arquivo) e recusada e nada e removido
-\set ON_ERROR_STOP off
-\i supabase/rollbacks/20270101030000_aceite_para_captura_de_tela.volta.sql
-\set ON_ERROR_STOP on
--- depois da volta recusada nada sumiu
-select 'OK 10 volta recusada preservou tabelas/dados' where
-  to_regclass('public.monitoring_policies') is not null
-  and to_regclass('public.monitoring_policy_consents') is not null
-  and exists (select 1 from public.monitoring_policy_consents);
+-- 10) com dados a volta inteira (arquivo) e recusada e nada e removido.
+-- A volta para no primeiro erro (ON_ERROR_STOP on); o psql roda o arquivo filho
+-- e sai com rc != 0 sem executar os drops. Por isso o arquivo e chamado num
+-- processo separado e o banco e conferido depois.
