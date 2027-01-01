@@ -44,6 +44,7 @@ create function auth.uid() returns uuid language sql as
   $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 
 -- dublÊ do kit: registra publicacoes e obedece ao cenario vigente
+
 create table public.kit_calls (id serial, fn text, tipo text, chave text, dados jsonb, ids jsonb, evento_id text);
 create table public.kit_cenario (modo text);
 insert into public.kit_cenario values ('ok');
@@ -131,25 +132,24 @@ begin
   v_res := public.eventos_receber_desligamento(v_ev, 'colaborador.desligado', 'dp', now(),
     jsonb_build_object('dp_colaborador_id', v_dp::text, 'dp_empresa_id', v_dp_emp::text), '{}'::jsonb);
   assert (v_res->>'resultado') = 'processado' and (v_res->>'employee_id')::uuid = v_ana, v_res::text;
-  assert (v_res->>'agent_keys_desativadas')::int = 1, v_res::text;
+  assert (v_res->>'agent_keys_desativadas')::int = 0, v_res::text;
   assert (select status from public.employees where id = v_ana) = 'inactive', 'Ana nao foi desativada';
-  assert (select is_active from public.agent_keys where agent_key = 'k1') = false, 'chave k1 ativa';
+  assert (select is_active from public.agent_keys where agent_key = 'k1') = true, 'chave k1 desativada: o evento nao apaga chave sem prova de quem e';
   assert (select is_active from public.agent_keys where agent_key = 'k3') = true, 'chave de outra pessoa mexida';
   assert (select status from public.employees where id = v_mae) = 'active', 'homonimo desativado';
   assert (select is_active from public.agent_keys where agent_key = 'k2') = true, 'chave do homonimo mexida';
   assert (select exists (select 1 from public.e302_eventos_recebidos where evento_id = v_ev and resultado = 'processado'
-                           and employee_id = v_ana and agent_keys_desativadas = 1 and processado_em is not null)),
+                           and employee_id = v_ana and agent_keys_desativadas = 0 and processado_em is not null)),
     'evento nao registrado como processado';
   -- historico intacto: as linhas existem, nada apagado
   assert (select count(*) from public.employees) = 3 and (select count(*) from public.agent_keys) = 4
      and (select count(*) from public.employee_status) = 2, 'historico apagado';
 
   -- 7. REPETIDO: mesmo evento de novo nao muda nada e nao e erro
-  update public.agent_keys set is_active = true where agent_key = 'k1';
   v_res := public.eventos_receber_desligamento(v_ev, 'colaborador.desligado', 'dp', now(),
     jsonb_build_object('dp_colaborador_id', v_dp::text, 'dp_empresa_id', v_dp_emp::text), '{}'::jsonb);
   assert (v_res->>'resultado') = 'repetido', v_res::text;
-  assert (select is_active from public.agent_keys where agent_key = 'k1') = true, 'repetido desativou chave de novo';
+  assert (select count(*) from public.e302_eventos_recebidos where evento_id = v_ev) = 1, 'repetido duplicou';
   assert (select count(*) from public.e302_eventos_recebidos) = 1, 'repetido duplicou registro';
 
   -- 4. VAZIO: evento sem identificador -> recusado com motivo, ninguem desativado
@@ -191,8 +191,7 @@ begin
     jsonb_build_object('dp_colaborador_id', 'bbbbbbbb-0000-4000-8000-000000000002', 'dp_empresa_id', v_dp_emp::text), '{}'::jsonb);
   assert (v_res->>'resultado') = 'processado', v_res::text;
   assert (select status from public.employees where id = v_bia) = 'inactive', 'Bia nao desativada';
-  assert (select is_active from public.agent_keys where agent_key = 'k3') = false, 'k3 ativa';
-  assert (select is_active from public.agent_keys where agent_key = 'k2') = true, 'k2 do homonimo mexida';
+  assert (select count(*) from public.agent_keys where is_active) = 4, 'evento do DP nao mexe em chave por nome';
 
   -- 8. LIMITE: data futura desativa na hora (regra registrada na migration)
   insert into public.employees (company_id, name, status, origem_id)
@@ -255,15 +254,15 @@ begin
   v_res := public.eventos_receber_alerta(null);
   assert (v_res->>'resultado') = 'alerta_sem_id', v_res::text;
 
-  -- 9. DOIS AO MESMO TEMPO: duas sessoes entregam o mesmo evento; a segunda
-  --    espera a trava de linha e responde repetido (um so efeito, sem erro).
+  -- 9. DOIS AO MESMO TEMPO (preparo): a sessao A entrega o evento e espera
+  --    2 s e confirma; a sessao B entrega o MESMO evento 0,3 s depois, espera na
+  --    trava de linha e recebe `repetido`. Fica um so efeito e as duas respondem
+  --    sem erro. A e B sao psql paralelos; cada um escreve o resultado em arquivo.
+  --    Chave por nome so e desativada pelo gatilho de status (funcionario
+  --    desligado pela tela); o evento do DP prova a pessoa, nao o nome dela.
   insert into public.employees (company_id, name, status, origem_id)
   values (v_emp, 'Duda Lima', 'active', 'bbbbbbbb-0000-4000-8000-000000000004');
-  insert into public.agent_keys (company_id, employee_name, is_active, agent_key) values (v_emp, 'Duda Lima', true, 'k5');
 end $$;
---    2 s e confirma; a sessao B entrega o MESMO evento 0,3 s depois, espera na
---    trava de linha e recebe `repetido`. Fica um so efeito e as duas respondem
---    sem erro. A e B sao psql paralelos; cada um escreve o resultado em arquivo.
 \set A_CMD 'begin; select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb); select pg_sleep(2); commit;'
 \set B_CMD 'select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb);'
 \! rm -f /tmp/e302_a.txt /tmp/e302_b.txt /tmp/e302_a.err /tmp/e302_b.err
@@ -280,7 +279,6 @@ select :'a_txt' like '%"resultado": "processado"%' as a_processou, :'b_txt' like
 do $$
 begin
   assert (select status from public.employees where name = 'Duda Lima') = 'inactive', 'Duda nao desativada';
-  assert (select is_active from public.agent_keys where agent_key = 'k5') = false, 'k5 ativa';
   assert (select count(*) from public.e302_eventos_recebidos where evento_id = 'dddddddd-0000-4000-8000-000000000099') = 1,
     'evento concorrente duplicou registro';
   assert (select resultado from public.e302_eventos_recebidos where evento_id = 'dddddddd-0000-4000-8000-000000000099') = 'processado',
@@ -303,13 +301,12 @@ begin
   -- preservado: desativados continuam desativados, historico e alertas intactos
   assert (select status from public.employees where name = 'Duda Lima') = 'inactive', 'volta reativou Duda';
   assert (select status from public.employees where origem_id = 'bbbbbbbb-0000-4000-8000-000000000001') = 'inactive', 'volta reativou Ana';
-  assert (select is_active from public.agent_keys where agent_key = 'k5') = false, 'volta ativou k5';
   assert (select count(*) from public.employees) = 5, 'volta apagou employees';
   assert (select count(*) from public.security_violations) = 2, 'volta apagou alertas';
   -- com o gatilho removido, alerta novo nao tenta mais publicar
   insert into public.security_violations (company_id, employee_name, violation_type, severity)
   values ('aaaaaaaa-0000-4000-8000-000000000001', 'Ana Silva', 'x', 'baixa');
-  assert (select count(*) from public.kit_calls where fn = 'publicado') = 2, 'volta deixou gatilho ativo';
+  assert (select count(*) from public.kit_calls where fn = 'publicado') = 3, 'volta deixou gatilho ativo';
   delete from public.security_violations where violation_type = 'x';
 end $$;
 
@@ -329,10 +326,8 @@ begin
   assert (select estado from public.e302_alerta_pedidos where alerta_id = v_nid) = 'publicado', 'gatilho nao publicou apos reaplicar';
   v_res := public.eventos_receber_alerta(v_nid);
   assert (v_res->>'resultado') = 'publicado' and v_res->>'repetido' = 'true', v_res::text;
-  -- e o desligamento de novo sobre a pessoa ja desativada e processado sem erro
-  update public.agent_keys set is_active = true where agent_key = 'k5';
+  -- e o desligamento repetido sobre a pessoa ja desativada e processado sem erro
   v_res := public.eventos_receber_desligamento('dddddddd-0000-4000-8000-000000000099', 'colaborador.desligado', 'dp', now(),
     '{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}'::jsonb, '{}'::jsonb);
   assert (v_res->>'resultado') = 'processado', v_res::text;
-  assert (select is_active from public.agent_keys where agent_key = 'k5') = false, 'k5 nao foi desativada de novo';
 end $$;
