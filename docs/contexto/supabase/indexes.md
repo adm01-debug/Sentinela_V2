@@ -158,6 +158,7 @@ Uso e tamanho em `stats.md`.
 | public.employee_status | employee_status_employee_id_key | btree | {employee_id} | sim | sim |  |
 | public.employee_status | employee_status_pkey | btree | {id} | sim | sim |  |
 | public.employee_status | idx_employee_status_status | btree | {status} | não | sim |  |
+| public.employees | employees_origem_id_uk | btree | {origem_id} | sim | sim |  |
 | public.employees | employees_pkey | btree | {id} | sim | sim |  |
 | public.employees | idx_employees_company_id | btree | {company_id} | não | sim |  |
 | public.employees | idx_employees_name | btree | {name} | não | sim |  |
@@ -193,6 +194,7 @@ Uso e tamanho em `stats.md`.
 | public.focus_settings | focus_settings_pkey | btree | {company_id} | sim | sim |  |
 | public.fonte_sync_runs | fonte_sync_runs_fonte_idx | btree | {fonte,entidade,iniciado_em} | não | sim |  |
 | public.fonte_sync_runs | fonte_sync_runs_pkey | btree | {id} | sim | sim |  |
+| public.fonte_sync_runs | fonte_sync_runs_uma_em_andamento | btree | {fonte} | sim | sim | `(status = 'em_andamento'::text)` |
 | public.forensic_case_activity | forensic_case_activity_caso_idx | btree | {case_id,created_at} | não | sim |  |
 | public.forensic_case_activity | forensic_case_activity_pkey | btree | {id} | sim | sim |  |
 | public.forensic_case_events | forensic_case_events_case_id_source_source_id_key | btree | {case_id,source,source_id} | sim | sim |  |

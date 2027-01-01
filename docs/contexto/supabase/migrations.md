@@ -210,3 +210,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270102090000 | [cron_coaching_diario](migrations/20270102090000_cron_coaching_diario.sql) | 2 |
 | 20270102100000 | [assinatura_de_laudo_so_pelo_servidor](migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql) | 3 |
 | 20270102110000 | [aceite_para_captura_de_tela](migrations/20270102110000_aceite_para_captura_de_tela.sql) | 28 |
+| 20270102140000 | [e236_sync_diaria_dados_mestres](migrations/20270102140000_e236_sync_diaria_dados_mestres.sql) | 7 |

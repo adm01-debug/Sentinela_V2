@@ -31,6 +31,7 @@
 | 13 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 14 | `created_by` | `uuid` | sim |  |  |  |
 | 15 | `company_id` | `uuid` | sim |  |  |  |
+| 16 | `origem_id` | `uuid` | sim |  |  | E236: id do colaborador no Departamento Pessoal (vw_colaboradores_completo). NULL para funcionario cadastrado a mao no Sentinela. |
 
 
 ## Constraints
@@ -74,6 +75,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| employees_origem_id_uk | btree | {origem_id} | sim | sim |  | `CREATE UNIQUE INDEX employees_origem_id_uk ON public.employees USING btree (origem_id)` |
 | employees_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX employees_pkey ON public.employees USING btree (id)` |
 | idx_employees_company_id | btree | {company_id} | não | sim |  | `CREATE INDEX idx_employees_company_id ON public.employees USING btree (company_id)` |
 | idx_employees_name | btree | {name} | não | sim |  | `CREATE INDEX idx_employees_name ON public.employees USING btree (name)` |

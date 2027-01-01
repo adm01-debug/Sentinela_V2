@@ -17,18 +17,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 15:00:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 14:45:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 14:30:00 | succeeded | 0.04 | 1 row |
+| 2027-01-01 18:30:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 18:15:00 | succeeded | 0.05 | 1 row |
+| 2027-01-01 18:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 14:20:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 13:20:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 12:20:00 | succeeded | 0.04 | 1 row |
+| 2027-01-01 18:20:00 | succeeded | 0.10 | 1 row |
+| 2027-01-01 17:20:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 16:20:00 | succeeded | 0.02 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -51,45 +51,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 15:02:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 14:57:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 14:52:00 | succeeded | 0.04 | 1 row |
-
-
-## 43 · sync-singu-every-6h
-
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2027-01-01 12:17:00 | succeeded | 0.04 | 1 row |
-| 2027-01-01 06:17:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 00:17:00 | succeeded | 0.03 | 1 row |
-
-
-## 44 · sync-dp-every-6h
-
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2027-01-01 12:22:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 06:22:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 00:22:00 | succeeded | 0.03 | 1 row |
-
-
-## 45 · sync-promo-gifts-every-6h
-
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2027-01-01 12:27:00 | succeeded | 0.08 | 1 row |
-| 2027-01-01 06:27:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 00:27:00 | succeeded | 0.09 | 1 row |
+| 2027-01-01 18:42:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 18:37:00 | succeeded | 0.05 | 1 row |
+| 2027-01-01 18:32:00 | succeeded | 0.03 | 1 row |
 
 
 ## 46 · vigia-indicadores-360-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 14:09:00 | succeeded | 0.06 | 1 row |
-| 2027-01-01 13:09:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 12:09:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 18:09:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 17:09:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 16:09:00 | succeeded | 0.05 | 1 row |
 
 
 ## 47 · coaching-nudge-daily
@@ -97,3 +70,18 @@ _nenhum_
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
 | 2027-01-01 08:47:00 | succeeded | 0.02 | 1 row |
+
+
+## 48 · sync-singu-every-6h
+
+_nenhum_
+
+
+## 49 · sync-dp-every-6h
+
+_nenhum_
+
+
+## 50 · sync-promo-gifts-every-6h
+
+_nenhum_

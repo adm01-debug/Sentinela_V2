@@ -62,7 +62,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.employee_points](tables/public/employee_points.md) | table | sim | 4 | 10 | não |  |
 | [public.employee_schedules](tables/public/employee_schedules.md) | table | sim | 4 | 7 | não |  |
 | [public.employee_status](tables/public/employee_status.md) | table | sim | 4 | 10 | sim |  |
-| [public.employees](tables/public/employees.md) | table | sim | 5 | 15 | não |  |
+| [public.employees](tables/public/employees.md) | table | sim | 5 | 16 | não |  |
 | [public.empresas_espelho](tables/public/empresas_espelho.md) | table | sim | 1 | 21 | não | Espelho somente-leitura de companies (Singu_V2). Fonte da verdade permanece no Singu; nunca editar aqui. |
 | [public.entity_versions](tables/public/entity_versions.md) | table | sim | 2 | 8 | não |  |
 | [public.error_reports](tables/public/error_reports.md) | table | sim | 2 | 10 | não |  |

@@ -45,6 +45,7 @@
 |---|---|---|---|---|---|---|
 | fonte_sync_runs_fonte_idx | btree | {fonte,entidade,iniciado_em} | não | sim |  | `CREATE INDEX fonte_sync_runs_fonte_idx ON public.fonte_sync_runs USING btree (fonte, entidade, iniciado_em DESC)` |
 | fonte_sync_runs_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX fonte_sync_runs_pkey ON public.fonte_sync_runs USING btree (id)` |
+| fonte_sync_runs_uma_em_andamento | btree | {fonte} | sim | sim | `(status = 'em_andamento'::text)` | `CREATE UNIQUE INDEX fonte_sync_runs_uma_em_andamento ON public.fonte_sync_runs USING btree (fonte) WHERE (status = 'em_andamento'::text)` |
 
 
 ## Policies (RLS)
