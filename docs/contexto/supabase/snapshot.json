@@ -33955,6 +33955,15 @@
           "jobname": "vigia-indicadores-360-hourly",
           "schedule": "9 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n    select net.http_post(\n      url := 'https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/coaching-nudge',\n      headers := jsonb_build_object(\n        'Content-Type', 'application/json',\n        'apikey', (select secret from public.cron_secrets where name = 'public-apikey'),\n        'x-cron-secret', (select secret from public.cron_secrets where name = 'coaching-nudge')\n      ),\n      timeout_milliseconds := 180000,\n      body := jsonb_build_object('company_id', c.id)\n    )\n    from public.companies c\n    where c.is_active;\n    ",
+          "database": "postgres",
+          "jobid": 47,
+          "jobname": "coaching-nudge-daily",
+          "schedule": "47 8 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -51304,6 +51313,12 @@
         "statements": 5,
         "statements_sha": "3d0bdafd112b0de7",
         "version": "20270101010000"
+      },
+      {
+        "name": "cron_coaching_diario",
+        "statements": 2,
+        "statements_sha": "21bd3b64c7fb479b",
+        "version": "20270102090000"
       }
     ],
     "policies": [
