@@ -136,7 +136,8 @@ function crud(tabela: string, url: string) {
               data: null,
               error: {
                 code: "23505",
-                message: 'duplicate key value violates unique constraint "fonte_sync_runs_uma_em_andamento"',
+                message:
+                  'duplicate key value violates unique constraint "fonte_sync_runs_uma_em_andamento"',
               },
             };
           }

@@ -12,7 +12,7 @@
 //     --import-map=supabase/functions/sync-fonte-externa/test_stubs/import_map.json \
 //     supabase/functions/sync-fonte-externa/behavior_test.ts
 
-import { assert, assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { resetState, seedOrigem, state, type Row } from "./test_stubs/db.ts";
 
 const SUPABASE_URL = "https://destino.test";
@@ -332,145 +332,158 @@ Deno.test("normal: Promo Gifts espelha produtos e tecnicas e fecha com sucesso",
 // ---------------------------------------------------------------------------
 // 2. Desligamento: DP -> colaboradores_espelho + employees (status inactive).
 // ---------------------------------------------------------------------------
-Deno.test("desligamento: colaborador desligado no DP vira inactive em employees; os demais viram active", async () => {
-  if (ignore) return;
-  seed();
-  seedOrigem(URL_DP, {
-    vw_colaboradores_completo: [
+Deno.test(
+  "desligamento: colaborador desligado no DP vira inactive em employees; os demais viram active",
+  async () => {
+    if (ignore) return;
+    seed();
+    seedOrigem(URL_DP, {
+      vw_colaboradores_completo: [
+        {
+          id: "dp-1",
+          nome_completo: "Colaborador Ficticio Ativo",
+          email_corporativo: "ativo@exemplo.test",
+          cpf: "12345678901",
+          cargo_nome: "Analista",
+          departamento_nome: "Operacoes",
+          data_admissao: "2024-03-11",
+          status: "ativo",
+        },
+        {
+          id: "dp-2",
+          nome_completo: "Colaborador Ficticio Desligado",
+          email_corporativo: "desligado@exemplo.test",
+          cpf: "11111111111",
+          cargo_nome: "Assistente",
+          departamento_nome: "Operacoes",
+          data_admissao: "2023-01-05",
+          status: "desligado",
+        },
+        {
+          id: "dp-3",
+          nome_completo: "Colaborador Ficticio Afastado",
+          email_corporativo: null,
+          cpf: null,
+          cargo_nome: null,
+          departamento_nome: null,
+          data_admissao: null,
+          status: "afastado",
+        },
+      ],
+    });
+
+    const r = await chamar("departamento_pessoal");
+    assertEquals(r.status, 200);
+    assertEquals(r.corpo.detalhes?.colaboradores, 3);
+    assertEquals(r.corpo.detalhes?.funcionarios, 3);
+    assertEquals(r.corpo.detalhes?.funcionarios_desligados, 1);
+    assertEquals(r.corpo.detalhes?.origem_vazia, 0);
+
+    const espelho = tabela("colaboradores_espelho");
+    assertEquals(espelho.length, 3);
+    assertEquals(espelho[1].status, "desligado");
+    assertEquals(espelho[1].ativo, false);
+    assertEquals(espelho[0].cpf_mascarado, "123.***.***-01");
+    assertEquals(espelho[1].cpf_mascarado, null); // digitos repetidos nao sao CPF
+
+    const funcionarios = tabela("employees");
+    assertEquals(funcionarios.length, 3);
+    const porOrigem = Object.fromEntries(funcionarios.map((f) => [f.origem_id, f]));
+    assertEquals(porOrigem["dp-1"].status, "active");
+    assertEquals(porOrigem["dp-1"].name, "Colaborador Ficticio Ativo");
+    assertEquals(porOrigem["dp-1"].email, "ativo@exemplo.test");
+    assertEquals(porOrigem["dp-1"].position, "Analista");
+    assertEquals(porOrigem["dp-1"].department, "Operacoes");
+    assertEquals(porOrigem["dp-1"].hire_date, "2024-03-11");
+    assertEquals(porOrigem["dp-2"].status, "inactive");
+    assertEquals(porOrigem["dp-3"].status, "active"); // afastado nao e desligamento
+  }
+);
+
+Deno.test(
+  "desligamento: ausente na origem nao desliga nem apaga; origem vazia nao mexe em ninguem",
+  async () => {
+    if (ignore) return;
+    seed();
+    state.tables.employees = [
+      // ja ligado ao DP, some da origem nesta rodada: fica como esta
       {
-        id: "dp-1",
-        nome_completo: "Colaborador Ficticio Ativo",
-        email_corporativo: "ativo@exemplo.test",
-        cpf: "12345678901",
-        cargo_nome: "Analista",
-        departamento_nome: "Operacoes",
-        data_admissao: "2024-03-11",
-        status: "ativo",
+        id: "e-1",
+        origem_id: "dp-1",
+        name: "Colaborador Ficticio Que Saiu",
+        status: "active",
+        company_id: "c-1",
+        created_by: null,
+        team_id: "t-1",
+        phone: "123",
       },
+      // cadastrado a mao (origem_id null): nunca e tocado
       {
-        id: "dp-2",
-        nome_completo: "Colaborador Ficticio Desligado",
-        email_corporativo: "desligado@exemplo.test",
-        cpf: "11111111111",
-        cargo_nome: "Assistente",
-        departamento_nome: "Operacoes",
-        data_admissao: "2023-01-05",
-        status: "desligado",
+        id: "e-2",
+        origem_id: null,
+        name: "Funcionario Manual",
+        status: "active",
+        company_id: "c-1",
+        created_by: "u-1",
+        team_id: null,
+        phone: null,
       },
-      {
-        id: "dp-3",
-        nome_completo: "Colaborador Ficticio Afastado",
-        email_corporativo: null,
-        cpf: null,
-        cargo_nome: null,
-        departamento_nome: null,
-        data_admissao: null,
-        status: "afastado",
-      },
-    ],
-  });
+    ];
+    seedOrigem(URL_DP, { vw_colaboradores_completo: [] });
 
-  const r = await chamar("departamento_pessoal");
-  assertEquals(r.status, 200);
-  assertEquals(r.corpo.detalhes?.colaboradores, 3);
-  assertEquals(r.corpo.detalhes?.funcionarios, 3);
-  assertEquals(r.corpo.detalhes?.funcionarios_desligados, 1);
-  assertEquals(r.corpo.detalhes?.origem_vazia, 0);
+    const vazia = await chamar("departamento_pessoal");
+    assertEquals(vazia.status, 200);
+    assertEquals(vazia.corpo.detalhes?.origem_vazia, 1);
+    assertEquals(vazia.corpo.detalhes?.funcionarios, 0);
+    assertEquals(vazia.corpo.detalhes?.funcionarios_desligados, 0);
+    assertEquals(tabela("employees").length, 2);
+    assertEquals(tabela("employees")[0].status, "active");
+    assertEquals(tabela("employees")[0].name, "Colaborador Ficticio Que Saiu");
+    assertEquals(tabela("employees")[0].team_id, "t-1");
+    assertEquals(tabela("employees")[0].company_id, "c-1");
 
-  const espelho = tabela("colaboradores_espelho");
-  assertEquals(espelho.length, 3);
-  assertEquals(espelho[1].status, "desligado");
-  assertEquals(espelho[1].ativo, false);
-  assertEquals(espelho[0].cpf_mascarado, "123.***.***-01");
-  assertEquals(espelho[1].cpf_mascarado, null); // digitos repetidos nao sao CPF
-
-  const funcionarios = tabela("employees");
-  assertEquals(funcionarios.length, 3);
-  const porOrigem = Object.fromEntries(funcionarios.map((f) => [f.origem_id, f]));
-  assertEquals(porOrigem["dp-1"].status, "active");
-  assertEquals(porOrigem["dp-1"].name, "Colaborador Ficticio Ativo");
-  assertEquals(porOrigem["dp-1"].email, "ativo@exemplo.test");
-  assertEquals(porOrigem["dp-1"].position, "Analista");
-  assertEquals(porOrigem["dp-1"].department, "Operacoes");
-  assertEquals(porOrigem["dp-1"].hire_date, "2024-03-11");
-  assertEquals(porOrigem["dp-2"].status, "inactive");
-  assertEquals(porOrigem["dp-3"].status, "active"); // afastado nao e desligamento
-});
-
-Deno.test("desligamento: ausente na origem nao desliga nem apaga; origem vazia nao mexe em ninguem", async () => {
-  if (ignore) return;
-  seed();
-  state.tables.employees = [
-    // ja ligado ao DP, some da origem nesta rodada: fica como esta
-    {
-      id: "e-1",
-      origem_id: "dp-1",
-      name: "Colaborador Ficticio Que Saiu",
-      status: "active",
-      company_id: "c-1",
-      created_by: null,
-      team_id: "t-1",
-      phone: "123",
-    },
-    // cadastrado a mao (origem_id null): nunca e tocado
-    {
-      id: "e-2",
-      origem_id: null,
-      name: "Funcionario Manual",
-      status: "active",
-      company_id: "c-1",
-      created_by: "u-1",
-      team_id: null,
-      phone: null,
-    },
-  ];
-  seedOrigem(URL_DP, { vw_colaboradores_completo: [] });
-
-  const vazia = await chamar("departamento_pessoal");
-  assertEquals(vazia.status, 200);
-  assertEquals(vazia.corpo.detalhes?.origem_vazia, 1);
-  assertEquals(vazia.corpo.detalhes?.funcionarios, 0);
-  assertEquals(vazia.corpo.detalhes?.funcionarios_desligados, 0);
-  assertEquals(tabela("employees").length, 2);
-  assertEquals(tabela("employees")[0].status, "active");
-  assertEquals(tabela("employees")[0].name, "Colaborador Ficticio Que Saiu");
-  assertEquals(tabela("employees")[0].team_id, "t-1");
-  assertEquals(tabela("employees")[0].company_id, "c-1");
-
-  // so dp-3 vem na origem: dp-1 continua como estava, e dp-3 e atualizado
-  seedOrigem(URL_DP, {
-    vw_colaboradores_completo: [
-      {
-        id: "dp-3",
-        nome_completo: "Colaborador Ficticio Novo",
-        email_corporativo: null,
-        cpf: null,
-        cargo_nome: "Assistente",
-        departamento_nome: "Operacoes",
-        data_admissao: "2025-02-01",
-        status: "desligado",
-      },
-    ],
-  });
-  const parcial = await chamar("departamento_pessoal");
-  assertEquals(parcial.status, 200);
-  assertEquals(parcial.corpo.detalhes?.origem_vazia, 0);
-  assertEquals(parcial.corpo.detalhes?.funcionarios_desligados, 1);
-  const porOrigem = Object.fromEntries(tabela("employees").map((f) => [f.origem_id ?? "manual", f]));
-  assertEquals(porOrigem["dp-1"].name, "Colaborador Ficticio Que Saiu");
-  assertEquals(porOrigem["dp-1"].status, "active");
-  assertEquals(porOrigem["dp-1"].team_id, "t-1"); // campo do Sentinela preservado
-  assertEquals(porOrigem["manual"].name, "Funcionario Manual");
-  assertEquals(porOrigem["dp-3"].status, "inactive");
-  assertEquals(porOrigem["dp-3"].name, "Colaborador Ficticio Novo");
-});
+    // so dp-3 vem na origem: dp-1 continua como estava, e dp-3 e atualizado
+    seedOrigem(URL_DP, {
+      vw_colaboradores_completo: [
+        {
+          id: "dp-3",
+          nome_completo: "Colaborador Ficticio Novo",
+          email_corporativo: null,
+          cpf: null,
+          cargo_nome: "Assistente",
+          departamento_nome: "Operacoes",
+          data_admissao: "2025-02-01",
+          status: "desligado",
+        },
+      ],
+    });
+    const parcial = await chamar("departamento_pessoal");
+    assertEquals(parcial.status, 200);
+    assertEquals(parcial.corpo.detalhes?.origem_vazia, 0);
+    assertEquals(parcial.corpo.detalhes?.funcionarios_desligados, 1);
+    const porOrigem = Object.fromEntries(
+      tabela("employees").map((f) => [f.origem_id ?? "manual", f])
+    );
+    assertEquals(porOrigem["dp-1"].name, "Colaborador Ficticio Que Saiu");
+    assertEquals(porOrigem["dp-1"].status, "active");
+    assertEquals(porOrigem["dp-1"].team_id, "t-1"); // campo do Sentinela preservado
+    assertEquals(porOrigem["manual"].name, "Funcionario Manual");
+    assertEquals(porOrigem["dp-3"].status, "inactive");
+    assertEquals(porOrigem["dp-3"].name, "Colaborador Ficticio Novo");
+  }
+);
 
 Deno.test("desligamento: volta ao emprego atualiza o mesmo registro (sem duplicar)", async () => {
   if (ignore) return;
   seed();
   seedOrigem(URL_DP, {
     vw_colaboradores_completo: [
-      { id: "dp-1", nome_completo: "Colaborador Ficticio", status: "desligado", cargo_nome: "Analista" },
+      {
+        id: "dp-1",
+        nome_completo: "Colaborador Ficticio",
+        status: "desligado",
+        cargo_nome: "Analista",
+      },
     ],
   });
   await chamar("departamento_pessoal");
@@ -478,7 +491,12 @@ Deno.test("desligamento: volta ao emprego atualiza o mesmo registro (sem duplica
 
   seedOrigem(URL_DP, {
     vw_colaboradores_completo: [
-      { id: "dp-1", nome_completo: "Colaborador Ficticio", status: "ativo", cargo_nome: "Coordenador" },
+      {
+        id: "dp-1",
+        nome_completo: "Colaborador Ficticio",
+        status: "ativo",
+        cargo_nome: "Coordenador",
+      },
     ],
   });
   const r = await chamar("departamento_pessoal");
@@ -491,95 +509,116 @@ Deno.test("desligamento: volta ao emprego atualiza o mesmo registro (sem duplica
 // ---------------------------------------------------------------------------
 // 3. Erro na origem: a execucao fica como falha e nada do destino e apagado.
 // ---------------------------------------------------------------------------
-Deno.test("erro: falha no meio da leitura (2a pagina) marca falha, grava nada da fonte e nao apaga nada", async () => {
-  if (ignore) return;
-  seed();
-  state.tables.employees = [
-    { id: "e-1", origem_id: "col-00001", name: "Ja Existente", status: "active" },
-  ];
-  seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(750) });
-  state.origemErroNaPagina["vw_colaboradores_completo"] = 2;
+Deno.test(
+  "erro: falha no meio da leitura (2a pagina) marca falha, grava nada da fonte e nao apaga nada",
+  async () => {
+    if (ignore) return;
+    seed();
+    state.tables.employees = [
+      { id: "e-1", origem_id: "col-00001", name: "Ja Existente", status: "active" },
+    ];
+    seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(750) });
+    state.origemErroNaPagina["vw_colaboradores_completo"] = 2;
 
-  const r = await chamar("departamento_pessoal");
-  assertEquals(r.status, 500);
-  assert(typeof r.corpo.error === "string");
-  assert(r.corpo.error!.includes("vw_colaboradores_completo"));
+    const r = await chamar("departamento_pessoal");
+    assertEquals(r.status, 500);
+    assert(typeof r.corpo.error === "string");
+    assert(r.corpo.error!.includes("vw_colaboradores_completo"));
 
-  const runs = tabela("fonte_sync_runs");
-  assertEquals(runs.length, 1);
-  assertEquals(runs[0].status, "falha");
-  assert(typeof runs[0].finalizado_em === "string");
-  assertEquals(runs[0].registros_gravados, 0);
-  // nada do lote que falhou foi gravado e o funcionario ja existente segue intacto
-  assertEquals(tabela("employees").length, 1);
-  assertEquals(tabela("employees")[0].name, "Ja Existente");
-  assertEquals(tabela("colaboradores_espelho").length, 0);
+    const runs = tabela("fonte_sync_runs");
+    assertEquals(runs.length, 1);
+    assertEquals(runs[0].status, "falha");
+    assert(typeof runs[0].finalizado_em === "string");
+    assertEquals(runs[0].registros_gravados, 0);
+    // nada do lote que falhou foi gravado e o funcionario ja existente segue intacto
+    assertEquals(tabela("employees").length, 1);
+    assertEquals(tabela("employees")[0].name, "Ja Existente");
+    assertEquals(tabela("colaboradores_espelho").length, 0);
 
-  // a proxima execucao funciona (nao ficou presa em andamento)
-  state.origemErroNaPagina = {};
-  const denovo = await chamar("departamento_pessoal");
-  assertEquals(denovo.status, 200);
-  assertEquals(tabela("fonte_sync_runs").filter((x) => x.status === "em_andamento").length, 0);
-  // os 750 registros da origem chegaram por inteiro na execucao seguinte
-  assertEquals(tabela("employees").length, 750);
-  const ids = new Set(tabela("employees").map((e) => e.origem_id));
-  assert(ids.has("col-00001"));
-  assert(ids.has("col-00750"));
-});
+    // a proxima execucao funciona (nao ficou presa em andamento)
+    state.origemErroNaPagina = {};
+    const denovo = await chamar("departamento_pessoal");
+    assertEquals(denovo.status, 200);
+    assertEquals(tabela("fonte_sync_runs").filter((x) => x.status === "em_andamento").length, 0);
+    // os 750 registros da origem chegaram por inteiro na execucao seguinte
+    assertEquals(tabela("employees").length, 750);
+    const ids = new Set(tabela("employees").map((e) => e.origem_id));
+    assert(ids.has("col-00001"));
+    assert(ids.has("col-00750"));
+  }
+);
 
-Deno.test("erro: Singu com erro na origem responde 500, registra falha e nao altera o espelho", async () => {
-  if (ignore) return;
-  seed();
-  state.tables.empresas_espelho = [
-    { id: "em-1", fonte: "singu", origem_id: "emp-1", razao_social: "Existente" },
-  ];
-  seedOrigem(URL_SINGU, { companies: empresasSingu(3), contacts: [] });
-  state.origemErro["contacts"] = "timeout ao ler contatos";
+Deno.test(
+  "erro: Singu com erro na origem responde 500, registra falha e nao altera o espelho",
+  async () => {
+    if (ignore) return;
+    seed();
+    state.tables.empresas_espelho = [
+      { id: "em-1", fonte: "singu", origem_id: "emp-1", razao_social: "Existente" },
+    ];
+    seedOrigem(URL_SINGU, { companies: empresasSingu(3), contacts: [] });
+    state.origemErro["contacts"] = "timeout ao ler contatos";
 
-  const r = await chamar("singu");
-  assertEquals(r.status, 500);
-  assert(r.corpo.error!.includes("contacts"));
-  const runs = tabela("fonte_sync_runs");
-  assertEquals(runs.length, 1);
-  assertEquals(runs[0].status, "falha");
-  assert(runs[0].erro!.includes("contacts"));
-  // a leitura de contacts falha antes de qualquer escrita: empresas nao foram tocadas
-  // empresas ja foram gravadas antes do erro em contacts; contatos ficaram vazios
-  assertEquals(tabela("empresas_espelho").length, 4);
-  assertEquals(tabela("empresas_espelho")[0].razao_social, "Existente");
-  assertEquals(tabela("contatos_empresa_espelho").length, 0);
-});
+    const r = await chamar("singu");
+    assertEquals(r.status, 500);
+    assert(r.corpo.error!.includes("contacts"));
+    const runs = tabela("fonte_sync_runs");
+    assertEquals(runs.length, 1);
+    assertEquals(runs[0].status, "falha");
+    assert(runs[0].erro!.includes("contacts"));
+    // a leitura de contacts falha antes de qualquer escrita: empresas nao foram tocadas
+    // empresas ja foram gravadas antes do erro em contacts; contatos ficaram vazios
+    assertEquals(tabela("empresas_espelho").length, 4);
+    assertEquals(tabela("empresas_espelho")[0].razao_social, "Existente");
+    assertEquals(tabela("contatos_empresa_espelho").length, 0);
+  }
+);
 
 // ---------------------------------------------------------------------------
 // 4. Registro invalido: e contado como ignorado e o lote nao quebra.
 // ---------------------------------------------------------------------------
-Deno.test("registro invalido: linha sem id ou sem nome e ignorada e o resto e gravado", async () => {
-  if (ignore) return;
-  seed();
-  seedOrigem(URL_SINGU, {
-    companies: [
-      { id: "emp-1", razao_social: "Empresa Ficticia Valida", is_customer: true, deleted_at: null },
-      { id: null, razao_social: "Sem Id", deleted_at: null },
-      { id: "emp-2", razao_social: "   ", nome_fantasia: "", deleted_at: null },
-    ],
-    contacts: [
-      { id: "con-1", company_id: "emp-1", full_name: "Contato Valido", deleted_at: null },
-      { id: "con-2", company_id: "emp-1", full_name: null, first_name: null, last_name: null, deleted_at: null },
-      { id: null, company_id: "emp-1", full_name: "Sem Id", deleted_at: null },
-    ],
-  });
+Deno.test(
+  "registro invalido: linha sem id ou sem nome e ignorada e o resto e gravado",
+  async () => {
+    if (ignore) return;
+    seed();
+    seedOrigem(URL_SINGU, {
+      companies: [
+        {
+          id: "emp-1",
+          razao_social: "Empresa Ficticia Valida",
+          is_customer: true,
+          deleted_at: null,
+        },
+        { id: null, razao_social: "Sem Id", deleted_at: null },
+        { id: "emp-2", razao_social: "   ", nome_fantasia: "", deleted_at: null },
+      ],
+      contacts: [
+        { id: "con-1", company_id: "emp-1", full_name: "Contato Valido", deleted_at: null },
+        {
+          id: "con-2",
+          company_id: "emp-1",
+          full_name: null,
+          first_name: null,
+          last_name: null,
+          deleted_at: null,
+        },
+        { id: null, company_id: "emp-1", full_name: "Sem Id", deleted_at: null },
+      ],
+    });
 
-  const r = await chamar("singu");
-  assertEquals(r.status, 200);
-  assertEquals(r.corpo.lidos, 6);
-  assertEquals(r.corpo.gravados, 2);
-  assertEquals(r.corpo.ignorados, 4);
-  assertEquals(r.corpo.detalhes?.empresas, 1);
-  assertEquals(r.corpo.detalhes?.contatos, 1);
-  assertEquals(tabela("empresas_espelho").length, 1);
-  assertEquals(tabela("contatos_empresa_espelho").length, 1);
-  assertEquals(tabela("fonte_sync_runs")[0].status, "sucesso");
-});
+    const r = await chamar("singu");
+    assertEquals(r.status, 200);
+    assertEquals(r.corpo.lidos, 6);
+    assertEquals(r.corpo.gravados, 2);
+    assertEquals(r.corpo.ignorados, 4);
+    assertEquals(r.corpo.detalhes?.empresas, 1);
+    assertEquals(r.corpo.detalhes?.contatos, 1);
+    assertEquals(tabela("empresas_espelho").length, 1);
+    assertEquals(tabela("contatos_empresa_espelho").length, 1);
+    assertEquals(tabela("fonte_sync_runs")[0].status, "sucesso");
+  }
+);
 
 Deno.test("registro invalido: colaborador sem id ou sem nome nao vira funcionario", async () => {
   if (ignore) return;
@@ -600,28 +639,31 @@ Deno.test("registro invalido: colaborador sem id ou sem nome nao vira funcionari
   assertEquals(tabela("employees")[0].origem_id, "dp-1");
 });
 
-Deno.test("registro invalido: produto ou posicao sem chave e ignorado sem quebrar o lote", async () => {
-  if (ignore) return;
-  seed();
-  seedOrigem(URL_GIFTS, {
-    v_products_complete: [
-      { product_id: "prod-1", product_name: "Valido", sku: "S1", product_active: true },
-      { product_id: null, product_name: "Sem chave", sku: "S2" },
-    ],
-    product_print_positions: [
-      { id: "pos-1", product_id: "prod-1", location: "Frente" },
-      { id: "pos-2", product_id: null, location: "Sem produto" },
-      { id: null, product_id: "prod-1", location: "Sem id" },
-    ],
-  });
-  const r = await chamar("promo_gifts");
-  assertEquals(r.status, 200);
-  assertEquals(r.corpo.detalhes?.produtos, 1);
-  assertEquals(r.corpo.detalhes?.posicoes, 1);
-  assertEquals(r.corpo.ignorados, 3);
-  assertEquals(tabela("produtos_espelho").length, 1);
-  assertEquals(tabela("produto_tecnicas_espelho").length, 1);
-});
+Deno.test(
+  "registro invalido: produto ou posicao sem chave e ignorado sem quebrar o lote",
+  async () => {
+    if (ignore) return;
+    seed();
+    seedOrigem(URL_GIFTS, {
+      v_products_complete: [
+        { product_id: "prod-1", product_name: "Valido", sku: "S1", product_active: true },
+        { product_id: null, product_name: "Sem chave", sku: "S2" },
+      ],
+      product_print_positions: [
+        { id: "pos-1", product_id: "prod-1", location: "Frente" },
+        { id: "pos-2", product_id: null, location: "Sem produto" },
+        { id: null, product_id: "prod-1", location: "Sem id" },
+      ],
+    });
+    const r = await chamar("promo_gifts");
+    assertEquals(r.status, 200);
+    assertEquals(r.corpo.detalhes?.produtos, 1);
+    assertEquals(r.corpo.detalhes?.posicoes, 1);
+    assertEquals(r.corpo.ignorados, 3);
+    assertEquals(tabela("produtos_espelho").length, 1);
+    assertEquals(tabela("produto_tecnicas_espelho").length, 1);
+  }
+);
 
 // ---------------------------------------------------------------------------
 // 5. Vazio: sucesso, nada apagado, nada desligado, sinalizado em detalhes.
@@ -716,131 +758,157 @@ Deno.test("limite: empresas, contatos, produtos e posicoes tambem passam de 1.00
 // ---------------------------------------------------------------------------
 // 7. Sem permissao: sem credencial valida, nada e lido nem gravado.
 // ---------------------------------------------------------------------------
-Deno.test("sem permissao: sem credencial, segredo errado, anon e token invalido recebem 401", async () => {
-  if (ignore) return;
-  seed();
-  seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(2) });
+Deno.test(
+  "sem permissao: sem credencial, segredo errado, anon e token invalido recebem 401",
+  async () => {
+    if (ignore) return;
+    seed();
+    seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(2) });
 
-  const semNada = await chamar("departamento_pessoal", { cron: null });
-  assertEquals(semNada.status, 401);
-  assertEquals(semNada.corpo.error, "Unauthorized");
+    const semNada = await chamar("departamento_pessoal", { cron: null });
+    assertEquals(semNada.status, 401);
+    assertEquals(semNada.corpo.error, "Unauthorized");
 
-  const segredoErrado = await chamar("departamento_pessoal", { cron: "segredo-errado" });
-  assertEquals(segredoErrado.status, 401);
+    const segredoErrado = await chamar("departamento_pessoal", { cron: "segredo-errado" });
+    assertEquals(segredoErrado.status, 401);
 
-  const anon = await chamar("departamento_pessoal", { cron: null, bearer: "anon-de-teste" });
-  assertEquals(anon.status, 401);
+    const anon = await chamar("departamento_pessoal", { cron: null, bearer: "anon-de-teste" });
+    assertEquals(anon.status, 401);
 
-  const invalido = await chamar("departamento_pessoal", {
-    cron: null,
-    bearer: "token-de-usuario-comum",
-  });
-  assertEquals(invalido.status, 401);
-  assertEquals(Object.keys(invalido.corpo), ["error"]);
+    const invalido = await chamar("departamento_pessoal", {
+      cron: null,
+      bearer: "token-de-usuario-comum",
+    });
+    assertEquals(invalido.status, 401);
+    assertEquals(Object.keys(invalido.corpo), ["error"]);
 
-  assertEquals(tabela("fonte_sync_runs").length, 0);
-  assertEquals(tabela("employees").length, 0);
-  assertEquals(state.leituras["vw_colaboradores_completo"] ?? 0, 0);
-});
+    assertEquals(tabela("fonte_sync_runs").length, 0);
+    assertEquals(tabela("employees").length, 0);
+    assertEquals(state.leituras["vw_colaboradores_completo"] ?? 0, 0);
+  }
+);
 
-Deno.test("sem permissao: service_role e segredo do cron entram; fonte invalida e recusada", async () => {
-  if (ignore) return;
-  seed();
-  seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(1) });
+Deno.test(
+  "sem permissao: service_role e segredo do cron entram; fonte invalida e recusada",
+  async () => {
+    if (ignore) return;
+    seed();
+    seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(1) });
 
-  const servico = await chamar("departamento_pessoal", { cron: null, bearer: SERVICE_KEY });
-  assertEquals(servico.status, 200);
-  assertEquals(tabela("fonte_sync_runs").length, 1);
+    const servico = await chamar("departamento_pessoal", { cron: null, bearer: SERVICE_KEY });
+    assertEquals(servico.status, 200);
+    assertEquals(tabela("fonte_sync_runs").length, 1);
 
-  const invalida = await chamar("bitrix24");
-  assertEquals(invalida.status, 400);
-  assertEquals(invalida.corpo.error, "fonte invalida");
-  assertEquals(tabela("fonte_sync_runs").length, 1);
-});
+    const invalida = await chamar("bitrix24");
+    assertEquals(invalida.status, 400);
+    assertEquals(invalida.corpo.error, "fonte invalida");
+    assertEquals(tabela("fonte_sync_runs").length, 1);
+  }
+);
 
 // ---------------------------------------------------------------------------
 // 8. Repetido: duas execucoes seguidas nao duplicam nada.
 // ---------------------------------------------------------------------------
-Deno.test("repetido: rodar duas vezes nao duplica espelho, tecnicas, contatos nem funcionarios", async () => {
-  if (ignore) return;
-  seed();
-  seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(3) });
-  seedOrigem(URL_SINGU, {
-    companies: empresasSingu(2),
-    contacts: [{ id: "con-1", company_id: "emp-00001", full_name: "Contato Ficticio", deleted_at: null }],
-  });
-  seedOrigem(URL_GIFTS, {
-    v_products_complete: produtosGifts(2),
-    product_print_positions: [
-      { id: "pos-1", product_id: "prod-00001", location: "Frente", technique_list: ["Laser"], max_colors: ["2"] },
-    ],
-  });
+Deno.test(
+  "repetido: rodar duas vezes nao duplica espelho, tecnicas, contatos nem funcionarios",
+  async () => {
+    if (ignore) return;
+    seed();
+    seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(3) });
+    seedOrigem(URL_SINGU, {
+      companies: empresasSingu(2),
+      contacts: [
+        { id: "con-1", company_id: "emp-00001", full_name: "Contato Ficticio", deleted_at: null },
+      ],
+    });
+    seedOrigem(URL_GIFTS, {
+      v_products_complete: produtosGifts(2),
+      product_print_positions: [
+        {
+          id: "pos-1",
+          product_id: "prod-00001",
+          location: "Frente",
+          technique_list: ["Laser"],
+          max_colors: ["2"],
+        },
+      ],
+    });
 
-  for (const fonte of ["departamento_pessoal", "singu", "promo_gifts"]) {
-    const primeira = await chamar(fonte);
-    const segunda = await chamar(fonte);
-    assertEquals(primeira.status, 200);
-    assertEquals(segunda.status, 200);
+    for (const fonte of ["departamento_pessoal", "singu", "promo_gifts"]) {
+      const primeira = await chamar(fonte);
+      const segunda = await chamar(fonte);
+      assertEquals(primeira.status, 200);
+      assertEquals(segunda.status, 200);
+    }
+
+    assertEquals(tabela("colaboradores_espelho").length, 3);
+    assertEquals(tabela("employees").length, 3);
+    assertEquals(tabela("empresas_espelho").length, 2);
+    assertEquals(tabela("contatos_empresa_espelho").length, 1);
+    assertEquals(tabela("produtos_espelho").length, 2);
+    assertEquals(tabela("produto_tecnicas_espelho").length, 1);
+    assertEquals(tabela("fonte_sync_runs").length, 6);
+    assertEquals(tabela("fonte_sync_runs").filter((x) => x.status === "sucesso").length, 6);
   }
-
-  assertEquals(tabela("colaboradores_espelho").length, 3);
-  assertEquals(tabela("employees").length, 3);
-  assertEquals(tabela("empresas_espelho").length, 2);
-  assertEquals(tabela("contatos_empresa_espelho").length, 1);
-  assertEquals(tabela("produtos_espelho").length, 2);
-  assertEquals(tabela("produto_tecnicas_espelho").length, 1);
-  assertEquals(tabela("fonte_sync_runs").length, 6);
-  assertEquals(tabela("fonte_sync_runs").filter((x) => x.status === "sucesso").length, 6);
-});
+);
 
 // ---------------------------------------------------------------------------
 // 9. Dois ao mesmo tempo: execucao unica por fonte (indice parcial + 409).
 // ---------------------------------------------------------------------------
-Deno.test("dois ao mesmo tempo: segunda chamada recebe 409 e nao grava nem abre segunda execucao", async () => {
-  if (ignore) return;
-  seed();
-  seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(2) });
+Deno.test(
+  "dois ao mesmo tempo: segunda chamada recebe 409 e nao grava nem abre segunda execucao",
+  async () => {
+    if (ignore) return;
+    seed();
+    seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(2) });
 
-  const [a, b] = await Promise.all([chamar("departamento_pessoal"), chamar("departamento_pessoal")]);
-  const status = [a.status, b.status].sort();
-  assertEquals(status, [200, 409]);
-  const perdedora = a.status === 409 ? a : b;
-  assertEquals(perdedora.corpo.error, "sincronizacao em andamento");
-  assertEquals(perdedora.corpo.fonte, "departamento_pessoal");
-  assertEquals(perdedora.corpo.run_id, undefined);
+    const [a, b] = await Promise.all([
+      chamar("departamento_pessoal"),
+      chamar("departamento_pessoal"),
+    ]);
+    const status = [a.status, b.status].sort();
+    assertEquals(status, [200, 409]);
+    const perdedora = a.status === 409 ? a : b;
+    assertEquals(perdedora.corpo.error, "sincronizacao em andamento");
+    assertEquals(perdedora.corpo.fonte, "departamento_pessoal");
+    assertEquals(perdedora.corpo.run_id, undefined);
 
-  assertEquals(tabela("fonte_sync_runs").length, 1);
-  assertEquals(tabela("fonte_sync_runs")[0].status, "sucesso");
-  assertEquals(tabela("employees").length, 2);
-});
+    assertEquals(tabela("fonte_sync_runs").length, 1);
+    assertEquals(tabela("fonte_sync_runs")[0].status, "sucesso");
+    assertEquals(tabela("employees").length, 2);
+  }
+);
 
-Deno.test("dois ao mesmo tempo: com execucao pre-existente em andamento responde 409 sem tocar no ledger", async () => {
-  if (ignore) return;
-  seed();
-  state.tables.fonte_sync_runs = [
-    {
-      id: "run-antiga",
-      fonte: "departamento_pessoal",
-      entidade: "execucao",
-      status: "em_andamento",
-      iniciado_em: "2027-01-01T00:00:00.000Z",
-    },
-  ];
-  seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(2) });
+Deno.test(
+  "dois ao mesmo tempo: com execucao pre-existente em andamento responde 409 sem tocar no ledger",
+  async () => {
+    if (ignore) return;
+    seed();
+    state.tables.fonte_sync_runs = [
+      {
+        id: "run-antiga",
+        fonte: "departamento_pessoal",
+        entidade: "execucao",
+        status: "em_andamento",
+        iniciado_em: "2027-01-01T00:00:00.000Z",
+      },
+    ];
+    seedOrigem(URL_DP, { vw_colaboradores_completo: colaboradoresDP(2) });
 
-  const r = await chamar("departamento_pessoal");
-  assertEquals(r.status, 409);
-  assertEquals(r.corpo.error, "sincronizacao em andamento");
-  assertEquals(tabela("fonte_sync_runs").length, 1);
-  assertEquals(tabela("fonte_sync_runs")[0].id, "run-antiga");
-  assertEquals(tabela("employees").length, 0);
+    const r = await chamar("departamento_pessoal");
+    assertEquals(r.status, 409);
+    assertEquals(r.corpo.error, "sincronizacao em andamento");
+    assertEquals(tabela("fonte_sync_runs").length, 1);
+    assertEquals(tabela("fonte_sync_runs")[0].id, "run-antiga");
+    assertEquals(tabela("employees").length, 0);
 
-  // outra fonte nao e bloqueada pela execucao em andamento alheia
-  seedOrigem(URL_GIFTS, { v_products_complete: produtosGifts(1), product_print_positions: [] });
-  const g = await chamar("promo_gifts");
-  assertEquals(g.status, 200);
-  assertEquals(tabela("fonte_sync_runs").length, 2);
-});
+    // outra fonte nao e bloqueada pela execucao em andamento alheia
+    seedOrigem(URL_GIFTS, { v_products_complete: produtosGifts(1), product_print_positions: [] });
+    const g = await chamar("promo_gifts");
+    assertEquals(g.status, 200);
+    assertEquals(tabela("fonte_sync_runs").length, 2);
+  }
+);
 
 Deno.test("dois ao mesmo tempo: execucao antiga finalizada nao bloqueia a proxima", async () => {
   if (ignore) return;
@@ -873,20 +941,23 @@ Deno.test("dois ao mesmo tempo: execucao antiga finalizada nao bloqueia a proxim
 // ---------------------------------------------------------------------------
 // Guardas gerais: credencial da fonte ausente.
 // ---------------------------------------------------------------------------
-Deno.test("erro: credencial da fonte ausente fecha a execucao como falha e responde 503", async () => {
-  if (ignore) return;
-  seed();
-  Deno.env.delete("SINGU_SERVICE_KEY");
-  const r = await chamar("singu");
-  assertEquals(r.status, 503);
-  const runs = tabela("fonte_sync_runs");
-  assertEquals(runs.length, 1);
-  assertEquals(runs[0].status, "falha");
-  assertEquals(runs[0].registros_gravados, 0);
-  Deno.env.set("SINGU_SERVICE_KEY", "chave-singu-de-teste");
+Deno.test(
+  "erro: credencial da fonte ausente fecha a execucao como falha e responde 503",
+  async () => {
+    if (ignore) return;
+    seed();
+    Deno.env.delete("SINGU_SERVICE_KEY");
+    const r = await chamar("singu");
+    assertEquals(r.status, 503);
+    const runs = tabela("fonte_sync_runs");
+    assertEquals(runs.length, 1);
+    assertEquals(runs[0].status, "falha");
+    assertEquals(runs[0].registros_gravados, 0);
+    Deno.env.set("SINGU_SERVICE_KEY", "chave-singu-de-teste");
 
-  // como nao ficou em andamento, a proxima execucao abre normalmente
-  seedOrigem(URL_SINGU, { companies: empresasSingu(1), contacts: [] });
-  const denovo = await chamar("singu");
-  assertEquals(denovo.status, 200);
-});
+    // como nao ficou em andamento, a proxima execucao abre normalmente
+    seedOrigem(URL_SINGU, { companies: empresasSingu(1), contacts: [] });
+    const denovo = await chamar("singu");
+    assertEquals(denovo.status, 200);
+  }
+);

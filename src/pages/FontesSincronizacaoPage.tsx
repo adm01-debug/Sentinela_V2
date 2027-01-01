@@ -413,12 +413,13 @@ export default function FontesSincronizacaoPage() {
                       <TableHead>Departamento</TableHead>
                       <TableHead>Gestor</TableHead>
                       <TableHead>Admissão</TableHead>
+                      <TableHead>Situação</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {funcionários.isLoading
                       ? Array.from({ length: 5 }).map((_, i) => (
-                          <LinhaCarregando key={i} colunas={5} />
+                          <LinhaCarregando key={i} colunas={6} />
                         ))
                       : (funcionários.data ?? []).map((c) => (
                           <TableRow key={c.id}>
@@ -430,6 +431,11 @@ export default function FontesSincronizacaoPage() {
                             </TableCell>
                             <TableCell className="text-muted-foreground text-sm">
                               {c.data_admissao ? formatarData(c.data_admissao) : "—"}
+                            </TableCell>
+                            <TableCell>
+                              <Badge variant={c.ativo ? "default" : "secondary"}>
+                                {c.ativo ? "Ativo" : "Desligado"}
+                              </Badge>
                             </TableCell>
                           </TableRow>
                         ))}
