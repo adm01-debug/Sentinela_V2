@@ -60,6 +60,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque a gravação com motivo e aviso visível é a mais fácil de defender e corresponde ao que o termo promete.
 - **Etapas bloqueadas:** E031, E059, E069, E090
 - **Sem resposta:** A gravação fica desligada por padrão e nenhum pedido de aceite é enviado aos funcionários.
+- **Caminho seguro (E059, 08/12/2026):** pedido de aceite por push para quem tem assinatura no navegador e, na falta dela, e-mail com link individual assinado (HMAC-SHA-256 por funcionario+politica, 14 dias) para a pagina publica `/aceite-politica`. Sai e-mail so com as chaves `ACK_LINK_SECRET` e `RESEND_API_KEY` configuradas; sem elas a tela do admin mostra quantos ficaram sem sair e o motivo. Quem nao tem login nem e-mail aparece como 'sem canal' / 'sem e-mail' para colher em papel; nada e enviado em teste. A gravacao continua desligada por padrao ate a resposta do dono.
 - **Resposta:** (quem, quando)
 
 ## D06 — Quer registrar quem consulta telas e dados das pessoas e ter prova que resista numa disputa?

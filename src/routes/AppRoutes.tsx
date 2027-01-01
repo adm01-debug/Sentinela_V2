@@ -117,6 +117,7 @@ const AgentOnboardingPage = lazy(() => import("@/pages/AgentOnboardingPage"));
 const ApiDocsPage = lazy(() => import("@/pages/ApiDocsPage"));
 const VerifyReportPage = lazy(() => import("@/pages/VerifyReportPage"));
 const MonitoringPoliciesPublicPage = lazy(() => import("@/pages/MonitoringPoliciesPage"));
+const AceitePoliticaPage = lazy(() => import("@/pages/AceitePoliticaPage"));
 const LiveViewPage = lazy(() => import("@/pages/LiveViewPage"));
 const LiveViewSimulatorPage = lazy(() => import("@/pages/dev/LiveViewSimulatorPage"));
 const DesignSystemPage = lazy(() => import("@/pages/dev/DesignSystemPage"));
@@ -172,6 +173,12 @@ export const AppRoutes = () => (
             /auth. A verificacao em si passa pela edge publica `verify-report`,
             porque a tabela e fechada por RLS. */}
         <Route path="/verify-report" element={<VerifyReportPage />} />
+
+
+        {/* Link individual de aceite de politica (E059): PUBLICO de proposito.
+            O destinatario e o funcionario que pode nao ter login; o token HMAC
+            e a unica credencial e e validado pela edge `policy-acknowledgment`. */}
+        <Route path="/aceite-politica" element={<AceitePoliticaPage />} />
 
         {/* Politica de Monitoramento — PUBLICA de proposito. O PolicyGate linka
             para ca durante o aceite obrigatorio; a versao admin fica sob

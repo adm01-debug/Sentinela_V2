@@ -21,6 +21,10 @@
     {
       "function": "ingest-collaboration-event",
       "reason": "gate proprio comparado com env: exige header x-connector-token igual ao segredo CONNECTOR_TOKEN_<secret_ref> do conector antes de gravar; conector sem secret_ref nao aceita nenhum token. Nao ha usuario logado no outro lado (o coletor manda o evento), entao JWT de usuario nao serve"
+    },
+    {
+      "function": "policy-acknowledgment",
+      "reason": "publico por desenho: link individual assinado (HMAC) enviado por e-mail a funcionario sem login. Exige token integro e dentro do prazo; responde so o nome da politica e grava o aceite do proprio funcionario."
     }
   ]
 }

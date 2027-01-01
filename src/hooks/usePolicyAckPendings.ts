@@ -177,6 +177,47 @@ async function fetchPendingAcks(): Promise<PendingAcksResult> {
   });
 }
 
+/** O que `send-push-notification` devolve para `type: "policy_acknowledgment"`. */
+export interface RespostaDoPedidoDeAceite {
+  sent?: number;
+  unresolved_employees?: number;
+  email?: {
+    enviados: number;
+    sem_email: number;
+    falhas: number;
+    motivo: string | null;
+    canais: { push: number; email: number; sem_canal: number; sem_email: number };
+  } | null;
+}
+
+/**
+ * Frase do aviso depois de "Solicitar aceite". Conta por canal em vez do
+ * generico "nenhum dispositivo notificado": quem nao tem push recebeu link por
+ * e-mail, e quem nao tem nem login nem e-mail so fica sabendo apos colher em
+ * papel ? o admin precisa ver essa diferenca.
+ */
+export function resumoDoPedido(data: RespostaDoPedidoDeAceite | null): string {
+  if (!data) return "";
+  const partes: string[] = [];
+  const push = data.sent ?? 0;
+  if (push > 0) partes.push(`${push} push enviado(s).`);
+  const email = data.email;
+  if (email) {
+    const c = email.canais;
+    if (email.enviados > 0) partes.push(`${email.enviados} e-mail(s) com link individual enviado(s).`);
+    if (c.sem_canal > 0) partes.push(`${c.sem_canal} sem canal (login sem push e sem e-mail): avise pelo app.`);
+    if (c.sem_email > 0) partes.push(`${c.sem_email} sem e-mail: colha em papel.`);
+    if (email.falhas > 0) {
+      partes.push(
+        `${c.email} com e-mail, ${email.falhas} nao sairam${email.motivo ? ` (${email.motivo})` : ""}.`
+      );
+    }
+  } else if ((data.unresolved_employees ?? 0) > 0) {
+    partes.push(`${data.unresolved_employees} funcionario(s) sem login vinculado.`);
+  }
+  return partes.join(" ");
+}
+
 export function usePendingAcknowledgments() {
   return useQuery({
     queryKey: POLICY_ACK_PENDING_QUERY_KEY,
@@ -201,17 +242,17 @@ export function useRequestAcknowledgment() {
       });
 
       if (error) throw error;
-      return data as { sent?: number; unresolved_employees?: number } | null;
+      return data as RespostaDoPedidoDeAceite | null;
     },
     onSuccess: (data) => {
       const sent = data?.sent ?? 0;
-      const unresolved = data?.unresolved_employees ?? 0;
+      const email = data?.email;
+      const algoSaiu = sent > 0 || (email?.enviados ?? 0) > 0;
       toast({
-        title: sent > 0 ? "Pedido de aceite enviado" : "Nenhum dispositivo notificado",
+        title: algoSaiu ? "Pedido de aceite enviado" : "Nenhum aviso saiu",
         description:
-          sent > 0
-            ? `${sent} push enviado(s).${unresolved > 0 ? ` ${unresolved} funcionários sem login vinculado.` : ""}`
-            : "Os funcionários selecionados não têm login vinculado ou não assinaram push no navegador.",
+          resumoDoPedido(data) ||
+          "Os funcionarios selecionados nao tem login vinculado ou nao assinaram push no navegador.",
       });
       void queryClient.invalidateQueries({ queryKey: POLICY_ACK_PENDING_QUERY_KEY });
     },
