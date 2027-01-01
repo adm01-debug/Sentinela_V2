@@ -1,11 +1,11 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Pause, Play, SkipBack, SkipForward, VideoOff } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/EmptyStates";
-import { Pause, Play, SkipBack, SkipForward, VideoOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { PlayableChunk, RecordingSession } from "@/hooks/useRecordingSessions";
 
