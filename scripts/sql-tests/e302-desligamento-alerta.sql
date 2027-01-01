@@ -83,8 +83,8 @@ begin
 end $$;
 
 -- 1a aplicacao + 2a (reaplicacao) da migration verdadeira
-\i supabase/migrations/20270102150000_e302_desligamento_e_alerta.sql
-\i supabase/migrations/20270102150000_e302_desligamento_e_alerta.sql
+\i supabase/migrations/20270103130000_e302_desligamento_e_alerta.sql
+\i supabase/migrations/20270103130000_e302_desligamento_e_alerta.sql
 do $$
 declare
   v_emp uuid := 'aaaaaaaa-0000-4000-8000-000000000001';
@@ -307,7 +307,7 @@ begin
 end $$;
 -- 10. DESFAZER: a volta remove funcoes, gatilhos e tabelas novas e PRESERVA o
 --     que ja foi desativado e o historico (nada e apagado).
-\i supabase/rollbacks/20270102150000_e302_desligamento_e_alerta.volta.sql
+\i supabase/rollbacks/20270103130000_e302_desligamento_e_alerta.volta.sql
 
 do $$
 declare v_pub bigint;
@@ -333,7 +333,7 @@ begin
 end $$;
 
 -- 11. REAPLICAR: de novo sobre o schema limpo, com os dados ja existentes
-\i supabase/migrations/20270102150000_e302_desligamento_e_alerta.sql
+\i supabase/migrations/20270103130000_e302_desligamento_e_alerta.sql
 
 do $$
 declare v_res jsonb; v_nid uuid;

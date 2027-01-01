@@ -198,7 +198,7 @@ export function createClient() {
     // get_user_company_id e o unico rpc que _shared/auth usa para o tenant.
     rpc: (fn: string, args?: Record<string, unknown>) => {
       if (fn === "eventos_receber_desligamento") {
-        // E302: espelha a funcao SQL (migration 20270102150000): recebe o evento do
+        // E302: espelha a funcao SQL (migration 20270103130000): recebe o evento do
         // DP, acha por employees.origem_id, desativa employees.status e
         // agent_keys.is_active; idempotente por evento_id.
         const eventoId = String(args?.p_evento_id ?? "");

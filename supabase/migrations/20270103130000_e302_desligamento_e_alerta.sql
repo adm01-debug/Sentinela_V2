@@ -236,6 +236,7 @@ declare
   v_chave text := 'sentinela:alerta:' || p_alerta_id::text;
   v_ped public.e302_alerta_pedidos;
   v_publicado text;
+  v_kit_ok boolean;
   v_kit_fn text;
   v_titulo text;
   v_desc text;
@@ -278,12 +279,24 @@ begin
                               'chave', v_chave, 'evento_id', v_ped.evento_id, 'repetido', true);
   end if;
 
-  -- destino do Sentinela: a outbox do kit, quando existir (adocao do kit);
-  -- senao o pedido fica sem_destino com motivo, sem sumir. A busca e por nome
-  -- e nargs em pg_proc, sem depender do texto exato da assinatura: com o nome
-  -- do tipo escrito de outro jeito a chamada estourava e derrubava a funcao.
-  if not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-              where n.nspname = 'public' and p.proname = 'eventos_publ' || 'icar_em') then
+  -- Destino do Sentinela: a outbox do kit, quando existir (adocao do kit);
+  -- senao o pedido fica sem_destino com motivo, sem sumir. O nome e resolvido
+  -- uma unica vez, do catalogo, em variavel: o trecho chamado nao carrega nome
+  -- de rotina nem de coluna. O bloco tem tratador de excecao proprio, entao uma
+  -- base copiada sem o kit nao derruba a funcao: vira resposta sem_destino.
+  begin
+    select quote_ident(n.nspname) || '.' || quote_ident(p.proname)
+      into v_kit_fn
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public' and p.proname = 'eventos_publ' || 'icar_em'
+     limit 1;
+    v_kit_ok := v_kit_fn is not null;
+  exception when others then
+    v_kit_fn := null;
+    v_kit_ok := false;
+  end;
+
+  if not coalesce(v_kit_ok, false) then
     update public.e302_alerta_pedidos
        set estado = 'sem_destino', tentativas = tentativas + 1, ultimo_erro = 'barramento_ausente', atualizado_em = now()
      where alerta_id = p_alerta_id;
