@@ -62,7 +62,7 @@ export default function MonitoringPoliciesPage() {
         <CardContent>
           <Button type="button" variant="outline" asChild>
             <Link to="/admin/screen-capture-privacy">
-              <Camera className="mr-2 h-4 w-4" />
+              <Camera className="h-4 w-4" />
               Editar captura de tela
             </Link>
           </Button>
@@ -223,7 +223,7 @@ export default function MonitoringPoliciesPage() {
               Cancelar
             </Button>
             <Button variant="destructive" onClick={() => handleDelete(false)} disabled={isDeleting}>
-              {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isDeleting && <Loader2 className="h-4 w-4 animate-spin" />}
               Desativar
             </Button>
           </DialogFooter>

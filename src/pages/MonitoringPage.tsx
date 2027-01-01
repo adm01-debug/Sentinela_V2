@@ -258,7 +258,7 @@ export default function MonitoringPage() {
           </Select>
           <CollapsibleTrigger asChild>
             <Button variant="outline" size="sm" className="">
-              <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
+              <BarChart3 className="h-4 w-4" /> Gráficos
             </Button>
           </CollapsibleTrigger>
         </div>

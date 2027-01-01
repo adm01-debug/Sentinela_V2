@@ -76,7 +76,7 @@ export default function ProfileSettingsPage() {
               <ButtonLoading>Salvando</ButtonLoading>
             ) : (
               <>
-                <Save className="mr-2 h-4 w-4" />
+                <Save className="h-4 w-4" />
                 Salvar
               </>
             )}
