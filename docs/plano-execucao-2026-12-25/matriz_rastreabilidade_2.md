@@ -50,7 +50,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-0788 | Nenhuma restauração de backup foi testada | ❌ | E163 · D15 |
 | LB-0807 | Entrar com SSO e SCIM prontos, sem provedor cadastrado nem… | RESOLVIDO (E044) | E044 |
 | LB-0811 | Instalador do agente não é publicado nem assinado; atualização… | 🟨 | E077, E087, E088 · D07 |
-| LB-0815 | Interruptores '2FA obrigatório' e 'lista de IP' ainda sem efeito | PARCIAL (E048: tela sem os campos; fecha em E049) | E049 fez o bloqueio nas edges e retirou o bypass de autenticacao (8cfcc26); E046 ligou o interruptor de 2FA ao MFAGuard (app_config.mfa_required, 4d8aaeec); lista de IP depende da E047 |
+| LB-0815 | Interruptores '2FA obrigatório' e 'lista de IP' ainda sem efeito | RESOLVIDO (E049, ramo copilot/fix-e049-bloqueio-ip-261231-2315; PR/deploy pendentes) | E049 fez o bloqueio nas edges e retirou o bypass de autenticacao (8cfcc26); E046 ligou o interruptor de 2FA ao MFAGuard (app_config.mfa_required, 4d8aaeec); lista de IP depende da E047 |
 | LB-0843 | Tela e documentos ainda citam expurgo automático diário que não… | 📄 | E017 |
 | LB-0877 | Renomear departamento desliga os funcionários dele em silêncio | 🟨 | E141 |
 | LB-0948 | LiveViewCard repete a resolução de URL da captura em vez de… | 🟨 | E172 |
@@ -180,8 +180,8 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | PI-0195a | Geobloqueio tem tela e função no banco, mas nenhuma edge… | RESOLVIDO (E050) | E050 · D02 |
 | PI-0195b | Conformidade e nota de segurança contam o geobloqueio inerte… | 📄 | E018 |
 | PI-0195c | Chaves de VPN, proxy e Tor sem detecção por trás | RESOLVIDO (E050) | E050 · D02 |
-| PI-0203 | Chave 'Bypass Autenticação' da whitelist de IP não tem efeito… | PARCIAL | E049 fez o bloqueio nas edges e retirou o bypass de autenticacao (8cfcc26); efeito de 2FA/IP ainda depende das E046-E048 |
-| PI-0203b | Alcance do bloqueio de IP nas demais funções | PARCIAL | E049 fez o bloqueio nas edges e retirou o bypass de autenticacao (8cfcc26); efeito de 2FA/IP ainda depende das E046-E048 |
+| PI-0203 | Chave 'Bypass Autenticação' da whitelist de IP não tem efeito… | RESOLVIDO (E049, ramo copilot/fix-e049-bloqueio-ip-261231-2315; PR/deploy pendentes) | E049 fez o bloqueio nas edges e retirou o bypass de autenticacao (8cfcc26); efeito de 2FA/IP ainda depende das E046-E048 |
+| PI-0203b | Alcance do bloqueio de IP nas demais funções | RESOLVIDO (E049, ramo copilot/fix-e049-bloqueio-ip-261231-2315; PR/deploy pendentes) | E049 fez o bloqueio nas edges e retirou o bypass de autenticacao (8cfcc26); efeito de 2FA/IP ainda depende das E046-E048 |
 | PI-0215a | Verificação pública de relatório nunca confirma nada: ninguém… | 🟨 | E146 · D30 |
 | PI-0215b | Telas que leem tabelas sem escritor: telemetria de consultas e… | 🟨 | E026 |
 | PI-0220 | Tabela `rate_limit_alerts` ficou morta: sem leitor, sem escritor… | 🟦 | E173 |

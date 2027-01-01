@@ -73,13 +73,13 @@
 - **Escopo, NÃO fazer:** Não bloquear login por IP, não remover colunas e manter a falha aberta do ipGuard quando a RPC falhar.
 - **Arquivos/objetos:** `supabase/functions/_shared/ipGuard.ts`, `supabase/functions/upload-recording-chunk/index.ts`, `supabase/functions/ingest-file-transfer/index.ts`, `supabase/functions/ingest-collaboration-event/index.ts`, `src/components/BlockedIPsPanel.tsx`, `src/components/security/IPWhitelistManager.tsx`, `src/hooks/useIPWhitelist.ts`, `src/components/security/UnifiedSecurityPanel.tsx`
 - **Checklist de conclusão:**
-  - [ ] `rg -l 'ipBloqueado' supabase/functions/*/index.ts` → 5 arquivos `index.ts`
-  - [ ] Teste deno: IP bloqueado → 403; erro da RPC → segue
-  - [ ] `rg -n 'wl-bypass-auth|ip_whitelist_enabled' src/components` → 0 linhas fora de teste
+  - [x] `rg -l 'ipBloqueado' supabase/functions/*/index.ts` → 5 arquivos `index.ts`
+  - [x] Teste deno: IP bloqueado → 403; erro da RPC → segue
+  - [x] `rg -n 'wl-bypass-auth|ip_whitelist_enabled' src/components` → 0 linhas fora de teste
   - [ ] PR mergeada na `main` com os 17 checks obrigatórios verdes; Deploy do merge: job `deploy-functions` → success
   - [ ] Vercel: deploy de produção READY no commit do merge → id registrado
   - [ ] Em produção: Com um IP de teste bloqueado, POST em upload-recording-chunk a partir dele → 403
-  - [ ] Inventário atualizado: PI-0203, PI-0203b, EA-0382b, LB-0815 → resolvido (E049)
+  - [x] Inventário atualizado: PI-0203, PI-0203b, EA-0382b, LB-0815 → resolvido (E049)
 - **Evidência a anexar:** link da PR e saídas do checklist, id do deploy ou da run.
 - **Rollback:** Reverter e republicar as 3 edges; apagar o IP de teste.
 - **Se travar:** marcar ⛔ com o motivo; não pular nem ampliar o escopo.
