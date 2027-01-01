@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `72c80e7f7e` · branch `main` · 2027-01-01 23:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7cc2db9a27` · branch `main` · 2027-01-01 23:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -268,7 +268,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 210 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 212 arquivo(s)
 
 - `docs/contexto/supabase/functions/public/assert_company_access__1e3a0e24ae48d77c.sql`
 - `docs/contexto/supabase/functions/public/verify_audit_chain__d0f9956e7f092a47.sql`
@@ -309,6 +309,7 @@
 - `scripts/regras_negocio/generate.py`
 - `scripts/sql-tests/aceite-para-captura-de-tela.sql`
 - `scripts/sql-tests/assinatura-de-laudo.sql`
+- `scripts/sql-tests/e661-ponto-somente-dp.sql`
 - `scripts/sql-tests/recusa-chave-360.sql`
 - `scripts/supabase_snapshot/snapshot.py`
 - `sql/create_missing_rpcs.sql`
@@ -419,8 +420,7 @@
 - `supabase/migrations/20260712221249_6575793a-aedb-4453-976c-5442908c2c88.sql`
 - `supabase/migrations/20260712221350_e223ef83-4e39-49fb-9cd6-a2851658729d.sql`
 - `supabase/migrations/20260715180708_a1179abe-d769-4d5b-90d7-42b8d446e3ea.sql`
-- `supabase/migrations/20260715184443_aa4cd186-6f8a-45ce-ada4-7707b878b413.sql`
-- … +60 (lista completa em `context.json`)
+- … +62 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -551,6 +551,7 @@ Middleware matcher (Next.js): nenhum
 | grant | anon | insert | `password_reset_requests`, `policy_acknowledgments` |
 | grant | anon, authenticated | execute | `resolve_sso_provider`, `indicadores_360_sentinela`, `indicadores_360_sentinela` |
 | grant | authenticated | execute | `log_activity`, `has_role`, `has_permission`, `user_in_company`, `get_user_company_id`, `get_user_permissions`, `get_geo_blocking_info`, `get_ip_whitelist_info`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_blocked`, `ip_bypasses_rate_limit`, `has_permission`, `get_user_permissions`, `get_geo_blocking_info` … +30 |
+| grant | authenticated | insert, update, delete | `time_entries`, `employee_status`, `timesheets`, `attendance_records` |
 | grant | authenticated | select | `recent_activities`, `default_filters`, `latest_versions`, `slack_webhook_mttr`, `slack_delivery_events`, `latest_versions`, `latest_versions`, `geofence_events`, `geofence_states`, `departments`, `dlp_redaction_log`, `scim_tokens`, `sso_provider_domains`, `data_regions`, `company_region_history` … +16 |
 | grant | authenticated | select, insert | `activity_logs`, `entity_versions`, `report_signatures`, `live_view_audit`, `entity_versions`, `entity_versions`, `backup_probes`, `product_feedback` |
 | grant | authenticated | select, insert, delete | `forensic_case_events` |
@@ -558,7 +559,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select, insert, update, delete | `saved_filters`, `app_categories`, `saved_filters`, `slack_integrations`, `recording_sessions`, `recording_chunks`, `data_retention_policies`, `file_transfers`, `departments`, `sso_identity_providers`, `sso_group_role_mappings`, `company_regions`, `cost_rates`, `plan_rate_limits`, `company_rate_limit_overrides` … +9 |
 | grant | authenticated | select, update | `coaching_nudges` |
 | grant | authenticated | select, update, delete | `slack_notification_dlq` |
-| grant | authenticated, anon, service_role | execute | `has_role` |
+| grant | authenticated, anon, service_role | execute | `has_role`, `ponto_somente_dp` |
 | grant | authenticated, service_role | execute | `get_user_company_id`, `user_in_company`, `get_user_permissions`, `is_country_blocked`, `get_geo_blocking_info`, `has_role`, `get_user_company_id`, `user_in_company`, `log_activity`, `record_violation_action`, `get_user_permissions`, `has_permission`, `verify_audit_chain`, `verify_audit_chain`, `audit_chain_status` … +15 |
 | grant | authenticated, service_role | select | `activities`, `violations`, `compliance_frameworks`, `compliance_controls` |
 | grant | authenticated, service_role | select, insert, update, delete | `sensitive_keywords`, `productivity_metrics`, `report_logs`, `rate_limit_alerts`, `sync_logs`, `compliance_evidence` |
@@ -566,7 +567,7 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role | execute | `exec_sql`, `cleanup_expired_webauthn_challenges`, `cleanup_rate_limit_logs`, `create_monthly_partition`, `check_rate_limit`, `cleanup_expired_webauthn_challenges`, `cleanup_rate_limit_logs`, `create_monthly_partition`, `check_rate_limit`, `is_ip_blocked`, `is_ip_whitelisted`, `ip_bypasses_rate_limit`, `get_ip_whitelist_info`, `is_country_blocked`, `get_geo_blocking_info` … +11 |
 | grant | service_role | select | `slack_webhook_mttr`, `cron_secrets`, `rate_limit_buckets`, `indicadores_360_leituras` |
 | grant | service_role, postgres | execute | `cleanup_slack_dlq_old_items` |
-| revoke | PUBLIC | all | `redact_audit_log_pii`, `verify_audit_chain`, `verify_audit_chain`, `audit_chain_status`, `resolve_sso_provider`, `assert_company_access`, `indicadores_360_sentinela`, `indicadores_360_sentinela`, `indicadores_360_vigia` |
+| revoke | PUBLIC | all | `redact_audit_log_pii`, `verify_audit_chain`, `verify_audit_chain`, `audit_chain_status`, `resolve_sso_provider`, `assert_company_access`, `indicadores_360_sentinela`, `indicadores_360_sentinela`, `indicadores_360_vigia`, `ponto_somente_dp` |
 | revoke | PUBLIC | execute | `is_company_admin` |
 | revoke | PUBLIC, anon | all | `create_scim_token`, `revoke_scim_token`, `resolve_storage_region`, `get_company_finops`, `snapshot_company_finops`, `edr_violacoes_correlacionaveis`, `edr_resumo` |
 | revoke | PUBLIC, anon | execute | `has_role`, `has_permission`, `user_in_company`, `get_user_company_id`, `get_user_permissions`, `get_geo_blocking_info`, `get_ip_whitelist_info`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_blocked`, `ip_bypasses_rate_limit`, `has_permission`, `get_user_permissions`, `preenche_company_id_do_chamador` |

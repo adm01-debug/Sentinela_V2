@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `72c80e7f7e` · branch `main` · 2027-01-01 23:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7cc2db9a27` · branch `main` · 2027-01-01 23:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -732,6 +732,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `edr_expurgar_antigas` | janela_minima_30_dias | `supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql` |
 | `monitoring_policies_protege_conteudo` | politica publicada ou aceita nao pode mudar conteudo; publique uma versao nova | `supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql` |
 | `revogar_aceite_captura` | consentimento nao encontrado ou sem permissao | `supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql` |
+| `ponto_somente_dp` | O registro de ponto agora e feito no Departamento Pessoal (DP). O Sentinela mantem apenas o historico, somente leitura. | `supabase/migrations/20270103120000_e661_ponto_somente_dp.sql` |
 | `volta_aceite_para_captura_de_tela_bloqueio` | volta bloqueada: monitoring_policy_consents tem linhas | `supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql` |
 | `volta_aceite_para_captura_de_tela_bloqueio` | volta bloqueada: monitoring_policies tem linhas | `supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql` |
 | `volta_aceite_para_captura_de_tela_bloqueio` | volta bloqueada: screen_captures tem captura vinculada a aceite | `supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql` |
@@ -946,7 +947,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `busy` | compara | `src/hooks/useMonitoringPage.ts` |
 | `status` | `cancelled` | escreve | `src/hooks/useDsarRequests.ts`<br>`src/hooks/usePlanChangeRequests.ts` |
 | `status` | `closed` | compara, filtra | `src/components/admin/ForensicCasesTab.tsx`<br>`src/hooks/useForensicCases.ts` |
-| `status` | `completed` | compara, escreve, filtra | `seed/generate_time_entries.cjs`<br>`src/components/ScreenCapturesCard.tsx`<br>`src/components/dashboard/DashboardOperationalWidgets.tsx`<br>`src/hooks/useReportsPage.ts`<br>`src/pages/AttendancePage.tsx`<br>… +5 |
+| `status` | `completed` | compara, escreve, filtra | `seed/generate_time_entries.cjs`<br>`src/components/ScreenCapturesCard.tsx`<br>`src/components/dashboard/DashboardOperationalWidgets.tsx`<br>`src/hooks/useReportsPage.ts`<br>`src/pages/AttendancePage.tsx`<br>… +3 |
 | `status` | `compliant` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/CompliancePage.tsx` |
 | `status` | `configured` | compara | `src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
 | `status` | `connecting` | compara | `src/pages/LiveViewPage.tsx` |
@@ -989,9 +990,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `not_found` | compara | `src/pages/VerifyReportPage.tsx` |
 | `status` | `not_met` | compara | `src/hooks/useComplianceFrameworks.ts` |
 | `status` | `number` | compara | `supabase/functions/slack-dlq-replay/replayRules.ts` |
-| `status` | `offline` | compara, escreve | `src/hooks/useMonitoringPage.ts`<br>`src/pages/TimeClockPage.tsx` |
+| `status` | `offline` | compara | `src/hooks/useMonitoringPage.ts` |
 | `status` | `ok` | compara, escreve | `src/hooks/useDisasterRecovery.ts`<br>`src/pages/admin/DisasterRecoveryPage.tsx`<br>`src/pages/admin/IceDiagnosticsPage.tsx` |
-| `status` | `online` | compara, escreve, filtra | `src/hooks/useActiveEmployees.ts`<br>`src/hooks/useMonitoringPage.ts`<br>`src/pages/TimeClockPage.tsx` |
+| `status` | `online` | compara, escreve, filtra | `src/hooks/useActiveEmployees.ts`<br>`src/hooks/useMonitoringPage.ts` |
 | `status` | `open` | compara, escreve | `src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx`<br>`src/pages/ViolationsPage.tsx`<br>… +2 |
 | `status` | `operational` | escreve | `src/components/dashboard/SystemStatusWidget.tsx`<br>`src/hooks/useDashboardWidgets.ts` |
 | `status` | `partial` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/admin/IceDiagnosticsPage.tsx` |
@@ -2833,8 +2834,6 @@ _nenhum item encontrado_
 | `return { start: subDays(now, 30), end: now };` | `src/pages/AttendancePage.tsx` |
 | `const startDate = format(subDays(new Date(), 7), "yyyy-MM-dd");` | `src/pages/EmployeeDetailPage.tsx` |
 | `return { start: subDays(now, 30), end: now };` | `src/pages/HoursTrackingPage.tsx` |
-| `periodEnd = endOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });` | `src/pages/TimesheetsPage.tsx` |
-| `periodStart = startOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });` | `src/pages/TimesheetsPage.tsx` |
 | `const from = searchParams.get("de") ?? format(subDays(new Date(), 30), "yyyy-MM-dd");` | `src/pages/admin/AcknowledgmentReportPage.tsx` |
 | `const cutoff24h = subHours(new Date(), 24);` | `src/pages/admin/DisputeEscalationAuditPage.tsx` |
 | `const from = searchParams.get("de") ?? format(subDays(new Date(), 30), "yyyy-MM-dd");` | `src/pages/admin/DisputeMetricsPage.tsx` |
@@ -3134,6 +3133,7 @@ _nenhum item encontrado_
 | Erro no processamento | `src/components/geofence/PolygonUpload.tsx` |
 | Formato de coordenadas inválido. Use um array de [longitude, latitude] ou GeoJSON (Polygon). | `src/components/geofence/PolygonUpload.tsx` |
 | O polígono deve ter pelo menos 3 pontos. | `src/components/geofence/PolygonUpload.tsx` |
+| ; import { Button } from  | `src/components/ponto/PontoNoDp.tsx` |
 | Erro ao atualizar | `src/components/productivity/AppCategoryManager.tsx` |
 | Erro ao salvar | `src/components/productivity/AppCategoryManager.tsx` |
 | >             {errors.confirmPassword}           </p>         )}       </div>        <div className= | `src/components/security/ChangePasswordForm.tsx` |
@@ -3301,8 +3301,7 @@ _nenhum item encontrado_
 | Erro ao rejeitar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Request not found | `src/hooks/usePasswordResetRequests.ts` |
-| Entre na sua conta para solicitar mudança de plano. | `src/hooks/usePlanChangeRequests.ts` |
-| … +331 linhas — lista completa em `context.json` | |
+| … +327 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3352,7 +3351,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2821 testes em 252 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2834 testes em 253 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3416,6 +3415,7 @@ _nenhum item encontrado_
 | `desktop-agent/src/services/liveViewProtocol.test.ts` | 13 | liveViewProtocol.parseHandshake · aceita o contrato completo devolvido pela edge · recusa contrato sem canal, sem realtime ou sem agente · usa os limites padrao quando a edge nao informa … |
 | `e2e/login-real.spec.ts` | 13 | login real · 1. admin entra com senha e segundo fator e abre a tela de papeis · 2. usuario comum entra e chega ao painel das telas do papel · 3. admin chega a visualizacao ao vivo … |
 | `src/test/credenciais-falham-explicito.test.ts` | 13 | credencial ausente nao vira sucesso · nenhuma funcao grava o texto de erro do OCR como se fosse texto extraido · as funcoes que dependem da credencial consultam o helper · escalate-dispute-sla reporta a falta da chave em vez de recusar o ciclo … |
+| `src/test/e661-ponto-dp.test.tsx` | 13 | E661 - ponto somente no Departamento Pessoal · aviso PontoNoDp · sem VITE_DP_PONTO_URL usa o endereco padrao do ponto do DP · com VITE_DP_PONTO_URL configurada usa a configurada … |
 | `src/test/routes.test.ts` | 13 | Route Configuration · should have ${ALL_ROUTES.length} routes defined · route ${route} should start with / · route ${route} should not have trailing slash … |
 | `desktop-agent/src/services/onboarding.test.ts` | 12 | pendingPermissionSteps · nao pede nada fora do macOS · nao pede nada quando ja esta pronto · lista tela antes de acessibilidade … |
 | `src/test/osm-map.test.tsx` | 12 | OsmMap · valida coordenadas dentro do intervalo do Web Mercator · projeta o centro do mundo no meio da imagem de tiles · escolhe o zoom para caber todos os marcadores … |
@@ -3827,6 +3827,7 @@ _nenhum item encontrado_
 | ocupacao vai desenhar depois — antes o formulario exibia apenas JSON. | `src/components/geofence/PolygonPreview.tsx` |
 | Basic coordinate validation | `src/components/geofence/PolygonUpload.tsx` |
 | Closure validation | `src/components/geofence/PolygonUpload.tsx` |
+| O Sentinela mantém apenas o histórico (somente leitura). | `src/components/ponto/PontoNoDp.tsx` |
 | * Offset (em segundos desde o início) para o qual o player deve saltar. */ | `src/components/recordings/RecordingPlayer.tsx` |
 | Permission Request Button */} | `src/components/security/NotificationSettings.tsx` |
 | guarda o que foi digitado. internalValue apenas espelha para o | `src/components/ui/input.tsx` |
@@ -4080,5 +4081,4 @@ _nenhum item encontrado_
 | longa teria dado apagado pela regra global mais curta. | `supabase/functions/expire-recordings/retention.ts` |
 | e recusada — e a copia do titular deixa rastro na fila legal, com prazo. | `supabase/functions/export-data/exportRules.ts` |
 | exportaveis tem company_id; quem nao tem empresa ve apenas as linhas | `supabase/functions/export-data/index.ts` |
-| Corpo invalido nao pode derrubar a chamada: sem tipos vai a regra padrao. | `supabase/functions/generate-insights/index.ts` |
-| … +158 linhas — lista completa em `context.json` | |
+| … +159 linhas — lista completa em `context.json` | |

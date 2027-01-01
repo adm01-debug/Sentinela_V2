@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "72c80e7f7ef860fdcb561bd695640a0a8799e527",
+  "sha": "7cc2db9a27eae8b47db84ae2ce04bb19c5b5194d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 23:15 UTC",
-  "files_total": 2573,
-  "code_files": 1882,
-  "code_lines": 287100
+  "generated_at": "2027-01-01 23:25 UTC",
+  "files_total": 2578,
+  "code_files": 1887,
+  "code_lines": 287635
  },
  "version": "1.3.2",
- "facts_hash": "1ede3135ba851a72",
+ "facts_hash": "7643e066227a8580",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,8 +270,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 807,
-   ".tsx": 512,
-   ".sql": 506,
+   ".tsx": 514,
+   ".sql": 509,
    ".mjs": 43,
    ".py": 6,
    ".js": 5,
@@ -30478,6 +30478,7 @@
    "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql",
    "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql",
    "supabase/migrations/20270102140000_e236_sync_diaria_dados_mestres.sql",
+   "supabase/migrations/20270103120000_e661_ponto_somente_dp.sql",
    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
@@ -30485,6 +30486,7 @@
    "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
    "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql",
    "supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql",
+   "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -33898,6 +33900,54 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ponto_somente_dp",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20270103120000_e661_ponto_somente_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ponto_somente_dp",
+    "objkind": "function",
+    "roles": "authenticated, anon, service_role",
+    "src": "supabase/migrations/20270103120000_e661_ponto_somente_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "time_entries",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "employee_status",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "timesheets",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "attendance_records",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql"
    }
   ],
   "raises": [
@@ -34045,6 +34095,11 @@
     "function": "revogar_aceite_captura",
     "msg": "consentimento nao encontrado ou sem permissao",
     "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "function": "ponto_somente_dp",
+    "msg": "O registro de ponto agora e feito no Departamento Pessoal (DP). O Sentinela mantem apenas o historico, somente leitura.",
+    "src": "supabase/migrations/20270103120000_e661_ponto_somente_dp.sql"
    },
    {
     "function": "volta_aceite_para_captura_de_tela_bloqueio",
@@ -34461,7 +34516,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 31
    },
    {
     "path": "/calendar",
@@ -34470,7 +34525,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 25
    },
    {
     "path": "/compliance",
@@ -34549,7 +34604,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 28
    },
    {
     "path": "/integrations",
@@ -34693,7 +34748,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 23
    },
    {
     "path": "/timesheets",
@@ -34702,7 +34757,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 28
    },
    {
     "path": "/verify-report",
@@ -38131,7 +38186,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 259,
+  "components_count": 260,
   "hooks": [
    {
     "name": "useContacts",
@@ -39932,7 +39987,7 @@
   {
    "module": "e2e",
    "files": 8,
-   "lines": 956,
+   "lines": 974,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39973,8 +40028,8 @@
   },
   {
    "module": "scripts",
-   "files": 66,
-   "lines": 19789,
+   "files": 67,
+   "lines": 20126,
    "tables": [
     "a",
     "agent_keys",
@@ -40127,6 +40182,7 @@
     "scripts/sql-tests/departamento-normalizado.sql",
     "scripts/sql-tests/dsar-requests.sql",
     "scripts/sql-tests/e236-sync-diaria.sql",
+    "scripts/sql-tests/e661-ponto-somente-dp.sql",
     "scripts/sql-tests/escopo-logs-volume.sql",
     "scripts/sql-tests/filtro-padrao-unico.sql",
     "scripts/sql-tests/limpezas-fora-da-agenda.sql",
@@ -40204,8 +40260,8 @@
   },
   {
    "module": "src/components",
-   "files": 259,
-   "lines": 38037,
+   "files": 260,
+   "lines": 38079,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40977,7 +41033,7 @@
   {
    "module": "src/pages",
    "files": 144,
-   "lines": 43106,
+   "lines": 42880,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41304,8 +41360,8 @@
   },
   {
    "module": "src/test",
-   "files": 162,
-   "lines": 25767,
+   "files": 163,
+   "lines": 25979,
    "tables": [
     "application_rules",
     "badges",
@@ -41407,6 +41463,7 @@
     "src/test/dlp-fingerprints.test.tsx",
     "src/test/dlp-redaction-log.test.tsx",
     "src/test/dsar-requests.test.tsx",
+    "src/test/e661-ponto-dp.test.tsx",
     "src/test/edge-cases-advanced.test.ts",
     "src/test/edge-function-dashboard-metricas.test.tsx",
     "src/test/edge-functions.test.ts",
@@ -41443,8 +41500,7 @@
     "src/test/integration-mining-wiring.test.ts",
     "src/test/integrations-health-edges.test.tsx",
     "src/test/internet-access-rules-contract.test.tsx",
-    "src/test/keyboard-shortcuts-dialog.test.tsx",
-    "src/test/keystroke-details.test.tsx"
+    "src/test/keyboard-shortcuts-dialog.test.tsx"
    ]
   },
   {
@@ -41864,8 +41920,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 207,
-   "lines": 20094,
+   "files": 208,
+   "lines": 20194,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41956,8 +42012,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 7,
-   "lines": 514,
+   "files": 8,
+   "lines": 566,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41970,7 +42026,8 @@
     "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
     "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
     "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql",
-    "supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql"
+    "supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql",
+    "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql"
    ]
   }
  ],
@@ -42585,9 +42642,6 @@
    "employee_status": {
     "select": [
      "src/hooks/useActiveEmployees.ts",
-     "src/pages/TimeClockPage.tsx"
-    ],
-    "upsert": [
      "src/pages/TimeClockPage.tsx"
     ]
    },
@@ -43730,24 +43784,11 @@
      "src/pages/AttendancePage.tsx",
      "src/pages/HoursTrackingPage.tsx",
      "src/pages/ProjectsPage.tsx",
-     "src/pages/TimeClockPage.tsx",
-     "src/pages/TimesheetsPage.tsx"
-    ],
-    "insert": [
-     "src/pages/TimeClockPage.tsx"
-    ],
-    "update": [
      "src/pages/TimeClockPage.tsx"
     ]
    },
    "timesheets": {
     "select": [
-     "src/pages/TimesheetsPage.tsx"
-    ],
-    "upsert": [
-     "src/pages/TimesheetsPage.tsx"
-    ],
-    "update": [
      "src/pages/TimesheetsPage.tsx"
     ]
    },
@@ -44973,17 +45014,12 @@
     "dias_padrao"
    ],
    "time_entries": [
-    "break_minutes",
     "clock_in",
     "clock_out",
     "duration_minutes",
     "employee_id",
-    "id",
     "project_id",
     "status"
-   ],
-   "timesheets": [
-    "id"
    ],
    "user_companies": [
     "company_id",
@@ -45493,6 +45529,9 @@
    ],
    "VITE_C": [
     "scripts/ai-context/cenarios.mjs"
+   ],
+   "VITE_DP_PONTO_URL": [
+    "src/components/ponto/PontoNoDp.tsx"
    ],
    "VITE_FEATURE_X": [
     "scripts/ai-context/cenarios.mjs"
@@ -49555,6 +49594,10 @@
     "msg": "O polígono deve ter pelo menos 3 pontos."
    },
    {
+    "file": "src/components/ponto/PontoNoDp.tsx",
+    "msg": ";\nimport { Button } from "
+   },
+   {
     "file": "src/components/productivity/AppCategoryManager.tsx",
     "msg": "Erro ao atualizar"
    },
@@ -50693,26 +50736,6 @@
    {
     "file": "src/pages/SmartRecommendationsPage.tsx",
     "msg": ";\nimport { Badge } from "
-   },
-   {
-    "file": "src/pages/TimeClockPage.tsx",
-    "msg": "Erro ao fazer clock-in"
-   },
-   {
-    "file": "src/pages/TimeClockPage.tsx",
-    "msg": "Erro ao fazer clock-out"
-   },
-   {
-    "file": "src/pages/TimesheetsPage.tsx",
-    "msg": "Nenhum registro de ponto encontrado no período"
-   },
-   {
-    "file": "src/pages/TimesheetsPage.tsx",
-    "msg": "Não foi possível aprovar a folha"
-   },
-   {
-    "file": "src/pages/TimesheetsPage.tsx",
-    "msg": "Não foi possível gerar as folhas de ponto"
    },
    {
     "file": "src/pages/TrendForecastPage.tsx",
@@ -51909,6 +51932,10 @@
    {
     "file": "src/components/geofence/PolygonUpload.tsx",
     "text": "Closure validation"
+   },
+   {
+    "file": "src/components/ponto/PontoNoDp.tsx",
+    "text": "O Sentinela mantém apenas o histórico (somente leitura)."
    },
    {
     "file": "src/components/recordings/RecordingPlayer.tsx",
@@ -67101,30 +67128,6 @@
     "file": "src/pages/TimeClockPage.tsx",
     "field": "status",
     "value": "active",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/TimeClockPage.tsx",
-    "field": "status",
-    "value": "online",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/TimeClockPage.tsx",
-    "field": "status",
-    "value": "completed",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/TimeClockPage.tsx",
-    "field": "status",
-    "value": "offline",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/TimeClockPage.tsx",
-    "field": "status",
-    "value": "active",
     "kind": "filtra"
    },
    {
@@ -67137,18 +67140,6 @@
     "file": "src/pages/TimesheetsPage.tsx",
     "field": "status",
     "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/TimesheetsPage.tsx",
-    "field": "status",
-    "value": "approved",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/TimesheetsPage.tsx",
-    "field": "status",
-    "value": "pending",
     "kind": "compara"
    },
    {
@@ -67156,18 +67147,6 @@
     "field": "status",
     "value": "approved",
     "kind": "compara"
-   },
-   {
-    "file": "src/pages/TimesheetsPage.tsx",
-    "field": "status",
-    "value": "pending",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/TimesheetsPage.tsx",
-    "field": "status",
-    "value": "completed",
-    "kind": "filtra"
    },
    {
     "file": "src/pages/VerifyReportPage.tsx",
@@ -70972,14 +70951,6 @@
    {
     "file": "src/pages/HoursTrackingPage.tsx",
     "line": "return { start: subDays(now, 30), end: now };"
-   },
-   {
-    "file": "src/pages/TimesheetsPage.tsx",
-    "line": "periodEnd = endOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });"
-   },
-   {
-    "file": "src/pages/TimesheetsPage.tsx",
-    "line": "periodStart = startOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });"
    },
    {
     "file": "src/pages/admin/AcknowledgmentReportPage.tsx",
@@ -75756,6 +75727,58 @@
    {
     "file": "src/test/dsar-requests.test.tsx",
     "name": "filtro "
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "E661 - ponto somente no Departamento Pessoal"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "aviso PontoNoDp"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "sem VITE_DP_PONTO_URL usa o endereco padrao do ponto do DP"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "com VITE_DP_PONTO_URL configurada usa a configurada"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "mostra a orientacao do DP e o link seguro em nova aba"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "respeita VITE_DP_PONTO_URL no link"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "TimeClockPage vira historico somente leitura"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "nao oferece botao de entrada nem de saida"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "mostra o aviso do DP, o link e o quadro de status com o historico"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "TimesheetsPage vira historico somente leitura"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "nao oferece gerar folha nem aprovar folha"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "mostra o aviso do DP e o historico da folha"
+   },
+   {
+    "file": "src/test/e661-ponto-dp.test.tsx",
+    "name": "mantem o estado vazio sem folhas"
    },
    {
     "file": "src/test/edge-cases-advanced.test.ts",
@@ -90246,6 +90269,11 @@
     "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
    },
    {
+    "function": "ponto_somente_dp",
+    "msg": "O registro de ponto agora e feito no Departamento Pessoal (DP). O Sentinela mantem apenas o historico, somente leitura.",
+    "src": "supabase/migrations/20270103120000_e661_ponto_somente_dp.sql"
+   },
+   {
     "function": "volta_aceite_para_captura_de_tela_bloqueio",
     "msg": "volta bloqueada: monitoring_policy_consents tem linhas",
     "src": "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql"
@@ -91643,11 +91671,9 @@
       "compara:src/hooks/useReportsPage.ts",
       "compara:src/pages/ReportDetailPage.tsx",
       "escreve:seed/generate_time_entries.cjs",
-      "escreve:src/pages/TimeClockPage.tsx",
       "escreve:supabase/functions/generate-report/index.ts",
       "filtra:src/pages/AttendancePage.tsx",
-      "filtra:src/pages/HoursTrackingPage.tsx",
-      "filtra:src/pages/TimesheetsPage.tsx"
+      "filtra:src/pages/HoursTrackingPage.tsx"
      ],
      "allowed": [
       "compara:src/pages/Settings.tsx",
@@ -91668,7 +91694,6 @@
       "escreve:src/hooks/useEmployeesPage.ts",
       "escreve:src/hooks/useSubscription.ts",
       "escreve:src/pages/EmployeeCreatePage.tsx",
-      "escreve:src/pages/TimeClockPage.tsx",
       "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
       "escreve:supabase/functions/live-view-agent/index.ts",
       "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts",
@@ -91755,7 +91780,6 @@
       "escreve:src/hooks/useOvertimeNotifications.ts",
       "escreve:src/hooks/usePasswordResetRequests.ts",
       "escreve:src/hooks/useReportsPage.ts",
-      "escreve:src/pages/TimesheetsPage.tsx",
       "escreve:src/types/analytics.types.ts",
       "escreve:src/types/attachment.ts",
       "escreve:src/types/report.types.ts",
@@ -91782,7 +91806,6 @@
       "escreve:src/hooks/usePasswordResetRequests.ts",
       "escreve:src/hooks/useWhatsAppIntegrationPage.ts",
       "escreve:src/hooks/useWorkSchedulesPage.ts",
-      "escreve:src/pages/TimesheetsPage.tsx",
       "escreve:supabase/functions/sync-whatsapp-templates/templateRules_test.ts"
      ],
      "rejected": [
@@ -91860,7 +91883,6 @@
      "online": [
       "compara:src/hooks/useMonitoringPage.ts",
       "escreve:src/hooks/useMonitoringPage.ts",
-      "escreve:src/pages/TimeClockPage.tsx",
       "filtra:src/hooks/useActiveEmployees.ts"
      ],
      "archived": [
@@ -91959,8 +91981,7 @@
       "compara:src/pages/LiveViewPage.tsx"
      ],
      "offline": [
-      "compara:src/hooks/useMonitoringPage.ts",
-      "escreve:src/pages/TimeClockPage.tsx"
+      "compara:src/hooks/useMonitoringPage.ts"
      ],
      "SUBSCRIBED": [
       "compara:src/hooks/useRealtime.ts"
@@ -95457,6 +95478,7 @@
    "scripts/regras_negocio/generate.py",
    "scripts/sql-tests/aceite-para-captura-de-tela.sql",
    "scripts/sql-tests/assinatura-de-laudo.sql",
+   "scripts/sql-tests/e661-ponto-somente-dp.sql",
    "scripts/sql-tests/recusa-chave-360.sql",
    "scripts/supabase_snapshot/snapshot.py",
    "sql/create_missing_rpcs.sql",
@@ -95627,6 +95649,7 @@
    "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
    "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql",
    "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql",
+   "supabase/migrations/20270103120000_e661_ponto_somente_dp.sql",
    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql"
   ],
   "security_definer_fns": [
@@ -98964,6 +98987,54 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ponto_somente_dp",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20270103120000_e661_ponto_somente_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ponto_somente_dp",
+    "objkind": "function",
+    "roles": "authenticated, anon, service_role",
+    "src": "supabase/migrations/20270103120000_e661_ponto_somente_dp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "time_entries",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "employee_status",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "timesheets",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "attendance_records",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql"
    }
   ],
   "guards": [
@@ -103515,7 +103586,7 @@
   },
   "e2e/layout.spec.ts": {
    "path": "e2e/layout.spec.ts",
-   "lines": 331,
+   "lines": 349,
    "is_test": true,
    "params": [
     {
@@ -105308,6 +105379,11 @@
    "temporal": [
     "and timeout = 180000) from public.pedidos),"
    ]
+  },
+  "scripts/sql-tests/e661-ponto-somente-dp.sql": {
+   "path": "scripts/sql-tests/e661-ponto-somente-dp.sql",
+   "lines": 337,
+   "uses_service_role": true
   },
   "scripts/sql-tests/escopo-logs-volume.sql": {
    "path": "scripts/sql-tests/escopo-logs-volume.sql",
@@ -107892,6 +107968,24 @@
    "lines": 143,
    "exports": [
     "function OnboardingChecklist"
+   ]
+  },
+  "src/components/ponto/PontoNoDp.tsx": {
+   "path": "src/components/ponto/PontoNoDp.tsx",
+   "lines": 42,
+   "exports": [
+    "const DP_PONTO_URL_PADRAO",
+    "function getDpPontoUrl",
+    "function PontoNoDp"
+   ],
+   "env": [
+    "VITE_DP_PONTO_URL"
+   ],
+   "errors": [
+    ";\nimport { Button } from "
+   ],
+   "rule_comments": [
+    "O Sentinela mantém apenas o histórico (somente leitura)."
    ]
   },
   "src/components/productivity/AppCategoryManager.tsx": {
@@ -121176,7 +121270,7 @@
   },
   "src/pages/AttendancePage.tsx": {
    "path": "src/pages/AttendancePage.tsx",
-   "lines": 561,
+   "lines": 566,
    "exports": [
     "default AttendancePage"
    ],
@@ -121319,7 +121413,7 @@
   },
   "src/pages/CalendarPage.tsx": {
    "path": "src/pages/CalendarPage.tsx",
-   "lines": 277,
+   "lines": 280,
    "exports": [
     "function CalendarPage"
    ],
@@ -121652,7 +121746,7 @@
   },
   "src/pages/HoursTrackingPage.tsx": {
    "path": "src/pages/HoursTrackingPage.tsx",
-   "lines": 341,
+   "lines": 344,
    "exports": [
     "default HoursTrackingPage"
    ],
@@ -122282,7 +122376,7 @@
   },
   "src/pages/TimeClockPage.tsx": {
    "path": "src/pages/TimeClockPage.tsx",
-   "lines": 481,
+   "lines": 377,
    "exports": [
     "default TimeClockPage"
    ],
@@ -122298,22 +122392,6 @@
     {
      "table": "time_entries",
      "op": "select"
-    },
-    {
-     "table": "time_entries",
-     "op": "insert"
-    },
-    {
-     "table": "employee_status",
-     "op": "upsert"
-    },
-    {
-     "table": "time_entries",
-     "op": "update"
-    },
-    {
-     "table": "employee_status",
-     "op": "upsert"
     }
    ],
    "table_cols": {
@@ -122327,38 +122405,13 @@
     ],
     "time_entries": [
      "clock_out",
-     "id",
      "status"
     ]
    },
    "channels": [
     "employee-status-changes"
    ],
-   "errors": [
-    "Erro ao fazer clock-in",
-    "Erro ao fazer clock-out"
-   ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "online",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "offline",
-     "kind": "escreve"
-    },
     {
      "field": "status",
      "value": "active",
@@ -122373,7 +122426,7 @@
   },
   "src/pages/TimesheetsPage.tsx": {
    "path": "src/pages/TimesheetsPage.tsx",
-   "lines": 356,
+   "lines": 223,
    "exports": [
     "default TimesheetsPage"
    ],
@@ -122381,72 +122434,19 @@
     {
      "table": "timesheets",
      "op": "select"
-    },
-    {
-     "table": "time_entries",
-     "op": "select"
-    },
-    {
-     "table": "timesheets",
-     "op": "upsert"
-    },
-    {
-     "table": "timesheets",
-     "op": "update"
     }
-   ],
-   "table_cols": {
-    "time_entries": [
-     "break_minutes",
-     "clock_in",
-     "duration_minutes",
-     "employee_id",
-     "status"
-    ],
-    "timesheets": [
-     "id"
-    ]
-   },
-   "errors": [
-    "Nenhum registro de ponto encontrado no período",
-    "Não foi possível aprovar a folha",
-    "Não foi possível gerar as folhas de ponto"
    ],
    "status_values": [
     {
      "field": "status",
      "value": "pending",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "approved",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pending",
      "kind": "compara"
     },
     {
      "field": "status",
      "value": "approved",
      "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "filtra"
     }
-   ],
-   "temporal": [
-    "periodEnd = endOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });",
-    "periodStart = startOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });"
    ]
   },
   "src/pages/TrendForecastPage.tsx": {
@@ -126590,6 +126590,26 @@
     "em atendimento NAO marca data de desfecho",
     "atendido marca data e guarda a prova",
     "filtro "
+   ]
+  },
+  "src/test/e661-ponto-dp.test.tsx": {
+   "path": "src/test/e661-ponto-dp.test.tsx",
+   "lines": 212,
+   "is_test": true,
+   "tests": [
+    "E661 - ponto somente no Departamento Pessoal",
+    "aviso PontoNoDp",
+    "sem VITE_DP_PONTO_URL usa o endereco padrao do ponto do DP",
+    "com VITE_DP_PONTO_URL configurada usa a configurada",
+    "mostra a orientacao do DP e o link seguro em nova aba",
+    "respeita VITE_DP_PONTO_URL no link",
+    "TimeClockPage vira historico somente leitura",
+    "nao oferece botao de entrada nem de saida",
+    "mostra o aviso do DP, o link e o quadro de status com o historico",
+    "TimesheetsPage vira historico somente leitura",
+    "nao oferece gerar folha nem aprovar folha",
+    "mostra o aviso do DP e o historico da folha",
+    "mantem o estado vazio sem folhas"
    ]
   },
   "src/test/edge-cases-advanced.test.ts": {
@@ -143730,6 +143750,11 @@
    "path": "supabase/migrations/20270102140000_e236_sync_diaria_dados_mestres.sql",
    "lines": 161
   },
+  "supabase/migrations/20270103120000_e661_ponto_somente_dp.sql": {
+   "path": "supabase/migrations/20270103120000_e661_ponto_somente_dp.sql",
+   "lines": 100,
+   "uses_service_role": true
+  },
   "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql": {
    "path": "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "lines": 42
@@ -143761,13 +143786,47 @@
   "supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql": {
    "path": "supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql",
    "lines": 31
+  },
+  "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql": {
+   "path": "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql",
+   "lines": 52
   }
  },
  "git": {
-  "sha": "72c80e7f7ef860fdcb561bd695640a0a8799e527",
+  "sha": "7cc2db9a27eae8b47db84ae2ce04bb19c5b5194d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "7cc2db9a2",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(ponto): E661 ponto somente no DP e Sentinela vira historico somente leitura (#1117)",
+    "files": [
+     ".env.example",
+     ".env.local.example",
+     ".env.production.example",
+     "e2e/layout.spec.ts",
+     "scripts/sql-tests/README.md",
+     "scripts/sql-tests/e661-ponto-somente-dp.sql",
+     "src/components/ponto/PontoNoDp.tsx",
+     "src/constants/route-names.ts",
+     "src/i18n/locales/de.json",
+     "src/i18n/locales/en.json",
+     "src/i18n/locales/es.json",
+     "src/i18n/locales/fr.json",
+     "src/i18n/locales/it.json",
+     "src/i18n/locales/pt.json",
+     "src/pages/AttendancePage.tsx",
+     "src/pages/CalendarPage.tsx",
+     "src/pages/HoursTrackingPage.tsx",
+     "src/pages/TimeClockPage.tsx",
+     "src/pages/TimesheetsPage.tsx",
+     "src/test/e661-ponto-dp.test.tsx",
+     "supabase/migrations/20270103120000_e661_ponto_somente_dp.sql",
+     "supabase/rollbacks/20270103120000_e661_ponto_somente_dp.volta.sql"
+    ]
+   },
    {
     "sha": "72c80e7f7",
     "date": "2027-01-01",
@@ -144265,20 +144324,6 @@
     "files": [
      "docs/garimpo/INVENTARIO.md"
     ]
-   },
-   {
-    "sha": "99dd019d9",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): Enviar Teste passa a enviar de verdade (#1067)",
-    "files": [
-     "src/components/AlertSettingsPanel.tsx",
-     "src/hooks/__tests__/useAlertSettings.test.tsx",
-     "src/hooks/useAlertSettings.ts",
-     "supabase/functions/send-email-notification/emailRules.ts",
-     "supabase/functions/send-email-notification/emailRules_test.ts",
-     "supabase/functions/send-email-notification/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -144289,6 +144334,18 @@
    [
     "docs/auditoria-design/PLANO-150.md",
     3
+   ],
+   [
+    "scripts/sql-tests/README.md",
+    2
+   ],
+   [
+    "src/pages/AttendancePage.tsx",
+    2
+   ],
+   [
+    "src/pages/TimesheetsPage.tsx",
+    2
    ],
    [
     "src/pages/FontesSincronizacaoPage.tsx",
@@ -144348,18 +144405,6 @@
    ],
    [
     "src/pages/admin/RetentionPoliciesPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/ScreenCapturePrivacyPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/ThreatIntelPage.tsx",
-    2
-   ],
-   [
-    "src/pages/dev/DesignSystemPage.tsx",
     2
    ]
   ]
