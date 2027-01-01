@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "41a8f7748b767452de5dfc2f72d4ffe5566868c5",
+  "sha": "6445fd1259e825f27fb9336b9285c4dc3fd33196",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 09:49 UTC",
-  "files_total": 2561,
-  "code_files": 1873,
-  "code_lines": 284952
+  "generated_at": "2027-01-01 10:08 UTC",
+  "files_total": 2558,
+  "code_files": 1870,
+  "code_lines": 284731
  },
  "version": "1.3.2",
- "facts_hash": "9020756e483d5640",
+ "facts_hash": "d4d4ea00e1f909dc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 798,
-   ".tsx": 515,
+   ".tsx": 512,
    ".sql": 503,
    ".mjs": 43,
    ".py": 6,
@@ -34188,7 +34188,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 22
    },
    {
     "path": "",
@@ -34212,7 +34212,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 33
    },
    {
     "path": "",
@@ -34487,7 +34487,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 36
    },
    {
     "path": "/docs/api",
@@ -34599,7 +34599,7 @@
      "consume_rate_limit",
      "get_user_company_id"
     ],
-    "deps_count": 48
+    "deps_count": 47
    },
    {
     "path": "/organization/chart",
@@ -34700,7 +34700,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 48
+    "deps_count": 47
    },
    {
     "path": "/violations/:id",
@@ -34804,7 +34804,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 100
+    "deps_count": 99
    },
    {
     "path": "ROUTES.ANALYTICS",
@@ -34881,7 +34881,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 77
+    "deps_count": 76
    },
    {
     "path": "ROUTES.EMPLOYEES",
@@ -34945,7 +34945,7 @@
      "notify-dispute-decision"
     ],
     "rpc_transitive": [],
-    "deps_count": 134
+    "deps_count": 133
    },
    {
     "path": "ROUTES.HELP",
@@ -38080,7 +38080,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 262,
+  "components_count": 259,
   "hooks": [
    {
     "name": "useContacts",
@@ -40149,8 +40149,8 @@
   },
   {
    "module": "src/components",
-   "files": 262,
-   "lines": 38268,
+   "files": 259,
+   "lines": 38044,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40193,7 +40193,6 @@
     "EmployeeEditDialog.tsx: EmployeeEditDialog",
     "EmployeeHeader.tsx: EmployeeHeader",
     "EmployeeViolationsRanking.tsx: EmployeeViolationsRanking",
-    "EmptyState.tsx: EmptyState",
     "EmptyStates.tsx: EmptyStateType, EmptyState, NoDataEmptyState, NoResultsEmptyState, ErrorEmptyState, NoPermissionEmptyState",
     "Header.tsx: Header",
     "HealthMonitor.tsx: HealthMonitor",
@@ -40207,7 +40206,8 @@
     "MFAVerify.tsx: MFAVerify",
     "MobileDevicesMap.tsx: MobileDevicesMapDevice, MobileDevicesMap",
     "MonitoringNotice.tsx: MonitoringNotice, EmployeeMonitoringWidget",
-    "NetworkStatusBanner.tsx: NetworkStatusBanner"
+    "NetworkStatusBanner.tsx: NetworkStatusBanner",
+    "OcrTelemetriaCard.tsx: OcrTelemetriaCard"
    ],
    "docs": [
     "LanguageSwitcher.tsx: Troca o idioma da interface. `src/i18n/index.ts` ja carregava os 6 bundles de `src/i18n/locales/` e expunha `SUPPORTED_LANGUAGES`, `changeLanguage` e `getCurrentLanguage`, mas nenhum componente chamava: o app ficava preso no idioma inicial (`pt-BR`, ou o que estivesse em `localStorage`), sem como tr …",
@@ -40282,7 +40282,6 @@
     "src/components/EmployeeEditDialog.tsx",
     "src/components/EmployeeHeader.tsx",
     "src/components/EmployeeViolationsRanking.tsx",
-    "src/components/EmptyState.tsx",
     "src/components/EmptyStates.tsx",
     "src/components/Header.tsx",
     "src/components/HealthMonitor.tsx",
@@ -40336,7 +40335,8 @@
     "src/components/admin/SlackFallbackSettingsCard.tsx",
     "src/components/admin/SlackIntegrationsCard.tsx",
     "src/components/admin/SlackUptimeHistoryCard.tsx",
-    "src/components/admin/SlackWebhookMttrCard.tsx"
+    "src/components/admin/SlackWebhookMttrCard.tsx",
+    "src/components/admin/telemetry/TelemetryCharts.tsx"
    ]
   },
   {
@@ -40922,7 +40922,7 @@
   {
    "module": "src/pages",
    "files": 144,
-   "lines": 43102,
+   "lines": 43105,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -75922,7 +75922,7 @@
    },
    {
     "file": "src/test/empty-states.test.tsx",
-    "name": "renders lg size with SVG illustration"
+    "name": "renders lg size with the icon at the same size"
    },
    {
     "file": "src/test/empty-states.test.tsx",
@@ -105167,7 +105167,7 @@
   },
   "src/components/AlertList.tsx": {
    "path": "src/components/AlertList.tsx",
-   "lines": 123,
+   "lines": 119,
    "exports": [
     "const AlertList"
    ]
@@ -105383,16 +105383,9 @@
     "function EmployeeViolationsRanking"
    ]
   },
-  "src/components/EmptyState.tsx": {
-   "path": "src/components/EmptyState.tsx",
-   "lines": 58,
-   "exports": [
-    "const EmptyState"
-   ]
-  },
   "src/components/EmptyStates.tsx": {
    "path": "src/components/EmptyStates.tsx",
-   "lines": 485,
+   "lines": 488,
    "exports": [
     "type EmptyStateType",
     "function EmptyState",
@@ -105403,7 +105396,8 @@
     "function OfflineEmptyState",
     "function CreateFirstEmptyState",
     "function ComingSoonEmptyState",
-    "function TableEmptyState"
+    "function TableEmptyState",
+    "const DataError"
    ],
    "enums": [
     {
@@ -107500,7 +107494,7 @@
   },
   "src/components/recordings/RecordingPlayer.tsx": {
    "path": "src/components/recordings/RecordingPlayer.tsx",
-   "lines": 256,
+   "lines": 259,
    "exports": [
     "const RecordingPlayer"
    ],
@@ -107517,7 +107511,7 @@
   },
   "src/components/recordings/RecordingSessionList.tsx": {
    "path": "src/components/recordings/RecordingSessionList.tsx",
-   "lines": 133,
+   "lines": 139,
    "exports": [
     "const RecordingSessionList"
    ],
@@ -108089,28 +108083,11 @@
     "function RiskScoreBadge"
    ]
   },
-  "src/components/ui/DataState.tsx": {
-   "path": "src/components/ui/DataState.tsx",
-   "lines": 161,
-   "exports": [
-    "const DataLoading",
-    "const DataEmpty",
-    "const DataError",
-    "const DataState"
-   ]
-  },
   "src/components/ui/DatePicker.tsx": {
    "path": "src/components/ui/DatePicker.tsx",
    "lines": 59,
    "exports": [
     "function DatePicker"
-   ]
-  },
-  "src/components/ui/EmptyState.tsx": {
-   "path": "src/components/ui/EmptyState.tsx",
-   "lines": 13,
-   "exports": [
-    "const EmptyState"
    ]
   },
   "src/components/ui/ErrorFallback.tsx": {
@@ -123727,7 +123704,7 @@
   },
   "src/pages/dev/DesignSystemPage.tsx": {
    "path": "src/pages/dev/DesignSystemPage.tsx",
-   "lines": 355,
+   "lines": 358,
    "exports": [
     "function DesignSystemPage",
     "default memo"
@@ -126454,7 +126431,7 @@
     "renders secondary action button",
     "renders sm size correctly",
     "renders md size correctly",
-    "renders lg size with SVG illustration",
+    "renders lg size with the icon at the same size",
     "renders custom illustration over default",
     "applies custom className",
     "All EmptyState types render without error",
@@ -143016,10 +142993,51 @@
   }
  },
  "git": {
-  "sha": "41a8f7748b767452de5dfc2f72d4ffe5566868c5",
+  "sha": "6445fd1259e825f27fb9336b9285c4dc3fd33196",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "6445fd125",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(ui): excluir da ficha do funcionario usa a classe em vez da variavel solta (E088) (#1090)",
+    "files": [
+     "src/components/AlertList.tsx",
+     "src/components/EmployeeHeader.tsx",
+     "src/components/EmptyState.tsx",
+     "src/components/EmptyStates.tsx",
+     "src/components/admin/ForensicCasesTab.tsx",
+     "src/components/employees/ForensicTimelineTab.tsx",
+     "src/components/file-transfers/FileTransferCharts.tsx",
+     "src/components/file-transfers/FileTransferTable.tsx",
+     "src/components/recordings/RecordingPlayer.tsx",
+     "src/components/recordings/RecordingSessionList.tsx",
+     "src/components/recordings/RecordingStorageCostCard.tsx",
+     "src/components/ui/DataState.tsx",
+     "src/components/ui/EmptyState.tsx",
+     "src/components/versions/EntityVersionsPanel.tsx",
+     "src/pages/AlertsPage.tsx",
+     "src/pages/DevicesPage.tsx",
+     "src/pages/FontesSincronizacaoPage.tsx",
+     "src/pages/GeofenceViolationsPage.tsx",
+     "src/pages/MonitoringPage.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/admin/DisasterRecoveryPage.tsx",
+     "src/pages/admin/EdgeFunctionDashboard.tsx",
+     "src/pages/admin/FinopsPage.tsx",
+     "src/pages/admin/FocusTimePage.tsx",
+     "src/pages/admin/ForensicsPage.tsx",
+     "src/pages/admin/IntegrationsHealthPage.tsx",
+     "src/pages/admin/RateLimitDashboardPage.tsx",
+     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
+     "src/pages/admin/TelemetryTable.tsx",
+     "src/pages/admin/ThreatIntelPage.tsx",
+     "src/pages/dashboard/DashboardCards.tsx",
+     "src/pages/dev/DesignSystemPage.tsx",
+     "src/test/empty-states.test.tsx"
+    ]
+   },
    {
     "sha": "41a8f7748",
     "date": "2027-01-01",
@@ -143400,15 +143418,6 @@
      "docs/plano-execucao-2026-12-25/matriz_rastreabilidade_2.md",
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
     ]
-   },
-   {
-    "sha": "373877ec7",
-    "date": "2026-12-31",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.1 (#958)",
-    "files": [
-     ".github/workflows/release.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -143419,6 +143428,14 @@
    [
     "docs/garimpo/INVENTARIO.md",
     3
+   ],
+   [
+    "src/components/EmptyStates.tsx",
+    2
+   ],
+   [
+    "src/components/file-transfers/FileTransferCharts.tsx",
+    2
    ],
    [
     "src/pages/admin/MonitoringPoliciesPage.tsx",
@@ -143457,39 +143474,31 @@
     2
    ],
    [
-    "src/hooks/useMonitoringPoliciesPage.ts",
+    "src/components/AlertList.tsx",
     1
    ],
    [
-    "src/pages/MonitoringPoliciesPage.tsx",
+    "src/components/EmployeeHeader.tsx",
     1
    ],
    [
-    "src/test/monitoring-policies-contrato.test.ts",
+    "src/components/EmptyState.tsx",
     1
    ],
    [
-    "desktop-agent/src/services/consentGate.test.ts",
+    "src/components/admin/ForensicCasesTab.tsx",
     1
    ],
    [
-    "desktop-agent/src/services/consentGate.ts",
+    "src/components/employees/ForensicTimelineTab.tsx",
     1
    ],
    [
-    "desktop-agent/src/services/screenshot.ts",
+    "src/components/file-transfers/FileTransferTable.tsx",
     1
    ],
    [
-    "scripts/sql-tests/aceite-para-captura-de-tela.sql",
-    1
-   ],
-   [
-    "src/components/monitoring/CapturaConsentCard.tsx",
-    1
-   ],
-   [
-    "src/hooks/useMonitoringPolicyConsent.ts",
+    "src/components/recordings/RecordingPlayer.tsx",
     1
    ]
   ]
