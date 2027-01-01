@@ -166,9 +166,24 @@ serve(async (req) => {
       if (dateTo) query = query.lte(dataCol, dateTo as string);
 
       const { data, error } = await query;
-      if (error) throw error;
 
       const rows = (data as Record<string, unknown>[] | null) ?? [];
+      // Por fonte: chave estranha do filtro (ex.: status em employees) derrubaria
+      // o pacote inteiro. A fonte que nao aceita o filtro volta vazia, com erro
+      // registrado no arquivo; as demais seguem.
+      if (error && fontesCompletas) {
+        arquivos.push({
+          fonte,
+          linhas: 0,
+          content:
+            format === 'csv'
+              ? ''
+              : JSON.stringify({ erro: `Consulta recusada para ${fonte}: ${error.message}` }, null, 2),
+        });
+        continue;
+      }
+      if (error) throw error;
+
       let content: string;
       if (format === 'csv') {
         content = toCsv(rows);
@@ -197,7 +212,7 @@ serve(async (req) => {
       headers: {
         ...corsHeaders,
         'Content-Type': contentTypeDe(formato),
-        'Content-Disposition': `attachment; filename="${resource}_export.${formato}"`,
+        'Content-Disposition': `attachment; filename="${resource}_export.${format}"`,
       },
     });
   } catch (error) {
