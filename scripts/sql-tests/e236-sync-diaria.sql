@@ -129,27 +129,56 @@ begin
 end
 $$;
 
--- 3. volta: remove a coluna/indice e devolve os jobs a cada 6 horas
+-- 3. volta com vinculos gravados: a coluna origem_id e o indice unico sao
+--    MANTIDOS, os vinculos sobrevivem e o indice da execucao unica some.
 \i supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql
 
 do $$
 begin
-  assert not exists (select 1 from information_schema.columns
-                      where table_schema = 'public' and table_name = 'employees' and column_name = 'origem_id'),
-    'volta deixou employees.origem_id';
-  assert not exists (select 1 from pg_indexes
-                      where schemaname = 'public' and tablename = 'employees' and indexname = 'employees_origem_id_uk'),
-    'volta deixou o indice';
+  assert exists (select 1 from information_schema.columns
+                  where table_schema = 'public' and table_name = 'employees' and column_name = 'origem_id'),
+    'volta apagou employees.origem_id com vinculos gravados';
+  assert exists (select 1 from pg_indexes
+                  where schemaname = 'public' and tablename = 'employees' and indexname = 'employees_origem_id_uk'),
+    'volta apagou o indice unico de origem_id com vinculos gravados';
+  assert (select count(*) from public.employees where origem_id is not null) = 1
+     and (select origem_id::text from public.employees where name = 'DP A') = '11111111-1111-1111-1111-111111111111',
+    'volta perdeu vinculos de origem_id';
   assert (select count(*) from public.employees) = 3, 'volta apagou funcionarios';
   assert not exists (select 1 from pg_indexes
                       where schemaname = 'public' and indexname = 'fonte_sync_runs_uma_em_andamento'),
-    'volta deixou o indice da execucao unica';
+    'volta deixou o indice da execucao unica com vinculos gravados';
   -- sem o indice, um segundo em_andamento volta a ser aceito (o controle so existia no indice)
   insert into public.fonte_sync_runs (fonte, entidade, status) values ('singu', 'execucao', 'em_andamento');
   -- a volta nao mexe na agenda: os jobs diarios continuam agendados
   assert (select count(*) from cron.job) = 3
      and (select count(*) from cron.job where schedule in ('17 8 * * *', '22 8 * * *', '27 8 * * *')) = 3,
     'volta nao deveria mexer na agenda';
+  raise notice 'OK: E236 volta preserva vinculos de origem_id';
+end
+$$;
+
+-- 4. volta com a coluna vazia: fecha a execucao que a volta soltou, reaplica,
+--    limpa os vinculos e desfaz de novo.
+--    Sem vinculo gravado, a coluna e o indice unico sao removidos, sem apagar
+--    funcionario; o indice da execucao unica continua removido.
+update public.fonte_sync_runs set status = 'sucesso' where status = 'em_andamento';
+\i supabase/migrations/20270102140000_e236_sync_diaria_dados_mestres.sql
+update public.employees set origem_id = null;
+\i supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql
+
+do $$
+begin
+  assert not exists (select 1 from information_schema.columns
+                      where table_schema = 'public' and table_name = 'employees' and column_name = 'origem_id'),
+    'volta deixou employees.origem_id vazio';
+  assert not exists (select 1 from pg_indexes
+                      where schemaname = 'public' and tablename = 'employees' and indexname = 'employees_origem_id_uk'),
+    'volta deixou o indice employees_origem_id_uk';
+  assert (select count(*) from public.employees) = 3, 'volta apagou funcionarios';
+  assert not exists (select 1 from pg_indexes
+                      where schemaname = 'public' and indexname = 'fonte_sync_runs_uma_em_andamento'),
+    'volta deixou o indice da execucao unica';
   raise notice 'OK: E236 diaria, idempotente, com volta';
 end
 $$;
