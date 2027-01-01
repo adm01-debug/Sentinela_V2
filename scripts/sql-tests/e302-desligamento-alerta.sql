@@ -271,10 +271,15 @@ end $$;
 --    nome do funcionario; o evento do DP nao apaga chave por nome).
 \set A_CMD 'begin; select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb); select pg_sleep(2); commit;'
 \set B_CMD 'select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb);'
-\! rm -f /tmp/e302_a.txt /tmp/e302_a.err /tmp/e302_b.txt /tmp/e302_b.err
 \setenv A_CMD :A_CMD
 \setenv B_CMD :B_CMD
-\! bash -c 'psql -Atq -v ON_ERROR_STOP=1 -c "$A_CMD" > /tmp/e302_a.txt 2>/tmp/e302_a.err & sleep 0.3; psql -Atq -v ON_ERROR_STOP=1 -c "$B_CMD" > /tmp/e302_b.txt 2>/tmp/e302_b.err & wait'
+-- O `\!` roda num shell que NAO herda PGHOST/PGPORT do psql pai: sem explicitar
+-- host e porta, as duas sessoes iam para o servidor padrao do usuario e o teste
+-- reprovava com "function does not exist" mesmo com tudo certo.
+\setenv PSQL_LOCAL_HOST :HOST
+\setenv PSQL_LOCAL_PORT :PORT
+\setenv PSQL_LOCAL_DB :DBNAME
+\! env PSQL_LOCAL_HOST="$PSQL_LOCAL_HOST" PSQL_LOCAL_PORT="$PSQL_LOCAL_PORT" PSQL_LOCAL_DB="$PSQL_LOCAL_DB" PGBIN="$PGBIN" A_CMD="$A_CMD" B_CMD="$B_CMD" bash scripts/sql-tests/e302_concorrente.sh
 -- -q silencia o eco do comando (verbosidade) no psql; scripts/sql-tests/run.sh
 -- roda psql com -q. Aqui a leitura usa o JSON devolvido por cada sessao.
 -- O retorno de cada sessao vai para arquivo e e lido por SQL puro
@@ -347,4 +352,32 @@ begin
   v_res := public.eventos_receber_desligamento('dddddddd-0000-4000-8000-000000000099', 'colaborador.desligado', 'dp', now(),
     '{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}'::jsonb, '{}'::jsonb);
   assert (v_res->>'resultado') = 'processado', v_res::text;
+end $$;
+
+-- 12. SEM VINCULO DE EMPRESA E SEM O KIT: `companies.origem_id` nao existe e o
+--     barramento nao foi adotado. As tres funcoes tem de responder, nao estourar:
+--     o desligamento segue recusando por empresa a conferir e o alerta fica
+--     sem_destino com motivo.
+drop function if exists public.eventos_publicar_em(text, text, jsonb, jsonb, text, int, timestamptz, boolean);
+drop function if exists public.eventos_reenfileirar(uuid, text);
+alter table public.companies drop column origem_id;
+
+do $$
+declare v_res jsonb; v_nid uuid;
+begin
+  v_res := public.eventos_receber_desligamento('dddddddd-0000-4000-8000-0000000000a1', 'colaborador.desligado', 'dp', now(),
+    '{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000001","dp_empresa_id":"cccccccc-0000-4000-8000-000000000001"}'::jsonb,
+    '{}'::jsonb);
+  assert (v_res->>'ok') = 'true', v_res::text;
+  assert (select status from public.employees where origem_id = 'bbbbbbbb-0000-4000-8000-000000000001') = 'inactive',
+    'sem companies.origem_id o desligamento nao desativou';
+
+  insert into public.security_violations (company_id, employee_name, violation_type, severity)
+  values ('aaaaaaaa-0000-4000-8000-000000000001', 'Ana Silva', 'sem kit', 'alta') returning id into v_nid;
+  assert (select estado from public.e302_alerta_pedidos where alerta_id = v_nid) = 'sem_destino',
+    'sem kit o alerta tinha de ficar sem_destino';
+  v_res := public.eventos_receber_alerta(v_nid);
+  assert (v_res->>'resultado') = 'sem_destino' and (v_res->>'motivo') = 'barramento_ausente', v_res::text;
+  v_res := public.eventos_reenfileirar_alerta(v_nid);
+  assert (v_res->>'resultado') = 'sem_destino', v_res::text;
 end $$;
