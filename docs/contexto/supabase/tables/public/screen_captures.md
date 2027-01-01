@@ -38,6 +38,8 @@
 | 20 | `ocr_cloud_ms` | `integer` | sim |  |  | Latencia do OCR em nuvem (US-F3-03), em ms. NULL quando nao foi acionado. |
 | 21 | `ocr_cloud_reason` | `text` | sim |  |  | Por que a nuvem foi acionada: sem_motor_local \| imagem_grande \| confianca_baixa. |
 | 22 | `original_hash` | `text` | sim |  |  | SHA-256 da imagem como capturada, antes de redacao e marca d'agua (US-F2-03). Prova qual tela foi capturada; a imagem original nunca sai da maquina do usuario. |
+| 23 | `consent_id` | `uuid` | sim |  |  |  |
+| 24 | `policy_version` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -45,6 +47,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | screen_captures_company_id_fkey | FOREIGN KEY | `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE NOT VALID` | CASCADE | NO ACTION | não |
+| screen_captures_consent_id_fkey | FOREIGN KEY | `FOREIGN KEY (consent_id) REFERENCES monitoring_policy_consents(id)` | NO ACTION | NO ACTION | sim |
 | screen_captures_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | screen_captures_privacy_mode_check | CHECK | `CHECK (privacy_mode = ANY (ARRAY['off'::text, 'blur'::text]))` |  |  | sim |
 

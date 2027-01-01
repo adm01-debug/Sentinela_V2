@@ -251,6 +251,14 @@ Uso e tamanho em `stats.md`.
 | public.mobile_devices | idx_mobile_devices_company_id | btree | {company_id} | não | sim |  |
 | public.mobile_devices | mobile_devices_device_id_key | btree | {device_id} | sim | sim |  |
 | public.mobile_devices | mobile_devices_pkey | btree | {id} | sim | sim |  |
+| public.monitoring_policies | monitoring_policies_company_id_version_key | btree | {company_id,version} | sim | sim |  |
+| public.monitoring_policies | monitoring_policies_empresa_idx | btree | {company_id,published_at} | não | sim |  |
+| public.monitoring_policies | monitoring_policies_id_company_id_version_key | btree | {id,company_id,version} | sim | sim |  |
+| public.monitoring_policies | monitoring_policies_pkey | btree | {id} | sim | sim |  |
+| public.monitoring_policy_consents | monitoring_policy_consents_empresa_idx | btree | {company_id,accepted_at} | não | sim |  |
+| public.monitoring_policy_consents | monitoring_policy_consents_pkey | btree | {id} | sim | sim |  |
+| public.monitoring_policy_consents | monitoring_policy_consents_um_vigente | btree | {company_id,policy_version} | sim | sim | `(revoked_at IS NULL)` |
+| public.monitoring_policy_consents | monitoring_policy_consents_vigente_idx | btree | {company_id,policy_version} | não | sim | `(revoked_at IS NULL)` |
 | public.monitoring_settings | idx_monitoring_settings_company | btree | {company_id,setting_key} | não | sim |  |
 | public.monitoring_settings | monitoring_settings_pkey | btree | {id} | sim | sim |  |
 | public.monitoring_settings | monitoring_settings_setting_key_key | btree | {setting_key} | sim | sim |  |

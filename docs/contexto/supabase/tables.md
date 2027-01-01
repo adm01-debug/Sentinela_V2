@@ -96,6 +96,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.mitre_techniques](tables/public/mitre_techniques.md) | table | sim | 2 | 8 | não |  |
 | [public.mobile_activity_logs](tables/public/mobile_activity_logs.md) | table | sim | 2 | 11 | sim |  |
 | [public.mobile_devices](tables/public/mobile_devices.md) | table | sim | 3 | 15 | sim |  |
+| [public.monitoring_policies](tables/public/monitoring_policies.md) | table | sim | 2 | 9 | não |  |
+| [public.monitoring_policy_consents](tables/public/monitoring_policy_consents.md) | table | sim | 2 | 12 | não |  |
 | [public.monitoring_settings](tables/public/monitoring_settings.md) | table | sim | 3 | 7 | não |  |
 | [public.overtime_requests](tables/public/overtime_requests.md) | table | sim | 4 | 10 | sim |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 4 | 12 | não |  |
@@ -130,7 +132,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.saved_filters](tables/public/saved_filters.md) | table | sim | 1 | 8 | não |  |
 | [public.scheduled_reports](tables/public/scheduled_reports.md) | table | sim | 1 | 13 | não |  |
 | [public.scim_tokens](tables/public/scim_tokens.md) | table | sim | 1 | 11 | não | Token Bearer para o endpoint SCIM 2.0. Apenas o SHA-256 e guardado; o valor cru aparece uma vez. |
-| [public.screen_captures](tables/public/screen_captures.md) | table | sim | 4 | 22 | não |  |
+| [public.screen_captures](tables/public/screen_captures.md) | table | sim | 4 | 24 | não |  |
 | [public.security_policies](tables/public/security_policies.md) | table | sim | 4 | 8 | não |  |
 | [public.security_violations](tables/public/security_violations.md) | table | sim | 6 | 28 | sim |  |
 | [public.sensitive_keywords](tables/public/sensitive_keywords.md) | table | sim | 2 | 5 | não |  |

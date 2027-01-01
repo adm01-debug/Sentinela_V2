@@ -117,6 +117,12 @@
 | public.message_templates | {created_by} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.mobile_activity_logs | {device_id} | public.mobile_devices | {id} | CASCADE | NO ACTION |
 | public.mobile_devices | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.monitoring_policies | {company_id} | public.companies | {id} | NO ACTION | NO ACTION |
+| public.monitoring_policies | {published_by} | auth.users | {id} | NO ACTION | NO ACTION |
+| public.monitoring_policy_consents | {actor_user_id} | auth.users | {id} | NO ACTION | NO ACTION |
+| public.monitoring_policy_consents | {company_id} | public.companies | {id} | NO ACTION | NO ACTION |
+| public.monitoring_policy_consents | {company_id,policy_id,policy_version} | public.monitoring_policies | {id,company_id,version} | NO ACTION | NO ACTION |
+| public.monitoring_policy_consents | {revoked_by} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.monitoring_settings | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.overtime_requests | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |
 | public.plan_change_requests | {company_id} | public.companies | {id} | SET NULL | NO ACTION |
@@ -151,6 +157,7 @@
 | public.scheduled_reports | {created_by} | auth.users | {id} | SET NULL | NO ACTION |
 | public.scim_tokens | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.screen_captures | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.screen_captures | {consent_id} | public.monitoring_policy_consents | {id} | NO ACTION | NO ACTION |
 | public.security_policies | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.security_violations | {assigned_to} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.security_violations | {company_id} | public.companies | {id} | CASCADE | NO ACTION |

@@ -83,6 +83,8 @@
 | public.live_view_audit | live_view_audit_company_id_fkey | {company_id} | CASCADE |
 | public.live_view_sessions | live_view_sessions_company_id_fkey | {company_id} | CASCADE |
 | public.mobile_devices | mobile_devices_company_id_fkey | {company_id} | CASCADE |
+| public.monitoring_policies | monitoring_policies_company_id_fkey | {company_id} | NO ACTION |
+| public.monitoring_policy_consents | monitoring_policy_consents_company_id_fkey | {company_id} | NO ACTION |
 | public.monitoring_settings | monitoring_settings_company_id_fkey | {company_id} | CASCADE |
 | public.plan_change_requests | plan_change_requests_company_id_fkey | {company_id} | SET NULL |
 | public.process_mining_settings | process_mining_settings_company_id_fkey | {company_id} | CASCADE |

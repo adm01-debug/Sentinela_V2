@@ -253,6 +253,11 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.mobile_devices | anon | SELECT |
 | public.mobile_devices | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.mobile_devices | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.monitoring_policies | anon | SELECT |
+| public.monitoring_policies | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.monitoring_policies | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.monitoring_policy_consents | authenticated | SELECT |
+| public.monitoring_policy_consents | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.monitoring_settings | anon | SELECT |
 | public.monitoring_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.monitoring_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -520,6 +525,13 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.edr_consoles.ultimo_erro | authenticated | SELECT |
 | public.edr_consoles.ultimo_erro_em | authenticated | SELECT |
 | public.edr_consoles.ultimo_sucesso_em | authenticated | SELECT |
+| public.monitoring_policy_consents.actor_user_id | authenticated | INSERT |
+| public.monitoring_policy_consents.company_id | authenticated | INSERT |
+| public.monitoring_policy_consents.employee_name | authenticated | INSERT |
+| public.monitoring_policy_consents.policy_id | authenticated | INSERT |
+| public.monitoring_policy_consents.policy_version | authenticated | INSERT |
+| public.monitoring_policy_consents.signer_name | authenticated | INSERT |
+| public.monitoring_policy_consents.terms_hash | authenticated | INSERT |
 
 
 ## Sequences (roles da API)
