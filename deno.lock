@@ -86,9 +86,6 @@
         "@supabase/postgrest-js",
         "@supabase/realtime-js",
         "@supabase/storage-js"
-      ],
-      "optionalPeers": [
-        "@opentelemetry/api@>=1.0.0"
       ]
     },
     "iceberg-js@0.8.1": {
@@ -303,6 +300,7 @@
         "npm:clsx@^2.1.0",
         "npm:cmdk@^1.1.1",
         "npm:date-fns@^4.4.0",
+        "npm:dompurify@^3.5.2",
         "npm:embla-carousel-react@^8.6.0",
         "npm:eslint-config-prettier@^10.1.8",
         "npm:eslint-plugin-import@^2.32.0",
