@@ -31,7 +31,7 @@ export const TOM_LABEL: Record<SentimentoTom, string> = {
   positivo: "Positivo",
   neutro: "Neutro",
   tensionado: "Tensionado",
-  critico: "Critico",
+  critico: "Crítico",
 };
 
 export const TOM_CLASSE: Record<SentimentoTom, string> = {

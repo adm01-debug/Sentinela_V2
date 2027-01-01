@@ -42,6 +42,7 @@ import {
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/EmptyStates";
 import {
+  EXPURGO_PAUSADO,
   RETENTION_DATA_TYPES,
   RETENTION_DATA_TYPE_META,
   useRetentionPoliciesPage,
@@ -96,9 +97,13 @@ export default function RetentionPoliciesPage() {
   const scopeLabel =
     companyOptions.find((option) => option.id === selectedCompanyId)?.name ?? "Global";
 
-  const applicable = RETENTION_DATA_TYPES.filter(
-    (dataType) => RETENTION_DATA_TYPE_META[dataType].appliedBy !== null
-  ).length;
+  // Com o expurgo pausado nenhum tipo tem descarte automatico, mesmo que a
+  // politica exista: o job nao esta na agenda.
+  const applicable = EXPURGO_PAUSADO
+    ? 0
+    : RETENTION_DATA_TYPES.filter(
+        (dataType) => RETENTION_DATA_TYPE_META[dataType].appliedBy !== null
+      ).length;
 
   const openEdit = (dataType: RetentionDataType) => {
     const current = findPolicy(dataType);
@@ -124,7 +129,7 @@ export default function RetentionPoliciesPage() {
     <div className="space-y-6">
       <PageHeader
         title="Retenção de dados"
-        description="Por quanto tempo o sistema guarda cada tipo de dado. Política da empresa vence a global, que vence o padrão do código. Sem política cadastrada, vale o padrão."
+        description="O prazo que a empresa declarou para cada tipo de dado — o descarte automático está pausado: nada é apagado sozinho hoje."
       />
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -136,7 +141,11 @@ export default function RetentionPoliciesPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Tipos com expurgo automático</CardDescription>
+            <CardDescription>
+              {EXPURGO_PAUSADO
+                ? "Tipos com descarte automático (pausado)"
+                : "Tipos com descarte automático"}
+            </CardDescription>
             <CardTitle className="text-2xl">
               {applicable}/{RETENTION_DATA_TYPES.length}
             </CardTitle>
@@ -158,8 +167,10 @@ export default function RetentionPoliciesPage() {
               Retenção vigente
             </CardTitle>
             <CardDescription>
-              O que o sistema aplica hoje para o escopo selecionado. Linha sem expurgo automático
-              guarda a política para quando o job existir.
+              {EXPURGO_PAUSADO
+                ? "Prazo registrado para o escopo selecionado. O descarte automático está pausado por decisão da empresa: nenhum tipo é apagado sozinho hoje."
+                : "O que o sistema aplica hoje para o escopo selecionado. Linha sem expurgo automático" +
+                  " guarda a política para quando o job existir."}
             </CardDescription>
           </div>
           <div className="w-full sm:w-72">
@@ -236,7 +247,10 @@ export default function RetentionPoliciesPage() {
                           </Badge>
                         </TableCell>
                         <TableCell className="text-muted-foreground hidden text-xs lg:table-cell">
-                          {meta.appliedBy ?? "Ainda não aplicada por job automático"}
+                          {row.appliedBy ??
+                            (EXPURGO_PAUSADO
+                              ? "Descarte automático pausado"
+                              : "Ainda não aplicada por job automático")}
                         </TableCell>
                         <TableCell className="text-right">
                           <div className="flex items-center justify-end gap-2">
