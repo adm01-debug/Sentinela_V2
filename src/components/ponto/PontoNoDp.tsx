@@ -17,12 +17,14 @@ export function getDpPontoUrl(): string {
  */
 export function PontoNoDp({ className }: { className?: string }) {
   return (
-    <Alert variant="info" data-testid="ponto-no-dp" className={cn(className)}>
+    <Alert variant="info" data-testid="ponto-no-dp" className={cn("md:py-3", className)}>
       <Info className="h-5 w-5" aria-hidden="true" />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0 flex-1 space-y-1">
-          <AlertTitle>O registro de ponto agora é feito no Departamento Pessoal (DP)</AlertTitle>
-          <AlertDescription>
+        <div className="min-w-0 flex-1">
+          <AlertTitle className="md:mr-2 md:mb-0 md:inline">
+            O registro de ponto agora é feito no Departamento Pessoal (DP)
+          </AlertTitle>{" "}
+          <AlertDescription className="md:inline">
             O Sentinela mostra apenas o histórico, somente leitura. Para bater o ponto ou tratar
             espelho e divergências, use o ponto do DP.
           </AlertDescription>

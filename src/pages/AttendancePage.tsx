@@ -203,23 +203,23 @@ function AttendancePage() {
   }, [allRecords]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <PageHeader
         title="Controle de Assiduidade"
         description="Histórico de atrasos, faltas, presença e horas extras (somente leitura). O registro de ponto agora é feito no Departamento Pessoal."
         showBackButton={false}
       />
 
-      <PontoNoDp className="md:py-2" />
+      <PontoNoDp />
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-6">
         <Card>
-          <CardContent className="flex items-center gap-2 p-3">
+          <CardContent className="flex items-center gap-2 p-2">
             <UserCheck className="text-success h-5 w-5 shrink-0" />
             <div className="min-w-0 flex-1">
               <p
-                className="truncate text-2xl leading-7 font-semibold tabular-nums"
+                className="truncate text-2xl leading-6 font-semibold tabular-nums"
                 title="Taxa Presença"
               >
                 {presenceRate}%
@@ -229,11 +229,11 @@ function AttendancePage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-2 p-3">
+          <CardContent className="flex items-center gap-2 p-2">
             <CalendarDays className="text-primary h-5 w-5 shrink-0" />
             <div className="min-w-0 flex-1">
               <p
-                className="truncate text-2xl leading-7 font-semibold tabular-nums"
+                className="truncate text-2xl leading-6 font-semibold tabular-nums"
                 title="Registros"
               >
                 {stats.total}
@@ -243,11 +243,11 @@ function AttendancePage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-2 p-3">
+          <CardContent className="flex items-center gap-2 p-2">
             <UserCheck className="text-success h-5 w-5 shrink-0" />
             <div className="min-w-0 flex-1">
               <p
-                className="text-success truncate text-2xl leading-7 font-semibold tabular-nums"
+                className="text-success truncate text-2xl leading-6 font-semibold tabular-nums"
                 title="Presentes"
               >
                 {stats.present}
@@ -257,11 +257,11 @@ function AttendancePage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-2 p-3">
+          <CardContent className="flex items-center gap-2 p-2">
             <AlertTriangle className="text-warning h-5 w-5 shrink-0" />
             <div className="min-w-0 flex-1">
               <p
-                className="text-warning truncate text-2xl leading-7 font-semibold tabular-nums"
+                className="text-warning truncate text-2xl leading-6 font-semibold tabular-nums"
                 title="Atrasos"
               >
                 {stats.late}
@@ -271,11 +271,11 @@ function AttendancePage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-2 p-3">
+          <CardContent className="flex items-center gap-2 p-2">
             <UserX className="text-destructive h-5 w-5 shrink-0" />
             <div className="min-w-0 flex-1">
               <p
-                className="text-destructive truncate text-2xl leading-7 font-semibold tabular-nums"
+                className="text-destructive truncate text-2xl leading-6 font-semibold tabular-nums"
                 title="Ausências"
               >
                 {stats.absent}
@@ -285,11 +285,11 @@ function AttendancePage() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-2 p-3">
+          <CardContent className="flex items-center gap-2 p-2">
             <TrendingUp className="text-info h-5 w-5 shrink-0" />
             <div className="min-w-0 flex-1">
               <p
-                className="text-info truncate text-2xl leading-7 font-semibold tabular-nums"
+                className="text-info truncate text-2xl leading-6 font-semibold tabular-nums"
                 title="Horas Extra"
               >
                 {stats.totalOvertime}h
@@ -434,7 +434,7 @@ function AttendancePage() {
             </Card>
           </div>
         </CollapsibleContent>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 p-3">
           <SearchInput
             placeholder="Buscar funcionário..."
             value={search}
@@ -464,15 +464,16 @@ function AttendancePage() {
               ))}
             </SelectContent>
           </Select>
+          <div className="lg:ml-auto">
+            <CollapsibleTrigger asChild>
+              <Button size="sm" variant="outline" className="">
+                <BarChart3 className="h-4 w-4" /> Gráficos
+              </Button>
+            </CollapsibleTrigger>
+          </div>
         </div>
-        <CollapsibleTrigger asChild>
-          <Button size="sm" variant="outline" className="">
-            <BarChart3 className="h-4 w-4" /> Gráficos
-          </Button>
-        </CollapsibleTrigger>
       </Collapsible>
 
-      {/* Table */}
       <Card className="mt-2">
         <CardContent className="p-0">
           <Table>
