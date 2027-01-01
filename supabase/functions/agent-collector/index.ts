@@ -247,6 +247,34 @@ export async function handleRequest(
       });
     }
 
+    // E302: funcionario desligado no DP nao continua monitorado. O evento
+    // `colaborador.desligado` grava `employees.status = 'inactive'`; a chave do
+    // agente e desativada junto, mas se a estacao ainda a apresentar (ou a base
+    // inclinada a soltar a chave) a coleta para aqui e nada e gravado.
+    if (employeeId) {
+      const { data: funcionario, error: funcionarioErr } = await supabase
+        .from("employees")
+        .select("id, status")
+        .eq("id", employeeId)
+        .eq("company_id", companyId)
+        .maybeSingle();
+      if (funcionarioErr) throw new Error(`Database error: ${funcionarioErr.message}`);
+      if (funcionario && funcionario.status === "inactive") {
+        await logger.log(supabase, {
+          status: 403,
+          method: req.method,
+          agent_key_id: agentKeyId,
+          employee_id: employeeId,
+          company_id: companyId,
+          error_message: "Employee inactive",
+        });
+        return new Response(
+          JSON.stringify({ error: "Employee inactive", code: "EMPLOYEE_INACTIVE" }),
+          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+    }
+
     // 3. Rate Limiting. O balde e por estacao + tipo de evento + origem: antes
     // era um balde unico por estacao, e teclado + atividade + captura dividiam
     // os mesmos 100 req/60 s, resultando em 429 em rajada e evento perdido.
