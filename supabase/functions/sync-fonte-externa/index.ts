@@ -1,8 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import {
-  createClient,
-  type createClient as criarCliente,
-} from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, handleCors } from "../_shared/cors.ts";
 import { requireCronOrServiceRole } from "../_shared/auth.ts";
 import {
@@ -22,22 +19,23 @@ import {
  * versao fixa conflita com o tipo generico que cada edge function monta, e as
  * tabelas de espelho nascem nesta mesma migration (sem tipos gerados ainda).
  */
-type Cliente = ReturnType<typeof criarCliente>;
-
-interface Resultado {
-  lidos: number;
-  gravados: number;
-  ignorados: number;
-  detalhes: Record<string, number>;
-  /** Primeira mensagem de erro de escrita, quando algum lote falhou. */
-  erro?: string | null;
-}
-
-/** Mascara o CPF preservando os 3 primeiros e os 2 ultimos digitos. */
-function envDaFonte(fonte: Fonte): { url?: string; key?: string } {
-  const nomes = nomeDasVariaveis(fonte);
-  return { url: Deno.env.get(nomes.url), key: Deno.env.get(nomes.key) };
-}
+/** Resposta do PostgREST que usamos: `{ data, error }`. */
+type Resposta = PromiseLike<{ data?: any; error?: { code?: string; message?: string } | null }>;
+/** Consulta ja encadeada (filtros/ordenacao/paginacao) antes de ser aguardada. */
+type Filtro = Resposta & Record<string, (...args: any[]) => any> & { single: () => Resposta };
+type Consulta = {
+  select: (colunas?: string) => Filtro;
+  insert: (valores: Record<string, unknown>) => Filtro;
+  update: (valores: Record<string, unknown>) => Filtro;
+  upsert: (
+    valores: Record<string, unknown>[],
+    opcoes?: { onConflict?: string; defaultToNull?: boolean }
+  ) => Resposta;
+};
+type Cliente = {
+  from: (tabela: string) => Consulta;
+  rpc: (funcao: string, args?: Record<string, unknown>) => Resposta;
+};
 
 function json(body: unknown, status: number): Response {
   return new Response(JSON.stringify(body), {
@@ -237,7 +235,7 @@ async function gravarEmLotes(
   let erro: string | null = null;
   let lotesFalhos = 0;
   for (let i = 0; i < linhas.length; i += LOTE_ESCRITA) {
-    const lote = linhas.slice(i, i + LOTE_ESCRITA);
+    const lote: Record<string, unknown>[] = linhas.slice(i, i + LOTE_ESCRITA);
     const { error } = await destino.from(tabela).upsert(lote, { onConflict: "fonte,origem_id" });
     if (error) {
       ignorados += lote.length;
@@ -502,7 +500,7 @@ async function gravarFuncionarios(
   let erro: string | null = null;
   let lotesFalhos = 0;
   for (let i = 0; i < linhas.length; i += LOTE_ESCRITA) {
-    const lote = linhas.slice(i, i + LOTE_ESCRITA);
+    const lote: Record<string, unknown>[] = linhas.slice(i, i + LOTE_ESCRITA);
     const { error } = await destino
       .from("employees")
       .upsert(lote, { onConflict: "origem_id", defaultToNull: false });
