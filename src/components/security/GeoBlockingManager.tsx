@@ -448,7 +448,7 @@ export function GeoBlockingManager() {
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isRemoving}>Cancelar</AlertDialogCancel>
             <AlertDialogAction onClick={handleConfirmDelete} disabled={isRemoving}>
-              {isRemoving && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+              {isRemoving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>
