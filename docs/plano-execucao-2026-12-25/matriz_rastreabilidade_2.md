@@ -256,7 +256,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | RM-0059 | Syslog por UDP/TCP não existe: o endereço é aceito no cadastro… | 🟨 | excluído, ver excluidos.md |
 | RM-0064 | Mapeamento MITRE é manual; a detecção automática prometida não… | 🟨 | E136 |
 | RM-0078 | Entrega de cópia ao titular (DSAR) é sempre recusada | 🟨 | E056 |
-| RM-0078b | Cópia do titular traz só o cadastro e o pedido chega sem aviso… | 🟨 | E057, E058 |
+| RM-0078b | Cópia do titular traz só o cadastro e o pedido chega sem aviso… | PARCIAL (E057) | E057, E058 |
 | RM-0079a | Políticas de retenção cadastradas não são aplicadas por nenhuma… | ❔ | E017 · D20 |
 | RM-0079b | Termo assinado promete apagar a gravação em 7 dias, e nada a… | ❔ | E012 · D20 |
 | RM-0081 | Trilha de auditoria não tem cópia fora do banco (bucket WORM… | 🟨 | E062 · D06 |
