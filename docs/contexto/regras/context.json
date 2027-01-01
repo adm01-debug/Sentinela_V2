@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3458d5f66a497e758218551a1ae2a73f1d51fba4",
+  "sha": "6c0461b177f0154112562cb48e24399a05b37a09",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 05:44 UTC",
-  "files_total": 2552,
-  "code_files": 1864,
-  "code_lines": 283796
+  "generated_at": "2027-01-01 05:53 UTC",
+  "files_total": 2560,
+  "code_files": 1872,
+  "code_lines": 285072
  },
  "version": "1.3.2",
- "facts_hash": "eac3d98756743692",
+ "facts_hash": "1d81e8d27d85f0b3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,9 +269,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 793,
-   ".tsx": 514,
-   ".sql": 500,
+   ".ts": 797,
+   ".tsx": 515,
+   ".sql": 503,
    ".mjs": 43,
    ".py": 6,
    ".js": 5,
@@ -25414,6 +25414,46 @@
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
    },
    {
+    "name": "monitoring_policies_select_empresa",
+    "table": "monitoring_policies",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "name": "monitoring_policies_admin_write",
+    "table": "monitoring_policies",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role) and user_in_company(auth.uid(), company_id)",
+    "check": "has_role(auth.uid(), 'admin'::app_role) and user_in_company(auth.uid(), company_id)",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "name": "monitoring_policy_consents_select_empresa",
+    "table": "monitoring_policy_consents",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role) and user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "name": "monitoring_policy_consents_admin_insert",
+    "table": "monitoring_policy_consents",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "has_role(auth.uid(), 'admin'::app_role) and user_in_company(auth.uid(), company_id) and exists ( select 1 from public.monitoring_policies p where p.id = policy_id and p.company_id = monitoring_policy_consents.company_id and p.version = policy_version and p.published) and (actor_user_id is null or ac …",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
     "name": "Users insert their own signatures",
     "table": "report_signatures",
     "cmd": "INSERT",
@@ -29935,6 +29975,38 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
+   },
+   {
+    "name": "monitoring_policies_empresa_idx",
+    "table": "monitoring_policies",
+    "columns": "company_id, published_at desc nulls last",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "name": "monitoring_policy_consents_empresa_idx",
+    "table": "monitoring_policy_consents",
+    "columns": "company_id, accepted_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "name": "monitoring_policy_consents_vigente_idx",
+    "table": "monitoring_policy_consents",
+    "columns": "company_id, policy_version",
+    "unique": false,
+    "where": "where revoked_at is null",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "name": "monitoring_policy_consents_um_vigente",
+    "table": "monitoring_policy_consents",
+    "columns": "company_id, policy_version",
+    "unique": true,
+    "where": "where revoked_at is null",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
    }
   ],
   "cron_jobs": [],
@@ -30381,11 +30453,13 @@
    "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
    "supabase/migrations/20270102090000_cron_coaching_diario.sql",
    "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql",
+   "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql",
    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
    "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
    "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
+   "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -30571,7 +30645,9 @@
    "edr_deteccoes": "enabled",
    "edr_acoes": "enabled",
    "indicadores_360_chaves": "enabled",
-   "indicadores_360_leituras": "enabled"
+   "indicadores_360_leituras": "enabled",
+   "monitoring_policies": "enabled",
+   "monitoring_policy_consents": "enabled"
   },
   "grants": [
    {
@@ -33725,6 +33801,78 @@
     "objkind": "table",
     "roles": "authenticated, anon",
     "src": "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "monitoring_policies",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "monitoring_policies",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "monitoring_policy_consents",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "monitoring_policy_consents",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "monitoring_policy_consents",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "revogar_aceite_captura",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "revogar_aceite_captura",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aceite_captura_vigente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aceite_captura_vigente",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
    }
   ],
   "raises": [
@@ -33862,6 +34010,31 @@
     "function": "edr_expurgar_antigas",
     "msg": "janela_minima_30_dias",
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "function": "monitoring_policies_protege_conteudo",
+    "msg": "politica publicada ou aceita nao pode mudar conteudo; publique uma versao nova",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "function": "revogar_aceite_captura",
+    "msg": "consentimento nao encontrado ou sem permissao",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "function": "volta_aceite_para_captura_de_tela_bloqueio",
+    "msg": "volta bloqueada: monitoring_policy_consents tem linhas",
+    "src": "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql"
+   },
+   {
+    "function": "volta_aceite_para_captura_de_tela_bloqueio",
+    "msg": "volta bloqueada: monitoring_policies tem linhas",
+    "src": "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql"
+   },
+   {
+    "function": "volta_aceite_para_captura_de_tela_bloqueio",
+    "msg": "volta bloqueada: screen_captures tem captura vinculada a aceite",
+    "src": "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql"
    }
   ],
   "seed": [],
@@ -37907,7 +38080,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 261,
+  "components_count": 262,
   "hooks": [
    {
     "name": "useContacts",
@@ -38762,6 +38935,10 @@
     "file": "src/hooks/useMonitoringPoliciesPage.ts"
    },
    {
+    "name": "useMonitoringPolicyConsent",
+    "file": "src/hooks/useMonitoringPolicyConsent.ts"
+   },
+   {
     "name": "useNetworkStatus",
     "file": "src/hooks/useNetworkStatus.ts"
    },
@@ -39490,8 +39667,8 @@
   },
   {
    "module": "desktop-agent",
-   "files": 48,
-   "lines": 6721,
+   "files": 50,
+   "lines": 6857,
    "tables": [],
    "exports": [
     "electron.vite.config.ts: defineConfig",
@@ -39500,6 +39677,7 @@
     "appTracker.ts: AppTrackerService",
     "auth.ts: AuthResult, AuthService",
     "autoUpdater.ts: AutoUpdaterService",
+    "consentGate.ts: AceiteGate, DecisaoGate, decidirGate, decidirGatePorResposta",
     "dataSender.ts: DataSender",
     "displayServer.ts: DisplayServer, EnvLike, detectDisplayServer, canCaptureDirectly, captureDiagnosis",
     "fileTransferWatcher.ts: PrintJobRow, TransferEvent, printTimestamp, buildPrintEvent, FileTransferWatcher",
@@ -39527,12 +39705,12 @@
     "screenRedaction.ts: ScreenRegionInput, SensitiveScreenMatch, findSensitiveScreenMatches, fullScreenRegion"
    ],
    "docs": [
+    "consentGate.ts: E112: decisao local de captura a partir da resposta do servidor (`aceite_captura_vigente` via agent-collector). A regra e a mesma do servidor: so captura com politica publicada E aceite vigente.",
     "displayServer.ts: Plataforma de display do Linux: X11 ou Wayland. A diferenca nao e cosmetica. Em X11 `screenshot-desktop` le o framebuffer direto. Em Wayland um cliente comum nao tem acesso a tela por design: a captura so acontece pelo `xdg-desktop-portal` (Screenshot via D-Bus), que abre um dialogo do sistema. Sem …",
     "ocrTesseract.ts: Motor Tesseract do OCR local (epico DLP F2). Fica fora do `ocrService` para o nucleo continuar testavel sem wasm. O pool tem 2 workers porque o Tesseract e caro de inicializar e uma unica instancia enfileirava as capturas; 2 cobre portugues e ingles em paralelo. `tesseract.js` e opcional: se o pacot …",
     "onboarding.ts: Instrucoes de onboarding por permissao (US-MAC-02). O dialogo do macOS so aparece uma vez. Se o usuario recusar, ou se ja tiver recusado antes, o sistema nunca mais pergunta — e o agente passa a capturar tela preta sem erro. Por isso a UI guiada e obrigatoria: ela mostra o passo a passo do painel de …",
     "permissions.ts: Permissoes de sistema por plataforma. Windows e Linux nao pedem permissao para capturar tela: o agente so precisa de privilegio de administrador no Windows (declarado em `requestedExecutionLevel`) e de um display no Linux. macOS e diferente — TCC bloqueia captura de tela, leitura de teclado e contro …",
-    "portalScreenshot.ts: Captura de tela via `xdg-desktop-portal` (US-LIN-02). Em Wayland um cliente comum nao tem acesso ao framebuffer: quem captura pelo agente e o portal, que roda fora da sessao e pede autorizacao ao usuario. `screenshot-desktop` so entende X11 (`xwd`/`import`/`gnome-screenshot`), entao em Wayland ela o …",
-    "screenshot-desktop.d.ts: screenshot-desktop ships no type declarations; provide a minimal ambient module so the agent type-checks. The runtime API returns an image Buffer."
+    "portalScreenshot.ts: Captura de tela via `xdg-desktop-portal` (US-LIN-02). Em Wayland um cliente comum nao tem acesso ao framebuffer: quem captura pelo agente e o portal, que roda fora da sessao e pede autorizacao ao usuario. `screenshot-desktop` so entende X11 (`xwd`/`import`/`gnome-screenshot`), entao em Wayland ela o …"
    ],
    "deps": [
     "auto-launch",
@@ -39564,6 +39742,8 @@
     "desktop-agent/src/services/appTracker.ts",
     "desktop-agent/src/services/auth.ts",
     "desktop-agent/src/services/autoUpdater.ts",
+    "desktop-agent/src/services/consentGate.test.ts",
+    "desktop-agent/src/services/consentGate.ts",
     "desktop-agent/src/services/dataSender.ts",
     "desktop-agent/src/services/displayServer.test.ts",
     "desktop-agent/src/services/displayServer.ts",
@@ -39739,8 +39919,8 @@
   },
   {
    "module": "scripts",
-   "files": 64,
-   "lines": 19450,
+   "files": 65,
+   "lines": 19604,
    "tables": [
     "a",
     "agent_keys",
@@ -39885,6 +40065,7 @@
     "scripts/regras_negocio/generate.py",
     "scripts/regras_negocio/indice.py",
     "scripts/regras_negocio/test_generate.py",
+    "scripts/sql-tests/aceite-para-captura-de-tela.sql",
     "scripts/sql-tests/alert-settings-empresa.sql",
     "scripts/sql-tests/assinatura-de-laudo.sql",
     "scripts/sql-tests/audit-chain.sql",
@@ -39968,8 +40149,8 @@
   },
   {
    "module": "src/components",
-   "files": 261,
-   "lines": 38013,
+   "files": 262,
+   "lines": 38268,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40031,10 +40212,10 @@
    "docs": [
     "LanguageSwitcher.tsx: Troca o idioma da interface. `src/i18n/index.ts` ja carregava os 6 bundles de `src/i18n/locales/` e expunha `SUPPORTED_LANGUAGES`, `changeLanguage` e `getCurrentLanguage`, mas nenhum componente chamava: o app ficava preso no idioma inicial (`pt-BR`, ou o que estivesse em `localStorage`), sem como tr …",
     "format.ts: Formatação compartilhada dos painéis de transferência de arquivos.",
+    "CapturaConsentCard.tsx: E112: politica de captura publicada, com a lista do que e coletado, e os aceites registrados (quem, quando, versao). Sem politica publicada e aceite vigente o agente nao captura e o servidor recusa o envio.",
     "MFAStatusTab.tsx: ============================================================ MFA Status Tab ============================================================",
     "SecurityAlertsTab.tsx: ============================================================ Security Alerts Tab ============================================================",
-    "SecurityScoreCard.tsx: ============================================================ Security Score Card - Header component for UnifiedSecurityPanel ============================================================",
-    "SessionHistoryTab.tsx: ============================================================ Security Session History Tab ============================================================"
+    "SecurityScoreCard.tsx: ============================================================ Security Score Card - Header component for UnifiedSecurityPanel ============================================================"
    ],
    "deps": [
     "@radix-ui/react-alert-dialog",
@@ -40249,8 +40430,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 191,
-   "lines": 32836,
+   "files": 192,
+   "lines": 33025,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40325,6 +40506,8 @@
     "mitre_techniques",
     "mobile_activity_logs",
     "mobile_devices",
+    "monitoring_policies",
+    "monitoring_policy_consents",
     "monitoring_settings",
     "overtime_requests",
     "password_reset_requests",
@@ -40739,7 +40922,7 @@
   {
    "module": "src/pages",
    "files": 144,
-   "lines": 43266,
+   "lines": 43269,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41067,7 +41250,7 @@
   {
    "module": "src/test",
    "files": 161,
-   "lines": 25665,
+   "lines": 25681,
    "tables": [
     "application_rules",
     "badges",
@@ -41401,8 +41584,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 333,
-   "lines": 51538,
+   "files": 334,
+   "lines": 51810,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41624,8 +41807,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 205,
-   "lines": 19742,
+   "files": 206,
+   "lines": 19933,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41716,8 +41899,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 5,
-   "lines": 423,
+   "files": 6,
+   "lines": 483,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41728,7 +41911,8 @@
     "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
     "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
     "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
-    "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql"
+    "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
+    "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql"
    ]
   }
  ],
@@ -42750,6 +42934,25 @@
     ],
     "ref": [
      "supabase/functions/mobile-collector/index.ts"
+    ]
+   },
+   "monitoring_policies": {
+    "select": [
+     "src/hooks/useMonitoringPolicyConsent.ts"
+    ],
+    "update": [
+     "src/hooks/useMonitoringPolicyConsent.ts"
+    ],
+    "insert": [
+     "src/hooks/useMonitoringPolicyConsent.ts"
+    ]
+   },
+   "monitoring_policy_consents": {
+    "select": [
+     "src/hooks/useMonitoringPolicyConsent.ts"
+    ],
+    "upsert": [
+     "src/hooks/useMonitoringPolicyConsent.ts"
     ]
    },
    "monitoring_settings": {
@@ -44285,6 +44488,25 @@
     "last_seen_at",
     "push_token"
    ],
+   "monitoring_policies": [
+    "collected_items",
+    "company_id",
+    "id",
+    "published",
+    "published_at",
+    "version"
+   ],
+   "monitoring_policy_consents": [
+    "accepted_at",
+    "company_id",
+    "employee_name",
+    "id",
+    "policy_id",
+    "policy_version",
+    "revoked_at",
+    "revoked_by",
+    "signer_name"
+   ],
    "monitoring_settings": [
     "company_id",
     "id",
@@ -45236,6 +45458,9 @@
    ]
   },
   "rpc": {
+   "aceite_captura_vigente": [
+    "supabase/functions/agent-collector/consentRules.ts"
+   ],
    "audit_chain_status": [
     "src/hooks/useComplianceFrameworks.ts"
    ],
@@ -45327,6 +45552,7 @@
     "src/hooks/useAppConfigPage.ts",
     "src/hooks/useCoachingNudges.ts",
     "src/hooks/useFeatureFlagsPage.ts",
+    "src/hooks/useMonitoringPolicyConsent.ts",
     "src/hooks/useRateLimit.ts",
     "src/hooks/useThreatIntel.ts",
     "src/pages/admin/EdrConsolesPage.tsx",
@@ -45963,6 +46189,8 @@
    "fantasma",
    "fixture_table",
    "ghost_table",
+   "monitoring_policies",
+   "monitoring_policy_consents",
    "payments",
    "runtime_table",
    "so_teste",
@@ -46884,7 +47112,7 @@
     "file": "supabase/functions/agent-collector/index.ts",
     "name": "AgentDataSchema",
     "kind": "object",
-    "body": "{ data_type: z.enum([ \"screenshot\", \"activity\", \"application\", \"url\", \"keystroke\", \"system_info\", \"idle\", \"login\", \"logout\", \"dlp_incident\", ]), data: z.record(z.unknown()), timestamp: z.string().datetime().optional(), session_id: z.string().uuid().optional(), agent_version: z.string().optional(), }",
+    "body": "{ data_type: z.enum([ \"screenshot\", \"activity\", \"application\", \"url\", \"keystroke\", \"system_info\", \"idle\", \"login\", \"logout\", \"dlp_incident\", // E112: consulta de aceite feita pelo agente antes de cada captura. \"consent_check\", ]), data: z.record(z.unknown()), timestamp: z.string().datetime().optional(), session_id: z.string().uuid().optional(), agent_version: z.string().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -47706,6 +47934,11 @@
     "file": "src/hooks/useMitreMappingPage.ts",
     "name": "IncidentType",
     "values": "dlp_incident | security_violation"
+   },
+   {
+    "file": "src/hooks/useMonitoringPolicyConsent.ts",
+    "name": "COLLECTED_ITEMS",
+    "values": "\"Capturas de tela periodicas do aparelho corporativo\", \"Aplicativos e sites abertos durante a jornada\", \"Atividade e tempo de inatividade do aparelho\", \"Indicador de digitacao (se houve teclado ativo no periodo, sem guardar o conteudo)\", \"Transferencias de arquivo e acoes de prevencao a vazamento (D …"
    },
    {
     "file": "src/hooks/usePlanChangeRequests.ts",
@@ -49880,6 +50113,18 @@
     "msg": "Erro ao atualizar o dispositivo"
    },
    {
+    "file": "src/hooks/useMonitoringPolicyConsent.ts",
+    "msg": "informe a versao da politica"
+   },
+   {
+    "file": "src/hooks/useMonitoringPolicyConsent.ts",
+    "msg": "informe o que e coletado"
+   },
+   {
+    "file": "src/hooks/useMonitoringPolicyConsent.ts",
+    "msg": "informe quem aceitou"
+   },
+   {
     "file": "src/hooks/useOvertimeRequests.ts",
     "msg": "Erro ao atualizar"
    },
@@ -51414,6 +51659,10 @@
    {
     "file": "desktop-agent/src/main.ts",
     "text": "Data sender (must be first - other services depend on it)"
+   },
+   {
+    "file": "desktop-agent/src/services/consentGate.ts",
+    "text": "(`aceite_captura_vigente` via agent-collector). A regra e a mesma do"
    },
    {
     "file": "desktop-agent/src/services/fileTransferWatcher.ts",
@@ -69647,6 +69896,12 @@
     "body": "const errors: MappingFormErrors = {}; if (!INCIDENT_TYPES.includes(form.incidentType)) { errors.incidentType = \"Selecione o tipo do incidente.\"; } if (form.incidentId.trim() === \"\") { errors.incidentId = \"Selecione o incidente.\"; } else if (!isUuid(form.incidentId)) { errors.incidentId = \"Identificador de incidente inválido.\"; } if (form.techniqueId.trim() === \"\") { errors.techniqueId = \"Selecione a técnica MITRE.\"; } if (parseConfidence(form.confidence) === null) { errors.confidence = \"Confianç …"
    },
    {
+    "file": "src/hooks/useMonitoringPolicyConsent.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "void queryClient.invalidateQueries({ queryKey: POLICY_KEY }); void queryClient.invalidateQueries({ queryKey: CONSENTS_KEY });"
+   },
+   {
     "file": "src/hooks/useOcrTelemetria.ts",
     "name": "calcularOcrTelemetria",
     "params": "linhas: Array<{ ocr_ms: number | null; ocr_cloud_ms: number | null; ocr_cloud_reason: string | null; dlp_unverified: boo",
@@ -70778,6 +71033,30 @@
    }
   ],
   "tests": [
+   {
+    "file": "desktop-agent/src/services/consentGate.test.ts",
+    "name": "trava de aceite da captura de tela (E112)"
+   },
+   {
+    "file": "desktop-agent/src/services/consentGate.test.ts",
+    "name": "sem politica publicada nao captura"
+   },
+   {
+    "file": "desktop-agent/src/services/consentGate.test.ts",
+    "name": "com politica mas sem aceite nao captura"
+   },
+   {
+    "file": "desktop-agent/src/services/consentGate.test.ts",
+    "name": "com politica e aceite vigente captura com quem, quando e versao"
+   },
+   {
+    "file": "desktop-agent/src/services/consentGate.test.ts",
+    "name": "resposta 200 com lista vazia (recusado) nao captura"
+   },
+   {
+    "file": "desktop-agent/src/services/consentGate.test.ts",
+    "name": "erro do servidor, 403 ou formato inesperado nao captura"
+   },
    {
     "file": "desktop-agent/src/services/displayServer.test.ts",
     "name": "detectDisplayServer"
@@ -87091,6 +87370,46 @@
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
    },
    {
+    "name": "monitoring_policies_select_empresa",
+    "table": "monitoring_policies",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "name": "monitoring_policies_admin_write",
+    "table": "monitoring_policies",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role) and user_in_company(auth.uid(), company_id)",
+    "check": "has_role(auth.uid(), 'admin'::app_role) and user_in_company(auth.uid(), company_id)",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "name": "monitoring_policy_consents_select_empresa",
+    "table": "monitoring_policy_consents",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role) and user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "name": "monitoring_policy_consents_admin_insert",
+    "table": "monitoring_policy_consents",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "has_role(auth.uid(), 'admin'::app_role) and user_in_company(auth.uid(), company_id) and exists ( select 1 from public.monitoring_policies p where p.id = policy_id and p.company_id = monitoring_policy_consents.company_id and p.version = policy_version and p.published) and (actor_user_id is null or ac …",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
     "name": "Users insert their own signatures",
     "table": "report_signatures",
     "cmd": "INSERT",
@@ -89539,6 +89858,31 @@
     "function": "edr_expurgar_antigas",
     "msg": "janela_minima_30_dias",
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "function": "monitoring_policies_protege_conteudo",
+    "msg": "politica publicada ou aceita nao pode mudar conteudo; publique uma versao nova",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "function": "revogar_aceite_captura",
+    "msg": "consentimento nao encontrado ou sem permissao",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "function": "volta_aceite_para_captura_de_tela_bloqueio",
+    "msg": "volta bloqueada: monitoring_policy_consents tem linhas",
+    "src": "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql"
+   },
+   {
+    "function": "volta_aceite_para_captura_de_tela_bloqueio",
+    "msg": "volta bloqueada: monitoring_policies tem linhas",
+    "src": "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql"
+   },
+   {
+    "function": "volta_aceite_para_captura_de_tela_bloqueio",
+    "msg": "volta bloqueada: screen_captures tem captura vinculada a aceite",
+    "src": "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql"
    }
   ],
   "db_generated": [],
@@ -89780,6 +90124,10 @@
    {
     "file": "src/hooks/useMobileMonitoringPage.ts",
     "limit": "100"
+   },
+   {
+    "file": "src/hooks/useMonitoringPolicyConsent.ts",
+    "limit": "1"
    },
    {
     "file": "src/hooks/useOvertimeRequests.ts",
@@ -94680,6 +95028,7 @@
    "scripts/ci/check-bundle-secrets.unit.mjs",
    "scripts/inventario/gerar-banco.mjs",
    "scripts/regras_negocio/generate.py",
+   "scripts/sql-tests/aceite-para-captura-de-tela.sql",
    "scripts/sql-tests/assinatura-de-laudo.sql",
    "scripts/sql-tests/recusa-chave-360.sql",
    "scripts/supabase_snapshot/snapshot.py",
@@ -94848,6 +95197,7 @@
    "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
    "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
    "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql",
+   "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql",
    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql"
   ],
   "security_definer_fns": [
@@ -98113,6 +98463,78 @@
     "objkind": "table",
     "roles": "authenticated, anon",
     "src": "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "monitoring_policies",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "monitoring_policies",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "monitoring_policy_consents",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "monitoring_policy_consents",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "monitoring_policy_consents",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "revogar_aceite_captura",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "revogar_aceite_captura",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aceite_captura_vigente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aceite_captura_vigente",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
    }
   ],
   "guards": [
@@ -99781,6 +100203,20 @@
    },
    {
     "kind": "tabela",
+    "msg": "tabela `monitoring_policies` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "src/hooks/useMonitoringPolicyConsent.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `monitoring_policy_consents` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "src/hooks/useMonitoringPolicyConsent.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
     "msg": "tabela `payments` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
@@ -99924,6 +100360,13 @@
     "msg": "edge function `tools-edge` invocada mas não existe em supabase/functions/",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `aceite_captura_vigente` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/agent-collector/consentRules.ts"
     ]
    },
    {
@@ -100450,6 +100893,33 @@
    "exports": [
     "class AutoUpdaterService"
    ]
+  },
+  "desktop-agent/src/services/consentGate.test.ts": {
+   "path": "desktop-agent/src/services/consentGate.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "trava de aceite da captura de tela (E112)",
+    "sem politica publicada nao captura",
+    "com politica mas sem aceite nao captura",
+    "com politica e aceite vigente captura com quem, quando e versao",
+    "resposta 200 com lista vazia (recusado) nao captura",
+    "erro do servidor, 403 ou formato inesperado nao captura"
+   ]
+  },
+  "desktop-agent/src/services/consentGate.ts": {
+   "path": "desktop-agent/src/services/consentGate.ts",
+   "lines": 42,
+   "exports": [
+    "interface AceiteGate",
+    "type DecisaoGate",
+    "function decidirGate",
+    "function decidirGatePorResposta"
+   ],
+   "rule_comments": [
+    "(`aceite_captura_vigente` via agent-collector). A regra e a mesma do"
+   ],
+   "doc": "E112: decisao local de captura a partir da resposta do servidor (`aceite_captura_vigente` via agent-collector). A regra e a mesma do servidor: so captura com politica publicada E aceite vigente."
   },
   "desktop-agent/src/services/dataSender.ts": {
    "path": "desktop-agent/src/services/dataSender.ts",
@@ -101045,7 +101515,7 @@
   },
   "desktop-agent/src/services/screenshot.ts": {
    "path": "desktop-agent/src/services/screenshot.ts",
-   "lines": 467,
+   "lines": 507,
    "exports": [
     "class ScreenshotService"
    ],
@@ -104296,6 +104766,15 @@
     "self.write(current, \"CREATE TABLE public.orders (id uuid, created_at timestamptz);\\nSELECT now() - interval '7 days';\")"
    ]
   },
+  "scripts/sql-tests/aceite-para-captura-de-tela.sql": {
+   "path": "scripts/sql-tests/aceite-para-captura-de-tela.sql",
+   "lines": 154,
+   "temporal": [
+    "begin update public.monitoring_policy_consents set accepted_at = now() - interval '30 days';",
+    "select company_id, id, version, 'Bia', 'Bia', now() - interval '10 days' from public.monitoring_policies where version='2027-01';"
+   ],
+   "uses_service_role": true
+  },
   "scripts/sql-tests/alert-settings-empresa.sql": {
    "path": "scripts/sql-tests/alert-settings-empresa.sql",
    "lines": 285,
@@ -106897,6 +107376,14 @@
     "const fitsHeight = bottomRight.y - topLeft.y <= VIEW_HEIGHT * 0.8;",
     "const fitsWidth = bottomRight.x - topLeft.x <= VIEW_WIDTH * 0.8;"
    ]
+  },
+  "src/components/monitoring/CapturaConsentCard.tsx": {
+   "path": "src/components/monitoring/CapturaConsentCard.tsx",
+   "lines": 255,
+   "exports": [
+    "function CapturaConsentCard"
+   ],
+   "doc": "E112: politica de captura publicada, com a lista do que e coletado, e os aceites registrados (quem, quando, versao). Sem politica publicada e aceite vigente o agente nao captura e o servidor recusa o envio."
   },
   "src/components/navigation/BackButton.tsx": {
    "path": "src/components/navigation/BackButton.tsx",
@@ -114654,6 +115141,90 @@
    },
    "hooks": [
     "useMonitoringPoliciesPage"
+   ]
+  },
+  "src/hooks/useMonitoringPolicyConsent.ts": {
+   "path": "src/hooks/useMonitoringPolicyConsent.ts",
+   "lines": 189,
+   "exports": [
+    "const COLLECTED_ITEMS",
+    "interface MonitoringPolicyRow",
+    "interface MonitoringConsentRow",
+    "function useMonitoringPolicyConsent"
+   ],
+   "tables": [
+    {
+     "table": "monitoring_policies",
+     "op": "select"
+    },
+    {
+     "table": "monitoring_policy_consents",
+     "op": "select"
+    },
+    {
+     "table": "monitoring_policies",
+     "op": "update"
+    },
+    {
+     "table": "monitoring_policies",
+     "op": "insert"
+    },
+    {
+     "table": "monitoring_policies",
+     "op": "update"
+    },
+    {
+     "table": "monitoring_policy_consents",
+     "op": "upsert"
+    }
+   ],
+   "table_cols": {
+    "monitoring_policies": [
+     "collected_items",
+     "company_id",
+     "id",
+     "published",
+     "published_at",
+     "version"
+    ],
+    "monitoring_policy_consents": [
+     "accepted_at",
+     "company_id",
+     "employee_name",
+     "id",
+     "policy_id",
+     "policy_version",
+     "revoked_at",
+     "revoked_by",
+     "signer_name"
+    ]
+   },
+   "rpc": [
+    "get_user_company_id"
+   ],
+   "errors": [
+    "informe a versao da politica",
+    "informe o que e coletado",
+    "informe quem aceitou"
+   ],
+   "enums": [
+    {
+     "name": "COLLECTED_ITEMS",
+     "values": "\"Capturas de tela periodicas do aparelho corporativo\", \"Aplicativos e sites abertos durante a jornada\", \"Atividade e tempo de inatividade do aparelho\", \"Indicador de digitacao (se houve teclado ativo no periodo, sem guardar o conteudo)\", \"Transferencias de arquivo e acoes de prevencao a vazamento (D …"
+    }
+   ],
+   "hooks": [
+    "useMonitoringPolicyConsent"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "void queryClient.invalidateQueries({ queryKey: POLICY_KEY }); void queryClient.invalidateQueries({ queryKey: CONSENTS_KEY });"
+    }
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/hooks/useNetworkStatus.ts": {
@@ -122718,7 +123289,7 @@
   },
   "src/pages/admin/MonitoringPoliciesPage.tsx": {
    "path": "src/pages/admin/MonitoringPoliciesPage.tsx",
-   "lines": 375,
+   "lines": 378,
    "exports": [
     "function MonitoringPoliciesPage"
    ],
@@ -126896,7 +127467,7 @@
   },
   "src/test/monitoring-policies-page.test.tsx": {
    "path": "src/test/monitoring-policies-page.test.tsx",
-   "lines": 108,
+   "lines": 124,
    "is_test": true,
    "tests": [
     "MonitoringPoliciesPage",
@@ -133167,7 +133738,7 @@
   },
   "supabase/functions/agent-collector/behavior_test.ts": {
    "path": "supabase/functions/agent-collector/behavior_test.ts",
-   "lines": 143,
+   "lines": 269,
    "params": [
     {
      "name": "CHAVE",
@@ -133220,16 +133791,30 @@
    "path": "supabase/functions/agent-collector/collectorRules_test.ts",
    "lines": 131
   },
+  "supabase/functions/agent-collector/consentRules.ts": {
+   "path": "supabase/functions/agent-collector/consentRules.ts",
+   "lines": 60,
+   "exports": [
+    "interface AceiteVigente",
+    "type DecisaoCaptura",
+    "function decidirCaptura",
+    "function consultarAceite"
+   ],
+   "rpc": [
+    "aceite_captura_vigente"
+   ],
+   "doc": "E112: porteiro de consentimento da captura. A edge `agent-collector` so grava captura de tela (upload + linha em `screen_captures`) quando a empresa tem politica publicada E aceite vigente para a versao dela. Sem confirmacao (falta, revogado ou consulta que falhou) nao grava."
+  },
   "supabase/functions/agent-collector/contract_test.ts": {
    "path": "supabase/functions/agent-collector/contract_test.ts",
-   "lines": 85,
+   "lines": 91,
    "rule_comments": [
     "na validacao, antes de chegar ao switch."
    ]
   },
   "supabase/functions/agent-collector/index.ts": {
    "path": "supabase/functions/agent-collector/index.ts",
-   "lines": 597,
+   "lines": 644,
    "exports": [
     "function handleRequest"
    ],
@@ -133388,7 +133973,7 @@
     {
      "name": "AgentDataSchema",
      "kind": "object",
-     "body": "{ data_type: z.enum([ \"screenshot\", \"activity\", \"application\", \"url\", \"keystroke\", \"system_info\", \"idle\", \"login\", \"logout\", \"dlp_incident\", ]), data: z.record(z.unknown()), timestamp: z.string().datetime().optional(), session_id: z.string().uuid().optional(), agent_version: z.string().optional(), }",
+     "body": "{ data_type: z.enum([ \"screenshot\", \"activity\", \"application\", \"url\", \"keystroke\", \"system_info\", \"idle\", \"login\", \"logout\", \"dlp_incident\", // E112: consulta de aceite feita pelo agente antes de cada captura. \"consent_check\", ]), data: z.record(z.unknown()), timestamp: z.string().datetime().optional(), session_id: z.string().uuid().optional(), agent_version: z.string().optional(), }",
      "refines": [],
      "chain": []
     }
@@ -133404,7 +133989,7 @@
   },
   "supabase/functions/agent-collector/test_stubs/db.ts": {
    "path": "supabase/functions/agent-collector/test_stubs/db.ts",
-   "lines": 221,
+   "lines": 254,
    "exports": [
     "type Row",
     "type SupabaseClient",
@@ -142382,6 +142967,11 @@
    "lines": 20,
    "uses_service_role": true
   },
+  "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql": {
+   "path": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql",
+   "lines": 191,
+   "uses_service_role": true
+  },
   "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql": {
    "path": "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "lines": 42
@@ -142405,13 +142995,40 @@
   "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql": {
    "path": "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
    "lines": 14
+  },
+  "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql": {
+   "path": "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql",
+   "lines": 60
   }
  },
  "git": {
-  "sha": "3458d5f66a497e758218551a1ae2a73f1d51fba4",
+  "sha": "6c0461b177f0154112562cb48e24399a05b37a09",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "6c0461b17",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(lgpd): exigir aceite de captura de tela vigente (E112) (#1109)",
+    "files": [
+     "desktop-agent/src/services/consentGate.test.ts",
+     "desktop-agent/src/services/consentGate.ts",
+     "desktop-agent/src/services/screenshot.ts",
+     "scripts/sql-tests/aceite-para-captura-de-tela.sql",
+     "src/components/monitoring/CapturaConsentCard.tsx",
+     "src/hooks/useMonitoringPolicyConsent.ts",
+     "src/pages/admin/MonitoringPoliciesPage.tsx",
+     "src/test/monitoring-policies-page.test.tsx",
+     "supabase/functions/agent-collector/behavior_test.ts",
+     "supabase/functions/agent-collector/consentRules.ts",
+     "supabase/functions/agent-collector/contract_test.ts",
+     "supabase/functions/agent-collector/index.ts",
+     "supabase/functions/agent-collector/test_stubs/db.ts",
+     "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql",
+     "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql"
+    ]
+   },
    {
     "sha": "3458d5f66",
     "date": "2027-01-01",
@@ -142774,24 +143391,15 @@
     "files": [
      ".github/workflows/performance.yml"
     ]
-   },
-   {
-    "sha": "a877d175c",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "chore(docs): garimpo remede item a item e nenhum trabalho de agente ficou perdido (#1060)",
-    "files": [
-     "docs/garimpo/INVENTARIO.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/garimpo/INVENTARIO.md",
-    4
+    "src/components/AlertSettingsPanel.tsx",
+    3
    ],
    [
-    "src/components/AlertSettingsPanel.tsx",
+    "docs/garimpo/INVENTARIO.md",
     3
    ],
    [
@@ -142823,47 +143431,47 @@
     2
    ],
    [
-    "scripts/sql-tests/assinatura-de-laudo.sql",
+    "desktop-agent/src/services/consentGate.test.ts",
     1
    ],
    [
-    "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql",
+    "desktop-agent/src/services/consentGate.ts",
     1
    ],
    [
-    "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
+    "desktop-agent/src/services/screenshot.ts",
     1
    ],
    [
-    "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql",
+    "scripts/sql-tests/aceite-para-captura-de-tela.sql",
     1
    ],
    [
-    "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
+    "src/components/monitoring/CapturaConsentCard.tsx",
     1
    ],
    [
-    "scripts/sql-tests/cron-coaching-diario.sql",
+    "src/hooks/useMonitoringPolicyConsent.ts",
     1
    ],
    [
-    "supabase/migrations/20270102090000_cron_coaching_diario.sql",
+    "src/pages/admin/MonitoringPoliciesPage.tsx",
     1
    ],
    [
-    "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
+    "src/test/monitoring-policies-page.test.tsx",
     1
    ],
    [
-    "docs/GAP_ANALYSIS_ENTERPRISE.md",
+    "supabase/functions/agent-collector/behavior_test.ts",
     1
    ],
    [
-    "src/components/file-transfers/FileTransferCharts.tsx",
+    "supabase/functions/agent-collector/consentRules.ts",
     1
    ],
    [
-    "src/hooks/useFileTransfers.ts",
+    "supabase/functions/agent-collector/contract_test.ts",
     1
    ]
   ]

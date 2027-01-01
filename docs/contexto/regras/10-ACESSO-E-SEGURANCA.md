@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3458d5f66a` · branch `main` · 2027-01-01 05:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c0461b177` · branch `main` · 2027-01-01 05:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -268,7 +268,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 206 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 208 arquivo(s)
 
 - `docs/contexto/supabase/functions/public/assert_company_access__1e3a0e24ae48d77c.sql`
 - `docs/contexto/supabase/functions/public/verify_audit_chain__d0f9956e7f092a47.sql`
@@ -307,6 +307,7 @@
 - `scripts/ci/check-bundle-secrets.unit.mjs`
 - `scripts/inventario/gerar-banco.mjs`
 - `scripts/regras_negocio/generate.py`
+- `scripts/sql-tests/aceite-para-captura-de-tela.sql`
 - `scripts/sql-tests/assinatura-de-laudo.sql`
 - `scripts/sql-tests/recusa-chave-360.sql`
 - `scripts/supabase_snapshot/snapshot.py`
@@ -419,8 +420,7 @@
 - `supabase/migrations/20260715184443_aa4cd186-6f8a-45ce-ada4-7707b878b413.sql`
 - `supabase/migrations/20260715185405_3c71c03b-8f5d-4fec-83ca-014b21f7a645.sql`
 - `supabase/migrations/20260723105701_de2f4c70-4a27-495d-9ffb-e3b6df81ebe7.sql`
-- `supabase/migrations/20260723124548_7b64928f-b50e-477c-81cf-4bb9bb41d69e.sql`
-- … +56 (lista completa em `context.json`)
+- … +58 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -550,20 +550,20 @@ Middleware matcher (Next.js): nenhum
 |---|---|---|---|
 | grant | anon | insert | `password_reset_requests`, `policy_acknowledgments` |
 | grant | anon, authenticated | execute | `resolve_sso_provider`, `indicadores_360_sentinela`, `indicadores_360_sentinela` |
-| grant | authenticated | execute | `log_activity`, `has_role`, `has_permission`, `user_in_company`, `get_user_company_id`, `get_user_permissions`, `get_geo_blocking_info`, `get_ip_whitelist_info`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_blocked`, `ip_bypasses_rate_limit`, `has_permission`, `get_user_permissions`, `get_geo_blocking_info` … +29 |
-| grant | authenticated | select | `recent_activities`, `default_filters`, `latest_versions`, `slack_webhook_mttr`, `slack_delivery_events`, `latest_versions`, `latest_versions`, `geofence_events`, `geofence_states`, `departments`, `dlp_redaction_log`, `scim_tokens`, `sso_provider_domains`, `data_regions`, `company_region_history` … +15 |
+| grant | authenticated | execute | `log_activity`, `has_role`, `has_permission`, `user_in_company`, `get_user_company_id`, `get_user_permissions`, `get_geo_blocking_info`, `get_ip_whitelist_info`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_blocked`, `ip_bypasses_rate_limit`, `has_permission`, `get_user_permissions`, `get_geo_blocking_info` … +30 |
+| grant | authenticated | select | `recent_activities`, `default_filters`, `latest_versions`, `slack_webhook_mttr`, `slack_delivery_events`, `latest_versions`, `latest_versions`, `geofence_events`, `geofence_states`, `departments`, `dlp_redaction_log`, `scim_tokens`, `sso_provider_domains`, `data_regions`, `company_region_history` … +16 |
 | grant | authenticated | select, insert | `activity_logs`, `entity_versions`, `report_signatures`, `live_view_audit`, `entity_versions`, `entity_versions`, `backup_probes`, `product_feedback` |
 | grant | authenticated | select, insert, delete | `forensic_case_events` |
 | grant | authenticated | select, insert, update | `live_view_sessions`, `violation_disputes`, `focus_settings`, `threat_intel_settings` |
-| grant | authenticated | select, insert, update, delete | `saved_filters`, `app_categories`, `saved_filters`, `slack_integrations`, `recording_sessions`, `recording_chunks`, `data_retention_policies`, `file_transfers`, `departments`, `sso_identity_providers`, `sso_group_role_mappings`, `company_regions`, `cost_rates`, `plan_rate_limits`, `company_rate_limit_overrides` … +8 |
+| grant | authenticated | select, insert, update, delete | `saved_filters`, `app_categories`, `saved_filters`, `slack_integrations`, `recording_sessions`, `recording_chunks`, `data_retention_policies`, `file_transfers`, `departments`, `sso_identity_providers`, `sso_group_role_mappings`, `company_regions`, `cost_rates`, `plan_rate_limits`, `company_rate_limit_overrides` … +9 |
 | grant | authenticated | select, update | `coaching_nudges` |
 | grant | authenticated | select, update, delete | `slack_notification_dlq` |
 | grant | authenticated, anon, service_role | execute | `has_role` |
 | grant | authenticated, service_role | execute | `get_user_company_id`, `user_in_company`, `get_user_permissions`, `is_country_blocked`, `get_geo_blocking_info`, `has_role`, `get_user_company_id`, `user_in_company`, `log_activity`, `record_violation_action`, `get_user_permissions`, `has_permission`, `verify_audit_chain`, `verify_audit_chain`, `audit_chain_status` … +15 |
 | grant | authenticated, service_role | select | `activities`, `violations`, `compliance_frameworks`, `compliance_controls` |
 | grant | authenticated, service_role | select, insert, update, delete | `sensitive_keywords`, `productivity_metrics`, `report_logs`, `rate_limit_alerts`, `sync_logs`, `compliance_evidence` |
-| grant | service_role | all | `app_categories`, `saved_filters`, `report_signatures`, `live_view_sessions`, `live_view_audit`, `violation_disputes`, `slack_integrations`, `slack_notification_dlq`, `slack_delivery_events`, `recording_sessions`, `recording_chunks`, `data_retention_policies`, `file_transfers`, `sso_identity_providers`, `scim_tokens` … +8 |
-| grant | service_role | execute | `exec_sql`, `cleanup_expired_webauthn_challenges`, `cleanup_rate_limit_logs`, `create_monthly_partition`, `check_rate_limit`, `cleanup_expired_webauthn_challenges`, `cleanup_rate_limit_logs`, `create_monthly_partition`, `check_rate_limit`, `is_ip_blocked`, `is_ip_whitelisted`, `ip_bypasses_rate_limit`, `get_ip_whitelist_info`, `is_country_blocked`, `get_geo_blocking_info` … +10 |
+| grant | service_role | all | `app_categories`, `saved_filters`, `report_signatures`, `live_view_sessions`, `live_view_audit`, `violation_disputes`, `slack_integrations`, `slack_notification_dlq`, `slack_delivery_events`, `recording_sessions`, `recording_chunks`, `data_retention_policies`, `file_transfers`, `sso_identity_providers`, `scim_tokens` … +10 |
+| grant | service_role | execute | `exec_sql`, `cleanup_expired_webauthn_challenges`, `cleanup_rate_limit_logs`, `create_monthly_partition`, `check_rate_limit`, `cleanup_expired_webauthn_challenges`, `cleanup_rate_limit_logs`, `create_monthly_partition`, `check_rate_limit`, `is_ip_blocked`, `is_ip_whitelisted`, `ip_bypasses_rate_limit`, `get_ip_whitelist_info`, `is_country_blocked`, `get_geo_blocking_info` … +11 |
 | grant | service_role | select | `slack_webhook_mttr`, `cron_secrets`, `rate_limit_buckets`, `indicadores_360_leituras` |
 | grant | service_role, postgres | execute | `cleanup_slack_dlq_old_items` |
 | revoke | PUBLIC | all | `redact_audit_log_pii`, `verify_audit_chain`, `verify_audit_chain`, `audit_chain_status`, `resolve_sso_provider`, `assert_company_access`, `indicadores_360_sentinela`, `indicadores_360_sentinela`, `indicadores_360_vigia` |
@@ -576,7 +576,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | execute | `exec_sql`, `get_user_company_id`, `user_in_company`, `has_role`, `log_activity`, `record_violation_action`, `is_company_admin` |
 | revoke | anon | select | `session_recordings` |
 | revoke | anon, PUBLIC | execute | `get_geo_blocking_info`, `is_country_blocked` |
-| revoke | anon, authenticated | all | `entity_versions`, `cron_secrets`, `redact_audit_log_pii`, `collaboration_connectors`, `collaboration_events`, `collaboration_settings`, `collaboration_purge`, `coaching_nudges`, `indicadores_360_chaves`, `indicadores_360_leituras` |
+| revoke | anon, authenticated | all | `entity_versions`, `cron_secrets`, `redact_audit_log_pii`, `collaboration_connectors`, `collaboration_events`, `collaboration_settings`, `collaboration_purge`, `coaching_nudges`, `indicadores_360_chaves`, `indicadores_360_leituras`, `monitoring_policy_consents` |
 | revoke | anon, authenticated, PUBLIC | execute | `auto_log_activity`, `enqueue_siem_event`, `cleanup_old_activity_logs`, `create_entity_version`, `ensure_single_default_filter`, `handle_new_user`, `set_sensitive_keywords_updated_at`, `update_roles_updated_at`, `update_saved_filters_updated_at`, `update_violation_comment_updated_at` |
 | revoke | authenticated | execute | `exec_sql` |
 | revoke | authenticated | insert, update, delete | `sso_provider_domains` |
@@ -585,11 +585,11 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, anon | execute | `cleanup_rate_limit_logs`, `cleanup_expired_webauthn_challenges`, `create_monthly_partition`, `check_rate_limit` |
 | revoke | authenticated, anon | insert, update, delete, truncate | `report_signatures` |
 | revoke | authenticated, anon | update, delete | `forensic_case_activity` |
-| revoke | public | all | `cron_secrets` |
+| revoke | public | all | `cron_secrets`, `revogar_aceite_captura` |
 | revoke | public | execute | `exec_sql`, `get_user_company_id`, `user_in_company`, `has_role`, `log_activity`, `record_violation_action` |
 | revoke | public, anon | all | `is_country_blocked`, `get_geo_blocking_info`, `my_policy_acknowledgment_status` |
 | revoke | public, anon | execute | `audit_logs_seal`, `backup_health`, `benchmark_sector_series`, `benchmark_sectors`, `benchmark_settings_for`, `company_plan`, `consume_rate_limit`, `create_evidence_export`, `dr_drill_status`, `dr_fill_metrics`, `evidence_manifest_for`, `focus_blocks_for_day`, `focus_daily_summary`, `focus_thresholds`, `log_company_region_change` … +12 |
-| revoke | public, anon, authenticated | all | `exec_sql` |
+| revoke | public, anon, authenticated | all | `exec_sql`, `aceite_captura_vigente` |
 
 ## Riscos de acesso detectados
 

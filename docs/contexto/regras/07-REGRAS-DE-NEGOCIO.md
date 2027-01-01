@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3458d5f66a` · branch `main` · 2027-01-01 05:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c0461b177` · branch `main` · 2027-01-01 05:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `push_subscriptions` | Users can update own push subscriptions | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `push_subscriptions` | Users can delete own push subscriptions | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
 | `reports` | Admins can manage reports | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
-| … +150 linhas — lista completa em `context.json` | | | | | | |
+| … +154 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -730,6 +730,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_evidence_export` | intervalo invalido: % a % | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
 | `create_evidence_export` | nenhum registro de auditoria no intervalo/filtro informado | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
 | `edr_expurgar_antigas` | janela_minima_30_dias | `supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql` |
+| `monitoring_policies_protege_conteudo` | politica publicada ou aceita nao pode mudar conteudo; publique uma versao nova | `supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql` |
+| `revogar_aceite_captura` | consentimento nao encontrado ou sem permissao | `supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql` |
+| `volta_aceite_para_captura_de_tela_bloqueio` | volta bloqueada: monitoring_policy_consents tem linhas | `supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql` |
+| `volta_aceite_para_captura_de_tela_bloqueio` | volta bloqueada: monitoring_policies tem linhas | `supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql` |
+| `volta_aceite_para_captura_de_tela_bloqueio` | volta bloqueada: screen_captures tem captura vinculada a aceite | `supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1140,6 +1145,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | LiveViewStatus | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error | `src/hooks/useLiveViewSession.ts` |
 | ConsentState | pending \| granted \| denied \| not_required \| timeout | `src/hooks/useLiveViewSession.ts` |
 | IncidentType | dlp_incident \| security_violation | `src/hooks/useMitreMappingPage.ts` |
+| COLLECTED_ITEMS | "Capturas de tela periodicas do aparelho corporativo", "Aplicativos e sites abertos durante a jornada", "Atividade e tempo de inatividade do aparelho", "Indicador de digitacao (se houve teclado ativo no periodo, sem guardar o conteudo)", "Transferencias de arquivo e acoes de prevencao a vazamento (D … | `src/hooks/useMonitoringPolicyConsent.ts` |
 | PlanKey | free \| starter \| professional \| enterprise | `src/hooks/usePlanChangeRequests.ts` |
 | PlanRequestStatus | pending \| contacted \| approved \| rejected \| cancelled | `src/hooks/usePlanChangeRequests.ts` |
 | POLICY_ACK_PENDING_QUERY_KEY | "policy-acknowledgments", "pending" | `src/hooks/usePolicyAckPendings.ts` |
@@ -1731,7 +1737,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **AgentDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
   ```ts
-  { data_type: z.enum([ "screenshot", "activity", "application", "url", "keystroke", "system_info", "idle", "login", "logout", "dlp_incident", ]), data: z.record(z.unknown()), timestamp: z.string().datetime().optional(), session_id: z.string().uuid().optional(), agent_version: z.string().optional(), }
+  { data_type: z.enum([ "screenshot", "activity", "application", "url", "keystroke", "system_info", "idle", "login", "logout", "dlp_incident", // E112: consulta de aceite feita pelo agente antes de cada captura. "consent_check", ]), data: z.record(z.unknown()), timestamp: z.string().datetime().optional(), session_id: z.string().uuid().optional(), agent_version: z.string().optional(), }
   ```
 - **AnalyzeActivitySchema** (`supabase/functions/analyze-activity/index.ts`, z.object):
   ```ts
@@ -2050,6 +2056,10 @@ _nenhum item encontrado_
 - **validateMappingForm(form: MappingFormData)** — `src/hooks/useMitreMappingPage.ts`
   ```
   const errors: MappingFormErrors = {}; if (!INCIDENT_TYPES.includes(form.incidentType)) { errors.incidentType = "Selecione o tipo do incidente."; } if (form.incidentId.trim() === "") { errors.incidentId = "Selecione o incidente."; } else if (!isUuid(form.incidentId)) { errors.incidentId = "Identificador de incidente inválido."; } if (form.techniqueId.trim() === "") { errors.techniqueId = "Selecione a técnica MITRE."; } if (parseConfidence(form.confidence) === null) { errors.confidence = "Confianç …
+  ```
+- **invalidar()** — `src/hooks/useMonitoringPolicyConsent.ts`
+  ```
+  void queryClient.invalidateQueries({ queryKey: POLICY_KEY }); void queryClient.invalidateQueries({ queryKey: CONSENTS_KEY });
   ```
 - **calcularOcrTelemetria(linhas: Array<{ ocr_ms: number | null; ocr_cloud_ms: number | null; ocr_cloud_reason: string | null; dlp_unverified: boo)** — `src/hooks/useOcrTelemetria.ts`
   ```
@@ -2922,6 +2932,7 @@ _nenhum item encontrado_
 | 50 | `src/hooks/useIntegrations.ts` |
 | 1000 | `src/hooks/useLiveViewReport.ts` |
 | 100 | `src/hooks/useMobileMonitoringPage.ts` |
+| 1 | `src/hooks/useMonitoringPolicyConsent.ts` |
 | 50 | `src/hooks/useOvertimeRequests.ts` |
 | 20 | `src/hooks/usePlanChangeRequests.ts` |
 | 200 | `src/hooks/usePlanChangeRequests.ts` |
@@ -3272,6 +3283,9 @@ _nenhum item encontrado_
 | Erro ao remover dispositivo | `src/hooks/useMobileDevices.ts` |
 | Erro ao solicitar localização | `src/hooks/useMobileDevices.ts` |
 | Erro ao atualizar o dispositivo | `src/hooks/useMobileMonitoringPage.ts` |
+| informe a versao da politica | `src/hooks/useMonitoringPolicyConsent.ts` |
+| informe o que e coletado | `src/hooks/useMonitoringPolicyConsent.ts` |
+| informe quem aceitou | `src/hooks/useMonitoringPolicyConsent.ts` |
 | Erro ao atualizar | `src/hooks/useOvertimeRequests.ts` |
 | Erro ao aprovar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao enviar solicitação | `src/hooks/usePasswordResetRequests.ts` |
@@ -3279,10 +3293,7 @@ _nenhum item encontrado_
 | Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Request not found | `src/hooks/usePasswordResetRequests.ts` |
 | Entre na sua conta para solicitar mudança de plano. | `src/hooks/usePlanChangeRequests.ts` |
-| Este pedido não está mais em aberto. | `src/hooks/usePlanChangeRequests.ts` |
-| Não foi possível atualizar | `src/hooks/usePlanChangeRequests.ts` |
-| Não foi possível cancelar | `src/hooks/usePlanChangeRequests.ts` |
-| … +326 linhas — lista completa em `context.json` | |
+| … +329 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3332,7 +3343,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2796 testes em 249 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2802 testes em 250 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3454,6 +3465,7 @@ _nenhum item encontrado_
 | `src/test/ha-failover-wiring.test.ts` | 7 | alta disponibilidade e failover · migration cria as tabelas e o cálculo que o front usa · RPCs do banco são as mesmas que o hook chama · as metas da migration batem com as prometidas no runbook … |
 | `src/test/multiregion-finops-wiring.test.ts` | 7 | residência de dados e FinOps · migration cria as tabelas que o front consulta · RPCs do banco são as mesmas que o hook chama · RLS exige admin da empresa nas tabelas de custo e região … |
 | `src/test/threat-intel-wiring.test.ts` | 7 | threat intel — fiacao · a tela existe, tem rota, guarda de admin e item de menu · a collection da tela e identica a collection servida pela edge · a leitura no banco nao devolve nome de pessoa em nenhum ponto … |
+| `desktop-agent/src/services/consentGate.test.ts` | 6 | trava de aceite da captura de tela (E112) · sem politica publicada nao captura · com politica mas sem aceite nao captura · com politica e aceite vigente captura com quem, quando e versao … |
 | `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |
 | `desktop-agent/src/services/recordingConsent.test.ts` | 6 | consentimento da gravacao de tela · aceita quando o nome foi informado e a caixa marcada · nao grava aceite sem caixa marcada · nao grava aceite sem nome utilizavel … |
 | `src/components/ui/__tests__/button-loading.test.tsx` | 6 | ButtonLoading · mostra o texto de processamento junto com o spinner · usa  · paginas sem spinner montado a mao no botao … |
@@ -3762,6 +3774,7 @@ _nenhum item encontrado_
 | A regra olha o conteúdo das strings, não o nome do arquivo. | `eslint.config.js` |
 | no maximo um trecho; a retencao do servidor e de 7 dias | `desktop-agent/src/config.ts` |
 | Data sender (must be first - other services depend on it) | `desktop-agent/src/main.ts` |
+| (`aceite_captura_vigente` via agent-collector). A regra e a mesma do | `desktop-agent/src/services/consentGate.ts` |
 | - O veredito final é SEMPRE do servidor. O agente apenas reporta o fato; | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | - Hash SHA-256 é calculado somente até MAX_HASH_BYTES para não travar o | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | * Arquivos maiores que isto têm apenas o prefixo hasheado. */ | `desktop-agent/src/services/fileTransferWatcher.ts` |
@@ -4057,5 +4070,4 @@ _nenhum item encontrado_
 | e recusada — e a copia do titular deixa rastro na fila legal, com prazo. | `supabase/functions/export-data/exportRules.ts` |
 | exportaveis tem company_id; quem nao tem empresa ve apenas as linhas | `supabase/functions/export-data/index.ts` |
 | Corpo invalido nao pode derrubar a chamada: sem tipos vai a regra padrao. | `supabase/functions/generate-insights/index.ts` |
-| - `insightTypes` do corpo nao tinha validacao: `"trend"` no lugar de | `supabase/functions/generate-insights/insightRules.ts` |
-| … +153 linhas — lista completa em `context.json` | |
+| … +154 linhas — lista completa em `context.json` | |
