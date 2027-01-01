@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `350a3ec6a5` · branch `main` · 2027-01-01 03:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `927565c5ed` · branch `main` · 2027-01-01 03:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -268,7 +268,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 204 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 205 arquivo(s)
 
 - `docs/contexto/supabase/functions/public/assert_company_access__1e3a0e24ae48d77c.sql`
 - `docs/contexto/supabase/functions/public/verify_audit_chain__d0f9956e7f092a47.sql`
@@ -420,7 +420,7 @@
 - `supabase/migrations/20260723105701_de2f4c70-4a27-495d-9ffb-e3b6df81ebe7.sql`
 - `supabase/migrations/20260723124548_7b64928f-b50e-477c-81cf-4bb9bb41d69e.sql`
 - `supabase/migrations/20260723131158_450e9844-79fd-4ac1-a93f-b174fd535695.sql`
-- … +54 (lista completa em `context.json`)
+- … +55 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -583,6 +583,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | insert, update, delete, truncate | `compliance_frameworks`, `compliance_controls` |
 | revoke | authenticated | references, trigger, truncate | `departments` |
 | revoke | authenticated, anon | execute | `cleanup_rate_limit_logs`, `cleanup_expired_webauthn_challenges`, `create_monthly_partition`, `check_rate_limit` |
+| revoke | authenticated, anon | insert, update, delete, truncate | `report_signatures` |
 | revoke | authenticated, anon | update, delete | `forensic_case_activity` |
 | revoke | public | all | `cron_secrets` |
 | revoke | public | execute | `exec_sql`, `get_user_company_id`, `user_in_company`, `has_role`, `log_activity`, `record_violation_action` |

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `350a3ec6a5` · branch `main` · 2027-01-01 03:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `927565c5ed` · branch `main` · 2027-01-01 03:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -205,7 +205,7 @@
 | `recording_chunks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `recording_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `report_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `report_signatures` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `report_signatures` | Assinaturas de laudo conferidas em /verify-report. Escrita so por service_role (edge issue-forensic-report). | 10 colunas | migration |
 | `reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `risk_score_factors` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `role_permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
@@ -458,7 +458,7 @@ _nenhum item encontrado_
 - `colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `forensic_cases.status` tem valores ['closed', 'investigating', 'open', 'pending_action'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `edr_acoes.status` tem valores ['enviada', 'falhou', 'pendente', 'recusada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 220/249 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
+- 219/249 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

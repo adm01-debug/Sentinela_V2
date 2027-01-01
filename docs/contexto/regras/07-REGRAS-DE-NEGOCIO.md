@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `350a3ec6a5` · branch `main` · 2027-01-01 03:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `927565c5ed` · branch `main` · 2027-01-01 03:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -272,7 +272,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `app_categories` | Users update own company app_categories | UPDATE | authenticated | permissive | `public.user_in_company(auth.uid(), company_id)` | `public.user_in_company(auth.uid(), company_id)` |
 | `app_categories` | Admins delete app_categories | DELETE | authenticated | permissive | `public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin')` |  |
 | `saved_filters` | Users manage own saved filters | ALL | authenticated | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
-| `report_signatures` | Users insert their own signatures | INSERT | authenticated | permissive |  | `generated_by = auth.uid()` |
 | `live_view_sessions` | Admins view sessions in their company | SELECT | authenticated | permissive | `public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin')` |  |
 | `live_view_sessions` | Admins create sessions in their company | INSERT | authenticated | permissive |  | `requested_by = auth.uid() AND public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin')` |
 | `live_view_sessions` | Requester or admin updates session | UPDATE | authenticated | permissive | `requested_by = auth.uid() OR public.has_role(auth.uid(), 'admin')` | `requested_by = auth.uid() OR public.has_role(auth.uid(), 'admin')` |
@@ -311,6 +310,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `push_subscriptions` | Users can insert own push subscriptions | INSERT | authenticated | permissive |  | `user_id = auth.uid() OR user_id IS NULL` |
 | `push_subscriptions` | Users can update own push subscriptions | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `push_subscriptions` | Users can delete own push subscriptions | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
+| `reports` | Admins can manage reports | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
 | … +150 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)

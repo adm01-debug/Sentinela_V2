@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "350a3ec6a5a1f00460dc2733816984803bff46ac",
+  "sha": "927565c5ed9be1cee8681b26a8878e731dae7ac3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 03:45 UTC",
-  "files_total": 2549,
-  "code_files": 1861,
-  "code_lines": 283679
+  "generated_at": "2027-01-01 03:49 UTC",
+  "files_total": 2551,
+  "code_files": 1863,
+  "code_lines": 283713
  },
  "version": "1.3.2",
- "facts_hash": "bebf39627f2b2368",
+ "facts_hash": "3e1083c40ee23302",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -271,7 +271,7 @@
   "languages": {
    ".ts": 793,
    ".tsx": 514,
-   ".sql": 497,
+   ".sql": 499,
    ".mjs": 43,
    ".py": 6,
    ".js": 5,
@@ -9058,7 +9058,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20260723131158_450e9844-79fd-4ac1-a93f-b174fd535695.sql",
-    "comment": "",
+    "comment": "Assinaturas de laudo conferidas em /verify-report. Escrita so por service_role (edge issue-forensic-report).",
     "origin": "migration"
    },
    "live_view_sessions": {
@@ -23534,16 +23534,6 @@
     "src": "supabase/migrations/20260723124548_7b64928f-b50e-477c-81cf-4bb9bb41d69e.sql"
    },
    {
-    "name": "Users insert their own signatures",
-    "table": "report_signatures",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "generated_by = auth.uid()",
-    "src": "supabase/migrations/20260723131158_450e9844-79fd-4ac1-a93f-b174fd535695.sql"
-   },
-   {
     "name": "Admins view sessions in their company",
     "table": "live_view_sessions",
     "cmd": "SELECT",
@@ -25422,6 +25412,16 @@
     "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "Users insert their own signatures",
+    "table": "report_signatures",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "generated_by = auth.uid()",
+    "src": "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql"
    }
   ],
   "triggers": [
@@ -30379,10 +30379,12 @@
    "supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql",
    "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
    "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
+   "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql",
    "supabase/migrations/20270102090000_cron_coaching_diario.sql",
    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
+   "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
    "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -33715,6 +33717,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "report_signatures",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql"
    }
   ],
   "raises": [
@@ -33913,7 +33923,8 @@
    "column:collaboration_connectors.secret_ref": "Nome do secret (Vault/edge env). O token em si nunca e gravado nesta tabela.",
    "table:threat_intel_settings": "Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin.",
    "table:indicadores_360_chaves": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256.",
-   "table:indicadores_360_leituras": "Uma linha por chamada da porta indicadores-360. Prova da vigilia de 1 dia exigida pela E318."
+   "table:indicadores_360_leituras": "Uma linha por chamada da porta indicadores-360. Prova da vigilia de 1 dia exigida pela E318.",
+   "table:report_signatures": "Assinaturas de laudo conferidas em /verify-report. Escrita so por service_role (edge issue-forensic-report)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -41612,8 +41623,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 204,
-   "lines": 19722,
+   "files": 205,
+   "lines": 19742,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41704,8 +41715,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 4,
-   "lines": 409,
+   "files": 5,
+   "lines": 423,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41715,6 +41726,7 @@
     "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
     "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
     "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
+    "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
     "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql"
    ]
   }
@@ -85198,16 +85210,6 @@
     "src": "supabase/migrations/20260723124548_7b64928f-b50e-477c-81cf-4bb9bb41d69e.sql"
    },
    {
-    "name": "Users insert their own signatures",
-    "table": "report_signatures",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "generated_by = auth.uid()",
-    "src": "supabase/migrations/20260723131158_450e9844-79fd-4ac1-a93f-b174fd535695.sql"
-   },
-   {
     "name": "Admins view sessions in their company",
     "table": "live_view_sessions",
     "cmd": "SELECT",
@@ -87086,6 +87088,16 @@
     "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "Users insert their own signatures",
+    "table": "report_signatures",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "generated_by = auth.uid()",
+    "src": "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql"
    }
   ],
   "db_triggers": [
@@ -94833,6 +94845,7 @@
    "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
    "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
    "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
+   "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql",
    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql"
   ],
   "security_definer_fns": [
@@ -98090,6 +98103,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "report_signatures",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql"
    }
   ],
   "guards": [
@@ -100210,7 +100231,7 @@
    "`colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`forensic_cases.status` tem valores ['closed', 'investigating', 'open', 'pending_action'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`edr_acoes.status` tem valores ['enviada', 'falhou', 'pendente', 'recusada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "220/249 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
+   "219/249 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -142345,6 +142366,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql": {
+   "path": "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql",
+   "lines": 20,
+   "uses_service_role": true
+  },
   "supabase/migrations/20270102090000_cron_coaching_diario.sql": {
    "path": "supabase/migrations/20270102090000_cron_coaching_diario.sql",
    "lines": 39
@@ -142365,16 +142391,30 @@
    ],
    "uses_service_role": true
   },
+  "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql": {
+   "path": "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
+   "lines": 14
+  },
   "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql": {
    "path": "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
    "lines": 15
   }
  },
  "git": {
-  "sha": "350a3ec6a5a1f00460dc2733816984803bff46ac",
+  "sha": "927565c5ed9be1cee8681b26a8878e731dae7ac3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "927565c5e",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(laudo): usuario comum nao grava mais assinatura de laudo (#1086)",
+    "files": [
+     "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql",
+     "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql"
+    ]
+   },
    {
     "sha": "350a3ec6a",
     "date": "2027-01-01",
@@ -142734,16 +142774,6 @@
     "files": [
      "src/components/__tests__/StatCard.countup.test.tsx"
     ]
-   },
-   {
-    "sha": "bdfbe5c31",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): contagem animada dos indicadores de volta, com numero formatado no rotulo (#1057)",
-    "files": [
-     "src/components/StatCard.tsx",
-     "src/components/__tests__/StatCard.countup.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -142772,10 +142802,6 @@
     2
    ],
    [
-    "src/components/StatCard.tsx",
-    2
-   ],
-   [
     "src/index.css",
     2
    ],
@@ -142788,8 +142814,12 @@
     2
    ],
    [
-    "src/components/__tests__/StatCard.countup.test.tsx",
-    2
+    "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
+    1
    ],
    [
     "scripts/sql-tests/cron-coaching-diario.sql",
