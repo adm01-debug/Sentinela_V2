@@ -35,10 +35,7 @@ export interface ParecerDaVigilia {
  * Aprovar exige vigia de 1 dia (E318): porta aberta e ninguem chamando e
  * falha silenciosa, por isso a ausencia de leitura tambem reprova.
  */
-export function julgarVigilia(
-  leituras: LeituraDaPorta[],
-  agora: Date,
-): ParecerDaVigilia {
+export function julgarVigilia(leituras: LeituraDaPorta[], agora: Date): ParecerDaVigilia {
   const validas = leituras
     .filter((l) => l.lido_em)
     .map((l) => ({ ...l, quando: new Date(l.lido_em as string) }))
@@ -47,9 +44,7 @@ export function julgarVigilia(
 
   const primeira = validas[0]?.quando ?? null;
   const ultima = validas[validas.length - 1]?.quando ?? null;
-  const horas = primeira
-    ? (agora.getTime() - primeira.getTime()) / 3_600_000
-    : 0;
+  const horas = primeira ? (agora.getTime() - primeira.getTime()) / 3_600_000 : 0;
 
   const falhas = validas.filter((l) => l.ok === false).length;
   const recusas = validas.filter((l) => l.erro === "credencial_invalida").length;
@@ -88,9 +83,7 @@ function pausasDeLeitura(quandos: Date[]): string[] {
   for (let i = 1; i < quandos.length; i++) {
     const intervalo = quandos[i].getTime() - quandos[i - 1].getTime();
     if (intervalo > 60 * 60_000) {
-      buracos.push(
-        `${quandos[i - 1].toISOString()} -> ${quandos[i].toISOString()}`,
-      );
+      buracos.push(`${quandos[i - 1].toISOString()} -> ${quandos[i].toISOString()}`);
     }
   }
   return buracos;
@@ -116,7 +109,7 @@ export async function handleRequest(req: Request): Promise<Response> {
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL") ?? "",
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
   );
   const desde = new Date(Date.now() - 2 * MINUTOS_DIA * 60_000).toISOString();
   const { data, error } = await supabase
@@ -127,10 +120,10 @@ export async function handleRequest(req: Request): Promise<Response> {
     .limit(5000);
 
   if (error) {
-    return new Response(
-      JSON.stringify({ error: "leitura_da_vigilia_falhou" }),
-      { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-    );
+    return new Response(JSON.stringify({ error: "leitura_da_vigilia_falhou" }), {
+      status: 502,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 
   const parecer = julgarVigilia((data ?? []) as LeituraDaPorta[], new Date());

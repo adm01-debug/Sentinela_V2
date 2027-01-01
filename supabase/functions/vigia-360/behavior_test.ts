@@ -48,8 +48,11 @@ Deno.test("porta aberta e ninguem chamando tambem reprova", () => {
   if (ignore) return;
   assertEquals(edge.julgarVigilia!([], AGORA).motivo, "sem_leitura_nenhuma");
   const parada = edge.julgarVigilia!(
-    [{ lido_em: h(30), ok: true }, { lido_em: h(48), ok: true }],
-    AGORA,
+    [
+      { lido_em: h(30), ok: true },
+      { lido_em: h(48), ok: true },
+    ],
+    AGORA
   );
   assertEquals(parada.motivo, "sem_leitura_24h");
 });
@@ -62,7 +65,7 @@ Deno.test("buraco de mais de uma hora vira pausa registrada", () => {
       { lido_em: h(6), ok: true },
       { lido_em: h(3), ok: true },
     ],
-    AGORA,
+    AGORA
   );
   assertEquals(p.pausas.length, 1);
 });
@@ -75,7 +78,7 @@ Deno.test("leituras seguidas de meia em meia hora nao viram pausa", () => {
       { lido_em: h(29.5), ok: true },
       { lido_em: h(29), ok: true },
     ],
-    AGORA,
+    AGORA
   );
   assertEquals(p.pausas.length, 0, "pausas=" + JSON.stringify(p.pausas));
 });
@@ -101,8 +104,5 @@ Deno.test("recusa de chave e leitura com falha tiram a aprovacao", () => {
     consumidor: "promo-360",
     erro: "porta_indisponivel",
   });
-  assertEquals(
-    edge.julgarVigilia!(comFalha, AGORA).motivo,
-    "leitura_com_falha",
-  );
+  assertEquals(edge.julgarVigilia!(comFalha, AGORA).motivo, "leitura_com_falha");
 });
