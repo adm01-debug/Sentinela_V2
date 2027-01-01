@@ -46,7 +46,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | BX-0070 | Leitura do Departamento Pessoal por acesso restrito | 🔑 | E123 · D12 |
 | BX-0074 | Leitura das três fontes externas por acesso restrito | ❔ | E124 · D12 |
 | CG-0025 | Guia de conformidade com números velhos e controles que não… | 📄 | E179 |
-| CG-0037 | Faltam encarregado (DPO), planos de incidente e continuidade… | 🔑 | E063 · D25 |
+| CG-0037 | Faltam encarregado (DPO), planos de incidente e continuidade… | RESOLVIDO (E063) | E063 · D25 |
 | CW-0013 | Documentação dos workflows diz que o Deploy "não publica nada"… | 📄 | E165 |
 | CX-0003 | 547 arquivos do retrato gerado foram parar na main e estão… | 🟨 | E184 |
 | CX-0027 | Regras de negócio escritas por humano nunca foram preenchidas | ❌ | D43 (registro em E005 e E196) |

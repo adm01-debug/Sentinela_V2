@@ -194,7 +194,7 @@
   - [ ] `DATA_PRIVACY.md` tem data de aceite do DPA de Supabase, Vercel e Resend → 3 datas
   - [ ] `rg -n 'nao esta' docs/DATA_PRIVACY.md` → 0 linhas sobre DPA
   - [ ] PR mergeada na `main` com os 17 checks obrigatórios verdes
-  - [ ] Inventário atualizado: CG-0037 → resolvido (E063)
+  - [x] Inventário atualizado: CG-0037 → resolvido (E063)
 - **Evidência a anexar:** link da PR e saídas do checklist.
 - **Rollback:** Reverter o commit de documentos.
 - **Se travar:** marcar ⛔ com o motivo; não pular nem ampliar o escopo.
