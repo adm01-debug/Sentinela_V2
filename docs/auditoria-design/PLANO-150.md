@@ -2784,19 +2784,19 @@ Medida em 2027-01-01 00:35 UTC (Bras?lia, 31/12 21:35), sem alterar as 150 marca
 
 ### Telas alteradas pela #1045 (rota em `src/routes/AppRoutes.tsx`)
 
-| Tela | Rota | PR | Esperado | Visto | Resultado |
-|---|---|---|---|---|---|
-| Dashboard (WelcomeBanner, DashboardSkeleton) | `/dashboard` | #1045 | padr?o visual | n?o medido: HTTP 503 | bloqueada pela E091 |
-| Settings (SettingsAuditLog) | `/settings` | #1045 | padr?o visual | n?o medido: HTTP 503 | bloqueada pela E091 |
-| Seguran?a administrativa (AdminSecurityPage) | `/admin/security` | #1045 | padr?o visual | n?o medido: HTTP 503 | bloqueada pela E091 |
-| Ponto / Timesheets (TimesheetsPage) | `/timesheets` | #1045 | padr?o visual | n?o medido: HTTP 503 | bloqueada pela E091 |
-| DLP ? Pol?ticas (DLPPoliciesPage) | `/admin/dlp/policies` | #1045 | padr?o visual | n?o medido: HTTP 503 | bloqueada pela E091 |
-| DLP ? Incidentes (DLPIncidentsPage) | `/admin/dlp/incidents` | #1045 | padr?o visual | n?o medido: HTTP 503 | bloqueada pela E091 |
-| Forense (ForensicsPage) | `/admin/forensics` | #1045 | padr?o visual | n?o medido: HTTP 503 | bloqueada pela E091 |
-| Ciberamea?as (ThreatIntelPage) | `/admin/threat-intel` | #1045 | padr?o visual | n?o medido: HTTP 503 | bloqueada pela E091 |
-| EDR (EdrConsolesPage) | `/admin/edr` | #1045 | padr?o visual | n?o medido: HTTP 503 | bloqueada pela E091 |
-| Componentes comuns (Header, LoadingSpinner, constants) | global | #1045 | padr?o visual | n?o medido: HTTP 503 | bloqueada pela E091 |
-| Tokens de eleva??o (index.css) | global | #1050 / #1063 | tokens sem uso fora | conferido no c?digo: s? vari?veis CSS, como a linha de 31/12 | ok no c?digo |
+| Tela                                                   | Rota                   | PR            | Esperado            | Visto                                                        | Resultado           |
+| ------------------------------------------------------ | ---------------------- | ------------- | ------------------- | ------------------------------------------------------------ | ------------------- |
+| Dashboard (WelcomeBanner, DashboardSkeleton)           | `/dashboard`           | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Settings (SettingsAuditLog)                            | `/settings`            | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Seguran?a administrativa (AdminSecurityPage)           | `/admin/security`      | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Ponto / Timesheets (TimesheetsPage)                    | `/timesheets`          | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| DLP ? Pol?ticas (DLPPoliciesPage)                      | `/admin/dlp/policies`  | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| DLP ? Incidentes (DLPIncidentsPage)                    | `/admin/dlp/incidents` | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Forense (ForensicsPage)                                | `/admin/forensics`     | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Ciberamea?as (ThreatIntelPage)                         | `/admin/threat-intel`  | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| EDR (EdrConsolesPage)                                  | `/admin/edr`           | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Componentes comuns (Header, LoadingSpinner, constants) | global                 | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Tokens de eleva??o (index.css)                         | global                 | #1050 / #1063 | tokens sem uso fora | conferido no c?digo: s? vari?veis CSS, como a linha de 31/12 | ok no c?digo        |
 
 **Rotas removidas por essas PRs:** nenhuma (`gh pr diff` de #1045, #1050, #1058 e #1063 n?o tem linha `-` com `Route`/`path=`).
 
