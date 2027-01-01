@@ -75,14 +75,14 @@ function TimesheetsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <PageHeader
         title="Folhas de Ponto"
         description="Histórico, somente leitura. O registro de ponto agora é feito no Departamento Pessoal."
         showBackButton={false}
       />
 
-      <PontoNoDp />
+      <PontoNoDp className="md:py-2" />
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
@@ -113,7 +113,7 @@ function TimesheetsPage() {
       </div>
 
       {/* Filters */}
-      <div className="flex gap-4">
+      <div className="mt-2 flex gap-4">
         <SearchInput
           className="max-w-md flex-1"
           value={search}
@@ -133,7 +133,7 @@ function TimesheetsPage() {
       </div>
 
       {/* Table */}
-      <Card>
+      <Card className="mt-2">
         <CardContent className="p-0">
           <Table>
             <TableHeader>

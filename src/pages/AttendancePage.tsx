@@ -203,14 +203,14 @@ function AttendancePage() {
   }, [allRecords]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <PageHeader
         title="Controle de Assiduidade"
         description="Histórico de atrasos, faltas, presença e horas extras (somente leitura). O registro de ponto agora é feito no Departamento Pessoal."
         showBackButton={false}
       />
 
-      <PontoNoDp />
+      <PontoNoDp className="md:py-2" />
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-6">
@@ -473,7 +473,7 @@ function AttendancePage() {
       </Collapsible>
 
       {/* Table */}
-      <Card>
+      <Card className="mt-2">
         <CardContent className="p-0">
           <Table>
             <TableHeader>

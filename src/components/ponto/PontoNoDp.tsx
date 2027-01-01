@@ -1,6 +1,7 @@
 import { ExternalLink, Info } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/utils/cn";
 
 export const DP_PONTO_URL_PADRAO = "https://dp.gift.app.br/ponto";
 
@@ -14,12 +15,12 @@ export function getDpPontoUrl(): string {
  * Aviso das telas de ponto do Sentinela: o registro agora é feito no DP.
  * O Sentinela mantém apenas o histórico (somente leitura).
  */
-export function PontoNoDp() {
+export function PontoNoDp({ className }: { className?: string }) {
   return (
-    <Alert variant="info" data-testid="ponto-no-dp">
+    <Alert variant="info" data-testid="ponto-no-dp" className={cn(className)}>
       <Info className="h-5 w-5" aria-hidden="true" />
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 flex-1 space-y-1">
           <AlertTitle>O registro de ponto agora é feito no Departamento Pessoal (DP)</AlertTitle>
           <AlertDescription>
             O Sentinela mostra apenas o histórico, somente leitura. Para bater o ponto ou tratar
