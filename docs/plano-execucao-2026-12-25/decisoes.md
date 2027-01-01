@@ -298,6 +298,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque são 8 funcionários e nenhum cliente externo; com 8 pessoas, trocar nome por código não esconde ninguém.
 - **Etapas bloqueadas:** E063
 - **Sem resposta:** Vale o uso interno, os documentos dizem que esses itens não existem e o encarregado consta como a definir.
+- **Caminho seguro (E063, 08/12/2026):** `DATA_PRIVACY.md` publica o canal `compliance@sentinela.app` e diz que o encarregado esta a definir; lista os DPAs padrao de Supabase, Vercel e Resend com link, e o aceite consta como 'conta criada pelo dono - data nao registrada no repo' (nenhuma data inventada). `INCIDENT_RESPONSE.md` e `DISASTER_RECOVERY.md` viraram uma pagina cada, com quem decide (dono), passos e meta de aviso a ANPD em 72 horas; `COMPLIANCE_GUIDE.md` passou a listar os dois como documento existente e nao ensaiado. Assim que o dono responder D25, trocar 'a definir' pelo nome e preencher as datas.
 - **Resposta:** (quem, quando)
 
 ## D26 — Alguém vai usar o Sentinela em outro idioma?

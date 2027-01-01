@@ -32,13 +32,23 @@ existe no dominio, nao ha processo formal por tras).
 | Varredura de dependencia | Dependabot (`.github/dependabot.yml`) e `npm audit --audit-level=high` em `ci.yml:53` e `security.yml:26` - roda, mas com ` |     | true`, entao **nao bloqueia merge** |
 | Segredo do cron          | tabela `cron_secrets`, lida no header do job                                                                                |
 
+## Controles que existem como documento (nao testados)
+
+| Documento | O que cobre | Onde |
+| --------- | ----------- | ---- |
+| Plano de resposta a incidente | quem decide, severidade, passos, prazo de aviso a ANPD | [INCIDENT_RESPONSE.md](./INCIDENT_RESPONSE.md) |
+| Plano de continuidade e recuperacao | cenarios de queda, o que pode ser feito em cada um, metas de RTO/RPO | [DISASTER_RECOVERY.md](./DISASTER_RECOVERY.md) |
+| Encarregado e DPAs | canal de contato do titular e termos de tratamento dos provedores | [DATA_PRIVACY.md](./DATA_PRIVACY.md) |
+
+Nenhum dos dois foi ensaiado: `dr_drills` tem 0 linhas e `backup_health()` devolve
+0 linhas (ver DISASTER_RECOVERY.md). Estar escrito nao e estar testado.
+
 ## Controles que NAO existem
 
 - Pentest contratado e relatorio de pentest
-- Plano formal de resposta a incidente, escrito e testado
-- Plano de continuidade de negocio
+- Encarregado de dados nomeado (o canal de contato existe; o nome depende de D25)
 - Criptografia por coluna
-- DPO formal e processo de atendimento a titular fora do app
+- DPO formal com processo de atendimento a titular fora do app
 
 ## Relacionados
 

@@ -44,8 +44,33 @@ contrato precisa de implementacao antes de ser prometido.
 - Nao ha venda de dado pessoal.
 - Provedores usados: Supabase (banco, auth, storage, edge), Vercel (front),
   Resend (e-mail), WhatsApp Cloud API, Mapbox (mapa).
-- Contrato de tratamento de dado (DPA) com esses provedores **nao esta
-  registrado no repo**.
+- Contrato de tratamento de dado (DPA): os provedores abaixo publicam o DPA
+  padrao nos termos de uso; o dono aceita esses termos ao criar a conta. O
+  sistema nao guarda um PDF assinado.
+
+  | Provedor | O que trata | DPA padrao | Aceite do dono |
+  | -------- | ----------- | ---------- | -------------- |
+  | Supabase | banco, auth, storage, edge | https://supabase.com/dpa | conta criada pelo dono  -  data nao registrada no repo |
+  | Vercel | front e hospedagem | https://vercel.com/legal/dpa | conta criada pelo dono  -  data nao registrada no repo |
+  | Resend | envio de e-mail | https://resend.com/legal/dpa | conta criada pelo dono  -  data nao registrada no repo |
+
+  Quando o dono responder D25 (quem e o encarregado e se o Sentinela sera
+  vendido ou auditado por fora), a coluna "data de aceite" deve ser preenchida
+  com a data da aceitacao - nao inventada aqui.
+
+## Encarregado de dados (DPO)
+
+- **Encarregado de dados (DPO):** a definir (o dono nao respondeu D25).
+- **Canal de contato:** `compliance@sentinela.app` (endereco de funcao, existe
+  no dominio). Pedidos de titular tambem podem ser feitos pelo proprio app, em
+  dsar_requests (ver Direitos do titular acima).
+
+## Resposta a incidente de dado pessoal
+
+Ver [INCIDENT_RESPONSE.md](./INCIDENT_RESPONSE.md): o dono decide; em vazamento
+que possa acarretar risco relevante aos titulares, o prazo da LGPD (art. 48) e
+comunicar a ANPD e os titulares em prazo razoavel - a operacao registra o
+momento da descoberta e o prazo de 72 horas como meta interna de aviso.
 
 ## Relacionados
 

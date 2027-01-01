@@ -1,23 +1,18 @@
 # Disaster Recovery Plan
 
-## Overview
+Uma pagina. Continuidade e recuperacao do Sentinela depois de uma queda.
+Escrito em 08/12/2026 na E063.
 
-Business continuity and disaster recovery procedures for Sentinela.
-
-> **Leia isto antes de usar o runbook.** Medido em 14/12/2026 no projeto Supabase `jgnmwvzephsozsqmcpzb`.
->
-> - **Infraestrutura real:** Postgres, Auth, Storage e as 59 edge functions rodam no **Supabase** (região
->   `us-east-1`), o front na **Vercel**, e as rotinas periódicas em `pg_cron`. **Não existe** RDS Multi-AZ
->   próprio, ElastiCache, Route 53 nem região de DR em `us-west-2` — o bloco "Infrastructure" e o YAML de
->   health check abaixo descrevem uma arquitetura que nunca foi provisionada. O failover de banco, quando
->   ocorre, é o da plataforma Supabase, fora do nosso controle e não medido por nós.
-> - **Metas registradas:** `dr_objectives` tem 5 serviços (auth 15/0, database 60/15, desktop-agent 120/60,
->   edge-functions 30/5, storage 60/15 minutos de RTO/RPO).
-> - **Medição:** `dr_drills` está com **0 linhas** e `dr_drill_status()` devolve `sem_drill` para os 5 serviços.
->   `backup_health()` devolve **0 linhas**: nenhum backup foi restaurado e conferido nesta base. Logo, todo
->   RTO/RPO desta página é **meta contratual, não resultado medido**.
-> - A verdade operacional fica na seção "Registro e verificação no sistema", no fim do documento, e no painel
->   `/admin/disaster-recovery`.
+> **O que existe de fato (medido em 14/12/2026 no projeto Supabase `jgnmwvzephsozsqmcpzb`):**
+> Postgres, Auth, Storage e as edge functions rodam no **Supabase** (regiao `us-east-1`);
+> o front na **Vercel**; as rotinas periodicas em `pg_cron`. Nao existe RDS Multi-AZ,
+> ElastiCache, Route 53 nem regiao de DR propria - o failover de banco, quando ocorre,
+> e o da plataforma Supabase, fora do nosso controle e nao medido por nos.
+> Metas em `dr_objectives` (5 servicos); `dr_drills` tem **0 linhas**, `dr_drill_status()`
+> devolve `sem_drill` e `backup_health()` devolve **0 linhas**: nenhum backup foi
+> restaurado e conferido. Todo RTO/RPO aqui e **meta, nao resultado medido**.
+> A verdade operacional fica na seção "Registro e verificação no sistema",
+> no fim deste documento, e no painel `/admin/disaster-recovery`.
 
 ## Recovery Objectives
 
@@ -27,55 +22,14 @@ Business continuity and disaster recovery procedures for Sentinela.
 | RPO (Recovery Point Objective) | 15 min | 1 hour  |
 | Uptime SLA                     | 99.9%  | 99.5%   |
 
-## Disaster Scenarios
+## O que fazer em cada cenario
 
-### Scenario 1: Database Failure
-
-**Trigger**: Primary database unresponsive
-**Impact**: Complete application outage
-**Recovery Steps**:
-
-1. Automatic failover to replica (< 30 seconds)
-2. Verify data integrity
-3. Investigate root cause
-4. Repair/replace primary
-5. Resync and switch back
-
-### Scenario 2: Regional Outage
-
-**Trigger**: AWS region unavailable
-**Impact**: Full service disruption
-**Recovery Steps**:
-
-1. Update DNS to DR region
-2. Activate standby infrastructure
-3. Verify all services operational
-4. Monitor for anomalies
-5. Plan region failback
-
-### Scenario 3: Data Corruption
-
-**Trigger**: Malicious activity or bug
-**Impact**: Data integrity compromised
-**Recovery Steps**:
-
-1. Isolate affected systems
-2. Identify corruption scope
-3. Point-in-time recovery
-4. Verify data integrity
-5. Resume operations
-
-### Scenario 4: Ransomware Attack
-
-**Trigger**: Malware encryption
-**Impact**: System and data access blocked
-**Recovery Steps**:
-
-1. Isolate all systems immediately
-2. Activate incident response team
-3. Assess damage scope
-4. Restore from offline backups
-5. Security audit and hardening
+| Cenario | Sinais | O que fazer (dono decide, operacao executa) |
+| ------- | ------ | --------------------------------------------- |
+| 1. Banco fora ou inacessivel | `/admin/disaster-recovery` sem resposta, erros de conexao em toda a edge | Conferir o status da plataforma Supabase. Se for do provedor, aguardar a restauracao e avisar usuarios. Se for dado corrompido, isolar a quebra, usar o ponto-no-tempo do Supabase e, ao voltar, registrar o drill. |
+| 2. Regiao us-east-1 indisponivel | Supabase inteiro fora | Nao existe regiao de reserva para onde mudar: o servico fica fora ate a plataforma voltar. Avisar o dono e registrar a duracao real como RTO observado. |
+| 3. Dado corrompido ou apagado por engano | relatos de alteracao, auditoria divergente | Parar quem esta causando, identificar o escopo (tabelas, periodo), restaurar pelo ponto-no-tempo do Supabase, conferir e comunicar. Se houver dado pessoal afetado, abrir [INCIDENT_RESPONSE.md](./INCIDENT_RESPONSE.md). |
+| 4. Ransomware ou credencial vazada | alteracao em massa, login estranho, segredo exposto | Isolar os acessos envolvidos, trocar os segredos afetados (pelo cofre, nunca por chat), verificar backups/restores da plataforma, e so religar depois de trocar as chaves. Chamar apoio externo se o dono decidir. |
 
 ## Infrastructure
 
@@ -85,67 +39,22 @@ Nao ha infraestrutura propria de DR. O que existe, e o que nao existe:
 | -------------------------------- | ------------------------------------------------------------------- |
 | RDS Multi-AZ + ElastiCache       | Postgres e Redis gerenciados pelo Supabase (o codigo nao usa Redis) |
 | Replicas de leitura em us-west-2 | nao existem                                                         |
-| Route 53 health check / failover | nao existe — DNS da Vercel, sem secundario                          |
-| S3 cross-region replication      | nao existe — Storage do Supabase                                    |
+| Route 53 health check / failover | nao existe - DNS da Vercel, sem secundario                          |
+| S3 cross-region replication      | nao existe - Storage do Supabase                                    |
 | Standby cold em outra regiao     | nao existe                                                          |
 
 O banco, o Auth, o Storage e as 59 edge functions rodam na regiao `us-east-1` do Supabase; o
 front na Vercel. Perder a regiao derruba o servico por tempo indeterminado, e a recuperacao
-depende do que a plataforma oferecer — nao de um runbook nosso.
+depende do que a plataforma oferecer - nao de um runbook nosso.
 
-### O que de fato pode ser feito numa queda
+## Checklist de continuidade
 
-1. Conferir o status do Supabase e da Vercel antes de qualquer acao local.
-2. Se o front caiu e o banco esta de pe, o problema e deploy (Vercel), nao dado.
-3. Se o banco esta em restauracao point-in-time, o front fica sem API; avisar o cliente em vez
-   de tentar contornar.
-4. Registrar o episodio: um drill em `/admin/disaster-recovery` (`dr_drills`) e o unico jeito de
-   o RTO/RPO deixar de ser meta e virar medicao.
-
-## Manual Failover Checklist
-
-- [ ] Confirm primary region unavailable
-- [ ] Notify stakeholders
-- [ ] Activate DR runbook
-- [ ] Update DNS records
-- [ ] Verify DR services
-- [ ] Monitor closely
-- [ ] Document timeline
-
-## Communication
-
-### Escalation Matrix
-
-> Papeis-alvo: hoje nao ha on-call, Team Lead nem CTO na operacao. Ver
-> [INCIDENT_RESPONSE.md](./INCIDENT_RESPONSE.md).
-
-| Severity | Contact             | Time      |
-| -------- | ------------------- | --------- |
-| SEV1     | On-call + CTO       | Immediate |
-| SEV2     | On-call + Team Lead | 15 min    |
-| SEV3     | On-call             | 1 hour    |
-
-### Status Page Updates
-
-- Initial acknowledgment: 5 minutes
-- Regular updates: Every 30 minutes
-- Resolution notice: Immediately
-
-## Testing
-
-### DR Drill Schedule
-
-- Quarterly: Full failover test
-- Monthly: Backup restore verification
-- Weekly: Health check validation
-
-### Test Checklist
-
-- [ ] Failover completes within RTO
-- [ ] Data loss within RPO
-- [ ] All services functional
-- [ ] External integrations working
-- [ ] Monitoring operational
+- [ ] O dono foi avisado e decidiu se e incidente
+- [ ] Status do Supabase e da Vercel conferidos antes de agir local
+- [ ] Se e dado, restauracao point-in-time e conferencia feita
+- [ ] Usuarios avisados em pelo menos um caso real
+- [ ] Drill registrado em `/admin/disaster-recovery` (`dr_drills`) apos a volta
+- [ ] Post-mortem em ate 48h (modelo em [INCIDENT_RESPONSE.md](./INCIDENT_RESPONSE.md))
 
 ## Registro e verificação no sistema
 
