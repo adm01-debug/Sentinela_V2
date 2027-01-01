@@ -31,8 +31,8 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { DataError } from "@/components/ui/DataState";
+import { EmptyState } from "@/components/EmptyStates";
+import { DataError } from "@/components/EmptyStates";
 import { SearchInput } from "@/components/ui/SearchInput";
 import {
   useEmpresasEspelho,
@@ -308,13 +308,13 @@ export default function FontesSincronizacaoPage() {
             <CardContent>
               {empresas.isError ? (
                 <EmptyState
-                  icon={<AlertCircle className="h-10 w-10" />}
+                  icon={AlertCircle}
                   title="Não foi possível carregar as empresas"
                   description="Verifique a conexão e tente novamente."
                 />
               ) : !empresas.isLoading && (empresas.data ?? []).length === 0 ? (
                 <EmptyState
-                  icon={<Building2 className="h-10 w-10" />}
+                  icon={Building2}
                   title="Nenhuma empresa sincronizada"
                   description="As empresas aparecem aqui após a primeira sincronização do Singu."
                 />
@@ -394,13 +394,13 @@ export default function FontesSincronizacaoPage() {
             <CardContent>
               {funcionários.isError ? (
                 <EmptyState
-                  icon={<AlertCircle className="h-10 w-10" />}
+                  icon={AlertCircle}
                   title="Não foi possível carregar os funcionários"
                   description="Verifique a conexão e tente novamente."
                 />
               ) : !funcionários.isLoading && (funcionários.data ?? []).length === 0 ? (
                 <EmptyState
-                  icon={<Users className="h-10 w-10" />}
+                  icon={Users}
                   title="Nenhum funcionário sincronizado"
                   description="Os funcionários aparecem aqui após a primeira sincronização do Departamento Pessoal."
                 />
@@ -457,13 +457,13 @@ export default function FontesSincronizacaoPage() {
             <CardContent>
               {produtos.isError ? (
                 <EmptyState
-                  icon={<AlertCircle className="h-10 w-10" />}
+                  icon={AlertCircle}
                   title="Não foi possível carregar o catálogo"
                   description="Verifique a conexão e tente novamente."
                 />
               ) : !produtos.isLoading && (produtos.data ?? []).length === 0 ? (
                 <EmptyState
-                  icon={<Package className="h-10 w-10" />}
+                  icon={Package}
                   title="Nenhum produto sincronizado"
                   description="O catálogo aparece aqui após a primeira sincronização do Promo Gifts."
                 />
@@ -532,7 +532,7 @@ export default function FontesSincronizacaoPage() {
                 />
               ) : (runs.data ?? []).length === 0 ? (
                 <EmptyState
-                  icon={<RefreshCw className="h-10 w-10" />}
+                  icon={RefreshCw}
                   title="Nenhuma sincronização executada"
                   description="O histórico registra cada execução por fonte."
                 />

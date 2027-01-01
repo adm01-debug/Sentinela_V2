@@ -91,9 +91,11 @@ export function useMonitoringPoliciesPage() {
   } = useQuery({
     queryKey: ["monitoring-policies"],
     queryFn: async () => {
+      // E014: so as duas chaves que o agente recebe (validate-agent-key).
       const { data, error } = await supabase
         .from("monitoring_settings")
         .select("*")
+        .in("setting_key", ["screen_capture", "keystroke_monitoring"])
         .order("setting_key");
       if (error) throw error;
 
@@ -203,7 +205,7 @@ export function useMonitoringPoliciesPage() {
   // nao exige migration. O update faz merge das chaves existentes para nao
   // apagar os outros campos de `setting_value`.
   const deleteMutation = useMutation({
-    mutationFn: async (policy: MonitoringPolicy) => {
+    mutationFn: async ({ policy, ativo }: { policy: MonitoringPolicy; ativo: boolean }) => {
       const { data: current, error: readError } = await supabase
         .from("monitoring_settings")
         .select("setting_value")
@@ -213,13 +215,13 @@ export function useMonitoringPoliciesPage() {
       const existing = (current?.setting_value || {}) as Record<string, unknown>;
       const { error } = await supabase
         .from("monitoring_settings")
-        .update({ setting_value: { ...existing, is_active: false } })
+        .update({ setting_value: { ...existing, enabled: ativo } })
         .eq("id", policy.id);
       if (error) throw error;
     },
-    onSuccess: () => {
+    onSuccess: (_data, variaveis) => {
       queryClient.invalidateQueries({ queryKey: ["monitoring-policies"] });
-      toast({ title: "Política desativada" });
+      toast({ title: variaveis.ativo ? "Política reativada" : "Política desativada" });
       setIsDeleteDialogOpen(false);
     },
     onError: (error: Error) => {
@@ -283,11 +285,14 @@ export function useMonitoringPoliciesPage() {
     }
   }, [editingPolicy, formData, createMutation, updateMutation]);
 
-  const handleDelete = useCallback(() => {
-    if (deletingPolicy) {
-      deleteMutation.mutate(deletingPolicy);
-    }
-  }, [deletingPolicy, deleteMutation]);
+  const handleDelete = useCallback(
+    (ativo = false) => {
+      if (deletingPolicy) {
+        deleteMutation.mutate({ policy: deletingPolicy, ativo });
+      }
+    },
+    [deletingPolicy, deleteMutation]
+  );
 
   return {
     searchTerm,
