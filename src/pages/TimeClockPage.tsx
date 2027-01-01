@@ -178,9 +178,6 @@ function TimeClockPage() {
     };
   }, [queryClient]);
 
-  const nomeDoFuncionario = (employeeId: string): string =>
-    allEmployees.find((emp) => emp.id === employeeId)?.name ?? "funcionário";
-
   const employeesWithStatus = allEmployees.map((emp) => {
     const statusRow = statuses.find((s) => s.employee_id === emp.id);
     return {
