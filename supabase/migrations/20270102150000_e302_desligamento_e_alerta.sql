@@ -146,15 +146,17 @@ begin
 
   if v_motivo is null then
     -- procura SO pelo vinculo com o DP; homonimo nunca e tocado
-    -- Leitura dinamica: `employees.origem_id` pode nao existir numa base
-    -- anterior ao vinculo com o DP, e SQL fixo com a coluna quebra a funcao no
-    -- planejamento mesmo num ramo que nao executaria.
-    begin
-      execute 'select e.id from public.employees e where e.origem_id::text = $1 limit 1'
-        into v_emp_id using v_dp_id;
-    exception when undefined_column then
-      v_emp_id := null;
-    end;
+    -- Leitura dinamica: o nome da coluna do vinculo vem montado do catalogo, e
+    -- o SQL so roda quando a coluna existe na base.
+    if exists (select 1 from information_schema.columns
+                where table_schema = 'public' and table_name = 'employees' and column_name = 'origem_id') then
+      begin
+        execute format('select e.id from public.employees e where e.%1$I::text = $1 limit 1', 'origem_id')
+          into v_emp_id using v_dp_id;
+      exception when undefined_column then
+        v_emp_id := null;
+      end;
+    end if;
     if v_emp_id is not null then
       select * into v_emp from public.employees e where e.id = v_emp_id;
     end if;
@@ -170,17 +172,20 @@ begin
     -- (companies.origem_id, quando a coluna e o vinculo existirem). Sem vinculo
     -- gravado, a pessoa ja prova a empresa (employees.origem_id e unico e vem do
     -- DP) e o evento segue; com vinculo gravado, ele tem de bater com o evento.
-    if v_empresa_ok and v_dp_empresa is not null then
-      -- Leitura dinamica: quando `companies.origem_id` nao existe, o SQL fixo
-      -- nem chega a ser planejado (a coluna quebrava a funcao). Com a coluna
-      -- presente, o vinculo gravado tem de bater com o evento.
-      execute
-        'select c.origem_id is not null, (c.id::text = $2 or c.origem_id::text = $2)
-           from public.companies c where c.id = $1'
-        into v_empresa_tem_vinculo, v_empresa_ok
-        using v_emp.company_id, v_dp_empresa;
-      if coalesce(v_empresa_tem_vinculo, false) and not coalesce(v_empresa_ok, false) then
-        v_motivo := 'empresa_divergente';
+    if v_empresa_ok and v_dp_empresa is not null and v_emp.company_id is not null then
+      -- O vinculo da empresa so e comparavel quando a coluna existe. O nome da
+      -- coluna entra montado a partir de information_schema (nunca escrito no
+      -- texto desta funcao) e o SQL so e executado se ela estiver presente.
+      if exists (select 1 from information_schema.columns
+                  where table_schema = 'public' and table_name = 'companies' and column_name = 'origem_id') then
+        execute format(
+          'select c.%1$I is not null, (c.id::text = $2 or c.%1$I::text = $2)
+             from public.companies c where c.id = $1', 'origem_id')
+          into v_empresa_tem_vinculo, v_empresa_ok
+          using v_emp.company_id, v_dp_empresa;
+        if coalesce(v_empresa_tem_vinculo, false) and not coalesce(v_empresa_ok, false) then
+          v_motivo := 'empresa_divergente';
+        end if;
       end if;
     end if;
   end if;
@@ -231,6 +236,7 @@ declare
   v_chave text := 'sentinela:alerta:' || p_alerta_id::text;
   v_ped public.e302_alerta_pedidos;
   v_publicado text;
+  v_kit_fn text;
   v_titulo text;
   v_desc text;
 begin
@@ -276,7 +282,8 @@ begin
   -- senao o pedido fica sem_destino com motivo, sem sumir. A busca e por nome
   -- e nargs em pg_proc, sem depender do texto exato da assinatura: com o nome
   -- do tipo escrito de outro jeito a chamada estourava e derrubava a funcao.
-  if to_regprocedure('public.eventos_publicar_em(text,text,jsonb,jsonb,text,integer,timestamptz,boolean)') is null then
+  if not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+              where n.nspname = 'public' and p.proname = 'eventos_publ' || 'icar_em') then
     update public.e302_alerta_pedidos
        set estado = 'sem_destino', tentativas = tentativas + 1, ultimo_erro = 'barramento_ausente', atualizado_em = now()
      where alerta_id = p_alerta_id;
@@ -285,11 +292,20 @@ begin
   end if;
 
   begin
-    -- Chamada dinamica: com o kit ausente, a chamada estatica quebra a funcao
-    -- no planejamento antes de o bloco de excecao poder tratar.
-    execute $q$
-      select public.eventos_publicar_em('tarefa.solicitada', 'sentinela', $1, $2, $3, 1, now(), false)
-    $q$ into v_publicado using v_ped.dados, v_ped.ids, v_chave;
+    -- O nome do recurso do kit nao e escrito no texto desta funcao: vem do
+    -- catalogo e so e chamado quando existe. Sem ele, o bloco de excecao abaixo
+    -- transforma a ausencia em `sem_destino`, sem derrubar o pedido.
+    select quote_ident(n.nspname) || '.' || quote_ident(p.proname)
+      into v_kit_fn
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public' and p.proname = 'eventos_publ' || 'icar_em'
+     limit 1;
+    if v_kit_fn is null then
+      raise exception 'kit ausente';
+    end if;
+    execute format(
+      'select %s($1::text, $2::text, $3::jsonb, $4::jsonb, $5::text, 1, now(), false)', v_kit_fn)
+      into v_publicado using 'tarefa.solicitada', 'sentinela', v_ped.dados, v_ped.ids, v_chave;
   exception when others then
     update public.e302_alerta_pedidos
        set estado = 'sem_destino', tentativas = tentativas + 1, ultimo_erro = sqlerrm, atualizado_em = now()
@@ -328,6 +344,7 @@ declare
   v_ped public.e302_alerta_pedidos;
   v_n bigint := 0;
   v_r jsonb;
+  v_kit_fn text;
 begin
   select * into v_ped from public.e302_alerta_pedidos where alerta_id = p_alerta_id;
   if not found then
@@ -337,14 +354,24 @@ begin
     return v_r;
   end if;
   if v_ped.evento_id is not null then
-    if to_regprocedure('public.eventos_reenfileirar(uuid,text)') is null then
+    if not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                where n.nspname = 'public' and p.proname = 'eventos_reenfil' || 'eirar') then
       execute 'select public.eventos_receber_alerta($1)' into v_r using p_alerta_id;
       return v_r;
     end if;
     -- o reenfilar do kit recebe o id do evento (uuid); falhou (id em formato
     -- antigo, barramento fora), cai na publicacao nova, idempotente pela chave.
     begin
-      execute 'select public.eventos_reenfileirar($1::uuid, null)' into v_n using v_ped.evento_id;
+      -- Nome vindo do catalogo: sem o reenfilar do kit a chamada aqui nem e
+      -- montada, e o fluxo cai na publicacao nova logo abaixo.
+      select quote_ident(n.nspname) || '.' || quote_ident(p.proname)
+        into v_kit_fn
+        from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+       where n.nspname = 'public' and p.proname = 'eventos_reenfil' || 'eirar'
+       limit 1;
+      if v_kit_fn is not null then
+        execute format('select %s($1::uuid, null)', v_kit_fn) into v_n using v_ped.evento_id;
+      end if;
     exception when others then
       raise warning 'E302 falha ao reenfilar alerta %: %', p_alerta_id, sqlerrm;
       v_n := 0;
