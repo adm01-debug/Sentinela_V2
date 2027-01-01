@@ -1,14 +1,15 @@
 /**
  * Portal público de verificação de relatório.
  *
- * O QR impresso no PDF (src/utils/violationsPdf.ts:495) existe para um auditor
+ * O QR impresso no PDF (edge issue-forensic-report) existe para um auditor
  * EXTERNO conferir que o documento não foi adulterado. Dois defeitos impediam
  * isso: a rota estava dentro do bloco AuthGuard + MFAGuard, e a página lia
  * `report_signatures` direto — tabela com SELECT `TO authenticated` e por
  * empresa. Aqui a página é exercitada contra a edge pública.
  */
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { webcrypto } from "node:crypto";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -171,5 +172,51 @@ describe("VerifyReportPage", () => {
     expect(invoke.mock.calls[0][1]).toMatchObject({
       body: { report_id: "SNL-DIGITADO1", signature: undefined },
     });
+  });
+});
+
+describe("conferencia do arquivo PDF", () => {
+  // O setup global troca `crypto` por um falso sem `subtle`; aqui precisa do real.
+  beforeEach(() => vi.stubGlobal("crypto", webcrypto));
+  afterEach(() => vi.unstubAllGlobals());
+  const conteudo = "%PDF-laudo";
+  const escolher = async (file_matches: boolean) => {
+    invoke.mockResolvedValue({
+      data: {
+        found: true,
+        signature_matches: null,
+        file_matches,
+        report_id: "SNL-20261231-ABCD",
+        report_type: "forensic_case",
+      },
+      error: null,
+    });
+    renderEm("/verify-report");
+    fireEvent.change(screen.getByLabelText("ID do relatório"), {
+      target: { value: "SNL-20261231-ABCD" },
+    });
+    fireEvent.change(screen.getByLabelText("Arquivo PDF recebido (opcional)"), {
+      target: { files: [new File([conteudo], "laudo.pdf", { type: "application/pdf" })] },
+    });
+    const botao = screen.getByRole("button", { name: "Verificar" });
+    await waitFor(() => expect(botao).toBeEnabled());
+    fireEvent.click(botao);
+    await waitFor(() => expect(invoke).toHaveBeenCalled());
+  };
+
+  it("envia só a impressão digital do arquivo", async () => {
+    await escolher(true);
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(conteudo));
+    const esperado = Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join(
+      ""
+    );
+    expect(invoke.mock.calls[0][1].body.file_sha256).toBe(esperado);
+    expect(await screen.findByText("Arquivo confere")).toBeInTheDocument();
+  });
+
+  it("arquivo diferente não recebe selo de autêntico", async () => {
+    await escolher(false);
+    expect(await screen.findByText("O arquivo NÃO é o que foi emitido")).toBeInTheDocument();
+    expect(screen.queryByText(/Autêntico/)).not.toBeInTheDocument();
   });
 });

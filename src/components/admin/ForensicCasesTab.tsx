@@ -23,6 +23,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
+import { ForensicCaseDialog } from "@/components/admin/ForensicCaseDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { SEVERITY_BADGE_VARIANT, severityLabel, type BadgeVariant } from "@/lib/severity";
 import {
@@ -69,6 +70,7 @@ export function ForensicCasesTab() {
   const cases = consulta.data ?? [];
   const { isLoading, error } = consulta;
   const criar = useCreateForensicCase();
+  const [casoAberto, setCasoAberto] = useState<string | null>(null);
   const [form, setForm] = useState({
     title: "",
     summary: "",
@@ -289,7 +291,13 @@ export function ForensicCasesTab() {
                   return (
                     <TableRow key={caso.id}>
                       <TableCell>
-                        <div className="font-medium">{caso.title}</div>
+                        <button
+                          type="button"
+                          className="focus-visible:ring-ring rounded-sm text-left font-medium underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                          onClick={() => setCasoAberto(caso.id)}
+                        >
+                          {caso.title}
+                        </button>
                         {caso.summary && (
                           <div className="text-muted-foreground line-clamp-1 text-xs">
                             {caso.summary}
@@ -331,6 +339,8 @@ export function ForensicCasesTab() {
           )}
         </CardContent>
       </Card>
+
+      <ForensicCaseDialog caseId={casoAberto} onClose={() => setCasoAberto(null)} />
     </div>
   );
 }
