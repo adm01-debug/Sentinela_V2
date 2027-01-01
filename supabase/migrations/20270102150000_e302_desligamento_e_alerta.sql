@@ -128,10 +128,7 @@ begin
 
   -- trava de linha: duas entregas simultaneas do mesmo evento esperam aqui; a
   -- segunda encontra o registro ja processado e responde repetido.
-  select * into v_res from (
-    select evento_id, tipo, origem, ids, resultado, motivo, employee_id, agent_keys_desativadas, processado_em
-      from public.e302_eventos_recebidos where evento_id = p_evento_id for update
-  ) x;
+  select * into v_res from public.e302_eventos_recebidos where evento_id = p_evento_id for update;
   if v_res.processado_em is not null then
     return jsonb_build_object('ok', v_res.resultado = 'processado', 'resultado', 'repetido',
                               'motivo', v_res.motivo, 'employee_id', v_res.employee_id);
