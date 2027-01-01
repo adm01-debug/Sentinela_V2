@@ -176,16 +176,16 @@ begin
     return jsonb_build_object('ok', false, 'resultado', 'recusado', 'motivo', v_motivo);
   end if;
 
-  update public.employees
-     set status = 'inactive', updated_at = now()
-   where id = v_emp.id
-     and status is distinct from 'inactive';
   update public.agent_keys
      set is_active = false
    where company_id = v_emp.company_id
      and is_active = true
      and employee_name = v_emp.name;
   get diagnostics v_n = row_count;
+  update public.employees
+     set status = 'inactive', updated_at = now()
+   where id = v_emp.id
+     and status is distinct from 'inactive';
   update public.employee_status
      set updated_at = now()
    where employee_id = v_emp.id;

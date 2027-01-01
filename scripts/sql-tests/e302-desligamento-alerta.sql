@@ -260,6 +260,7 @@ begin
   --    sem erro. A e B sao psql paralelos; cada um escreve o resultado em arquivo.
   --    Chave por nome so e desativada pelo gatilho de status (funcionario
   --    desligado pela tela); o evento do DP prova a pessoa, nao o nome dela.
+  insert into public.agent_keys (company_id, employee_name, is_active, agent_key) values (v_emp, 'Duda Lima', true, 'k5');
   insert into public.employees (company_id, name, status, origem_id)
   values (v_emp, 'Duda Lima', 'active', 'bbbbbbbb-0000-4000-8000-000000000004');
 end $$;
