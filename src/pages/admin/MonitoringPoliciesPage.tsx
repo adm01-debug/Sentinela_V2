@@ -41,6 +41,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
+import { CapturaConsentCard } from "@/components/monitoring/CapturaConsentCard";
 import { useMonitoringPoliciesPage } from "@/hooks/useMonitoringPoliciesPage";
 
 import { SearchInput } from "@/components/ui/SearchInput";
@@ -99,6 +100,8 @@ export default function MonitoringPoliciesPage() {
         <StatCard compact title="Com captura de tela" value={stats.withScreenshots} icon={Camera} />
         <StatCard compact title="Com localização" value={stats.withLocation} icon={MapPin} />
       </div>
+
+      <CapturaConsentCard />
 
       <Card>
         <CardHeader>

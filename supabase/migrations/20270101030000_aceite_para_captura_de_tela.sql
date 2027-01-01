@@ -40,6 +40,7 @@ create table if not exists public.monitoring_policy_consents (
   policy_version text not null,
   employee_name text not null,
   signer_name text not null,
+  actor_user_id uuid references auth.users (id),
   terms_hash text,
   accepted_at timestamptz not null default now(),
   revoked_at timestamptz,
@@ -67,12 +68,20 @@ create policy "monitoring_policy_consents_select_empresa" on public.monitoring_p
 -- que nao passa pela RLS.
 create policy "monitoring_policy_consents_admin_insert" on public.monitoring_policy_consents
   for insert to authenticated
-  with check (has_role(auth.uid(), 'admin'::app_role) and user_in_company(auth.uid(), company_id));
+  with check (
+    has_role(auth.uid(), 'admin'::app_role)
+    and user_in_company(auth.uid(), company_id)
+    and (actor_user_id is null or actor_user_id = auth.uid())
+  );
 
 create policy "monitoring_policy_consents_admin_update" on public.monitoring_policy_consents
   for update to authenticated
   using (has_role(auth.uid(), 'admin'::app_role) and user_in_company(auth.uid(), company_id))
-  with check (has_role(auth.uid(), 'admin'::app_role) and user_in_company(auth.uid(), company_id));
+  with check (
+    has_role(auth.uid(), 'admin'::app_role)
+    and user_in_company(auth.uid(), company_id)
+    and (actor_user_id is null or actor_user_id = auth.uid())
+  );
 
 grant select, insert, update on public.monitoring_policy_consents to authenticated;
 grant all on public.monitoring_policy_consents to service_role;
