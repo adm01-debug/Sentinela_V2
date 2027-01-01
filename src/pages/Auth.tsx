@@ -25,9 +25,17 @@ import { SsoLoginButton } from "@/components/auth/SsoLoginButton";
 import { lovable } from "@/integrations/lovable/index";
 
 const features = [
-  { icon: Shield, title: "Monitoramento 24/7", description: "Proteção contínua para sua equipe" },
-  { icon: Lock, title: "Segurança Avançada", description: "Criptografia de ponta a ponta" },
-  { icon: CheckCircle2, title: "Conformidade LGPD", description: "Dados protegidos por lei" },
+  {
+    icon: Shield,
+    title: "Monitoramento da equipe",
+    description: "Atividade registrada pelo agente instalado",
+  },
+  { icon: Lock, title: "Segurança Avançada", description: "Conexão cifrada e acesso por perfil" },
+  {
+    icon: CheckCircle2,
+    title: "Conformidade LGPD",
+    description: "LGPD: política de monitoramento aberta para consulta",
+  },
 ];
 
 const AuthContent = React.memo(function AuthContent() {
