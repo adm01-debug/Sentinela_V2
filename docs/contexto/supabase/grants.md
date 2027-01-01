@@ -35,7 +35,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.application_rules | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.application_rules | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.attendance_records | anon | SELECT |
-| public.attendance_records | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.attendance_records | authenticated | SELECT |
 | public.attendance_records | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.attrition_risk_snapshots | anon | SELECT |
 | public.attrition_risk_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -161,7 +161,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.employee_schedules | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.employee_schedules | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.employee_status | anon | SELECT |
-| public.employee_status | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.employee_status | authenticated | SELECT |
 | public.employee_status | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.employees | anon | SELECT |
 | public.employees | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -417,10 +417,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.threat_intel_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.threat_intel_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.time_entries | anon | SELECT |
-| public.time_entries | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.time_entries | authenticated | SELECT |
 | public.time_entries | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.timesheets | anon | SELECT |
-| public.timesheets | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.timesheets | authenticated | SELECT |
 | public.timesheets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_companies | anon | SELECT |
 | public.user_companies | authenticated | DELETE, INSERT, SELECT, UPDATE |

@@ -2,6 +2,17 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 23:23 UTC
+
+- **edge functions** alterado (65): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `edr-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `indicadores-360`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification` … (+25)
+- **functions** adicionado (1): `public.ponto_somente_dp()`
+- **functions** alterado (2): `public.get_user_company_id(_user_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`
+- **grants** alterado (4): `public.attendance_records:authenticated`, `public.employee_status:authenticated`, `public.time_entries:authenticated`, `public.timesheets:authenticated`
+- **lints** removido (12): `policy_auth_fn_not_wrapped:public.attendance_records.Admins can delete attendance`, `policy_auth_fn_not_wrapped:public.attendance_records.Admins can insert attendance`, `policy_auth_fn_not_wrapped:public.attendance_records.Admins can update attendance`, `policy_auth_fn_not_wrapped:public.employee_status.Admins can delete employee_status`, `policy_auth_fn_not_wrapped:public.employee_status.Admins can insert employee_status`, `policy_auth_fn_not_wrapped:public.employee_status.Admins can update employee_status`, `policy_auth_fn_not_wrapped:public.time_entries.Admins can delete time_entries`, `policy_auth_fn_not_wrapped:public.time_entries.Admins can insert time_entries`, `policy_auth_fn_not_wrapped:public.time_entries.Admins can update time_entries`, `policy_auth_fn_not_wrapped:public.timesheets.Admins can delete timesheets`, `policy_auth_fn_not_wrapped:public.timesheets.Admins can insert timesheets`, `policy_auth_fn_not_wrapped:public.timesheets.Admins can update timesheets`
+- **migrations** adicionado (1): `20270103120000_e661_ponto_somente_dp`
+- **policies (RLS)** removido (12): `public.attendance_records.Admins can delete attendance`, `public.attendance_records.Admins can insert attendance`, `public.attendance_records.Admins can update attendance`, `public.employee_status.Admins can delete employee_status`, `public.employee_status.Admins can insert employee_status`, `public.employee_status.Admins can update employee_status`, `public.time_entries.Admins can delete time_entries`, `public.time_entries.Admins can insert time_entries`, `public.time_entries.Admins can update time_entries`, `public.timesheets.Admins can delete timesheets`, `public.timesheets.Admins can insert timesheets`, `public.timesheets.Admins can update timesheets`
+- **triggers** adicionado (4): `public.attendance_records.trg_ponto_somente_dp`, `public.employee_status.trg_ponto_somente_dp`, `public.time_entries.trg_ponto_somente_dp`, `public.timesheets.trg_ponto_somente_dp`
+
 ## 2027-01-01 18:43 UTC
 
 - **colunas** adicionado (1): `public.employees.origem_id`

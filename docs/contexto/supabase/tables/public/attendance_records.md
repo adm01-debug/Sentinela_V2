@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 1 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -54,36 +54,6 @@
 
 ## Policies (RLS)
 
-### `Admins can delete attendance`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | {authenticated} |
-| USING | `has_role(auth.uid(), 'admin'::app_role)` |
-| WITH CHECK |  |
-
-### `Admins can insert attendance`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | {authenticated} |
-| USING |  |
-| WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
-
-### `Admins can update attendance`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | {authenticated} |
-| USING | `has_role(auth.uid(), 'admin'::app_role)` |
-| WITH CHECK |  |
-
 ### `View attendance in own company`
 
 | campo | valor |
@@ -97,7 +67,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_ponto_somente_dp | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.ponto_somente_dp |
 
 
 ## Grants
@@ -105,5 +77,5 @@ _nenhum_
 | role | privilégios |
 |---|---|
 | anon | SELECT |
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

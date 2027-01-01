@@ -27,9 +27,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.application_rules | Admins can insert app rules | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.application_rules | Admins can update app rules | UPDATE | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.application_rules | Admins can view app rules | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.attendance_records | Admins can delete attendance | DELETE | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.attendance_records | Admins can insert attendance | INSERT | PERMISSIVE | {authenticated} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.attendance_records | Admins can update attendance | UPDATE | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.attendance_records | View attendance in own company | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) OR (EXISTS ( SELECT 1    FROM employees e   WHERE ((e.id = attendance_records.employee_id) AND (e.company_id = get_user_company_id(auth.uid()))))))` |  |
 | public.attrition_risk_snapshots | Users can view attrition snapshots of their company | SELECT | PERMISSIVE | {authenticated} | `user_in_company(auth.uid(), company_id)` |  |
 | public.audit_logs | Admins can view audit logs | SELECT | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -136,9 +133,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.employee_schedules | Admins can insert employee schedules | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.employee_schedules | Admins can update employee schedules | UPDATE | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.employee_schedules | Admins can view employee schedules | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.employee_status | Admins can delete employee_status | DELETE | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.employee_status | Admins can insert employee_status | INSERT | PERMISSIVE | {authenticated} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.employee_status | Admins can update employee_status | UPDATE | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.employee_status | View employee_status in own company | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) OR (EXISTS ( SELECT 1    FROM employees e   WHERE ((e.id = employee_status.employee_id) AND (e.company_id = get_user_company_id(auth.uid()))))))` |  |
 | public.employees | Admins can delete employees | DELETE | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.employees | Admins can insert employees | INSERT | PERMISSIVE | {authenticated} |  | `has_role(auth.uid(), 'admin'::app_role)` |
@@ -361,13 +355,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.threat_intel_settings | threat_intel_settings_select | SELECT | PERMISSIVE | {public} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.threat_intel_settings | threat_intel_settings_update | UPDATE | PERMISSIVE | {public} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.threat_intel_settings | threat_intel_settings_upsert | INSERT | PERMISSIVE | {public} |  | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |
-| public.time_entries | Admins can delete time_entries | DELETE | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.time_entries | Admins can insert time_entries | INSERT | PERMISSIVE | {authenticated} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.time_entries | Admins can update time_entries | UPDATE | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.time_entries | View time_entries in own company | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) OR (EXISTS ( SELECT 1    FROM employees e   WHERE ((e.id = time_entries.employee_id) AND (e.company_id = get_user_company_id(auth.uid()))))))` |  |
-| public.timesheets | Admins can delete timesheets | DELETE | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.timesheets | Admins can insert timesheets | INSERT | PERMISSIVE | {authenticated} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.timesheets | Admins can update timesheets | UPDATE | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.timesheets | View timesheets in own company | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) OR (EXISTS ( SELECT 1    FROM employees e   WHERE ((e.id = timesheets.employee_id) AND (e.company_id = get_user_company_id(auth.uid()))))))` |  |
 | public.user_companies | user_companies_select_admin | SELECT | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_companies | user_companies_select_own | SELECT | PERMISSIVE | {authenticated} | `(user_id = auth.uid())` |  |
