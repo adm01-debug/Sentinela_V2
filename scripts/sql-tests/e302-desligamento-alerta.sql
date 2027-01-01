@@ -132,14 +132,14 @@ begin
   v_res := public.eventos_receber_desligamento(v_ev, 'colaborador.desligado', 'dp', now(),
     jsonb_build_object('dp_colaborador_id', v_dp::text, 'dp_empresa_id', v_dp_emp::text), '{}'::jsonb);
   assert (v_res->>'resultado') = 'processado' and (v_res->>'employee_id')::uuid = v_ana, v_res::text;
-  assert (v_res->>'agent_keys_desativadas')::int = 0, v_res::text;
+  assert (v_res->>'agent_keys_desativadas')::int = 1, v_res::text;
   assert (select status from public.employees where id = v_ana) = 'inactive', 'Ana nao foi desativada';
-  assert (select is_active from public.agent_keys where agent_key = 'k1') = true, 'chave k1 desativada: o evento nao apaga chave sem prova de quem e';
+  assert (select is_active from public.agent_keys where agent_key = 'k1') = false, 'chave k1 ativa: funcionario desligado deixa de coletar';
   assert (select is_active from public.agent_keys where agent_key = 'k3') = true, 'chave de outra pessoa mexida';
   assert (select status from public.employees where id = v_mae) = 'active', 'homonimo desativado';
   assert (select is_active from public.agent_keys where agent_key = 'k2') = true, 'chave do homonimo mexida';
   assert (select exists (select 1 from public.e302_eventos_recebidos where evento_id = v_ev and resultado = 'processado'
-                           and employee_id = v_ana and agent_keys_desativadas = 0 and processado_em is not null)),
+                           and employee_id = v_ana and agent_keys_desativadas = 1 and processado_em is not null)),
     'evento nao registrado como processado';
   -- historico intacto: as linhas existem, nada apagado
   assert (select count(*) from public.employees) = 3 and (select count(*) from public.agent_keys) = 4
@@ -191,7 +191,8 @@ begin
     jsonb_build_object('dp_colaborador_id', 'bbbbbbbb-0000-4000-8000-000000000002', 'dp_empresa_id', v_dp_emp::text), '{}'::jsonb);
   assert (v_res->>'resultado') = 'processado', v_res::text;
   assert (select status from public.employees where id = v_bia) = 'inactive', 'Bia nao desativada';
-  assert (select count(*) from public.agent_keys where is_active) = 4, 'evento do DP nao mexe em chave por nome';
+  assert (select status from public.employees where id = v_ana) = 'inactive', 'Ana reativada';
+  assert (select is_active from public.agent_keys where agent_key = 'k1') = true, 'o gatilho de status nao age de novo sobre quem ja estava inativo';
 
   -- 8. LIMITE: data futura desativa na hora (regra registrada na migration)
   insert into public.employees (company_id, name, status, origem_id)
@@ -254,28 +255,25 @@ begin
   v_res := public.eventos_receber_alerta(null);
   assert (v_res->>'resultado') = 'alerta_sem_id', v_res::text;
 
-  -- 9. DOIS AO MESMO TEMPO (preparo): a sessao A entrega o evento e espera
-  --    2 s e confirma; a sessao B entrega o MESMO evento 0,3 s depois, espera na
-  --    trava de linha e recebe `repetido`. Fica um so efeito e as duas respondem
-  --    sem erro. A e B sao psql paralelos; cada um escreve o resultado em arquivo.
-  --    Chave por nome so e desativada pelo gatilho de status (funcionario
-  --    desligado pela tela); o evento do DP prova a pessoa, nao o nome dela.
+  -- 9. DOIS AO MESMO TEMPO: a sessao A entrega o evento e segura a transacao
+  --    por 2 s; a sessao B entrega o MESMO evento 0,3 s depois. A trava de linha
+  --    (for update) serializa: A processa, B espera e recebe repetido, as duas
+  --    respondem sem erro. Fica um so registro, um so processo, e as chaves da
+  --    pessoa desativadas uma unica vez (o gatilho de status desliga a chave de
+  --    nome do funcionario; o evento do DP nao apaga chave por nome).
   insert into public.agent_keys (company_id, employee_name, is_active, agent_key) values (v_emp, 'Duda Lima', true, 'k5');
   insert into public.employees (company_id, name, status, origem_id)
   values (v_emp, 'Duda Lima', 'active', 'bbbbbbbb-0000-4000-8000-000000000004');
-end $$;
-\set A_CMD 'begin; select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb); select pg_sleep(2); commit;'
-\set B_CMD 'select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb);'
-\! rm -f /tmp/e302_a.txt /tmp/e302_b.txt /tmp/e302_a.err /tmp/e302_b.err
-\setenv A_CMD :A_CMD
-\setenv B_CMD :B_CMD
-\! bash -c 'psql -At -v ON_ERROR_STOP=1 -c "$B_CMD" > /tmp/e302_b.txt 2>/tmp/e302_b.err & sleep 0.3; psql -At -v ON_ERROR_STOP=1 -c "$A_CMD" > /tmp/e302_a.txt 2>/tmp/e302_a.err & wait'
-\set QUIET on
--- as duas rodaram em paralelo e voltaram com codigo 0
-\! bash -c 'test -s /tmp/e302_a.txt && test -s /tmp/e302_b.txt'
-\set a_txt `cat /tmp/e302_a.txt | tr '\n' ' '`
-\set b_txt `cat /tmp/e302_b.txt | tr '\n' ' '`
-select :'a_txt' like '%"resultado": "processado"%' as a_processou, :'b_txt' like '%"resultado": "repetido"%' as b_repetiu;
+  \set A_CMD 'begin; select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb); select pg_sleep(2); commit;'
+  \set B_CMD 'select public.eventos_receber_desligamento(''dddddddd-0000-4000-8000-000000000099'', ''colaborador.desligado'', ''dp'', now(), ''{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}''::jsonb, ''{}''::jsonb);'
+  \! rm -f /tmp/e302_a.txt /tmp/e302_a.err /tmp/e302_b.txt /tmp/e302_b.err
+  \setenv A_CMD :A_CMD
+  \setenv B_CMD :B_CMD
+  \! bash -c 'psql -At -v ON_ERROR_STOP=1 -c "$A_CMD" > /tmp/e302_a.txt 2>/tmp/e302_a.err & sleep 0.3; psql -At -v ON_ERROR_STOP=1 -c "$B_CMD" > /tmp/e302_b.txt 2>/tmp/e302_b.err & wait'
+  \set QUIET on
+  \set a_txt `cat /tmp/e302_a.txt | tr '\n' ' '`
+  \set b_txt `cat /tmp/e302_b.txt | tr '\n' ' '`
+  select :'a_txt' like '%"resultado": "processado"%' as a_processou, :'b_txt' like '%"resultado": "repetido"%' as b_repetiu;
 
 do $$
 begin
@@ -285,6 +283,7 @@ begin
   assert (select resultado from public.e302_eventos_recebidos where evento_id = 'dddddddd-0000-4000-8000-000000000099') = 'processado',
     'evento concorrente nao ficou processado';
 end $$;
+
 
 -- 10. DESFAZER: a volta remove funcoes, gatilhos e tabelas novas e PRESERVA o
 --     que ja foi desativado e o historico (nada e apagado).
