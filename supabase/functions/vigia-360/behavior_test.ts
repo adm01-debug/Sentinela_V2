@@ -1,7 +1,9 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 const importMap = Deno.env.get("DENO_TEST_IMPORT_MAP") === "vigia-360";
-if (importMap) (globalThis as Record<string, unknown>).__vigia360SemServir = true;
+if (importMap) {
+  (globalThis as Record<string, unknown>).__vigia360SemServir = true;
+}
 const edge = importMap ? await import("./index.ts") : { julgarVigilia: null };
 const ignore = !importMap;
 
@@ -99,5 +101,8 @@ Deno.test("recusa de chave e leitura com falha tiram a aprovacao", () => {
     consumidor: "promo-360",
     erro: "porta_indisponivel",
   });
-  assertEquals(edge.julgarVigilia!(comFalha, AGORA).motivo, "leitura_com_falha");
+  assertEquals(
+    edge.julgarVigilia!(comFalha, AGORA).motivo,
+    "leitura_com_falha",
+  );
 });
