@@ -10,6 +10,8 @@ export interface SecurityCheck {
   description?: string;
 }
 
+const EMPTY_CHECKS: SecurityCheck[] = [];
+
 /** Fator de 2FA confirmado na conta atual (o mesmo que o desafio MFA exige). */
 async function mfaFatoresVerificados(): Promise<boolean> {
   const { data, error } = await supabase.auth.mfa.listFactors();
@@ -70,7 +72,7 @@ export function useSecurityScore() {
     staleTime: 120_000,
   });
 
-  const checks = query.data ?? [];
+  const checks = query.data ?? EMPTY_CHECKS;
 
   const { score, level } = useMemo(() => {
     const totalWeight = checks.reduce((sum, c) => sum + c.weight, 0);
