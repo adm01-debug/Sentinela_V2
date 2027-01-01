@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4389d15e24c93b8a7092ac018b57e9137ba4fa54",
+  "sha": "aefaed5da40013d75ffb29fe143bf30213e676e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 02:54 UTC",
-  "files_total": 2542,
-  "code_files": 1854,
-  "code_lines": 283289
+  "generated_at": "2027-01-01 03:03 UTC",
+  "files_total": 2544,
+  "code_files": 1856,
+  "code_lines": 283382
  },
  "version": "1.3.2",
- "facts_hash": "f0b16b0c2be3dc50",
+ "facts_hash": "81bd6e625fe39f34",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 792,
-   ".tsx": 511,
+   ".ts": 793,
+   ".tsx": 512,
    ".sql": 494,
    ".mjs": 43,
    ".py": 6,
@@ -33962,7 +33962,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "",
@@ -40599,14 +40599,15 @@
   },
   {
    "module": "src/lib",
-   "files": 49,
-   "lines": 4858,
+   "files": 50,
+   "lines": 4896,
    "tables": [
     "error_reports",
     "feature_flags",
     "geofences"
    ],
    "exports": [
+    "agentDownloads.ts: AgentDownload, AGENT_DOWNLOAD_NOT_PUBLISHED, AGENT_DOWNLOADS, isAgentDownloadAvailable",
     "apiMonitor.ts: apiMonitor, runHealthCheck",
     "circuitBreaker.ts: circuitBreakers",
     "errorTracker.ts: errorTracker, initErrorTracking, captureError",
@@ -40643,12 +40644,12 @@
     "validation.ts: isValidEmail, isValidUrl, isValidUUID, isCPF, isCNPJ, isPhone"
    ],
    "docs": [
+    "agentDownloads.ts: Enderecos publicos do instalador do agente (E015). Ficam vazios enquanto nenhum fluxo publica o instalador: o CI guarda o artefato por 30 dias e `releases.sentinela.app` nao existe. Com o endereco vazio, a tela de onboarding desativa o botao e diz que ainda nao foi publicado. Apublicacao de verdade …",
     "apiMonitor.ts: API Response Time Monitor Tracks Supabase query durations and alerts on slow responses.",
     "circuitBreaker.ts: Circuit Breaker pattern for external service integrations. Prevents cascading failures when external APIs are down.",
     "errorTracker.ts: ============================================================ ERROR TRACKER - Centralized error collection & reporting Captures unhandled errors, promise rejections, and manual reports ============================================================",
     "index.ts: LIB BARREL EXPORT - SENTINELA",
-    "logger.ts: Structured Logger — centralized logging with levels, context, and structured output. Replaces ad-hoc console.log calls with a consistent, filterable logging system.",
-    "performanceBudget.ts: Performance budget monitoring - warns when thresholds are exceeded. Only active in development mode."
+    "logger.ts: Structured Logger — centralized logging with levels, context, and structured output. Replaces ad-hoc console.log calls with a consistent, filterable logging system."
    ],
    "deps": [
     "@sentry/react",
@@ -40668,6 +40669,7 @@
     "src/integrations"
    ],
    "file_list": [
+    "src/lib/agentDownloads.ts",
     "src/lib/apiMonitor.ts",
     "src/lib/circuitBreaker.ts",
     "src/lib/errorTracker.ts",
@@ -40722,7 +40724,7 @@
   {
    "module": "src/pages",
    "files": 144,
-   "lines": 43236,
+   "lines": 43244,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41049,8 +41051,8 @@
   },
   {
    "module": "src/test",
-   "files": 158,
-   "lines": 25527,
+   "files": 159,
+   "lines": 25574,
    "tables": [
     "application_rules",
     "badges",
@@ -41109,6 +41111,7 @@
     "src/validators"
    ],
    "file_list": [
+    "src/test/agent-onboarding-downloads.test.tsx",
     "src/test/ai-analysis-page.test.tsx",
     "src/test/ai-insights.test.tsx",
     "src/test/alertas-por-empresa.test.tsx",
@@ -41187,8 +41190,7 @@
     "src/test/keyboard-shortcuts-dialog.test.tsx",
     "src/test/keystroke-details.test.tsx",
     "src/test/language-switcher.test.tsx",
-    "src/test/lgpd-flow.test.ts",
-    "src/test/lightbox-screenshot.test.tsx"
+    "src/test/lgpd-flow.test.ts"
    ]
   },
   {
@@ -72942,6 +72944,26 @@
    {
     "file": "src/services/__tests__/webhookService.test.ts",
     "name": "getWebhookLogs consulta a tabela webhook_logs do webhook pedido"
+   },
+   {
+    "file": "src/test/agent-onboarding-downloads.test.tsx",
+    "name": "E015 - instalador ainda nao publicado"
+   },
+   {
+    "file": "src/test/agent-onboarding-downloads.test.tsx",
+    "name": "nenhum endereco de download e anunciado enquanto o instalador nao for publicado"
+   },
+   {
+    "file": "src/test/agent-onboarding-downloads.test.tsx",
+    "name": "endereco preenchido passa a ser publicado"
+   },
+   {
+    "file": "src/test/agent-onboarding-downloads.test.tsx",
+    "name": "a pagina nao promete endereco inexistente nem formatos que nao existem"
+   },
+   {
+    "file": "src/test/agent-onboarding-downloads.test.tsx",
+    "name": "cartao sem endereco fica desativado e mostra o aviso"
    },
    {
     "file": "src/test/ai-analysis-page.test.tsx",
@@ -118700,6 +118722,17 @@
    "path": "src/layouts/index.ts",
    "lines": 2
   },
+  "src/lib/agentDownloads.ts": {
+   "path": "src/lib/agentDownloads.ts",
+   "lines": 38,
+   "exports": [
+    "interface AgentDownload",
+    "const AGENT_DOWNLOAD_NOT_PUBLISHED",
+    "const AGENT_DOWNLOADS",
+    "const isAgentDownloadAvailable"
+   ],
+   "doc": "Enderecos publicos do instalador do agente (E015). Ficam vazios enquanto nenhum fluxo publica o instalador: o CI guarda o artefato por 30 dias e `releases.sentinela.app` nao existe. Com o endereco vazio, a tela de onboarding desativa o botao e diz que ainda nao foi publicado. Apublicacao de verdade …"
+  },
   "src/lib/apiMonitor.ts": {
    "path": "src/lib/apiMonitor.ts",
    "lines": 159,
@@ -119910,7 +119943,7 @@
   },
   "src/pages/AgentOnboardingPage.tsx": {
    "path": "src/pages/AgentOnboardingPage.tsx",
-   "lines": 446,
+   "lines": 454,
    "exports": [
     "function AgentOnboardingPage"
    ],
@@ -124405,6 +124438,18 @@
    ],
    "temporal": [
     "setTimeout(() => { set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) })); }, 5000);"
+   ]
+  },
+  "src/test/agent-onboarding-downloads.test.tsx": {
+   "path": "src/test/agent-onboarding-downloads.test.tsx",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "E015 - instalador ainda nao publicado",
+    "nenhum endereco de download e anunciado enquanto o instalador nao for publicado",
+    "endereco preenchido passa a ser publicado",
+    "a pagina nao promete endereco inexistente nem formatos que nao existem",
+    "cartao sem endereco fica desativado e mostra o aviso"
    ]
   },
   "src/test/ai-analysis-page.test.tsx": {
@@ -142229,10 +142274,21 @@
   }
  },
  "git": {
-  "sha": "4389d15e24c93b8a7092ac018b57e9137ba4fa54",
+  "sha": "aefaed5da40013d75ffb29fe143bf30213e676e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "aefaed5da",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(e015): onboarding desativa download enquanto o instalador nao e publicado (#1099)",
+    "files": [
+     "src/lib/agentDownloads.ts",
+     "src/pages/AgentOnboardingPage.tsx",
+     "src/test/agent-onboarding-downloads.test.tsx"
+    ]
+   },
    {
     "sha": "4389d15e2",
     "date": "2026-12-31",
@@ -142580,15 +142636,6 @@
     "files": [
      ".github/workflows/ci.yml"
     ]
-   },
-   {
-    "sha": "71d084f11",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(sentinela): vigia de 1 dia da porta indicadores-360 (E318) (#1047)",
-    "files": [
-     "supabase/migrations/20261230120000_vigia_indicadores_360.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -142633,6 +142680,18 @@
     2
    ],
    [
+    "src/lib/agentDownloads.ts",
+    1
+   ],
+   [
+    "src/pages/AgentOnboardingPage.tsx",
+    1
+   ],
+   [
+    "src/test/agent-onboarding-downloads.test.tsx",
+    1
+   ],
+   [
     "docs/agentes/desktop-agent.md",
     1
    ],
@@ -142658,18 +142717,6 @@
    ],
    [
     "src/pages/ScheduledReportsPage.tsx",
-    1
-   ],
-   [
-    "src/test/app-sidebar-feature-flags.test.tsx",
-    1
-   ],
-   [
-    "src/test/expanded-validation.test.ts",
-    1
-   ],
-   [
-    "src/components/EmptyStates.tsx",
     1
    ]
   ]

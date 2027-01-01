@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4389d15e24` · branch `main` · 2027-01-01 02:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aefaed5da4` · branch `main` · 2027-01-01 03:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3331,7 +3331,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2784 testes em 246 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2789 testes em 247 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3488,6 +3488,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/webVitals.rating.test.ts` | 5 | webVitals — faixas de nota · LCP: 2500ms e bom, 2501 pede melhoria, 4001 e ruim · FID: 100ms e bom, 101 pede melhoria, 301 e ruim · CLS: 0.05 e bom, 0.2 pede melhoria, 0.3 e ruim … |
 | `src/pages/__tests__/Monitoring.test.tsx` | 5 | MonitoringPage · renders correctly · renders stats · renders employee grid … |
 | `src/services/__tests__/analyticsService.test.ts` | 5 | analyticsService · calcula produtividade a partir dos tempos produtivo e improdutivo · retorna zeros quando não há registros · agrupa top performers por colaborador … |
+| `src/test/agent-onboarding-downloads.test.tsx` | 5 | E015 - instalador ainda nao publicado · nenhum endereco de download e anunciado enquanto o instalador nao for publicado · endereco preenchido passa a ser publicado · a pagina nao promete endereco inexistente nem formatos que nao existem … |
 | `src/test/app-sidebar-drawer.test.tsx` | 5 | AppSidebar no drawer mobile · sem embedded continua fixed na viewport · embedded nao usa fixed e ocupa a largura do drawer · embedded ignora o colapso do desktop e mostra os rotulos … |
 | `src/test/app-sidebar-feature-flags.test.tsx` | 5 | AppSidebar governada por feature flags · padrao do modulo liga relatorios avancados (advanced_reports) · esconde os itens avancados quando as flags estao desligadas · mostra os itens quando as flags estao ligadas … |
 | `src/test/color-blind-mode.test.tsx` | 5 | useColorBlindMode · comeca em none e expoe os cinco modos · aplica o filtro SVG no root e persiste no localStorage · ColorBlindModePanel … |
