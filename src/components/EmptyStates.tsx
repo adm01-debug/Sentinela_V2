@@ -283,7 +283,7 @@ export function EmptyState({
             </Button>
           )}
         </div>
-      ) : null}
+      )}
 
       {children}
     </div>
