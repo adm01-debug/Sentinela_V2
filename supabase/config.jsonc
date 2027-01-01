@@ -1,0 +1,29 @@
+{
+  "project_id": "e175local2e76",
+  "db": {
+    "port": 55322,
+    "shadow_port": 55320
+  },
+  "api": {
+    "port": 55321
+  },
+  "studio": {
+    "port": 55323
+  },
+  "local_smtp": {
+    "port": 55324
+  },
+  "realtime": {
+    "port": 55325
+  },
+  "storage": {
+    "port": 55327
+  },
+  "auth": {
+    "site_url": "http://localhost:8081",
+    "additional_redirect_urls": [
+      "http://localhost:8081/**"
+    ],
+    "enable_signup": true
+  }
+}
