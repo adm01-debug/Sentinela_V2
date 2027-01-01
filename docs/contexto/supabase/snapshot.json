@@ -36004,6 +36004,10 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useMonitoringPolicyConsent.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useRateLimit.ts",
               "hits": 1
             },
@@ -36068,7 +36072,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 19,
+          "code_total_files": 20,
           "cron": [],
           "db": [
             "public.focus_blocks_for_day",
@@ -36338,7 +36342,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 99,
+          "code_total_files": 100,
           "cron": [],
           "db": [
             "public.audit_chain_status",
@@ -38021,7 +38025,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 36,
+          "code_total_files": 37,
           "cron": [],
           "db": [
             "public.assert_company_access",
@@ -47522,6 +47526,30 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas {published_by}: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.monitoring_policies.monitoring_policies_published_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas {actor_user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.monitoring_policy_consents.monitoring_policy_consents_actor_user_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas {company_id,policy_id,policy_version}: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.monitoring_policy_consents.monitoring_policy_consents_politica_fk",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas {revoked_by}: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.monitoring_policy_consents.monitoring_policy_consents_revoked_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas {employee_id}: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.overtime_requests.overtime_requests_employee_id_fkey",
         "severity": "BAIXA"
@@ -47566,6 +47594,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.scheduled_reports.scheduled_reports_created_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas {consent_id}: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.screen_captures.screen_captures_consent_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -48832,6 +48866,30 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.mobile_devices.Escopo de empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.monitoring_policies.monitoring_policies_admin_write",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.monitoring_policies.monitoring_policies_select_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.monitoring_policy_consents.monitoring_policy_consents_admin_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.monitoring_policy_consents.monitoring_policy_consents_select_empresa",
         "severity": "BAIXA"
       },
       {
@@ -50135,6 +50193,12 @@
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.resolve_sso_provider(_email text)",
         "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.revogar_aceite_captura(p_consent_id uuid)",
+        "severity": "INFO"
       }
     ],
     "migrations": [
@@ -51319,6 +51383,12 @@
         "statements": 3,
         "statements_sha": "b86416eed3bcb960",
         "version": "20270102100000"
+      },
+      {
+        "name": "aceite_para_captura_de_tela",
+        "statements": 28,
+        "statements_sha": "c5573aa871e95ad5",
+        "version": "20270102110000"
       }
     ],
     "policies": [

@@ -61,6 +61,10 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.internet_access_settings.internet_access_settings_updated_by_fkey | FK sem índice nas colunas {updated_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.message_templates.message_templates_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.mobile_activity_logs.mobile_activity_logs_device_id_fkey | FK sem índice nas colunas {device_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.monitoring_policies.monitoring_policies_published_by_fkey | FK sem índice nas colunas {published_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.monitoring_policy_consents.monitoring_policy_consents_actor_user_id_fkey | FK sem índice nas colunas {actor_user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.monitoring_policy_consents.monitoring_policy_consents_politica_fk | FK sem índice nas colunas {company_id,policy_id,policy_version}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.monitoring_policy_consents.monitoring_policy_consents_revoked_by_fkey | FK sem índice nas colunas {revoked_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.overtime_requests.overtime_requests_employee_id_fkey | FK sem índice nas colunas {employee_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.plan_change_requests.plan_change_requests_company_id_fkey | FK sem índice nas colunas {company_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.plan_change_requests.plan_change_requests_reviewed_by_fkey | FK sem índice nas colunas {reviewed_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
@@ -69,6 +73,7 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.recording_sessions.recording_sessions_device_id_fkey | FK sem índice nas colunas {device_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.role_permissions.role_permissions_permission_id_fkey | FK sem índice nas colunas {permission_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.scheduled_reports.scheduled_reports_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.screen_captures.screen_captures_consent_id_fkey | FK sem índice nas colunas {consent_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.security_policies.security_policies_company_id_fkey | FK sem índice nas colunas {company_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.security_violations.security_violations_assigned_to_fkey | FK sem índice nas colunas {assigned_to}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.security_violations.security_violations_resolved_by_fkey | FK sem índice nas colunas {resolved_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
@@ -280,6 +285,10 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | policy_auth_fn_not_wrapped | public.mobile_devices.Admins can manage mobile devices | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.mobile_devices.Admins can view mobile devices | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.mobile_devices.Escopo de empresa | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
+| BAIXA | policy_auth_fn_not_wrapped | public.monitoring_policies.monitoring_policies_admin_write | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
+| BAIXA | policy_auth_fn_not_wrapped | public.monitoring_policies.monitoring_policies_select_empresa | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
+| BAIXA | policy_auth_fn_not_wrapped | public.monitoring_policy_consents.monitoring_policy_consents_admin_insert | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
+| BAIXA | policy_auth_fn_not_wrapped | public.monitoring_policy_consents.monitoring_policy_consents_select_empresa | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.monitoring_settings.Admins can insert monitoring settings | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.monitoring_settings.Admins can update monitoring settings | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.monitoring_settings.Admins can view monitoring settings | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
@@ -497,3 +506,4 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | INFO | rpc_anon_executable | public.indicadores_360_sentinela(p_chave text) | SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública). |
 | INFO | rpc_anon_executable | public.indicadores_360_vigia() | SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública). |
 | INFO | rpc_anon_executable | public.resolve_sso_provider(_email text) | SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública). |
+| INFO | rpc_anon_executable | public.revogar_aceite_captura(p_consent_id uuid) | SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública). |

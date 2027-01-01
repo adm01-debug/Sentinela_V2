@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 05:52 UTC
+
+- **functions** alterado (3): `public.get_user_company_id(_user_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`, `public.user_in_company(_user_id uuid, _company_id uuid)`
+- **lints** adicionado (10): `fk_without_index:public.monitoring_policies.monitoring_policies_published_by_fkey`, `fk_without_index:public.monitoring_policy_consents.monitoring_policy_consents_actor_user_id_fkey`, `fk_without_index:public.monitoring_policy_consents.monitoring_policy_consents_politica_fk`, `fk_without_index:public.monitoring_policy_consents.monitoring_policy_consents_revoked_by_fkey`, `fk_without_index:public.screen_captures.screen_captures_consent_id_fkey`, `policy_auth_fn_not_wrapped:public.monitoring_policies.monitoring_policies_admin_write`, `policy_auth_fn_not_wrapped:public.monitoring_policies.monitoring_policies_select_empresa`, `policy_auth_fn_not_wrapped:public.monitoring_policy_consents.monitoring_policy_consents_admin_insert`, `policy_auth_fn_not_wrapped:public.monitoring_policy_consents.monitoring_policy_consents_select_empresa`, `rpc_anon_executable:public.revogar_aceite_captura(p_consent_id uuid)`
+- **migrations** adicionado (1): `20270102110000_aceite_para_captura_de_tela`
+
 ## 2027-01-01 05:28 UTC
 
 - **edge functions** alterado (64): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `edr-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `indicadores-360`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification` … (+24)
