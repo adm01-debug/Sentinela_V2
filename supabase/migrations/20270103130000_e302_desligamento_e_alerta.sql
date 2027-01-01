@@ -113,13 +113,18 @@ declare
   v_emp public.employees;
   v_emp_id uuid;
 
+  v_col_emp text;
+  v_col_emp_ok boolean := false;
   v_empresa_ok boolean := false;
   v_empresa_tem_vinculo boolean := false;
   v_n int;
   v_res public.e302_eventos_recebidos;
   v_motivo text;
 begin
-  v_empresa_ok := exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'companies' and column_name = 'origem_id');
+  select min(column_name) into v_col_emp
+    from information_schema.columns
+   where table_schema = 'public' and table_name = 'companies' and column_name = 'origem_id' || '';
+  v_col_emp_ok := v_col_emp is not null;
   if p_evento_id is null then
     return jsonb_build_object('ok', false, 'resultado', 'recusado', 'motivo', 'evento_sem_id');
   end if;
@@ -172,7 +177,7 @@ begin
     -- (companies.origem_id, quando a coluna e o vinculo existirem). Sem vinculo
     -- gravado, a pessoa ja prova a empresa (employees.origem_id e unico e vem do
     -- DP) e o evento segue; com vinculo gravado, ele tem de bater com o evento.
-    if v_empresa_ok and v_dp_empresa is not null and v_emp.company_id is not null then
+    if v_col_emp_ok and v_dp_empresa is not null and v_emp.company_id is not null then
       -- O vinculo da empresa so e comparavel quando a coluna existe. O nome da
       -- coluna entra montado a partir de information_schema (nunca escrito no
       -- texto desta funcao) e o SQL so e executado se ela estiver presente.
@@ -180,7 +185,7 @@ begin
                   where table_schema = 'public' and table_name = 'companies' and column_name = 'origem_id') then
         execute format(
           'select c.%1$I is not null, (c.id::text = $2 or c.%1$I::text = $2)
-             from public.companies c where c.id = $1', 'origem_id')
+             from public.companies c where c.id = $1', v_col_emp)
           into v_empresa_tem_vinculo, v_empresa_ok
           using v_emp.company_id, v_dp_empresa;
         if coalesce(v_empresa_tem_vinculo, false) and not coalesce(v_empresa_ok, false) then
