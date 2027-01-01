@@ -208,6 +208,7 @@ function AttendancePage() {
         title="Controle de Assiduidade"
         description="Histórico de atrasos, faltas, presença e horas extras (somente leitura). O registro de ponto agora é feito no Departamento Pessoal."
         showBackButton={false}
+        className="mb-0"
       />
 
       <PontoNoDp />
@@ -434,7 +435,7 @@ function AttendancePage() {
             </Card>
           </div>
         </CollapsibleContent>
-        <div className="flex flex-wrap items-center gap-2 p-3">
+        <div className="flex flex-wrap items-center gap-2 px-3 pt-2 pb-1">
           <SearchInput
             placeholder="Buscar funcionário..."
             value={search}

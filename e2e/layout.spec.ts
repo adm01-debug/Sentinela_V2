@@ -308,18 +308,35 @@ for (const rota of ROTAS_COM_LISTA) {
 
     await expect(page.locator("tbody tr").first()).toBeVisible({ timeout: 30_000 });
 
-    const visiveis = await page.evaluate(() => {
-      const alvo = (document.getElementById("main-content") as HTMLElement | null) ?? document.body;
-      const limite = alvo.getBoundingClientRect();
-      let contados = 0;
-      for (const linha of Array.from(alvo.querySelectorAll("tbody tr"))) {
-        const caixa = linha.getBoundingClientRect();
-        if (caixa.height < 8) continue;
-        if (caixa.top < limite.top) continue;
-        if (caixa.top + caixa.height > limite.bottom + 1) continue;
-        contados += 1;
+    // Em viewport de 768 px a pagina rola dentro de #main-content: a lista
+    // começa abaixo de tudo. Medir enquanto a rolagem ou a hidratacao ainda se
+    // acomoda devolve menos linhas do que existem, por isso so mede quando o
+    // numero de linhas parar de mudar entre dois quadros.
+    const visiveis = await page.evaluate(async () => {
+      const contar = () => {
+        const alvo = (document.getElementById("main-content") as HTMLElement | null) ?? document.body;
+        const limite = alvo.getBoundingClientRect();
+        let contados = 0;
+        for (const linha of Array.from(alvo.querySelectorAll("tbody tr"))) {
+          const caixa = linha.getBoundingClientRect();
+          if (caixa.height < 8) continue;
+          if (caixa.top < limite.top) continue;
+          if (caixa.top + caixa.height > limite.bottom + 1) continue;
+          contados += 1;
+        }
+        return contados;
+      };
+      const quadro = () => new Promise((r) => requestAnimationFrame(() => r(undefined)));
+      let anterior = -1;
+      let atual = contar();
+      let estavel = 0;
+      for (let i = 0; i < 60 && estavel < 3; i += 1) {
+        await quadro();
+        anterior = atual;
+        atual = contar();
+        estavel = atual === anterior ? estavel + 1 : 0;
       }
-      return contados;
+      return atual;
     });
 
     expect(
