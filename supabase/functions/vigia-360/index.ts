@@ -47,7 +47,7 @@ export function julgarVigilia(leituras: LeituraDaPorta[], agora: Date): ParecerD
   const horas = primeira ? (agora.getTime() - primeira.getTime()) / 3_600_000 : 0;
 
   const falhas = validas.filter((l) => l.ok === false).length;
-  const recusas = validas.filter((l) => l.erro === "credencial_invalida").length;
+  const recusas = validas.filter((l) => l.erro === "chave_invalida").length;
   const semLeitura = validas.filter((l) => l.erro === "sem_leitura_24h").length;
   const consumidores = [
     ...new Set(validas.map((l) => l.consumidor).filter((c): c is string => !!c)),

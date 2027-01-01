@@ -90,7 +90,7 @@ Deno.test("recusa de chave e leitura com falha tiram a aprovacao", () => {
     lido_em: h(3),
     ok: false,
     consumidor: "intruso",
-    erro: "credencial_invalida",
+    erro: "chave_invalida",
   });
   const p = edge.julgarVigilia!(comRecusa, AGORA);
   assertEquals(p.recusas, 1);
