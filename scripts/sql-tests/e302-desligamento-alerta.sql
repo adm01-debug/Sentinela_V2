@@ -274,7 +274,7 @@ end $$;
 \! rm -f /tmp/e302_a.txt /tmp/e302_a.err /tmp/e302_b.txt /tmp/e302_b.err
 \setenv A_CMD :A_CMD
 \setenv B_CMD :B_CMD
-\! bash -c 'psql -At -v ON_ERROR_STOP=1 -c "$A_CMD" > /tmp/e302_a.txt 2>/tmp/e302_a.err & sleep 0.3; psql -At -v ON_ERROR_STOP=1 -c "$B_CMD" > /tmp/e302_b.txt 2>/tmp/e302_b.err & wait'
+\! bash -c 'psql -Atq -v ON_ERROR_STOP=1 -c "$A_CMD" > /tmp/e302_a.txt 2>/tmp/e302_a.err & sleep 0.3; psql -Atq -v ON_ERROR_STOP=1 -c "$B_CMD" > /tmp/e302_b.txt 2>/tmp/e302_b.err & wait'
 \set a_txt `cat /tmp/e302_a.txt | tr -d '\n' | tr '"' '~'`
 \set b_txt `cat /tmp/e302_b.txt | tr -d '\n' | tr '"' '~'`
 create temp table e302_res_a as select :'a_txt'::jsonb as v;
