@@ -286,57 +286,77 @@ function bancoE302() {
     ],
   });
   state.tables.agent_keys!.push({
-    id: "k-hom", company_id: "c2", employee_name: "Ana Silva", is_active: true, agent_key: "outra-chave",
+    id: "k-hom",
+    company_id: "c2",
+    employee_name: "Ana Silva",
+    is_active: true,
+    agent_key: "outra-chave",
   });
 }
 
-Deno.test("E302: evento do DP desativa o monitorado e a estacao dele passa a receber 403", async () => {
-  bancoE302();
-  const antes = await handleRequest(req({ data_type: "activity", data: { keystrokes: 3, idle_time: 1 } }));
-  assertEquals(antes.status, 200);
+Deno.test(
+  "E302: evento do DP desativa o monitorado e a estacao dele passa a receber 403",
+  async () => {
+    bancoE302();
+    const antes = await handleRequest(
+      req({ data_type: "activity", data: { keystrokes: 3, idle_time: 1 } })
+    );
+    assertEquals(antes.status, 200);
 
-  const evento = {
-    p_evento_id: E302_EVENTO,
-    p_tipo: "colaborador.desligado",
-    p_origem: "dp",
-    p_ocorrido_em: "2027-01-01T12:00:00Z",
-    p_ids: { dp_colaborador_id: E302_DP_ID, dp_empresa_id: "bbbbbbbb-1111-4111-8111-111111111111" },
-    p_dados: { colaborador_id: E302_DP_ID, status: "desligado", ativo: false },
-  };
-  // estado vai para o stub antes do desligamento
-  assertEquals(state.tables.employees![0].status, "active");
+    const evento = {
+      p_evento_id: E302_EVENTO,
+      p_tipo: "colaborador.desligado",
+      p_origem: "dp",
+      p_ocorrido_em: "2027-01-01T12:00:00Z",
+      p_ids: {
+        dp_colaborador_id: E302_DP_ID,
+        dp_empresa_id: "bbbbbbbb-1111-4111-8111-111111111111",
+      },
+      p_dados: { colaborador_id: E302_DP_ID, status: "desligado", ativo: false },
+    };
+    // estado vai para o stub antes do desligamento
+    assertEquals(state.tables.employees![0].status, "active");
 
-  // a rpc e chamada como o recebedor faria (service_role)
-  const { createClient: cc } = await import("https://esm.sh/@supabase/supabase-js@2");
-  const cli = cc("https://exemplo.supabase.co", "service-role");
-  const r1 = await cli.rpc("eventos_receber_desligamento", evento);
-  assertEquals(r1.data.ok, true);
-  assertEquals(r1.data.resultado, "processado");
-  assertEquals(state.tables.employees![0].status, "inactive");
-  assertEquals(state.tables.employees![0].origem_id, E302_DP_ID);
-  assertEquals(state.tables.agent_keys![0].is_active, false);
-  // homonimo na outra empresa e a chave dele ficam como estavam
-  assertEquals(state.tables.employees![1].status, "active");
-  assertEquals(state.tables.agent_keys![1].is_active, true);
+    // a rpc e chamada como o recebedor faria (service_role)
+    const { createClient: cc } = await import("https://esm.sh/@supabase/supabase-js@2");
+    const cli = cc("https://exemplo.supabase.co", "service-role");
+    const r1 = await cli.rpc("eventos_receber_desligamento", evento);
+    assertEquals(r1.data.ok, true);
+    assertEquals(r1.data.resultado, "processado");
+    assertEquals(state.tables.employees![0].status, "inactive");
+    assertEquals(state.tables.employees![0].origem_id, E302_DP_ID);
+    assertEquals(state.tables.agent_keys![0].is_active, false);
+    // homonimo na outra empresa e a chave dele ficam como estavam
+    assertEquals(state.tables.employees![1].status, "active");
+    assertEquals(state.tables.agent_keys![1].is_active, true);
 
-  const depois = await handleRequest(req({ data_type: "activity", data: { keystrokes: 3, idle_time: 1 } }));
-  assertEquals(depois.status, 403);
-  assertEquals((await depois.json()).code, "AUTH_FAILED");
-  // sem a chave desativada (base inclinada a soltar), a trava por status recusa
-  state.tables.agent_keys![0].is_active = true;
-  const status = await handleRequest(req({ data_type: "activity", data: { keystrokes: 3, idle_time: 1 } }));
-  assertEquals(status.status, 403);
-  assertEquals((await status.json()).code, "EMPLOYEE_INACTIVE");
-  assertEquals((state.tables.keystroke_logs ?? []).length, 1);
-});
+    const depois = await handleRequest(
+      req({ data_type: "activity", data: { keystrokes: 3, idle_time: 1 } })
+    );
+    assertEquals(depois.status, 403);
+    assertEquals((await depois.json()).code, "AUTH_FAILED");
+    // sem a chave desativada (base inclinada a soltar), a trava por status recusa
+    state.tables.agent_keys![0].is_active = true;
+    const status = await handleRequest(
+      req({ data_type: "activity", data: { keystrokes: 3, idle_time: 1 } })
+    );
+    assertEquals(status.status, 403);
+    assertEquals((await status.json()).code, "EMPLOYEE_INACTIVE");
+    assertEquals((state.tables.keystroke_logs ?? []).length, 1);
+  }
+);
 
 Deno.test("E302: evento repetido nao tem segundo efeito", async () => {
   bancoE302();
   const { createClient: cc } = await import("https://esm.sh/@supabase/supabase-js@2");
   const cli = cc("https://exemplo.supabase.co", "service-role");
   const ev = {
-    p_evento_id: E302_EVENTO, p_tipo: "colaborador.desligado", p_origem: "dp", p_ocorrido_em: null,
-    p_ids: { dp_colaborador_id: E302_DP_ID }, p_dados: {},
+    p_evento_id: E302_EVENTO,
+    p_tipo: "colaborador.desligado",
+    p_origem: "dp",
+    p_ocorrido_em: null,
+    p_ids: { dp_colaborador_id: E302_DP_ID },
+    p_dados: {},
   };
   await cli.rpc("eventos_receber_desligamento", ev);
   const r2 = await cli.rpc("eventos_receber_desligamento", ev);
@@ -344,28 +364,47 @@ Deno.test("E302: evento repetido nao tem segundo efeito", async () => {
   assertEquals(state.tables.e302_eventos_recebidos!.length, 1);
 });
 
-Deno.test("E302: evento sem identificador ou de origem nao autorizada e recusado sem desativar", async () => {
-  bancoE302();
-  const { createClient: cc } = await import("https://esm.sh/@supabase/supabase-js@2");
-  const cli = cc("https://exemplo.supabase.co", "service-role");
-  const base = { p_evento_id: "22222222-2222-4222-8222-222222222222", p_tipo: "colaborador.desligado", p_origem: "dp", p_ocorrido_em: null, p_dados: {} };
-  const semId = await cli.rpc("eventos_receber_desligamento", { ...base, p_ids: {} });
-  assertEquals(semId.data.motivo, "sem_identificador");
-  const outraOrigem = await cli.rpc("eventos_receber_desligamento", { ...base, p_evento_id: "33333333-2222-4222-8222-222222222222", p_origem: "outro", p_ids: { dp_colaborador_id: E302_DP_ID } });
-  assertEquals(outraOrigem.data.motivo, "origem_nao_autorizada");
-  assertEquals(state.tables.employees![0].status, "active");
-  assertEquals(state.tables.agent_keys![0].is_active, true);
-});
+Deno.test(
+  "E302: evento sem identificador ou de origem nao autorizada e recusado sem desativar",
+  async () => {
+    bancoE302();
+    const { createClient: cc } = await import("https://esm.sh/@supabase/supabase-js@2");
+    const cli = cc("https://exemplo.supabase.co", "service-role");
+    const base = {
+      p_evento_id: "22222222-2222-4222-8222-222222222222",
+      p_tipo: "colaborador.desligado",
+      p_origem: "dp",
+      p_ocorrido_em: null,
+      p_dados: {},
+    };
+    const semId = await cli.rpc("eventos_receber_desligamento", { ...base, p_ids: {} });
+    assertEquals(semId.data.motivo, "sem_identificador");
+    const outraOrigem = await cli.rpc("eventos_receber_desligamento", {
+      ...base,
+      p_evento_id: "33333333-2222-4222-8222-222222222222",
+      p_origem: "outro",
+      p_ids: { dp_colaborador_id: E302_DP_ID },
+    });
+    assertEquals(outraOrigem.data.motivo, "origem_nao_autorizada");
+    assertEquals(state.tables.employees![0].status, "active");
+    assertEquals(state.tables.agent_keys![0].is_active, true);
+  }
+);
 
-Deno.test("E302: estacao cuja pessoa ficou inativa recebe EMPLOYEE_INACTIVE sem gravar", async () => {
-  // Funcionario sem vinculo com o DP (ex.: desativado pela tela) e chave ativa:
-  // a coleta para na trava por status, sem chamar o banco de eventos.
-  bancoCom({
-    funcionarios: [{ id: "emp-1", name: "Ana Silva", company_id: "c1", status: "inactive" }],
-  });
-  const r = await handleRequest(req({ data_type: "activity", data: { keystrokes: 3, idle_time: 1 } }));
-  assertEquals(r.status, 403);
-  const corpo = await r.json();
-  assertEquals(corpo.code, "EMPLOYEE_INACTIVE");
-  assertEquals((state.tables.keystroke_logs ?? []).length, 0);
-});
+Deno.test(
+  "E302: estacao cuja pessoa ficou inativa recebe EMPLOYEE_INACTIVE sem gravar",
+  async () => {
+    // Funcionario sem vinculo com o DP (ex.: desativado pela tela) e chave ativa:
+    // a coleta para na trava por status, sem chamar o banco de eventos.
+    bancoCom({
+      funcionarios: [{ id: "emp-1", name: "Ana Silva", company_id: "c1", status: "inactive" }],
+    });
+    const r = await handleRequest(
+      req({ data_type: "activity", data: { keystrokes: 3, idle_time: 1 } })
+    );
+    assertEquals(r.status, 403);
+    const corpo = await r.json();
+    assertEquals(corpo.code, "EMPLOYEE_INACTIVE");
+    assertEquals((state.tables.keystroke_logs ?? []).length, 0);
+  }
+);
