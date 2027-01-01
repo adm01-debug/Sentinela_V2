@@ -180,6 +180,13 @@ select '1d 12 policies de escrita removidas e as 4 de leitura ficaram' where not
 
 -- 2) Historico que ja existia (gravado pelo servidor antes da mudanca): contagem e datas.
 insert into public.employees (id, name, company_id) values ('00000000-0000-0000-0000-0000000000a1', 'Ana', '00000000-0000-0000-0000-0000000000c1');
+-- service_role no Supabase tem BYPASSRLS; o cluster do run.sh cria sem. Simula o
+-- privilegio real do servidor (e so dele: authenticated/anon ficam sujeitos a RLS).
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'service_role' and not rolbypassrls) then
+    alter role service_role bypassrls;
+  end if;
+end $$;
 set role service_role;
 insert into public.time_entries (id, employee_id, clock_in, clock_out, duration_minutes, status)
 values ('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-0000000000a1', '2026-12-01T09:00:00Z', '2026-12-01T18:00:00Z', 480, 'completed');
