@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9d0708404` · branch `main` · 2027-01-01 12:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `68cb144fd5` · branch `main` · 2027-01-01 13:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -268,7 +268,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 208 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 209 arquivo(s)
 
 - `docs/contexto/supabase/functions/public/assert_company_access__1e3a0e24ae48d77c.sql`
 - `docs/contexto/supabase/functions/public/verify_audit_chain__d0f9956e7f092a47.sql`
@@ -411,6 +411,7 @@
 - `supabase/functions/validate-agent-key/index.ts`
 - `supabase/functions/validate-agent-key/test_stubs/db.ts`
 - `supabase/functions/verify-report/index.ts`
+- `supabase/functions/vigia-360/index.ts`
 - `supabase/functions/webrtc-ice-config/index.ts`
 - `supabase/migrations/20251220135659_8e8993a0-f57f-4df1-a68e-17b56ca74359.sql`
 - `supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql`
@@ -419,8 +420,7 @@
 - `supabase/migrations/20260715180708_a1179abe-d769-4d5b-90d7-42b8d446e3ea.sql`
 - `supabase/migrations/20260715184443_aa4cd186-6f8a-45ce-ada4-7707b878b413.sql`
 - `supabase/migrations/20260715185405_3c71c03b-8f5d-4fec-83ca-014b21f7a645.sql`
-- `supabase/migrations/20260723105701_de2f4c70-4a27-495d-9ffb-e3b6df81ebe7.sql`
-- … +58 (lista completa em `context.json`)
+- … +59 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -596,6 +596,7 @@ Middleware matcher (Next.js): nenhum
 | Tabela | Problema | Arquivos |
 |---|---|---|
 | `cron_secrets` | RLS ligado sem nenhuma política → só service_role acessa |  |
+| `indicadores_360_leituras` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `security_policies` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/usePolicies.ts`<br>`src/hooks/usePolicyAcknowledgments.ts` |
 
 ## Multi-tenancy

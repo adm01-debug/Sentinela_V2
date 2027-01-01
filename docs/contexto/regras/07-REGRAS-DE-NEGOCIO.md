@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9d0708404` · branch `main` · 2027-01-01 12:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `68cb144fd5` · branch `main` · 2027-01-01 13:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2755,7 +2755,7 @@ _nenhum item encontrado_
 | `LIMIAR_ATIVIDADE_MINIMA` | `10` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | `FRACAO_SEM_COBERTURA` | `0.2` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | `AMOSTRA_MINIMA_ATIVIDADES` | `50` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| … +16 linhas — lista completa em `context.json` | | |
+| … +18 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2986,6 +2986,7 @@ _nenhum item encontrado_
 | 1000 | `supabase/functions/smart-recommendations/index.ts` |
 | 200 | `supabase/functions/smart-recommendations/index.ts` |
 | 1 | `supabase/functions/sync-whatsapp-templates/index.ts` |
+| 5000 | `supabase/functions/vigia-360/index.ts` |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -3291,7 +3292,7 @@ _nenhum item encontrado_
 | Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Request not found | `src/hooks/usePasswordResetRequests.ts` |
 | Entre na sua conta para solicitar mudança de plano. | `src/hooks/usePlanChangeRequests.ts` |
-| … +329 linhas — lista completa em `context.json` | |
+| … +330 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

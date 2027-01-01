@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9d0708404` · branch `main` · 2027-01-01 12:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `68cb144fd5` · branch `main` · 2027-01-01 13:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -369,6 +369,7 @@ _nenhum item encontrado_
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/ci/check-edge-error-exposure.unit.mjs` |
 | rls | `cron_secrets`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `indicadores_360_leituras`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `security_policies`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/usePolicies.ts`<br>`src/hooks/usePolicyAcknowledgments.ts` |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
