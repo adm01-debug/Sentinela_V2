@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "20fcfd5469c99b4de08beed8fb0fec0513efc2cd",
+  "sha": "72c80e7f7ef860fdcb561bd695640a0a8799e527",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 18:18 UTC",
-  "files_total": 2564,
-  "code_files": 1874,
-  "code_lines": 285219
+  "generated_at": "2027-01-01 18:44 UTC",
+  "files_total": 2573,
+  "code_files": 1882,
+  "code_lines": 287100
  },
  "version": "1.3.2",
- "facts_hash": "4db50404efd36560",
+ "facts_hash": "1ede3135ba851a72",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,9 +269,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 802,
+   ".ts": 807,
    ".tsx": 512,
-   ".sql": 503,
+   ".sql": 506,
    ".mjs": 43,
    ".py": 6,
    ".js": 5,
@@ -1480,6 +1480,13 @@
       "fk": "companies.id ON DELETE CASCADE",
       "generated": "",
       "src": "supabase/migrations/20251220140238_3689b488-96d7-4701-beb4-224a28ac608e.sql"
+     },
+     {
+      "name": "origem_id",
+      "type": "UUID",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270102140000_e236_sync_diaria_dados_mestres.sql"
      }
     ],
     "constraints": [],
@@ -30007,6 +30014,22 @@
     "unique": true,
     "where": "where revoked_at is null",
     "src": "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql"
+   },
+   {
+    "name": "employees_origem_id_uk",
+    "table": "employees",
+    "columns": "origem_id",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20270102140000_e236_sync_diaria_dados_mestres.sql"
+   },
+   {
+    "name": "fonte_sync_runs_uma_em_andamento",
+    "table": "fonte_sync_runs",
+    "columns": "fonte",
+    "unique": true,
+    "where": "WHERE status = 'em_andamento'",
+    "src": "supabase/migrations/20270102140000_e236_sync_diaria_dados_mestres.sql"
    }
   ],
   "cron_jobs": [],
@@ -30454,12 +30477,14 @@
    "supabase/migrations/20270102090000_cron_coaching_diario.sql",
    "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql",
    "supabase/migrations/20270102110000_aceite_para_captura_de_tela.sql",
+   "supabase/migrations/20270102140000_e236_sync_diaria_dados_mestres.sql",
    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
    "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
    "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
    "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql",
+   "supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -34097,7 +34122,8 @@
    "table:threat_intel_settings": "Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin.",
    "table:indicadores_360_chaves": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256.",
    "table:indicadores_360_leituras": "Uma linha por chamada da porta indicadores-360. Prova da vigilia de 1 dia exigida pela E318.",
-   "table:report_signatures": "Assinaturas de laudo conferidas em /verify-report. Escrita so por service_role (edge issue-forensic-report)."
+   "table:report_signatures": "Assinaturas de laudo conferidas em /verify-report. Escrita so por service_role (edge issue-forensic-report).",
+   "column:employees.origem_id": "E236: id do colaborador no Departamento Pessoal (vw_colaboradores_completo). NULL para funcionario cadastrado a mao no Sentinela."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -36701,6 +36727,7 @@
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "cron_secrets",
+     "employees",
      "fonte_sync_runs"
     ],
     "env": [
@@ -36711,11 +36738,12 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "${tabela}: ${error.message}"
+     "${tabela}: ${error.message}",
+     "ledger_open_failed: ${String(error.code ?? "
     ],
     "side_effects": [],
     "webhook_events": [],
-    "idempotency": false
+    "idempotency": true
    },
    {
     "name": "sync-whatsapp-templates",
@@ -39945,8 +39973,8 @@
   },
   {
    "module": "scripts",
-   "files": 65,
-   "lines": 19604,
+   "files": 66,
+   "lines": 19789,
    "tables": [
     "a",
     "agent_keys",
@@ -40098,6 +40126,7 @@
     "scripts/sql-tests/cron-coaching-diario.sql",
     "scripts/sql-tests/departamento-normalizado.sql",
     "scripts/sql-tests/dsar-requests.sql",
+    "scripts/sql-tests/e236-sync-diaria.sql",
     "scripts/sql-tests/escopo-logs-volume.sql",
     "scripts/sql-tests/filtro-padrao-unico.sql",
     "scripts/sql-tests/limpezas-fora-da-agenda.sql",
@@ -40948,7 +40977,7 @@
   {
    "module": "src/pages",
    "files": 144,
-   "lines": 43100,
+   "lines": 43106,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41276,7 +41305,7 @@
   {
    "module": "src/test",
    "files": 162,
-   "lines": 25723,
+   "lines": 25767,
    "tables": [
     "application_rules",
     "badges",
@@ -41611,8 +41640,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 337,
-   "lines": 52062,
+   "files": 342,
+   "lines": 53516,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41835,8 +41864,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 206,
-   "lines": 19933,
+   "files": 207,
+   "lines": 20094,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41927,8 +41956,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 6,
-   "lines": 483,
+   "files": 7,
+   "lines": 514,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41940,7 +41969,8 @@
     "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
     "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
     "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
-    "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql"
+    "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql",
+    "supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql"
    ]
   }
  ],
@@ -42619,6 +42649,9 @@
     "delete": [
      "src/services/employeeService.ts",
      "src/test/employees.test.ts"
+    ],
+    "upsert": [
+     "supabase/functions/sync-fonte-externa/index.ts"
     ]
    },
    "empresas_espelho": {
@@ -42699,10 +42732,10 @@
      "src/hooks/useFontesEspelho.ts",
      "supabase/functions/sync-fonte-externa/index.ts"
     ],
-    "insert": [
+    "update": [
      "supabase/functions/sync-fonte-externa/index.ts"
     ],
-    "update": [
+    "insert": [
      "supabase/functions/sync-fonte-externa/index.ts"
     ]
    },
@@ -45112,6 +45145,7 @@
     "supabase/functions/mobile-collector/behavior_test.ts",
     "supabase/functions/predict-anomaly/behavior_test.ts",
     "supabase/functions/send-webhook/behavior_test.ts",
+    "supabase/functions/sync-fonte-externa/behavior_test.ts",
     "supabase/functions/vigia-360/behavior_test.ts"
    ],
    "DEV": [
@@ -51173,6 +51207,10 @@
     "msg": "${tabela}: ${error.message}"
    },
    {
+    "file": "supabase/functions/sync-fonte-externa/index.ts",
+    "msg": "ledger_open_failed: ${String(error.code ?? "
+   },
+   {
     "file": "supabase/functions/upload-recording-chunk/index.ts",
     "msg": "Falha ao criar sessão: ${createError?.message}"
    },
@@ -53415,6 +53453,22 @@
    {
     "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
     "text": "Um id de collection invalido nao pode virar \"liste tudo\"."
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "text": "apagada (soft delete): nao pode vir para o espelho"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "text": "6. Limite: mais de 1.000 registros chegam inteiros (paginacao por keyset)."
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "text": "7. Sem permissao: sem credencial valida, nada e lido nem gravado."
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/index.ts",
+    "text": "exercitar `handleRequest` e nao pode abrir porta nenhuma."
    },
    {
     "file": "supabase/functions/sync-fonte-externa/index.ts",
@@ -69654,6 +69708,150 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "role",
+    "value": "decisor",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "desligado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "afastado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "desligado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "desligado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "inactive",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "em_andamento",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "sucesso",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "falha",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "em_andamento",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+    "field": "status",
+    "value": "sucesso",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/index.ts",
+    "field": "status",
+    "value": "falha",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/index.ts",
+    "field": "status",
+    "value": "falha",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/sync-fonte-externa/index.ts",
     "field": "status",
     "value": "em_andamento",
@@ -69662,19 +69860,67 @@
    {
     "file": "supabase/functions/sync-fonte-externa/index.ts",
     "field": "status",
-    "value": "falha",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/sync-fonte-externa/index.ts",
-    "field": "status",
-    "value": "falha",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/sync-fonte-externa/index.ts",
-    "field": "status",
     "value": "desligado",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/index.ts",
+    "field": "situacao",
+    "value": "inactive",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/syncRules.ts",
+    "field": "status",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "select",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "select",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "insert",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/test_stubs/db.ts",
+    "field": "status",
+    "value": "em_andamento",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/test_stubs/db.ts",
+    "field": "status",
+    "value": "em_andamento",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "update",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "upsert",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "delete",
     "kind": "compara"
    },
    {
@@ -76766,6 +77012,10 @@
    {
     "file": "src/test/fontes-sincronizacao.test.tsx",
     "name": "avisa quando a empresa nao tem contato sincronizado"
+   },
+   {
+    "file": "src/test/fontes-sincronizacao.test.tsx",
+    "name": "mostra na aba Funcionarios quem esta ativo e quem foi desligado no DP"
    },
    {
     "file": "src/test/fontes-sincronizacao.test.tsx",
@@ -91421,6 +91671,7 @@
       "escreve:src/pages/TimeClockPage.tsx",
       "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
       "escreve:supabase/functions/live-view-agent/index.ts",
+      "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts",
       "filtra:src/hooks/useAIAnalysisPage.ts",
       "filtra:src/hooks/useActiveEmployees.ts",
       "filtra:src/hooks/useDashboard.ts",
@@ -91682,7 +91933,10 @@
      ],
      "em_andamento": [
       "compara:src/pages/FontesSincronizacaoPage.tsx",
+      "compara:supabase/functions/sync-fonte-externa/behavior_test.ts",
+      "compara:supabase/functions/sync-fonte-externa/test_stubs/db.ts",
       "escreve:src/hooks/useFontesEspelho.ts",
+      "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts",
       "escreve:supabase/functions/sync-fonte-externa/index.ts"
      ],
      "ended": [
@@ -91771,7 +92025,8 @@
       "compara:src/pages/IntegrationsPage.tsx"
      ],
      "inactive": [
-      "compara:src/pages/IntegrationsPage.tsx"
+      "compara:src/pages/IntegrationsPage.tsx",
+      "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts"
      ],
      "live": [
       "compara:src/pages/LiveViewPage.tsx"
@@ -91857,6 +92112,7 @@
      ],
      "string": [
       "compara:supabase/functions/live-view-agent/agentRules.ts",
+      "compara:supabase/functions/sync-fonte-externa/syncRules.ts",
       "compara:supabase/functions/sync-whatsapp-templates/templateRules.ts"
      ],
      "suspended": [
@@ -91868,11 +92124,23 @@
      "number": [
       "compara:supabase/functions/slack-dlq-replay/replayRules.ts"
      ],
-     "falha": [
-      "escreve:supabase/functions/sync-fonte-externa/index.ts"
+     "ativo": [
+      "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts"
      ],
      "desligado": [
-      "compara:supabase/functions/sync-fonte-externa/index.ts"
+      "compara:supabase/functions/sync-fonte-externa/index.ts",
+      "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts"
+     ],
+     "afastado": [
+      "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts"
+     ],
+     "sucesso": [
+      "compara:supabase/functions/sync-fonte-externa/behavior_test.ts",
+      "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts"
+     ],
+     "falha": [
+      "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts",
+      "escreve:supabase/functions/sync-fonte-externa/index.ts"
      ]
     },
     "step": {
@@ -91951,6 +92219,9 @@
       "compara:supabase/functions/scim-v2/index.ts",
       "escreve:supabase/functions/scim-v2/index.ts",
       "escreve:supabase/functions/scim-v2/provisionRules_test.ts"
+     ],
+     "decisor": [
+      "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts"
      ]
     },
     "consent_state": {
@@ -92122,6 +92393,22 @@
      "desconhecida": [
       "escreve:supabase/functions/stix-taxii/taxiiRules.ts",
       "escreve:supabase/functions/stix-taxii/taxiiRules_test.ts"
+     ],
+     "select": [
+      "compara:supabase/functions/sync-fonte-externa/test_stubs/db.ts",
+      "escreve:supabase/functions/sync-fonte-externa/test_stubs/db.ts"
+     ],
+     "insert": [
+      "compara:supabase/functions/sync-fonte-externa/test_stubs/db.ts"
+     ],
+     "update": [
+      "compara:supabase/functions/sync-fonte-externa/test_stubs/db.ts"
+     ],
+     "upsert": [
+      "compara:supabase/functions/sync-fonte-externa/test_stubs/db.ts"
+     ],
+     "delete": [
+      "compara:supabase/functions/sync-fonte-externa/test_stubs/db.ts"
      ]
     },
     "estado": {
@@ -92130,6 +92417,11 @@
      ],
      "degraded": [
       "compara:supabase/functions/health-check/healthRules.ts"
+     ]
+    },
+    "situacao": {
+     "inactive": [
+      "compara:supabase/functions/sync-fonte-externa/index.ts"
      ]
     }
    }
@@ -95259,6 +95551,7 @@
    "supabase/functions/sso-provision/index.ts",
    "supabase/functions/stix-taxii/index.ts",
    "supabase/functions/summarize-activity/index.ts",
+   "supabase/functions/sync-fonte-externa/behavior_test.ts",
    "supabase/functions/sync-fonte-externa/index.ts",
    "supabase/functions/sync-whatsapp-templates/index.ts",
    "supabase/functions/trend-forecasting/index.ts",
@@ -100223,7 +100516,15 @@
     "kind": "status",
     "msg": "valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:supabase/functions/sync-fonte-externa/index.ts"
+     "compara:supabase/functions/sync-fonte-externa/index.ts",
+     "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `afastado` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/sync-fonte-externa/behavior_test.ts"
     ]
    },
    {
@@ -104999,6 +105300,13 @@
     "update public.dsar_requests set updated_at = now() - interval '10 days' where id = v_id;",
     "where id = v_id and updated_at < now() - interval '9 days';",
     "where id = v_id and updated_at >= now() - interval '1 minute';"
+   ]
+  },
+  "scripts/sql-tests/e236-sync-diaria.sql": {
+   "path": "scripts/sql-tests/e236-sync-diaria.sql",
+   "lines": 185,
+   "temporal": [
+    "and timeout = 180000) from public.pedidos),"
    ]
   },
   "scripts/sql-tests/escopo-logs-volume.sql": {
@@ -121250,7 +121558,7 @@
   },
   "src/pages/FontesSincronizacaoPage.tsx": {
    "path": "src/pages/FontesSincronizacaoPage.tsx",
-   "lines": 589,
+   "lines": 595,
    "exports": [
     "function FontesSincronizacaoPage"
    ],
@@ -126853,7 +127161,7 @@
   },
   "src/test/fontes-sincronizacao.test.tsx": {
    "path": "src/test/fontes-sincronizacao.test.tsx",
-   "lines": 156,
+   "lines": 200,
    "is_test": true,
    "tests": [
     "FontesSincronizacaoPage — contatos e técnicas",
@@ -126861,6 +127169,7 @@
     "pede os contatos da empresa pelo origem_id do Singu",
     "pede as tecnicas do produto pelo origem_id do Promo Gifts",
     "avisa quando a empresa nao tem contato sincronizado",
+    "mostra na aba Funcionarios quem esta ativo e quem foi desligado no DP",
     "avisa quando o produto nao tem tecnica sincronizada"
    ]
   },
@@ -141442,29 +141751,162 @@
     "${msg}: esperado ${JSON.stringify(esperado)}, veio ${JSON.stringify(actual)}"
    ]
   },
+  "supabase/functions/sync-fonte-externa/behavior_test.ts": {
+   "path": "supabase/functions/sync-fonte-externa/behavior_test.ts",
+   "lines": 964,
+   "env": [
+    "DENO_TEST_IMPORT_MAP"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "decisor",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "desligado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "afastado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "desligado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "desligado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "inactive",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "em_andamento",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sucesso",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falha",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "em_andamento",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sucesso",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "apagada (soft delete): nao pode vir para o espelho",
+    "6. Limite: mais de 1.000 registros chegam inteiros (paginacao por keyset).",
+    "7. Sem permissao: sem credencial valida, nada e lido nem gravado."
+   ],
+   "doc": "Teste de comportamento da edge sync-fonte-externa. Prova o efeito do handler offline: supabase-js e serve sao trocados por stubs via import map, o gate de credencial e o real (_shared/auth.ts) e o banco (tabelas de destino + fontes Singu/DP/Promo Gifts) vive em memoria em test_stubs/db.ts. Nenhuma c …",
+   "uses_service_role": true
+  },
   "supabase/functions/sync-fonte-externa/contract_test.ts": {
    "path": "supabase/functions/sync-fonte-externa/contract_test.ts",
    "lines": 40
   },
   "supabase/functions/sync-fonte-externa/index.ts": {
    "path": "supabase/functions/sync-fonte-externa/index.ts",
-   "lines": 477,
+   "lines": 629,
+   "exports": [
+    "function handleRequest"
+   ],
    "tables": [
+    {
+     "table": "fonte_sync_runs",
+     "op": "update"
+    },
+    {
+     "table": "fonte_sync_runs",
+     "op": "update"
+    },
+    {
+     "table": "fonte_sync_runs",
+     "op": "update"
+    },
     {
      "table": "fonte_sync_runs",
      "op": "insert,select"
     },
     {
-     "table": "fonte_sync_runs",
-     "op": "update"
-    },
-    {
-     "table": "fonte_sync_runs",
-     "op": "update"
-    },
-    {
-     "table": "fonte_sync_runs",
-     "op": "update"
+     "table": "employees",
+     "op": "upsert"
     }
    ],
    "table_cols": {
@@ -141482,7 +141924,8 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    "${tabela}: ${error.message}"
+    "${tabela}: ${error.message}",
+    "ledger_open_failed: ${String(error.code ?? "
    ],
    "params": [
     {
@@ -141497,26 +141940,32 @@
    "status_values": [
     {
      "field": "status",
+     "value": "falha",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falha",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
      "value": "em_andamento",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "falha",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "falha",
      "kind": "escreve"
     },
     {
      "field": "status",
      "value": "desligado",
      "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "inactive",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
+    "exercitar `handleRequest` e nao pode abrir porta nenhuma.",
     "* O erro do `upsert` NAO pode ser engolido: um lote inteiro de 500 linhas cai",
     "(JSONB array), obrigando o Sentinela a reimplementar a regra de negocio"
    ],
@@ -141527,13 +141976,14 @@
   },
   "supabase/functions/sync-fonte-externa/syncRules.ts": {
    "path": "supabase/functions/sync-fonte-externa/syncRules.ts",
-   "lines": 77,
+   "lines": 89,
    "exports": [
     "function paraTexto",
     "function mascararCpf",
     "function cpfPlausivel",
     "function nomeDoContato",
     "const FONTES_VALIDAS",
+    "function situacaoDoColaborador",
     "type Fonte",
     "function fonteValida",
     "function nomeDasVariaveis"
@@ -141542,6 +141992,13 @@
     {
      "name": "FONTES_VALIDAS",
      "values": "\"singu\", \"departamento_pessoal\", \"promo_gifts\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "string",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -141558,7 +142015,79 @@
   },
   "supabase/functions/sync-fonte-externa/syncRules_test.ts": {
    "path": "supabase/functions/sync-fonte-externa/syncRules_test.ts",
-   "lines": 113
+   "lines": 128
+  },
+  "supabase/functions/sync-fonte-externa/test_stubs/auth.ts": {
+   "path": "supabase/functions/sync-fonte-externa/test_stubs/auth.ts",
+   "lines": 4,
+   "doc": "O gate e o real (_shared/auth.ts): sem credencial valida nada passa. Ele usa o createClient do import map, que aqui responde pelo banco em memoria."
+  },
+  "supabase/functions/sync-fonte-externa/test_stubs/db.ts": {
+   "path": "supabase/functions/sync-fonte-externa/test_stubs/db.ts",
+   "lines": 301,
+   "exports": [
+    "type Row",
+    "type Call",
+    "const state",
+    "function resetState",
+    "function seedOrigem",
+    "function createClient"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "select",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "select",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "insert",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "em_andamento",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "em_andamento",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "update",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "upsert",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "delete",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Banco em memoria que imita a parte do supabase-js usada pela edge sync-fonte-externa. O cliente e escolhido pela URL: o destino (SUPABASE_URL) grava nas tabelas de `state`, as origens (SINGU/DP/PROMO_GIFTS) leem de `state.origens[url]`. O indice unico parcial `fonte_sync_runs_uma_em_andamento` e sim …"
+  },
+  "supabase/functions/sync-fonte-externa/test_stubs/serve.ts": {
+   "path": "supabase/functions/sync-fonte-externa/test_stubs/serve.ts",
+   "lines": 3,
+   "exports": [
+    "function serve"
+   ],
+   "doc": "Em teste o handler e exportado pela propria edge (handleRequest); nada abre porta."
+  },
+  "supabase/functions/sync-fonte-externa/test_stubs/supabase_js.ts": {
+   "path": "supabase/functions/sync-fonte-externa/test_stubs/supabase_js.ts",
+   "lines": 3
   },
   "supabase/functions/sync-whatsapp-templates/index.ts": {
    "path": "supabase/functions/sync-whatsapp-templates/index.ts",
@@ -143197,6 +143726,10 @@
    "lines": 191,
    "uses_service_role": true
   },
+  "supabase/migrations/20270102140000_e236_sync_diaria_dados_mestres.sql": {
+   "path": "supabase/migrations/20270102140000_e236_sync_diaria_dados_mestres.sql",
+   "lines": 161
+  },
   "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql": {
    "path": "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "lines": 42
@@ -143224,13 +143757,40 @@
   "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql": {
    "path": "supabase/rollbacks/20270102110000_aceite_para_captura_de_tela.volta.sql",
    "lines": 60
+  },
+  "supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql": {
+   "path": "supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql",
+   "lines": 31
   }
  },
  "git": {
-  "sha": "20fcfd5469c99b4de08beed8fb0fec0513efc2cd",
+  "sha": "72c80e7f7ef860fdcb561bd695640a0a8799e527",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "72c80e7f7",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(sync): E236 sincroniza dados mestres diariamente (#1115)",
+    "files": [
+     "docs/guides/SINCRONIZACAO_FONTES_EXTERNAS.md",
+     "scripts/sql-tests/e236-sync-diaria.sql",
+     "src/pages/FontesSincronizacaoPage.tsx",
+     "src/test/fontes-sincronizacao.test.tsx",
+     "supabase/functions/sync-fonte-externa/behavior_test.ts",
+     "supabase/functions/sync-fonte-externa/index.ts",
+     "supabase/functions/sync-fonte-externa/syncRules.ts",
+     "supabase/functions/sync-fonte-externa/syncRules_test.ts",
+     "supabase/functions/sync-fonte-externa/test_stubs/auth.ts",
+     "supabase/functions/sync-fonte-externa/test_stubs/db.ts",
+     "supabase/functions/sync-fonte-externa/test_stubs/import_map.json",
+     "supabase/functions/sync-fonte-externa/test_stubs/serve.ts",
+     "supabase/functions/sync-fonte-externa/test_stubs/supabase_js.ts",
+     "supabase/migrations/20270102140000_e236_sync_diaria_dados_mestres.sql",
+     "supabase/rollbacks/20270102140000_e236_sync_diaria_dados_mestres.volta.sql"
+    ]
+   },
    {
     "sha": "20fcfd546",
     "date": "2027-01-01",
@@ -143719,15 +144279,6 @@
      "supabase/functions/send-email-notification/emailRules_test.ts",
      "supabase/functions/send-email-notification/index.ts"
     ]
-   },
-   {
-    "sha": "503de0ee8",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "docs(garimpo): G022 com os numeros de hoje (34 -> 28 -> 27 e 18 que so teste importa) (#1066)",
-    "files": [
-     "docs/garimpo/INVENTARIO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -143740,8 +144291,8 @@
     3
    ],
    [
-    "docs/garimpo/INVENTARIO.md",
-    3
+    "src/pages/FontesSincronizacaoPage.tsx",
+    2
    ],
    [
     "src/components/PWAInstallPrompt.tsx",

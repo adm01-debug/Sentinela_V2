@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `20fcfd5469` · branch `main` · 2027-01-01 18:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `72c80e7f7e` · branch `main` · 2027-01-01 18:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -933,12 +933,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `TIMED_OUT` | compara | `src/hooks/useViolationsRealtime.ts` |
 | `status` | `absent` | compara | `src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx` |
 | `status` | `acknowledged` | escreve | `src/pages/ViolationDetailPage.tsx` |
-| `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useActiveEmployees.ts`<br>`src/hooks/useBulkActions.ts`<br>`src/hooks/useDashboard.ts`<br>… +20 |
+| `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useActiveEmployees.ts`<br>`src/hooks/useBulkActions.ts`<br>`src/hooks/useDashboard.ts`<br>… +21 |
 | `status` | `adulterado` | compara | `src/pages/admin/ForensicsPage.tsx` |
+| `status` | `afastado` | escreve | `supabase/functions/sync-fonte-externa/behavior_test.ts` |
 | `status` | `all` | compara, escreve | `src/components/ViolationsDrilldownDialog.tsx`<br>`src/components/admin/ForensicCasesTab.tsx`<br>`src/hooks/useDevicesPage.ts`<br>`src/hooks/useForensicCases.ts`<br>`src/hooks/usePlanChangeRequests.ts`<br>… +1 |
 | `status` | `allowed` | compara, escreve | `src/components/ApplicationRuleRow.tsx`<br>`src/data/settingsData.ts`<br>`src/hooks/useSettings.ts`<br>`src/pages/Settings.tsx` |
 | `status` | `approved` | compara, escreve | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/hooks/useOvertimeRequests.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/hooks/useWorkSchedulesPage.ts`<br>… +3 |
 | `status` | `archived` | escreve | `src/hooks/useBulkActions.ts` |
+| `status` | `ativo` | escreve | `supabase/functions/sync-fonte-externa/behavior_test.ts` |
 | `status` | `authorizing` | compara | `src/pages/LiveViewPage.tsx` |
 | `status` | `blocked` | compara | `src/pages/Settings.tsx` |
 | `status` | `busy` | compara | `src/hooks/useMonitoringPage.ts` |
@@ -953,17 +955,17 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `degraded` | compara, escreve | `src/components/dashboard/SystemStatusWidget.tsx`<br>`supabase/functions/health-check/healthRules.ts` |
 | `status` | `delivered` | compara | `src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx` |
 | `status` | `denied` | compara, escreve | `supabase/functions/_shared/liveViewSessions.ts`<br>`supabase/functions/_shared/liveViewSessions_test.ts`<br>`supabase/functions/live-view-agent/index.ts` |
-| `status` | `desligado` | compara | `supabase/functions/sync-fonte-externa/index.ts` |
+| `status` | `desligado` | compara, escreve | `supabase/functions/sync-fonte-externa/behavior_test.ts`<br>`supabase/functions/sync-fonte-externa/index.ts` |
 | `status` | `dismissed` | compara | `src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts` |
 | `status` | `done` | compara | `src/pages/ProjectsPage.tsx` |
 | `status` | `down` | compara | `src/components/dashboard/SystemStatusWidget.tsx` |
-| `status` | `em_andamento` | compara, escreve | `src/hooks/useFontesEspelho.ts`<br>`src/pages/FontesSincronizacaoPage.tsx`<br>`supabase/functions/sync-fonte-externa/index.ts` |
+| `status` | `em_andamento` | compara, escreve | `src/hooks/useFontesEspelho.ts`<br>`src/pages/FontesSincronizacaoPage.tsx`<br>`supabase/functions/sync-fonte-externa/behavior_test.ts`<br>`supabase/functions/sync-fonte-externa/index.ts`<br>`supabase/functions/sync-fonte-externa/test_stubs/db.ts` |
 | `status` | `ended` | compara, escreve | `src/hooks/useLiveViewSession.ts`<br>`src/pages/LiveViewPage.tsx`<br>`supabase/functions/_shared/liveViewSessions.ts`<br>`supabase/functions/_shared/liveViewSessions_test.ts`<br>`supabase/functions/live-view-agent/index.ts` |
 | `status` | `error` | compara, escreve | `src/components/ui/input.tsx`<br>`src/pages/VerifyReportPage.tsx`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>`supabase/functions/_shared/liveViewSessions.ts`<br>`supabase/functions/_shared/liveViewSessions_test.ts`<br>… +1 |
 | `status` | `expired` | compara, escreve, filtra | `src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingStorageCost.ts`<br>`supabase/functions/expire-recordings/index.ts` |
 | `status` | `failed` | compara, escreve | `src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingSessions.ts`<br>`src/hooks/useReportsPage.ts`<br>`src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>… +6 |
 | `status` | `failure` | escreve | `supabase/functions/siem-forwarder/index.ts` |
-| `status` | `falha` | escreve | `supabase/functions/sync-fonte-externa/index.ts` |
+| `status` | `falha` | escreve | `supabase/functions/sync-fonte-externa/behavior_test.ts`<br>`supabase/functions/sync-fonte-externa/index.ts` |
 | `status` | `falhou` | compara | `src/pages/admin/EdrConsolesPage.tsx` |
 | `status` | `found_only` | compara | `src/pages/VerifyReportPage.tsx` |
 | `status` | `fulfilled` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/hooks/useComplianceFrameworks.ts`<br>`supabase/functions/export-data/exportRules_test.ts`<br>`supabase/functions/send-push-notification/index.ts` |
@@ -972,7 +974,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `healthy` | escreve | `src/types/api.types.ts`<br>`supabase/functions/health-check/healthRules.ts`<br>`supabase/functions/health-check/index.ts` |
 | `status` | `idle` | compara | `src/hooks/useMonitoringPage.ts`<br>`src/pages/LiveViewPage.tsx` |
 | `status` | `in_progress` | compara, escreve | `src/hooks/useDsarRequests.ts`<br>`src/pages/admin/DsarRequestsPage.tsx`<br>`supabase/functions/export-data/exportRules_test.ts` |
-| `status` | `inactive` | compara | `src/pages/IntegrationsPage.tsx` |
+| `status` | `inactive` | compara, escreve | `src/pages/IntegrationsPage.tsx`<br>`supabase/functions/sync-fonte-externa/behavior_test.ts` |
 | `status` | `investigating` | compara | `src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx` |
 | `status` | `late` | compara | `src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx` |
 | `status` | `live` | compara | `src/pages/LiveViewPage.tsx` |
@@ -1008,8 +1010,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `restore_falhou` | compara | `src/pages/admin/DisasterRecoveryPage.tsx` |
 | `status` | `sent` | compara, escreve | `src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>`supabase/functions/_shared/whatsappLog.ts`<br>`supabase/functions/siem-forwarder/index.ts` |
 | `status` | `strict_ok` | compara | `src/pages/VerifyReportPage.tsx` |
-| `status` | `string` | compara | `supabase/functions/live-view-agent/agentRules.ts`<br>`supabase/functions/sync-whatsapp-templates/templateRules.ts` |
+| `status` | `string` | compara | `supabase/functions/live-view-agent/agentRules.ts`<br>`supabase/functions/sync-fonte-externa/syncRules.ts`<br>`supabase/functions/sync-whatsapp-templates/templateRules.ts` |
 | `status` | `success` | compara, escreve | `src/components/admin/SlackFallbackSettingsCard.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`src/components/ui/input.tsx`<br>`src/hooks/useSIEMPage.ts`<br>`src/pages/ScheduledReportsPage.tsx`<br>… +7 |
+| `status` | `sucesso` | compara, escreve | `supabase/functions/sync-fonte-externa/behavior_test.ts` |
 | `status` | `suspended` | escreve | `supabase/functions/process-violation-alert/index.ts` |
 | `status` | `trialing` | compara | `src/hooks/useSubscription.ts` |
 | `status` | `under_review` | compara | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useDisputeMetrics.ts`<br>`supabase/functions/escalate-dispute-sla/disputeRules.ts` |
@@ -1033,6 +1036,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `Legenda` | escreve | `src/pages/dev/DesignSystemPage.tsx` |
 | `role` | `Papéis` | escreve | `src/constants/labels.ts` |
 | `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +17 |
+| `role` | `decisor` | escreve | `supabase/functions/sync-fonte-externa/behavior_test.ts` |
 | `role` | `inactive` | compara, escreve | `supabase/functions/scim-v2/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
 | `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-invite-user/behavior_test.ts`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>… +1 |
 | `consent_state` | `denied` | compara | `src/pages/admin/LiveViewReportPage.tsx` |
@@ -1047,11 +1051,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `collection` | compara, escreve | `supabase/functions/stix-taxii/index.ts`<br>`supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `tipo` | `collections` | compara, escreve | `supabase/functions/stix-taxii/index.ts`<br>`supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `tipo` | `daily` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
+| `tipo` | `delete` | compara | `supabase/functions/sync-fonte-externa/test_stubs/db.ts` |
 | `tipo` | `desconhecida` | escreve | `supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `tipo` | `eq` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>… +2 |
 | `tipo` | `gte` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts` |
 | `tipo` | `hostname` | escreve | `supabase/functions/_shared/stix_test.ts` |
 | `tipo` | `in` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>… +2 |
+| `tipo` | `insert` | compara | `supabase/functions/sync-fonte-externa/test_stubs/db.ts` |
 | `tipo` | `ipv4-addr` | compara, escreve | `supabase/functions/_shared/stix.ts`<br>`supabase/functions/_shared/stix_test.ts` |
 | `tipo` | `is` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/slack-dlq-bulk-replay/test_stubs/db.ts` |
 | `tipo` | `keystroke` | compara | `supabase/functions/send-scheduled-report/index.ts` |
@@ -1070,13 +1076,17 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `raiz` | compara, escreve | `supabase/functions/stix-taxii/index.ts`<br>`supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `tipo` | `regex` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts` |
 | `tipo` | `regiao` | compara, escreve | `src/pages/admin/FinopsPage.tsx` |
+| `tipo` | `select` | compara, escreve | `supabase/functions/sync-fonte-externa/test_stubs/db.ts` |
 | `tipo` | `string` | compara | `supabase/functions/generate-report/reportRules.ts` |
 | `tipo` | `summary` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `token` | compara, escreve | `src/pages/admin/SsoSettingsPage.tsx` |
+| `tipo` | `update` | compara | `supabase/functions/sync-fonte-externa/test_stubs/db.ts` |
+| `tipo` | `upsert` | compara | `supabase/functions/sync-fonte-externa/test_stubs/db.ts` |
 | `tipo` | `violations` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `weekly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `estado` | `degraded` | compara | `supabase/functions/health-check/healthRules.ts` |
 | `estado` | `healthy` | compara | `supabase/functions/health-check/healthRules.ts` |
+| `situacao` | `inactive` | compara | `supabase/functions/sync-fonte-externa/index.ts` |
 
 ### E.4 Enums e listas de valores
 
@@ -3292,7 +3302,7 @@ _nenhum item encontrado_
 | Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Request not found | `src/hooks/usePasswordResetRequests.ts` |
 | Entre na sua conta para solicitar mudança de plano. | `src/hooks/usePlanChangeRequests.ts` |
-| … +330 linhas — lista completa em `context.json` | |
+| … +331 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3342,7 +3352,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2820 testes em 252 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2821 testes em 252 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3461,6 +3471,7 @@ _nenhum item encontrado_
 | `src/test/ai-insights.test.tsx` | 7 | SmartRecommendationsPage · lista as recomendações da edge com prioridade, ações e base analisada · mostra estado vazio quando a edge não retorna recomendações · mostra erro quando a edge falha … |
 | `src/test/base-donut-chart.test.tsx` | 7 | BaseDonutChart · renders chart with data · renders correct number of data entries · renders empty state when no data … |
 | `src/test/circuit-breaker.test.ts` | 7 | CircuitBreaker · starts in closed state · stays closed on successful calls · opens after reaching failure threshold … |
+| `src/test/fontes-sincronizacao.test.tsx` | 7 | FontesSincronizacaoPage — contatos e técnicas · nao consulta contato nem tecnica antes de o usuario abrir o dialogo · pede os contatos da empresa pelo origem_id do Singu · pede as tecnicas do produto pelo origem_id do Promo Gifts … |
 | `src/test/geofences.test.tsx` | 7 | GeofencePositionCheck · mostra o estado inicial e os campos preenchidos · exibe o resultado com áreas dentro e fora e o total de violações · informa quando nenhuma cerca foi avaliada … |
 | `src/test/ha-failover-wiring.test.ts` | 7 | alta disponibilidade e failover · migration cria as tabelas e o cálculo que o front usa · RPCs do banco são as mesmas que o hook chama · as metas da migration batem com as prometidas no runbook … |
 | `src/test/multiregion-finops-wiring.test.ts` | 7 | residência de dados e FinOps · migration cria as tabelas que o front consulta · RPCs do banco são as mesmas que o hook chama · RLS exige admin da empresa nas tabelas de custo e região … |
@@ -3475,7 +3486,6 @@ _nenhum item encontrado_
 | `src/services/__tests__/webhookService.test.ts` | 6 | webhookService · testWebhook envia event_type porque a edge recusa sem ele · testWebhook devolve o resultado da entrega · testWebhook troca a mensagem generica pelo motivo que a edge devolveu … |
 | `src/test/browser-push-card.test.tsx` | 6 | BrowserPushCard · avisa quando o navegador nao suporta push e deixa o switch desabilitado · avisa quando a chave VAPID publica nao esta configurada · bloqueia a ativacao quando a permissao esta negada … |
 | `src/test/dataexport-wiring.test.ts` | 6 | exportacao de dados (wiring) · a tela solta de exportacao nao existe mais · a extracao exige o pedido do titular antes de tocar no banco · nunca devolve linha sem o recorte do titular … |
-| `src/test/fontes-sincronizacao.test.tsx` | 6 | FontesSincronizacaoPage — contatos e técnicas · nao consulta contato nem tecnica antes de o usuario abrir o dialogo · pede os contatos da empresa pelo origem_id do Singu · pede as tecnicas do produto pelo origem_id do Promo Gifts … |
 | `src/test/live-view-card.test.tsx` | 6 | LiveViewCard lê a tabela certa · mostra a captura real de screen_captures, não  · resolve caminho de bucket (linha do agente) para URL assinada · URL absoluta (linha antiga) não chama o storage … |
 | `src/test/monitoring-policies-page.test.tsx` | 6 | MonitoringPoliciesPage · mostra estado vazio quando nao ha politica cadastrada · lista as politicas com captura, teclado e status · nao mostra controles que o agente nao le (local, sites, aplicativos, horario, equipe) … |
 | `src/test/performance-budget.test.ts` | 6 | performanceBudget · auditPerformanceBudget · returns empty array when DOM is within budget · createRenderTracker … |
@@ -4071,4 +4081,4 @@ _nenhum item encontrado_
 | e recusada — e a copia do titular deixa rastro na fila legal, com prazo. | `supabase/functions/export-data/exportRules.ts` |
 | exportaveis tem company_id; quem nao tem empresa ve apenas as linhas | `supabase/functions/export-data/index.ts` |
 | Corpo invalido nao pode derrubar a chamada: sem tipos vai a regra padrao. | `supabase/functions/generate-insights/index.ts` |
-| … +154 linhas — lista completa em `context.json` | |
+| … +158 linhas — lista completa em `context.json` | |

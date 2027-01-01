@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `20fcfd5469` · branch `main` · 2027-01-01 18:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `72c80e7f7e` · branch `main` · 2027-01-01 18:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -85,7 +85,7 @@
 | `employee_points` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `employee_schedules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `employee_status` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `employees` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `employees` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `empresas_espelho` | Espelho somente-leitura de companies (Singu_V2). Fonte da verdade permanece no Singu; nunca editar aqui. | 21 colunas | migration |
 | `entity_versions` | Armazena versões históricas de entidades para auditoria e rollback | 8 colunas | migration |
 | `error_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -339,7 +339,8 @@ _nenhum item encontrado_
 | status | valor `Inativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/dev/DesignSystemPage.tsx` |
 | status | valor `pass` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/types/api.types.ts` |
 | status | valor `failure` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/siem-forwarder/index.ts` |
-| status | valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/sync-fonte-externa/index.ts` |
+| status | valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/sync-fonte-externa/index.ts`<br>`escreve:supabase/functions/sync-fonte-externa/behavior_test.ts` |
+| status | valor `afastado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/sync-fonte-externa/behavior_test.ts` |
 | status | valor `choose` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/MFAEnroll.tsx` |
 | status | valor `qrcode` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/MFAEnroll.tsx` |
 | status | valor `intro` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/PolicyAcknowledgmentDialog.tsx` |
