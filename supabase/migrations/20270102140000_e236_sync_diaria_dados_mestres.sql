@@ -34,6 +34,16 @@ CREATE UNIQUE INDEX IF NOT EXISTS employees_origem_id_uk
   ON public.employees (origem_id);
 
 -- ---------------------------------------------------------------------------
+-- 1b. Execucao unica por fonte: no maximo uma linha `em_andamento` de cada
+--     fonte no ledger (`fonte_sync_runs`). A edge tenta inserir; a segunda
+--     chamada simultanea recebe unique_violation (23505) e responde 409 sem
+--     gravar. Runs finalizados (sucesso/parcial/falha) nao entram no indice.
+-- ---------------------------------------------------------------------------
+CREATE UNIQUE INDEX IF NOT EXISTS fonte_sync_runs_uma_em_andamento
+  ON public.fonte_sync_runs (fonte)
+  WHERE status = 'em_andamento';
+
+-- ---------------------------------------------------------------------------
 -- 2. Os tres jobs passam a ser diarios, mantendo nome e corpo.
 --    A guarda deixa o arquivo ser aplicado tambem num banco de teste sem o
 --    schema cron (o `cron.schedule` e resolvido so na execucao do bloco).
@@ -83,6 +93,24 @@ BEGIN
   END LOOP;
 END
 $cron$;
+
+-- Prova do indice parcial: a segunda linha `em_andamento` da mesma fonte e
+-- recusada; run finalizado de qualquer status convive com um em andamento.
+DO $execucao_unica$
+BEGIN
+  IF to_regclass('public.fonte_sync_runs') IS NULL THEN
+    RAISE NOTICE 'fonte_sync_runs ausente: prova da execucao unica nao se aplica';
+    RETURN;
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_indexes
+    WHERE schemaname = 'public' AND indexname = 'fonte_sync_runs_uma_em_andamento'
+      AND indexdef LIKE 'CREATE UNIQUE INDEX%WHERE%em_andamento%'
+  ) THEN
+    RAISE EXCEPTION 'indice unico parcial fonte_sync_runs_uma_em_andamento ausente';
+  END IF;
+END
+$execucao_unica$;
 
 -- Prova: 3 jobs diarios (um disparo por dia), com `fonte` no corpo, lendo o
 -- cofre e sem segredo literal.

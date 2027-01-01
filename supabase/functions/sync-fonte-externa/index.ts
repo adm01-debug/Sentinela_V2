@@ -1,5 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  createClient,
+  type createClient as criarCliente,
+} from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, handleCors } from "../_shared/cors.ts";
 import { requireCronOrServiceRole } from "../_shared/auth.ts";
 import {
@@ -19,7 +22,7 @@ import {
  * versao fixa conflita com o tipo generico que cada edge function monta, e as
  * tabelas de espelho nascem nesta mesma migration (sem tipos gerados ainda).
  */
-type Cliente = SupabaseClient;
+type Cliente = ReturnType<typeof criarCliente>;
 
 interface Resultado {
   lidos: number;

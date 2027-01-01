@@ -31,6 +31,17 @@ create table public.employees (
   status text not null default 'active'
 );
 
+-- Ledger real resumido: colunas e constraints que o indice parcial referencia.
+create table public.fonte_sync_runs (
+  id uuid primary key default gen_random_uuid(),
+  fonte text not null check (fonte in ('singu', 'departamento_pessoal', 'promo_gifts')),
+  entidade text not null,
+  iniciado_em timestamptz not null default now(),
+  finalizado_em timestamptz,
+  status text not null default 'em_andamento'
+    check (status in ('em_andamento', 'sucesso', 'parcial', 'falha'))
+);
+
 create table public.pedidos (url text, headers jsonb, timeout int, body jsonb);
 create or replace function net.http_post(url text, headers jsonb, timeout_milliseconds int, body jsonb)
 returns bigint language sql as
@@ -60,6 +71,25 @@ begin
     raise exception 'indice unico nao recusou origem_id repetido';
   exception when unique_violation then null;
   end;
+
+  -- execucao unica por fonte: um `em_andamento` por fonte; outro status convive
+  assert exists (select 1 from pg_indexes
+                  where schemaname = 'public' and indexname = 'fonte_sync_runs_uma_em_andamento'
+                    and indexdef like '%UNIQUE INDEX%' and indexdef like '%WHERE%em_andamento%'),
+    'indice unico parcial da execucao unica ausente';
+  insert into public.fonte_sync_runs (fonte, entidade, status) values ('singu', 'execucao', 'em_andamento');
+  begin
+    insert into public.fonte_sync_runs (fonte, entidade, status) values ('singu', 'execucao', 'em_andamento');
+    raise exception 'indice parcial nao recusou segunda execucao em andamento da mesma fonte';
+  exception when unique_violation then null;
+  end;
+  insert into public.fonte_sync_runs (fonte, entidade, status) values ('departamento_pessoal', 'execucao', 'em_andamento');
+  insert into public.fonte_sync_runs (fonte, entidade, status) values ('singu', 'execucao', 'sucesso');
+  insert into public.fonte_sync_runs (fonte, entidade, status) values ('singu', 'execucao', 'falha');
+  assert (select count(*) from public.fonte_sync_runs where status = 'em_andamento') = 2,
+    'indice parcial nao deixou os em andamento por fonte';
+  assert (select count(*) from public.fonte_sync_runs where fonte = 'singu' and status <> 'em_andamento') = 2,
+    'indice parcial bloqueou runs finalizados';
 
   -- 3 jobs, diarios, corpo com a fonte, leitura do cofre
   assert (select count(*) from cron.job) = 3, 'esperava 3 jobs';
@@ -111,6 +141,11 @@ begin
                       where schemaname = 'public' and tablename = 'employees' and indexname = 'employees_origem_id_uk'),
     'volta deixou o indice';
   assert (select count(*) from public.employees) = 3, 'volta apagou funcionarios';
+  assert not exists (select 1 from pg_indexes
+                      where schemaname = 'public' and indexname = 'fonte_sync_runs_uma_em_andamento'),
+    'volta deixou o indice da execucao unica';
+  -- sem o indice, um segundo em_andamento volta a ser aceito (o controle so existia no indice)
+  insert into public.fonte_sync_runs (fonte, entidade, status) values ('singu', 'execucao', 'em_andamento');
   -- a volta nao mexe na agenda: os jobs diarios continuam agendados
   assert (select count(*) from cron.job) = 3
      and (select count(*) from cron.job where schedule in ('17 8 * * *', '22 8 * * *', '27 8 * * *')) = 3,
