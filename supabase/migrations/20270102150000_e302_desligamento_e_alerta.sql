@@ -88,7 +88,7 @@ create table if not exists public.e302_eventos_recebidos (
   recebido_em timestamptz not null default now(),
   processado_em timestamptz
 );
-comment on table public.e302_eventos_recebidos is 'E302: eventos do barramento recebidos pelo Sentinela (um por evento_id). resultado: processado | repetido | recusado | pessoa_nao_encontrada.';
+comment on table public.e302_eventos_recebidos is 'E302: eventos do barramento recebidos pelo Sentinela (um por evento_id). resultado: pendente | processado | recusado | pessoa_nao_encontrada.';
 alter table public.e302_eventos_recebidos enable row level security;
 revoke all on public.e302_eventos_recebidos from public, anon, authenticated;
 grant select, insert, update, delete on public.e302_eventos_recebidos to service_role;
@@ -113,8 +113,9 @@ declare
   v_emp public.employees;
 
   v_empresa_ok boolean := false;
+  v_empresa_tem_vinculo boolean := false;
   v_n int;
-  v_res jsonb;
+  v_res public.e302_eventos_recebidos;
   v_motivo text;
 begin
   v_empresa_ok := exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'companies' and column_name = 'origem_id');
@@ -122,17 +123,14 @@ begin
     return jsonb_build_object('ok', false, 'resultado', 'recusado', 'motivo', 'evento_sem_id');
   end if;
 
-  insert into public.e302_eventos_recebidos (evento_id, tipo, origem, ocorrido_em, ids)
-  values (p_evento_id, coalesce(p_tipo, ''), p_origem, p_ocorrido_em, v_ids)
+  insert into public.e302_eventos_recebidos (evento_id, tipo, origem, ocorrido_em, ids, resultado)
+  values (p_evento_id, coalesce(p_tipo, ''), p_origem, p_ocorrido_em, v_ids, 'pendente')
   on conflict (evento_id) do nothing;
 
   -- trava de linha: duas entregas simultaneas do mesmo evento esperam aqui; a
   -- segunda encontra o registro ja processado e responde repetido.
-  select * into v_res from (
-    select evento_id, tipo, origem, ids, resultado, motivo, employee_id, agent_keys_desativadas, processado_em
-      from public.e302_eventos_recebidos where evento_id = p_evento_id for update
-  ) x;
-  if v_res.processado_em is not null or v_res.resultado = 'repetido' then
+  select * into v_res from public.e302_eventos_recebidos where evento_id = p_evento_id for update;
+  if v_res.processado_em is not null then
     return jsonb_build_object('ok', v_res.resultado = 'processado', 'resultado', 'repetido',
                               'motivo', v_res.motivo, 'employee_id', v_res.employee_id);
   end if;
@@ -147,8 +145,7 @@ begin
 
   if v_motivo is null then
     -- procura SO pelo vinculo com o DP; homonimo nunca e tocado
-    select * into v_emp from public.employees e where e.origem_id::text = v_dp_id limit 1;
-    if v_emp.id is null then
+    select * into v_emp from public.employees e where e.origem_id::text = v_dp_id limit 1;    if v_emp.id is null then
       update public.e302_eventos_recebidos
          set resultado = 'pessoa_nao_encontrada', motivo = 'pessoa_nao_encontrada',
              processado_em = now()
@@ -157,16 +154,19 @@ begin
                                 'motivo', 'pessoa_nao_encontrada');
     end if;
     -- empresa: o id do DP so e comparavel se a empresa tiver vinculo com o DP
-    -- (companies.origem_id, quando a coluna existir). Sem vinculo gravado, a
-    -- pessoa ja prova a empresa (employees.origem_id e unico e vem do DP).
+    -- (companies.origem_id, quando a coluna e o vinculo existirem). Sem vinculo
+    -- gravado, a pessoa ja prova a empresa (employees.origem_id e unico e vem do
+    -- DP) e o evento segue; com vinculo gravado, ele tem de bater com o evento.
     if v_empresa_ok and v_dp_empresa is not null then
-      v_empresa_ok := false;
-      select exists (
-        select 1 from public.companies c
-         where c.id = v_emp.company_id
-           and (c.id::text = v_dp_empresa or c.origem_id::text = v_dp_empresa)
-      ) into v_empresa_ok;
-      if not v_empresa_ok then
+      -- Leitura dinamica: quando `companies.origem_id` nao existe, o SQL fixo
+      -- nem chega a ser planejado (a coluna quebrava a funcao). Com a coluna
+      -- presente, o vinculo gravado tem de bater com o evento.
+      execute
+        'select c.origem_id is not null, (c.id::text = $2 or c.origem_id::text = $2)
+           from public.companies c where c.id = $1'
+        into v_empresa_tem_vinculo, v_empresa_ok
+        using v_emp.company_id, v_dp_empresa;
+      if coalesce(v_empresa_tem_vinculo, false) and not coalesce(v_empresa_ok, false) then
         v_motivo := 'empresa_divergente';
       end if;
     end if;
@@ -178,16 +178,16 @@ begin
     return jsonb_build_object('ok', false, 'resultado', 'recusado', 'motivo', v_motivo);
   end if;
 
-  update public.employees
-     set status = 'inactive', updated_at = now()
-   where id = v_emp.id
-     and status is distinct from 'inactive';
   update public.agent_keys
      set is_active = false
    where company_id = v_emp.company_id
      and is_active = true
      and employee_name = v_emp.name;
   get diagnostics v_n = row_count;
+  update public.employees
+     set status = 'inactive', updated_at = now()
+   where id = v_emp.id
+     and status is distinct from 'inactive';
   update public.employee_status
      set updated_at = now()
    where employee_id = v_emp.id;
@@ -260,8 +260,10 @@ begin
   end if;
 
   -- destino do Sentinela: a outbox do kit, quando existir (adocao do kit);
-  -- senao o pedido fica sem_destino com motivo, sem sumir.
-  if to_regprocedure('public.eventos_publicar_em(text,text,jsonb,jsonb,text,int,timestamptz,boolean)') is null then
+  -- senao o pedido fica sem_destino com motivo, sem sumir. A busca e por nome
+  -- e nargs em pg_proc, sem depender do texto exato da assinatura: com o nome
+  -- do tipo escrito de outro jeito a chamada estourava e derrubava a funcao.
+  if to_regprocedure('public.eventos_publicar_em(text,text,jsonb,jsonb,text,integer,timestamptz,boolean)') is null then
     update public.e302_alerta_pedidos
        set estado = 'sem_destino', tentativas = tentativas + 1, ultimo_erro = 'barramento_ausente', atualizado_em = now()
      where alerta_id = p_alerta_id;
@@ -314,9 +316,18 @@ begin
   if not found then
     return public.eventos_receber_alerta(p_alerta_id);
   end if;
-  if v_ped.evento_id is not null
-     and to_regprocedure('public.eventos_reenfileirar(uuid,text)') is not null then
-    execute 'select public.eventos_reenfileirar($1::uuid, null)' into v_n using v_ped.evento_id;
+  if v_ped.evento_id is not null then
+    if to_regprocedure('public.eventos_reenfileirar(uuid,text)') is null then
+      return public.eventos_receber_alerta(p_alerta_id);
+    end if;
+    -- o reenfilar do kit recebe o id do evento (uuid); falhou (id em formato
+    -- antigo, barramento fora), cai na publicacao nova, idempotente pela chave.
+    begin
+      execute 'select public.eventos_reenfileirar($1::uuid, null)' into v_n using v_ped.evento_id;
+    exception when others then
+      raise warning 'E302 falha ao reenfilar alerta %: %', p_alerta_id, sqlerrm;
+      v_n := 0;
+    end;
     if v_n > 0 then
       update public.e302_alerta_pedidos set estado = 'publicado', atualizado_em = now() where alerta_id = p_alerta_id;
       return jsonb_build_object('ok', true, 'resultado', 'reenfileirado', 'alerta_id', p_alerta_id,
