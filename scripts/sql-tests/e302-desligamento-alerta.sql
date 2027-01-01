@@ -277,26 +277,30 @@ end $$;
 \! bash -c 'psql -Atq -v ON_ERROR_STOP=1 -c "$A_CMD" > /tmp/e302_a.txt 2>/tmp/e302_a.err & sleep 0.3; psql -Atq -v ON_ERROR_STOP=1 -c "$B_CMD" > /tmp/e302_b.txt 2>/tmp/e302_b.err & wait'
 -- -q silencia o eco do comando (verbosidade) no psql; scripts/sql-tests/run.sh
 -- roda psql com -q. Aqui a leitura usa o JSON devolvido por cada sessao.
-\set a_txt `cat /tmp/e302_a.txt | grep -v '^BEGIN$' | tr -d '\n' | sed 's/"/\\"/g'`
-\set b_txt `cat /tmp/e302_b.txt | grep -v '^BEGIN$' | tr -d '\n' | sed 's/"/\\"/g'`
-create temp table e302_res_a as select :'a_txt'::jsonb as v;
-create temp table e302_res_b as select :'b_txt'::jsonb as v;
-
+-- O retorno de cada sessao vai para arquivo e e lido por SQL puro
+-- (substring do objeto JSON), sem expansao de variavel do psql dentro do JSON.
 do $$
-declare ra jsonb; rb jsonb;
+declare
+  v_a text := pg_read_file('/tmp/e302_a.txt');
+  v_b text := pg_read_file('/tmp/e302_b.txt');
+  v_ra jsonb; v_rb jsonb;
+  v_ok_a boolean; v_ok_b boolean;
 begin
-  select v into ra from e302_res_a;
-  select v into rb from e302_res_b;
-  assert (ra->>'resultado') = 'processado' or (rb->>'resultado') = 'processado', 'nenhuma das duas processou: ' || ra::text || ' | ' || rb::text;
-  assert ((ra->>'resultado') = 'processado') <> ((rb->>'resultado') = 'processado'), 'as duas processaram (duplicou): ' || ra::text || ' | ' || rb::text;
-  assert (ra->>'resultado') = 'repetido' or (rb->>'resultado') = 'repetido', 'nenhuma recebeu repetido: ' || ra::text || ' | ' || rb::text;
+  v_ra := (substring(v_a from '\{.*\}'))::jsonb;
+  v_rb := (substring(v_b from '\{.*\}'))::jsonb;
+  v_ok_a := (v_ra->>'resultado') = 'processado';
+  v_ok_b := (v_rb->>'resultado') = 'processado';
+  assert v_ok_a or v_ok_b, 'nenhuma das duas processou: ' || v_a || ' | ' || v_b;
+  assert v_ok_a <> v_ok_b, 'as duas processaram (duplicou): ' || v_a || ' | ' || v_b;
+  assert (v_ra->>'resultado') = 'repetido' or (v_rb->>'resultado') = 'repetido', 'nenhuma recebeu repetido: ' || v_a || ' | ' || v_b;
   assert (select status from public.employees where name = 'Duda Lima') = 'inactive', 'Duda nao desativada';
   assert (select is_active from public.agent_keys where agent_key = 'k5') = false, 'k5 ativa';
   assert (select count(*) from public.e302_eventos_recebidos where evento_id = 'dddddddd-0000-4000-8000-000000000099') = 1,
     'evento concorrente duplicou registro';
   assert (select resultado from public.e302_eventos_recebidos where evento_id = 'dddddddd-0000-4000-8000-000000000099') = 'processado',
     'evento concorrente nao ficou processado';
-end $$;-- 10. DESFAZER: a volta remove funcoes, gatilhos e tabelas novas e PRESERVA o
+end $$;
+-- 10. DESFAZER: a volta remove funcoes, gatilhos e tabelas novas e PRESERVA o
 --     que ja foi desativado e o historico (nada e apagado).
 \i supabase/rollbacks/20270102150000_e302_desligamento_e_alerta.volta.sql
 
