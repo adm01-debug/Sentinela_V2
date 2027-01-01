@@ -23,7 +23,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { SEVERITY_BADGE_VARIANT, severityLabel, type BadgeVariant } from "@/lib/severity";
 import {
   CASE_SOURCE_LABEL,

@@ -51,7 +51,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/EmptyStates";
-import { DataError } from "@/components/ui/DataState";
+import { DataError } from "@/components/EmptyStates";
 import {
   RateLimitOverride,
   RateLimitOverrideInput,

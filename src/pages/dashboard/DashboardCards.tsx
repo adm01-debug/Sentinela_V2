@@ -5,7 +5,7 @@ import { severityStyles, severityLabels } from "./dashboardData";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 
 interface Alert {

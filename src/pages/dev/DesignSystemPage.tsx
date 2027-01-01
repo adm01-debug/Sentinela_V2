@@ -1,9 +1,9 @@
 import { memo, useState } from "react";
-import { Plus } from "lucide-react";
+import { Loader2, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { DataEmpty, DataError, DataLoading } from "@/components/ui/DataState";
+import { DataError, EmptyState } from "@/components/EmptyStates";
 import { Input } from "@/components/ui/input";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Label } from "@/components/ui/label";
@@ -326,12 +326,15 @@ export function DesignSystemPage() {
         <div className="grid gap-3 lg:grid-cols-3">
           <Card>
             <CardContent className="pt-4">
-              <DataLoading />
+              <div className="flex flex-col items-center justify-center gap-3 py-12">
+                <Loader2 className="text-primary h-6 w-6 animate-spin" />
+                <p className="text-muted-foreground text-sm">Carregando dados...</p>
+              </div>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="pt-4">
-              <DataEmpty
+              <EmptyState
                 title="Nenhum registro encontrado"
                 description="Ajuste os filtros para ver mais resultados."
               />

@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useScreenCapturePrivacy } from "@/hooks/useScreenCapturePrivacy";
-import { DataError } from "@/components/ui/DataState";
+import { DataError } from "@/components/EmptyStates";
 
 /**
  * Configuracao do modo privacy-first das capturas de tela.
