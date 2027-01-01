@@ -33,6 +33,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "dlp-incident-report", group: "Funcao essencial", label: "Relato DLP" },
   { name: "dlp-policy-sync", group: "DLP", label: "Sincronizacao de politica" },
   { name: "escalate-dispute-sla", group: "Comunicacao", label: "Escalonamento de contestação" },
+  { name: "dsar-avisos", group: "Funcao essencial", label: "Aviso de pedido do titular" },
   { name: "expire-recordings", group: "Retencao", label: "Expirar gravacoes" },
   { name: "export-data", group: "Funcao essencial", label: "Exportação de dados" },
   { name: "generate-insights", group: "Analise", label: "Insights" },

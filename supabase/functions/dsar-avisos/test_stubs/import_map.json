@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "npm:@supabase/supabase-js@2": "./supabase_js.ts",
+    "https://esm.sh/@supabase/supabase-js@2": "./supabase_js.ts"
+  }
+}

@@ -327,6 +327,7 @@ const CORE_FUNCTIONS: Array<{ name: string; label: string }> = [
   { name: "acknowledge-violation", label: "Ciência de violação" },
   { name: "delete-user-data", label: "Exclusão LGPD" },
   { name: "dlp-incident-report", label: "Relato DLP" },
+  { name: "dsar-avisos", label: "Aviso de pedido do titular" },
   { name: "export-data", label: "Exportação de dados" },
   { name: "pending-employee-violations", label: "Violações pendentes" },
   { name: "process-violation-alert", label: "Alerta de violação" },

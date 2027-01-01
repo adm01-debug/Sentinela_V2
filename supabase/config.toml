@@ -34,6 +34,8 @@ verify_jwt = false
 verify_jwt = false
 [functions.escalate-dispute-sla]
 verify_jwt = true
+[functions.dsar-avisos]
+verify_jwt = true
 [functions.expire-recordings]
 verify_jwt = true
 [functions.export-data]

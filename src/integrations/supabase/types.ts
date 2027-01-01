@@ -3107,6 +3107,7 @@ export type Database = {
       };
       dsar_requests: {
         Row: {
+          aviso_enviado_em: string | null;
           company_id: string | null;
           created_at: string;
           details: string | null;
@@ -3116,6 +3117,7 @@ export type Database = {
           handled_at: string | null;
           handled_by: string | null;
           id: string;
+          lembrete_vencimento_em: string | null;
           request_type: string;
           requested_by: string | null;
           resolution_notes: string | null;
@@ -3126,6 +3128,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          aviso_enviado_em?: string | null;
           company_id?: string | null;
           created_at?: string;
           details?: string | null;
@@ -3135,6 +3138,7 @@ export type Database = {
           handled_at?: string | null;
           handled_by?: string | null;
           id?: string;
+          lembrete_vencimento_em?: string | null;
           request_type: string;
           requested_by?: string | null;
           resolution_notes?: string | null;
@@ -3144,6 +3148,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          aviso_enviado_em?: string | null;
           company_id?: string | null;
           created_at?: string;
           details?: string | null;
@@ -3153,6 +3158,7 @@ export type Database = {
           handled_at?: string | null;
           handled_by?: string | null;
           id?: string;
+          lembrete_vencimento_em?: string | null;
           request_type?: string;
           requested_by?: string | null;
           resolution_notes?: string | null;
