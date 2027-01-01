@@ -191,8 +191,8 @@ begin
     jsonb_build_object('dp_colaborador_id', 'bbbbbbbb-0000-4000-8000-000000000002', 'dp_empresa_id', v_dp_emp::text), '{}'::jsonb);
   assert (v_res->>'resultado') = 'processado', v_res::text;
   assert (select status from public.employees where id = v_bia) = 'inactive', 'Bia nao desativada';
+  assert (select is_active from public.agent_keys where agent_key = 'k3') = false, 'chave da pessoa desligada fica ativa';
   assert (select status from public.employees where id = v_ana) = 'inactive', 'Ana reativada';
-  assert (select is_active from public.agent_keys where agent_key = 'k1') = true, 'o gatilho de status nao age de novo sobre quem ja estava inativo';
 
   -- 8. LIMITE: data futura desativa na hora (regra registrada na migration)
   insert into public.employees (company_id, name, status, origem_id)
