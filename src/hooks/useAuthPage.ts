@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 import { logger } from '@/lib/logger';
-import { loginSchema, registerSchema, forgotPasswordSchema } from '@/validators/schemas';
+import { loginSchema, registerSchema } from '@/validators/schemas';
 
 // ============================================================
 // RATE LIMITING WITH EXPONENTIAL BACKOFF
@@ -17,7 +17,7 @@ const MAX_LOCKOUT_MS = 30 * 60 * 1000; // 30 minutes max
 // Persist rate limit state in localStorage to survive page refreshes
 const RATE_LIMIT_STORAGE_KEY = 'auth_rate_limit';
 
-type AuthMode = 'login' | 'register' | 'forgot' | 'reset';
+type AuthMode = 'login' | 'register';
 
 interface RateLimitState {
   attempts: number;
@@ -254,51 +254,6 @@ export function useAuthPage() {
     },
   });
 
-  const forgotMutation = useMutation({
-    mutationFn: async () => {
-      forgotPasswordSchema.parse({ email });
-      const { error } = await supabase.auth.resetPasswordForEmail(email.toLowerCase().trim(), {
-        redirectTo: `${window.location.origin}/auth?mode=reset`
-      });
-      if (error) throw error;
-    },
-    onSuccess: () => { 
-      // Always show success to prevent email enumeration
-      toast({ 
-        title: 'Email enviado!',
-        description: 'Se o email estiver cadastrado, você receberá instruções.'
-      }); 
-      setMode('login'); 
-    },
-    onError: () => {
-      // Always show success to prevent email enumeration
-      toast({ 
-        title: 'Email enviado!',
-        description: 'Se o email estiver cadastrado, você receberá instruções.'
-      }); 
-      setMode('login'); 
-    },
-  });
-
-  const resetMutation = useMutation({
-    mutationFn: async () => {
-      const { error } = await supabase.auth.updateUser({ password });
-      if (error) throw error;
-    },
-    onSuccess: () => { 
-      toast({ title: 'Senha atualizada com sucesso!' }); 
-      setPassword('');
-      navigate('/'); 
-    },
-    onError: (e: Error) => {
-      toast({ 
-        title: 'Erro ao atualizar senha', 
-        description: e.message, 
-        variant: 'destructive' 
-      }); 
-    },
-  });
-
   // ============================================================
   // HANDLERS WITH RATE LIMITING
   // ============================================================
@@ -312,21 +267,11 @@ export function useAuthPage() {
     registerMutation.mutate();
   }, [registerMutation]);
 
-  const handleForgot = useCallback(() => {
-    forgotMutation.mutate();
-  }, [forgotMutation]);
-
-  const handleReset = useCallback(() => {
-    resetMutation.mutate();
-  }, [resetMutation]);
-
   return {
     mode, email, password, name, company,
     setMode, setEmail, setPassword, setName, setCompany,
     handleLogin,
     handleRegister,
-    handleForgot,
-    handleReset,
-    isLoading: loginMutation.isPending || registerMutation.isPending || forgotMutation.isPending || resetMutation.isPending,
+    isLoading: loginMutation.isPending || registerMutation.isPending,
   };
 }

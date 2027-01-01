@@ -47,8 +47,6 @@ const mockUseAuthPage = {
   setCompany: vi.fn(),
   handleLogin: vi.fn(),
   handleRegister: vi.fn(),
-  handleForgot: vi.fn(),
-  handleReset: vi.fn(),
   isLoading: false,
 };
 

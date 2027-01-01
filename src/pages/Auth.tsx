@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Shield,
   Loader2,
@@ -23,6 +23,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { PasswordStrengthChecker } from "@/components/auth/PasswordStrengthChecker";
 import { SsoLoginButton } from "@/components/auth/SsoLoginButton";
 import { lovable } from "@/integrations/lovable/index";
+import { ROUTES } from "@/constants/routes";
+import { AuthModeRedirect } from "@/components/auth/AuthModeRedirect";
 
 const features = [
   { icon: Shield, title: "Monitoramento 24/7", description: "Proteção contínua para sua equipe" },
@@ -51,8 +53,6 @@ const AuthContent = React.memo(function AuthContent() {
     setCompany,
     handleLogin,
     handleRegister,
-    handleForgot,
-    handleReset,
     isLoading,
   } = useAuthPage();
 
@@ -65,7 +65,7 @@ const AuthContent = React.memo(function AuthContent() {
   const validateInputs = (): boolean => {
     const errors: string[] = [];
 
-    if (mode !== "reset") {
+    if (mode === "login" || mode === "register") {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!email.trim()) {
         errors.push("Email é obrigatório");
@@ -76,10 +76,10 @@ const AuthContent = React.memo(function AuthContent() {
       }
     }
 
-    if (mode === "login" || mode === "register" || mode === "reset") {
+    if (mode === "login" || mode === "register") {
       if (!password) {
         errors.push("Senha é obrigatória");
-      } else if (mode !== "login") {
+      } else if (mode === "register") {
         if (password.length < 8) errors.push("Senha deve ter no mínimo 8 caracteres");
         if (!/[A-Z]/.test(password)) errors.push("Senha deve conter letra maiúscula");
         if (!/[a-z]/.test(password)) errors.push("Senha deve conter letra minúscula");
@@ -102,12 +102,8 @@ const AuthContent = React.memo(function AuthContent() {
     switch (mode) {
       case "login":
         return "Bem-vindo de volta";
-      case "register":
-        return "Crie sua conta";
-      case "forgot":
-        return "Recuperar senha";
       default:
-        return "Nova senha";
+        return "Crie sua conta";
     }
   };
 
@@ -115,12 +111,8 @@ const AuthContent = React.memo(function AuthContent() {
     switch (mode) {
       case "login":
         return "Entre para acessar seu painel de controle";
-      case "register":
-        return "Comece a monitorar sua equipe em minutos";
-      case "forgot":
-        return "Enviaremos um link para seu email";
       default:
-        return "Defina sua nova senha segura";
+        return "Comece a monitorar sua equipe em minutos";
     }
   };
 
@@ -128,12 +120,8 @@ const AuthContent = React.memo(function AuthContent() {
     switch (mode) {
       case "login":
         return "Entrar";
-      case "register":
-        return "Criar conta";
-      case "forgot":
-        return "Enviar link";
       default:
-        return "Redefinir senha";
+        return "Criar conta";
     }
   };
 
@@ -141,16 +129,8 @@ const AuthContent = React.memo(function AuthContent() {
     e.preventDefault();
     if (!validateInputs()) return;
 
-    switch (mode) {
-      case "login":
-        return handleLogin();
-      case "register":
-        return handleRegister();
-      case "forgot":
-        return handleForgot();
-      default:
-        return handleReset();
-    }
+    if (mode === "login") return handleLogin();
+    return handleRegister();
   };
 
   if (authLoading) {
@@ -362,8 +342,7 @@ const AuthContent = React.memo(function AuthContent() {
                 </>
               )}
 
-              {mode !== "reset" && (
-                <div className="space-y-2">
+              <div className="space-y-2">
                   <Label htmlFor="email" className="text-sm font-medium">
                     Email
                   </Label>
@@ -382,25 +361,22 @@ const AuthContent = React.memo(function AuthContent() {
                     />
                   </div>
                 </div>
-              )}
 
-              {(mode === "login" || mode === "register" || mode === "reset") && (
+              {(mode === "login" || mode === "register") && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <Label htmlFor="password" className="text-sm font-medium">
                       Senha
                     </Label>
                     {mode === "login" && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMode("forgot");
-                          setValidationErrors([]);
-                        }}
+                      /* Fluxo unico: a recuperacao vive em /forgot-password. */
+                      <Link
+                        to={ROUTES.FORGOT_PASSWORD}
+                        onClick={() => setValidationErrors([])}
                         className="text-primary hover:text-primary-hover text-sm transition-colors"
                       >
                         Esqueceu a senha?
-                      </button>
+                      </Link>
                     )}
                   </div>
                   <div className="relative">
@@ -425,7 +401,7 @@ const AuthContent = React.memo(function AuthContent() {
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
-                  {(mode === "register" || mode === "reset") && (
+                  {mode === "register" && (
                     <PasswordStrengthChecker
                       password={password}
                       checkLeaked={true}
@@ -561,5 +537,13 @@ const AuthContent = React.memo(function AuthContent() {
 });
 
 export default function Auth() {
+  // O fluxo de recuperacao vive em /forgot-password e /reset-password; aqui so
+  // restam login e cadastro (E052).
+  const { search } = useLocation();
+  const modoNaUrl = new URLSearchParams(search).get("mode");
+  if (modoNaUrl === "forgot" || modoNaUrl === "reset") {
+    return <AuthModeRedirect />;
+  }
+
   return <AuthContent />;
 }

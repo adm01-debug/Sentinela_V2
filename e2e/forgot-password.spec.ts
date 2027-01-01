@@ -29,3 +29,15 @@ test("rejeita email com formato invalido", async ({ page }) => {
   await submitButton(page).click();
   await expect(page).toHaveURL(/\/forgot-password/);
 });
+
+// E052: links antigos do e-mail (`/auth?mode=...`) levam ao fluxo unico.
+test("redireciona /auth?mode=forgot para /forgot-password", async ({ page }) => {
+  await page.goto("/auth?mode=forgot");
+  await expect(page).toHaveURL(/\/forgot-password$/);
+  await expect(emailField(page)).toBeVisible({ timeout: 30_000 });
+});
+
+test("redireciona /auth?mode=reset preservando o fragmento do token", async ({ page }) => {
+  await page.goto("/auth?mode=reset#access_token=abc&type=recovery");
+  await expect(page).toHaveURL(/\/reset-password#access_token=abc&type=recovery$/);
+});

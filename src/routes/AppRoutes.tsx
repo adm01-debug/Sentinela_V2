@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { ROUTES } from "@/constants";
+import { AuthModeRedirect } from "@/components/auth/AuthModeRedirect";
 import { MainLayout } from "@/layouts/MainLayout";
 import { BrandedSplash } from "@/components/ui/LoadingSpinner";
 import { RouteErrorBoundary } from "@/components/layout/RouteErrorBoundary";
@@ -188,6 +189,9 @@ export const AppRoutes = () => (
             </GuestGuard>
           }
         />
+        {/* Fluxo unico de senha: links antigos do e-mail apontam para /auth?mode=... */}
+        <Route path="/auth/recuperar-senha" element={<AuthModeRedirect />} />
+        <Route path="/auth/nova-senha" element={<AuthModeRedirect />} />
         <Route path={ROUTES.LOGIN} element={<Navigate to="/auth" replace />} />
         <Route path={ROUTES.REGISTER} element={<Navigate to="/auth" replace />} />
         <Route
