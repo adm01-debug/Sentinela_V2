@@ -22,7 +22,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Textarea } from "@/components/ui/textarea";
 import { CapturaConsentCard } from "@/components/monitoring/CapturaConsentCard";
 import { useMonitoringPoliciesPage } from "@/hooks/useMonitoringPoliciesPage";
 
