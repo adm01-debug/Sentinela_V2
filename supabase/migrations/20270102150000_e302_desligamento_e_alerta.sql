@@ -145,8 +145,7 @@ begin
 
   if v_motivo is null then
     -- procura SO pelo vinculo com o DP; homonimo nunca e tocado
-    select * into v_emp from public.employees e where e.origem_id::text = v_dp_id limit 1;
-    if v_emp.id is null then
+    select * into v_emp from public.employees e where e.origem_id::text = v_dp_id limit 1;    if v_emp.id is null then
       update public.e302_eventos_recebidos
          set resultado = 'pessoa_nao_encontrada', motivo = 'pessoa_nao_encontrada',
              processado_em = now()
@@ -159,11 +158,14 @@ begin
     -- gravado, a pessoa ja prova a empresa (employees.origem_id e unico e vem do
     -- DP) e o evento segue; com vinculo gravado, ele tem de bater com o evento.
     if v_empresa_ok and v_dp_empresa is not null then
-      select c.origem_id is not null,
-             (c.id::text = v_dp_empresa or c.origem_id::text = v_dp_empresa)
+      -- Leitura dinamica: quando `companies.origem_id` nao existe, o SQL fixo
+      -- nem chega a ser planejado (a coluna quebrava a funcao). Com a coluna
+      -- presente, o vinculo gravado tem de bater com o evento.
+      execute
+        'select c.origem_id is not null, (c.id::text = $2 or c.origem_id::text = $2)
+           from public.companies c where c.id = $1'
         into v_empresa_tem_vinculo, v_empresa_ok
-        from public.companies c
-       where c.id = v_emp.company_id;
+        using v_emp.company_id, v_dp_empresa;
       if coalesce(v_empresa_tem_vinculo, false) and not coalesce(v_empresa_ok, false) then
         v_motivo := 'empresa_divergente';
       end if;
@@ -258,8 +260,10 @@ begin
   end if;
 
   -- destino do Sentinela: a outbox do kit, quando existir (adocao do kit);
-  -- senao o pedido fica sem_destino com motivo, sem sumir.
-  if to_regprocedure('public.eventos_publicar_em(text,text,jsonb,jsonb,text,int,timestamptz,boolean)') is null then
+  -- senao o pedido fica sem_destino com motivo, sem sumir. A busca e por nome
+  -- e nargs em pg_proc, sem depender do texto exato da assinatura: com o nome
+  -- do tipo escrito de outro jeito a chamada estourava e derrubava a funcao.
+  if to_regprocedure('public.eventos_publicar_em(text,text,jsonb,jsonb,text,integer,timestamptz,boolean)') is null then
     update public.e302_alerta_pedidos
        set estado = 'sem_destino', tentativas = tentativas + 1, ultimo_erro = 'barramento_ausente', atualizado_em = now()
      where alerta_id = p_alerta_id;
@@ -312,8 +316,10 @@ begin
   if not found then
     return public.eventos_receber_alerta(p_alerta_id);
   end if;
-  if v_ped.evento_id is not null
-     and to_regprocedure('public.eventos_reenfileirar(uuid,text)') is not null then
+  if v_ped.evento_id is not null then
+    if to_regprocedure('public.eventos_reenfileirar(uuid,text)') is null then
+      return public.eventos_receber_alerta(p_alerta_id);
+    end if;
     -- o reenfilar do kit recebe o id do evento (uuid); falhou (id em formato
     -- antigo, barramento fora), cai na publicacao nova, idempotente pela chave.
     begin
