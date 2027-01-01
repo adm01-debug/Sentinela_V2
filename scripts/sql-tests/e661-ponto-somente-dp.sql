@@ -180,28 +180,21 @@ select '1d 12 policies de escrita removidas e as 4 de leitura ficaram' where not
 
 -- 2) Historico que ja existia (gravado pelo servidor antes da mudanca): contagem e datas.
 insert into public.employees (id, name, company_id) values ('00000000-0000-0000-0000-0000000000a1', 'Ana', '00000000-0000-0000-0000-0000000000c1');
--- service_role no Supabase tem BYPASSRLS; o cluster do run.sh cria sem. Simula o
--- privilegio real do servidor (e so dele: authenticated/anon ficam sujeitos a RLS).
-do $$ begin
-  if exists (select 1 from pg_roles where rolname = 'service_role' and not rolbypassrls) then
-    alter role service_role bypassrls;
-  end if;
-end $$;
-set role service_role;
+-- service_role no Supabase tem BYPASSRLS; o cluster do run.sh cria sem. Aqui a
+-- fixture do historico e gravada pelo dono do banco (equivale ao servidor, que
+-- tem BYPASSRLS); o privilegio de escrita do service_role e conferido acima (1c).
 insert into public.time_entries (id, employee_id, clock_in, clock_out, duration_minutes, status)
 values ('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-0000000000a1', '2026-12-01T09:00:00Z', '2026-12-01T18:00:00Z', 480, 'completed');
 insert into public.employee_status (employee_id, status, clock_in_at) values ('00000000-0000-0000-0000-0000000000a1', 'online', '2026-12-01T09:00:00Z');
 insert into public.timesheets (employee_id, period_start, period_end, total_hours, status) values ('00000000-0000-0000-0000-0000000000a1', '2026-12-01', '2026-12-07', 44, 'approved');
 insert into public.attendance_records (employee_id, date, actual_start, status) values ('00000000-0000-0000-0000-0000000000a1', '2026-12-01', '2026-12-01T09:00:00Z', 'present');
-reset role;
-
 create table e661_antes as
   select 'time_entries' as tabela, (select count(*) from public.time_entries) as qtd, (select max(clock_in::text) from public.time_entries) as maior_data
   union all select 'employee_status', (select count(*) from public.employee_status), (select max(updated_at::text) from public.employee_status)
   union all select 'timesheets', (select count(*) from public.timesheets), (select max(period_start::text) from public.timesheets)
   union all select 'attendance_records', (select count(*) from public.attendance_records), (select max(date::text) from public.attendance_records);
 
-select '2 historico ja existia (1 linha por tabela, gravada como service_role)' where (select sum(qtd) from e661_antes) = 4;
+select '2 historico ja existia (1 linha por tabela, gravada pelo dono do banco)' where (select sum(qtd) from e661_antes) = 4;
 
 -- 3) Usuario logado (mesmo admin, que tinha policy) e anon recusados em toda gravacao direta.
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', false);
