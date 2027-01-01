@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "927565c5ed9be1cee8681b26a8878e731dae7ac3",
+  "sha": "3458d5f66a497e758218551a1ae2a73f1d51fba4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 05:17 UTC",
-  "files_total": 2551,
-  "code_files": 1863,
-  "code_lines": 283713
+  "generated_at": "2027-01-01 05:29 UTC",
+  "files_total": 2552,
+  "code_files": 1864,
+  "code_lines": 283796
  },
  "version": "1.3.2",
- "facts_hash": "3e1083c40ee23302",
+ "facts_hash": "eac3d98756743692",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -271,7 +271,7 @@
   "languages": {
    ".ts": 793,
    ".tsx": 514,
-   ".sql": 499,
+   ".sql": 500,
    ".mjs": 43,
    ".py": 6,
    ".js": 5,
@@ -25421,7 +25421,7 @@
     "mode": "permissive",
     "using": "",
     "check": "generated_by = auth.uid()",
-    "src": "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql"
+    "src": "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql"
    }
   ],
   "triggers": [
@@ -30379,13 +30379,13 @@
    "supabase/migrations/20261230100000_porta_indicadores_360_chave_do_promo_360.sql",
    "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
    "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
-   "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql",
    "supabase/migrations/20270102090000_cron_coaching_diario.sql",
+   "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql",
    "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
    "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
-   "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
    "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
+   "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -33724,7 +33724,7 @@
     "object": "report_signatures",
     "objkind": "table",
     "roles": "authenticated, anon",
-    "src": "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql"
+    "src": "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql"
    }
   ],
   "raises": [
@@ -39739,8 +39739,8 @@
   },
   {
    "module": "scripts",
-   "files": 63,
-   "lines": 19367,
+   "files": 64,
+   "lines": 19450,
    "tables": [
     "a",
     "agent_keys",
@@ -39886,6 +39886,7 @@
     "scripts/regras_negocio/indice.py",
     "scripts/regras_negocio/test_generate.py",
     "scripts/sql-tests/alert-settings-empresa.sql",
+    "scripts/sql-tests/assinatura-de-laudo.sql",
     "scripts/sql-tests/audit-chain.sql",
     "scripts/sql-tests/cron-coaching-diario.sql",
     "scripts/sql-tests/departamento-normalizado.sql",
@@ -41726,8 +41727,8 @@
     "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
     "supabase/rollbacks/20261230100000_porta_indicadores_360_chave_do_promo_360.volta.sql",
     "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql",
-    "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
-    "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql"
+    "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
+    "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql"
    ]
   }
  ],
@@ -87097,7 +87098,7 @@
     "mode": "permissive",
     "using": "",
     "check": "generated_by = auth.uid()",
-    "src": "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql"
+    "src": "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql"
    }
   ],
   "db_triggers": [
@@ -94679,6 +94680,7 @@
    "scripts/ci/check-bundle-secrets.unit.mjs",
    "scripts/inventario/gerar-banco.mjs",
    "scripts/regras_negocio/generate.py",
+   "scripts/sql-tests/assinatura-de-laudo.sql",
    "scripts/sql-tests/recusa-chave-360.sql",
    "scripts/supabase_snapshot/snapshot.py",
    "sql/create_missing_rpcs.sql",
@@ -94845,7 +94847,7 @@
    "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
    "supabase/migrations/20261230120000_vigia_indicadores_360.sql",
    "supabase/migrations/20270101010000_recusa_chave_360_devolvida.sql",
-   "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql",
+   "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql",
    "supabase/rollbacks/20270101010000_recusa_chave_360_devolvida.volta.sql"
   ],
   "security_definer_fns": [
@@ -98110,7 +98112,7 @@
     "object": "report_signatures",
     "objkind": "table",
     "roles": "authenticated, anon",
-    "src": "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql"
+    "src": "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql"
    }
   ],
   "guards": [
@@ -104306,6 +104308,11 @@
     "notify_low",
     "notify_medium"
    ]
+  },
+  "scripts/sql-tests/assinatura-de-laudo.sql": {
+   "path": "scripts/sql-tests/assinatura-de-laudo.sql",
+   "lines": 83,
+   "uses_service_role": true
   },
   "scripts/sql-tests/audit-chain.sql": {
    "path": "scripts/sql-tests/audit-chain.sql",
@@ -142366,14 +142373,14 @@
    ],
    "uses_service_role": true
   },
-  "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql": {
-   "path": "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql",
-   "lines": 20,
-   "uses_service_role": true
-  },
   "supabase/migrations/20270102090000_cron_coaching_diario.sql": {
    "path": "supabase/migrations/20270102090000_cron_coaching_diario.sql",
    "lines": 39
+  },
+  "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql": {
+   "path": "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql",
+   "lines": 20,
+   "uses_service_role": true
   },
   "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql": {
    "path": "supabase/rollbacks/20261230010000_porta_indicadores_360_sentinela.volta.sql",
@@ -142391,20 +142398,31 @@
    ],
    "uses_service_role": true
   },
-  "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql": {
-   "path": "supabase/rollbacks/20270101020000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
-   "lines": 14
-  },
   "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql": {
    "path": "supabase/rollbacks/20270102090000_cron_coaching_diario.volta.sql",
    "lines": 15
+  },
+  "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql": {
+   "path": "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
+   "lines": 14
   }
  },
  "git": {
-  "sha": "927565c5ed9be1cee8681b26a8878e731dae7ac3",
+  "sha": "3458d5f66a497e758218551a1ae2a73f1d51fba4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "3458d5f66",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(migracoes): renomeia a mudanca da assinatura de laudo para depois da ultima publicada (#1110)",
+    "files": [
+     "scripts/sql-tests/assinatura-de-laudo.sql",
+     "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql",
+     "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql"
+    ]
+   },
    {
     "sha": "927565c5e",
     "date": "2027-01-01",
@@ -142765,15 +142783,6 @@
     "files": [
      "docs/garimpo/INVENTARIO.md"
     ]
-   },
-   {
-    "sha": "fba8b9550",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "test(dashboard): teste do count-up deixa de depender do tempo do runner (#1059)",
-    "files": [
-     "src/components/__tests__/StatCard.countup.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -142814,6 +142823,18 @@
     2
    ],
    [
+    "scripts/sql-tests/assinatura-de-laudo.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20270102100000_assinatura_de_laudo_so_pelo_servidor.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20270102100000_assinatura_de_laudo_so_pelo_servidor.volta.sql",
+    1
+   ],
+   [
     "supabase/migrations/20270101020000_assinatura_de_laudo_so_pelo_servidor.sql",
     1
    ],
@@ -142843,18 +142864,6 @@
    ],
    [
     "src/hooks/useFileTransfers.ts",
-    1
-   ],
-   [
-    "src/pages/admin/FileTransfersPage.tsx",
-    1
-   ],
-   [
-    "src/test/file-transfers-channels.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/ingest-file-transfer/dlpTransferRules.ts",
     1
    ]
   ]
