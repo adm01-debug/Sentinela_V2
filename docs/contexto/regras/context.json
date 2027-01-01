@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e9a53eaa115569d682712786a155b9fe574b4797",
+  "sha": "c9d0708404d4c333f0dec1bfe6f26c9969aeb22e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 12:22 UTC",
-  "files_total": 2558,
-  "code_files": 1870,
-  "code_lines": 284731
+  "generated_at": "2027-01-01 12:43 UTC",
+  "files_total": 2560,
+  "code_files": 1871,
+  "code_lines": 284978
  },
  "version": "1.3.2",
- "facts_hash": "d4d4ea00e1f909dc",
+ "facts_hash": "815a8df07dc53863",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 798,
+   ".ts": 799,
    ".tsx": 512,
    ".sql": 503,
    ".mjs": 43,
@@ -39607,7 +39607,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 305,
+   "lines": 325,
    "tables": [],
    "exports": [
     "playwright.config.ts: defineConfig",
@@ -39880,14 +39880,16 @@
   },
   {
    "module": "e2e",
-   "files": 7,
-   "lines": 729,
+   "files": 8,
+   "lines": 956,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [
     "@axe-core/playwright",
-    "@playwright/test"
+    "@playwright/test",
+    "node:crypto",
+    "node:fs"
    ],
    "imports_modules": [],
    "file_list": [
@@ -39896,6 +39898,7 @@
     "e2e/forgot-password.spec.ts",
     "e2e/guards.spec.ts",
     "e2e/layout.spec.ts",
+    "e2e/login-real.spec.ts",
     "e2e/not-found.spec.ts",
     "e2e/verify-report.spec.ts"
    ]
@@ -45084,6 +45087,15 @@
     "src/lib/performanceBudget.ts",
     "src/pages/dev/DesignSystemPage.tsx",
     "src/routes/AppRoutes.tsx"
+   ],
+   "E175_ARQUIVO_CREDENCIAIS": [
+    "e2e/login-real.spec.ts"
+   ],
+   "E175_ARQUIVO_TOTP": [
+    "e2e/login-real.spec.ts"
+   ],
+   "E175_TOTP_ERRADO": [
+    "e2e/login-real.spec.ts"
    ],
    "EVOLUTION_API_KEY": [
     "supabase/functions/send-whatsapp/index.ts"
@@ -71707,6 +71719,58 @@
    {
     "file": "e2e/layout.spec.ts",
     "name": "mostra 8 linhas: ${rota} em notebook 1366x768"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "login real"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "1. admin entra com senha e segundo fator e abre a tela de papeis"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "2. usuario comum entra e chega ao painel das telas do papel"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "3. admin chega a visualizacao ao vivo"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "4. usuario comum barrado da tela de papeis, com aviso explicito"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "5. usuario comum barrado da visualizacao ao vivo"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "6. visitante sem sessao vai para o login ao pedir a tela de papeis"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "7. senha errada nao entra e avisa"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "8. codigo de segundo fator errado nao libera o app"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "9. envio vazio e barrado antes de qualquer chamada"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "10. cinco digitos nao habilitam a verificacao; seis habilitam"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "11. sair e entrar de novo pede o segundo fator outra vez"
+   },
+   {
+    "file": "e2e/login-real.spec.ts",
+    "name": "12. admin e usuario comum em sessoes separadas nao trocam de papel"
    },
    {
     "file": "e2e/not-found.spec.ts",
@@ -100713,7 +100777,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 49,
+   "lines": 69,
    "exports": [
     "default defineConfig"
    ],
@@ -103107,6 +103171,51 @@
     "cabe na largura: ${rota} em ${tamanho.nome}",
     "cabe na largura: ${rota} em ${tamanho.nome}",
     "mostra 8 linhas: ${rota} em notebook 1366x768"
+   ]
+  },
+  "e2e/login-real.spec.ts": {
+   "path": "e2e/login-real.spec.ts",
+   "lines": 227,
+   "is_test": true,
+   "env": [
+    "E175_ARQUIVO_CREDENCIAIS",
+    "E175_ARQUIVO_TOTP",
+    "E175_TOTP_ERRADO"
+   ],
+   "temporal": [
+    "await expect(avisoSemAcesso(page)).toBeVisible({ timeout: 20_000 });",
+    "await expect(avisoSemAcesso(page)).toHaveCount(0, { timeout: 20_000 });",
+    "await expect(avisoSemAcesso(paginaComum)).toBeVisible({ timeout: 20_000 });",
+    "await expect(campoCodigo(page)).toBeVisible({ timeout: 30_000 });",
+    "await expect(page).not.toHaveURL(/\\/auth/, { timeout: 10_000 });",
+    "await expect(page).toHaveURL(/\\/admin\\/roles/, { timeout: 30_000 });",
+    "await expect(page).toHaveURL(/\\/auth/, { timeout: 30_000 });",
+    "await expect(page).toHaveURL(/\\/auth/, { timeout: 40_000 });",
+    "await expect(page).toHaveURL(/\\/dashboard/, { timeout: 30_000 });",
+    "await expect(page).toHaveURL(/\\/dashboard/, { timeout: 40_000 });",
+    "await expect(page.getByRole(\"alert\")).toBeVisible({ timeout: 20_000 });",
+    "await expect(page.getByRole(\"heading\").first()).toBeVisible({ timeout: 30_000 });",
+    "await expect(page.getByText(/incorret|autentica/i).first()).toBeVisible({ timeout: 30_000 });",
+    "await expect(paginaAdmin).toHaveURL(/\\/admin\\/roles/, { timeout: 30_000 });",
+    "await expect(paginaAdmin).toHaveURL(/\\/dashboard/, { timeout: 40_000 });",
+    "await expect(paginaComum).toHaveURL(/\\/dashboard/, { timeout: 30_000 });",
+    "await expect(submit(page)).toBeVisible({ timeout: 30_000 });",
+    "await expect(verificar(page)).toBeEnabled({ timeout: 10_000 });"
+   ],
+   "tests": [
+    "login real",
+    "1. admin entra com senha e segundo fator e abre a tela de papeis",
+    "2. usuario comum entra e chega ao painel das telas do papel",
+    "3. admin chega a visualizacao ao vivo",
+    "4. usuario comum barrado da tela de papeis, com aviso explicito",
+    "5. usuario comum barrado da visualizacao ao vivo",
+    "6. visitante sem sessao vai para o login ao pedir a tela de papeis",
+    "7. senha errada nao entra e avisa",
+    "8. codigo de segundo fator errado nao libera o app",
+    "9. envio vazio e barrado antes de qualquer chamada",
+    "10. cinco digitos nao habilitam a verificacao; seis habilitam",
+    "11. sair e entrar de novo pede o segundo fator outra vez",
+    "12. admin e usuario comum em sessoes separadas nao trocam de papel"
    ]
   },
   "e2e/not-found.spec.ts": {
@@ -142993,10 +143102,21 @@
   }
  },
  "git": {
-  "sha": "e9a53eaa115569d682712786a155b9fe574b4797",
+  "sha": "c9d0708404d4c333f0dec1bfe6f26c9969aeb22e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "c9d070840",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "test(e175): login real com senha, segundo fator e papel de cada conta (#1113)",
+    "files": [
+     "docs/e2e-login-real.md",
+     "e2e/login-real.spec.ts",
+     "playwright.config.ts"
+    ]
+   },
    {
     "sha": "e9a53eaa1",
     "date": "2027-01-01",
@@ -143380,15 +143500,6 @@
     "files": [
      "src/index.css"
     ]
-   },
-   {
-    "sha": "38975b2cc",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "test(e2e): prova a barreira da visualizacao ao vivo por papel (E175) (#1062)",
-    "files": [
-     "e2e/guards.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -143441,6 +143552,18 @@
     2
    ],
    [
+    "docs/e2e-login-real.md",
+    1
+   ],
+   [
+    "e2e/login-real.spec.ts",
+    1
+   ],
+   [
+    "playwright.config.ts",
+    1
+   ],
+   [
     "src/components/AlertList.tsx",
     1
    ],
@@ -143458,18 +143581,6 @@
    ],
    [
     "src/components/employees/ForensicTimelineTab.tsx",
-    1
-   ],
-   [
-    "src/components/file-transfers/FileTransferTable.tsx",
-    1
-   ],
-   [
-    "src/components/recordings/RecordingPlayer.tsx",
-    1
-   ],
-   [
-    "src/components/recordings/RecordingSessionList.tsx",
     1
    ]
   ]

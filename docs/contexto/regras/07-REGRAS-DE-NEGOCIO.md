@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e9a53eaa11` · branch `main` · 2027-01-01 12:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9d0708404` · branch `main` · 2027-01-01 12:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3341,7 +3341,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2807 testes em 251 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2820 testes em 252 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3403,6 +3403,7 @@ _nenhum item encontrado_
 | `src/test/sessao-ao-vivo-alcancavel.test.tsx` | 14 | a sessão ao vivo deixou de ser inalcançável · o agente online ganha link para /agents/<id>/live · agente offline e chave revogada aparecem desabilitados, com o motivo · quem não é admin não vê o botão: a rota é protegida por AdminGuard … |
 | `desktop-agent/src/services/displayServer.test.ts` | 13 | detectDisplayServer · fora do linux nao se aplica · WAYLAND_DISPLAY indica wayland · XDG_SESSION_TYPE=wayland tambem indica wayland … |
 | `desktop-agent/src/services/liveViewProtocol.test.ts` | 13 | liveViewProtocol.parseHandshake · aceita o contrato completo devolvido pela edge · recusa contrato sem canal, sem realtime ou sem agente · usa os limites padrao quando a edge nao informa … |
+| `e2e/login-real.spec.ts` | 13 | login real · 1. admin entra com senha e segundo fator e abre a tela de papeis · 2. usuario comum entra e chega ao painel das telas do papel · 3. admin chega a visualizacao ao vivo … |
 | `src/test/credenciais-falham-explicito.test.ts` | 13 | credencial ausente nao vira sucesso · nenhuma funcao grava o texto de erro do OCR como se fosse texto extraido · as funcoes que dependem da credencial consultam o helper · escalate-dispute-sla reporta a falta da chave em vez de recusar o ciclo … |
 | `src/test/routes.test.ts` | 13 | Route Configuration · should have ${ALL_ROUTES.length} routes defined · route ${route} should start with / · route ${route} should not have trailing slash … |
 | `desktop-agent/src/services/onboarding.test.ts` | 12 | pendingPermissionSteps · nao pede nada fora do macOS · nao pede nada quando ja esta pronto · lista tela antes de acessibilidade … |
