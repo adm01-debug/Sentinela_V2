@@ -127,15 +127,15 @@ export function politicaVencedora<T extends DlpPolicyLike>(
 }
 
 /**
- * Veredito final do evento. `block` sempre bloqueia; qualquer outra acao so
- * promove `allowed` para `flagged` -- `blocked` que veio do agente nao e
- * rebaixado por politica branda.
+ * Veredito final do evento. O servidor sinaliza, nunca inventa bloqueio: so o
+ * agente instalado consegue impedir uma transferencia. Por isso `blocked` no
+ * evento e copia do que o agente informou -- politica de bloqueio casa e o
+ * agente disse `allowed` vira `flagged`, nunca `blocked`.
  */
 export function vereditoFinal(
   vereditoDoAgente: "allowed" | "blocked" | "flagged",
   policy: DlpPolicyLike | null
 ): "allowed" | "blocked" | "flagged" {
   if (!policy) return vereditoDoAgente;
-  if ((policy.action ?? "").trim().toLowerCase() === "block") return "blocked";
   return vereditoDoAgente === "allowed" ? "flagged" : vereditoDoAgente;
 }
