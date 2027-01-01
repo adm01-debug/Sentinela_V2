@@ -58,7 +58,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-1018b | Quem entrar por SSO fica sem empresa e sem o papel configurado | RESOLVIDO (E044) | E044 |
 | LB-1021 | Exclusão LGPD apaga as linhas e deixa imagens e vídeos no… | 🟨 | E055 · D18 |
 | LB-1079a | Políticas de Monitoramento salvam 10 controles que o agente não… | 🟨 | E014, E094 |
-| LB-1079b | Editar '`screen_capture`' em Políticas de Monitoramento apaga… | RESOLVIDO (E064) | E064 |
+| LB-1079b | Editar `screen_capture` em Políticas de Monitoramento apaga? | RESOLVIDO (E064, ramo copilot/fix-e064-politica-monitoramento-261231-2345; PR/deploy pendentes) | E064 | E064: SYSTEM_SETTING_KEYS filtra a listagem e recusa criação; updateMutation lê setting_value e mescla antes de gravar (preserva blur_sensitive/enabled/interval_minutes); 6 testes vitest verdes |
 | LB-1089a | Termo de gravação promete apagar em 7 dias, mas nada apaga… | ❔ | E012 · D20 |
 | LB-1089b | Tela de Retenção diz que o sistema expurga gravações e… | 📄 | E017 |
 | LB-1089c | Sessão de gravação interrompida fica 'gravando' para sempre | 🟨 | E078 |

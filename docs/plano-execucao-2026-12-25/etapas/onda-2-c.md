@@ -215,12 +215,12 @@
 - **Escopo, NÃO fazer:** Não mudar os controles exibidos nem o agente: isso é do item LB-1079a, pacote A.
 - **Arquivos/objetos:** `src/hooks/useMonitoringPoliciesPage.ts`, `src/test/monitoring-policies-page.test.tsx`
 - **Checklist de conclusão:**
-  - [ ] `npx vitest run src/test/monitoring-policies-page.test.tsx` → passa com o caso: `setting_value` {`blur_sensitive`:true, enabled:false} continua com as duas chaves depois de salvar
-  - [ ] No mesmo teste: lista com `screen_capture` no banco → não aparece na tela
+  - [x] `npx vitest run src/test/monitoring-policies-page.test.tsx` → passa com o caso: `setting_value` {`blur_sensitive`:true, enabled:false} continua com as duas chaves depois de salvar
+  - [x] No mesmo teste: lista com `screen_capture` no banco → não aparece na tela
   - [ ] PR mergeada na `main` com os 17 checks obrigatórios verdes
   - [ ] Vercel: deploy de produção READY no commit do merge → id registrado
   - [ ] Em produção: no site, /admin/monitoring-policies não lista `screen_capture`; `select setting_value from monitoring_settings where setting_key='screen_capture'` igual antes e depois de editar outra política
-  - [ ] Inventário atualizado: LB-1079b → resolvido (E064)
+  - [x] Inventário atualizado: LB-1079b → resolvido (E064)
 - **Evidência a anexar:** link da PR e saídas do checklist, id do deploy ou da run.
 - **Rollback:** Reverter o commit; nenhum dado é alterado pela publicação.
 - **Se travar:** marcar ⛔ com o motivo; não pular nem ampliar o escopo.
