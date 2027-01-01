@@ -1,5 +1,5 @@
-import { useState, useMemo } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useState, useMemo } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   KeyRound,
   Download,
@@ -13,28 +13,34 @@ import {
   Wifi,
   Apple,
   Terminal,
-} from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
-import { PageLayout } from '@/components/layout/PageLayout';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { useToast } from '@/hooks/use-toast';
-import { Spinner } from '@/components/ui/LoadingStates';
-import { cn } from '@/lib/utils';
+} from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { useToast } from "@/hooks/use-toast";
+import { Spinner } from "@/components/ui/LoadingStates";
+import {
+  AGENT_DOWNLOADS,
+  AGENT_DOWNLOAD_NOT_PUBLISHED,
+  isAgentDownloadAvailable,
+  type AgentDownload,
+} from "@/lib/agentDownloads";
+import { cn } from "@/lib/utils";
 
 type Step = 1 | 2 | 3 | 4;
 
 const STEPS: Array<{ id: Step; label: string; icon: typeof KeyRound }> = [
-  { id: 1, label: 'Gerar chave', icon: KeyRound },
-  { id: 2, label: 'Baixar agente', icon: Download },
-  { id: 3, label: 'Instalar', icon: Monitor },
-  { id: 4, label: 'Confirmar conexão', icon: ShieldCheck },
+  { id: 1, label: "Gerar chave", icon: KeyRound },
+  { id: 2, label: "Baixar agente", icon: Download },
+  { id: 3, label: "Instalar", icon: Monitor },
+  { id: 4, label: "Confirmar conexão", icon: ShieldCheck },
 ];
 
 interface AgentKeyRow {
@@ -52,20 +58,20 @@ export default function AgentOnboardingPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [step, setStep] = useState<Step>(1);
-  const [keyName, setKeyName] = useState('');
-  const [employeeName, setEmployeeName] = useState('');
-  const [deviceName, setDeviceName] = useState('');
+  const [keyName, setKeyName] = useState("");
+  const [employeeName, setEmployeeName] = useState("");
+  const [deviceName, setDeviceName] = useState("");
   const [generatedKey, setGeneratedKey] = useState<AgentKeyRow | null>(null);
   const [copied, setCopied] = useState(false);
 
   const connectionQuery = useQuery({
-    queryKey: ['agent-onboarding-connection', generatedKey?.id],
+    queryKey: ["agent-onboarding-connection", generatedKey?.id],
     queryFn: async () => {
       if (!generatedKey) return null;
       const { data, error } = await supabase
-        .from('agent_keys')
-        .select('id, last_seen_at, is_active')
-        .eq('id', generatedKey.id)
+        .from("agent_keys")
+        .select("id, last_seen_at, is_active")
+        .eq("id", generatedKey.id)
         .maybeSingle();
       if (error) throw error;
       return data;
@@ -74,16 +80,13 @@ export default function AgentOnboardingPage() {
     refetchInterval: step === 4 ? 5000 : false,
   });
 
-  const isConnected = useMemo(
-    () => !!connectionQuery.data?.last_seen_at,
-    [connectionQuery.data],
-  );
+  const isConnected = useMemo(() => !!connectionQuery.data?.last_seen_at, [connectionQuery.data]);
 
   const createMutation = useMutation({
     mutationFn: async () => {
-      if (!keyName.trim()) throw new Error('Informe um nome para a chave');
+      if (!keyName.trim()) throw new Error("Informe um nome para a chave");
       const { data, error } = await supabase
-        .from('agent_keys')
+        .from("agent_keys")
         .insert({
           key_name: keyName.trim(),
           employee_name: employeeName.trim() || null,
@@ -97,15 +100,15 @@ export default function AgentOnboardingPage() {
     },
     onSuccess: (row) => {
       setGeneratedKey(row);
-      queryClient.invalidateQueries({ queryKey: ['agent-keys'] });
-      toast({ title: 'Chave gerada com sucesso' });
+      queryClient.invalidateQueries({ queryKey: ["agent-keys"] });
+      toast({ title: "Chave gerada com sucesso" });
       setStep(2);
     },
     onError: (error: Error) => {
       toast({
-        title: 'Não foi possível gerar a chave',
+        title: "Não foi possível gerar a chave",
         description: error.message,
-        variant: 'destructive',
+        variant: "destructive",
       });
     },
   });
@@ -115,12 +118,11 @@ export default function AgentOnboardingPage() {
     await navigator.clipboard.writeText(generatedKey.agent_key);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
-    toast({ title: 'Chave copiada' });
+    toast({ title: "Chave copiada" });
   };
 
-  const silentInstallCommand = generatedKey
-    ? `sentinela-agent-setup.exe /S /AGENT_KEY=${generatedKey.agent_key}`
-    : '';
+  const installInstruction =
+    "Abra o agente Sentinela instalado e cole a Agent Key na janela de ativação.";
 
   return (
     <PageLayout>
@@ -139,10 +141,10 @@ export default function AgentOnboardingPage() {
             <div key={s.id} className="flex items-center gap-2">
               <div
                 className={cn(
-                  'flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors',
-                  active && 'border-primary bg-primary/10 text-primary',
-                  done && 'border-success/40 bg-success/10 text-success',
-                  !active && !done && 'border-border text-muted-foreground',
+                  "flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors",
+                  active && "border-primary bg-primary/10 text-primary",
+                  done && "border-success/40 bg-success/10 text-success",
+                  !active && !done && "border-border text-muted-foreground"
                 )}
               >
                 {done ? <CheckCircle2 className="h-4 w-4" /> : <Icon className="h-4 w-4" />}
@@ -150,7 +152,7 @@ export default function AgentOnboardingPage() {
                   {s.id}. {s.label}
                 </span>
               </div>
-              {idx < STEPS.length - 1 && <Circle className="h-1.5 w-1.5 fill-border text-border" />}
+              {idx < STEPS.length - 1 && <Circle className="fill-border text-border h-1.5 w-1.5" />}
             </div>
           );
         })}
@@ -161,11 +163,11 @@ export default function AgentOnboardingPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <KeyRound className="h-5 w-5 text-primary" /> Passo 1 · Gerar Agent Key
+              <KeyRound className="text-primary h-5 w-5" /> Passo 1 · Gerar Agent Key
             </CardTitle>
             <CardDescription>
-              A chave vincula o agente a um funcionário ou dispositivo específico da sua empresa. Ela
-              é única, sensível e trafega apenas via HTTPS.
+              A chave vincula o agente a um funcionário ou dispositivo específico da sua empresa.
+              Ela é única, sensível e trafega apenas via HTTPS.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -220,7 +222,7 @@ export default function AgentOnboardingPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Download className="h-5 w-5 text-primary" /> Passo 2 · Baixar o instalador
+              <Download className="text-primary h-5 w-5" /> Passo 2 · Baixar o instalador
             </CardTitle>
             <CardDescription>
               Copie a chave gerada e baixe o pacote correspondente ao sistema operacional do
@@ -228,20 +230,29 @@ export default function AgentOnboardingPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="rounded-md border bg-muted/30 p-4">
-              <Label className="text-xs uppercase tracking-wide text-muted-foreground">
+            <div className="bg-muted/30 rounded-md border p-4">
+              <Label className="text-muted-foreground text-xs tracking-wide uppercase">
                 Agent Key
               </Label>
               <div className="mt-2 flex items-center gap-2">
-                <code className="flex-1 truncate rounded-md bg-background px-3 py-2 font-mono text-sm">
+                <code className="bg-background flex-1 truncate rounded-md px-3 py-2 font-mono text-sm">
                   {generatedKey.agent_key}
                 </code>
-                <Button variant="outline" size="icon" onClick={handleCopy} aria-label="Copiar chave">
-                  {copied ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={handleCopy}
+                  aria-label="Copiar chave"
+                >
+                  {copied ? (
+                    <Check className="text-success h-4 w-4" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
                 </Button>
               </div>
-              <p className="mt-2 text-xs text-muted-foreground">
-                Guarde essa chave — ela não pode ser recuperada depois. Vinculada a{' '}
+              <p className="text-muted-foreground mt-2 text-xs">
+                Guarde essa chave — ela não pode ser recuperada depois. Vinculada a{" "}
                 <strong>{generatedKey.key_name}</strong>.
               </p>
             </div>
@@ -249,21 +260,12 @@ export default function AgentOnboardingPage() {
             <div className="grid gap-4 md:grid-cols-3">
               <DownloadCard
                 icon={<Monitor className="h-6 w-6" />}
-                title="Windows 10/11"
-                subtitle="Instalador .exe · requer admin"
-                href="https://releases.sentinela.app/agent/sentinela-agent-setup.exe"
+                download={AGENT_DOWNLOADS.windows}
               />
-              <DownloadCard
-                icon={<Apple className="h-6 w-6" />}
-                title="macOS 12+"
-                subtitle="Pacote .dmg universal"
-                href="https://releases.sentinela.app/agent/sentinela-agent.dmg"
-              />
+              <DownloadCard icon={<Apple className="h-6 w-6" />} download={AGENT_DOWNLOADS.macos} />
               <DownloadCard
                 icon={<Terminal className="h-6 w-6" />}
-                title="Linux (Debian/RPM)"
-                subtitle=".deb e .rpm disponíveis"
-                href="https://releases.sentinela.app/agent/sentinela-agent.deb"
+                download={AGENT_DOWNLOADS.linux}
               />
             </div>
 
@@ -282,7 +284,7 @@ export default function AgentOnboardingPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Monitor className="h-5 w-5 text-primary" /> Passo 3 · Instalar no dispositivo
+              <Monitor className="text-primary h-5 w-5" /> Passo 3 · Instalar no dispositivo
             </CardTitle>
             <CardDescription>
               Execute o instalador com privilégios de administrador. O agente se registra
@@ -292,48 +294,35 @@ export default function AgentOnboardingPage() {
           <CardContent className="space-y-6">
             <div>
               <h3 className="mb-2 text-sm font-semibold">Modo interativo</h3>
-              <ol className="ml-5 list-decimal space-y-1 text-sm text-muted-foreground">
+              <ol className="text-muted-foreground ml-5 list-decimal space-y-1 text-sm">
                 <li>Execute o instalador baixado como administrador.</li>
                 <li>Cole a Agent Key quando solicitado.</li>
-                <li>Aguarde o serviço iniciar — o ícone aparecerá na bandeja (a menos que o modo stealth esteja ativo).</li>
+                <li>
+                  Aguarde o serviço iniciar — o ícone aparecerá na bandeja (a menos que o modo
+                  stealth esteja ativo).
+                </li>
               </ol>
             </div>
 
             <Separator />
 
             <div>
-              <h3 className="mb-2 text-sm font-semibold">Instalação silenciosa (enterprise / GPO / Intune)</h3>
-              <div className="rounded-md border bg-muted/30 p-3">
-                <code className="block break-all font-mono text-xs">{silentInstallCommand}</code>
+              <h3 className="mb-2 text-sm font-semibold">Ativar o agente</h3>
+              <div className="bg-muted/30 rounded-md border p-3">
+                <p className="text-muted-foreground text-sm">{installInstruction}</p>
               </div>
               <Button
                 variant="outline"
                 size="sm"
                 className="mt-2"
                 onClick={async () => {
-                  await navigator.clipboard.writeText(silentInstallCommand);
-                  toast({ title: 'Comando copiado' });
+                  await navigator.clipboard.writeText(installInstruction);
+                  toast({ title: "Instrução copiada" });
                 }}
               >
                 <Copy className="mr-2 h-4 w-4" />
-                Copiar comando
+                Copiar instrução
               </Button>
-            </div>
-
-            <Alert>
-              <ShieldCheck className="h-4 w-4" />
-              <AlertTitle>Requer privilégios de administrador</AlertTitle>
-              <AlertDescription>
-                Necessário para bloqueio de USB, interceptação de Print Screen e execução como serviço
-                do sistema.
-              </AlertDescription>
-            </Alert>
-
-            <div className="flex justify-between">
-              <Button variant="ghost" onClick={() => setStep(2)}>
-                Voltar
-              </Button>
-              <Button onClick={() => setStep(4)}>Instalei — validar conexão</Button>
             </div>
           </CardContent>
         </Card>
@@ -344,7 +333,7 @@ export default function AgentOnboardingPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Wifi className="h-5 w-5 text-primary" /> Passo 4 · Aguardando conexão do agente
+              <Wifi className="text-primary h-5 w-5" /> Passo 4 · Aguardando conexão do agente
             </CardTitle>
             <CardDescription>
               Estamos monitorando em tempo real a primeira comunicação do agente com o backend.
@@ -353,20 +342,20 @@ export default function AgentOnboardingPage() {
           <CardContent className="space-y-4">
             {isConnected ? (
               <Alert className="border-success/40 bg-success/10">
-                <CheckCircle2 className="h-4 w-4 text-success" />
+                <CheckCircle2 className="text-success h-4 w-4" />
                 <AlertTitle>Agente conectado com sucesso</AlertTitle>
                 <AlertDescription>
-                  Última comunicação:{' '}
+                  Última comunicação:{" "}
                   <strong>
                     {connectionQuery.data?.last_seen_at
-                      ? new Date(connectionQuery.data.last_seen_at).toLocaleString('pt-BR')
-                      : '—'}
+                      ? new Date(connectionQuery.data.last_seen_at).toLocaleString("pt-BR")
+                      : "—"}
                   </strong>
                 </AlertDescription>
               </Alert>
             ) : (
-              <div className="flex items-center gap-3 rounded-md border bg-muted/30 p-4">
-                <Loader2 className="h-5 w-5 animate-spin text-primary" />
+              <div className="bg-muted/30 flex items-center gap-3 rounded-md border p-4">
+                <Loader2 className="text-primary h-5 w-5 animate-spin" />
                 <div className="text-sm">
                   <div className="font-medium">Aguardando primeiro sinal…</div>
                   <div className="text-muted-foreground">
@@ -379,9 +368,16 @@ export default function AgentOnboardingPage() {
 
             <div className="grid gap-3 rounded-md border p-4 text-sm md:grid-cols-2">
               <InfoRow label="Chave" value={generatedKey.key_name} />
-              <InfoRow label="Status" value={<Badge variant={isConnected ? 'default' : 'secondary'}>{isConnected ? 'Conectado' : 'Aguardando'}</Badge>} />
-              <InfoRow label="Funcionário" value={generatedKey.employee_name || '—'} />
-              <InfoRow label="Dispositivo" value={generatedKey.device_name || '—'} />
+              <InfoRow
+                label="Status"
+                value={
+                  <Badge variant={isConnected ? "default" : "secondary"}>
+                    {isConnected ? "Conectado" : "Aguardando"}
+                  </Badge>
+                }
+              />
+              <InfoRow label="Funcionário" value={generatedKey.employee_name || "—"} />
+              <InfoRow label="Dispositivo" value={generatedKey.device_name || "—"} />
             </div>
 
             <div className="flex justify-between">
@@ -392,9 +388,9 @@ export default function AgentOnboardingPage() {
                 onClick={() => {
                   setStep(1);
                   setGeneratedKey(null);
-                  setKeyName('');
-                  setEmployeeName('');
-                  setDeviceName('');
+                  setKeyName("");
+                  setEmployeeName("");
+                  setDeviceName("");
                 }}
               >
                 Cadastrar outro agente
@@ -407,30 +403,42 @@ export default function AgentOnboardingPage() {
   );
 }
 
-function DownloadCard({
-  icon,
-  title,
-  subtitle,
-  href,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  subtitle: string;
-  href: string;
-}) {
+function DownloadCard({ icon, download }: { icon: React.ReactNode; download: AgentDownload }) {
+  const disponivel = isAgentDownloadAvailable(download);
+  const conteudo = (
+    <>
+      <div className="bg-primary/10 text-primary rounded-md p-2">{icon}</div>
+      <div className="flex-1 text-left">
+        <div className="group-hover:text-primary text-sm font-semibold">{download.title}</div>
+        <div className="text-muted-foreground text-xs">
+          {disponivel ? download.subtitle : AGENT_DOWNLOAD_NOT_PUBLISHED}
+        </div>
+      </div>
+      <Download className="text-muted-foreground group-hover:text-primary h-4 w-4" />
+    </>
+  );
+
+  if (!disponivel) {
+    return (
+      <button
+        type="button"
+        disabled
+        aria-disabled="true"
+        className="bg-card flex cursor-not-allowed items-center gap-3 rounded-md border p-4 opacity-60"
+      >
+        {conteudo}
+      </button>
+    );
+  }
+
   return (
     <a
-      href={href}
+      href={download.url}
       target="_blank"
       rel="noreferrer"
-      className="group flex items-center gap-3 rounded-md border bg-card p-4 transition-colors hover:border-primary hover:bg-primary/5"
+      className="group bg-card hover:border-primary hover:bg-primary/5 flex items-center gap-3 rounded-md border p-4 transition-colors"
     >
-      <div className="rounded-md bg-primary/10 p-2 text-primary">{icon}</div>
-      <div className="flex-1">
-        <div className="text-sm font-semibold group-hover:text-primary">{title}</div>
-        <div className="text-xs text-muted-foreground">{subtitle}</div>
-      </div>
-      <Download className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
+      {conteudo}
     </a>
   );
 }

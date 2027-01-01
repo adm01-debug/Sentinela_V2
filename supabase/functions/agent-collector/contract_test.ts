@@ -62,11 +62,17 @@ Deno.test("Agent Collector - todo data_type do schema tem case no switch", async
   assertEquals(Boolean(enumBloco), true, "nao achei o enum de data_type");
   // Aspas simples ou duplas: o `prettier` do repo converte o arquivo para
   // aspas duplas, e so casar aspas simples fazia o parser achar 0 tipos.
+  // `consent_check` e tratado antes do switch (`if (data_type === ...)`) porque
+  // responde com o aceite e nao grava evento; por isso tambem conta como tratado.
   const tipos = [...enumBloco![1].matchAll(/["']([a-z_]+)["']/g)].map((m) => m[1]);
   assertEquals(tipos.length >= 10, true, `enum com ${tipos.length} tipos, esperava 10+`);
 
   const semCase = tipos.filter(
-    (t) => !fonte.includes(`case '${t}':`) && !fonte.includes(`case "${t}":`)
+    (t) =>
+      !fonte.includes(`case '${t}':`) &&
+      !fonte.includes(`case "${t}":`) &&
+      !fonte.includes(`data_type === "${t}"`) &&
+      !fonte.includes(`data_type === '${t}'`)
   );
   assertEquals(
     semCase,

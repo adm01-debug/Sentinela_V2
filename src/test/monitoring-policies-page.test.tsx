@@ -23,6 +23,22 @@ const basePolicy = {
 const emptyStats = { total: 0, active: 0, withScreenshots: 0, withLocation: 0 };
 const noop = () => {};
 
+vi.mock("@/hooks/useMonitoringPolicyConsent", () => ({
+  COLLECTED_ITEMS: [],
+  useMonitoringPolicyConsent: () => ({
+    policy: null,
+    consents: [],
+    companyId: null,
+    isLoading: false,
+    isError: false,
+    isSaving: false,
+    publishPolicy: vi.fn(),
+    acceptPolicy: vi.fn(),
+    revokeConsent: vi.fn(),
+    refetch: vi.fn(),
+  }),
+}));
+
 vi.mock("@/hooks/useMonitoringPoliciesPage", () => ({
   useMonitoringPoliciesPage: () => ({
     searchTerm: "",

@@ -8,7 +8,7 @@ export interface ScheduledReport {
   name: string;
   description?: string;
   report_type: "productivity" | "violations" | "activity" | "summary" | "custom";
-  format: "pdf" | "excel" | "csv";
+  format: "pdf";
   schedule: "daily" | "weekly" | "monthly";
   schedule_time: string;
   schedule_day?: number;
@@ -101,7 +101,7 @@ export function useScheduledReportsPage() {
           name: (r.name as string) || "Relatório",
           description: "",
           report_type: (r.report_type || "summary") as ScheduledReport["report_type"],
-          format: (r.format === "xlsx" ? "excel" : r.format || "pdf") as ScheduledReport["format"],
+          format: "pdf" as ScheduledReport["format"],
           schedule: (r.schedule || "weekly") as ScheduledReport["schedule"],
           schedule_time: (filters.schedule_time as string) || "08:00",
           schedule_day: (filters.schedule_day as number) || undefined,
@@ -148,7 +148,7 @@ export function useScheduledReportsPage() {
         report_type: data.report_type,
         schedule: data.schedule,
         recipients: data.recipients,
-        format: data.format === "excel" ? "xlsx" : data.format,
+        format: "pdf",
         is_active: data.is_active,
         filters: { schedule_time: data.schedule_time, schedule_day: data.schedule_day ?? null },
       };
@@ -172,7 +172,7 @@ export function useScheduledReportsPage() {
         report_type: data.report_type,
         schedule: data.schedule,
         recipients: data.recipients,
-        format: data.format === "excel" ? "xlsx" : data.format,
+        format: "pdf",
         is_active: data.is_active,
         filters: { schedule_time: data.schedule_time, schedule_day: data.schedule_day ?? null },
         updated_at: new Date().toISOString(),
