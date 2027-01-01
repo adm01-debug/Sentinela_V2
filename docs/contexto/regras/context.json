@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6445fd1259e825f27fb9336b9285c4dc3fd33196",
+  "sha": "e9a53eaa115569d682712786a155b9fe574b4797",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-01 10:16 UTC",
+  "generated_at": "2027-01-01 10:43 UTC",
   "files_total": 2558,
   "code_files": 1870,
   "code_lines": 284731
@@ -142993,10 +142993,19 @@
   }
  },
  "git": {
-  "sha": "6445fd1259e825f27fb9336b9285c4dc3fd33196",
+  "sha": "e9a53eaa115569d682712786a155b9fe574b4797",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "e9a53eaa1",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "docs(e528): conferencia em producao registrada no PLANO-150 (#1108)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "6445fd125",
     "date": "2027-01-01",
@@ -143380,44 +143389,6 @@
     "files": [
      "e2e/guards.spec.ts"
     ]
-   },
-   {
-    "sha": "2218008c4",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "docs: plano de 200 etapas do que foi planejado e falta executar (#1061)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
-     "docs/plano-execucao-2026-12-25/decisoes.md",
-     "docs/plano-execucao-2026-12-25/etapas/0-preparacao.md",
-     "docs/plano-execucao-2026-12-25/etapas/9-fechamento.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-1-a.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-1-b.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-1-c.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-1-d.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-2-a.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-2-b.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-2-c.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-3-a.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-3-b.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-3-c.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-4-a.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-4-b.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-5-a.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-5-b.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-5-c.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-6-a.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-6-b.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-6-c.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-7-a.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-7-b.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-8-a.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-8-b.md",
-     "docs/plano-execucao-2026-12-25/excluidos.md",
-     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
-     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade_2.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -143428,6 +143399,10 @@
    [
     "docs/garimpo/INVENTARIO.md",
     3
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    2
    ],
    [
     "src/components/EmptyStates.tsx",
@@ -143447,14 +143422,6 @@
    ],
    [
     "supabase/functions/coaching-nudge/index.ts",
-    2
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
-    2
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/matriz_rastreabilidade_2.md",
     2
    ],
    [
@@ -143499,6 +143466,10 @@
    ],
    [
     "src/components/recordings/RecordingPlayer.tsx",
+    1
+   ],
+   [
+    "src/components/recordings/RecordingSessionList.tsx",
     1
    ]
   ]
