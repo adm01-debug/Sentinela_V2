@@ -55,9 +55,7 @@ const AlertListBase = ({
             title="Nenhum alerta com este filtro"
             description="Os filtros esconderam todos os alertas desta lista."
             action={
-              onClearFilters
-                ? { label: 'Limpar filtros', onClick: onClearFilters }
-                : undefined
+              onClearFilters ? { label: "Limpar filtros", onClick: onClearFilters } : undefined
             }
           />
         ) : (
