@@ -28,7 +28,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | AT-0051 | Login, falha de login, exportação e consulta de dado pessoal… | ❔ | E060, E061 · D06 |
 | AU-0012 | Guias de autenticação e práticas de segurança citam arquivos e… | 📄 | E180 |
 | AU-0013 | Botão Entrar com Google aparece no login com o provedor… | PARCIAL (E043) | E043 |
-| AU-0031 | Segundo fator por SMS está na tela e desligado no provedor | RESOLVIDO (E045) | E045 |
+| AU-0031 | RESOLVIDO (E045) | RESOLVIDO (E045) | E045 |
 | AU-0044 | RESOLVIDO (E051) | RESOLVIDO (E051) | E051 |
 | AY-0031 | Teste automático de acessibilidade não cobre nenhuma tela com… | 🟨 | E157 |
 | AY-0033 | Leitor de tela, teclado de ponta a ponta, zoom e agente nunca… | ⚠️ | E157 |
@@ -78,7 +78,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | EA-0382c | Pontuação de segurança mede controles sem efeito e ignora o 2FA… | 🟨 | E018 |
 | EA-0383 | Configurações do aplicativo não têm efeito: manutenção, 2FA… | RESOLVIDO (E048) | E048 |
 | EA-0383b | Segundo fator opcional também para administrador | RESOLVIDO (E046) | E046 |
-| EA-0384 | Passkey pode ser cadastrada, mas não serve para entrar | RESOLVIDO (E045) | E045 |
+| EA-0384 | RESOLVIDO (E045) | RESOLVIDO (E045) | E045 |
 | EA-0385 | RESOLVIDO (E051) | RESOLVIDO (E051) | E051 |
 | EA-0392 | Equipe montada na tela não entra no comparativo por setor | 🟨 | E141 |
 | EA-0394 | Organograma não mostra hierarquia: ninguém informa gestor nem… | 🟨 | E142 |
