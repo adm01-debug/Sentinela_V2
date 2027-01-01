@@ -16,13 +16,13 @@
 - **Escopo, NÃO fazer:** Não incluir dado de outra pessoa nem o texto de terceiros em eventos de colaboração; não criar exportação sem pedido.
 - **Arquivos/objetos:** `supabase/functions/export-data/exportRules.ts`, `supabase/functions/export-data/index.ts`, `supabase/functions/export-data/exportRules_test.ts`, `src/pages/admin/DsarRequestsPage.tsx`, `src/lib/pacotePericial.ts`, `src/test/dsar-requests.test.tsx`
 - **Checklist de conclusão:**
-  - [ ] Teste: todo recurso permitido existe em `src/integrations/supabase/types.ts` → 0 faltando
-  - [ ] `deno test` de `exportRules_test.ts` → 0 falhas
-  - [ ] Teste: SHA-256 de cada arquivo do ZIP = `manifest.json`
+  - [x] Teste: todo recurso permitido existe em `src/integrations/supabase/types.ts` → 0 faltando
+  - [x] `deno test` de `exportRules_test.ts` → 0 falhas
+  - [x] Teste: SHA-256 de cada arquivo do ZIP = `manifest.json`
   - [ ] PR mergeada na `main` com os 17 checks obrigatórios verdes; Deploy do merge: job `deploy-functions` → success
   - [ ] Vercel: deploy de produção READY no commit do merge → id registrado
   - [ ] Em produção: Pacote do funcionário de teste traz arquivos de violações e capturas além do cadastro
-  - [ ] Inventário atualizado: RM-0078b → parcial, fecha em E058
+  - [x] Inventário atualizado: RM-0078b → parcial, fecha em E058
 - **Evidência a anexar:** link da PR e saídas do checklist, id do deploy ou da run.
 - **Rollback:** Reverter o commit e republicar export-data anterior.
 - **Se travar:** marcar ⛔ com o motivo; não pular nem ampliar o escopo.
