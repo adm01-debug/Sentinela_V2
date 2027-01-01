@@ -190,10 +190,9 @@ export default function AppConfigPage() {
 
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <Label htmlFor="mfa-required">Exigir MFA</Label>
+                  <Label htmlFor="mfa-required">Exigir MFA para administradores</Label>
                   <p className="text-muted-foreground text-sm">
-                    Obriga o uso de segundo fator de autenticação.
-                  </p>
+                    Obriga quem tem papel de administrador a cadastrar o aplicativo autenticador.</p>
                 </div>
                 <Switch
                   id="mfa-required"

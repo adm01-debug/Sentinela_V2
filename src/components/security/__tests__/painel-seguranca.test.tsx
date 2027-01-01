@@ -7,15 +7,22 @@ const update = vi.fn();
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     auth: { getUser: () => Promise.resolve({ data: { user: { id: "u1" } } }) },
-    from: () => ({
+    from: (table: string) => ({
       select: () => ({
         in: () =>
           Promise.resolve({
             data: [
-              { setting_key: "mfa_required", setting_value: true },
               { setting_key: "ip_whitelist_enabled", setting_value: false },
               { setting_key: "session_timeout_hours", setting_value: 8 },
             ],
+            error: null,
+          }),
+        maybeSingle: () =>
+          Promise.resolve({
+            data:
+              table === "app_config"
+                ? { id: "default", mfa_required: true }
+                : null,
             error: null,
           }),
       }),
@@ -27,6 +34,16 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
+const updateConfig = vi.fn().mockResolvedValue(undefined);
+vi.mock("@/hooks/useAppConfig", () => ({
+  useAppConfig: () => ({
+    config: { id: "default", mfaRequired: true },
+    isLoading: false,
+    error: null,
+    updateConfig,
+    refresh: vi.fn(),
+  }),
+}));
 vi.mock("@/hooks/useMFA", () => ({
   useMFA: () => ({ isEnrolled: true, factors: [], loading: false, checkMFAStatus: vi.fn() }),
 }));
@@ -103,7 +120,7 @@ describe("painel unificado le monitoring_settings como chave-valor", () => {
     const { UnifiedSecurityPanel } = await import("@/components/security/UnifiedSecurityPanel");
     render(createElement(UnifiedSecurityPanel), { wrapper });
     await waitFor(() => expect(screen.getByText("8h")).toBeInTheDocument());
-    expect(screen.getByLabelText("Exigir MFA para todos os usuários")).toBeInTheDocument();
+    expect(screen.getByLabelText("Exigir MFA para administradores")).toBeInTheDocument();
     expect(screen.getByLabelText("Restringir acesso aos IPs permitidos")).toBeInTheDocument();
   });
 });

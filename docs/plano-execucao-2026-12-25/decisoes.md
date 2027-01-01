@@ -50,6 +50,9 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Sem resposta:** Tudo só avisa, os bloqueios ficam desligados e a tela de sites continua com o aviso de que nada é bloqueado.
 - **Resposta:** (quem, quando)
 
+- **Caminho seguro adotado em 08/12/2026 (sem resposta do dono; E046):** o c?digo fica pronto com o interruptor `app_config.mfa_required` DESLIGADO em produ??o. Organiza??o: promovida ao papel admin sem fator verificado passa a ver a tela de cadastro do aplicativo autenticador com op??o "Cadastrar agora"; por 7 dias a partir da data em que o dono ligar a chave o acesso continua liberado com aviso; depois dos 7 dias o cadastro passa a ser obrigat?rio. Usu?rio comum e conta que j? tem fator n?o mudam. Recupera??o se perder o aparelho: `docs/AUTHENTICATION.md`. Falta s?: o dono responder (A) para ligar a chave.
+- **Resposta:** (quem, quando)
+
 ## D05 — Quem será gravado, com que aviso na tela, e como cada pessoa confirma que sabe?
 
 - **Itens afetados:** LB-2427b, LB-2427c, LB-2459, EA-0405c, LB-0670

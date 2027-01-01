@@ -55,6 +55,7 @@ import { useBlockedIPs } from "@/hooks/useBlockedIPs";
 import { useDeviceDetection } from "@/hooks/useDeviceDetection";
 import { useMFA } from "@/hooks/useMFA";
 import { useToast } from "@/hooks/use-toast";
+import { useAppConfig } from "@/hooks/useAppConfig";
 
 // ============================================================
 // TYPES
@@ -110,6 +111,8 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
 
   const reauth = useReauthentication();
   const pendingPatch = useRef<Partial<SecuritySettings> | null>(null);
+  // `mfa_required` vive em app_config (interruptor do dono, lido pelo MFAGuard).
+  const { config: appConfig, updateConfig } = useAppConfig();
 
   useEffect(() => {
     let cancelled = false;
@@ -167,11 +170,11 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
       const { data, error } = await supabase
         .from("monitoring_settings")
         .select("setting_key, setting_value")
-        .in("setting_key", ["mfa_required", "ip_whitelist_enabled", "session_timeout_hours"]);
+        .in("setting_key", ["ip_whitelist_enabled", "session_timeout_hours"]);
       if (error) throw error;
       const rows = (data ?? []) as MonitoringSetting[];
       return {
-        mfa_required: rows.find((s) => s.setting_key === "mfa_required")?.setting_value === true,
+        mfa_required: appConfig?.mfaRequired === true,
         ip_whitelist_enabled:
           rows.find((s) => s.setting_key === "ip_whitelist_enabled")?.setting_value === true,
         session_timeout:
@@ -183,10 +186,15 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
 
   const updateSettings = useMutation({
     mutationFn: async (patch: Partial<SecuritySettings>) => {
-      const rows = Object.entries(patch).map(([key, value]) => ({
-        setting_key: key === "session_timeout" ? "session_timeout_hours" : key,
-        setting_value: value,
-      }));
+      if (patch.mfa_required !== undefined) {
+        await updateConfig({ mfaRequired: patch.mfa_required });
+      }
+      const rows = Object.entries(patch)
+        .filter(([key]) => key !== "mfa_required")
+        .map(([key, value]) => ({
+          setting_key: key === "session_timeout" ? "session_timeout_hours" : key,
+          setting_value: value,
+        }));
       for (const row of rows) {
         const { error } = await supabase
           .from("monitoring_settings")
@@ -196,6 +204,7 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.security.settings });
+      queryClient.invalidateQueries({ queryKey: ["app-config"] });
       toast({ title: "Configurações de segurança atualizadas" });
     },
     onError: () => {
@@ -388,13 +397,13 @@ function OverviewSettingsCard({
 }) {
   const rows: Array<{ label: string; value: React.ReactNode }> = [
     {
-      label: "MFA Obrigatório",
+      label: "MFA obrigat?rio para administradores",
       value: (
         <Switch
           checked={settings?.mfa_required ?? false}
           disabled={!settings || isSaving}
           onCheckedChange={(checked) => onToggle({ mfa_required: checked })}
-          aria-label="Exigir MFA para todos os usuários"
+          aria-label="Exigir MFA para administradores"
         />
       ),
     },
