@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { DateRangePicker } from "@/components/DateRangePicker";
 import { ErrorEmptyState } from "@/components/EmptyStates";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

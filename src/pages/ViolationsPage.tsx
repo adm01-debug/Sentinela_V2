@@ -30,7 +30,7 @@ import {
 import { ViolationTimelineDialog } from "@/components/violations/ViolationTimelineDialog";
 import { ViolationsByEmployeeChart } from "@/components/ViolationsByEmployeeChart";
 import { EmployeeViolationsRanking } from "@/components/EmployeeViolationsRanking";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -54,7 +54,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useViolationsPage, type ViolationStatus } from "@/hooks/useViolationsPage";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { DataError } from "@/components/ui/DataState";
+import { DataError } from "@/components/EmptyStates";
 import { TrendIndicator } from "@/components/ui/TrendIndicators";
 import { RichTextEditor } from "@/components/ui/RichTextEditor";
 import { StaleDataIndicator } from "@/components/ui/StaleDataIndicator";

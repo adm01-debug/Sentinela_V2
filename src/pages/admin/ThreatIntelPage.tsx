@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { useThreatIntel, comIndicador } from "@/hooks/useThreatIntel";
 import { useToast } from "@/hooks/use-toast";
