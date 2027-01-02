@@ -29,7 +29,7 @@ export const AIInsightsPanel = () => {
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
         <CardTitle className="flex items-center gap-2 text-base">
           <Lightbulb className="text-warning h-4 w-4" />
-          Insights da IA
+          Sinais da análise automática
         </CardTitle>
         <Button
           variant="outline"

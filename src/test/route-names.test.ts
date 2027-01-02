@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ROUTE_NAMES, ROUTE_PARENTS, getRouteName, hasRouteName } from "@/constants/route-names";
 
@@ -189,5 +191,21 @@ describe("route-names", () => {
       else vistos.set(texto, rota);
     }
     expect(repetidos).toEqual([]);
+  });
+});
+
+describe("E033 - nomes falam em analise automatica, nao em IA", () => {
+  it("/ai-analysis e as recomendacoes nao prometem inteligencia artificial", () => {
+    expect(getRouteName("/ai-analysis")).toBe("An\u00e1lise autom\u00e1tica");
+    expect(getRouteName("/ai/recommendations")).toBe("Recomenda\u00e7\u00f5es autom\u00e1ticas");
+  });
+
+  it("os 6 idiomas usam o rotulo de analise automatica no menu", () => {
+    for (const l of ["pt", "en", "es", "fr", "de", "it"]) {
+      const bundle = JSON.parse(
+        readFileSync(resolve(__dirname, `../i18n/locales/${l}.json`), "utf8")
+      ) as { nav: { aiAnalysis: string } };
+      expect(bundle.nav.aiAnalysis).not.toMatch(/\bIA\b|AI|KI/);
+    }
   });
 });

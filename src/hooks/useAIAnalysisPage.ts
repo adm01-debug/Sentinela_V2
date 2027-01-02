@@ -190,7 +190,7 @@ export function useAIAnalysisPage() {
       if (!selectedEmployeeName) {
         toast({
           title: "Selecione um funcionário",
-          description: "A análise de IA é gerada por funcionário.",
+          description: "A análise automática é gerada por funcionário.",
         });
         return;
       }
