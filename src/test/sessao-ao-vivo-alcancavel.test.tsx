@@ -199,6 +199,8 @@ const SEM_LINK_COM_MOTIVO: Record<string, string> = {
   "/reset-password": "aberto por link de e-mail do Supabase, nao pelo app",
   "/alerts/rules": "redirect de compatibilidade para /admin/violation-rules",
   "/alerts/rules/new": "redirect de compatibilidade para /admin/violation-rules",
+  "/internet-access":
+    "D04 (E029): tela saiu do menu e da paleta porque nenhum site e bloqueado hoje; rota direta segue abrindo a tela honesta que so registra regras",
 };
 
 const IGNORADOS_COMO_FONTE = [

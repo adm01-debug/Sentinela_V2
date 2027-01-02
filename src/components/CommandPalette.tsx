@@ -13,7 +13,6 @@ import {
   Shield,
   Bell,
   Camera,
-  Globe,
   BarChart3,
   FileText,
   Brain,
@@ -72,7 +71,6 @@ const commandGroups = [
       { icon: Shield, path: "/violations" },
       { icon: Bell, path: "/alerts" },
       { icon: Camera, path: "/screenshots" },
-      { icon: Globe, path: "/internet-access" },
     ],
   },
   {

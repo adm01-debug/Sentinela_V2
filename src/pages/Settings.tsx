@@ -188,6 +188,16 @@ const SettingsContent = memo(function SettingsContent() {
             </div>
 
             <div className="border-border bg-card rounded-md border p-6">
+              <div className="border-warning/30 bg-warning/5 mb-4 rounded-md border p-3 text-sm">
+                <p className="font-medium">
+                  Regras de aplicativo ainda nao sao aplicadas na estacao
+                </p>
+                <p className="text-muted-foreground mt-1">
+                  Marcar um programa como <strong>Proibido</strong> aqui so registra a decisao: o
+                  agente desktop nao fecha nem impede o programa na maquina do colaborador. O
+                  monitoramento de uso continua valendo.
+                </p>
+              </div>
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="text-lg font-semibold">{t("monitoring.applications")}</h3>
                 <AddApplicationDialog onAdd={addAppRule} />

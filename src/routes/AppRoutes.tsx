@@ -359,6 +359,8 @@ export const AppRoutes = () => (
           <Route path={ROUTES.AI_RECOMMENDATIONS} element={<SmartRecommendationsPage />} />
           <Route path={ROUTES.AI_TRENDS} element={<TrendForecastPage />} />
           <Route path="/gamification" element={<GamificationPage />} />
+          {/* D04 (E029): a tela saiu do menu e da paleta porque nenhum site e bloqueado hoje.
+              A rota segue acessivel por link/URL direta e a tela avisa que apenas registra regras. */}
           <Route path="/internet-access" element={<InternetAccessPage />} />
           <Route path="/time-clock" element={<TimeClockPage />} />
           <Route path="/projects" element={<ProjectsPage />} />

@@ -162,9 +162,7 @@ export function useInternetAccessPage() {
     () => ({
       total: rules.length,
       active: rules.filter((r) => r.is_active).length,
-      blocked: rules.filter((r) => r.type === "block").length,
       allowed: rules.filter((r) => r.type === "allow").length,
-      totalBlocks: rules.reduce((sum, r) => sum + r.blocked_count, 0),
     }),
     [rules]
   );

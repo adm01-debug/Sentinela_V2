@@ -1,4 +1,4 @@
-import { Globe, Plus, Edit, Trash2, Shield, ShieldOff, ShieldCheck } from "lucide-react";
+import { Globe, Plus, Edit, Trash2, ShieldOff, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -50,7 +50,6 @@ export default function InternetAccessPage() {
     formData,
     setFormData,
     rules,
-    stats,
     isLoading,
     isError,
     refetch,
@@ -92,44 +91,19 @@ export default function InternetAccessPage() {
         }
       />
 
-      {/* Stats */}
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <Globe className="text-primary mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.total}</p>
-            <p className="text-muted-foreground text-xs">Total</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <ShieldCheck className="text-success mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.active}</p>
-            <p className="text-muted-foreground text-xs">Ativas</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <ShieldOff className="text-destructive mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.blocked}</p>
-            <p className="text-muted-foreground text-xs">Bloqueios</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <Shield className="text-info mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.allowed}</p>
-            <p className="text-muted-foreground text-xs">Permissões</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <Globe className="text-warning mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.totalBlocks}</p>
-            <p className="text-muted-foreground text-xs">Total Bloqueados</p>
-          </CardContent>
-        </Card>
+      <div className="border-warning/30 bg-warning/5 flex items-start gap-3 rounded-md border p-3 text-sm">
+        <ShieldOff className="text-warning mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+        <div>
+          <p className="font-medium">Estas regras são apenas registro</p>
+          <p className="text-muted-foreground mt-1">
+            Nenhum site e bloqueado hoje: o agente desktop nao aplica bloqueio de internet. O que
+            voce cadastra aqui serve de referencia e base para quando o bloqueio existir.
+          </p>
+        </div>
       </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3"></div>
 
       {/* Filters */}
       <div className="flex flex-wrap gap-4">

@@ -13,7 +13,6 @@ import {
   Shield,
   Monitor,
   Camera,
-  Globe,
   Calendar,
   Gamepad2,
   Building2,
@@ -129,7 +128,6 @@ const navSections: NavSection[] = [
       { icon: Camera, path: ROUTES.SCREENSHOTS },
       { icon: Video, path: "/admin/session-recordings" },
       { icon: FileSymlink, path: "/admin/file-transfers" },
-      { icon: Globe, path: "/internet-access" },
     ],
   },
   {

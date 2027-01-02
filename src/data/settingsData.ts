@@ -39,6 +39,6 @@ export const categoryLabels: Record<string, string> = {
 
 export const statusLabels: Record<string, string> = {
   allowed: "✓ Permitido",
-  blocked: "✗ Bloqueado",
+  blocked: "? Proibido",
   monitored: "◐ Monitorado",
 };
