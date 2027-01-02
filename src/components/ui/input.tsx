@@ -9,10 +9,7 @@ const inputVariants = cva(
     variants: {
       variant: {
         default: "border-input",
-        ghost: "border-transparent bg-muted/50 focus-visible:bg-background",
         outline: "border-2 border-input focus-visible:border-primary",
-        filled:
-          "border-transparent bg-muted focus-visible:bg-background focus-visible:border-input",
         success: "border-success/50 bg-success/5 focus-visible:ring-success",
         error: "border-destructive/50 bg-destructive/5 focus-visible:ring-destructive",
         warning: "border-warning/50 bg-warning/5 focus-visible:ring-warning",
@@ -20,8 +17,6 @@ const inputVariants = cva(
       inputSize: {
         sm: "h-8 px-2.5 py-1 text-base max-md:min-h-11 md:text-xs",
         default: "h-10 px-3 py-2 text-base max-md:min-h-11 md:text-sm",
-        lg: "h-12 px-4 py-3 text-base",
-        xl: "h-14 px-5 py-4 text-lg",
       },
     },
     defaultVariants: {
@@ -148,7 +143,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                   type="button"
                   onClick={handleClear}
                   aria-label="Limpar campo"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-sm transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -159,7 +154,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
                   aria-pressed={showPassword}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-sm transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
