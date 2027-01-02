@@ -40,6 +40,21 @@ export interface PolicyFormData {
   is_active: boolean;
 }
 
+// Chaves do sistema guardadas em `monitoring_settings` junto com as politicas.
+// Nao sao politicas: editar alguma como politica trocava o valor inteiro e
+// apagava as chaves reais (blur_sensitive, enabled, interval_minutes).
+export const SYSTEM_SETTING_KEYS = [
+  "screen_capture",
+  "keystroke_monitoring",
+  "mfa_required",
+  "ip_whitelist_enabled",
+  "session_timeout_hours",
+] as const;
+
+export function isSystemSettingKey(name: string): boolean {
+  return (SYSTEM_SETTING_KEYS as readonly string[]).includes(name);
+}
+
 const initialFormData: PolicyFormData = {
   name: "",
   description: "",
@@ -113,31 +128,38 @@ export function useMonitoringPoliciesPage() {
         applies_to?: string;
         is_active?: boolean;
       }
-      return (data || []).map((setting: Record<string, unknown>) => {
-        const val = (setting.setting_value || {}) as SettingValue;
-        return {
-          id: setting.id,
-          name: setting.setting_key,
-          description: setting.description,
-          screenshot_interval: val.screenshot_interval || 300,
-          activity_tracking: val.activity_tracking ?? true,
-          app_tracking: val.app_tracking ?? true,
-          url_tracking: val.url_tracking ?? true,
-          keystroke_tracking: val.keystroke_tracking ?? false,
-          location_tracking: val.location_tracking ?? false,
-          idle_detection: val.idle_detection ?? true,
-          idle_threshold: val.idle_threshold || 300,
-          work_hours_only: val.work_hours_only ?? true,
-          applies_to: (val.applies_to || "all") as MonitoringPolicy["applies_to"],
-          is_active: val.is_active ?? true,
-          created_at: setting.created_at,
-        };
-      }) as MonitoringPolicy[];
+      return (data || [])
+        .filter(
+          (setting: Record<string, unknown>) => !isSystemSettingKey(String(setting.setting_key))
+        )
+        .map((setting: Record<string, unknown>) => {
+          const val = (setting.setting_value || {}) as SettingValue;
+          return {
+            id: setting.id,
+            name: setting.setting_key,
+            description: setting.description,
+            screenshot_interval: val.screenshot_interval || 300,
+            activity_tracking: val.activity_tracking ?? true,
+            app_tracking: val.app_tracking ?? true,
+            url_tracking: val.url_tracking ?? true,
+            keystroke_tracking: val.keystroke_tracking ?? false,
+            location_tracking: val.location_tracking ?? false,
+            idle_detection: val.idle_detection ?? true,
+            idle_threshold: val.idle_threshold || 300,
+            work_hours_only: val.work_hours_only ?? true,
+            applies_to: (val.applies_to || "all") as MonitoringPolicy["applies_to"],
+            is_active: val.is_active ?? true,
+            created_at: setting.created_at,
+          };
+        }) as MonitoringPolicy[];
     },
   });
 
   const createMutation = useMutation({
     mutationFn: async (data: PolicyFormData) => {
+      if (isSystemSettingKey(data.name.trim())) {
+        throw new Error("Nome reservado: esta chave e do sistema e nao pode virar politica.");
+      }
       const settingData = {
         setting_key: data.name,
         description: data.description,
@@ -170,10 +192,23 @@ export function useMonitoringPoliciesPage() {
 
   const updateMutation = useMutation({
     mutationFn: async ({ id, data }: { id: string; data: PolicyFormData }) => {
+      if (isSystemSettingKey(data.name.trim())) {
+        throw new Error("Nome reservado: esta chave e do sistema e nao pode virar politica.");
+      }
+      // Le o valor atual e mescla: as chaves que a tela nao conhece
+      // (blur_sensitive, enabled, interval_minutes...) precisam sobreviver.
+      const { data: current, error: readError } = await supabase
+        .from("monitoring_settings")
+        .select("setting_value")
+        .eq("id", id)
+        .maybeSingle();
+      if (readError) throw readError;
+      const existing = (current?.setting_value || {}) as Record<string, unknown>;
       const settingData = {
         setting_key: data.name,
         description: data.description,
         setting_value: {
+          ...existing,
           screenshot_interval: data.screenshot_interval,
           activity_tracking: data.activity_tracking,
           app_tracking: data.app_tracking,
