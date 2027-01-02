@@ -197,6 +197,61 @@ export function createClient() {
     },
     // get_user_company_id e o unico rpc que _shared/auth usa para o tenant.
     rpc: (fn: string, args?: Record<string, unknown>) => {
+      if (fn === "eventos_receber_desligamento") {
+        // E302: espelha a funcao SQL (migration 20270103130000): recebe o evento do
+        // DP, acha por employees.origem_id, desativa employees.status e
+        // agent_keys.is_active; idempotente por evento_id.
+        const eventoId = String(args?.p_evento_id ?? "");
+        const ids = (args?.p_ids ?? {}) as Row;
+        const recebidos = linhas("e302_eventos_recebidos");
+        const ja = recebidos.find((x) => x.evento_id === eventoId);
+        if (ja && (ja.resultado === "processado" || ja.resultado === "repetido")) {
+          return Promise.resolve({
+            data: { ok: true, resultado: "repetido", employee_id: ja.employee_id },
+            error: null,
+          });
+        }
+        const recusar = (motivo: string, resultado: string) => {
+          recebidos.push({
+            evento_id: eventoId,
+            resultado,
+            motivo,
+            processado_em: new Date().toISOString(),
+          });
+          return Promise.resolve({ data: { ok: false, resultado, motivo }, error: null });
+        };
+        if (!eventoId) return recusar("evento_sem_id", "recusado");
+        if (args?.p_tipo !== "colaborador.desligado")
+          return recusar("tipo_nao_suportado", "recusado");
+        if (args?.p_origem !== "dp") return recusar("origem_nao_autorizada", "recusado");
+        const dpId = String(ids.dp_colaborador_id ?? "").trim();
+        if (!dpId) return recusar("sem_identificador", "recusado");
+        const emp = linhas("employees").find((e) => String(e.origem_id ?? "") === dpId);
+        if (!emp) return recusar("pessoa_nao_encontrada", "pessoa_nao_encontrada");
+        const chamados = (linhas("agent_keys") ?? []).filter(
+          (k) =>
+            k.company_id === emp.company_id && k.employee_name === emp.name && k.is_active === true
+        );
+        chamados.forEach((k) => {
+          k.is_active = false;
+        });
+        emp.status = "inactive";
+        recebidos.push({
+          evento_id: eventoId,
+          resultado: "processado",
+          employee_id: emp.id,
+          processado_em: new Date().toISOString(),
+        });
+        return Promise.resolve({
+          data: {
+            ok: true,
+            resultado: "processado",
+            employee_id: emp.id,
+            agent_keys_desativadas: chamados.length,
+          },
+          error: null,
+        });
+      }
       if (fn === "aceite_captura_vigente") {
         if (state.aceiteRpcErro)
           return Promise.resolve({ data: null, error: { message: state.aceiteRpcErro } });
