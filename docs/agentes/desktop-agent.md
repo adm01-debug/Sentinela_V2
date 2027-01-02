@@ -29,7 +29,7 @@ agenda (`20261221120000_limpezas_automaticas_fora_da_agenda.sql`), entao a grava
 - `renderer/recording-capture.html` - captura de fato (`getUserMedia` + `MediaRecorder`, WebM VP8, 800
   kbps, 8 fps, 1280x720). Precisa ser renderer porque essas APIs nao existem no processo principal.
 - Trecho padrao de 60 s (`RECORDING_SEGMENT_SECONDS`): uma queda do agente perde no maximo um trecho.
-- Sessao morta no servidor (404/409 - o cron `expire-recordings` fecha `recording` parada ha 15 min) faz
+- Sessao morta no servidor (404/409 - o cron `expire-recordings` fecha `recording` parada ha 15 min, e continua agendado mesmo com o resto fora da agenda) faz
   o agente descartar o id e abrir sessao nova, em vez de ficar preso.
 - O colaborador e avisado por notificacao do sistema na primeira gravacao e o tooltip do tray passa a
   mostrar "(tela gravada)" enquanto durar.
