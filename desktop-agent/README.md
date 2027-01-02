@@ -16,10 +16,9 @@ Agente nativo de monitoramento para Windows, macOS e Linux, construído com Elec
 - **Visão ao vivo** - O administrador acompanha a tela em tempo real (`/agents/:agentId/live`), com
   consentimento do colaborador na tela
 - **Arquivos** - Observa cópia/colagem e transferência de arquivos para aplicar a política de DLP
+- **Ícone sempre visível** - O agente mostra o ícone na bandeja enquanto está aberto; não existe modo oculto
 
 ## Requisitos e aviso na tela
-
-O agente tem sempre o ícone na bandeja enquanto está aberto: não existe modo oculto.
 
 
 - Windows 10/11, macOS 12+ ou Linux x86_64 (deb, AppImage)
@@ -42,7 +41,7 @@ npm run build
 
 Gera instalador `.exe` em `release/`.
 
-## Instala??o silenciosa (Enterprise)
+## Instalação silenciosa (Enterprise)
 
 ```bash
 sentinela-agent-setup.exe /S
