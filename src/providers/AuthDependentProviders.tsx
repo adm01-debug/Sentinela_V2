@@ -26,7 +26,7 @@ export const AuthDependentProviders = ({ children }: { children: ReactNode }) =>
 
   return (
     <TooltipProvider delayDuration={200}>
-      <FeatureFlagsProvider>
+      <FeatureFlagsProvider key={user?.id ?? "anon"}>
         <PermissionsProvider role={resolveRole(user?.role)}>
           <TenantThemeProvider>
             <SecurityProvider>
