@@ -5,6 +5,10 @@ import React from "react";
 import { PontoNoDp, getDpPontoUrl, DP_PONTO_URL_PADRAO } from "@/components/ponto/PontoNoDp";
 import TimeClockPage from "@/pages/TimeClockPage";
 import TimesheetsPage from "@/pages/TimesheetsPage";
+import AttendancePage from "@/pages/AttendancePage";
+import HoursTrackingPage from "@/pages/HoursTrackingPage";
+import CalendarPage from "@/pages/CalendarPage";
+import { getRouteName } from "@/constants/route-names";
 
 const { tabelas } = vi.hoisted(() => ({ tabelas: {} as Record<string, unknown> }));
 
@@ -144,6 +148,9 @@ describe("E661 - ponto somente no Departamento Pessoal", () => {
 
     it("mostra o aviso do DP, o link e o quadro de status com o historico", async () => {
       renderPage(<TimeClockPage />);
+      expect(
+        await screen.findByRole("heading", { name: "Quadro de ponto (histórico)" })
+      ).toBeInTheDocument();
       await waitFor(() => expect(screen.getByText("Ana Souza")).toBeInTheDocument());
       expect(screen.getByTestId("ponto-no-dp")).toBeInTheDocument();
       expect(screen.getByRole("link", { name: /Abrir o ponto no DP/i })).toBeInTheDocument();
@@ -207,5 +214,24 @@ describe("E661 - ponto somente no Departamento Pessoal", () => {
       );
       expect(screen.queryByRole("button", { name: /Aprovar/i })).not.toBeInTheDocument();
     });
+  });
+
+  it("o menu e o titulo de /time-clock nao prometem registrar ponto", () => {
+    expect(getRouteName("/time-clock", (k) => k)).toBe("Quadro de ponto (histórico)");
+  });
+
+  it.each([
+    ["/attendance", AttendancePage],
+    ["/hours-tracking", HoursTrackingPage],
+    ["/calendar", CalendarPage],
+  ])("%s avisa que o ponto e no DP, com link e sem botao de registrar", async (_rota, Pagina) => {
+    renderPage(<Pagina />);
+
+    const link = await screen.findByRole("link", { name: "Abrir o ponto no DP" });
+    expect(link).toHaveAttribute("href", DP_PONTO_URL_PADRAO);
+    expect(screen.getByTestId("ponto-no-dp")).toHaveTextContent("somente leitura");
+    expect(
+      screen.queryByRole("button", { name: /registrar|bater|entrada|sa[ií]da/i })
+    ).not.toBeInTheDocument();
   });
 });

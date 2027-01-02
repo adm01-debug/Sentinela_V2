@@ -219,7 +219,7 @@ function TimeClockPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Ponto Digital"
+        title="Quadro de ponto (histórico)"
         description="Histórico, somente leitura. O registro de ponto agora é feito no Departamento Pessoal."
         showBackButton={false}
       />

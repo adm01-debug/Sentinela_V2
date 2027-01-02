@@ -23,7 +23,7 @@ export const ROUTE_NAMES: Record<string, RouteName> = {
   "/activities": { key: "nav.activities", name: "Atividades" },
   "/activities/timeline": { name: "Linha do tempo" },
   "/monitoring": { key: "nav.monitoring", name: "Monitoramento" },
-  "/time-clock": { name: "Registro de ponto" },
+  "/time-clock": { name: "Quadro de ponto (histórico)" },
   "/projects": { name: "Projetos e tarefas" },
   "/timesheets": { name: "Folhas de ponto" },
   "/attendance": { key: "nav.attendance", name: "Assiduidade" },
