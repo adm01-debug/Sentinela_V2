@@ -51,7 +51,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/EmptyStates";
-import { DataError } from "@/components/ui/DataState";
+import { DataError } from "@/components/EmptyStates";
 import {
   RateLimitOverride,
   RateLimitOverrideInput,
@@ -286,11 +286,11 @@ export default function RateLimitDashboardPage() {
         actions={
           <div className="flex gap-2">
             <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing}>
-              <RefreshCw className={`mr-2 h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
               Atualizar
             </Button>
             <Button onClick={openCreate}>
-              <Plus className="mr-2 h-4 w-4" />
+              <Plus className="h-4 w-4" />
               Novo limite
             </Button>
           </div>
@@ -455,7 +455,7 @@ export default function RateLimitDashboardPage() {
             </CardDescription>
           </div>
           <Button variant="outline" onClick={openCreateOverride}>
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="h-4 w-4" />
             Novo override
           </Button>
         </CardHeader>
@@ -800,7 +800,7 @@ export default function RateLimitDashboardPage() {
               Cancelar
             </Button>
             <Button onClick={handleSubmit} disabled={!canSubmit || isUpdating || isCreating}>
-              {(isUpdating || isCreating) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {(isUpdating || isCreating) && <Loader2 className="h-4 w-4 animate-spin" />}
               {editing ? "Salvar" : "Criar"}
             </Button>
           </DialogFooter>
@@ -901,7 +901,7 @@ export default function RateLimitDashboardPage() {
               onClick={handleSubmitOverride}
               disabled={!canSubmitOverride || isSavingOverride}
             >
-              {isSavingOverride && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSavingOverride && <Loader2 className="h-4 w-4 animate-spin" />}
               {editingOverride ? "Salvar" : "Criar"}
             </Button>
           </DialogFooter>

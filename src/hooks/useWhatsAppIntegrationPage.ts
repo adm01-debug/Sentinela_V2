@@ -2,6 +2,7 @@ import { useState, useCallback, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { ehEnvioRealWhatsApp } from "@/lib/registroDeEnvioReal";
 
 export interface WhatsAppConfig {
   id: string;
@@ -106,6 +107,9 @@ export function useWhatsAppIntegrationPage() {
       let query = supabase
         .from("whatsapp_message_logs")
         .select("*")
+        // So envio com id do provedor: sem ele a linha e registro antigo, de
+        // antes do gravador, e a empresa pode nunca ter recebido (E022).
+        .not("whatsapp_message_id", "is", null)
         .order("created_at", { ascending: false })
         .limit(100);
 
@@ -115,16 +119,18 @@ export function useWhatsAppIntegrationPage() {
 
       const { data, error } = await query;
       if (error) throw error;
-      return (data || []).map((m) => ({
-        id: m.id,
-        to: m.recipient_number,
-        from: "",
-        type: m.message_type as WhatsAppMessage["type"],
-        content: m.message_content || "",
-        status: m.status as WhatsAppMessage["status"],
-        created_at: m.created_at,
-        error_message: m.error_message || undefined,
-      })) as WhatsAppMessage[];
+      return (data || [])
+        .filter((m) => ehEnvioRealWhatsApp(m.whatsapp_message_id))
+        .map((m) => ({
+          id: m.id,
+          to: m.recipient_number,
+          from: "",
+          type: m.message_type as WhatsAppMessage["type"],
+          content: m.message_content || "",
+          status: m.status as WhatsAppMessage["status"],
+          created_at: m.created_at,
+          error_message: m.error_message || undefined,
+        })) as WhatsAppMessage[];
     },
   });
 

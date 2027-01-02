@@ -63,13 +63,11 @@ export default function FeatureFlagsPage() {
         actions={
           <div className="flex gap-2">
             <Button variant="outline" onClick={page.refetch} disabled={page.isLoading}>
-              <RefreshCw
-                className={page.isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"}
-              />
+              <RefreshCw className={page.isLoading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
               Atualizar
             </Button>
             <Button onClick={page.openCreate}>
-              <Plus className="mr-2 h-4 w-4" />
+              <Plus className="h-4 w-4" />
               Nova flag
             </Button>
           </div>
@@ -305,7 +303,7 @@ export default function FeatureFlagsPage() {
               Cancelar
             </Button>
             <Button onClick={page.handleSubmit} disabled={page.isSaving}>
-              {page.isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {page.isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               {page.editing ? "Salvar" : "Criar flag"}
             </Button>
           </DialogFooter>

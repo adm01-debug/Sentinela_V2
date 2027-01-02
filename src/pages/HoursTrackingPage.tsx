@@ -24,6 +24,7 @@ import {
 } from "recharts";
 import { useChartColors } from "@/hooks/useChartColors";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PontoNoDp } from "@/components/ponto/PontoNoDp";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -151,7 +152,7 @@ function HoursTrackingPage() {
     <div className="space-y-6">
       <PageHeader
         title="Tracking de Horas"
-        description="Visualização detalhada de horas trabalhadas"
+        description="Histórico de horas trabalhadas (somente leitura). O registro de ponto agora é feito no Departamento Pessoal."
         showBackButton={false}
         actions={
           <Select value={period} onValueChange={setPeriod}>
@@ -166,6 +167,8 @@ function HoursTrackingPage() {
           </Select>
         }
       />
+
+      <PontoNoDp />
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">

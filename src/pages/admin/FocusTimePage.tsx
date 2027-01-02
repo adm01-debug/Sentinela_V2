@@ -22,7 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { diaLocal, useFocusBlocks, useFocusTime } from "@/hooks/useFocusTime";
 import { useToast } from "@/hooks/use-toast";
 import { formatPercent } from "@/lib/utils/number";

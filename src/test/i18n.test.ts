@@ -1,4 +1,6 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import i18n from "@/i18n";
 
 describe("Internationalization (i18n)", () => {
@@ -125,6 +127,15 @@ describe("Internationalization (i18n)", () => {
       expect(i18n.t("nav.employees")).toBe("Dipendenti");
     });
 
+    it("preferred-language=en-US abre em portugu\u00eas", async () => {
+      localStorage.setItem("preferred-language", "en-US");
+      vi.resetModules();
+      const recarregado = (await import("@/i18n")).default;
+      expect(recarregado.language).toBe("pt-BR");
+      expect(recarregado.t("common.save")).toBe("Salvar");
+      localStorage.removeItem("preferred-language");
+    });
+
     it("defaults to pt-BR", () => {
       expect(i18n.t("common.save")).toBe("Salvar");
       expect(i18n.t("nav.employees")).toBe("Funcionários");
@@ -213,5 +224,19 @@ describe("Internationalization (i18n)", () => {
       const bundle = i18n.getResourceBundle("pt-BR", "translation");
       expect(Object.keys(bundle.header).length).toBeGreaterThanOrEqual(10);
     });
+  });
+});
+
+describe("E032 - interface so em portugues", () => {
+  it("o cabecalho nao oferece seletor de idioma", () => {
+    const header = readFileSync(resolve(__dirname, "../components/Header.tsx"), "utf8");
+    expect(header).not.toMatch(/LanguageSwitcher/);
+  });
+
+  it("o componente e as 6 traducoes continuam no repositorio", () => {
+    expect(existsSync(resolve(__dirname, "../components/LanguageSwitcher.tsx"))).toBe(true);
+    for (const l of ["pt", "en", "es", "fr", "de", "it"]) {
+      expect(existsSync(resolve(__dirname, `../i18n/locales/${l}.json`))).toBe(true);
+    }
   });
 });

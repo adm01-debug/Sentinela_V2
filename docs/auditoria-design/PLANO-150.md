@@ -2771,3 +2771,50 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Separar as configurações do Slack da Auditoria de Escalações (aba ou página de Integrações)
 - Paginar ou virtualizar listas de 100 a 200 itens em Alertas, Violações e Escalações
 - Aberta em 2026-12-31: medida. As classes sem uso (glass-heavy, glow-sm, hover-lift, animate-pulse-slow) nao existem mais; `elevation-2/3` e `glow-lg` aparecem so como variavel CSS no uso real (`var(--elevation-2)`, `shadow-[var(--elevation-2)]`) e o CSS ainda serve card.tsx e button.tsx. Falta o resto do aceite: varrer e remover as variaveis e animacoes que nenhuma tela usa.
+
+## Confer?ncia em produ??o
+
+Medida em 2027-01-01 00:35 UTC (Bras?lia, 31/12 21:35), sem alterar as 150 marca??es acima.
+
+**Integra??o conferida:** `#1045` `d13258fa1`, `#1050` `5b177e16d`, `#1058` `5a686f946` e `#1063` `9241dc6c8` est?o na main (`git merge-base --is-ancestor` ? ok nos quatro). `docs/auditoria-design/PLANO-150.md` n?o tem item aberto (`grep -c` de colchete-espa?o-colchete = 0).
+
+**Origem #904 a #916:** as 13 est?o MERGED (26/12); nenhuma ? de interface aberta.
+
+**Produ??o:** `https://sentinela-v2.vercel.app` responde **HTTP 503**. O ?ltimo deployment de Production ? `350a3ec6a` (2027-01-01T03:21Z) e o estado dele ? `failure`. O projeto est? `DEPLOYMENT_PAUSED` (AGENTS.md:39) por decis?o do dono ? n?o religamos. Enquanto isso, a confer?ncia tela a tela **n?o pode ser medida** (n?o ? "ok").
+
+### Telas alteradas pela #1045 (rota em `src/routes/AppRoutes.tsx`)
+
+| Tela                                                   | Rota                   | PR            | Esperado            | Visto                                                        | Resultado           |
+| ------------------------------------------------------ | ---------------------- | ------------- | ------------------- | ------------------------------------------------------------ | ------------------- |
+| Dashboard (WelcomeBanner, DashboardSkeleton)           | `/dashboard`           | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Settings (SettingsAuditLog)                            | `/settings`            | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Seguran?a administrativa (AdminSecurityPage)           | `/admin/security`      | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Ponto / Timesheets (TimesheetsPage)                    | `/timesheets`          | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| DLP ? Pol?ticas (DLPPoliciesPage)                      | `/admin/dlp/policies`  | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| DLP ? Incidentes (DLPIncidentsPage)                    | `/admin/dlp/incidents` | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Forense (ForensicsPage)                                | `/admin/forensics`     | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Ciberamea?as (ThreatIntelPage)                         | `/admin/threat-intel`  | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| EDR (EdrConsolesPage)                                  | `/admin/edr`           | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Componentes comuns (Header, LoadingSpinner, constants) | global                 | #1045         | padr?o visual       | n?o medido: HTTP 503                                         | bloqueada pela E091 |
+| Tokens de eleva??o (index.css)                         | global                 | #1050 / #1063 | tokens sem uso fora | conferido no c?digo: s? vari?veis CSS, como a linha de 31/12 | ok no c?digo        |
+
+**Rotas removidas por essas PRs:** nenhuma (`gh pr diff` de #1045, #1050, #1058 e #1063 n?o tem linha `-` com `Route`/`path=`).
+
+**Lacuna de dom?nio:** n?o h? regra de quais telas cada papel v?; a confer?ncia logada depende de acesso de leitura (ainda n?o h?) e do site no ar.
+
+### Remedi??o 2027-01-01 12:36 UTC (Bras?lia 09:36) ? mesma confer?ncia, sem alterar as 150 marca??es
+
+- **Integra??o:** `#1045` (`d13258fa1`), `#1050` (`5b177e16d`), `#1058` (`5a686f946`) e `#1063` (`9241dc6c8`) continuam ancestrais da `main` (`c9d070840`); #904 a #916 tamb?m.
+- **Produ??o:** `curl -sS -o /dev/null -w "%{http_code}"` ? **503**, header `x-vercel-error: DEPLOYMENT_PAUSED`. ?ltimo deployment em Production: `9004897042` (`c9d070840`, 2027-01-01T12:28Z), estado `failure` (2027-01-01T12:28:39Z); run `53138474857` vermelho na `main` (`Performance`), sem rela??o com estas PRs.
+- **Telas:** a tabela acima segue valendo ? todas as telas alteradas pela #1045 e a linha global de tokens (#1050/#1063) permanecem bloqueadas pela pausa; a confer?ncia logada depende de o site voltar ao ar e de acesso de leitura autorizado (n?o h?).
+- **Rotas removidas:** nenhuma nas quatro PRs integradas (diff sem `-` com `<Route`/`path=`/`to=`) e nenhuma nas PRs #904 a #916 (diffs de 26/12 n?o mexem em `AppRoutes.tsx`/`routes.ts`).
+
+### Remedição 2027-01-01 23:30Z (Brasília 20:30) — medição nova, sem alterar as 150 marcações
+
+- **Integração:** #1045 (`d13258fa1`), #1050 (`5b177e16d`), #1058 (`5a686f946`) e #1063 (`9241dc6c8`) são ancestrais da main `7cc2db9a2` (`git merge-base --is-ancestor`: 4/4 ok). Origem #904 a #916: 13 de 13 integradas, 0 fechadas sem merge, 0 de interface abertas.
+- **Plano:** 300 marcações de concluído e nenhuma em aberto (o número subiu de 150 para 300; esta conferência não alterou nenhuma delas).
+- **Produção:** `curl` → **503** com `X-Vercel-Error: DEPLOYMENT_PAUSED`. Último deployment em Production: 9014029754, SHA `7cc2db9a2`, criado 2027-01-01T23:22:15Z, estado `failure`. O run de Deploy 53215651626 tem `migrate=success`, `deploy-functions=success` e só `verify-production-deploy=failure`; o de banco no ar mediu banco 208/208 e funções 65/65, ou seja, o conteúdo da main está aplicado, mas o site continua pausado.
+- **Telas:** a tabela acima segue valendo: 9 telas/grupos da #1045 continuam **não medidas**, bloqueadas pela pausa da Vercel (E091). A linha de tokens (index.css) foi conferida no código e não teve regressão.
+- **#1058:** não é de interface — é a devolução da porta 360 da E319 (edge function e migration `20270101010000`); nada a conferir em tela.
+- **Rotas removidas:** nenhuma nas quatro PRs integradas e nenhuma nas #904 a #916 (diffs sem linha `-` com `<Route`, `path=` ou `to=`).
+- **Lacuna de domínio mantida:** não há regra de quais telas cada papel vê; a conferência logada depende de o site voltar ao ar e de acesso de leitura autorizado, que não existe.

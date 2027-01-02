@@ -7,7 +7,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | ID | Item | Tipo | Etapas ou destino |
 | --- | --- | --- | --- |
 | IN-0015 | INTEGRATIONS nega Teams e Jira e não cita SIEM, EDR nem… | 📄 | E183 |
-| IT-0003 | Seletor oferece 6 idiomas, mas só 8 de 128 páginas são… | ❔ | E032 · D26 |
+| IT-0003 | Seletor oferece 6 idiomas, mas só 8 de 128 páginas são… | RESOLVIDO (E032) | E032 · caminho seguro D26 |
 | KU-0011 | Guia de Kubernetes diz que o chart Helm não tem template; ele… | 📄 | E011 |
 | KU-0013 | Infraestrutura de referência sem uso: terraform inválido, k8s… | 🟦 | E189 · D23 |
 | LB-0003 | Linha de base mistura estado atual e histórico e afirma números… | 📄 | E008 |
@@ -94,7 +94,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | LB-1884 | Contagens e fatos técnicos vencidos nos documentos que o agente… | 📄 | E009, E182 |
 | LB-1955 | OCR em nuvem responde 503: falta a chave do provedor de IA | 🔑 | E097 · D21 |
 | LB-1963 | Escolher região de dados (BR, US, EU) não muda onde nada é… | 🟨 | E034 · D27 |
-| LB-1965 | Seis idiomas cobrem só menu e poucas partes; o resto fica em… | 📄 | E032 · D26 |
+| LB-1965 | Seis idiomas cobrem só menu e poucas partes; o resto fica em… | RESOLVIDO (E032) | E032 · caminho seguro D26 |
 | LB-1969 | Recursos corporativos prontos sem nenhuma empresa configurada | ❔ | E149 · D39 |
 | LB-1973 | SLA promete 99,99% e nada mede a disponibilidade | ❌ | E036 · D31 |
 | LB-1996 | Retrato do banco não mostra 4 funções; Mineração de processos… | ⚠️ | E154 |
@@ -193,7 +193,7 @@ Continuação de [matriz_rastreabilidade.md](matriz_rastreabilidade.md), onde es
 | PI-0225a | Matriz de permissões protege só 2 rotas; 57 usam o guard de… | 🟨 | E042 · D13 |
 | PI-0225b | Guard de rota em equipe, departamentos e contratos a conferir | ⚠️ | E042 · D13 |
 | PI-0226 | Cerca geográfica não tem como receber funcionário; a contagem… | 🟨 | E144 · D09 |
-| PI-0227 | Seletor oferece 6 idiomas, mas só 18 de 356 telas e componentes… | 🟨 | E032 · D26 |
+| PI-0227 | Seletor oferece 6 idiomas, mas só 18 de 356 telas e componentes… | RESOLVIDO (E032) | E032 · caminho seguro D26 |
 | PI-0228 | Progresso do checklist inicial fica só no navegador | ❌ | E150 |
 | PI-0229 | Impressão digital de documento (DLP) não aceita PDF nem DOCX | ❌ | E102 |
 | PI-0241 | useCurrentUserPermissions e `get_user_permissions` reais, mas sem… | 🟦 | E041 |

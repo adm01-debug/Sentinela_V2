@@ -30,7 +30,7 @@ import {
 import { ViolationTimelineDialog } from "@/components/violations/ViolationTimelineDialog";
 import { ViolationsByEmployeeChart } from "@/components/ViolationsByEmployeeChart";
 import { EmployeeViolationsRanking } from "@/components/EmployeeViolationsRanking";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -54,7 +54,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useViolationsPage, type ViolationStatus } from "@/hooks/useViolationsPage";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { DataError } from "@/components/ui/DataState";
+import { DataError } from "@/components/EmptyStates";
 import { TrendIndicator } from "@/components/ui/TrendIndicators";
 import { RichTextEditor } from "@/components/ui/RichTextEditor";
 import { StaleDataIndicator } from "@/components/ui/StaleDataIndicator";
@@ -225,7 +225,7 @@ export default function ViolationsPage() {
               onClick={() => void atualizarLista()}
               disabled={isLoading}
             >
-              <RefreshCw className={`mr-1 h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
               Atualizar
             </Button>
             <h1 className="text-2xl font-bold">Violações de Segurança</h1>
@@ -289,7 +289,7 @@ export default function ViolationsPage() {
           <div className="flex justify-end">
             <CollapsibleTrigger asChild>
               <Button variant="outline" size="sm" className="">
-                <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
+                <BarChart3 className="h-4 w-4" /> Gráficos
               </Button>
             </CollapsibleTrigger>
           </div>
@@ -531,7 +531,7 @@ export default function ViolationsPage() {
                     onClick={() => setIsBulkResolveOpen(true)}
                     disabled={isBulkResolving}
                   >
-                    {isBulkResolving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {isBulkResolving && <Loader2 className="h-4 w-4 animate-spin" />}
                     Resolver em lote
                   </Button>
                 </div>
