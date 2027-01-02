@@ -26,9 +26,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-02 13:20:00 | succeeded | 0.02 | 1 row |
 | 2027-01-02 12:20:00 | succeeded | 0.03 | 1 row |
 | 2027-01-02 11:20:00 | succeeded | 0.03 | 1 row |
-| 2027-01-02 10:20:00 | succeeded | 0.03 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -51,9 +51,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-02 13:27:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 13:22:00 | succeeded | 0.02 | 1 row |
 | 2027-01-02 13:17:00 | succeeded | 0.02 | 1 row |
-| 2027-01-02 13:12:00 | succeeded | 0.04 | 1 row |
-| 2027-01-02 13:07:00 | succeeded | 0.07 | 1 row |
 
 
 ## 46 · vigia-indicadores-360-hourly
