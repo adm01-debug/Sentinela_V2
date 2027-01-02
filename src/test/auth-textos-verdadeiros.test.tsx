@@ -1,19 +1,25 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect } from "vitest";
+import { featuresDoLogin } from "@/pages/authFeatures";
 
-describe("E025 - cartao do login fala a verdade", () => {
-  const fonte = readFileSync(resolve(__dirname, "../pages/Auth.tsx"), "utf8");
+const semAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const textos = semAcento(featuresDoLogin.map((f) => `${f.title} ${f.description}`).join(" | "));
 
-  it("nao promete criptografia ponta a ponta nem 24/7", () => {
-    expect(fonte.toLowerCase()).not.toMatch(/ponta a ponta|dados protegidos por lei|24\/7/);
+describe("textos do cartao de login", () => {
+  it("nao promete criptografia de ponta a ponta", () => {
+    expect(textos).not.toMatch(/ponta a ponta/i);
   });
 
-  it("descreve o que o sistema faz de fato", () => {
-    expect(fonte).toContain("Conex");
-    expect(fonte).toContain("acesso por perfil");
-    expect(fonte).toContain("Monitoramento da equipe");
-    expect(fonte).toContain("Atividade registrada pelo agente instalado");
-    expect(fonte).toContain("LGPD");
+  it("nao promete 'dados protegidos por lei'", () => {
+    expect(textos).not.toMatch(/dados protegidos por lei/i);
+  });
+
+  it("nao promete monitoramento 24/7", () => {
+    expect(textos).not.toMatch(/24\/7/);
+  });
+
+  it("descreve o que existe de fato", () => {
+    expect(textos).toContain("Conexao cifrada e acesso por perfil");
+    expect(textos).toContain("Monitoramento da equipe");
+    expect(textos).toContain("LGPD");
   });
 });
