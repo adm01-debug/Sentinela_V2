@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `430ddf61c5` · branch `main` · 2027-01-02 13:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f72a32eb6` · branch `main` · 2027-01-02 13:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3352,7 +3352,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2848 testes em 255 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2849 testes em 255 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3483,6 +3483,7 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/button-loading.test.tsx` | 6 | ButtonLoading · mostra o texto de processamento junto com o spinner · usa  · paginas sem spinner montado a mao no botao … |
 | `src/hooks/__tests__/useAlert.test.tsx` | 6 | useAlert · mostra o alerta e o remove sozinho ao fim da duracao · duracao zero mantem o alerta na tela ate ser dispensado · descartar antes do prazo cancela o timer pendente … |
 | `src/hooks/__tests__/useEmployeeViolations.test.tsx` | 6 | useEmployeeViolations · filtra security_violations pelo nome do colaborador · não consulta enquanto o nome do colaborador não chegou · propaga o erro da RLS em vez de fingir lista vazia … |
+| `src/hooks/__tests__/useForensicTimeline.test.tsx` | 6 | useForensicTimeline · junta as cinco fontes em ordem cronologica decrescente · devolve as falhas das fontes quando todas negam acesso · sem nome do colaborador consulta so as duas trilhas de cadastro … |
 | `src/pages/__tests__/Employees.test.tsx` | 6 | EmployeesPage · renders correctly · navigates to create page on button click · abre o dialog de edicao quando isEditOpen esta ligado … |
 | `src/services/__tests__/webhookService.test.ts` | 6 | webhookService · testWebhook envia event_type porque a edge recusa sem ele · testWebhook devolve o resultado da entrega · testWebhook troca a mensagem generica pelo motivo que a edge devolveu … |
 | `src/test/browser-push-card.test.tsx` | 6 | BrowserPushCard · avisa quando o navegador nao suporta push e deixa o switch desabilitado · avisa quando a chave VAPID publica nao esta configurada · bloqueia a ativacao quando a permissao esta negada … |
@@ -3506,7 +3507,6 @@ _nenhum item encontrado_
 | `src/components/__tests__/StatCard.valor-exato.test.tsx` | 5 | StatCard — valor exato depois da contagem · %s termina como %s · nunca passa do alvo no meio da contagem · leitor de tela recebe o valor final e nao cada quadro … |
 | `src/components/ui/__tests__/input.test.tsx` | 5 | Input · nao apaga o que se digita quando a tela so informa o valor no primeiro render · mostra o valor salvo que a tela informa · esvazia o campo pelo botao de limpar mesmo sem value … |
 | `src/hooks/__tests__/useActivityTimeline.test.tsx` | 5 | useActivityTimeline · le do settings_audit_log, nao do activity_logs obsoleto · filtra pelo colaborador e por entity_type employees · com data, recorta o dia inteiro no fuso de Sao Paulo … |
-| `src/hooks/__tests__/useForensicTimeline.test.tsx` | 5 | useForensicTimeline · junta as cinco fontes em ordem cronologica decrescente · devolve as falhas das fontes quando todas negam acesso · sem nome do colaborador consulta so a trilha de cadastro … |
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 5 | useLocalStorage · usa o valor inicial quando a chave nao existe · le o valor ja gravado no localStorage · grava no localStorage e atualiza o estado … |
 | `src/lib/__tests__/sentry-itens.test.ts` | 5 | Sentry: o que sai pela rede · código de link, Referer e query não saem · rótulo de elemento não sai no clique nem no span; usuário só com id · objeto lançado, linha do banco, arquivo e campos de segredo … |
 | `src/lib/__tests__/uebaLevels.test.ts` | 5 | uebaLevels - cada nivel de risco tem cor propria · medium e high nao compartilham a mesma cor (E085: fonte unica de severidade) · low usa o tom neutro e nao o verde, igual a fonte unica de severidade · as quatro cores sao distintas entre si … |
