@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 13:56 UTC
+
+- **edge functions** alterado (65): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `edr-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `indicadores-360`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification` … (+25)
+
 ## 2027-01-02 13:46 UTC
 
 - **edge functions** alterado (65): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `edr-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `indicadores-360`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification` … (+25)

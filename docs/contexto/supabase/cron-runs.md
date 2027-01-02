@@ -51,9 +51,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-02 13:52:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 13:47:00 | succeeded | 0.02 | 1 row |
 | 2027-01-02 13:42:00 | succeeded | 0.02 | 1 row |
-| 2027-01-02 13:37:00 | succeeded | 0.02 | 1 row |
-| 2027-01-02 13:32:00 | succeeded | 0.08 | 1 row |
 
 
 ## 46 · vigia-indicadores-360-hourly
