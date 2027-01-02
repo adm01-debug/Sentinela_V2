@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6b51af8adeea1252d81e02a203fc55c90260499a",
+  "sha": "43c5f4e08aa109b84a3a2bf968fcfc13215b1464",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-02 14:02 UTC",
+  "generated_at": "2027-01-02 14:06 UTC",
   "files_total": 2582,
   "code_files": 1891,
-  "code_lines": 288072
+  "code_lines": 288125
  },
  "version": "1.3.2",
- "facts_hash": "b71f7d6d7f143bde",
+ "facts_hash": "024c030589e76824",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41700,7 +41700,7 @@
   {
    "module": "supabase/functions",
    "files": 342,
-   "lines": 53516,
+   "lines": 53569,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -135365,7 +135365,7 @@
   },
   "supabase/functions/check-geofence/index.ts": {
    "path": "supabase/functions/check-geofence/index.ts",
-   "lines": 314,
+   "lines": 324,
    "tables": [
     {
      "table": "employees",
@@ -138164,7 +138164,7 @@
   },
   "supabase/functions/ocr-screenshot/index.ts": {
    "path": "supabase/functions/ocr-screenshot/index.ts",
-   "lines": 363,
+   "lines": 366,
    "exports": [
     "function handleRequest"
    ],
@@ -138685,7 +138685,7 @@
   },
   "supabase/functions/process-violation-alert/index.ts": {
    "path": "supabase/functions/process-violation-alert/index.ts",
-   "lines": 504,
+   "lines": 512,
    "tables": [
     {
      "table": "employees",
@@ -138809,7 +138809,7 @@
   },
   "supabase/functions/process-violation-alert/violationRules.ts": {
    "path": "supabase/functions/process-violation-alert/violationRules.ts",
-   "lines": 128,
+   "lines": 141,
    "exports": [
     "const EMPLOYEE_NAME_MAX",
     "function nomeExibicao",
@@ -138818,7 +138818,8 @@
     "function deveNotificarPorEmail",
     "function destinatariosValidos",
     "function deveMarcarComoNotificada",
-    "function webhookCobreEmpresa"
+    "function webhookCobreEmpresa",
+    "function respostaDeEnvioConfirmou"
    ],
    "status_values": [
     {
@@ -138849,7 +138850,7 @@
   },
   "supabase/functions/process-violation-alert/violationRules_test.ts": {
    "path": "supabase/functions/process-violation-alert/violationRules_test.ts",
-   "lines": 102,
+   "lines": 121,
    "side_effects": [
     "notify_critical",
     "notify_high",
@@ -143965,10 +143966,23 @@
   }
  },
  "git": {
-  "sha": "6b51af8adeea1252d81e02a203fc55c90260499a",
+  "sha": "43c5f4e08aa109b84a3a2bf968fcfc13215b1464",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "43c5f4e08",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(e024): gestor só é avisado quando o webhook confirma a entrega (#1125)",
+    "files": [
+     "supabase/functions/check-geofence/index.ts",
+     "supabase/functions/ocr-screenshot/index.ts",
+     "supabase/functions/process-violation-alert/index.ts",
+     "supabase/functions/process-violation-alert/violationRules.ts",
+     "supabase/functions/process-violation-alert/violationRules_test.ts"
+    ]
+   },
    {
     "sha": "6b51af8ad",
     "date": "2027-01-02",
@@ -144478,22 +144492,6 @@
     "files": [
      "src/components/StatCard.tsx",
      "src/components/__tests__/StatCard.valor-exato.test.tsx"
-    ]
-   },
-   {
-    "sha": "6e0ff8240",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(security): limpar o HTML do relatorio e desconectar os outros aparelhos (#1083)",
-    "files": [
-     "package-lock.json",
-     "package.json",
-     "src/hooks/useSessionManager.ts",
-     "src/lib/sanitizeHtml.ts",
-     "src/pages/ReportDetailPage.tsx",
-     "src/pages/WhatsAppIntegrationPage.tsx",
-     "src/test/sanitize-html.test.ts",
-     "src/test/session-devices.test.tsx"
     ]
    }
   ],
