@@ -34,6 +34,7 @@ export function useMetrics(configs: MetricConfig[], dateRange?: { from: Date; to
       } catch (e) { logger.error(`Metric ${config.name} failed:`, e); }
     }
     setMetrics(results);
+    setIsLoading(false);
   }, [configs, dateRange]);
 
   useEffect(() => { fetchMetrics(); }, [fetchMetrics]);
