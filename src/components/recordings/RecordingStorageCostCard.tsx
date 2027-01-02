@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Skeleton } from '@/components/ui/skeleton';
-import { EmptyState } from '@/components/EmptyState';
-import { Badge } from '@/components/ui/badge';
-import { HardDrive, Coins, Recycle } from 'lucide-react';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
-import { useChartColors } from '@/hooks/useChartColors';
-import { useRecordingStorageCost } from '@/hooks/useRecordingStorageCost';
-import { cn } from '@/lib/utils';
+import { useState } from "react";
+import { HardDrive, Coins, Recycle } from "lucide-react";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/EmptyStates";
+import { Badge } from "@/components/ui/badge";
+import { useChartColors } from "@/hooks/useChartColors";
+import { useRecordingStorageCost } from "@/hooks/useRecordingStorageCost";
+import { cn } from "@/lib/utils";
 import { formatBytes, formatPercent } from "@/lib/utils/number";
 
 const GB = 1024 ** 3;
@@ -21,7 +21,7 @@ function formatGb(bytes: number): string {
 }
 
 function formatBRL(value: number): string {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
 interface RecordingStorageCostCardProps {
@@ -43,7 +43,7 @@ export function RecordingStorageCostCard({ className }: RecordingStorageCostCard
     <Card className={cn(className)}>
       <CardHeader className="gap-2">
         <CardTitle className="flex items-center gap-2">
-          <HardDrive className="h-5 w-5 text-primary" aria-hidden="true" />
+          <HardDrive className="text-primary h-5 w-5" aria-hidden="true" />
           Custo e armazenamento de gravações
         </CardTitle>
         <CardDescription>
@@ -65,18 +65,18 @@ export function RecordingStorageCostCard({ className }: RecordingStorageCostCard
               onChange={(e) => setPrice(Number(e.target.value))}
             />
           </div>
-          <div className="rounded-md border border-border bg-muted/30 p-4">
-            <p className="text-xs text-muted-foreground">Volume ativo</p>
+          <div className="border-border bg-muted/30 rounded-md border p-4">
+            <p className="text-muted-foreground text-xs">Volume ativo</p>
             <p className="text-2xl font-semibold">{formatGb(totals.activeBytes)}</p>
           </div>
-          <div className="rounded-md border border-border bg-muted/30 p-4">
-            <p className="flex items-center gap-1 text-xs text-muted-foreground">
+          <div className="border-border bg-muted/30 rounded-md border p-4">
+            <p className="text-muted-foreground flex items-center gap-1 text-xs">
               <Coins className="h-3 w-3" aria-hidden="true" /> Custo mensal estimado
             </p>
             <p className="text-2xl font-semibold">{formatBRL(totals.monthlyCost)}</p>
           </div>
-          <div className="rounded-md border border-border bg-muted/30 p-4">
-            <p className="flex items-center gap-1 text-xs text-muted-foreground">
+          <div className="border-border bg-muted/30 rounded-md border p-4">
+            <p className="text-muted-foreground flex items-center gap-1 text-xs">
               <Recycle className="h-3 w-3" aria-hidden="true" /> Recuperado por retenção
             </p>
             <p className="text-2xl font-semibold">{formatGb(totals.reclaimedBytes)}</p>
@@ -107,7 +107,7 @@ export function RecordingStorageCostCard({ className }: RecordingStorageCostCard
                       color: colors.foreground,
                     }}
                     formatter={(value, name) =>
-                      name === 'custo' ? formatBRL(Number(value ?? 0)) : `${value} GB`
+                      name === "custo" ? formatBRL(Number(value ?? 0)) : `${value} GB`
                     }
                   />
                   <Bar dataKey="gb" name="gb" fill={colors.primary} radius={[4, 4, 0, 0]} />
@@ -115,16 +115,16 @@ export function RecordingStorageCostCard({ className }: RecordingStorageCostCard
               </ResponsiveContainer>
             </div>
 
-            <ul className="divide-y divide-border rounded-md border border-border">
+            <ul className="divide-border border-border divide-y rounded-md border">
               {usage.map((item) => (
                 <li
                   key={item.companyId}
-                  className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm odd:bg-muted/20 hover:bg-muted/40"
+                  className="odd:bg-muted/20 hover:bg-muted/40 flex flex-wrap items-center justify-between gap-2 p-3 text-sm"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-medium">{item.companyName}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {item.sessions} sessões · {formatGb(item.activeBytes)} ativos ·{' '}
+                    <p className="text-muted-foreground text-xs">
+                      {item.sessions} sessões · {formatGb(item.activeBytes)} ativos ·{" "}
                       {formatGb(item.reclaimedBytes)} liberados
                     </p>
                   </div>

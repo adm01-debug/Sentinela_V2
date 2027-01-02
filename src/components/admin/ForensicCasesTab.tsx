@@ -23,7 +23,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { SEVERITY_BADGE_VARIANT, severityLabel, type BadgeVariant } from "@/lib/severity";
 import {
   CASE_SOURCE_LABEL,
@@ -202,7 +202,7 @@ export function ForensicCasesTab() {
           </div>
           <div className="flex items-end md:col-span-2">
             <Button onClick={abrirCaso} disabled={!podeCriar}>
-              <FolderPlus className="mr-2 h-4 w-4" />
+              <FolderPlus className="h-4 w-4" />
               {criar.isPending ? "Abrindo…" : "Abrir caso"}
             </Button>
           </div>
@@ -240,7 +240,7 @@ export function ForensicCasesTab() {
               size="sm"
               onClick={() => setFiltros({ ...filtros, onlyMine: !filtros.onlyMine })}
             >
-              <UserRound className="mr-1 h-3 w-3" />
+              <UserRound className="h-3 w-3" />
               Meus
             </Button>
             <Button
@@ -248,7 +248,7 @@ export function ForensicCasesTab() {
               size="sm"
               onClick={() => setFiltros({ ...filtros, overdueOnly: !filtros.overdueOnly })}
             >
-              <CalendarClock className="mr-1 h-3 w-3" />
+              <CalendarClock className="h-3 w-3" />
               Atrasados
             </Button>
           </div>

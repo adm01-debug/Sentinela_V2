@@ -7,6 +7,7 @@ import {
   nomeDasVariaveis,
   nomeDoContato,
   paraTexto,
+  situacaoDoColaborador,
 } from "./syncRules.ts";
 
 Deno.test("mascararCpf: formato brasileiro vira 123.***.***-01", () => {
@@ -109,4 +110,18 @@ Deno.test("nomeDoContato devolve null quando nao ha nenhum nome", () => {
 Deno.test("nomeDoContato nao deixa espaco sobrando nem aceita nao-texto", () => {
   assertEquals(nomeDoContato({ first_name: "  Geisa  ", last_name: "  Silva " }), "Geisa Silva");
   assertEquals(nomeDoContato({ full_name: "  Fabiana  " }), "Fabiana");
+});
+
+Deno.test("situacaoDoColaborador: desligado no DP vira inactive em employees", () => {
+  assertEquals(situacaoDoColaborador("desligado"), "inactive");
+  assertEquals(situacaoDoColaborador("Desligado "), "inactive");
+  assertEquals(situacaoDoColaborador(" DESLIGADO"), "inactive");
+});
+
+Deno.test("situacaoDoColaborador: ativo e status desconhecido continuam active", () => {
+  assertEquals(situacaoDoColaborador("ativo"), "active");
+  assertEquals(situacaoDoColaborador("ferias"), "active");
+  assertEquals(situacaoDoColaborador(null), "active");
+  assertEquals(situacaoDoColaborador(undefined), "active");
+  assertEquals(situacaoDoColaborador(""), "active");
 });

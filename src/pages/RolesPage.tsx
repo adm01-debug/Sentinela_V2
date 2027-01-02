@@ -234,7 +234,7 @@ export default function RolesPage() {
                       ))}
                       <div className="flex gap-2 pt-1">
                         <Button size="sm" onClick={save} disabled={bulkUpdate.isPending}>
-                          <Save className="mr-1 h-3.5 w-3.5" />
+                          <Save className="h-3.5 w-3.5" />
                           {bulkUpdate.isPending ? "Salvando..." : "Salvar"}
                         </Button>
                         <Button size="sm" variant="ghost" onClick={cancelEdit}>

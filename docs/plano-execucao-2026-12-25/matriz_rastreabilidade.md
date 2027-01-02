@@ -71,7 +71,7 @@ Tipo: 🟨 parcial, ❌ não iniciado, 🟦 órfão, ⬛ abandonado, ⚠️ não
 | DP-0026 | `DATA_PRIVACY` nega consentimento que existe e promete expurgo… | 📄 | E179 |
 | DR-0016 | Nenhum backup foi restaurado e nenhum simulado de desastre foi… | ❌ | E163 · D15 |
 | EA-0008 | `AGENTS.md` manda todo agente começar por um retrato de agosto | 📄 | E008 |
-| EA-0360 | Idiomas: 6 oferecidos, mas 34 de 373 telas e componentes… | ❔ | E032 · D26 |
+| EA-0360 | Idiomas: 6 oferecidos, mas 34 de 373 telas e componentes… | RESOLVIDO (E032) | E032 · caminho seguro D26 |
 | EA-0381 | Painel de limites de requisição quase não tem efeito | 🟨 | E125 |
 | EA-0382 | Geobloqueio pode ser ligado, mas nada o aplica | 🟨 | E050 · D02 |
 | EA-0382b | Alcance do bloqueio de IP no painel web | 🟨 | E049 |
