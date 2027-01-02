@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ccaaadecf` · branch `main` · 2027-01-02 15:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b903e95ec9` · branch `main` · 2027-01-02 15:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1886,8 +1886,6 @@ _nenhum item encontrado_
 | `fx-to` | type=number, min=1 | `src/pages/admin/ForensicsPage.tsx` |
 | `retencao` | type=number, min=7, max=3650 | `src/pages/admin/IntegrationMiningPage.tsx` |
 | `minPar` | min, type=number, min=1, max=1000, min | `src/pages/admin/IntegrationMiningPage.tsx` |
-| `keystroke-from` | type=date | `src/pages/admin/KeystrokeDetailsPage.tsx` |
-| `keystroke-to` | type=date | `src/pages/admin/KeystrokeDetailsPage.tsx` |
 | `from` | type=date | `src/pages/admin/LiveViewReportPage.tsx` |
 | `to` | type=date | `src/pages/admin/LiveViewReportPage.tsx` |
 | `mitre-notes` | max | `src/pages/admin/MitreMappingPage.tsx` |
@@ -2555,7 +2553,6 @@ _nenhum item encontrado_
 | `UNKNOWN_EMPLOYEE` | `"Funcionário não identificado"` | `src/hooks/useGeofenceEvents.ts` |
 | `REMOVED_AREA` | `"Área removida"` | `src/hooks/useGeofenceEvents.ts` |
 | `MAX_EVENTS` | `500` | `src/hooks/useGeofenceOccupancy.ts` |
-| `SENSITIVE_MASK` | `"•••"` | `src/hooks/useKeystrokeDetailsPage.ts` |
 | `NAO_CONFIGURADO` | `"nao_configurado"` | `src/hooks/useMapboxToken.ts` |
 | `INCIDENT_LIMIT` | `200` | `src/hooks/useMitreMappingPage.ts` |
 | `NOTES_MAX_LENGTH` | `280` | `src/hooks/useMitreMappingPage.ts` |
@@ -2599,7 +2596,6 @@ _nenhum item encontrado_
 | `INDISPONIVEL` | `"—"` | `src/pages/DashboardPage.tsx` |
 | `PAGE_SIZE` | `20` | `src/pages/ReportsPage.tsx` |
 | `TODOS` | `"__todos__"` | `src/pages/ScreenshotsPage.tsx` |
-| `ALL` | `"__all__"` | `src/pages/admin/KeystrokeDetailsPage.tsx` |
 | `GLOBAL_SCOPE` | `"__global__"` | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | `WARNING_SECONDS` | `5` | `src/providers/SessionTimeoutGuard.tsx` |
 | `DAY_MS` | `86` | `src/services/analyticsService.ts` |
@@ -2767,7 +2763,9 @@ _nenhum item encontrado_
 | `CRITICAL_THRESHOLD` | `3600` | `supabase/functions/slack-mttr-monitor/mttrRules.ts` |
 | `DEDUP_WINDOW_HOURS` | `6` | `supabase/functions/slack-mttr-monitor/mttrRules.ts` |
 | `MAX_ATTEMPTS` | `3` | `supabase/functions/slack-notify/index.ts` |
-| … +26 linhas — lista completa em `context.json` | | |
+| `BASE_DELAY_MS` | `500` | `supabase/functions/slack-notify/index.ts` |
+| `MAX_DELAY_MS` | `4000` | `supabase/functions/slack-notify/index.ts` |
+| … +24 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3352,7 +3350,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2860 testes em 258 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2831 testes em 258 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3369,7 +3367,6 @@ _nenhum item encontrado_
 | `src/test/siem-page.test.tsx` | 44 | connectorHealth · conector desativado nunca aparece saudavel · pausa intencional vence a contagem de falhas · pausa vencida nao segura o conector … |
 | `src/test/feature-flags.test.tsx` | 40 | normalizeFlagName · remove acentos, espacos e simbolos · corta em 50 caracteres · texto vazio continua vazio … |
 | `src/test/i18n.test.ts` | 37 | Internationalization (i18n) · Supported Languages · has pt-BR translations · has en-US translations … |
-| `src/test/keystroke-details.test.tsx` | 34 | labelForKey · troca os nomes tecnicos pelos simbolos usados na tela · mantem a tecla comum como o agente enviou · formatKeystroke … |
 | `src/test/mfa-simulator.test.ts` | 33 | MFA enroll · gera secret apenas para TOTP · rejeita friendlyName vazio · bloqueia mais de N pendências simultâneas … |
 | `src/test/app-config.test.tsx` | 31 | formFromConfig · converte bytes em MB e segundos em minutos · junta os IPs com quebra de linha e usa o tema salvo · parseIpList … |
 | `src/test/utils.test.ts` | 31 | Data Validation · Email Validation · should accept valid emails · should reject invalid emails … |
@@ -3519,6 +3516,7 @@ _nenhum item encontrado_
 | `src/test/color-blind-mode.test.tsx` | 5 | useColorBlindMode · comeca em none e expoe os cinco modos · aplica o filtro SVG no root e persiste no localStorage · ColorBlindModePanel … |
 | `src/test/dashboard-operational-widgets.test.ts` | 5 | widgets operacionais do dashboard (wiring) · o dashboard renderiza os quatro widgets · cada widget orfao ganhou um consumidor no wrapper · os widgets apontam para a fonte real, nao para estado local … |
 | `src/test/data-contract.test.ts` | 5 | Contrato de dados front x banco · os nomes extraidos do tipo gerado e das migrations sao plausiveis · toda tabela consultada pelo front existe no banco · toda funcao RPC chamada pelo front existe no banco … |
+| `src/test/e030-sem-detalhe-teclas.test.ts` | 5 | E030/D16 - a tela de detalhe de digitacao nao existe mais · pagina, hook e teste foram retirados · a rota antiga leva para /activities e o item saiu do menu · os manuais deixam claro que so a contagem e guardada … |
 | `src/test/employee-gamification.test.tsx` | 5 | Gamificacao por funcionario · carrega funcionarios ativos para o seletor · soma o historico do periodo e lista as conquistas do funcionario · concede conquista inserindo em employee_badges … |
 | `src/test/encoding.test.ts` | 5 | Codificação dos textos · a própria guarda detecta mojibake · Mês · ao vivo — ok · não há texto duplamente codificado nos arquivos de origem … |
 | `src/test/gamification-award-badge.test.tsx` | 5 | gamificação - conceder medalha · bloqueia medalha repetida para o mesmo colaborador · concede a medalha quando o colaborador ainda não tem · gamificação - contador de medalhas … |

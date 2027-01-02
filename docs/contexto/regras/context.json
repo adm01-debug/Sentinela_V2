@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7ccaaadecfd6108dfe8f3cd47bd2542b13abd023",
+  "sha": "b903e95ec990e1450fd55e39eae285a6bdd6ae5f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-02 15:06 UTC",
-  "files_total": 2592,
-  "code_files": 1900,
-  "code_lines": 289000
+  "generated_at": "2027-01-02 15:13 UTC",
+  "files_total": 2590,
+  "code_files": 1898,
+  "code_lines": 288135
  },
  "version": "1.3.2",
- "facts_hash": "818f38b9e5bf891e",
+ "facts_hash": "d83054df32572904",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 817,
-   ".tsx": 517,
+   ".tsx": 515,
    ".sql": 509,
    ".mjs": 43,
    ".py": 6,
@@ -37297,10 +37297,17 @@
    },
    {
     "path": "/admin/keystrokes",
-    "component": "AdminGuard",
+    "component": "Navigate",
     "guard": "",
     "roles": [],
     "file": "src/routes/AppRoutes.tsx"
+   },
+   {
+    "path": "/admin/keystrokes",
+    "component": "Navigate",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/e030-sem-detalhe-teclas.test.ts"
    },
    {
     "path": "/admin/live-view-report",
@@ -38925,10 +38932,6 @@
     "file": "src/hooks/useInternetAccessPage.ts"
    },
    {
-    "name": "useKeystrokeDetailsPage",
-    "file": "src/hooks/useKeystrokeDetailsPage.ts"
-   },
-   {
     "name": "useList",
     "file": "src/hooks/useList.ts"
    },
@@ -40297,7 +40300,7 @@
   {
    "module": "src/components",
    "files": 260,
-   "lines": 38074,
+   "lines": 38072,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40506,7 +40509,7 @@
   {
    "module": "src/constants",
    "files": 5,
-   "lines": 702,
+   "lines": 701,
    "tables": [],
    "exports": [
     "index.ts: APP_NAME, APP_VERSION, PAGINATION, DATE_FORMATS, STATUS_COLORS, FILE_LIMITS",
@@ -40577,8 +40580,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 192,
-   "lines": 33146,
+   "files": 191,
+   "lines": 32883,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40644,7 +40647,6 @@
     "geofences",
     "incident_mitre_mapping",
     "internet_access_rules",
-    "keystroke_details",
     "keystroke_logs",
     "live_view_audit",
     "live_view_sessions",
@@ -41070,8 +41072,8 @@
   },
   {
    "module": "src/pages",
-   "files": 144,
-   "lines": 42866,
+   "files": 143,
+   "lines": 42565,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41309,7 +41311,7 @@
   {
    "module": "src/routes",
    "files": 1,
-   "lines": 821,
+   "lines": 813,
    "tables": [],
    "exports": [
     "AppRoutes.tsx: AppRoutes"
@@ -41399,7 +41401,7 @@
   {
    "module": "src/test",
    "files": 168,
-   "lines": 26293,
+   "lines": 26003,
    "tables": [
     "application_rules",
     "badges",
@@ -41501,6 +41503,7 @@
     "src/test/dlp-fingerprints.test.tsx",
     "src/test/dlp-redaction-log.test.tsx",
     "src/test/dsar-requests.test.tsx",
+    "src/test/e030-sem-detalhe-teclas.test.ts",
     "src/test/e661-ponto-dp.test.tsx",
     "src/test/edge-cases-advanced.test.ts",
     "src/test/edge-function-dashboard-metricas.test.tsx",
@@ -41537,8 +41540,7 @@
     "src/test/improvements-verification.test.ts",
     "src/test/integration-mining-wiring.test.ts",
     "src/test/integrations-health-edges.test.tsx",
-    "src/test/internet-access-rules-contract.test.tsx",
-    "src/test/keyboard-shortcuts-dialog.test.tsx"
+    "src/test/internet-access-rules-contract.test.tsx"
    ]
   },
   {
@@ -42701,7 +42703,6 @@
      "src/hooks/useForensicTimeline.ts",
      "src/hooks/useGeofenceEvents.ts",
      "src/hooks/useGeofencePositionCheck.ts",
-     "src/hooks/useKeystrokeDetailsPage.ts",
      "src/hooks/useMonitoringPage.ts",
      "src/hooks/usePolicyAckPendings.ts",
      "src/hooks/usePolicyAcknowledgments.ts",
@@ -42993,11 +42994,6 @@
    "internet_access_settings": {
     "select": [
      "src/test/data-operations.test.ts"
-    ]
-   },
-   "keystroke_details": {
-    "select": [
-     "src/hooks/useKeystrokeDetailsPage.ts"
     ]
    },
    "keystroke_logs": {
@@ -44603,18 +44599,6 @@
    ],
    "internet_access_rules": [
     "id"
-   ],
-   "keystroke_details": [
-    "app_name",
-    "device",
-    "employee_name",
-    "id",
-    "is_sensitive",
-    "key_code",
-    "key_pressed",
-    "modifiers",
-    "recorded_at",
-    "window_title"
    ],
    "keystroke_logs": [
     "active_time_seconds",
@@ -46440,6 +46424,7 @@
    "employee_locations",
    "evidence_export_items",
    "indicadores_360_chaves",
+   "keystroke_details",
    "keystroke_logs_partitioned",
    "keystroke_logs_partitioned_2025_12",
    "keystroke_logs_partitioned_2026_01",
@@ -47759,16 +47744,6 @@
     "file": "src/pages/admin/IntegrationMiningPage.tsx",
     "field": "minPar",
     "rules": "min, type=number, min=1, max=1000, min"
-   },
-   {
-    "file": "src/pages/admin/KeystrokeDetailsPage.tsx",
-    "field": "keystroke-from",
-    "rules": "type=date"
-   },
-   {
-    "file": "src/pages/admin/KeystrokeDetailsPage.tsx",
-    "field": "keystroke-to",
-    "rules": "type=date"
    },
    {
     "file": "src/pages/admin/LiveViewReportPage.tsx",
@@ -63147,11 +63122,6 @@
     "value": "500"
    },
    {
-    "file": "src/hooks/useKeystrokeDetailsPage.ts",
-    "name": "SENSITIVE_MASK",
-    "value": "\"•••\""
-   },
-   {
     "file": "src/hooks/useMapboxToken.ts",
     "name": "NAO_CONFIGURADO",
     "value": "\"nao_configurado\""
@@ -63365,11 +63335,6 @@
     "file": "src/pages/ScreenshotsPage.tsx",
     "name": "TODOS",
     "value": "\"__todos__\""
-   },
-   {
-    "file": "src/pages/admin/KeystrokeDetailsPage.tsx",
-    "name": "ALL",
-    "value": "\"__all__\""
    },
    {
     "file": "src/pages/admin/RateLimitDashboardPage.tsx",
@@ -75870,6 +75835,26 @@
     "name": "filtro "
    },
    {
+    "file": "src/test/e030-sem-detalhe-teclas.test.ts",
+    "name": "E030/D16 - a tela de detalhe de digitacao nao existe mais"
+   },
+   {
+    "file": "src/test/e030-sem-detalhe-teclas.test.ts",
+    "name": "pagina, hook e teste foram retirados"
+   },
+   {
+    "file": "src/test/e030-sem-detalhe-teclas.test.ts",
+    "name": "a rota antiga leva para /activities e o item saiu do menu"
+   },
+   {
+    "file": "src/test/e030-sem-detalhe-teclas.test.ts",
+    "name": "os manuais deixam claro que so a contagem e guardada"
+   },
+   {
+    "file": "src/test/e030-sem-detalhe-teclas.test.ts",
+    "name": "a tabela keystroke_details continua na exclusao LGPD"
+   },
+   {
     "file": "src/test/e661-ponto-dp.test.tsx",
     "name": "E661 - ponto somente no Departamento Pessoal"
    },
@@ -78548,142 +78533,6 @@
    {
     "file": "src/test/keyboard-shortcuts-dialog.test.tsx",
     "name": "abre um unico modal ao pressionar Shift + ?"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "labelForKey"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "troca os nomes tecnicos pelos simbolos usados na tela"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "mantem a tecla comum como o agente enviou"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "formatKeystroke"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "mostra a tecla simples"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "junta os modificadores na ordem enviada e traduz os nomes"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "aceita modificador desconhecido sem descartar a tecla"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "mascara tecla de campo sensivel para nao expor senha"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "ignora lista de modificadores vazia"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "summarizeKeystrokes"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "agrupa por aplicativo do mais usado para o menos usado"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "conta campos sensiveis e dispositivos distintos"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "nao inventa aplicativo quando o agente nao informou"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "zera tudo com lista vazia"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "keyMatches"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "encontra pelo nome tecnico e pelo simbolo mostrado na tela"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "termo vazio aceita qualquer tecla"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "filterKeystrokes"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "filtra por funcionario ignorando maiusculas e espacos"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "filtra por aplicativo com trecho do nome"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "combina filtros de tecla e sensivel"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "sem filtro devolve tudo"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "janela de consulta"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "abre o dia inteiro do inicio ao fim"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "devolve null para data vazia ou invalida (consulta nao dispara)"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "monta o campo de data com o dia atual"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "useKeystrokeDetailsPage"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "consulta o periodo em ordem decrescente e com o teto de registros"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "filtra em memoria sem repetir a consulta no banco"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "monta a lista de aplicativos a partir do que foi lido"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "carrega os funcionarios para o filtro"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "limpar filtros devolve a lista completa"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "nao dispara consulta quando a data fica invalida"
-   },
-   {
-    "file": "src/test/keystroke-details.test.tsx",
-    "name": "sinaliza erro quando a leitura de keystroke_details falha"
    },
    {
     "file": "src/test/language-switcher.test.tsx",
@@ -106039,7 +105888,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 494,
+   "lines": 492,
    "exports": [
     "const AppSidebar"
    ],
@@ -109678,7 +109527,7 @@
   },
   "src/constants/route-names.ts": {
    "path": "src/constants/route-names.ts",
-   "lines": 198,
+   "lines": 197,
    "exports": [
     "interface RouteName",
     "const ROUTE_NAMES",
@@ -115091,64 +114940,6 @@
    ],
    "hooks": [
     "useInternetAccessPage"
-   ]
-  },
-  "src/hooks/useKeystrokeDetailsPage.ts": {
-   "path": "src/hooks/useKeystrokeDetailsPage.ts",
-   "lines": 263,
-   "exports": [
-    "interface KeystrokeDetail",
-    "const KEYSTROKE_LIMIT",
-    "const MODIFIER_LABEL",
-    "const SENSITIVE_MASK",
-    "function labelForKey",
-    "function formatKeystroke",
-    "interface KeystrokeSummary",
-    "function summarizeKeystrokes",
-    "interface KeystrokeFilters",
-    "function keyMatches",
-    "function filterKeystrokes",
-    "function dayStartISO",
-    "function dayEndISO",
-    "function todayInput",
-    "function useKeystrokeDetailsPage"
-   ],
-   "tables": [
-    {
-     "table": "keystroke_details",
-     "op": "select"
-    },
-    {
-     "table": "employees",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "keystroke_details": [
-     "app_name",
-     "device",
-     "employee_name",
-     "id",
-     "is_sensitive",
-     "key_code",
-     "key_pressed",
-     "modifiers",
-     "recorded_at",
-     "window_title"
-    ],
-    "employees": [
-     "id",
-     "name"
-    ]
-   },
-   "params": [
-    {
-     "name": "SENSITIVE_MASK",
-     "value": "\"•••\""
-    }
-   ],
-   "hooks": [
-    "useKeystrokeDetailsPage"
    ]
   },
   "src/hooks/useList.ts": {
@@ -123931,29 +123722,6 @@
     "1"
    ]
   },
-  "src/pages/admin/KeystrokeDetailsPage.tsx": {
-   "path": "src/pages/admin/KeystrokeDetailsPage.tsx",
-   "lines": 301,
-   "exports": [
-    "function KeystrokeDetailsPage"
-   ],
-   "html_constraints": [
-    {
-     "field": "keystroke-from",
-     "rules": "type=date"
-    },
-    {
-     "field": "keystroke-to",
-     "rules": "type=date"
-    }
-   ],
-   "params": [
-    {
-     "name": "ALL",
-     "value": "\"__all__\""
-    }
-   ]
-  },
   "src/pages/admin/LiveViewReportPage.tsx": {
    "path": "src/pages/admin/LiveViewReportPage.tsx",
    "lines": 287,
@@ -124691,7 +124459,7 @@
   },
   "src/routes/AppRoutes.tsx": {
    "path": "src/routes/AppRoutes.tsx",
-   "lines": 821,
+   "lines": 813,
    "exports": [
     "const AppRoutes"
    ],
@@ -125283,7 +125051,7 @@
     },
     {
      "path": "/admin/keystrokes",
-     "component": "AdminGuard",
+     "component": "Navigate",
      "guard": "",
      "roles": []
     },
@@ -126872,6 +126640,26 @@
     "filtro "
    ]
   },
+  "src/test/e030-sem-detalhe-teclas.test.ts": {
+   "path": "src/test/e030-sem-detalhe-teclas.test.ts",
+   "lines": 37,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/admin/keystrokes",
+     "component": "Navigate",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "E030/D16 - a tela de detalhe de digitacao nao existe mais",
+    "pagina, hook e teste foram retirados",
+    "a rota antiga leva para /activities e o item saiu do menu",
+    "os manuais deixam claro que so a contagem e guardada",
+    "a tabela keystroke_details continua na exclusao LGPD"
+   ]
+  },
   "src/test/e661-ponto-dp.test.tsx": {
    "path": "src/test/e661-ponto-dp.test.tsx",
    "lines": 238,
@@ -128014,47 +127802,6 @@
     "abre um unico modal ao pressionar Shift + ?"
    ]
   },
-  "src/test/keystroke-details.test.tsx": {
-   "path": "src/test/keystroke-details.test.tsx",
-   "lines": 328,
-   "is_test": true,
-   "tests": [
-    "labelForKey",
-    "troca os nomes tecnicos pelos simbolos usados na tela",
-    "mantem a tecla comum como o agente enviou",
-    "formatKeystroke",
-    "mostra a tecla simples",
-    "junta os modificadores na ordem enviada e traduz os nomes",
-    "aceita modificador desconhecido sem descartar a tecla",
-    "mascara tecla de campo sensivel para nao expor senha",
-    "ignora lista de modificadores vazia",
-    "summarizeKeystrokes",
-    "agrupa por aplicativo do mais usado para o menos usado",
-    "conta campos sensiveis e dispositivos distintos",
-    "nao inventa aplicativo quando o agente nao informou",
-    "zera tudo com lista vazia",
-    "keyMatches",
-    "encontra pelo nome tecnico e pelo simbolo mostrado na tela",
-    "termo vazio aceita qualquer tecla",
-    "filterKeystrokes",
-    "filtra por funcionario ignorando maiusculas e espacos",
-    "filtra por aplicativo com trecho do nome",
-    "combina filtros de tecla e sensivel",
-    "sem filtro devolve tudo",
-    "janela de consulta",
-    "abre o dia inteiro do inicio ao fim",
-    "devolve null para data vazia ou invalida (consulta nao dispara)",
-    "monta o campo de data com o dia atual",
-    "useKeystrokeDetailsPage",
-    "consulta o periodo em ordem decrescente e com o teto de registros",
-    "filtra em memoria sem repetir a consulta no banco",
-    "monta a lista de aplicativos a partir do que foi lido",
-    "carrega os funcionarios para o filtro",
-    "limpar filtros devolve a lista completa",
-    "nao dispara consulta quando a data fica invalida",
-    "sinaliza erro quando a leitura de keystroke_details falha"
-   ]
-  },
   "src/test/language-switcher.test.tsx": {
    "path": "src/test/language-switcher.test.tsx",
    "lines": 62,
@@ -128783,7 +128530,7 @@
   },
   "src/test/route-names.test.ts": {
    "path": "src/test/route-names.test.ts",
-   "lines": 194,
+   "lines": 193,
    "is_test": true,
    "tests": [
     "route-names",
@@ -129197,7 +128944,7 @@
   },
   "src/test/sessao-ao-vivo-alcancavel.test.tsx": {
    "path": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
-   "lines": 300,
+   "lines": 302,
    "is_test": true,
    "params": [
     {
@@ -144336,10 +144083,29 @@
   }
  },
  "git": {
-  "sha": "7ccaaadecfd6108dfe8f3cd47bd2542b13abd023",
+  "sha": "b903e95ec990e1450fd55e39eae285a6bdd6ae5f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "b903e95ec",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(e030): retira a tela de detalhe de digitacao, que nunca tera registro (#1128)",
+    "files": [
+     "docs/AUDITORIA_FUNCIONALIDADES.md",
+     "docs/FUNCIONALIDADES_COMPLETAS.md",
+     "src/components/AppSidebar.tsx",
+     "src/constants/route-names.ts",
+     "src/hooks/useKeystrokeDetailsPage.ts",
+     "src/pages/admin/KeystrokeDetailsPage.tsx",
+     "src/routes/AppRoutes.tsx",
+     "src/test/e030-sem-detalhe-teclas.test.ts",
+     "src/test/keystroke-details.test.tsx",
+     "src/test/route-names.test.ts",
+     "src/test/sessao-ao-vivo-alcancavel.test.tsx"
+    ]
+   },
    {
     "sha": "7ccaaadec",
     "date": "2027-01-02",
@@ -144873,19 +144639,21 @@
      "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
      "docs/plano-execucao-2026-12-25/matriz_rastreabilidade_2.md"
     ]
-   },
-   {
-    "sha": "3e984a27f",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(ui): recupera icone dos campos e botoes que a #1022 desfez (#1081)",
-    "files": [
-     "src/components/EmptyStates.tsx",
-     "src/pages/EmployeeCreatePage.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/constants/route-names.ts",
+    3
+   ],
+   [
+    "src/routes/AppRoutes.tsx",
+    3
+   ],
+   [
+    "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    3
+   ],
    [
     "src/pages/admin/IntegrationsHealthPage.tsx",
     3
@@ -144899,11 +144667,11 @@
     3
    ],
    [
-    "src/routes/AppRoutes.tsx",
+    "src/components/AppSidebar.tsx",
     2
    ],
    [
-    "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "src/pages/admin/KeystrokeDetailsPage.tsx",
     2
    ],
    [
@@ -144935,10 +144703,6 @@
     2
    ],
    [
-    "src/constants/route-names.ts",
-    2
-   ],
-   [
     "src/pages/TimeClockPage.tsx",
     2
    ],
@@ -144956,14 +144720,6 @@
    ],
    [
     "src/pages/FontesSincronizacaoPage.tsx",
-    2
-   ],
-   [
-    "src/components/admin/ForensicCasesTab.tsx",
-    2
-   ],
-   [
-    "src/components/employees/ForensicTimelineTab.tsx",
     2
    ]
   ]
