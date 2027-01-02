@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f933edcce` · branch `main` · 2027-01-02 16:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a02aecd27` · branch `main` · 2027-01-02 16:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1075,7 +1075,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `provedor` | compara, escreve | `src/pages/admin/SsoSettingsPage.tsx` |
 | `tipo` | `raiz` | compara, escreve | `supabase/functions/stix-taxii/index.ts`<br>`supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `tipo` | `regex` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts` |
-| `tipo` | `regiao` | compara, escreve | `src/pages/admin/FinopsPage.tsx` |
 | `tipo` | `select` | compara, escreve | `supabase/functions/sync-fonte-externa/test_stubs/db.ts` |
 | `tipo` | `string` | compara | `supabase/functions/generate-report/reportRules.ts` |
 | `tipo` | `summary` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
@@ -2051,10 +2050,6 @@ _nenhum item encontrado_
 - **validateFlagForm(form: FlagFormData, existing: FeatureFlag[] = [], ignoreId?: string)** — `src/hooks/useFeatureFlagsPage.ts`
   ```
   const errors: Record<string, string> = {}; const name = normalizeFlagName(form.name); if (form.name.trim() === "") { errors.name = "Informe o nome da flag"; } else if (!NAME_PATTERN.test(name)) { errors.name = "Use de 3 a 50 caracteres: letras minúsculas, números e _ (começando por letra)"; } else if (existing.some((flag) => flag.name === name && flag.id !== ignoreId)) { errors.name = "Já existe uma flag com esse nome"; } if (form.description.length > DESCRIPTION_MAX_LENGTH) { errors.description …
-  ```
-- **invalidate()** — `src/hooks/useFinops.ts`
-  ```
-  void queryClient.invalidateQueries({ queryKey: keys.companyRegions(companyId) }); void queryClient.invalidateQueries({ queryKey: keys.history(companyId) });
   ```
 - **calculateLevel(totalPoints: number)** — `src/hooks/useGamification.ts`
   ```
@@ -3241,9 +3236,6 @@ _nenhum item encontrado_
 | Não foi possível identificar sua empresa. | `src/hooks/useFeedback.ts` |
 | Sessão expirada. Entre novamente para enviar o feedback. | `src/hooks/useFeedback.ts` |
 | Não foi possível fechar o mes | `src/hooks/useFinops.ts` |
-| Não foi possível remover | `src/hooks/useFinops.ts` |
-| Não foi possível salvar a região | `src/hooks/useFinops.ts` |
-| Selecione a empresa antes de definir a região. | `src/hooks/useFinops.ts` |
 | Selecione a empresa antes de fechar o mes. | `src/hooks/useFinops.ts` |
 | Caso não encontrado | `src/hooks/useForensicCases.ts` |
 | Não foi possível abrir o caso | `src/hooks/useForensicCases.ts` |
@@ -3299,7 +3291,10 @@ _nenhum item encontrado_
 | Erro ao enviar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao rejeitar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
-| … +328 linhas — lista completa em `context.json` | |
+| Request not found | `src/hooks/usePasswordResetRequests.ts` |
+| Entre na sua conta para solicitar mudança de plano. | `src/hooks/usePlanChangeRequests.ts` |
+| Este pedido não está mais em aberto. | `src/hooks/usePlanChangeRequests.ts` |
+| … +325 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3349,7 +3344,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2836 testes em 259 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2837 testes em 259 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3453,6 +3448,7 @@ _nenhum item encontrado_
 | `src/test/edr-wiring.test.ts` | 8 | integracao EDR/XDR - fiacao · a tela existe e esta registrada na rota protegida por AdminGuard · a rota e o item de menu usam a constante central · a edge esta registrada no config.toml e no catalogo do front … |
 | `src/test/forensic-cases-wiring.test.ts` | 8 | forensics - casos · cria as tres tabelas com RLS e GRANT para authenticated · a trilha do caso e append-only · nao aceita caso fechado sem data de fechamento … |
 | `src/test/geofence-events.test.tsx` | 8 | GeofenceEventsPanel · mostra os funcionários que estão dentro de uma área agora · lista entradas e saídas com área, dispositivo e horário · explica o vazio quando não há funcionário dentro de área … |
+| `src/test/multiregion-finops-wiring.test.ts` | 8 | residência de dados e FinOps · migration cria as tabelas que o front consulta · RPCs do banco são as mesmas que o hook chama · RLS exige admin da empresa nas tabelas de custo e região … |
 | `src/test/rate-limit-escopo-empresa.test.tsx` | 8 | rate limit - escopo por empresa · carrega as empresas para o seletor de escopo · mantem o limite global e o da empresa como linhas distintas · cria limite de empresa com o company_id escolhido … |
 | `src/test/supervisor-guard.test.tsx` | 8 | SupervisorGuard · bloqueia usuario que so se declarou supervisor no metadata · libera supervisor vindo de user_roles · libera admin … |
 | `src/test/verify-report-publico.test.tsx` | 8 | VerifyReportPage · verifica pela edge pública, não pela tabela · sem assinatura informada não afirma que a assinatura confere · assinatura divergente avisa que o documento pode ter sido alterado … |
@@ -3471,7 +3467,6 @@ _nenhum item encontrado_
 | `src/test/fontes-sincronizacao.test.tsx` | 7 | FontesSincronizacaoPage — contatos e técnicas · nao consulta contato nem tecnica antes de o usuario abrir o dialogo · pede os contatos da empresa pelo origem_id do Singu · pede as tecnicas do produto pelo origem_id do Promo Gifts … |
 | `src/test/geofences.test.tsx` | 7 | GeofencePositionCheck · mostra o estado inicial e os campos preenchidos · exibe o resultado com áreas dentro e fora e o total de violações · informa quando nenhuma cerca foi avaliada … |
 | `src/test/ha-failover-wiring.test.ts` | 7 | alta disponibilidade e failover · migration cria as tabelas e o cálculo que o front usa · RPCs do banco são as mesmas que o hook chama · as metas da migration batem com as prometidas no runbook … |
-| `src/test/multiregion-finops-wiring.test.ts` | 7 | residência de dados e FinOps · migration cria as tabelas que o front consulta · RPCs do banco são as mesmas que o hook chama · RLS exige admin da empresa nas tabelas de custo e região … |
 | `src/test/threat-intel-wiring.test.ts` | 7 | threat intel — fiacao · a tela existe, tem rota, guarda de admin e item de menu · a collection da tela e identica a collection servida pela edge · a leitura no banco nao devolve nome de pessoa em nenhum ponto … |
 | `desktop-agent/src/services/consentGate.test.ts` | 6 | trava de aceite da captura de tela (E112) · sem politica publicada nao captura · com politica mas sem aceite nao captura · com politica e aceite vigente captura com quem, quando e versao … |
 | `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |

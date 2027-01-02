@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3f933edcce0cfeb5fa09c32f8ae388c0a6aea413",
+  "sha": "8a02aecd27c40f5c8dcaa7443008f94f829620e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-02 16:16 UTC",
+  "generated_at": "2027-01-02 16:25 UTC",
   "files_total": 2591,
   "code_files": 1899,
-  "code_lines": 288010
+  "code_lines": 287872
  },
  "version": "1.3.2",
- "facts_hash": "310702753ff6fe4a",
+ "facts_hash": "62e99ac31c36cdd4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -40584,7 +40584,7 @@
   {
    "module": "src/hooks",
    "files": 191,
-   "lines": 32883,
+   "lines": 32812,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41076,7 +41076,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 42565,
+   "lines": 42482,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41404,7 +41404,7 @@
   {
    "module": "src/test",
    "files": 168,
-   "lines": 26003,
+   "lines": 26019,
    "tables": [
     "application_rules",
     "badges",
@@ -42363,15 +42363,6 @@
    },
    "company_regions": {
     "select": [
-     "src/hooks/useFinops.ts"
-    ],
-    "update": [
-     "src/hooks/useFinops.ts"
-    ],
-    "upsert": [
-     "src/hooks/useFinops.ts"
-    ],
-    "delete": [
      "src/hooks/useFinops.ts"
     ]
    },
@@ -50099,18 +50090,6 @@
    {
     "file": "src/hooks/useFinops.ts",
     "msg": "Não foi possível fechar o mes"
-   },
-   {
-    "file": "src/hooks/useFinops.ts",
-    "msg": "Não foi possível remover"
-   },
-   {
-    "file": "src/hooks/useFinops.ts",
-    "msg": "Não foi possível salvar a região"
-   },
-   {
-    "file": "src/hooks/useFinops.ts",
-    "msg": "Selecione a empresa antes de definir a região."
    },
    {
     "file": "src/hooks/useFinops.ts",
@@ -67444,19 +67423,7 @@
    {
     "file": "src/pages/admin/FinopsPage.tsx",
     "field": "tipo",
-    "value": "regiao",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/admin/FinopsPage.tsx",
-    "field": "tipo",
     "value": "mes",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/admin/FinopsPage.tsx",
-    "field": "tipo",
-    "value": "regiao",
     "kind": "escreve"
    },
    {
@@ -67468,7 +67435,7 @@
    {
     "file": "src/pages/admin/FinopsPage.tsx",
     "field": "tipo",
-    "value": "regiao",
+    "value": "mes",
     "kind": "compara"
    },
    {
@@ -67480,31 +67447,7 @@
    {
     "file": "src/pages/admin/FinopsPage.tsx",
     "field": "tipo",
-    "value": "regiao",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/admin/FinopsPage.tsx",
-    "field": "tipo",
     "value": "mes",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/admin/FinopsPage.tsx",
-    "field": "tipo",
-    "value": "regiao",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/admin/FinopsPage.tsx",
-    "field": "tipo",
-    "value": "mes",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/admin/FinopsPage.tsx",
-    "field": "tipo",
-    "value": "regiao",
     "kind": "compara"
    },
    {
@@ -70238,12 +70181,6 @@
     "name": "validateFlagForm",
     "params": "form: FlagFormData, existing: FeatureFlag[] = [], ignoreId?: string",
     "body": "const errors: Record<string, string> = {}; const name = normalizeFlagName(form.name); if (form.name.trim() === \"\") { errors.name = \"Informe o nome da flag\"; } else if (!NAME_PATTERN.test(name)) { errors.name = \"Use de 3 a 50 caracteres: letras minúsculas, números e _ (começando por letra)\"; } else if (existing.some((flag) => flag.name === name && flag.id !== ignoreId)) { errors.name = \"Já existe uma flag com esse nome\"; } if (form.description.length > DESCRIPTION_MAX_LENGTH) { errors.description …"
-   },
-   {
-    "file": "src/hooks/useFinops.ts",
-    "name": "invalidate",
-    "params": "",
-    "body": "void queryClient.invalidateQueries({ queryKey: keys.companyRegions(companyId) }); void queryClient.invalidateQueries({ queryKey: keys.history(companyId) });"
    },
    {
     "file": "src/hooks/useGamification.ts",
@@ -79122,6 +79059,10 @@
    {
     "file": "src/test/multiregion-finops-wiring.test.ts",
     "name": "a migration é idempotente o suficiente para reexecução"
+   },
+   {
+    "file": "src/test/multiregion-finops-wiring.test.ts",
+    "name": "sem seletor de regi?o: a tela diz onde o dado est? e n?o promete trocar (E034/D27)"
    },
    {
     "file": "src/test/notificacoes-leitura.test.ts",
@@ -92353,10 +92294,6 @@
      ]
     },
     "tipo": {
-     "regiao": [
-      "compara:src/pages/admin/FinopsPage.tsx",
-      "escreve:src/pages/admin/FinopsPage.tsx"
-     ],
      "mes": [
       "compara:src/pages/admin/FinopsPage.tsx",
       "escreve:src/pages/admin/FinopsPage.tsx"
@@ -113493,7 +113430,7 @@
   },
   "src/hooks/useFinops.ts": {
    "path": "src/hooks/useFinops.ts",
-   "lines": 282,
+   "lines": 211,
    "exports": [
     "interface DataRegion",
     "interface CompanyRegion",
@@ -113516,18 +113453,6 @@
     {
      "table": "company_region_history",
      "op": "select"
-    },
-    {
-     "table": "company_regions",
-     "op": "update"
-    },
-    {
-     "table": "company_regions",
-     "op": "upsert"
-    },
-    {
-     "table": "company_regions",
-     "op": "delete"
     },
     {
      "table": "finops_monthly_snapshots",
@@ -113573,22 +113498,12 @@
    ],
    "errors": [
     "Não foi possível fechar o mes",
-    "Não foi possível remover",
-    "Não foi possível salvar a região",
-    "Selecione a empresa antes de definir a região.",
     "Selecione a empresa antes de fechar o mes."
    ],
    "hooks": [
     "useDataRegions",
     "useCompanyRegions",
     "useCompanyFinops"
-   ],
-   "calc_fns": [
-    {
-     "name": "invalidate",
-     "params": "",
-     "body": "void queryClient.invalidateQueries({ queryKey: keys.companyRegions(companyId) }); void queryClient.invalidateQueries({ queryKey: keys.history(companyId) });"
-    }
    ],
    "pagination": [
     "12",
@@ -123364,7 +123279,7 @@
   },
   "src/pages/admin/FinopsPage.tsx": {
    "path": "src/pages/admin/FinopsPage.tsx",
-   "lines": 521,
+   "lines": 438,
    "exports": [
     "function FinopsPage"
    ],
@@ -123393,17 +123308,7 @@
    "status_values": [
     {
      "field": "tipo",
-     "value": "regiao",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
      "value": "mes",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "regiao",
      "kind": "escreve"
     },
     {
@@ -123413,7 +123318,7 @@
     },
     {
      "field": "tipo",
-     "value": "regiao",
+     "value": "mes",
      "kind": "compara"
     },
     {
@@ -123423,27 +123328,7 @@
     },
     {
      "field": "tipo",
-     "value": "regiao",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
      "value": "mes",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "regiao",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "mes",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "regiao",
      "kind": "compara"
     }
    ]
@@ -128017,7 +127902,7 @@
   },
   "src/test/multiregion-finops-wiring.test.ts": {
    "path": "src/test/multiregion-finops-wiring.test.ts",
-   "lines": 89,
+   "lines": 105,
    "is_test": true,
    "tests": [
     "residência de dados e FinOps",
@@ -128026,7 +127911,8 @@
     "RLS exige admin da empresa nas tabelas de custo e região",
     "a tela está ligada na rota, no menu e tem guarda de admin",
     "a página usa o custo do banco e reaproveita o card de storage existente",
-    "a migration é idempotente o suficiente para reexecução"
+    "a migration é idempotente o suficiente para reexecução",
+    "sem seletor de regi?o: a tela diz onde o dado est? e n?o promete trocar (E034/D27)"
    ]
   },
   "src/test/notificacoes-leitura.test.ts": {
@@ -144073,10 +143959,37 @@
   }
  },
  "git": {
-  "sha": "3f933edcce0cfeb5fa09c32f8ae388c0a6aea413",
+  "sha": "8a02aecd27c40f5c8dcaa7443008f94f829620e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "8a02aecd2",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(finops): mostrar a regiao real dos dados e retirar a troca de regiao sem efeito (E034/D27) (#1131)",
+    "files": [
+     "docs/GAP_ANALYSIS_ENTERPRISE.md",
+     "docs/ROADMAP_2026.md",
+     "src/constants/route-names.ts",
+     "src/hooks/useFinops.ts",
+     "src/pages/admin/FinopsPage.tsx",
+     "src/test/multiregion-finops-wiring.test.ts"
+    ]
+   },
+   {
+    "sha": "bb88034c3",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "docs(e028): manuais do agente com tres sistemas, chave pelo onboarding e aceite da gravacao (#1130)",
+    "files": [
+     "desktop-agent/README.md",
+     "docs/AGENTE_MACOS_LINUX.md",
+     "docs/agent/live-view.md",
+     "docs/agentes/desktop-agent.md",
+     "docs/guides/MONITORING_SETUP.md"
+    ]
+   },
    {
     "sha": "3f933edcc",
     "date": "2027-01-02",
@@ -144607,37 +144520,12 @@
      "src/pages/AgentOnboardingPage.tsx",
      "src/test/agent-onboarding-downloads.test.tsx"
     ]
-   },
-   {
-    "sha": "4389d15e2",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(retention): tela diz que o descarte automatico esta pausado (E017) (#1102)",
-    "files": [
-     "docs/agentes/desktop-agent.md",
-     "src/hooks/useRetentionPoliciesPage.ts",
-     "src/pages/admin/RetentionPoliciesPage.tsx",
-     "src/test/retention-policies.test.tsx"
-    ]
-   },
-   {
-    "sha": "222fbab32",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(relatorios): E019 relatorio agendado so manual, aviso fixo e itens de volta ao menu (#1103)",
-    "files": [
-     "src/hooks/useScheduledReportsPage.ts",
-     "src/lib/feature-flags/index.ts",
-     "src/pages/ScheduledReportsPage.tsx",
-     "src/test/app-sidebar-feature-flags.test.tsx",
-     "src/test/expanded-validation.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/constants/route-names.ts",
-    3
+    4
    ],
    [
     "src/routes/AppRoutes.tsx",
@@ -144658,6 +144546,22 @@
    [
     "src/pages/admin/MonitoringPoliciesPage.tsx",
     3
+   ],
+   [
+    "docs/GAP_ANALYSIS_ENTERPRISE.md",
+    2
+   ],
+   [
+    "docs/ROADMAP_2026.md",
+    2
+   ],
+   [
+    "src/pages/admin/FinopsPage.tsx",
+    2
+   ],
+   [
+    "desktop-agent/README.md",
+    2
    ],
    [
     "src/components/AppSidebar.tsx",
@@ -144697,22 +144601,6 @@
    ],
    [
     "src/pages/AttendancePage.tsx",
-    2
-   ],
-   [
-    "src/pages/TimesheetsPage.tsx",
-    2
-   ],
-   [
-    "src/pages/FontesSincronizacaoPage.tsx",
-    2
-   ],
-   [
-    "src/components/admin/ForensicCasesTab.tsx",
-    2
-   ],
-   [
-    "src/components/employees/ForensicTimelineTab.tsx",
     2
    ]
   ]
