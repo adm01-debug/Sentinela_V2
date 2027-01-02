@@ -14,7 +14,7 @@ Agente nativo de monitoramento para Windows, construído com Electron.
 
 ## Requisitos e aviso na tela
 
-O agente tem sempre o icone na bandeja enquanto esta aberto: nao existe modo oculto.
+O agente tem sempre o ícone na bandeja enquanto está aberto: não existe modo oculto.
 
 
 - Windows 10/11
