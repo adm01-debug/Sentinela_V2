@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e18147579` · branch `main` · 2027-01-02 13:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `430ddf61c5` · branch `main` · 2027-01-02 13:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1156,6 +1156,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | LiveViewStatus | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error | `src/hooks/useLiveViewSession.ts` |
 | ConsentState | pending \| granted \| denied \| not_required \| timeout | `src/hooks/useLiveViewSession.ts` |
 | IncidentType | dlp_incident \| security_violation | `src/hooks/useMitreMappingPage.ts` |
+| SYSTEM_SETTING_KEYS | "screen_capture", "keystroke_monitoring", "mfa_required", "ip_whitelist_enabled", "session_timeout_hours", | `src/hooks/useMonitoringPoliciesPage.ts` |
 | COLLECTED_ITEMS | "Capturas de tela periodicas do aparelho corporativo", "Aplicativos e sites abertos durante a jornada", "Atividade e tempo de inatividade do aparelho", "Indicador de digitacao (se houve teclado ativo no periodo, sem guardar o conteudo)", "Transferencias de arquivo e acoes de prevencao a vazamento (D … | `src/hooks/useMonitoringPolicyConsent.ts` |
 | PlanKey | free \| starter \| professional \| enterprise | `src/hooks/usePlanChangeRequests.ts` |
 | PlanRequestStatus | pending \| contacted \| approved \| rejected \| cancelled | `src/hooks/usePlanChangeRequests.ts` |
@@ -3292,6 +3293,7 @@ _nenhum item encontrado_
 | Erro ao remover dispositivo | `src/hooks/useMobileDevices.ts` |
 | Erro ao solicitar localização | `src/hooks/useMobileDevices.ts` |
 | Erro ao atualizar o dispositivo | `src/hooks/useMobileMonitoringPage.ts` |
+| Nome reservado: esta chave e do sistema e nao pode virar politica. | `src/hooks/useMonitoringPoliciesPage.ts` |
 | informe a versao da politica | `src/hooks/useMonitoringPolicyConsent.ts` |
 | informe o que e coletado | `src/hooks/useMonitoringPolicyConsent.ts` |
 | informe quem aceitou | `src/hooks/useMonitoringPolicyConsent.ts` |
@@ -3300,8 +3302,7 @@ _nenhum item encontrado_
 | Erro ao enviar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao rejeitar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
-| Request not found | `src/hooks/usePasswordResetRequests.ts` |
-| … +327 linhas — lista completa em `context.json` | |
+| … +328 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3351,7 +3352,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2844 testes em 254 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2848 testes em 255 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3563,6 +3564,7 @@ _nenhum item encontrado_
 | `src/test/file-transfers-channels.test.tsx` | 4 | FileTransfersPage - canais que o agente enxerga · lista exatamente os quatro canais detectados · os canais nao detectados continuam no schema, so nao aparecem na tela · avisa que upload, anexo de e-mail e pasta de rede nao sao detectados |
 | `src/test/header-feedback.test.tsx` | 4 | Header - feedback · o item de ajuda abre o formulario de feedback · envia nota e texto ao backend e fecha o dialogo · mostra o erro quando o envio falha |
 | `src/test/integrations-health-edges.test.tsx` | 4 | IntegrationsHealthPage · verifica no gateway toda funcao de push monitorada · mostra o canal de funcoes fora do ar e expoe quais quebraram · confere no gateway todas as funções publicadas do catálogo |
+| `src/test/monitoring-policies-system-keys.test.tsx` | 4 | useMonitoringPoliciesPage ? chaves do sistema · nao lista chaves do sistema como politicas · salvar a politica preserva chaves desconhecidas do setting_value · recusa criar politica com nome de chave do sistema |
 | `src/test/policy-acknowledgment-upload.test.tsx` | 4 | PolicyAcknowledgmentDialog - caminho do upload · envia a foto para a pasta do usuario autenticado · grava a URL assinada, e nao a URL publica de um bucket privado · grava o user_id do funcionario, senao o aceite fica anonimo e o gate nunca destrava |
 | `src/test/saved-filters-default.test.tsx` | 4 | useSavedFilters - um unico filtro padrao · salvar como padrao limpa o padrao anterior antes de inserir · salvar sem marcar como padrao nao mexe nos outros filtros · definir padrao limpa so os filtros do proprio usuario e da mesma entidade |
 | `src/test/scheduled-reports-aviso-manual.test.tsx` | 4 | E019 - relatorio agendado avisa que o envio e manual · avisa no topo, uma vez, que o envio automatico nao esta ligado · nao oferece formato que a execucao nao le · nao promete mais envio automatico por e-mail |

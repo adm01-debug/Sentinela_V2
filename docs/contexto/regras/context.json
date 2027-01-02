@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6e181475790f0e812ad3161bdd6033780b3a73a6",
+  "sha": "430ddf61c568e549d5d19d64a94f4e48e1ed0cc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-02 13:43 UTC",
-  "files_total": 2579,
-  "code_files": 1888,
-  "code_lines": 287776
+  "generated_at": "2027-01-02 13:47 UTC",
+  "files_total": 2580,
+  "code_files": 1889,
+  "code_lines": 287936
  },
  "version": "1.3.2",
- "facts_hash": "89160b2b0701142e",
+ "facts_hash": "8d301cf4c76f256d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 807,
-   ".tsx": 515,
+   ".tsx": 516,
    ".sql": 509,
    ".mjs": 43,
    ".py": 6,
@@ -40542,7 +40542,7 @@
   {
    "module": "src/hooks",
    "files": 192,
-   "lines": 33030,
+   "lines": 33065,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41360,8 +41360,8 @@
   },
   {
    "module": "src/test",
-   "files": 164,
-   "lines": 26054,
+   "files": 165,
+   "lines": 26179,
    "tables": [
     "application_rules",
     "badges",
@@ -48049,6 +48049,11 @@
     "values": "dlp_incident | security_violation"
    },
    {
+    "file": "src/hooks/useMonitoringPoliciesPage.ts",
+    "name": "SYSTEM_SETTING_KEYS",
+    "values": "\"screen_capture\", \"keystroke_monitoring\", \"mfa_required\", \"ip_whitelist_enabled\", \"session_timeout_hours\","
+   },
+   {
     "file": "src/hooks/useMonitoringPolicyConsent.ts",
     "name": "COLLECTED_ITEMS",
     "values": "\"Capturas de tela periodicas do aparelho corporativo\", \"Aplicativos e sites abertos durante a jornada\", \"Atividade e tempo de inatividade do aparelho\", \"Indicador de digitacao (se houve teclado ativo no periodo, sem guardar o conteudo)\", \"Transferencias de arquivo e acoes de prevencao a vazamento (D …"
@@ -50228,6 +50233,10 @@
    {
     "file": "src/hooks/useMobileMonitoringPage.ts",
     "msg": "Erro ao atualizar o dispositivo"
+   },
+   {
+    "file": "src/hooks/useMonitoringPoliciesPage.ts",
+    "msg": "Nome reservado: esta chave e do sistema e nao pode virar politica."
    },
    {
     "file": "src/hooks/useMonitoringPolicyConsent.ts",
@@ -79079,6 +79088,22 @@
    {
     "file": "src/test/monitoring-policies-page.test.tsx",
     "name": "mostra loading enquanto carrega"
+   },
+   {
+    "file": "src/test/monitoring-policies-system-keys.test.tsx",
+    "name": "useMonitoringPoliciesPage ? chaves do sistema"
+   },
+   {
+    "file": "src/test/monitoring-policies-system-keys.test.tsx",
+    "name": "nao lista chaves do sistema como politicas"
+   },
+   {
+    "file": "src/test/monitoring-policies-system-keys.test.tsx",
+    "name": "salvar a politica preserva chaves desconhecidas do setting_value"
+   },
+   {
+    "file": "src/test/monitoring-policies-system-keys.test.tsx",
+    "name": "recusa criar politica com nome de chave do sistema"
    },
    {
     "file": "src/test/multiregion-finops-wiring.test.ts",
@@ -115710,10 +115735,12 @@
   },
   "src/hooks/useMonitoringPoliciesPage.ts": {
    "path": "src/hooks/useMonitoringPoliciesPage.ts",
-   "lines": 323,
+   "lines": 358,
    "exports": [
     "interface MonitoringPolicy",
     "interface PolicyFormData",
+    "const SYSTEM_SETTING_KEYS",
+    "function isSystemSettingKey",
     "function useMonitoringPoliciesPage"
    ],
    "tables": [
@@ -115724,6 +115751,10 @@
     {
      "table": "monitoring_settings",
      "op": "insert"
+    },
+    {
+     "table": "monitoring_settings",
+     "op": "select"
     },
     {
      "table": "monitoring_settings",
@@ -115745,6 +115776,15 @@
      "setting_value"
     ]
    },
+   "errors": [
+    "Nome reservado: esta chave e do sistema e nao pode virar politica."
+   ],
+   "enums": [
+    {
+     "name": "SYSTEM_SETTING_KEYS",
+     "values": "\"screen_capture\", \"keystroke_monitoring\", \"mfa_required\", \"ip_whitelist_enabled\", \"session_timeout_hours\","
+    }
+   ],
    "hooks": [
     "useMonitoringPoliciesPage"
    ]
@@ -128015,6 +128055,17 @@
     "nao mostra controles que o agente nao le (local, sites, aplicativos, horario, equipe)",
     "oferece atalho para a privacidade das capturas",
     "mostra loading enquanto carrega"
+   ]
+  },
+  "src/test/monitoring-policies-system-keys.test.tsx": {
+   "path": "src/test/monitoring-policies-system-keys.test.tsx",
+   "lines": 125,
+   "is_test": true,
+   "tests": [
+    "useMonitoringPoliciesPage ? chaves do sistema",
+    "nao lista chaves do sistema como politicas",
+    "salvar a politica preserva chaves desconhecidas do setting_value",
+    "recusa criar politica com nome de chave do sistema"
    ]
   },
   "src/test/multiregion-finops-wiring.test.ts": {
@@ -143850,10 +143901,20 @@
   }
  },
  "git": {
-  "sha": "6e181475790f0e812ad3161bdd6033780b3a73a6",
+  "sha": "430ddf61c568e549d5d19d64a94f4e48e1ed0cc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "430ddf61c",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(e064): protege chaves de sistema em monitoring_settings (#1122)",
+    "files": [
+     "src/hooks/useMonitoringPoliciesPage.ts",
+     "src/test/monitoring-policies-system-keys.test.tsx"
+    ]
+   },
    {
     "sha": "6e1814757",
     "date": "2027-01-02",
@@ -144379,25 +144440,20 @@
      "src/components/ui/tooltip.tsx",
      "src/index.css"
     ]
-   },
-   {
-    "sha": "d8123a024",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "docs(plano-150): E150 marcada como aberta estava fechada e medida na main (#1070)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    4
+    3
    ],
    [
     "src/pages/admin/MonitoringPoliciesPage.tsx",
     3
+   ],
+   [
+    "src/hooks/useMonitoringPoliciesPage.ts",
+    2
    ],
    [
     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
@@ -144465,10 +144521,6 @@
    ],
    [
     "src/pages/MonitoringPage.tsx",
-    2
-   ],
-   [
-    "src/pages/MonitoringPoliciesPage.tsx",
     2
    ]
   ]
