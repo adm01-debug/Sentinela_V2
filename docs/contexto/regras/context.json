@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c713ddd4f5930c3f0a8e3bfdcaccab0f5b443331",
+  "sha": "6e181475790f0e812ad3161bdd6033780b3a73a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-02 13:21 UTC",
-  "files_total": 2578,
-  "code_files": 1887,
-  "code_lines": 287753
+  "generated_at": "2027-01-02 13:30 UTC",
+  "files_total": 2579,
+  "code_files": 1888,
+  "code_lines": 287776
  },
  "version": "1.3.2",
- "facts_hash": "076dc36d037b41cc",
+ "facts_hash": "89160b2b0701142e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 807,
-   ".tsx": 514,
+   ".tsx": 515,
    ".sql": 509,
    ".mjs": 43,
    ".py": 6,
@@ -41360,8 +41360,8 @@
   },
   {
    "module": "src/test",
-   "files": 163,
-   "lines": 26031,
+   "files": 164,
+   "lines": 26054,
    "tables": [
     "application_rules",
     "badges",
@@ -80211,6 +80211,22 @@
    {
     "file": "src/test/scheduled-report-executions.test.tsx",
     "name": "mantem o limite de execucoes exposto para a tela"
+   },
+   {
+    "file": "src/test/scheduled-reports-aviso-manual.test.tsx",
+    "name": "E019 - relatorio agendado avisa que o envio e manual"
+   },
+   {
+    "file": "src/test/scheduled-reports-aviso-manual.test.tsx",
+    "name": "avisa no topo, uma vez, que o envio automatico nao esta ligado"
+   },
+   {
+    "file": "src/test/scheduled-reports-aviso-manual.test.tsx",
+    "name": "nao oferece formato que a execucao nao le"
+   },
+   {
+    "file": "src/test/scheduled-reports-aviso-manual.test.tsx",
+    "name": "nao promete mais envio automatico por e-mail"
    },
    {
     "file": "src/test/schemas.test.ts",
@@ -128555,6 +128571,17 @@
     "mantem o limite de execucoes exposto para a tela"
    ]
   },
+  "src/test/scheduled-reports-aviso-manual.test.tsx": {
+   "path": "src/test/scheduled-reports-aviso-manual.test.tsx",
+   "lines": 23,
+   "is_test": true,
+   "tests": [
+    "E019 - relatorio agendado avisa que o envio e manual",
+    "avisa no topo, uma vez, que o envio automatico nao esta ligado",
+    "nao oferece formato que a execucao nao le",
+    "nao promete mais envio automatico por e-mail"
+   ]
+  },
   "src/test/schemas.test.ts": {
    "path": "src/test/schemas.test.ts",
    "lines": 184,
@@ -143823,10 +143850,19 @@
   }
  },
  "git": {
-  "sha": "c713ddd4f5930c3f0a8e3bfdcaccab0f5b443331",
+  "sha": "6e181475790f0e812ad3161bdd6033780b3a73a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "6e1814757",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "test(e019): recupera o teste do aviso manual que ficou fora da #1103 (#1121)",
+    "files": [
+     "src/test/scheduled-reports-aviso-manual.test.tsx"
+    ]
+   },
    {
     "sha": "c713ddd4f",
     "date": "2027-01-02",
@@ -144351,15 +144387,6 @@
     "subject": "docs(plano-150): E150 marcada como aberta estava fechada e medida na main (#1070)",
     "files": [
      "docs/auditoria-design/PLANO-150.md"
-    ]
-   },
-   {
-    "sha": "adfafb152",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): registra auditoria de branches de 31/12/2026 (#1071)",
-    "files": [
-     "docs/auditoria-branches-261231.md"
     ]
    }
   ],
