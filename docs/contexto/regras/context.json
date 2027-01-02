@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8a02aecd27c40f5c8dcaa7443008f94f829620e4",
+  "sha": "2a72e73ca43d66dcfc37a11fc4fa49de178b1c59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-02 16:25 UTC",
-  "files_total": 2591,
-  "code_files": 1899,
-  "code_lines": 287872
+  "generated_at": "2027-01-02 16:28 UTC",
+  "files_total": 2592,
+  "code_files": 1900,
+  "code_lines": 287910
  },
  "version": "1.3.2",
- "facts_hash": "62e99ac31c36cdd4",
+ "facts_hash": "e5622ec3de2fc4d6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 818,
+   ".ts": 819,
    ".tsx": 515,
    ".sql": 509,
    ".mjs": 43,
@@ -41403,8 +41403,8 @@
   },
   {
    "module": "src/test",
-   "files": 168,
-   "lines": 26019,
+   "files": 169,
+   "lines": 26057,
    "tables": [
     "application_rules",
     "badges",
@@ -41507,6 +41507,7 @@
     "src/test/dlp-redaction-log.test.tsx",
     "src/test/dsar-requests.test.tsx",
     "src/test/e030-sem-detalhe-teclas.test.ts",
+    "src/test/e036-sla-sem-promessas.test.ts",
     "src/test/e661-ponto-dp.test.tsx",
     "src/test/edge-cases-advanced.test.ts",
     "src/test/edge-function-dashboard-metricas.test.tsx",
@@ -41542,8 +41543,7 @@
     "src/test/i18n.test.ts",
     "src/test/improvements-verification.test.ts",
     "src/test/integration-mining-wiring.test.ts",
-    "src/test/integrations-health-edges.test.tsx",
-    "src/test/internet-access-rules-contract.test.tsx"
+    "src/test/integrations-health-edges.test.tsx"
    ]
   },
   {
@@ -75791,6 +75791,22 @@
    {
     "file": "src/test/e030-sem-detalhe-teclas.test.ts",
     "name": "a tabela keystroke_details continua na exclusao LGPD"
+   },
+   {
+    "file": "src/test/e036-sla-sem-promessas.test.ts",
+    "name": "SLA sem promessas que ninguem mede (E036)"
+   },
+   {
+    "file": "src/test/e036-sla-sem-promessas.test.ts",
+    "name": "nao promete percentual de disponibilidade, 24/7, telefone, credito nem pagina de status"
+   },
+   {
+    "file": "src/test/e036-sla-sem-promessas.test.ts",
+    "name": "diz que nada foi medido e que nao ha compromisso com cliente"
+   },
+   {
+    "file": "src/test/e036-sla-sem-promessas.test.ts",
+    "name": "MONITORING registra o vigia externo, o que olha, quem recebe e como pausar"
    },
    {
     "file": "src/test/e661-ponto-dp.test.tsx",
@@ -126535,6 +126551,17 @@
     "a tabela keystroke_details continua na exclusao LGPD"
    ]
   },
+  "src/test/e036-sla-sem-promessas.test.ts": {
+   "path": "src/test/e036-sla-sem-promessas.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "SLA sem promessas que ninguem mede (E036)",
+    "nao promete percentual de disponibilidade, 24/7, telefone, credito nem pagina de status",
+    "diz que nada foi medido e que nao ha compromisso com cliente",
+    "MONITORING registra o vigia externo, o que olha, quem recebe e como pausar"
+   ]
+  },
   "src/test/e661-ponto-dp.test.tsx": {
    "path": "src/test/e661-ponto-dp.test.tsx",
    "lines": 238,
@@ -143959,10 +143986,21 @@
   }
  },
  "git": {
-  "sha": "8a02aecd27c40f5c8dcaa7443008f94f829620e4",
+  "sha": "2a72e73ca43d66dcfc37a11fc4fa49de178b1c59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "2a72e73ca",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(docs): SLA vira metas internas sem numeros nao medidos e MONITORING registra o plano do vigia externo (E036/D31) (#1133)",
+    "files": [
+     "docs/MONITORING.md",
+     "docs/SLA.md",
+     "src/test/e036-sla-sem-promessas.test.ts"
+    ]
+   },
    {
     "sha": "8a02aecd2",
     "date": "2027-01-02",
@@ -144508,17 +144546,6 @@
     "files": [
      "src/pages/Auth.tsx",
      "src/test/auth-textos-verdadeiros.test.tsx"
-    ]
-   },
-   {
-    "sha": "aefaed5da",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(e015): onboarding desativa download enquanto o instalador nao e publicado (#1099)",
-    "files": [
-     "src/lib/agentDownloads.ts",
-     "src/pages/AgentOnboardingPage.tsx",
-     "src/test/agent-onboarding-downloads.test.tsx"
     ]
    }
   ],

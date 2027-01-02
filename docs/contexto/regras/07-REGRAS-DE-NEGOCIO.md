@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a02aecd27` · branch `main` · 2027-01-02 16:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2a72e73ca4` · branch `main` · 2027-01-02 16:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3344,7 +3344,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2837 testes em 259 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2841 testes em 260 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3553,6 +3553,7 @@ _nenhum item encontrado_
 | `src/test/custom-metrics-page.test.tsx` | 4 | CustomMetricsPage · comeca sem indicador calculado · calcula o indicador e mostra o valor devolvido pelo hook · mostra loading durante o calculo |
 | `src/test/daily-journey-clicks.test.tsx` | 4 | Jornada do dia - detalhe dos cliques · devolve o detalhe de cada clique do dia · marca cada clique na jornada do dia · nao quebra a jornada quando a funcao nao tem nome |
 | `src/test/department-detail-dados-reais.test.tsx` | 4 | DepartmentDetailPage — metricas reais · mostra funcionarios ativos do departamento em vez de employee_count inexistente · consulta as estatisticas do departamento na janela do dia · mostra ausencia de registro quando nao ha produtividade no dia |
+| `src/test/e036-sla-sem-promessas.test.ts` | 4 | SLA sem promessas que ninguem mede (E036) · nao promete percentual de disponibilidade, 24/7, telefone, credito nem pagina de status · diz que nada foi medido e que nao ha compromisso com cliente · MONITORING registra o vigia externo, o que olha, quem recebe e como pausar |
 | `src/test/edge-rate-limit-guard.test.ts` | 4 | rate limit das edge functions · declara os campos esperados em RateLimitResult · encontra as edge functions que aplicam rate limit · consome o resultado de checkRateLimit apenas por campos existentes |
 | `src/test/error-tracker.test.ts` | 4 | captureError · captures error without throwing · accepts severity levels · accepts context metadata |
 | `src/test/file-transfers-channels.test.tsx` | 4 | FileTransfersPage - canais que o agente enxerga · lista exatamente os quatro canais detectados · os canais nao detectados continuam no schema, so nao aparecem na tela · avisa que upload, anexo de e-mail e pasta de rede nao sao detectados |
