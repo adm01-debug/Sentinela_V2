@@ -92,15 +92,15 @@ Linux Agent      SIEM Sentinel    DSAR LGPD         Hardening
 
 **Tema:** Atender requisitos IT enterprise (SSO, provisioning, multi-region).
 
-| Épico                    | Entregável                                                          |
-| ------------------------ | ------------------------------------------------------------------- |
-| SCIM 2.0 Provisioning    | `scim-v2` (Users + Groups) compatível com Okta, Azure AD, Workday   |
-| SAML 2.0 SSO             | Supabase Auth SAML; metadata XML por empresa; JIT provisioning      |
-| OIDC Enterprise          | IdP-initiated com claims customizados (role mapping)                |
+| Épico                    | Entregável                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| SCIM 2.0 Provisioning    | `scim-v2` (Users + Groups) compatível com Okta, Azure AD, Workday                                       |
+| SAML 2.0 SSO             | Supabase Auth SAML; metadata XML por empresa; JIT provisioning                                          |
+| OIDC Enterprise          | IdP-initiated com claims customizados (role mapping)                                                    |
 | Multi-Region Routing     | nao atendido: os dados ficam em `us-east-1`; `company_regions`/`data_regions` sao so leitura (E034/D27) |
-| HA & Failover Docs       | Runbook RTO/RPO; testes de failover documentados                    |
-| API Rate Limiting Tiered | Middleware com limites por plano (free/pro/enterprise)              |
-| FinOps Dashboard         | `/admin/finops` com custo por funcionário (storage + AI + edge)     |
+| HA & Failover Docs       | Runbook RTO/RPO; testes de failover documentados                                                        |
+| API Rate Limiting Tiered | Middleware com limites por plano (free/pro/enterprise)                                                  |
+| FinOps Dashboard         | `/admin/finops` com custo por funcionário (storage + AI + edge)                                         |
 
 ### Métricas de Sucesso
 
@@ -154,7 +154,7 @@ contagem real da tabela hoje: zero significa **recurso pronto e sem uso**, nao r
 | Compliance frameworks                | pagina `ComplianceFrameworksPage`, rota `/admin/compliance-frameworks`                                                                                             | `compliance_frameworks` **5** (meta >=4), `compliance_controls` **30**, `compliance_evidence` | 5 frameworks, 30 controles         |
 | Retention + DSAR                     | pagina `RetentionPoliciesPage`, rota `/admin/retention`; edge `data-retention-enforcer` + cron diario                                                              | `data_retention_policies` 2, `dsar_requests`                                                  | 2 politicas                        |
 | SCIM / SAML / OIDC                   | edge `scim-v2`; 11 arquivos citam `scim`, 8 citam `saml`                                                                                                           | `scim_tokens`                                                                                 | 0 (token nasce ao configurar IdP)  |
-| Multi-region / data residency        | nao atendido (E034/D27): os dados ficam em `us-east-1`; `company_regions`/`company_region_history` sao so leitura no FinOps | (sem troca de regiao) |
+| Multi-region / data residency        | nao atendido (E034/D27): os dados ficam em `us-east-1`; `company_regions`/`company_region_history` sao so leitura no FinOps                                        | (sem troca de regiao)                                                                         |
 | FinOps                               | pagina `FinopsPage`, rota `/admin/finops`                                                                                                                          | consome `edge_function_logs` e storage                                                        | —                                  |
 | i18n                                 | Interface só em português: 8 das 73 páginas usam tradução; os 6 arquivos de idioma seguem em `src/i18n/locales` sem seletor no cabeçalho (E032)                    | ?                                                                                             | só pt-BR na tela                   |
 | Acessibilidade                       | `@axe-core` no `package.json`; docs `A11Y_AUDIT.md` e `VPAT.md` com o metodo                                                                                       | —                                                                                             | —                                  |

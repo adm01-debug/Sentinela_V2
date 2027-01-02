@@ -57,7 +57,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 - ✅ Frameworks pré-configurados — `compliance_frameworks` (5) + `compliance_controls` (30); tela `/admin/compliance-frameworks`.
 - ✅ Evidence collection automatizada — `compliance_evidence` (tabela pronta, 0 linhas) alimentada pelos controles.
 - ✅ DSAR workflow (LGPD/GDPR Art. 15) — tabela `dsar_requests` (pronta, 0 linhas) e telas de compliance.
-- Nao atendido (E034/D27): retention policies por jurisdi??o funcionam, mas data residency n?o: os dados ficam em `us-east-1`; `data_regions`/`company_regions` s?o leitura. A RPC `resolve_storage_region` existe no banco e nada a chama para rotear upload; edge `data-retention-enforcer` + `data_retention_policies` (2), teste `multiregion-finops-wiring.test.ts`.
+- Nao atendido (E034/D27): retention policies por jurisdição funcionam, mas data residency não: os dados ficam em `us-east-1`; `data_regions`/`company_regions` são leitura. A RPC `resolve_storage_region` existe no banco e nada a chama para rotear upload; edge `data-retention-enforcer` + `data_retention_policies` (2), teste `multiregion-finops-wiring.test.ts`.
 - ✅ Privacy-by-design: blur automático de janelas pessoais — `privacy-first-watermark`.
 - ⬜ PAM integration (CyberArk, BeyondTrust).
 - ✅ Modo privacy-first com pseudonimização opt-in.
