@@ -29,6 +29,12 @@ function from(tabela: string) {
   return {
     select: () => ({
       or: async () => ({ data: flagsDoBanco, error: null }),
+      // Leitura global (sem empresa): simula o banco devolvendo so as linhas com company_id NULL.
+      then: (resolve: (r: unknown) => void) =>
+        resolve({
+          data: flagsDoBanco.filter((f) => f.company_id === null),
+          error: null,
+        }),
     }),
   };
 }
@@ -103,9 +109,26 @@ describe("flags por empresa", () => {
     flagsDoBanco = [{ name: "mobile_app", enabled: true, company_id: "empresa-1" }];
     await init("empresa-1");
     expect(ler().mobile_app).toBe(true);
+    flagsDoBanco = [{ name: "mobile_app", enabled: true, company_id: "empresa-1" }];
     render(<Provider>{null}</Provider>);
     await proximoTique();
     expect(ler().mobile_app).toBe(false);
+    vi.doUnmock("@/providers/AuthProvider");
+  });
+
+  it("sem usuario le as flags globais (tela de login descobre o Supabase no boot)", async () => {
+    vi.resetModules();
+    vi.doMock("@/providers/AuthProvider", () => ({
+      useOptionalAuth: () => ({ user: null, isLoading: false }),
+    }));
+    const { FeatureFlagsProvider: Provider } = await import("@/lib/feature-flags/provider");
+    const { isFeatureEnabled: le } = await import("@/lib/feature-flags/index");
+    flagsDoBanco = [
+      { name: "mobile_app", enabled: true, company_id: null },
+      { name: "mobile_app", enabled: false, company_id: "empresa-1" },
+    ];
+    render(<Provider>{null}</Provider>);
+    await waitFor(() => expect(le("mobileApp")).toBe(true), { timeout: 3000 });
     vi.doUnmock("@/providers/AuthProvider");
   });
 });

@@ -38,10 +38,13 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
   // `isFeatureEnabled` no primeiro paint veja o valor real.
   useSyncExternalStore(subscribeFeatureFlags, snapshot, snapshot);
   const carregar = useCallback(async () => {
-    // Sessao encerrada: volta aos padroes em vez de manter a flag da empresa
-    // anterior para o proximo login nesta aba.
+    // Sem sessao: descarta a flag da empresa anterior (nao pode vazar para o
+    // proximo login nesta aba) e le so as flags globais. A leitura no boot
+    // sem usuario e a mesma da tela de login: o app precisa descobrir o host
+    // do Supabase antes de autenticar (e2e/guards.spec.ts hostDoSupabase).
     if (!userId) {
       resetFeatureFlags();
+      await initFeatureFlags(null);
       return;
     }
     const { data: vinculo } = await supabase
