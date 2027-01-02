@@ -142,6 +142,50 @@ describe("FontesSincronizacaoPage — contatos e técnicas", () => {
     expect(screen.getByText(/Nenhum contato sincronizado/i)).toBeInTheDocument();
   });
 
+  it("mostra na aba Funcionarios quem esta ativo e quem foi desligado no DP", () => {
+    useColaboradoresEspelho.mockReturnValue(
+      ok([
+        {
+          id: "col-1",
+          origem_id: "dp-1",
+          nome: "Ana Ativa",
+          email_corporativo: null,
+          celular: null,
+          matricula: null,
+          cpf_mascarado: null,
+          cargo: "Analista",
+          departamento: "Operacoes",
+          gestor_nome: null,
+          data_admissao: "2024-03-11",
+          status: "ativo",
+          ativo: true,
+        },
+        {
+          id: "col-2",
+          origem_id: "dp-2",
+          nome: "Bruno Desligado",
+          email_corporativo: null,
+          celular: null,
+          matricula: null,
+          cpf_mascarado: null,
+          cargo: "Assistente",
+          departamento: "Operacoes",
+          gestor_nome: null,
+          data_admissao: "2023-01-05",
+          status: "desligado",
+          ativo: false,
+        },
+      ])
+    );
+    renderPage();
+    fireEvent.mouseDown(screen.getByRole("tab", { name: /Funcion\u00e1rios/i }));
+
+    expect(screen.getByText("Ana Ativa")).toBeInTheDocument();
+    expect(screen.getByText("Bruno Desligado")).toBeInTheDocument();
+    expect(screen.getByText("Ativo")).toBeInTheDocument();
+    expect(screen.getByText("Desligado")).toBeInTheDocument();
+  });
+
   it("avisa quando o produto nao tem tecnica sincronizada", () => {
     useTecnicasProduto.mockReturnValue(ok([]));
     renderPage();

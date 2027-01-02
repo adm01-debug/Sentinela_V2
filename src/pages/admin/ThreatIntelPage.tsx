@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { useThreatIntel, comIndicador } from "@/hooks/useThreatIntel";
 import { useToast } from "@/hooks/use-toast";
@@ -264,7 +264,7 @@ export default function ThreatIntelPage() {
                     onClick={aplicarDias}
                     disabled={!dias || salvar.isPending}
                   >
-                    <RefreshCw className="mr-1 h-4 w-4" /> Aplicar
+                    <RefreshCw className="h-4 w-4" /> Aplicar
                   </Button>
                 </div>
                 <p className="text-muted-foreground text-xs">

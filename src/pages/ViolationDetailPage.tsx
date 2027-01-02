@@ -72,7 +72,7 @@ export default function ViolationDetailPage() {
                   onClick={() => setAckOpen(true)}
                   disabled={acknowledging}
                 >
-                  {acknowledging ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  {acknowledging ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   Reconhecer
                 </Button>
               )}
@@ -84,7 +84,7 @@ export default function ViolationDetailPage() {
                   onClick={handleResolve}
                   disabled={resolving}
                 >
-                  {resolving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  {resolving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   Resolver
                 </Button>
               )}

@@ -202,7 +202,7 @@ export default function ComplianceFrameworksPage() {
               </SelectContent>
             </Select>
             <Button variant="outline" size="sm" onClick={refresh}>
-              <RefreshCw className="mr-2 h-4 w-4" />
+              <RefreshCw className="h-4 w-4" />
               Remedir
             </Button>
           </div>
@@ -515,7 +515,7 @@ export default function ComplianceFrameworksPage() {
               Cancelar
             </Button>
             <Button onClick={submitEdit} disabled={isSaving}>
-              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               Registrar
             </Button>
           </DialogFooter>

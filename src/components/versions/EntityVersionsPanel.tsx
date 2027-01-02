@@ -14,7 +14,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/Skeleton";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { cn } from "@/lib/utils";
 
 interface EntityVersionsPanelProps {
@@ -79,7 +79,7 @@ export function EntityVersionsPanel({
   if (error) {
     return (
       <EmptyState
-        icon={<History className="h-8 w-8" />}
+        icon={History}
         title="Não foi possível carregar o histórico"
         description={error instanceof Error ? error.message : "Erro desconhecido"}
       />
@@ -89,7 +89,7 @@ export function EntityVersionsPanel({
   if (versions.length === 0) {
     return (
       <EmptyState
-        icon={<History className="h-8 w-8" />}
+        icon={History}
         title="Sem versões registradas"
         description={`Alterações neste ${entityLabel} geram nova versão automaticamente.`}
       />
@@ -177,7 +177,7 @@ export function EntityVersionsPanel({
                 }
               }}
             >
-              <RotateCcw className="mr-2 h-4 w-4" />
+              <RotateCcw className="h-4 w-4" />
               {isRestoring ? "Restaurando..." : "Restaurar"}
             </Button>
           </DialogFooter>
@@ -215,10 +215,10 @@ export function EntityVersionsPanel({
         </div>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => setDiffTarget(version)}>
-            <GitCompareArrows className="mr-2 h-4 w-4" /> Comparar
+            <GitCompareArrows className="h-4 w-4" /> Comparar
           </Button>
           <Button variant="outline" size="sm" onClick={onRestore} disabled={isLatest}>
-            <RotateCcw className={cn("mr-2 h-4 w-4", isLatest && "opacity-40")} /> Restaurar
+            <RotateCcw className={cn("h-4 w-4", isLatest && "opacity-40")} /> Restaurar
           </Button>
         </div>
       </div>
