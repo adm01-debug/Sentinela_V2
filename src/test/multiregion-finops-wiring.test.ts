@@ -89,7 +89,7 @@ describe("residência de dados e FinOps", () => {
   it("sem seletor de regi?o: a tela diz onde o dado est? e n?o promete trocar (E034/D27)", () => {
     // Todo upload vai para o mesmo projeto Supabase (us-east-1); oferecer BR/EU era escolha sem efeito.
     expect(pagina).toContain("Estados Unidos (us-east-1)");
-    expect(pagina).toContain("Troca de regi?o n?o dispon?vel");
+    expect(pagina).toContain("Troca de região não disponível");
     expect(pagina).not.toContain("handleSaveRegion");
     expect(pagina).not.toContain("newRegion");
     expect(pagina).not.toContain(">Salvar regi");
@@ -98,7 +98,7 @@ describe("residência de dados e FinOps", () => {
     expect(hook).not.toContain("removeRegion");
     expect(hook).not.toContain("roteamento de uploads usa");
     expect(readFileSync(join(raiz, "src/constants/route-names.ts"), "utf8")).toContain(
-      '"/admin/finops": { name: "Custos e local dos dados" }',
+      '"/admin/finops": { name: "Custos e local dos dados" }'
     );
   });
 });

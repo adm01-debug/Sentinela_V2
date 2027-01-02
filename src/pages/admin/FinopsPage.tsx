@@ -43,7 +43,6 @@ import { RecordingStorageCostCard } from "@/components/recordings/RecordingStora
 import { useChartColors } from "@/hooks/useChartColors";
 import { formatBytes } from "@/lib/utils/number";
 
-
 function firstDayOfMonth(): string {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
@@ -70,10 +69,11 @@ export default function FinopsPage() {
   const [selectedCompanyId, setSelectedCompanyId] = useState<string>("");
   const [from, setFrom] = useState(firstDayOfMonth);
   const [to, setTo] = useState(today);
-  const [confirmar, setConfirmar] = useState<
-    | { tipo: "mes"; empresa: string; periodo: string }
-    | null
-  >(null);
+  const [confirmar, setConfirmar] = useState<{
+    tipo: "mes";
+    empresa: string;
+    periodo: string;
+  } | null>(null);
   const colors = useChartColors();
 
   const companiesQuery = useQuery({
@@ -150,18 +150,18 @@ export default function FinopsPage() {
             Onde os dados ficam
           </CardTitle>
           <CardDescription>
-            Dados guardados nos Estados Unidos (us-east-1). Troca de regi?o n?o dispon?vel.
+            Dados guardados nos Estados Unidos (us-east-1). Troca de região não disponível.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="border-border bg-muted/40 flex items-start gap-3 rounded-md border p-3 text-sm">
             <Globe2 className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <div>
-              <p className="font-medium">Regi?o atual: us-east-1 (Estados Unidos)</p>
+              <p className="font-medium">Região atual: us-east-1 (Estados Unidos)</p>
               <p className="text-muted-foreground mt-1">
-                Todos os arquivos (grava??es, capturas, fotos de ci?ncia e backups) ficam neste
-                mesmo projeto, em us-east-1. A troca de regi?o por empresa n?o existe hoje: a
-                escolha que havia nesta tela n?o mudava o destino dos uploads.
+                Todos os arquivos (gravações, capturas, fotos de ciência e backups) ficam neste
+                mesmo projeto, em us-east-1. A troca de região por empresa não existe hoje: a
+                escolha que havia nesta tela não mudava o destino dos uploads.
               </p>
             </div>
           </div>
@@ -170,7 +170,7 @@ export default function FinopsPage() {
             <Skeleton className="h-24 w-full" />
           ) : regionsError ? (
             <DataError
-              title="N?o foi poss?vel ler o hist?rico de regi?es"
+              title="Não foi possível ler o histórico de regiões"
               error={regionsErrorObj}
               onRetry={() => void refetchRegions()}
             />
@@ -179,14 +179,14 @@ export default function FinopsPage() {
               {companyRegions.length > 0 && (
                 <div className="space-y-1">
                   <p className="text-sm font-medium">
-                    Registros antigos de escolha de regi?o (s? hist?rico)
+                    Registros antigos de escolha de região (só histórico)
                   </p>
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Regi?o anotada</TableHead>
+                        <TableHead>Região anotada</TableHead>
                         <TableHead>Bucket</TableHead>
-                        <TableHead>Padr?o</TableHead>
+                        <TableHead>Padrão</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -218,7 +218,8 @@ export default function FinopsPage() {
                   <ul className="text-muted-foreground space-y-1 text-sm">
                     {history.slice(0, 5).map((h) => (
                       <li key={h.id}>
-                        {new Date(h.changed_at).toLocaleString("pt-BR")} ? {regionName(h.region_code)}
+                        {new Date(h.changed_at).toLocaleString("pt-BR")} ?{" "}
+                        {regionName(h.region_code)}
                         {h.bucket_id ? ` (${h.bucket_id})` : ""}
                       </li>
                     ))}
@@ -414,7 +415,7 @@ export default function FinopsPage() {
               {`Fechar o m?s de ${confirmar?.tipo === "mes" ? confirmar.empresa : ""}?`}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {`O per?odo de ${confirmar?.tipo === "mes" ? confirmar.periodo : ""} ? fechado e vira hist?rico de custo. Depois de fechado o per?odo n?o ? recalculado.`}
+              {`O período de ${confirmar?.tipo === "mes" ? confirmar.periodo : ""} é fechado e vira histórico de custo. Depois de fechado o período não é recalculado.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
