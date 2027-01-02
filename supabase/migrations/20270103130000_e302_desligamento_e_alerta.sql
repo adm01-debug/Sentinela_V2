@@ -120,6 +120,7 @@ declare
   v_n int;
   v_res public.e302_eventos_recebidos;
   v_motivo text;
+  v_motivo_chaves text;
 begin
   select min(column_name) into v_col_emp
     from information_schema.columns
@@ -198,12 +199,30 @@ begin
     return jsonb_build_object('ok', false, 'resultado', 'recusado', 'motivo', v_motivo);
   end if;
 
+  -- Chaves da pessoa so sao desligadas quando nao ha outro homonimo ativo na
+  -- empresa: se houver, fica para tratamento manual e o motivo e registrado.
   update public.agent_keys
      set is_active = false
    where company_id = v_emp.company_id
      and is_active = true
-     and employee_name = v_emp.name;
+     and employee_name = v_emp.name
+     and not exists (
+       select 1 from public.employees e2
+        where e2.company_id = v_emp.company_id
+          and e2.name = v_emp.name
+          and e2.id <> v_emp.id
+          and e2.status is distinct from 'inactive');
   get diagnostics v_n = row_count;
+  if exists (
+    select 1 from public.employees e2
+     where e2.company_id = v_emp.company_id
+       and e2.name = v_emp.name
+       and e2.id <> v_emp.id
+       and e2.status is distinct from 'inactive') then
+    v_motivo_chaves := 'homonimo_chaves_nao_desativadas';
+  else
+    v_motivo_chaves := null;
+  end if;
   update public.employees
      set status = 'inactive', updated_at = now()
    where id = v_emp.id
@@ -213,11 +232,12 @@ begin
    where employee_id = v_emp.id;
 
   update public.e302_eventos_recebidos
-     set resultado = 'processado', motivo = null, employee_id = v_emp.id,
+     set resultado = 'processado', motivo = v_motivo_chaves, employee_id = v_emp.id,
          agent_keys_desativadas = v_n, processado_em = now()
    where evento_id = p_evento_id;
   return jsonb_build_object('ok', true, 'resultado', 'processado', 'employee_id', v_emp.id,
-                            'agent_keys_desativadas', v_n);
+                            'agent_keys_desativadas', v_n,
+                            'motivo', v_motivo_chaves);
 end;
 $$;
 revoke all on function public.eventos_receber_desligamento(uuid, text, text, timestamptz, jsonb, jsonb) from public, anon, authenticated;
@@ -435,11 +455,20 @@ set search_path = ''
 as $$
 begin
   if new.status = 'inactive' and new.status is distinct from old.status then
-    update public.agent_keys
-       set is_active = false
-     where company_id = new.company_id
-       and is_active = true
-       and employee_name = new.name;
+    if exists (
+      select 1 from public.employees e2
+       where e2.company_id = new.company_id
+         and e2.name = new.name
+         and e2.id <> new.id
+         and e2.status is distinct from 'inactive') then
+      raise warning 'e302: % tem homonimo ativo na empresa; chaves nao desativadas', new.id;
+    else
+      update public.agent_keys
+         set is_active = false
+       where company_id = new.company_id
+         and is_active = true
+         and employee_name = new.name;
+    end if;
   end if;
   return new;
 end;

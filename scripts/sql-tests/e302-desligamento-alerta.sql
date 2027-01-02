@@ -312,8 +312,11 @@ end $$;
 do $$
 declare v_pub bigint;
 begin
-  assert to_regclass('public.e302_alerta_pedidos') is null, 'tabela de pedidos ficou';
-  assert to_regclass('public.e302_eventos_recebidos') is null, 'tabela de eventos ficou';
+  -- as tabelas novas tem linhas: a volta as preserva (historico nao se perde)
+  assert to_regclass('public.e302_alerta_pedidos') is not null, 'tabela de pedidos foi apagada com dados';
+  assert to_regclass('public.e302_eventos_recebidos') is not null, 'tabela de eventos foi apagada com dados';
+  assert (select count(*) from public.e302_eventos_recebidos) >= 1, 'historico de eventos sumiu';
+  assert (select count(*) from public.e302_alerta_pedidos) >= 1, 'pedidos de alerta sumiram';
   assert to_regprocedure('public.eventos_receber_desligamento(uuid,text,text,timestamptz,jsonb,jsonb)') is null, 'funcao ficou';
   assert to_regprocedure('public.eventos_receber_alerta(uuid)') is null, 'funcao de alerta ficou';
   assert to_regprocedure('public.eventos_reenfileirar_alerta(uuid)') is null, 'funcao de reenfilar ficou';
@@ -339,7 +342,10 @@ do $$
 declare v_res jsonb; v_nid uuid;
 begin
   assert to_regclass('public.e302_alerta_pedidos') is not null and to_regclass('public.e302_eventos_recebidos') is not null,
-    'reaplicacao nao recriou as tabelas';
+    'reaplicacao nao manteve as tabelas';
+  -- com o historico preservado, reaplicar nao reclama de tabela existente
+  assert (select count(*) from public.e302_eventos_recebidos where evento_id = 'dddddddd-0000-4000-8000-000000000099') = 1,
+    'reaplicacao perdeu o registro do evento concorrente';
   assert (select count(*) from pg_trigger where tgname in ('trg_e302_alerta_ao_inserir', 'trg_e302_employee_inativo')) = 2,
     'reaplicacao nao recriou os gatilhos';
   -- o gatilho de alerta volta a funcionar
@@ -351,7 +357,8 @@ begin
   -- e o desligamento repetido sobre a pessoa ja desativada e processado sem erro
   v_res := public.eventos_receber_desligamento('dddddddd-0000-4000-8000-000000000099', 'colaborador.desligado', 'dp', now(),
     '{"dp_colaborador_id":"bbbbbbbb-0000-4000-8000-000000000004"}'::jsonb, '{}'::jsonb);
-  assert (v_res->>'resultado') = 'processado', v_res::text;
+  -- o historico preservado pela volta faz a reentrega responder repetido
+  assert (v_res->>'resultado') = 'repetido', v_res::text;
 end $$;
 
 -- 12. SEM VINCULO DE EMPRESA E SEM O KIT: `companies.origem_id` nao existe e o
