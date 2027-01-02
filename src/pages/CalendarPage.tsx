@@ -20,6 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PontoNoDp } from "@/components/ponto/PontoNoDp";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { useCalendar } from "@/hooks/useCalendar";
 import { supabase } from "@/integrations/supabase/client";
@@ -109,9 +110,11 @@ export default function CalendarPage() {
     <PageLayout>
       <PageHeader
         title="Calendário"
-        description="Presença e eventos do mês"
+        description="Histórico de presença e eventos do mês (somente leitura). O registro de ponto agora é feito no Departamento Pessoal."
         showBackButton={false}
       />
+
+      <PontoNoDp />
 
       <div className="mb-4 grid grid-cols-2 gap-4 md:grid-cols-4">
         {[

@@ -287,7 +287,7 @@ export default function TeamDetailPage() {
                           disabled={addMember.isPending}
                           onClick={() => handleAdd(emp.id)}
                         >
-                          <Plus className="mr-1 h-3 w-3" />
+                          <Plus className="h-3 w-3" />
                           Adicionar
                         </Button>
                       </li>

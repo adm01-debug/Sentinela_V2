@@ -98,7 +98,7 @@ export function MyDsarRequestsCard() {
                   disabled={isCancelling}
                   onClick={() => cancel(openRequest.id)}
                 >
-                  {isCancelling && <Loader2 className="mr-2 h-3 w-3 animate-spin" />}
+                  {isCancelling && <Loader2 className="h-3 w-3 animate-spin" />}
                   Cancelar pedido
                 </Button>
               </div>
@@ -131,9 +131,9 @@ export function MyDsarRequestsCard() {
                 </div>
                 <Button onClick={enviar} disabled={isCreating}>
                   {isCreating ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <FileText className="mr-2 h-4 w-4" />
+                    <FileText className="h-4 w-4" />
                   )}
                   Registrar pedido
                 </Button>

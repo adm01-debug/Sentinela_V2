@@ -80,7 +80,7 @@ export default function CustomReportsPage() {
         showBackButton={false}
         actions={
           <Button onClick={() => setIsOpen(true)}>
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="h-4 w-4" />
             Novo Relatório
           </Button>
         }

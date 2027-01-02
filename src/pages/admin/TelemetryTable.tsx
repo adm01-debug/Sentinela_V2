@@ -2,7 +2,7 @@ import { Activity } from "lucide-react";
 import { getSeverityBadge } from "./TelemetryComponents";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { DataError } from "@/components/ui/DataState";
+import { DataError } from "@/components/EmptyStates";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface TelemetryRow {

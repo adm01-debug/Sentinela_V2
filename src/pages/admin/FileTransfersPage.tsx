@@ -1,5 +1,5 @@
 import { useSearchParams } from "react-router-dom";
-import { RefreshCw, FileSymlink, ShieldAlert, HardDrive, Usb } from "lucide-react";
+import { RefreshCw, FileSymlink, ShieldAlert, HardDrive, Info, Usb } from "lucide-react";
 import { StatCard } from "@/components/StatCard";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,7 +19,7 @@ import { formatBytes } from "@/components/file-transfers/format";
 import {
   CHANNEL_LABELS,
   SENSITIVITY_LABELS,
-  TRANSFER_CHANNELS,
+  DETECTED_TRANSFER_CHANNELS,
   VERDICT_LABELS,
   useFileTransfers,
   type FileTransferFilters,
@@ -54,10 +54,13 @@ export default function FileTransfersPage() {
   return (
     <PageLayout
       title="Transferências de Arquivos"
-      subtitle="Rastreamento de movimentação de arquivos por USB, navegador, nuvem, e-mail e impressão"
+      subtitle={
+        "Rastreamento de arquivos em pasta removível (USB), Downloads, pasta de nuvem " +
+        "e impressão — os canais que o agente instalado observa hoje"
+      }
       actions={
         <Button variant="outline" onClick={() => void refetch()}>
-          <RefreshCw className="mr-2 h-4 w-4" aria-hidden="true" />
+          <RefreshCw className="h-4 w-4" aria-hidden="true" />
           Atualizar
         </Button>
       }
@@ -113,7 +116,7 @@ export default function FileTransfersPage() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todos</SelectItem>
-                {TRANSFER_CHANNELS.map((c) => (
+                {DETECTED_TRANSFER_CHANNELS.map((c) => (
                   <SelectItem key={c} value={c}>
                     {CHANNEL_LABELS[c]}
                   </SelectItem>
@@ -168,6 +171,17 @@ export default function FileTransfersPage() {
               </SelectContent>
             </Select>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="text-muted-foreground flex items-start gap-2 p-4 text-sm">
+          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <p data-testid="canais-nao-detectados">
+            Envio pelo navegador (upload), anexo de e-mail e pasta de rede ainda não são detectados
+            pelo agente: não aparecem nesta tela. O agente observa o arquivo já gravado e sinaliza o
+            evento; o bloqueio depende do recurso de bloqueio do próprio equipamento.
+          </p>
         </CardContent>
       </Card>
 
