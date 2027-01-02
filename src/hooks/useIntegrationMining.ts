@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/useAuth";
+export { useEmpresaDoUsuario } from "@/hooks/useEmpresaDoUsuario";
+export { grauDeColaboracao } from "@/hooks/useEmpresaDoUsuario";
 import { formatHours } from "@/lib/utils/number";
 
 export type CollaborationProvider = "slack" | "teams" | "jira" | "salesforce" | "o365";
@@ -230,35 +231,6 @@ export function useSaveConnector() {
       void qc.invalidateQueries({ queryKey: ["collaboration-connectors"] });
     },
   });
-}
-
-/** Empresa do usuario logado (user_companies, com fallback no metadata). */
-export function useEmpresaDoUsuario() {
-  const { user } = useAuth();
-  return useQuery<string | null>({
-    queryKey: ["collaboration-empresa", user?.id],
-    enabled: !!user?.id,
-    staleTime: 300_000,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("user_companies")
-        .select("company_id")
-        .eq("user_id", user?.id as string)
-        .maybeSingle();
-      if (error) throw error;
-      if (data?.company_id) return data.company_id as string;
-      const { data: authUser } = await supabase.auth.getUser();
-      return (authUser.user?.user_metadata?.company_id as string | undefined) ?? null;
-    },
-  });
-}
-
-/**
- * Grau de colaboracao de uma pessoa: quantos pares distintos ela tem. Serve
- * para achar quem esta isolado — sinal de risco ao lado do risco de saida.
- */
-export function grauDeColaboracao(p: ColaboracaoPessoa): number {
-  return Number(p.pares ?? 0);
 }
 
 export function formatarMinutos(min: number | null): string {
