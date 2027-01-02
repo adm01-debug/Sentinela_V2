@@ -457,7 +457,10 @@ serve(async (req) => {
           },
         });
         if (!respostaDeEnvioConfirmou(respostaWebhook)) {
-          console.error("Webhook nao confirmou a entrega:", respostaWebhook.error ?? respostaWebhook.data);
+          console.error(
+            "Webhook nao confirmou a entrega:",
+            respostaWebhook.error ?? respostaWebhook.data
+          );
           continue;
         }
         notificationsSent++;
