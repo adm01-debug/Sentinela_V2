@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f72a32eb6` · branch `main` · 2027-01-02 13:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b51af8ade` · branch `main` · 2027-01-02 14:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3352,7 +3352,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2849 testes em 255 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2853 testes em 256 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3566,6 +3566,7 @@ _nenhum item encontrado_
 | `src/test/integrations-health-edges.test.tsx` | 4 | IntegrationsHealthPage · verifica no gateway toda funcao de push monitorada · mostra o canal de funcoes fora do ar e expoe quais quebraram · confere no gateway todas as funções publicadas do catálogo |
 | `src/test/monitoring-policies-system-keys.test.tsx` | 4 | useMonitoringPoliciesPage ? chaves do sistema · nao lista chaves do sistema como politicas · salvar a politica preserva chaves desconhecidas do setting_value · recusa criar politica com nome de chave do sistema |
 | `src/test/policy-acknowledgment-upload.test.tsx` | 4 | PolicyAcknowledgmentDialog - caminho do upload · envia a foto para a pasta do usuario autenticado · grava a URL assinada, e nao a URL publica de um bucket privado · grava o user_id do funcionario, senao o aceite fica anonimo e o gate nunca destrava |
+| `src/test/registro-de-envio-real.test.ts` | 4 | registro de envio real · linha anterior ao gravador (sem id do provedor) nao aparece · so o id devolvido pela Meta conta · Slack so conta 200; 503 com webhook_timeout nao |
 | `src/test/saved-filters-default.test.tsx` | 4 | useSavedFilters - um unico filtro padrao · salvar como padrao limpa o padrao anterior antes de inserir · salvar sem marcar como padrao nao mexe nos outros filtros · definir padrao limpa so os filtros do proprio usuario e da mesma entidade |
 | `src/test/scheduled-reports-aviso-manual.test.tsx` | 4 | E019 - relatorio agendado avisa que o envio e manual · avisa no topo, uma vez, que o envio automatico nao esta ligado · nao oferece formato que a execucao nao le · nao promete mais envio automatico por e-mail |
 | `src/test/session-timeout-guard.test.tsx` | 4 | useSecurity - inatividade · avisa faltando 5 min e nao desloga cedo demais · desloga uma unica vez ao expirar (antes chamava signOut duas vezes) · atividade do usuario desfaz o aviso |
