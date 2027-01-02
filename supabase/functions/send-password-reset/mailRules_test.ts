@@ -11,9 +11,9 @@ import {
 } from "./mailRules.ts";
 
 Deno.test("siteSeguro devolve o padrao quando nao informado", () => {
-  assertEquals(siteSeguro(undefined), "https://sentinela-v2.vercel.app");
-  assertEquals(siteSeguro(""), "https://sentinela-v2.vercel.app");
-  assertEquals(siteSeguro(null), "https://sentinela-v2.vercel.app");
+  assertEquals(siteSeguro(undefined), "https://sentinela-v2-promo-brindes-2027.vercel.app");
+  assertEquals(siteSeguro(""), "https://sentinela-v2-promo-brindes-2027.vercel.app");
+  assertEquals(siteSeguro(null), "https://sentinela-v2-promo-brindes-2027.vercel.app");
 });
 
 Deno.test("siteSeguro remove barra final duplicada", () => {
@@ -21,12 +21,18 @@ Deno.test("siteSeguro remove barra final duplicada", () => {
 });
 
 Deno.test("siteSeguro recusa esquema perigoso", () => {
-  assertEquals(siteSeguro("javascript:alert(1)"), "https://sentinela-v2.vercel.app");
-  assertEquals(siteSeguro("data:text/html,<script>"), "https://sentinela-v2.vercel.app");
+  assertEquals(
+    siteSeguro("javascript:alert(1)"),
+    "https://sentinela-v2-promo-brindes-2027.vercel.app"
+  );
+  assertEquals(
+    siteSeguro("data:text/html,<script>"),
+    "https://sentinela-v2-promo-brindes-2027.vercel.app"
+  );
 });
 
 Deno.test("siteSeguro recusa valor que nao e URL", () => {
-  assertEquals(siteSeguro("nao-e-url"), "https://sentinela-v2.vercel.app");
+  assertEquals(siteSeguro("nao-e-url"), "https://sentinela-v2-promo-brindes-2027.vercel.app");
 });
 
 Deno.test("urlDoReset monta o caminho uma vez so", () => {

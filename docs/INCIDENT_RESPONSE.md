@@ -7,7 +7,7 @@ Standard procedures for handling production incidents.
 > **Estado medido em 14/12/2026.** As severidades e o fluxo abaixo são úteis e devem ser seguidos. Os tempos de
 > resposta, porém, pressupõem um plantão (on-call) que hoje não existe: a operação é de uma pessoa. Trate os
 > prazos como meta de priorização, não como SLA com terceiros. A produção web está em
-> `https://sentinela-v2.vercel.app`, hoje respondendo 503 `DEPLOYMENT_PAUSED`; o banco e as edge functions ficam
+> `https://sentinela-v2-promo-brindes-2027.vercel.app`, hoje respondendo 503 `DEPLOYMENT_PAUSED` (o endereço antigo `sentinela-v2.vercel.app` também responde 503); o banco e as edge functions ficam
 > no Supabase `jgnmwvzephsozsqmcpzb`.
 
 ## Severity Levels
