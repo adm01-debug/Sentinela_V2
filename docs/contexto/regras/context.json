@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1cee2613664bf6166929f6311b4fab41fde6d1ca",
+  "sha": "c713ddd4f5930c3f0a8e3bfdcaccab0f5b443331",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-02 13:15 UTC",
+  "generated_at": "2027-01-02 13:21 UTC",
   "files_total": 2578,
   "code_files": 1887,
-  "code_lines": 287730
+  "code_lines": 287753
  },
  "version": "1.3.2",
- "facts_hash": "44e0a8bb428de48c",
+ "facts_hash": "076dc36d037b41cc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -40261,7 +40261,7 @@
   {
    "module": "src/components",
    "files": 260,
-   "lines": 38079,
+   "lines": 38076,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -41361,7 +41361,7 @@
   {
    "module": "src/test",
    "files": 163,
-   "lines": 26005,
+   "lines": 26031,
    "tables": [
     "application_rules",
     "badges",
@@ -77942,6 +77942,10 @@
    },
    {
     "file": "src/test/i18n.test.ts",
+    "name": "preferred-language=en-US abre em portugu\\u00eas"
+   },
+   {
+    "file": "src/test/i18n.test.ts",
     "name": "defaults to pt-BR"
    },
    {
@@ -77983,6 +77987,18 @@
    {
     "file": "src/test/i18n.test.ts",
     "name": "has at least 10 header keys"
+   },
+   {
+    "file": "src/test/i18n.test.ts",
+    "name": "E032 - interface so em portugues"
+   },
+   {
+    "file": "src/test/i18n.test.ts",
+    "name": "o cabecalho nao oferece seletor de idioma"
+   },
+   {
+    "file": "src/test/i18n.test.ts",
+    "name": "o componente e as 6 traducoes continuam no repositorio"
    },
    {
     "file": "src/test/improvements-verification.test.ts",
@@ -105982,7 +105998,7 @@
   },
   "src/components/Header.tsx": {
    "path": "src/components/Header.tsx",
-   "lines": 463,
+   "lines": 460,
    "exports": [
     "const Header"
    ],
@@ -127549,7 +127565,7 @@
   },
   "src/test/i18n.test.ts": {
    "path": "src/test/i18n.test.ts",
-   "lines": 218,
+   "lines": 243,
    "is_test": true,
    "tests": [
     "Internationalization (i18n)",
@@ -127574,6 +127590,7 @@
     "switches to fr correctly",
     "switches to de correctly",
     "switches to it correctly",
+    "preferred-language=en-US abre em portugu\\u00eas",
     "defaults to pt-BR",
     "Key Categories Coverage",
     "has ",
@@ -127584,7 +127601,10 @@
     "Minimum Translation Count",
     "has at least 30 common keys",
     "has at least 25 nav keys",
-    "has at least 10 header keys"
+    "has at least 10 header keys",
+    "E032 - interface so em portugues",
+    "o cabecalho nao oferece seletor de idioma",
+    "o componente e as 6 traducoes continuam no repositorio"
    ]
   },
   "src/test/improvements-verification.test.ts": {
@@ -127781,7 +127801,7 @@
   },
   "src/test/language-switcher.test.tsx": {
    "path": "src/test/language-switcher.test.tsx",
-   "lines": 61,
+   "lines": 62,
    "is_test": true,
    "tests": [
     "LanguageSwitcher",
@@ -143803,10 +143823,28 @@
   }
  },
  "git": {
-  "sha": "1cee2613664bf6166929f6311b4fab41fde6d1ca",
+  "sha": "c713ddd4f5930c3f0a8e3bfdcaccab0f5b443331",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "c713ddd4f",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(e032): interface só em português e seletor de idioma sai do cabeçalho (#1120)",
+    "files": [
+     "docs/I18N.md",
+     "docs/ROADMAP_2026.md",
+     "docs/plano-execucao-2026-12-25/decisoes.md",
+     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
+     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade_2.md",
+     "scripts/ci/orphan-baseline.json",
+     "src/components/Header.tsx",
+     "src/i18n/index.ts",
+     "src/test/i18n.test.ts",
+     "src/test/language-switcher.test.tsx"
+    ]
+   },
    {
     "sha": "1cee26136",
     "date": "2027-01-02",
@@ -144323,15 +144361,6 @@
     "files": [
      "docs/auditoria-branches-261231.md"
     ]
-   },
-   {
-    "sha": "a8f31f5f6",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "chore(garimpo): fecha os ramos contexto e garimpo-f1 com prova byte a byte (#1069)",
-    "files": [
-     "docs/garimpo/INVENTARIO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -144342,6 +144371,14 @@
    [
     "src/pages/admin/MonitoringPoliciesPage.tsx",
     3
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
+    2
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/matriz_rastreabilidade_2.md",
+    2
    ],
    [
     "scripts/sql-tests/e661-ponto-somente-dp.sql",
@@ -144405,14 +144442,6 @@
    ],
    [
     "src/pages/MonitoringPoliciesPage.tsx",
-    2
-   ],
-   [
-    "src/pages/ViolationsPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/FileTransfersPage.tsx",
     2
    ]
   ]

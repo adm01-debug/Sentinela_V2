@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1cee261366` · branch `main` · 2027-01-02 13:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c713ddd4f5` · branch `main` · 2027-01-02 13:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3351,7 +3351,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2836 testes em 253 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2840 testes em 253 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3367,8 +3367,8 @@ _nenhum item encontrado_
 | `src/test/schemas.test.ts` | 44 | Zod Schemas · emailSchema · accepts valid email · rejects invalid email … |
 | `src/test/siem-page.test.tsx` | 44 | connectorHealth · conector desativado nunca aparece saudavel · pausa intencional vence a contagem de falhas · pausa vencida nao segura o conector … |
 | `src/test/feature-flags.test.tsx` | 40 | normalizeFlagName · remove acentos, espacos e simbolos · corta em 50 caracteres · texto vazio continua vazio … |
+| `src/test/i18n.test.ts` | 37 | Internationalization (i18n) · Supported Languages · has pt-BR translations · has en-US translations … |
 | `src/test/keystroke-details.test.tsx` | 34 | labelForKey · troca os nomes tecnicos pelos simbolos usados na tela · mantem a tecla comum como o agente enviou · formatKeystroke … |
-| `src/test/i18n.test.ts` | 33 | Internationalization (i18n) · Supported Languages · has pt-BR translations · has en-US translations … |
 | `src/test/mfa-simulator.test.ts` | 33 | MFA enroll · gera secret apenas para TOTP · rejeita friendlyName vazio · bloqueia mais de N pendências simultâneas … |
 | `src/test/app-config.test.tsx` | 31 | formFromConfig · converte bytes em MB e segundos em minutos · junta os IPs com quebra de linha e usa o tema salvo · parseIpList … |
 | `src/test/utils.test.ts` | 31 | Data Validation · Email Validation · should accept valid emails · should reject invalid emails … |
