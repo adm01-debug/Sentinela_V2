@@ -4,9 +4,9 @@
 |---|---|
 | nome | summarize-activity |
 | status | ACTIVE |
-| versão | 863 |
+| versão | 864 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a34086ec-27be-4ec2-b222-e5566caa5f47_863/source/supabase/functions/summarize-activity/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a34086ec-27be-4ec2-b222-e5566caa5f47_864/source/supabase/functions/summarize-activity/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/summarize-activity |
 | fonte no repo | `supabase/functions/summarize-activity/` |
