@@ -13,7 +13,9 @@ describe("SLA sem promessas que ninguem mede (E036)", () => {
   const sla = ler("docs/SLA.md");
 
   it("nao promete percentual de disponibilidade, 24/7, telefone, credito nem pagina de status", () => {
-    expect(sla).not.toMatch(/99\.9|99,99|24\/7|status\.sentinela|support@sentinela|telefone de plantao|Downtime Credit|credito por queda/i);
+    expect(sla).not.toMatch(
+      /99\.9|99,99|24\/7|status\.sentinela|support@sentinela|telefone de plantao|Downtime Credit|credito por queda/i
+    );
     expect(sla).not.toMatch(/\|\s*Enterprise\s*\|\s*99/);
   });
 

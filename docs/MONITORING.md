@@ -48,15 +48,15 @@ conta gratuita escolhida pelo dono (o repositorio nao tem credencial de nenhum s
 
 Plano aprovado no papel (D31, opcao A):
 
-| Item              | Valor                                                                                     |
-| ----------------- | ----------------------------------------------------------------------------------------- |
-| Servico           | um vigia gratuito fora da Vercel e do Supabase (ex.: UptimeRobot, Better Stack free)      |
-| Monitor 1         | `https://sentinela-v2-promo-brindes-2027.vercel.app/` - espera HTTP 200                    |
-| Monitor 2         | `https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/health-check` - espera HTTP 200     |
-| Intervalo         | 5 minutos                                                                                  |
-| Quem recebe       | so o e-mail do dono (canal sem telefone, sem SMS, sem numero publico)                     |
-| Como pausar       | pausar ou apagar os 2 monitores no painel do servico; nada no repositorio depende deles    |
-| Teste do aviso    | criar um monitor temporario para uma URL que devolve 503, confirmar o e-mail em ate 10 min e apagar |
+| Item           | Valor                                                                                               |
+| -------------- | --------------------------------------------------------------------------------------------------- |
+| Servico        | um vigia gratuito fora da Vercel e do Supabase (ex.: UptimeRobot, Better Stack free)                |
+| Monitor 1      | `https://sentinela-v2-promo-brindes-2027.vercel.app/` - espera HTTP 200                             |
+| Monitor 2      | `https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/health-check` - espera HTTP 200              |
+| Intervalo      | 5 minutos                                                                                           |
+| Quem recebe    | so o e-mail do dono (canal sem telefone, sem SMS, sem numero publico)                               |
+| Como pausar    | pausar ou apagar os 2 monitores no painel do servico; nada no repositorio depende deles             |
+| Teste do aviso | criar um monitor temporario para uma URL que devolve 503, confirmar o e-mail em ate 10 min e apagar |
 
 O `health-check` sozinho nao alerta ninguem; o vigia externo e que compara o codigo HTTP com 200. Um 503 da
 Vercel por `DEPLOYMENT_PAUSED` dispara o aviso do monitor 1, como deve ser.
