@@ -308,7 +308,7 @@ ONLY return the extracted text, nothing else. If no text is visible, return "[NO
         // nunca virava alerta. scope (de callerCompanyScope) vai junto porque sem
         // company_id o trigger preenche_company_id nao casa e a violacao nasce
         // NULL, legivel por outra empresa pela policy RESTRICTIVE.
-        await supabase.functions.invoke("process-violation-alert", {
+        const { error: alertaError } = await supabase.functions.invoke("process-violation-alert", {
           body: {
             employee_id,
             company_id: scope ?? undefined,
@@ -319,6 +319,9 @@ ONLY return the extracted text, nothing else. If no text is visible, return "[NO
             locale: "pt-BR",
           },
         });
+        if (alertaError) {
+          console.error("process-violation-alert falhou:", alertaError);
+        }
       }
     }
 

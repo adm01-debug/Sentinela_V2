@@ -13,7 +13,7 @@ import { Activity, Upload } from "lucide-react";
 import { formatBytes, formatDay } from "./format";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { useChartColors } from "@/hooks/useChartColors";
 import {
   CHANNEL_LABELS,

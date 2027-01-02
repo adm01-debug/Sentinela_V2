@@ -125,3 +125,16 @@ export function webhookCobreEmpresa(
   if (!empresaDaViolacao) return false;
   return webhookCompanyId === empresaDaViolacao;
 }
+
+/**
+ * O retorno de `functions.invoke` nao lanca em 4xx/5xx: sem ler `{ data, error }`
+ * um send-webhook que respondeu 502 contava como entregue. So confirma quando
+ * nao ha erro e o corpo diz `success === true`.
+ */
+export function respostaDeEnvioConfirmou(
+  resposta: { data?: unknown; error?: unknown } | null | undefined
+): boolean {
+  if (!resposta || resposta.error) return false;
+  const data = resposta.data as { success?: unknown } | null | undefined;
+  return Boolean(data && data.success === true);
+}

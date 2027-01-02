@@ -195,9 +195,9 @@ export function KnownDevicesPanel() {
                           aria-label={`Marcar ${deviceLabel} como confiável`}
                         >
                           {trustingThis ? (
-                            <Loader2 className="h-4 w-4 mr-1 animate-spin" aria-hidden="true" />
+                            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                           ) : (
-                            <ShieldCheck className="h-4 w-4 mr-1" aria-hidden="true" />
+                            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                           )}
                           Confiar
                         </Button>

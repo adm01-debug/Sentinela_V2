@@ -5,7 +5,7 @@ import { EmployeeEditDialog } from "./EmployeeEditDialog";
 import { EmployeeWithDetails } from "@/hooks/useEmployees";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -138,7 +138,7 @@ export const EmployeeHeader = ({ employee, onDeleteData }: Props) => {
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deleteEmployee.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              variant="destructive"
+              className={buttonVariants({ variant: "destructive" })}
               disabled={deleteEmployee.isPending}
               onClick={() => void handleDelete()}
             >

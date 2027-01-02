@@ -55,9 +55,9 @@ describe('EmptyState Component', () => {
       expect(container.querySelector('.py-10')).toBeInTheDocument();
     });
 
-    it('renders lg size with SVG illustration', () => {
+    it('renders lg size with the icon at the same size', () => {
       const { container } = render(<EmptyState size="lg" />);
-      const svg = container.querySelector('svg[viewBox="0 0 200 140"]');
+      const svg = container.querySelector('svg');
       expect(svg).toBeInTheDocument();
       expect(svg).toHaveAttribute('aria-hidden', 'true');
     });

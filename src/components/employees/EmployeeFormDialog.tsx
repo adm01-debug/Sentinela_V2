@@ -191,7 +191,7 @@ function EmployeeFormDialogComponent({
             Cancelar
           </Button>
           <Button onClick={onSubmit} disabled={!formData.name.trim() || isSubmitting}>
-            {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             {isEditing ? 'Salvar' : 'Criar'}
           </Button>
         </DialogFooter>

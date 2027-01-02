@@ -10,7 +10,11 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { callerCompanyId, requireUserOrServiceRole } from "../_shared/auth.ts";
+import {
+  callerCompanyId,
+  requireCronOrServiceRole,
+  requireUserOrServiceRole,
+} from "../_shared/auth.ts";
 import { assessBurnout } from "../_shared/burnout.ts";
 import { montarNudges, type CoachingContexto } from "../_shared/coaching.ts";
 
@@ -40,7 +44,14 @@ serve(async (req) => {
   }
 
   try {
-    const auth = await requireUserOrServiceRole(req);
+    // O agendamento diario prova a identidade por x-cron-secret.
+    let auth: Awaited<ReturnType<typeof requireUserOrServiceRole>>;
+    if (req.headers.has("x-cron-secret")) {
+      await requireCronOrServiceRole(req, "coaching-nudge");
+      auth = { user: null, isServiceRole: true };
+    } else {
+      auth = await requireUserOrServiceRole(req);
+    }
 
     const admin = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
@@ -68,9 +79,12 @@ serve(async (req) => {
     }
 
     const dias = Math.min(Math.max(corpo.dias ?? JANELA_PADRAO_DIAS, 1), 90);
-    const ate = new Date();
-    const de = new Date();
-    de.setDate(de.getDate() - (dias - 1));
+    // So dias fechados: o de hoje ainda esta pela metade e pareceria uma queda.
+    const hoje = new Date();
+    hoje.setUTCHours(0, 0, 0, 0);
+    const ate = new Date(hoje.getTime() - 1);
+    const de = new Date(hoje);
+    de.setUTCDate(de.getUTCDate() - dias);
 
     // Quem avaliar: o pedido pontual, ou todos os colaboradores ativos.
     let alvoIds: string[] = [];
@@ -111,6 +125,7 @@ serve(async (req) => {
           .eq("company_id", companyId)
           .eq("employee_name", nome)
           .gte("recorded_at", de.toISOString())
+          .lt("recorded_at", hoje.toISOString())
           .order("recorded_at", { ascending: false })
           .order("id")
           .range(inicio, inicio + PAGINA - 1);
@@ -164,7 +179,22 @@ serve(async (req) => {
       const nudges = montarNudges(ctx);
       const idsAtuais = new Set(nudges.map((n) => n.id));
 
+      const { data: existentes, error: errExistentes } = await admin
+        .from("coaching_nudges")
+        .select("id, nudge_id, resolvido_at, ja_enviado_at")
+        .eq("company_id", companyId)
+        .eq("employee_id", employeeId);
+      if (errExistentes) throw errExistentes;
+      // `ja_enviado_at` marca que o sinal segue presente. Com ele e `resolvido_at`
+      // juntos, o gestor ja tratou: nao reabre ate o sinal sumir e voltar.
+      const tratados = new Set(
+        (existentes ?? [])
+          .filter((r) => r.resolvido_at && r.ja_enviado_at)
+          .map((r) => r.nudge_id as string)
+      );
+
       for (const n of nudges) {
+        if (tratados.has(n.id)) continue;
         const { error } = await admin.from("coaching_nudges").upsert(
           {
             company_id: companyId,
@@ -185,23 +215,44 @@ serve(async (req) => {
       }
 
       // Sinal que sumiu nao fica aberto para sempre na tela do gestor.
-      const { data: abertos } = await admin
-        .from("coaching_nudges")
-        .select("id, nudge_id")
-        .eq("company_id", companyId)
-        .eq("employee_id", employeeId)
-        .is("resolvido_at", null);
-      const paraFechar = (abertos ?? []).filter((r) => !idsAtuais.has(r.nudge_id as string));
-      if (paraFechar.length > 0) {
+      const sumiram = (existentes ?? []).filter(
+        (r) => (r.ja_enviado_at || !r.resolvido_at) && !idsAtuais.has(r.nudge_id as string)
+      );
+      for (const r of sumiram) {
         const { error } = await admin
           .from("coaching_nudges")
-          .update({ resolvido_at: new Date().toISOString() })
-          .in(
-            "id",
-            paraFechar.map((r) => r.id as string)
-          );
+          .update({
+            resolvido_at: r.resolvido_at ?? new Date().toISOString(),
+            ja_enviado_at: null,
+          })
+          .eq("id", r.id as string);
         if (error) throw error;
-        resolvidos += paraFechar.length;
+        if (!r.resolvido_at) resolvidos += 1;
+      }
+    }
+
+    // Quem saiu da lista de ativos nao e mais avaliado: os avisos abertos fecham.
+    if (!corpo.employee_id) {
+      const { data: inativos, error: errInativos } = await admin
+        .from("employees")
+        .select("id")
+        .eq("company_id", companyId)
+        .neq("status", "active")
+        .limit(500);
+      if (errInativos) throw errInativos;
+      if (inativos?.length) {
+        const { data: fechados, error } = await admin
+          .from("coaching_nudges")
+          .update({ resolvido_at: new Date().toISOString(), ja_enviado_at: null })
+          .eq("company_id", companyId)
+          .in(
+            "employee_id",
+            inativos.map((e) => e.id as string)
+          )
+          .is("resolvido_at", null)
+          .select("id");
+        if (error) throw error;
+        resolvidos += fechados?.length ?? 0;
       }
     }
 

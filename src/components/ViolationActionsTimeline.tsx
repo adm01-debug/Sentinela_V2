@@ -98,7 +98,7 @@ export function ViolationActionsTimeline({
           Histórico de ações
         </CardTitle>
         <Button size="sm" variant="outline" onClick={() => setDialogOpen(true)}>
-          <Plus className="mr-2 h-4 w-4" />
+          <Plus className="h-4 w-4" />
           Registrar ação
         </Button>
       </CardHeader>
@@ -202,7 +202,7 @@ export function ViolationActionsTimeline({
               Cancelar
             </Button>
             <Button onClick={handleSubmit} disabled={saving || notesTooShort}>
-              {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               Registrar
             </Button>
           </DialogFooter>

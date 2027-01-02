@@ -60,7 +60,7 @@ export default function FileTransfersPage() {
       }
       actions={
         <Button variant="outline" onClick={() => void refetch()}>
-          <RefreshCw className="mr-2 h-4 w-4" aria-hidden="true" />
+          <RefreshCw className="h-4 w-4" aria-hidden="true" />
           Atualizar
         </Button>
       }

@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, handleCors } from "../_shared/cors.ts";
 import { requireCronOrServiceRole } from "../_shared/auth.ts";
 import {
@@ -10,6 +10,7 @@ import {
   nomeDasVariaveis,
   nomeDoContato,
   paraTexto,
+  situacaoDoColaborador,
   type Fonte,
 } from "./syncRules.ts";
 
@@ -18,7 +19,38 @@ import {
  * versao fixa conflita com o tipo generico que cada edge function monta, e as
  * tabelas de espelho nascem nesta mesma migration (sem tipos gerados ainda).
  */
-type Cliente = SupabaseClient;
+/** Resposta do PostgREST que usamos: `{ data, error }`. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Retorno = { data?: any; error?: { code?: string; message?: string } | null };
+/** Consulta ja encadeada (filtros/ordenacao/paginacao) antes de ser aguardada. */
+type Filtro = PromiseLike<Retorno> & {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  eq: (...args: any[]) => Filtro;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  is: (...args: any[]) => Filtro;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  gt: (...args: any[]) => Filtro;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  order: (...args: any[]) => Filtro;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  limit: (...args: any[]) => Filtro;
+  maybeSingle: () => PromiseLike<Retorno>;
+  single: () => PromiseLike<Retorno>;
+};
+type Cliente = {
+  from: (tabela: string) => {
+    select: (colunas?: string) => Filtro;
+    insert: (valores: Record<string, unknown>) => {
+      select: (colunas?: string) => { single: () => PromiseLike<Retorno> };
+    };
+    update: (valores: Record<string, unknown>) => Filtro;
+    upsert: (
+      valores: Record<string, unknown>[],
+      opcoes?: { onConflict?: string; defaultToNull?: boolean }
+    ) => PromiseLike<Retorno>;
+  };
+  rpc: (funcao: string, args?: Record<string, unknown>) => PromiseLike<Retorno>;
+};
 
 interface Resultado {
   lidos: number;
@@ -29,7 +61,7 @@ interface Resultado {
   erro?: string | null;
 }
 
-/** Mascara o CPF preservando os 3 primeiros e os 2 ultimos digitos. */
+/** Credenciais da fonte: URL e chave de servico do projeto de origem. */
 function envDaFonte(fonte: Fonte): { url?: string; key?: string } {
   const nomes = nomeDasVariaveis(fonte);
   return { url: Deno.env.get(nomes.url), key: Deno.env.get(nomes.key) };
@@ -42,7 +74,7 @@ function json(body: unknown, status: number): Response {
   });
 }
 
-serve(async (req) => {
+export async function handleRequest(req: Request): Promise<Response> {
   const cors = handleCors(req);
   if (cors) return cors;
 
@@ -71,16 +103,18 @@ serve(async (req) => {
   const destino = createClient(
     Deno.env.get("SUPABASE_URL") ?? "",
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
-  );
+  ) as unknown as Cliente;
 
-  const { data: run, error: erroRun } = await destino
-    .from("fonte_sync_runs")
-    .insert({ fonte, entidade: "execucao", status: "em_andamento" })
-    .select("id")
-    .single();
-
-  if (erroRun || !run) {
+  let run: { id: string } | null;
+  try {
+    run = await abrirExecucao(destino, fonte);
+  } catch {
     return json({ error: "ledger_open_failed" }, 500);
+  }
+  if (!run) {
+    // Ja existe execucao em andamento desta fonte: nao grava nada e nao conta
+    // como falha (a outra execucao e que registra o resultado).
+    return json({ error: "sincronizacao em andamento", fonte }, 409);
   }
 
   const { url, key } = envDaFonte(fonte);
@@ -97,7 +131,7 @@ serve(async (req) => {
   }
 
   try {
-    const origem = createClient(url, key);
+    const origem = createClient(url, key) as unknown as Cliente;
     const resultado = await sincronizar(fonte, origem, destino);
 
     await destino
@@ -126,7 +160,35 @@ serve(async (req) => {
       .eq("id", run.id);
     return json({ error: mensagem, run_id: run.id }, 500);
   }
-});
+}
+
+// `serve` fora do caminho dos testes: o behavior_test importa o modulo para
+// exercitar `handleRequest` e nao pode abrir porta nenhuma.
+if (!(globalThis as Record<string, unknown>).__syncFonteExternaSemServir) {
+  serve(handleRequest);
+}
+
+/**
+ * Abre a execucao no ledger e devolve a linha, ou `null` quando outra execucao
+ * da mesma fonte ainda esta `em_andamento`.
+ *
+ * O indice unico parcial `fonte_sync_runs_uma_em_andamento` (migration
+ * 20270102140000) recusa uma segunda linha `em_andamento` para a mesma fonte
+ * com `23505` (unique_violation), mesmo que as duas chamadas cheguem no mesmo
+ * instante: quem perde a corrida recebe `null` e responde 409 sem gravar nada.
+ */
+async function abrirExecucao(destino: Cliente, fonte: Fonte): Promise<{ id: string } | null> {
+  const { data, error } = await destino
+    .from("fonte_sync_runs")
+    .insert({ fonte, entidade: "execucao", status: "em_andamento" })
+    .select("id")
+    .single();
+  if (error) {
+    if (error.code === "23505") return null;
+    throw new Error(`ledger_open_failed: ${String(error.code ?? "erro")}`);
+  }
+  return (data as { id: string } | null) ?? null;
+}
 
 function sincronizar(fonte: Fonte, origem: Cliente, destino: Cliente): Promise<Resultado> {
   if (fonte === "singu") return sincronizarSingu(origem, destino);
@@ -203,7 +265,7 @@ async function gravarEmLotes(
   let erro: string | null = null;
   let lotesFalhos = 0;
   for (let i = 0; i < linhas.length; i += LOTE_ESCRITA) {
-    const lote = linhas.slice(i, i + LOTE_ESCRITA);
+    const lote: Record<string, unknown>[] = linhas.slice(i, i + LOTE_ESCRITA);
     const { error } = await destino.from(tabela).upsert(lote, { onConflict: "fonte,origem_id" });
     if (error) {
       ignorados += lote.length;
@@ -384,13 +446,103 @@ async function sincronizarDepartamentoPessoal(
   }
   const escrita = await gravarEmLotes(destino, "colaboradores_espelho", linhas);
 
+  // Liga o DP a tabela de funcionarios do Sentinela (`employees`) pelo
+  // `origem_id`. O desligamento no DP vira status "inactive"; quem nao aparece
+  // na origem nao e tocado (ausencia nao desliga nem apaga) e o vinculo do
+  // agente (E302) nao e alterado aqui.
+  const funcionarios = await ligarFuncionarios(destino, linhas);
+
   return {
     lidos: colaboradores.length,
     gravados: escrita.gravados,
-    ignorados: ignorados + escrita.ignorados,
-    detalhes: { colaboradores: escrita.gravados, lotes_falhos: escrita.lotesFalhos },
-    erro: escrita.erro,
+    ignorados: ignorados + escrita.ignorados + funcionarios.ignorados,
+    detalhes: {
+      colaboradores: escrita.gravados,
+      origem_vazia: colaboradores.length === 0 ? 1 : 0,
+      funcionarios: funcionarios.gravados,
+      funcionarios_desligados: funcionarios.desligados,
+      funcionarios_ignorados: funcionarios.ignorados,
+      lotes_falhos: escrita.lotesFalhos + funcionarios.lotesFalhos,
+    },
+    erro: escrita.erro ?? funcionarios.erro,
   };
+}
+
+/**
+ * Grava em `employees` os colaboradores do DP, casando por `origem_id`.
+ *
+ * So os campos que o DP e dono: nome, e-mail, cargo, departamento, admissao e
+ * situacao. Telefone, `notes`, `team_id`, `company_id` e o vinculo com o agente
+ * sao do Sentinela e ficam como estao no update. Colaborador que sumiu da
+ * origem continua no destino (nada e apagado).
+ */
+async function ligarFuncionarios(
+  destino: Cliente,
+  colaboradores: Array<Record<string, unknown>>
+): Promise<{
+  gravados: number;
+  desligados: number;
+  ignorados: number;
+  erro: string | null;
+  lotesFalhos: number;
+}> {
+  const linhas: Array<Record<string, unknown>> = [];
+  let desligados = 0;
+  for (const d of colaboradores) {
+    const origemId = d.origem_id as string | undefined;
+    if (!origemId) continue;
+    const situacao = situacaoDoColaborador(d.status);
+    if (situacao === "inactive") desligados++;
+    linhas.push({
+      origem_id: origemId,
+      name: d.nome,
+      email: d.email_corporativo ?? null,
+      position: d.cargo ?? null,
+      department: d.departamento ?? null,
+      hire_date: d.data_admissao ?? null,
+      status: situacao,
+    });
+  }
+
+  const escrita = await gravarFuncionarios(destino, linhas);
+  return {
+    gravados: escrita.gravados,
+    desligados,
+    ignorados: escrita.ignorados,
+    erro: escrita.erro,
+    lotesFalhos: escrita.lotesFalhos,
+  };
+}
+
+/**
+ * Upsert em `employees` por `origem_id`, em lotes.
+ *
+ * `ignoreDuplicates: false` faz o update; `defaultToNull: false` mantem o valor
+ * atual das colunas que nao vieram no lote (o PostgREST zera coluna ausente no
+ * upsert por padrao). Linha sem `origem_id` e recusada antes daqui.
+ */
+async function gravarFuncionarios(
+  destino: Cliente,
+  linhas: Array<Record<string, unknown>>
+): Promise<{ gravados: number; ignorados: number; erro: string | null; lotesFalhos: number }> {
+  let gravados = 0;
+  let ignorados = 0;
+  let erro: string | null = null;
+  let lotesFalhos = 0;
+  for (let i = 0; i < linhas.length; i += LOTE_ESCRITA) {
+    const lote: Record<string, unknown>[] = linhas.slice(i, i + LOTE_ESCRITA);
+    const { error } = await destino
+      .from("employees")
+      .upsert(lote, { onConflict: "origem_id", defaultToNull: false });
+    if (error) {
+      ignorados += lote.length;
+      lotesFalhos += 1;
+      erro ??= `employees: ${error.message}`;
+      // Sem nome nem documento no log: so a quantidade do lote.
+      console.error(`upsert em employees falhou (lote ${i / LOTE_ESCRITA}, ${lote.length} linhas)`);
+    } else gravados += lote.length;
+  }
+  return { gravados, ignorados, erro, lotesFalhos };
 }
 
 /** Promo_Gifts_V4: catalogo de produtos e tecnicas de personalizacao. */

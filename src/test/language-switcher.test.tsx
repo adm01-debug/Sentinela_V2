@@ -55,6 +55,7 @@ describe("LanguageSwitcher", () => {
     await user.keyboard("{Enter}");
 
     await waitFor(() => expect(i18n.language).toBe("en-US"));
-    expect(localStorage.getItem("preferred-language")).toBe("en-US");
+    // E032: a preferencia nao e mais gravada; o seletor nao esta no cabecalho.
+    expect(localStorage.getItem("preferred-language")).toBeNull();
   });
 });

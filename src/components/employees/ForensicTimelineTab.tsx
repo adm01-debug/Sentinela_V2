@@ -4,7 +4,7 @@ import { AlertTriangle, Activity, FileWarning, ScanEye, ShieldAlert, XCircle } f
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/Skeleton";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import {
   useForensicTimeline,
   type ForensicEvent,
@@ -89,7 +89,7 @@ export function ForensicTimelineTab({
             variant={filtro === key ? "default" : "outline"}
             onClick={() => setFiltro(key)}
           >
-            <Icon className="mr-1 h-3 w-3" />
+            <Icon className="h-3 w-3" />
             {label}
           </Button>
         ))}
