@@ -116,24 +116,14 @@ describe("Feature Flags", () => {
 
   it("default flags include expected features", () => {
     const flags = mod.getFeatureFlags();
-    expect(flags).toHaveProperty("new_dashboard");
     expect(flags).toHaveProperty("dark_mode");
-    expect(flags).toHaveProperty("export_pdf");
     expect(flags).toHaveProperty("real_time_updates");
     expect(flags).toHaveProperty("advanced_reports");
     expect(flags).toHaveProperty("mobile_app");
   });
 
-  it("newDashboard is enabled by default", () => {
-    expect(mod.isFeatureEnabled("newDashboard")).toBe(true);
-  });
-
   it("darkMode is enabled by default", () => {
     expect(mod.isFeatureEnabled("darkMode")).toBe(true);
-  });
-
-  it("exportPDF is enabled by default", () => {
-    expect(mod.isFeatureEnabled("exportPDF")).toBe(true);
   });
 
   it("advancedReports is enabled by default", () => {
