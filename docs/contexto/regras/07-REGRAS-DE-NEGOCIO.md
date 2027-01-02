@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43c5f4e08a` · branch `main` · 2027-01-02 14:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5031d52fa` · branch `main` · 2027-01-02 14:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -976,7 +976,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `idle` | compara | `src/hooks/useMonitoringPage.ts`<br>`src/pages/LiveViewPage.tsx` |
 | `status` | `in_progress` | compara, escreve | `src/hooks/useDsarRequests.ts`<br>`src/pages/admin/DsarRequestsPage.tsx`<br>`supabase/functions/export-data/exportRules_test.ts` |
 | `status` | `inactive` | compara, escreve | `src/pages/IntegrationsPage.tsx`<br>`supabase/functions/sync-fonte-externa/behavior_test.ts` |
-| `status` | `investigating` | compara | `src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx` |
+| `status` | `investigating` | compara, escreve | `src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx`<br>`supabase/functions/issue-forensic-report/behavior_test.ts` |
 | `status` | `late` | compara | `src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx` |
 | `status` | `live` | compara | `src/pages/LiveViewPage.tsx` |
 | `status` | `loading` | compara | `src/components/ui/StatusBadge.tsx`<br>`src/pages/VerifyReportPage.tsx` |
@@ -2617,6 +2617,10 @@ _nenhum item encontrado_
 | `RISCO_SAIDA_ALTO` | `60` | `supabase/functions/_shared/coaching.ts` |
 | `UM_A_UM_ATRASADO` | `30` | `supabase/functions/_shared/coaching.ts` |
 | `DLP_ALERT_MIN_SEVERITY` | `"high"` | `supabase/functions/_shared/dlpAlert.ts` |
+| `TIPO_LAUDO_FORENSE` | `"forensic_case"` | `supabase/functions/_shared/forensicReport.ts` |
+| `FORMATO_LAUDO` | `"laudo-forense-v1"` | `supabase/functions/_shared/forensicReport.ts` |
+| `LIMITE_DE_LINHAS` | `1000` | `supabase/functions/_shared/forensicReport.ts` |
+| `MARGEM` | `14` | `supabase/functions/_shared/forensicReportPdf.ts` |
 | `STUN` | `"stun:stun.l.google.com:19302"` | `supabase/functions/_shared/iceServers_test.ts` |
 | `CONSENT_WINDOW_MS` | `5` | `supabase/functions/_shared/liveViewSessions.ts` |
 | `MAX_SESSION_MS` | `30` | `supabase/functions/_shared/liveViewSessions.ts` |
@@ -2702,6 +2706,10 @@ _nenhum item encontrado_
 | `HORA` | `60` | `supabase/functions/generate-insights/insightRules_test.ts` |
 | `LATENCIA_LENTA_MS` | `2000` | `supabase/functions/health-check/healthRules.ts` |
 | `CABECALHO_DA_CHAVE` | `"x-indicadores-chave"` | `supabase/functions/indicadores-360/index.ts` |
+| `EMPRESA_A` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/issue-forensic-report/behavior_test.ts` |
+| `EMPRESA_B` | `"33333333-3333-4333-8333-333333333333"` | `supabase/functions/issue-forensic-report/behavior_test.ts` |
+| `CASO` | `"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"` | `supabase/functions/issue-forensic-report/behavior_test.ts` |
+| `LAUDOS_POR_MINUTO` | `10` | `supabase/functions/issue-forensic-report/index.ts` |
 | `MAX_SESSOES_POR_ADMIN` | `3` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `MAX_SESSOES_POR_AGENTE` | `1` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `JANELA_ONLINE_MS` | `60` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
@@ -2759,15 +2767,7 @@ _nenhum item encontrado_
 | `CRITICAL_THRESHOLD` | `3600` | `supabase/functions/slack-mttr-monitor/mttrRules.ts` |
 | `DEDUP_WINDOW_HOURS` | `6` | `supabase/functions/slack-mttr-monitor/mttrRules.ts` |
 | `MAX_ATTEMPTS` | `3` | `supabase/functions/slack-notify/index.ts` |
-| `BASE_DELAY_MS` | `500` | `supabase/functions/slack-notify/index.ts` |
-| `MAX_DELAY_MS` | `4000` | `supabase/functions/slack-notify/index.ts` |
-| `DIAS_DO_DIGEST` | `7` | `supabase/functions/slack-weekly-digest/digestRules.ts` |
-| `LIMITE_PADRAO` | `10` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| `LIMITE_MAXIMO` | `50` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| `LIMIAR_ATIVIDADE_MINIMA` | `10` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| `FRACAO_SEM_COBERTURA` | `0.2` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| `AMOSTRA_MINIMA_ATIVIDADES` | `50` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| … +18 linhas — lista completa em `context.json` | | |
+| … +26 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3352,7 +3352,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2853 testes em 256 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2855 testes em 257 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3610,6 +3610,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/sentry-envio.test.ts` | 2 | Sentry: envio real pelo SDK instalado · o que chega ao transporte não leva dado de pessoa nem gravação de tela |
 | `src/test/avisos-use-toast-visiveis.test.tsx` | 2 | avisos da fila do useToast · aviso emitido pelo useToast aparece na tela |
 | `src/test/header-help-center.test.tsx` | 2 | Header - central de ajuda alcancavel · o menu do usuario abre a central de ajuda em /help |
+| `src/test/laudo-rotulos.test.ts` | 2 | rotulos do laudo · batem com os da tela |
 | `src/test/sem-bitrix24.test.ts` | 2 | dependência de Bitrix24 · não há referência a Bitrix em src/, supabase/functions ou docs/ |
 | `e2e/a11y.spec.ts` | 1 | acessibilidade: ${tela.nome} |
 
@@ -3956,6 +3957,7 @@ _nenhum item encontrado_
 | "Sem dado" nao pode ser 0: com 0, work_hours_start/end significam "jornada | `supabase/functions/_shared/behavioralFeatures_test.ts` |
 | notificacao nao pode derrubar a ingestao do incidente, que ja esta gravado. | `supabase/functions/_shared/dlpAlert.ts` |
 | // Regra que atravessa o arquivo: NUNCA expor o nome do colaborador. Deteccao | `supabase/functions/_shared/edr.ts` |
+| navegador recebe o conteudo pronto e apenas desenha o PDF. Assinatura | `supabase/functions/_shared/forensicReport.ts` |
 | Sem variacao nao existe referencia: o valor nao pode virar anomalia. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
 | Modelo nao treinado nao pode acusar ninguem. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
 | updateNode/scoreNode caem em 0.5 quando o indice nao existe: nao pode lancar. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
@@ -4084,5 +4086,4 @@ _nenhum item encontrado_
 | * Regra de negocio: `company_id IS NULL` e a politica global. Empresa que tem | `supabase/functions/expire-recordings/retention.ts` |
 | longa teria dado apagado pela regra global mais curta. | `supabase/functions/expire-recordings/retention.ts` |
 | e recusada — e a copia do titular deixa rastro na fila legal, com prazo. | `supabase/functions/export-data/exportRules.ts` |
-| exportaveis tem company_id; quem nao tem empresa ve apenas as linhas | `supabase/functions/export-data/index.ts` |
-| … +159 linhas — lista completa em `context.json` | |
+| … +160 linhas — lista completa em `context.json` | |
