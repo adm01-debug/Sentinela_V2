@@ -2,7 +2,7 @@
 
 > **O que este repositorio instrumenta de fato.** Nao existe Prometheus, Grafana, Loki, Jaeger nem
 > `/metrics`: os diretorios `monitoring/`, `prometheus/` e `grafana/` sao referencia sem deploy
-> (`docs/SLA.md:3-7`). O que roda hoje esta listado abaixo, com o arquivo que prova cada item.
+> (o SLA deixou de ter metas contratuais em E036/D31). O que roda hoje esta listado abaixo, com o arquivo que prova cada item.
 
 ## Erros de aplicacao
 
@@ -36,10 +36,30 @@ Os jobs do banco sao a unica automacao continua. Histórico em `cron.job_run_det
 
 ## O que **nao** e medido
 
-- **Uptime**: nenhum coletor externo. Em 14/12/2026 a Vercel respondia `503 DEPLOYMENT_PAUSED`
-  sem nenhum alerta disparar.
+- **Uptime**: nenhum coletor de uptime no repositorio. Em 14/12/2026 a Vercel respondia `503 DEPLOYMENT_PAUSED`
+  sem nenhum alerta disparar. Ver "Vigia externo (E036)" abaixo.
 - **Backup**: `public.backup_probes` existe e tem 0 linhas — ninguem registra verificacao de restore.
-- **Latencia p50/p95/p99**: os numeros de `docs/SLA.md` sao meta contratual, nao medicao.
+- **Latencia p50/p95/p99**: nenhuma medicao; `docs/SLA.md` deixou de ter metas contratuais (E036/D31).
+
+## Vigia externo (E036/D31)
+
+Estado em 31/12/2026: **NAO LIGADO** - depende de aprovacao humana registrada (a etapa E036 e R3) e de uma
+conta gratuita escolhida pelo dono (o repositorio nao tem credencial de nenhum servico de vigia).
+
+Plano aprovado no papel (D31, opcao A):
+
+| Item           | Valor                                                                                               |
+| -------------- | --------------------------------------------------------------------------------------------------- |
+| Servico        | um vigia gratuito fora da Vercel e do Supabase (ex.: UptimeRobot, Better Stack free)                |
+| Monitor 1      | `https://sentinela-v2-promo-brindes-2027.vercel.app/` - espera HTTP 200                             |
+| Monitor 2      | `https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/health-check` - espera HTTP 200              |
+| Intervalo      | 5 minutos                                                                                           |
+| Quem recebe    | so o e-mail do dono (canal sem telefone, sem SMS, sem numero publico)                               |
+| Como pausar    | pausar ou apagar os 2 monitores no painel do servico; nada no repositorio depende deles             |
+| Teste do aviso | criar um monitor temporario para uma URL que devolve 503, confirmar o e-mail em ate 10 min e apagar |
+
+O `health-check` sozinho nao alerta ninguem; o vigia externo e que compara o codigo HTTP com 200. Um 503 da
+Vercel por `DEPLOYMENT_PAUSED` dispara o aviso do monitor 1, como deve ser.
 
 ## Related Documentation
 
