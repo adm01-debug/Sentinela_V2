@@ -19,6 +19,9 @@ let lastInsert: unknown = null;
 
 const table = {
   select: () => table,
+  // E014 (main): a leitura filtra .in("setting_key", [screen_capture, keystroke_monitoring])
+  // antes do .order(). O mock devolve as linhas e o hook aplica o filtro E064.
+  in: () => table,
   order: async () => ({ data: rows, error: null }),
   eq: (col: string, val: string) => {
     if (col !== "id") return table;
@@ -60,6 +63,7 @@ describe("useMonitoringPoliciesPage ? chaves do sistema", () => {
     rows = [
       { id: "s1", setting_key: "screen_capture", setting_value: { enabled: true, blur_sensitive: true, interval_minutes: 5 } },
       { id: "s2", setting_key: "mfa_required", setting_value: { enabled: true } },
+      { id: "s3", setting_key: "keystroke_monitoring", setting_value: { enabled: true } },
       { id: "p1", setting_key: "Comercial", setting_value: { screenshot_interval: 120 } },
     ];
     const { result } = renderHook(() => useMonitoringPoliciesPage(), { wrapper });
