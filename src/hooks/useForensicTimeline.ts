@@ -215,7 +215,10 @@ export function useForensicTimeline(
     queryFn: async (): Promise<ForensicTimeline> => {
       if (!employeeId) throw new Error("Funcionário sem id");
 
-      const consultas: Promise<Fonte>[] = [ações(employeeId, janela), cadastroAuditado(employeeId, janela)];
+      const consultas: Promise<Fonte>[] = [
+        ações(employeeId, janela),
+        cadastroAuditado(employeeId, janela),
+      ];
       if (employeeName) {
         consultas.push(
           infracoes(employeeName, janela),
