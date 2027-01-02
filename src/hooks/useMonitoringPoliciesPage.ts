@@ -129,27 +129,29 @@ export function useMonitoringPoliciesPage() {
         is_active?: boolean;
       }
       return (data || [])
-        .filter((setting: Record<string, unknown>) => !isSystemSettingKey(String(setting.setting_key)))
+        .filter(
+          (setting: Record<string, unknown>) => !isSystemSettingKey(String(setting.setting_key))
+        )
         .map((setting: Record<string, unknown>) => {
-        const val = (setting.setting_value || {}) as SettingValue;
-        return {
-          id: setting.id,
-          name: setting.setting_key,
-          description: setting.description,
-          screenshot_interval: val.screenshot_interval || 300,
-          activity_tracking: val.activity_tracking ?? true,
-          app_tracking: val.app_tracking ?? true,
-          url_tracking: val.url_tracking ?? true,
-          keystroke_tracking: val.keystroke_tracking ?? false,
-          location_tracking: val.location_tracking ?? false,
-          idle_detection: val.idle_detection ?? true,
-          idle_threshold: val.idle_threshold || 300,
-          work_hours_only: val.work_hours_only ?? true,
-          applies_to: (val.applies_to || "all") as MonitoringPolicy["applies_to"],
-          is_active: val.is_active ?? true,
-          created_at: setting.created_at,
-        };
-      }) as MonitoringPolicy[];
+          const val = (setting.setting_value || {}) as SettingValue;
+          return {
+            id: setting.id,
+            name: setting.setting_key,
+            description: setting.description,
+            screenshot_interval: val.screenshot_interval || 300,
+            activity_tracking: val.activity_tracking ?? true,
+            app_tracking: val.app_tracking ?? true,
+            url_tracking: val.url_tracking ?? true,
+            keystroke_tracking: val.keystroke_tracking ?? false,
+            location_tracking: val.location_tracking ?? false,
+            idle_detection: val.idle_detection ?? true,
+            idle_threshold: val.idle_threshold || 300,
+            work_hours_only: val.work_hours_only ?? true,
+            applies_to: (val.applies_to || "all") as MonitoringPolicy["applies_to"],
+            is_active: val.is_active ?? true,
+            created_at: setting.created_at,
+          };
+        }) as MonitoringPolicy[];
     },
   });
 
