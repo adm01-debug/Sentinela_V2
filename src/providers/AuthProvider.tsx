@@ -316,3 +316,6 @@ export const useAuth = () => {
   }
   return context;
 };
+
+/** Devolve null quando o componente e renderizado fora do AuthProvider (telas isoladas em teste). */
+export const useOptionalAuth = () => useContext(AuthContext) ?? null;

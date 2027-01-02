@@ -15,7 +15,7 @@ import {
   resetFeatureFlags,
   type FeatureFlagName,
 } from "./index";
-import { useAuth } from "@/hooks/useAuth";
+import { useOptionalAuth } from "@/providers/AuthProvider";
 import { supabase } from "@/integrations/supabase/client";
 
 interface FeatureFlagsContextType {
@@ -30,7 +30,9 @@ const snapshot = () => JSON.stringify(getFeatureFlags());
 
 export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
   const [isLoading, setIsLoading] = useState(true);
-  const { user } = useAuth();
+  // Fora do AuthProvider (tela renderizada isolada em teste) fica sem usuário e nos padrões.
+  const auth = useOptionalAuth();
+  const user = auth?.user ?? null;
   const userId = user?.id ?? null;
   // Re-renderiza o app quando as flags carregam do banco, para que quem já leu
   // `isFeatureEnabled` no primeiro paint veja o valor real.

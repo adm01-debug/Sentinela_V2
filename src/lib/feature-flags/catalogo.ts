@@ -15,11 +15,6 @@ export interface FlagDoCatalogo {
 
 export const CATALOGO_DE_FLAGS: readonly FlagDoCatalogo[] = [
   {
-    nome: "export_pdf",
-    efeito: "Libera a exportacao em PDF nas telas.",
-    padrao: true,
-  },
-  {
     nome: "dark_mode",
     efeito: "Mostra o botao de tema (claro/escuro) no cabecalho.",
     padrao: true,
@@ -32,7 +27,8 @@ export const CATALOGO_DE_FLAGS: readonly FlagDoCatalogo[] = [
   {
     nome: "advanced_reports",
     efeito: "Libera os relatorios avancados das telas de monitoramento.",
-    padrao: false,
+    // E019 (onda-1-b): o menu precisa achar o relatorio agendado e as metricas.
+    padrao: true,
   },
   {
     nome: "mobile_app",
