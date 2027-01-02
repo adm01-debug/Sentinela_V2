@@ -82,7 +82,7 @@
 | #   | Funcionalidade         | Status | Evidência             |
 | --- | ---------------------- | ------ | --------------------- |
 | 5.1 | Keystroke logs         | ✅     | Tabelas particionadas |
-| 5.2 | Keystroke details      | ✅     | `keystroke_details`   |
+| 5.2 | Keystroke details      | ?     | Tela retirada (E030): s? contagem em `keystroke_logs`; `keystroke_details` vazia e mantida na exclus?o LGPD |
 | 5.3 | Click logs             | ✅     | Tabelas particionadas |
 | 5.4 | KeystrokeActivityCard  | ✅     | Componente existe     |
 | 5.5 | RealtimeKeystrokesCard | ✅     | Componente existe     |

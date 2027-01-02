@@ -83,7 +83,7 @@
 ### 5.1 Keystroke Logs
 
 - [x] Contagem de teclas por período (`keystroke_logs`)
-- [x] Detalhes de teclas pressionadas (`keystroke_details`)
+- [x] Contagem de teclas por per?odo (`keystroke_logs`) ? s? contagem, nunca o conte?do digitado
 - [x] Tempo ativo vs ocioso
 - [x] App/janela associada
 - [x] Tabelas particionadas por mês para performance
