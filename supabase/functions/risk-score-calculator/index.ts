@@ -13,6 +13,8 @@ import {
   avisoDeRisco,
   deveAlertar,
   levelFromScore,
+  pontuacaoAnterior,
+  sombraDaLoja,
 } from "./riskRules.ts";
 
 const corsHeaders = {
@@ -156,12 +158,19 @@ async function computeCurrentMetrics(
   ]);
 
   return windowMetrics({
-    keystrokes: ((keysRes.data as Array<{ recorded_at: string; keystrokes_count: number | null }> | null) ?? []),
-    clicks: ((clicksRes.data as Array<{ recorded_at: string; app_name: string | null }> | null) ?? []),
-    dlpIncidents: (((dlpRes.data as Array<{ detected_at: string }> | null) ?? [])).map((r) => ({ at: r.detected_at })),
-    screenshotViolations: (((shotsRes.data as Array<{ created_at: string }> | null) ?? [])).map((r) => ({
-      at: r.created_at,
+    keystrokes:
+      (keysRes.data as Array<{ recorded_at: string; keystrokes_count: number | null }> | null) ??
+      [],
+    clicks:
+      (clicksRes.data as Array<{ recorded_at: string; app_name: string | null }> | null) ?? [],
+    dlpIncidents: ((dlpRes.data as Array<{ detected_at: string }> | null) ?? []).map((r) => ({
+      at: r.detected_at,
     })),
+    screenshotViolations: ((shotsRes.data as Array<{ created_at: string }> | null) ?? []).map(
+      (r) => ({
+        at: r.created_at,
+      })
+    ),
   });
 }
 
@@ -213,7 +222,11 @@ async function processEmployee(
   // Feature sem dia observado entra como a propria media do baseline: neutro
   // no vetor, em vez de zero, que o HST leria como desvio maximo.
   const currentVec = baselines.map((b) =>
-    normalize(featureValue(current, b.feature_name) ?? b.mean, b.mean, effectiveStdDev(b.feature_name, b.std_dev))
+    normalize(
+      featureValue(current, b.feature_name) ?? b.mean,
+      b.mean,
+      effectiveStdDev(b.feature_name, b.std_dev)
+    )
   );
   const hstScore = hst.score(currentVec);
 
@@ -260,9 +273,15 @@ async function processEmployee(
     .limit(1)
     .maybeSingle();
 
-  const prevScore = (prev as { score: number } | null)?.score ?? 0;
-  const delta = Math.abs(finalScore - prevScore);
-  const shouldAlert = deveAlertar({ shadowMode, delta, score: finalScore });
+  // `undefined` = estreia: a primeira pontuacao nao tem com o que comparar.
+  const prevScore = pontuacaoAnterior(prev as { score?: number | string | null } | null);
+  const delta = prevScore === undefined ? 0 : Math.abs(finalScore - prevScore);
+  const shouldAlert = deveAlertar({
+    shadowMode,
+    delta,
+    score: finalScore,
+    previousScore: prevScore,
+  });
 
   await supabase.from("user_risk_scores").insert({
     employee_id: employee.id,
@@ -338,7 +357,29 @@ serve(async (req) => {
     const escopoEmpresa = await callerCompanyId(supabase, auth);
 
     const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
-    const { employeeId, period = "24h", shadowMode = false } = body;
+    const { employeeId, period = "24h" } = body;
+
+    // Modo de Calibracao lido de `app_config.features.ueba_shadow` da empresa
+    // de cada funcionario (sem registro = ligado). O corpo do pedido nao manda
+    // mais nisso: a tela salva a escolha no banco, nao no estado do browser.
+    const featuresPorEmpresa = new Map<string, Record<string, unknown> | null>();
+    const featuresDaEmpresa = async (companyId: string | null) => {
+      const chave = companyId ?? "";
+      if (featuresPorEmpresa.has(chave)) return featuresPorEmpresa.get(chave) ?? null;
+      let features: Record<string, unknown> | null = null;
+      if (companyId) {
+        const { data } = await supabase
+          .from("app_config")
+          .select("features")
+          .eq("company_id", companyId)
+          .maybeSingle();
+        features =
+          (data as unknown as { features?: Record<string, unknown> | null } | null)?.features ??
+          null;
+      }
+      featuresPorEmpresa.set(chave, features);
+      return features;
+    };
 
     const { data: factors } = await supabase
       .from("risk_score_factors")
@@ -382,7 +423,10 @@ serve(async (req) => {
     let alertsTriggered = 0;
     const startedAt = Date.now();
 
+    let algumForaDaCalibracao = false;
     for (const emp of employees) {
+      const shadowMode = sombraDaLoja(await featuresDaEmpresa(emp.company_id));
+      if (!shadowMode) algumForaDaCalibracao = true;
       const r = await processEmployee(supabase, emp, factorList, period, shadowMode);
       if (r) {
         results.push({ employee_id: emp.id, ...r });
@@ -396,7 +440,9 @@ serve(async (req) => {
         processed: results.length,
         skipped: employees.length - results.length,
         alerts_triggered: alertsTriggered,
-        shadow_mode: shadowMode,
+        // Com empresas mistas (service_role/cron varre todas), `shadow_mode`
+        // so e true quando nenhuma empresa da rodada esta fora da calibracao.
+        shadow_mode: employees.length === 0 ? true : !algumForaDaCalibracao,
         duration_ms: Date.now() - startedAt,
         results: employeeId ? results : undefined,
       }),
