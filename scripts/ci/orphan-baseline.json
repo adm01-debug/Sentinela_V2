@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "files": [
+    "src/components/LanguageSwitcher.tsx",
     "src/components/auth/index.ts",
     "src/components/dashboard/DashboardSkeleton.tsx",
     "src/components/employees/index.ts",

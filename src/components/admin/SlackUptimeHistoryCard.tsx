@@ -5,6 +5,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { format, startOfDay, subDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
+import { ehEnvioRealSlack } from "@/lib/registroDeEnvioReal";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useChartColors } from "@/hooks/useChartColors";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +14,7 @@ import { ErrorEmptyState } from "@/components/EmptyStates";
 interface DeliveryEvent {
   integration_id: string | null;
   success: boolean;
+  status_code: number | null;
   created_at: string;
 }
 
@@ -54,7 +56,7 @@ export function SlackUptimeHistoryCard() {
           supabase.from("slack_integrations").select("id, name").order("name"),
           supabase
             .from("slack_delivery_events")
-            .select("integration_id, success, created_at")
+            .select("integration_id, success, status_code, created_at")
             .gte("created_at", since)
             .order("created_at", { ascending: true })
             .limit(10_000),
@@ -75,7 +77,7 @@ export function SlackUptimeHistoryCard() {
           const key = format(new Date(ev.created_at), "yyyy-MM-dd");
           const bucket = buckets.get(key);
           if (!bucket) continue;
-          if (ev.success) bucket.success += 1;
+          if (ehEnvioRealSlack(ev.status_code)) bucket.success += 1;
           else bucket.failure += 1;
         }
 

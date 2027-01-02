@@ -19,8 +19,11 @@ export default defineConfig({
   },
   projects: [
     {
+      // O `login-real` fala com um Supabase de verdade; a suite de tela nao
+      // pode trope?ar num teste que depende de conta e banco.
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
+      testIgnore: /login-real\.spec\.ts/,
     },
     {
       name: "firefox",
@@ -29,6 +32,23 @@ export default defineConfig({
     {
       name: "webkit",
       use: { ...devices["Desktop Safari"] },
+    },
+    {
+      // E175: login de verdade (sem page.route). Roda como projeto proprio e
+      // fora do `chromium` porque depende de um Supabase local com conta de
+      // teste; sem as contas o teste se declara pulado. Sem trace, video e
+      // screenshot: esses artefatos guardam a tela de login preenchida e o
+      // campo do codigo 2FA. Um teste por vez: um login real por conta.
+      name: "login-real",
+      testMatch: /login-real\.spec\.ts/,
+      fullyParallel: false,
+      workers: 1,
+      use: {
+        ...devices["Desktop Chrome"],
+        trace: "off",
+        video: "off",
+        screenshot: "off",
+      },
     },
   ],
   // O servidor de desenvolvimento compila cada tela na primeira visita e

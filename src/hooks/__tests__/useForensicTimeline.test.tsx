@@ -128,13 +128,48 @@ describe("useForensicTimeline", () => {
     expect(result.current.data!.falhas[0]).toBe("permission denied");
   });
 
-  it("sem nome do colaborador consulta so a trilha de cadastro", async () => {
+  it("sem nome do colaborador consulta so as duas trilhas de cadastro", async () => {
     const spy = vi.spyOn(supabase, "from");
     const { result } = renderHook(() => useForensicTimeline("emp-1", undefined), { wrapper });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy).toHaveBeenCalledTimes(2);
     expect(spy).toHaveBeenCalledWith("settings_audit_log");
+    expect(spy).toHaveBeenCalledWith("audit_logs");
+  });
+
+  it("mostra as mudancas do cadastro feitas pelo gatilho audit_employees", async () => {
+    respostas.audit_logs = {
+      data: [
+        {
+          id: "al1",
+          created_at: "2026-12-23T09:00:00Z",
+          action: "UPDATE",
+          user_email: "rh@empresa.com",
+          description: "UPDATE on employees",
+          changes: { cargo: { before: "Analista", after: "Coordenador" } },
+        },
+        {
+          id: "al2",
+          created_at: "2026-12-18T08:00:00Z",
+          action: "INSERT",
+          user_email: "admin@empresa.com",
+          description: "INSERT on employees",
+          changes: null,
+        },
+      ],
+      error: null,
+    };
+    const { result } = renderHook(() => useForensicTimeline("emp-1", undefined), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const eventos = result.current.data!.eventos;
+    expect(eventos.map((e) => e.id)).toEqual(["audit:al1", "audit:al2"]);
+    expect(eventos[0].fonte).toBe("acoes");
+    expect(eventos[0].titulo).toContain("alterou");
+    expect(eventos[0].detalhe).toContain("rh@empresa.com");
+    expect(eventos[0].detalhe).toContain("cargo");
+    expect(eventos[1].titulo).toContain("criou");
   });
 
   it("nao consulta sem id do colaborador", () => {
