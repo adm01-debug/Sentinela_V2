@@ -201,6 +201,8 @@ const SEM_LINK_COM_MOTIVO: Record<string, string> = {
   "/alerts/rules/new": "redirect de compatibilidade para /admin/violation-rules",
   "/internet-access":
     "D04 (E029): tela saiu do menu e da paleta porque nenhum site e bloqueado hoje; rota direta segue abrindo a tela honesta que so registra regras",
+  "/admin/keystrokes":
+    "E030/D16: tela de detalhe de digitacao retirada (o agente so envia contagem); link antigo redireciona para /activities",
 };
 
 const IGNORADOS_COMO_FONTE = [

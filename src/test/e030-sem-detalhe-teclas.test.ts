@@ -14,7 +14,7 @@ describe("E030/D16 - a tela de detalhe de digitacao nao existe mais", () => {
 
   it("a rota antiga leva para /activities e o item saiu do menu", () => {
     expect(ler("src/routes/AppRoutes.tsx")).toContain(
-      '<Route path="/admin/keystrokes" element={<Navigate to="/activities" replace />} />',
+      '<Route path="/admin/keystrokes" element={<Navigate to="/activities" replace />} />'
     );
     expect(ler("src/components/AppSidebar.tsx")).not.toContain('"/admin/keystrokes"');
     expect(ler("src/constants/route-names.ts")).not.toContain('"/admin/keystrokes"');
@@ -29,6 +29,8 @@ describe("E030/D16 - a tela de detalhe de digitacao nao existe mais", () => {
   });
 
   it("a tabela keystroke_details continua na exclusao LGPD", () => {
-    expect(ler("src/hooks/useDeleteSubjectData.ts")).toContain('keystroke_details: "Detalhes de teclas"');
+    expect(ler("src/hooks/useDeleteSubjectData.ts")).toContain(
+      'keystroke_details: "Detalhes de teclas"'
+    );
   });
 });
