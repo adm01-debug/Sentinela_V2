@@ -295,6 +295,44 @@ begin
 end $$;
 reset role;
 
+-- 3d) Duas sessoes ao mesmo tempo: ficam paradas no mesmo cadeado e sao soltas juntas.
+create extension if not exists dblink;
+do $$
+declare
+  v_conn text := format('dbname=%L host=%L port=%s user=%L', current_database(),
+    split_part(current_setting('unix_socket_directories'), ',', 1), current_setting('port'), current_user);
+  v_sessoes text[] := array['e661_a', 'e661_b'];
+  v_s text;
+  v_msg text;
+begin
+  perform pg_advisory_lock(661);
+  foreach v_s in array v_sessoes loop
+    perform dblink_connect(v_s, v_conn);
+    perform dblink_exec(v_s, 'set role authenticated');
+    perform dblink_send_query(v_s, 'select pg_advisory_lock_shared(661); '
+      || 'insert into public.time_entries (employee_id, notes) '
+      || 'values (''00000000-0000-0000-0000-0000000000a1'', ''simultanea'')');
+  end loop;
+  for i in 1..200 loop
+    exit when (select count(*) from pg_locks where locktype = 'advisory' and objid = 661 and not granted) = 2;
+    perform pg_sleep(0.05);
+  end loop;
+  if (select count(*) from pg_locks where locktype = 'advisory' and objid = 661 and not granted) <> 2 then
+    raise exception 'FALHOU: as duas sessoes nao ficaram em paralelo';
+  end if;
+  perform pg_advisory_unlock(661);
+  foreach v_s in array v_sessoes loop
+    perform * from dblink_get_result(v_s, false) as r(x text); -- resultado do cadeado
+    perform * from dblink_get_result(v_s, false) as r(x text); -- resultado do insert
+    v_msg := dblink_error_message(v_s);
+    if v_msg = 'OK' or position('time_entries' in v_msg) = 0 then
+      raise exception 'FALHOU: gravacao simultanea nao foi recusada (%: %)', v_s, v_msg;
+    end if;
+    perform dblink_disconnect(v_s);
+  end loop;
+  raise notice '3d duas gravacoes simultaneas recusadas';
+end $$;
+
 drop table if exists e661_depois;
 create table e661_depois as
   select 'time_entries' as tabela, (select count(*) from public.time_entries) as qtd, (select max(clock_in::text) from public.time_entries) as maior_data
@@ -302,16 +340,47 @@ create table e661_depois as
   union all select 'timesheets', (select count(*) from public.timesheets), (select max(period_start::text) from public.timesheets)
   union all select 'attendance_records', (select count(*) from public.attendance_records), (select max(date::text) from public.attendance_records);
 
-select '3c chamada repetida pelo app nao mudou contagem nem datas' where not exists (
-  select 1 from e661_antes a join e661_depois d using (tabela)
-  where a.qtd <> d.qtd or a.maior_data is distinct from d.maior_data
-);
+do $$
+begin
+  if exists (
+    select 1 from e661_antes a join e661_depois d using (tabela)
+    where a.qtd <> d.qtd or a.maior_data is distinct from d.maior_data
+  ) then
+    raise exception 'FALHOU: recusas mudaram contagem ou datas do historico';
+  end if;
+  raise notice '3c/3d contagem e datas do historico iguais apos as recusas';
+end $$;
 
--- 4) Leitura do historico pelo app: continua vendo as linhas e as datas originais.
+-- 4) Leitura do historico: o usuario da mesma empresa ve todas as linhas com as datas
+-- originais; o de outra empresa nao ve nenhuma.
+update public.employees set company_id = '00000000-0000-0000-0000-0000000000c1';
+create or replace function public.get_user_company_id(_user uuid) returns uuid
+  language sql stable security definer set search_path = ''
+as $$ select case when _user = '00000000-0000-0000-0000-000000000001'::uuid
+  then '00000000-0000-0000-0000-0000000000c1'::uuid end $$;
 set role authenticated;
-select '4 usuario logado continua lendo o historico' where (select count(*) from public.time_entries) >= 1
-  and exists (select 1 from public.time_entries where clock_in = '2026-12-01T09:00:00Z'::timestamptz)
-  and exists (select 1 from public.timesheets where period_start = '2026-12-08' or period_start = '2026-12-01');
+do $$
+begin
+  if (select count(*) from public.time_entries) <> 1
+    or (select count(*) from public.employee_status) <> 1
+    or (select count(*) from public.timesheets) <> 1
+    or (select count(*) from public.attendance_records) <> 1
+    or not exists (select 1 from public.time_entries where clock_in = '2026-12-01T09:00:00Z'::timestamptz)
+    or not exists (select 1 from public.timesheets where period_start = '2026-12-01')
+    or not exists (select 1 from public.attendance_records where date = '2026-12-01') then
+    raise exception 'FALHOU: usuario da empresa nao le o historico como foi gravado';
+  end if;
+  raise notice '4 usuario da empresa continua lendo o historico';
+
+  perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000002', false);
+  if (select count(*) from public.time_entries)
+    + (select count(*) from public.employee_status)
+    + (select count(*) from public.timesheets)
+    + (select count(*) from public.attendance_records) <> 0 then
+    raise exception 'FALHOU: usuario de outra empresa leu o historico';
+  end if;
+  raise notice '4b usuario de outra empresa nao ve o historico';
+end $$;
 reset role;
 
 -- 5) Volta devolve o estado anterior e reaplicar bloqueia de novo.
