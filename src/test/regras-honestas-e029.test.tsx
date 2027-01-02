@@ -37,7 +37,7 @@ describe("E029 - regras de aplicativo e internet nao prometem bloqueio", () => {
         <InternetAccessPage />
       </MemoryRouter>
     );
-    expect(screen.getByText(/sao apenas registro/i)).toBeTruthy();
+    expect(screen.getByText(/s(ã|a)o apenas registro/i)).toBeTruthy();
     expect(screen.getByText(/Nenhum site e bloqueado/i)).toBeTruthy();
     expect(screen.queryByText("Total Bloqueados")).toBeNull();
   });
