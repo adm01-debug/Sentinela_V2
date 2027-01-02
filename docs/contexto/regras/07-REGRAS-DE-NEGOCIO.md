@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2a72e73ca4` · branch `main` · 2027-01-02 17:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2a9d4d613c` · branch `main` · 2027-01-02 17:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3344,7 +3344,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2841 testes em 260 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2834 testes em 260 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3418,7 +3418,6 @@ _nenhum item encontrado_
 | `e2e/guards.spec.ts` | 11 | segundo fator · conta com 2FA cadastrado ve o pedido de codigo antes do app · codigo incompleto mantem o botao de verificar desabilitado · telas de admin … |
 | `src/hooks/__tests__/useOcrTelemetria.test.ts` | 11 | percentil · lista vazia devolve 0 · uma amostra devolve ela mesma · P95 fica entre o penultimo e o ultimo em 20 amostras … |
 | `src/test/alertas-por-empresa.test.tsx` | 11 | leitura da configuracao de alerta · filtra o tipo e faz a linha da empresa vencer a global · sem linha nenhuma devolve o padrao, sem quebrar a tela · falha de consulta propaga como erro, nao como ausencia de configuracao … |
-| `src/test/coaching-nudges-wiring.test.ts` | 11 | coaching e nudges · a tabela nasce com RLS e sem acesso anonimo · o unico por empresa/colaborador/nudge impede repetir o mesmo empurrao · as regras puras cobrem os tres tons … |
 | `src/test/pwa-instalavel.test.ts` | 11 | PWA instalavel · index.html linka o manifest · manifest tem os campos que o navegador exige para instalar · todo icone declarado no manifest existe de verdade … |
 | `src/test/roles.test.ts` | 11 | Roles & Permissions · Role Membership Check · should check role membership · should handle empty roles … |
 | `src/test/shortcuts-seo.test.ts` | 11 | formatShortcutKey · formats simple key · formats alt combo · formats ctrl+shift combo … |
@@ -3547,6 +3546,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Users.test.tsx` | 4 | UsersPage · renders users list correctly · filters users by search · links de convidar e de detalhe apontam para rotas que existem |
 | `src/test/analysis-report-pdf.test.ts` | 4 | analysisReportPdf · gera o PDF com os dados do relatorio sem lancar · lida com relatorio sem summary, insights nem recommendations · nao quebra quando as datas sao invalidas |
 | `src/test/api-docs-page.test.tsx` | 4 | ApiDocsPage · avisa que a API publica v1 nao esta publicada · mostra o caminho de integracao disponivel hoje · marca os endpoints como previstos, nao como disponiveis |
+| `src/test/coaching-nudges-wiring.test.ts` | 4 | E021 - empresa do usuario vem de user_companies · nenhum hook de coaching/mineracao le profiles.company_id · nenhum arquivo do src consulta profiles com company_id · useEmpresaDoUsuario existe uma unica vez e le user_companies |
 | `src/test/command-palette-search.test.tsx` | 4 | CommandPalette - busca em dados · nao chama a busca para termo curto · mostra o resultado da busca e fecha a paleta ao selecionar · ignora resultado de tipo desconhecido |
 | `src/test/compliance-frameworks.test.ts` | 4 | frameworks de conformidade · todo check_key do seed tem checador no hook · todo checador do hook esta referenciado no catalogo · a migration e reexecutavel e protege a evidencia |
 | `src/test/compliance-policy-gate.test.tsx` | 4 | CompliancePage · oferece o aceite de politicas com o nome do usuario logado · explica que o aceite muda a regra LGPD de parcial para conforme · leva o gestor ao caminho de exclusao de dados do titular |
