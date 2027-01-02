@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b903e95ec990e1450fd55e39eae285a6bdd6ae5f",
+  "sha": "3f933edcce0cfeb5fa09c32f8ae388c0a6aea413",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-02 15:16 UTC",
-  "files_total": 2590,
-  "code_files": 1898,
-  "code_lines": 288135
+  "generated_at": "2027-01-02 15:44 UTC",
+  "files_total": 2591,
+  "code_files": 1899,
+  "code_lines": 288010
  },
  "version": "1.3.2",
- "facts_hash": "d83054df32572904",
+ "facts_hash": "310702753ff6fe4a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 817,
+   ".ts": 818,
    ".tsx": 515,
    ".sql": 509,
    ".mjs": 43,
@@ -39812,8 +39812,8 @@
   },
   {
    "module": "desktop-agent",
-   "files": 50,
-   "lines": 6857,
+   "files": 51,
+   "lines": 6732,
    "tables": [],
    "exports": [
     "electron.vite.config.ts: defineConfig",
@@ -39870,6 +39870,8 @@
     "iohook",
     "jpeg-js",
     "node:crypto",
+    "node:fs",
+    "node:path",
     "os",
     "path",
     "screenshot-desktop",
@@ -39899,6 +39901,7 @@
     "desktop-agent/src/services/liveView.ts",
     "desktop-agent/src/services/liveViewProtocol.test.ts",
     "desktop-agent/src/services/liveViewProtocol.ts",
+    "desktop-agent/src/services/modoOculto.test.ts",
     "desktop-agent/src/services/ocrCloud.test.ts",
     "desktop-agent/src/services/ocrCloud.ts",
     "desktop-agent/src/services/ocrService.test.ts",
@@ -62682,16 +62685,6 @@
   ],
   "params": [
    {
-    "file": "desktop-agent/src/main.ts",
-    "name": "PASSCONFIG_VERSION",
-    "value": "1"
-   },
-   {
-    "file": "desktop-agent/src/main.ts",
-    "name": "LOCKOUT_DURATION_MS",
-    "value": "60"
-   },
-   {
     "file": "desktop-agent/src/services/fileTransferWatcher.ts",
     "name": "MAX_HASH_BYTES",
     "value": "32"
@@ -64308,18 +64301,6 @@
     "file": "desktop-agent/src/main.ts",
     "field": "type",
     "value": "string",
-    "kind": "escreve"
-   },
-   {
-    "file": "desktop-agent/src/main.ts",
-    "field": "type",
-    "value": "string",
-    "kind": "escreve"
-   },
-   {
-    "file": "desktop-agent/src/main.ts",
-    "field": "type",
-    "value": "boolean",
     "kind": "escreve"
    },
    {
@@ -71553,6 +71534,26 @@
    {
     "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
     "name": "troca http por ws e leva apikey/vsn"
+   },
+   {
+    "file": "desktop-agent/src/services/modoOculto.test.ts",
+    "name": "E031/D05 - modo oculto retirado do agente"
+   },
+   {
+    "file": "desktop-agent/src/services/modoOculto.test.ts",
+    "name": "nao sobra nenhuma marca de modo oculto no codigo nem no manual"
+   },
+   {
+    "file": "desktop-agent/src/services/modoOculto.test.ts",
+    "name": "a bandeja e sempre criada e nunca fica com menu vazio"
+   },
+   {
+    "file": "desktop-agent/src/services/modoOculto.test.ts",
+    "name": "nao ha atalho global, IPC de ocultar nem senha guardada de ocultar"
+   },
+   {
+    "file": "desktop-agent/src/services/modoOculto.test.ts",
+    "name": "health check do agente nao expoe indicador de modo oculto"
    },
    {
     "file": "desktop-agent/src/services/ocrCloud.test.ts",
@@ -91258,9 +91259,6 @@
       "compara:supabase/functions/sync-whatsapp-templates/templateRules.ts",
       "escreve:desktop-agent/src/main.ts"
      ],
-     "boolean": [
-      "escreve:desktop-agent/src/main.ts"
-     ],
      "separator": [
       "escreve:desktop-agent/src/main.ts"
      ],
@@ -101369,7 +101367,7 @@
   },
   "desktop-agent/src/config.ts": {
    "path": "desktop-agent/src/config.ts",
-   "lines": 61,
+   "lines": 57,
    "exports": [
     "const CONFIG"
    ],
@@ -101395,35 +101393,15 @@
   },
   "desktop-agent/src/main.ts": {
    "path": "desktop-agent/src/main.ts",
-   "lines": 781,
+   "lines": 627,
    "env": [
     "DBUS_SESSION_BUS_ADDRESS",
     "XDG_DESKTOP_PORTAL_DIR"
-   ],
-   "params": [
-    {
-     "name": "PASSCONFIG_VERSION",
-     "value": "1"
-    },
-    {
-     "name": "LOCKOUT_DURATION_MS",
-     "value": "60"
-    }
    ],
    "status_values": [
     {
      "field": "type",
      "value": "string",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "string",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "boolean",
      "kind": "escreve"
     },
     {
@@ -101465,7 +101443,7 @@
   },
   "desktop-agent/src/preload.ts": {
    "path": "desktop-agent/src/preload.ts",
-   "lines": 82,
+   "lines": 75,
    "side_effects": [
     "invoke("
    ]
@@ -101786,6 +101764,18 @@
      "params": "signal: unknown",
      "body": "if (!isRecord(signal)) return false; if (signal.event !== \"offer\") return false; return nonEmptyString(signal.session_id) && nonEmptyString(signal.sdp);"
     }
+   ]
+  },
+  "desktop-agent/src/services/modoOculto.test.ts": {
+   "path": "desktop-agent/src/services/modoOculto.test.ts",
+   "lines": 40,
+   "is_test": true,
+   "tests": [
+    "E031/D05 - modo oculto retirado do agente",
+    "nao sobra nenhuma marca de modo oculto no codigo nem no manual",
+    "a bandeja e sempre criada e nunca fica com menu vazio",
+    "nao ha atalho global, IPC de ocultar nem senha guardada de ocultar",
+    "health check do agente nao expoe indicador de modo oculto"
    ]
   },
   "desktop-agent/src/services/ocrCloud.test.ts": {
@@ -144083,10 +144073,23 @@
   }
  },
  "git": {
-  "sha": "b903e95ec990e1450fd55e39eae285a6bdd6ae5f",
+  "sha": "3f933edcce0cfeb5fa09c32f8ae388c0a6aea413",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "3f933edcc",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(e031): retira o modo oculto do agente; bandeja sempre visivel (#1129)",
+    "files": [
+     "desktop-agent/README.md",
+     "desktop-agent/src/config.ts",
+     "desktop-agent/src/main.ts",
+     "desktop-agent/src/preload.ts",
+     "desktop-agent/src/services/modoOculto.test.ts"
+    ]
+   },
    {
     "sha": "b903e95ec",
     "date": "2027-01-02",
@@ -144629,16 +144632,6 @@
      "src/test/app-sidebar-feature-flags.test.tsx",
      "src/test/expanded-validation.test.ts"
     ]
-   },
-   {
-    "sha": "85534c849",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "chore(docs): marca EA-0448b e RM-0118 como resolvidos pelo E020 (#1107)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
-     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade_2.md"
-    ]
    }
   ],
   "hot_files": [
@@ -144691,14 +144684,6 @@
     2
    ],
    [
-    "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
-    2
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/matriz_rastreabilidade_2.md",
-    2
-   ],
-   [
     "scripts/sql-tests/e661-ponto-somente-dp.sql",
     2
    ],
@@ -144720,6 +144705,14 @@
    ],
    [
     "src/pages/FontesSincronizacaoPage.tsx",
+    2
+   ],
+   [
+    "src/components/admin/ForensicCasesTab.tsx",
+    2
+   ],
+   [
+    "src/components/employees/ForensicTimelineTab.tsx",
     2
    ]
   ]

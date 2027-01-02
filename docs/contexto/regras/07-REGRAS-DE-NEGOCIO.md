@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b903e95ec9` · branch `main` · 2027-01-02 15:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f933edcce` · branch `main` · 2027-01-02 15:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -813,7 +813,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `block` | compara, escreve | `src/hooks/useInternetAccessPage.ts`<br>`src/pages/InternetAccessPage.tsx` |
 | `type` | `blocked_site` | escreve | `src/hooks/useViolationRulesPage.ts` |
 | `type` | `body` | escreve | `supabase/functions/send-whatsapp/index.ts` |
-| `type` | `boolean` | escreve | `desktop-agent/src/main.ts` |
 | `type` | `broadcast` | escreve | `src/hooks/useLiveViewSession.ts` |
 | `type` | `bundle` | escreve | `supabase/functions/_shared/stix.ts` |
 | `type` | `button` | escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/slack-notify/index.ts` |
@@ -2465,8 +2464,6 @@ _nenhum item encontrado_
 
 | Constante | Valor | Arquivo |
 |---|---|---|
-| `PASSCONFIG_VERSION` | `1` | `desktop-agent/src/main.ts` |
-| `LOCKOUT_DURATION_MS` | `60` | `desktop-agent/src/main.ts` |
 | `MAX_HASH_BYTES` | `32` | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | `SETTLE_MS` | `1500` | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | `MEDIA_SCAN_MS` | `15` | `desktop-agent/src/services/fileTransferWatcher.ts` |
@@ -2765,7 +2762,9 @@ _nenhum item encontrado_
 | `MAX_ATTEMPTS` | `3` | `supabase/functions/slack-notify/index.ts` |
 | `BASE_DELAY_MS` | `500` | `supabase/functions/slack-notify/index.ts` |
 | `MAX_DELAY_MS` | `4000` | `supabase/functions/slack-notify/index.ts` |
-| … +24 linhas — lista completa em `context.json` | | |
+| `DIAS_DO_DIGEST` | `7` | `supabase/functions/slack-weekly-digest/digestRules.ts` |
+| `LIMITE_PADRAO` | `10` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
+| … +22 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3350,7 +3349,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2831 testes em 258 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2836 testes em 259 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3497,6 +3496,7 @@ _nenhum item encontrado_
 | `src/test/sso-empresarial-wiring.test.ts` | 6 | SSO empresarial · a tela de SSO está registrada na rota protegida de admin e no menu · a edge function scim-v2 está publicada, no catálogo do painel e aceita o token sem JWT · o endpoint SCIM autentica pelo token e nunca aceita token revogado … |
 | `src/test/sso-login-wiring.test.ts` | 6 | login federado ponta a ponta · a tela de login oferece o botao de SSO · o botao descobre o provedor pelo dominio e entrega o login ao IdP · a edge espelha o provedor no Auth e respeita a empresa … |
 | `desktop-agent/src/services/fileTransferWatcher.print.test.ts` | 5 | canal print no fileTransferWatcher · monta o evento com canal, destino e nome do documento · leva impressora, paginas e dono do trabalho para o metadado · sem nome de impressora cai no rotulo generico … |
+| `desktop-agent/src/services/modoOculto.test.ts` | 5 | E031/D05 - modo oculto retirado do agente · nao sobra nenhuma marca de modo oculto no codigo nem no manual · a bandeja e sempre criada e nunca fica com menu vazio · nao ha atalho global, IPC de ocultar nem senha guardada de ocultar … |
 | `desktop-agent/src/services/dlp/fingerprintMatcher.test.ts` | 5 | paridade cliente -> desktop · constantes iguais as do cliente · normalizeText colapsa espacos e apara pontas · hashes identicos: ${name} … |
 | `src/components/__tests__/AIInsightsPanel.test.tsx` | 5 | AIInsightsPanel · gera insights ao abrir pedindo apenas os tipos suportados · lista o insight com tipo, severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
 | `src/components/__tests__/AnomalyDetectionPanel.test.tsx` | 5 | AnomalyDetectionPanel · analisa ao abrir e mostra o estado vazio · lista a anomalia com severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
