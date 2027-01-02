@@ -94,7 +94,7 @@ export default function InternetAccessPage() {
       <div className="border-warning/30 bg-warning/5 flex items-start gap-3 rounded-md border p-3 text-sm">
         <ShieldOff className="text-warning mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
         <div>
-          <p className="font-medium">Estas regras sao apenas registro</p>
+          <p className="font-medium">Estas regras são apenas registro</p>
           <p className="text-muted-foreground mt-1">
             Nenhum site e bloqueado hoje: o agente desktop nao aplica bloqueio de internet. O que
             voce cadastra aqui serve de referencia e base para quando o bloqueio existir.
