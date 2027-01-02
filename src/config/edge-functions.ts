@@ -88,6 +88,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "upload-recording-chunk", group: "Retencao", label: "Upload de gravação" },
   { name: "validate-agent-key", group: "Coleta do agente", label: "Validar chave do agente" },
   { name: "verify-report", group: "Relatorios", label: "Verificacao publica de relatorio" },
+  { name: "issue-forensic-report", group: "Relatorios", label: "Laudo de caso forense" },
   { name: "webrtc-ice-config", group: "Monitoramento", label: "Configuracao WebRTC" },
   {
     name: "coaching-nudge",

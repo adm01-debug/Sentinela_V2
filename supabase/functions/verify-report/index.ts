@@ -12,8 +12,8 @@ import { chaveDaCota } from "./verifyRules.ts";
  * Portal publico de verificacao de relatorio.
  *
  * PUBLICA POR DESENHO (`verify_jwt = false`, excecao registrada em
- * scripts/ci/edge-gate-baseline.json): o QR impresso no PDF de violacoes
- * (src/utils/violationsPdf.ts:495) existe para um auditor EXTERNO conferir que
+ * scripts/ci/edge-gate-baseline.json): o QR impresso no laudo de caso
+ * forense (issue-forensic-report) existe para um auditor EXTERNO conferir que
  * o documento nao foi adulterado — exigir login derrota o proposito, e o
  * SELECT de `report_signatures` e `TO authenticated` e por empresa
  * (20261122030000:105-112), entao nem logado um auditor de fora veria a linha.
@@ -60,7 +60,7 @@ serve(async (req) => {
 
     // Aceita POST com corpo JSON e GET com query, porque o QR do PDF abre a
     // pagina, que invoca por POST, mas um auditor pode querer bater direto.
-    let input: { report_id?: unknown; signature?: unknown } = {};
+    let input: { report_id?: unknown; signature?: unknown; file_sha256?: unknown } = {};
     if (req.method === "GET") {
       const url = new URL(req.url);
       input = {
@@ -84,7 +84,7 @@ serve(async (req) => {
 
     const { data, error } = await supabase
       .from("report_signatures")
-      .select("report_id, report_type, signature, event_count, period_label, created_at")
+      .select("report_id, report_type, signature, event_count, period_label, created_at, payload")
       .eq("report_id", parsed.reportId)
       .maybeSingle();
 
@@ -97,7 +97,8 @@ serve(async (req) => {
       buildVerificationResult(
         parsed.reportId,
         parsed.signature,
-        (data as SignatureRow | null) ?? null
+        (data as SignatureRow | null) ?? null,
+        parsed.fileHash
       )
     );
   } catch (e) {

@@ -355,7 +355,7 @@ São 43 decisões, na ordem de quantas etapas cada uma destrava. Sem resposta, v
 - **Recomendação:** (A), porque o caso forense é onde a prova pode ir a advogado ou perito, e a página de conferência já existe.
 - **Etapas bloqueadas:** E146
 - **Sem resposta:** A página de verificação fica no ar como está, respondendo que o código não foi encontrado; nada é emitido nem removido.
-- **Resposta:** (quem, quando)
+- **Resposta:** (A), só para caso forense. Dono, no chat, 31/12/2026.
 
 ## D31 — Quem recebe o aviso quando o site ou o banco cair, e o documento que promete 99,99% continua?
 
