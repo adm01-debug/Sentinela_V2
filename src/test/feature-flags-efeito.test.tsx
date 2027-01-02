@@ -9,8 +9,8 @@ import {
 } from "@/lib/feature-flags/index";
 import { CATALOGO_DE_FLAGS, efeitoDaFlag, flagsPadrao } from "@/lib/feature-flags/catalogo";
 
-vi.mock("@/hooks/useAuth", () => ({
-  useAuth: () => ({ user: null, isLoading: false }),
+vi.mock("@/providers/AuthProvider", () => ({
+  useOptionalAuth: () => null,
 }));
 
 type Linha = { name: string; enabled: boolean; company_id: string | null };
@@ -79,8 +79,8 @@ describe("flags por empresa", () => {
 
   it("montar com o usuario logado le a empresa e aplica a flag dela", async () => {
     vi.resetModules();
-    vi.doMock("@/hooks/useAuth", () => ({
-      useAuth: () => ({ user: { id: "user-1" }, isLoading: false }),
+    vi.doMock("@/providers/AuthProvider", () => ({
+      useOptionalAuth: () => ({ user: { id: "user-1" }, isLoading: false }),
     }));
     const { FeatureFlagsProvider: Provider } = await import("@/lib/feature-flags/provider");
     const { isFeatureEnabled: le } = await import("@/lib/feature-flags/index");
@@ -89,13 +89,13 @@ describe("flags por empresa", () => {
     render(<Provider>{null}</Provider>);
     expect(isFeatureEnabled("auto_suspend")).toBe(false);
     await waitFor(() => expect(le("auto_suspend")).toBe(true), { timeout: 3000 });
-    vi.doUnmock("@/hooks/useAuth");
+    vi.doUnmock("@/providers/AuthProvider");
   });
 
   it("sem usuario a sessao anterior nao vaza: flags voltam ao padrao", async () => {
     vi.resetModules();
-    vi.doMock("@/hooks/useAuth", () => ({
-      useAuth: () => ({ user: null, isLoading: false }),
+    vi.doMock("@/providers/AuthProvider", () => ({
+      useOptionalAuth: () => ({ user: null, isLoading: false }),
     }));
     const { FeatureFlagsProvider: Provider } = await import("@/lib/feature-flags/provider");
     const { initFeatureFlags: init, getFeatureFlags: ler } =
@@ -106,6 +106,6 @@ describe("flags por empresa", () => {
     render(<Provider>{null}</Provider>);
     await proximoTique();
     expect(ler().mobile_app).toBe(false);
-    vi.doUnmock("@/hooks/useAuth");
+    vi.doUnmock("@/providers/AuthProvider");
   });
 });
