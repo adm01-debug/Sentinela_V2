@@ -1,6 +1,6 @@
 # Sentinela Desktop Agent
 
-Agente nativo de monitoramento para Windows, macOS e Linux, constru?do com Electron.
+Agente nativo de monitoramento para Windows, macOS e Linux, construído com Electron.
 
 ## Funcionalidades
 
@@ -16,7 +16,7 @@ Agente nativo de monitoramento para Windows, macOS e Linux, constru?do com Elect
 - **Visao ao vivo** - O administrador acompanha a tela em tempo real (`/agents/:agentId/live`), com
   consentimento do colaborador na tela
 - **Arquivos** - Observa copia/colagem e transferencia de arquivos para aplicar a politica de DLP
-- **Modo stealth** - Oculta o icone da bandeja e do gerenciador de tarefas
+- **Ícone sempre visível** - O agente mostra o ícone na bandeja enquanto está aberto; não existe modo oculto
 
 ## Requisitos
 
@@ -40,7 +40,7 @@ npm run build
 
 Gera instalador `.exe` em `release/`.
 
-## Instala??o silenciosa (Enterprise)
+## Instalação silenciosa (Enterprise)
 
 ```bash
 sentinela-agent-setup.exe /S
