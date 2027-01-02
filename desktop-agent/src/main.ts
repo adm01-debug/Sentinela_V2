@@ -1,4 +1,3 @@
-import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import * as path from "path";
 import * as os from "os";
 import {
@@ -51,15 +50,12 @@ let mainWindow: BrowserWindow | null = null;
 let onboardingWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let isAuthenticated = false;
-let stealthMode = false;
 let isInitializing = false;
 let isQuitting = false;
 
 interface StoreSchema {
   agentKey: string;
   deviceName: string;
-  stealthMode: boolean;
-  stealthPassword: string;
 }
 
 const store = new Store<StoreSchema>({
@@ -67,8 +63,6 @@ const store = new Store<StoreSchema>({
   schema: {
     agentKey: { type: "string", default: "" },
     deviceName: { type: "string", default: "" },
-    stealthMode: { type: "boolean", default: false },
-    stealthPassword: { type: "string", default: "" },
   },
 });
 
@@ -139,7 +133,6 @@ function createWindow(): void {
     fullscreenable: false,
     frame: false,
     show: false,
-    skipTaskbar: stealthMode,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       nodeIntegration: false,
@@ -149,17 +142,16 @@ function createWindow(): void {
 
   mainWindow.loadFile(path.join(__dirname, "../renderer/index.html"));
 
+  // E031/D05: nao existe mais modo oculto; fechar a janela continua escondendo para a bandeja.
   mainWindow.on("close", (event) => {
-    if (stealthMode && store.get("stealthMode")) {
+    if (!isQuitting) {
       event.preventDefault();
       mainWindow?.hide();
     }
   });
 
   mainWindow.on("ready-to-show", () => {
-    if (!stealthMode) {
-      mainWindow?.show();
-    }
+    mainWindow?.show();
   });
 }
 
@@ -173,20 +165,12 @@ function createTray(): void {
   updateTrayMenu();
 
   tray.on("double-click", () => {
-    if (!stealthMode) {
-      mainWindow?.show();
-    }
+    mainWindow?.show();
   });
 }
 
 function updateTrayMenu(): void {
   if (!tray) return;
-
-  if (stealthMode) {
-    tray.setContextMenu(Menu.buildFromTemplate([])); // Empty menu in stealth
-    tray.setToolTip(isAuthenticated ? "Sentinela - Conectado" : "Sentinela - Desconectado");
-    return;
-  }
 
   const template: MenuItemConstructorOptions[] = [
     {
@@ -291,96 +275,6 @@ function acceptRecordingConsent(signerName: string | undefined, accepted: boolea
   store.set("recordingConsent", consent);
   log.info(`Termo de gravacao aceito por ${consent.signerName} (${consent.acceptedAt})`);
   return true;
-}
-
-// ============================================================
-// STEALTH MODE
-// ============================================================
-const PASSCONFIG_VERSION = 1;
-
-interface PassConfig {
-  version: number;
-  salt: string;
-  hash: string;
-}
-
-function hashPassphrase(passphrase: string, salt: Buffer): Buffer {
-  return scryptSync(passphrase, salt, 64);
-}
-
-function storePassphrase(passphrase: string): void {
-  const salt = randomBytes(16);
-  const config: PassConfig = {
-    version: PASSCONFIG_VERSION,
-    salt: salt.toString("hex"),
-    hash: hashPassphrase(passphrase, salt).toString("hex"),
-  };
-  store.set("stealthPassword", JSON.stringify(config));
-}
-
-function verifyStoredPassphrase(passphrase: string): boolean {
-  const stored = store.get("stealthPassword");
-  if (!stored) return false;
-
-  // Migra registro legado (texto puro) para scrypt na primeira verificacao.
-  if (!stored.startsWith('{"version"')) {
-    const plainA = Buffer.from(stored);
-    const plainB = Buffer.from(passphrase);
-    const legacyOk = plainA.length === plainB.length && timingSafeEqual(plainA, plainB);
-    if (legacyOk) storePassphrase(passphrase);
-    return legacyOk;
-  }
-
-  try {
-    const config = JSON.parse(stored) as PassConfig;
-    if (config.version !== PASSCONFIG_VERSION) return false;
-    const expected = Buffer.from(config.hash, "hex");
-    const actual = hashPassphrase(passphrase, Buffer.from(config.salt, "hex"));
-    return expected.length === actual.length && timingSafeEqual(expected, actual);
-  } catch {
-    return false;
-  }
-}
-
-function hasStoredPassphrase(): boolean {
-  return Boolean(store.get("stealthPassword"));
-}
-
-function toggleStealthMode(): void {
-  if (stealthMode) {
-    // Exiting stealth - require password
-    if (hasStoredPassphrase()) {
-      mainWindow?.webContents.send("request-stealth-password");
-    } else {
-      disableStealth();
-    }
-  } else {
-    enableStealth();
-  }
-}
-
-function enableStealth(): void {
-  stealthMode = true;
-  store.set("stealthMode", true);
-  mainWindow?.hide();
-  mainWindow?.setSkipTaskbar(true);
-
-  if (tray) {
-    tray.destroy();
-    tray = null;
-  }
-
-  log.info("Stealth mode enabled");
-}
-
-function disableStealth(): void {
-  stealthMode = false;
-  store.set("stealthMode", false);
-  mainWindow?.setSkipTaskbar(false);
-  mainWindow?.show();
-  createTray();
-
-  log.info("Stealth mode disabled");
 }
 
 // ============================================================
@@ -579,10 +473,6 @@ async function stopServices(): Promise<void> {
 // ============================================================
 // IPC HANDLERS
 // ============================================================
-const stealthPasswordAttempts = { count: 0, lockedUntil: 0 };
-const MAX_PASSWORD_ATTEMPTS = 5;
-const LOCKOUT_DURATION_MS = 60_000;
-
 function setupIPC(): void {
   // US-MAC-02: onboarding guiado das permissoes do macOS
   ipcMain.handle("onboarding:pending", () =>
@@ -622,7 +512,6 @@ function setupIPC(): void {
 
   ipcMain.handle("get-status", () => ({
     authenticated: isAuthenticated,
-    stealthMode,
     version: app.getVersion(),
     agentKey: store.get("agentKey") ? "****" + store.get("agentKey").slice(-4) : "",
     recordingConsent: isConsentValid(store.get("recordingConsent")),
@@ -652,40 +541,6 @@ function setupIPC(): void {
       return { success: ok, consent: store.get("recordingConsent") ?? null };
     }
   );
-
-  ipcMain.handle("toggle-stealth", () => {
-    toggleStealthMode();
-    return { stealthMode };
-  });
-
-  ipcMain.handle("verify-stealth-password", (_event, password: string) => {
-    const now = Date.now();
-    if (stealthPasswordAttempts.lockedUntil > now) {
-      const remaining = Math.ceil((stealthPasswordAttempts.lockedUntil - now) / 1000);
-      log.warn(`Stealth password locked out for ${remaining}s`);
-      return { success: false, lockedOut: true, remainingSeconds: remaining };
-    }
-
-    if (verifyStoredPassphrase(password)) {
-      stealthPasswordAttempts.count = 0;
-      disableStealth();
-      return { success: true };
-    }
-
-    stealthPasswordAttempts.count += 1;
-    if (stealthPasswordAttempts.count >= MAX_PASSWORD_ATTEMPTS) {
-      stealthPasswordAttempts.lockedUntil = now + LOCKOUT_DURATION_MS;
-      stealthPasswordAttempts.count = 0;
-      log.warn("Stealth password: too many failed attempts, locking out for 60s");
-    }
-    return { success: false };
-  });
-
-  ipcMain.handle("set-stealth-password", (_event, password: string) => {
-    if (!password) return { success: false, error: "Senha vazia" };
-    storePassphrase(password);
-    return { success: true };
-  });
 }
 
 // ============================================================
@@ -745,19 +600,10 @@ if (!gotTheLock) {
       log.error("Auto-launch setup failed:", err);
     }
 
-    // Stealth mode from store
-    stealthMode = store.get("stealthMode");
-
+    // E031/D05: o indicador na bandeja aparece sempre; modo oculto retirado.
     createWindow();
-
-    if (!stealthMode) {
-      createTray();
-    }
-
+    createTray();
     setupIPC();
-
-    // Register stealth shortcut
-    globalShortcut.register(CONFIG.STEALTH_SHORTCUT, toggleStealthMode);
 
     // Initialize monitoring
     await initializeServices();

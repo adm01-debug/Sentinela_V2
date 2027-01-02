@@ -46,10 +46,6 @@ export const CONFIG = {
   // Idle threshold in seconds
   IDLE_THRESHOLD_SECONDS: 300, // 5 minutes
 
-  // Stealth mode
-  STEALTH_SHORTCUT: "CommandOrControl+Shift+Alt+S",
-  STEALTH_PASSWORD: "", // Set during installation
-
   // Auto-update
   AUTO_UPDATE_CHECK_INTERVAL_MS: 4 * 60 * 60 * 1000, // 4 hours
   UPDATE_URL: "https://releases.sentinela.app/agent",
