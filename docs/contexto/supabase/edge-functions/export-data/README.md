@@ -4,9 +4,9 @@
 |---|---|
 | nome | export-data |
 | status | ACTIVE |
-| versão | 830 |
+| versão | 831 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_10247fc6-b0fa-4151-b1ca-9c55bfbcdd41_830/source/supabase/functions/export-data/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_10247fc6-b0fa-4151-b1ca-9c55bfbcdd41_831/source/supabase/functions/export-data/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/export-data |
 | fonte no repo | `supabase/functions/export-data/` |
