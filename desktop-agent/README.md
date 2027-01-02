@@ -1,6 +1,6 @@
 # Sentinela Desktop Agent
 
-Agente nativo de monitoramento para Windows, construído com Electron.
+Agente nativo de monitoramento para Windows, macOS e Linux, construído com Electron.
 
 ## Funcionalidades
 
@@ -11,13 +11,17 @@ Agente nativo de monitoramento para Windows, construído com Electron.
 - 🚫 **Bloqueio de Print Screen** - Intercepta atalhos de captura e limpa clipboard
 - 💤 **Detecção de idle** - Detecta quando o usuário está inativo
 - 🔄 **Auto-update** - Atualização automática via electron-updater
+- **Gravação contínua de tela** - Trechos de 60 s com retenção de 7 dias no servidor; exige o
+  aceite do termo de ciência na janela de setup
+- **Visão ao vivo** - O administrador acompanha a tela em tempo real (`/agents/:agentId/live`), com
+  consentimento do colaborador na tela
+- **Arquivos** - Observa cópia/colagem e transferência de arquivos para aplicar a política de DLP
+- **Ícone sempre visível** - O agente mostra o ícone na bandeja enquanto está aberto; não existe modo oculto
 
 ## Requisitos e aviso na tela
 
-O agente tem sempre o ícone na bandeja enquanto está aberto: não existe modo oculto.
 
-
-- Windows 10/11
+- Windows 10/11, macOS 12+ ou Linux x86_64 (deb, AppImage)
 - Node.js 20+
 - Privilégios de administrador (para bloqueio USB e registro)
 
@@ -40,8 +44,14 @@ Gera instalador `.exe` em `release/`.
 ## Instalação silenciosa (Enterprise)
 
 ```bash
-sentinela-agent-setup.exe /S /AGENT_KEY=sua-chave-aqui
+sentinela-agent-setup.exe /S
 ```
+
+O `/S` instala sem janela. **O instalador nao le a chave por argumento**: a opcao de chave que
+circulou em versoes antigas deste manual nao e lida por nenhum script do NSIS, e o agente subia sem
+chave (sem autenticar). Depois de instalar, abra o agente e cole a Agent Key gerada em `/agents/onboarding`
+(Onboarding do Agente) no campo de chave - ou use a janela de setup, que pede a chave e o aceite da
+gravacao.
 
 ## Arquitetura
 

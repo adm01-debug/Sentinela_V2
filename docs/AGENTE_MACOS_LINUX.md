@@ -13,7 +13,8 @@ Promo/Cliente precisa ter.
 | `.deb`      | Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./sentinela-agent_<versao>_amd64.deb`                                           |
 | `.AppImage` | Qualquer distro x86_64        | `chmod +x Sentinela-Agent-<versao>-x86_64.AppImage && ./Sentinela-Agent-<versao>-x86_64.AppImage` |
 
-O `.deb` instala em `/opt/Sentinela Agent/` e cria o atalho no menu.
+Os pacotes usam `productName: "Sentinela-Agent"` (`desktop-agent/package.json`), **sem espaco**:
+`.deb` instala em `/opt/Sentinela-Agent/` e o `.AppImage` gera o atalho no menu.
 
 ### Servico systemd (inicia junto com o desktop)
 
@@ -21,7 +22,7 @@ O pacote `.deb` deixa a unit pronta em `/etc/systemd/system/sentinela-agent@.ser
 Para ativar para o seu usuario:
 
 ```bash
-sudo /opt/Sentinela\ Agent/resources/scripts/install-systemd.sh "$USER"
+sudo "/opt/Sentinela-Agent/resources/scripts/install-systemd.sh" "$USER"
 ```
 
 Isso habilita `sentinela-agent@<usuario>.service`, que reinicia sozinho quando

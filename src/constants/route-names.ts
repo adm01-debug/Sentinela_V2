@@ -61,7 +61,7 @@ export const ROUTE_NAMES: Record<string, RouteName> = {
   "/compliance": { key: "nav.compliance", name: "Compliance" },
   "/admin/compliance-frameworks": { name: "Normas de conformidade" },
   "/admin/screen-capture-privacy": { name: "Privacidade das capturas" },
-  "/admin/finops": { name: "Custos e residência de dados" },
+  "/admin/finops": { name: "Custos e local dos dados" },
   "/admin/disaster-recovery": { name: "Alta disponibilidade" },
   "/admin/forensics": { name: "Custódia da prova" },
   "/admin/focus-time": { name: "Tempo de foco" },
