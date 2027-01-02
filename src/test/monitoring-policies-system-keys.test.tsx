@@ -12,7 +12,12 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
-type Row = { id: string; setting_key: string; description?: string; setting_value: Record<string, unknown> };
+type Row = {
+  id: string;
+  setting_key: string;
+  description?: string;
+  setting_value: Record<string, unknown>;
+};
 let rows: Row[] = [];
 let lastUpdate: { payload: unknown; id: string } | null = null;
 let lastInsert: unknown = null;
@@ -27,7 +32,10 @@ const table = {
     if (col !== "id") return table;
     const found = rows.find((r) => r.id === val) ?? null;
     return {
-      maybeSingle: async () => ({ data: found ? { setting_value: found.setting_value } : null, error: null }),
+      maybeSingle: async () => ({
+        data: found ? { setting_value: found.setting_value } : null,
+        error: null,
+      }),
     };
   },
   insert: async (payload: unknown) => {
@@ -61,7 +69,11 @@ beforeEach(() => {
 describe("useMonitoringPoliciesPage ? chaves do sistema", () => {
   it("nao lista chaves do sistema como politicas", async () => {
     rows = [
-      { id: "s1", setting_key: "screen_capture", setting_value: { enabled: true, blur_sensitive: true, interval_minutes: 5 } },
+      {
+        id: "s1",
+        setting_key: "screen_capture",
+        setting_value: { enabled: true, blur_sensitive: true, interval_minutes: 5 },
+      },
       { id: "s2", setting_key: "mfa_required", setting_value: { enabled: true } },
       { id: "s3", setting_key: "keystroke_monitoring", setting_value: { enabled: true } },
       { id: "p1", setting_key: "Comercial", setting_value: { screenshot_interval: 120 } },
@@ -77,7 +89,12 @@ describe("useMonitoringPoliciesPage ? chaves do sistema", () => {
       {
         id: "s1",
         setting_key: "Comercial",
-        setting_value: { blur_sensitive: true, enabled: false, interval_minutes: 10, screenshot_interval: 60 },
+        setting_value: {
+          blur_sensitive: true,
+          enabled: false,
+          interval_minutes: 10,
+          screenshot_interval: 60,
+        },
       },
     ];
     const { result } = renderHook(() => useMonitoringPoliciesPage(), { wrapper });
