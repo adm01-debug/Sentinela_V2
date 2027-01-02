@@ -83,13 +83,11 @@ CREATE TABLE IF NOT EXISTS public.points_history (
     
     -- Pontos
     points INTEGER NOT NULL,
-    reason TEXT NOT NULL, -- 'productivity_bonus', 'badge_earned', 'streak_bonus', etc.
+    -- Forma real do banco (e a que os consumidores usam): useGamification.ts
+    -- grava/le `action_type` ('productivity_bonus', 'badge_earned', ...), nao `reason`.
+    action_type TEXT NOT NULL,
     description TEXT,
-    
-    -- Referência
-    reference_type TEXT, -- 'badge', 'productivity', 'attendance'
-    reference_id UUID,
-    
+
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
@@ -189,8 +187,10 @@ BEGIN
     WHERE employee_id = p_employee_id;
     
     -- Registrar histórico
-    INSERT INTO public.points_history (employee_id, points, reason, description, reference_type, reference_id)
-    VALUES (p_employee_id, p_points, p_reason, p_description, p_reference_type, p_reference_id);
+    -- p_reference_type/p_reference_id continuam na assinatura para nao quebrar
+    -- chamadores, mas nao existem como coluna: o historico grava so action_type.
+    INSERT INTO public.points_history (employee_id, points, action_type, description)
+    VALUES (p_employee_id, p_points, p_reason, p_description);
     
     RETURN v_new_total;
 END;

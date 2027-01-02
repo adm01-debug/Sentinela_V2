@@ -29,6 +29,13 @@ declare
   v_new text;
   v_jobid bigint;
 begin
+  -- Preview/branch sem pg_cron: sem o schema cron nao ha job para ler nem
+  -- (re)agendar. Em producao a extensao existe e o bloco roda normalmente.
+  if not exists (select 1 from pg_extension where extname = 'pg_cron') then
+    raise notice 'pg_cron ausente neste ambiente: cron nao agendado';
+    return;
+  end if;
+
   for r in
     select * from (values
       ('escalate-dispute-sla-every-15min', 'escalate-dispute-sla'),
@@ -92,6 +99,13 @@ declare
   v_secret int;
   v_auth int;
 begin
+  -- Preview/branch sem pg_cron: sem o schema cron nao ha job para ler nem
+  -- (re)agendar. Em producao a extensao existe e o bloco roda normalmente.
+  if not exists (select 1 from pg_extension where extname = 'pg_cron') then
+    raise notice 'pg_cron ausente neste ambiente: cron nao agendado';
+    return;
+  end if;
+
   select count(*) into v_literal
   from cron.job
   where position('x-cron-secret' in command) > 0

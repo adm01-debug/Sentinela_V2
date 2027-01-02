@@ -29,6 +29,13 @@ declare
   v_parte  text[];
   i        int;
 begin
+  -- Preview/branch sem pg_cron: sem o schema cron nao ha job para ler nem
+  -- (re)agendar. Em producao a extensao existe e o bloco roda normalmente.
+  if not exists (select 1 from pg_extension where extname = 'pg_cron') then
+    raise notice 'pg_cron ausente neste ambiente: cron nao agendado';
+    return;
+  end if;
+
   select secret into v_apikey from public.cron_secrets where name = 'public-apikey';
   select secret into v_secret from public.cron_secrets where name = 'sync-fonte-externa';
   if v_apikey is null then
@@ -70,6 +77,13 @@ declare
   v_sem_fonte int;
   v_literal   int;
 begin
+  -- Preview/branch sem pg_cron: sem o schema cron nao ha job para ler nem
+  -- (re)agendar. Em producao a extensao existe e o bloco roda normalmente.
+  if not exists (select 1 from pg_extension where extname = 'pg_cron') then
+    raise notice 'pg_cron ausente neste ambiente: cron nao agendado';
+    return;
+  end if;
+
   select count(*) into v_jobs
   from cron.job
   where jobname in ('sync-singu-every-6h', 'sync-dp-every-6h', 'sync-promo-gifts-every-6h');
@@ -87,9 +101,16 @@ begin
     raise exception '% job(s) de sync sem fonte no corpo', v_sem_fonte;
   end if;
 
+  -- Escopo: os jobs de sync por fonte que este arquivo gerencia. Os jobs legados
+  -- (behavioral-baseline-builder, siem-forwarder, data-retention-enforcer) nasceram
+  -- com o cabecalho literal em 20261202020000/030000/060000 e sao reescritos para
+  -- ler o cofre em 20261212233000_cron_secrets_fora_do_job.sql, que roda depois.
+  -- A prova global (todos os jobs) fica la; aqui a prova e sobre o que este arquivo
+  -- acabou de criar.
   select count(*) into v_literal
   from cron.job
-  where position('x-cron-secret' in command) > 0
+  where jobname like 'sync-%'
+    and position('x-cron-secret' in command) > 0
     and position('cron_secrets' in command) = 0;
 
   if v_literal > 0 then

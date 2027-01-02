@@ -21,6 +21,15 @@ CREATE TABLE IF NOT EXISTS saved_filters (
   CONSTRAINT unique_filter_name_per_user UNIQUE (user_id, entity_type, name)
 );
 
+-- 20251219200000_saved_filters.sql criou a tabela na forma antiga (module/description/
+-- sort_field), entao o CREATE TABLE IF NOT EXISTS acima e pulado. Producao usa a forma
+-- com entity_type/is_default; alinha num ambiente novo (idempotente em producao).
+ALTER TABLE public.saved_filters
+  ADD COLUMN IF NOT EXISTS entity_type TEXT,
+  ADD COLUMN IF NOT EXISTS is_default BOOLEAN NOT NULL DEFAULT false;
+UPDATE public.saved_filters SET entity_type = module WHERE entity_type IS NULL;
+ALTER TABLE public.saved_filters ALTER COLUMN entity_type SET NOT NULL;
+
 -- Índices para performance
 CREATE INDEX IF NOT EXISTS idx_saved_filters_user ON saved_filters(user_id);
 CREATE INDEX IF NOT EXISTS idx_saved_filters_entity ON saved_filters(entity_type);

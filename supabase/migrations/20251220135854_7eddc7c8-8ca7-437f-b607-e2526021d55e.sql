@@ -56,6 +56,7 @@ ALTER TABLE public.employee_badges ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.points_history ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for badges
+DROP POLICY IF EXISTS "Admins can manage badges" ON public.badges;
 CREATE POLICY "Admins can manage badges" ON public.badges
   FOR ALL USING (has_role(auth.uid(), 'admin'));
 
@@ -98,7 +99,28 @@ CREATE TRIGGER update_employee_points_updated_at
   BEFORE UPDATE ON public.employee_points
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
+-- Colunas que ja existem em producao (criadas fora do versionamento).
+-- O CREATE TABLE IF NOT EXISTS acima nao as recria; sem elas o seed de badges
+-- abaixo e o award-gamification-points quebram num ambiente novo.
+ALTER TABLE public.badges
+  ADD COLUMN IF NOT EXISTS points_required INTEGER DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT true,
+  ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT now();
+ALTER TABLE public.employee_points
+  ADD COLUMN IF NOT EXISTS longest_streak INTEGER DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT now();
+
 -- Insert default badges
+-- Guarda de forma: 20251219210000_gamification.sql cria badges com `code NOT NULL`
+-- e ja semeia o catalogo rico (code/color/requirement_*). Quando a tabela veio
+-- daquele CREATE, este seed antigo (forma simples) nao tem `code` e quebra com
+-- NOT NULL; so roda quando a tabela e a de producao, sem a coluna.
+DO $seed_badges$
+BEGIN
+IF NOT EXISTS (
+  SELECT 1 FROM information_schema.columns
+  WHERE table_schema = 'public' AND table_name = 'badges' AND column_name = 'code'
+) THEN
 INSERT INTO public.badges (name, description, icon, category, points_required) VALUES
   ('Primeiro Login', 'Completou o primeiro acesso ao sistema', '🎯', 'onboarding', 0),
   ('Semana Perfeita', '7 dias sem violações', '⭐', 'compliance', 100),
@@ -109,3 +131,5 @@ INSERT INTO public.badges (name, description, icon, category, points_required) V
   ('Dedicado', '100 horas de trabalho produtivo', '💪', 'productivity', 300),
   ('Mentor', 'Ajudou novos funcionários', '🎓', 'social', 400)
 ON CONFLICT DO NOTHING;
+END IF;
+END $seed_badges$;

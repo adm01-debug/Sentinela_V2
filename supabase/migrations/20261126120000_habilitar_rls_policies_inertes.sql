@@ -99,7 +99,13 @@ CREATE POLICY geo_blocking_settings_update_admin
 --    Nenhum consumidor no repo (0 chamadas), entao basta habilitar: a leitura
 --    por empresa passa a valer de verdade.
 -- ---------------------------------------------------------------------------
-ALTER TABLE public.gamification_leaderboard ENABLE ROW LEVEL SECURITY;
+-- Ausente num ambiente novo: removida por 20261127140000_remover_objetos_sem_produtor.sql.
+DO $lb$
+BEGIN
+IF to_regclass('public.gamification_leaderboard') IS NOT NULL THEN
+  ALTER TABLE public.gamification_leaderboard ENABLE ROW LEVEL SECURITY;
+END IF;
+END $lb$;
 
 -- ---------------------------------------------------------------------------
 -- 5. geofence_events -- tinha so INSERT para service_role, decorativo.

@@ -1,4 +1,4 @@
-﻿
+
 -- ============================================================
 -- COMPLETA entity_versions (finaliza o trabalho parcial)
 -- A migration 20260102000001_crud_improvements.sql declarou a

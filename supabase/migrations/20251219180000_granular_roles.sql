@@ -41,13 +41,9 @@ TO authenticated
 USING (
     EXISTS (
         SELECT 1 FROM public.user_roles 
-        WHERE user_id = auth.uid() AND role = 'super_admin'
+        WHERE user_id = auth.uid() AND role::text = 'super_admin'
     )
 );
-
--- Atualizar tabela user_roles para usar o novo tipo
-ALTER TABLE public.user_roles 
-    ALTER COLUMN role TYPE TEXT;
 
 -- Adicionar coluna de scope (para supervisores/managers de equipes específicas)
 ALTER TABLE public.user_roles 
