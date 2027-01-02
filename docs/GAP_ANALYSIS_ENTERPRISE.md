@@ -57,7 +57,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 - ✅ Frameworks pré-configurados — `compliance_frameworks` (5) + `compliance_controls` (30); tela `/admin/compliance-frameworks`.
 - ✅ Evidence collection automatizada — `compliance_evidence` (tabela pronta, 0 linhas) alimentada pelos controles.
 - ✅ DSAR workflow (LGPD/GDPR Art. 15) — tabela `dsar_requests` (pronta, 0 linhas) e telas de compliance.
-- ✅ Retention policies por jurisdição e data residency — edge `data-retention-enforcer` + `data_retention_policies` (2), `data_regions`/`company_regions` com RPC `resolve_storage_region` (teste `multiregion-finops-wiring.test.ts`).
+- Nao atendido (E034/D27): retention policies por jurisdição funcionam, mas data residency não: os dados ficam em `us-east-1`; `data_regions`/`company_regions` são leitura. A RPC `resolve_storage_region` existe no banco e nada a chama para rotear upload; edge `data-retention-enforcer` + `data_retention_policies` (2), teste `multiregion-finops-wiring.test.ts`.
 - ✅ Privacy-by-design: blur automático de janelas pessoais — `privacy-first-watermark`.
 - ⬜ PAM integration (CyberArk, BeyondTrust).
 - ✅ Modo privacy-first com pseudonimização opt-in.
@@ -74,7 +74,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 ## 8. Plataforma & Operações Enterprise
 
-- ✅ Multi-region / data residency (EU, US, BR, APAC) — `data_regions` + `resolve_storage_region` + `/admin/finops`.
+- Nao atendido: Multi-region / data residency (EU, US, BR, APAC) - os dados ficam em `us-east-1`; `data_regions`, `company_regions` e `company_region_history` sao so leitura no FinOps (E034/D27).
 - ✅ Air-gapped / on-premises (Kubernetes Helm) — `helm/` tinha `Chart.yaml`, `_helpers.tpl` e `values.yaml` mas **nenhum template de recurso**: `helm install` não criava workload algum. Foram criados `deployment.yaml`, `service.yaml`, `ingress.yaml`, `configmap.yaml`, `hpa.yaml`, `pdb.yaml` e `NOTES.txt`, mais `helm/README.md` com o procedimento air-gapped (`helm package` + `docker save` + registry interno) e `scripts/ci/check-helm-chart.mjs` no job `helm-chart` do CI. Validado com `helm lint`, `helm template` (6 recursos) e `kubeconform` (6/6 válidos no schema Kubernetes).
 - ✅ HA com RTO/RPO documentados — `DisasterRecoveryPage` + migration `20261203233000_ha_failover_rto_rpo.sql`.
 - ✅ SCIM 2.0 (Okta, Azure AD, Workday) — edge `scim-v2` + `scim_tokens`; `SsoSettingsPage`.

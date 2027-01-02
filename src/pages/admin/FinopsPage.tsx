@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { BarChart, Bar, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { CheckCircle2, Coins, Globe2, History, Trash2, UserRound } from "lucide-react";
+import { CheckCircle2, Coins, Globe2, History, UserRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,13 +43,6 @@ import { RecordingStorageCostCard } from "@/components/recordings/RecordingStora
 import { useChartColors } from "@/hooks/useChartColors";
 import { formatBytes } from "@/lib/utils/number";
 
-const DEFAULT_BUCKETS = [
-  { id: "session-recordings", label: "Gravações de sessão" },
-  { id: "violation-screenshots", label: "Capturas de violação" },
-  { id: "acknowledgment-photos", label: "Fotos de ciência" },
-  { id: "backups", label: "Backups" },
-];
-
 function firstDayOfMonth(): string {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
@@ -76,14 +69,11 @@ export default function FinopsPage() {
   const [selectedCompanyId, setSelectedCompanyId] = useState<string>("");
   const [from, setFrom] = useState(firstDayOfMonth);
   const [to, setTo] = useState(today);
-  const [newRegion, setNewRegion] = useState<string>("");
-  const [newBucket, setNewBucket] = useState<string>("__all__");
-  const [newIsDefault, setNewIsDefault] = useState(true);
-  const [confirmar, setConfirmar] = useState<
-    | { tipo: "regiao"; id: string; nome: string }
-    | { tipo: "mes"; empresa: string; periodo: string }
-    | null
-  >(null);
+  const [confirmar, setConfirmar] = useState<{
+    tipo: "mes";
+    empresa: string;
+    periodo: string;
+  } | null>(null);
   const colors = useChartColors();
 
   const companiesQuery = useQuery({
@@ -106,8 +96,6 @@ export default function FinopsPage() {
     isError: regionsError,
     error: regionsErrorObj,
     refetch: refetchRegions,
-    saveRegion,
-    removeRegion,
   } = useCompanyRegions(companyId);
 
   const { data, snapshots, isLoading, isError, error, refetch, closePeriod } = useCompanyFinops(
@@ -127,19 +115,10 @@ export default function FinopsPage() {
     ];
   }, [data]);
 
-  const handleSaveRegion = () => {
-    if (!newRegion) return;
-    saveRegion.mutate({
-      regionCode: newRegion,
-      bucketId: newBucket === "__all__" ? null : newBucket,
-      isDefault: newIsDefault,
-    });
-  };
-
   return (
     <div className="container mx-auto space-y-6 p-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">FinOps e residência de dados</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Custos e local dos dados</h1>
         <p className="text-muted-foreground">
           Onde os dados da empresa ficam e quanto custa manter storage, IA e edge — por mês e por
           funcionário.
@@ -168,65 +147,22 @@ export default function FinopsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Globe2 className="text-primary h-5 w-5" aria-hidden="true" />
-            Residência de dados
+            Onde os dados ficam
           </CardTitle>
           <CardDescription>
-            Bucket específico vence regra geral; sem configuração a empresa usa a região padrão do
-            projeto.
+            Dados guardados nos Estados Unidos (us-east-1). Troca de região não disponível.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-4">
-            <div className="space-y-1">
-              <Label htmlFor="region">Região</Label>
-              <Select value={newRegion} onValueChange={setNewRegion}>
-                <SelectTrigger id="region">
-                  <SelectValue placeholder="Escolher região" />
-                </SelectTrigger>
-                <SelectContent>
-                  {regions.map((r) => (
-                    <SelectItem key={r.code} value={r.code}>
-                      {r.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="bucket">Bucket</Label>
-              <Select value={newBucket} onValueChange={setNewBucket}>
-                <SelectTrigger id="bucket">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="__all__">Todos os buckets</SelectItem>
-                  {DEFAULT_BUCKETS.map((b) => (
-                    <SelectItem key={b.id} value={b.id}>
-                      {b.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="isDefault">Região padrão da empresa</Label>
-              <Select
-                value={newIsDefault ? "sim" : "nao"}
-                onValueChange={(v) => setNewIsDefault(v === "sim")}
-              >
-                <SelectTrigger id="isDefault">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="sim">Sim</SelectItem>
-                  <SelectItem value="nao">Não (só este bucket)</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="flex items-end">
-              <Button onClick={handleSaveRegion} disabled={!newRegion || saveRegion.isPending}>
-                Salvar região
-              </Button>
+          <div className="border-border bg-muted/40 flex items-start gap-3 rounded-md border p-3 text-sm">
+            <Globe2 className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <div>
+              <p className="font-medium">Região atual: us-east-1 (Estados Unidos)</p>
+              <p className="text-muted-foreground mt-1">
+                Todos os arquivos (gravações, capturas, fotos de ciência e backups) ficam neste
+                mesmo projeto, em us-east-1. A troca de região por empresa não existe hoje: a
+                escolha que havia nesta tela não mudava o destino dos uploads.
+              </p>
             </div>
           </div>
 
@@ -234,80 +170,66 @@ export default function FinopsPage() {
             <Skeleton className="h-24 w-full" />
           ) : regionsError ? (
             <DataError
-              title="Não foi possível ler as regiões"
+              title="Não foi possível ler o histórico de regiões"
               error={regionsErrorObj}
               onRetry={() => void refetchRegions()}
             />
-          ) : companyRegions.length === 0 ? (
-            <EmptyState
-              icon={Globe2}
-              title="Nenhuma região configurada"
-              description="Enquanto não houver configuração, os uploads caem na região padrão do projeto."
-            />
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Região</TableHead>
-                  <TableHead>Bucket</TableHead>
-                  <TableHead>Padrão</TableHead>
-                  <TableHead className="text-right">Ação</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {companyRegions.map((r) => (
-                  <TableRow key={r.id}>
-                    <TableCell>{regionName(r.region_code)}</TableCell>
-                    <TableCell>{r.bucket_id ?? "Todos os buckets"}</TableCell>
-                    <TableCell>
-                      {r.is_default ? (
-                        <Badge className="gap-1">
-                          <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> padrão
-                        </Badge>
-                      ) : (
-                        <span className="text-muted-foreground">—</span>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() =>
-                          setConfirmar({
-                            tipo: "regiao",
-                            id: r.id,
-                            nome: regionName(r.region_code),
-                          })
-                        }
-                        aria-label={`Remover região ${regionName(r.region_code)}`}
-                      >
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
+            <>
+              {companyRegions.length > 0 && (
+                <div className="space-y-1">
+                  <p className="text-sm font-medium">
+                    Registros antigos de escolha de região (só histórico)
+                  </p>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Região anotada</TableHead>
+                        <TableHead>Bucket</TableHead>
+                        <TableHead>Padrão</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {companyRegions.map((r) => (
+                        <TableRow key={r.id}>
+                          <TableCell>{regionName(r.region_code)}</TableCell>
+                          <TableCell>{r.bucket_id ?? "Todos os buckets"}</TableCell>
+                          <TableCell>
+                            {r.is_default ? (
+                              <Badge className="gap-1">
+                                <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> padr?o
+                              </Badge>
+                            ) : (
+                              <span className="text-muted-foreground">?</span>
+                            )}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              )}
 
-          {history.length > 0 && (
-            <div className="space-y-1">
-              <p className="flex items-center gap-2 text-sm font-medium">
-                <History className="h-4 w-4" aria-hidden="true" /> Histórico de mudanças
-              </p>
-              <ul className="text-muted-foreground space-y-1 text-sm">
-                {history.slice(0, 5).map((h) => (
-                  <li key={h.id}>
-                    {new Date(h.changed_at).toLocaleString("pt-BR")} — {regionName(h.region_code)}
-                    {h.bucket_id ? ` (${h.bucket_id})` : ""}
-                  </li>
-                ))}
-              </ul>
-            </div>
+              {history.length > 0 && (
+                <div className="space-y-1">
+                  <p className="flex items-center gap-2 text-sm font-medium">
+                    <History className="h-4 w-4" aria-hidden="true" /> Hist?rico de mudan?as
+                  </p>
+                  <ul className="text-muted-foreground space-y-1 text-sm">
+                    {history.slice(0, 5).map((h) => (
+                      <li key={h.id}>
+                        {new Date(h.changed_at).toLocaleString("pt-BR")} ?{" "}
+                        {regionName(h.region_code)}
+                        {h.bucket_id ? ` (${h.bucket_id})` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </>
           )}
         </CardContent>
       </Card>
-
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -490,14 +412,10 @@ export default function FinopsPage() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {confirmar?.tipo === "regiao"
-                ? `Excluir região ${confirmar.nome}?`
-                : `Fechar o mês de ${confirmar?.tipo === "mes" ? confirmar.empresa : ""}?`}
+              {`Fechar o m?s de ${confirmar?.tipo === "mes" ? confirmar.empresa : ""}?`}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {confirmar?.tipo === "regiao"
-                ? "A empresa volta a usar a região padrão para onde estão os dados dela. Registros que apontavam para esta região deixam de ser contabilizados nela."
-                : `O período de ${confirmar?.tipo === "mes" ? confirmar.periodo : ""} é fechado e vira histórico de custo. Depois de fechado o período não é recalculado.`}
+              {`O período de ${confirmar?.tipo === "mes" ? confirmar.periodo : ""} é fechado e vira histórico de custo. Depois de fechado o período não é recalculado.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -505,12 +423,11 @@ export default function FinopsPage() {
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
-                if (confirmar?.tipo === "regiao") removeRegion.mutate(confirmar.id);
-                else if (confirmar?.tipo === "mes") closePeriod.mutate();
+                if (confirmar?.tipo === "mes") closePeriod.mutate();
                 setConfirmar(null);
               }}
             >
-              {confirmar?.tipo === "regiao" ? "Excluir" : "Fechar o mês"}
+              Fechar o m?s
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
