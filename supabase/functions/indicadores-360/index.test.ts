@@ -43,6 +43,15 @@ Deno.test("sem o cabecalho da chave responde 401 e nao chama a funcao", async ()
   assertEquals((await resposta.json()).erro, "credencial_ausente");
 });
 
+Deno.test("chave em Authorization: Bearer, como manda o contrato, chega na funcao", async () => {
+  const { deps, chamadas } = dublê({ data: CORPO_DO_CONTRATO, error: null });
+  const req = new Request("https://exemplo.test/functions/v1/indicadores-360", {
+    headers: { authorization: "Bearer chave-boa" },
+  });
+  assertEquals((await createHandler(deps)(req)).status, 200);
+  assertEquals(chamadas[0].params, { p_chave: "chave-boa" });
+});
+
 Deno.test("chave recusada (credencial_ok false) vira 401 e registra a chamada", async () => {
   const recusa = { credencial_ok: false, erro: "credencial_recusada" };
   const { deps, chamadas } = dublê({ data: recusa, error: null });
