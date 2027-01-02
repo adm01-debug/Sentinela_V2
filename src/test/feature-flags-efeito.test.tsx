@@ -34,9 +34,7 @@ function from(tabela: string) {
 }
 
 function proximoTique(vezes = 6) {
-  return Promise.all(
-    Array.from({ length: vezes }, () => new Promise((r) => setTimeout(r, 0)))
-  );
+  return Promise.all(Array.from({ length: vezes }, () => new Promise((r) => setTimeout(r, 0))));
 }
 
 describe("catalogo de flags", () => {
@@ -100,9 +98,8 @@ describe("flags por empresa", () => {
       useAuth: () => ({ user: null, isLoading: false }),
     }));
     const { FeatureFlagsProvider: Provider } = await import("@/lib/feature-flags/provider");
-    const { initFeatureFlags: init, getFeatureFlags: ler } = await import(
-      "@/lib/feature-flags/index"
-    );
+    const { initFeatureFlags: init, getFeatureFlags: ler } =
+      await import("@/lib/feature-flags/index");
     flagsDoBanco = [{ name: "mobile_app", enabled: true, company_id: "empresa-1" }];
     await init("empresa-1");
     expect(ler().mobile_app).toBe(true);

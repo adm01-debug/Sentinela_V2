@@ -133,9 +133,9 @@ export default function FeatureFlagsPage() {
 
           {page.flags.length > 0 && (
             <p className="text-muted-foreground border-b px-4 py-2 text-sm">
-              <Info className="mr-2 inline h-4 w-4 align-text-bottom" aria-hidden="true" />
-              A coluna Efeito diz o que cada flag muda no app. Flag marcada como sem efeito declarado
-              nao e lida por nenhuma tela: so serve para consulta por nome.
+              <Info className="mr-2 inline h-4 w-4 align-text-bottom" aria-hidden="true" />A coluna
+              Efeito diz o que cada flag muda no app. Flag marcada como sem efeito declarado nao e
+              lida por nenhuma tela: so serve para consulta por nome.
             </p>
           )}
 
@@ -273,8 +273,6 @@ export default function FeatureFlagsPage() {
                 </p>
               )}
             </div>
-
-
           </div>
 
           <DialogFooter>
