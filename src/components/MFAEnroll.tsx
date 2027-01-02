@@ -172,7 +172,7 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
               disabled={loading}
               className="flex-1"
             >
-              {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" /> : null}
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
               Continuar
             </Button>
           </div>
@@ -313,7 +313,7 @@ function MFAEnrollBase({ onEnrolled, onCancel }: MFAEnrollProps) {
               disabled={loading || verifyCode.length !== 6}
               className="flex-1"
             >
-              {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" /> : null}
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
               Ativar 2FA
             </Button>
           </div>

@@ -6,6 +6,7 @@ import {
   nomeDaPolitica,
   nomeExibicao,
   payloadIdentificaFuncionario,
+  respostaDeEnvioConfirmou,
   webhookCobreEmpresa,
 } from "./violationRules.ts";
 
@@ -98,4 +99,22 @@ Deno.test("webhookCobreEmpresa: webhook de empresa so recebe a propria", () => {
 Deno.test("webhookCobreEmpresa: violacao sem empresa nao vaza para webhook de empresa", () => {
   assertEquals(webhookCobreEmpresa("empresa-a", null), false);
   assertEquals(webhookCobreEmpresa("empresa-a", undefined), false);
+});
+
+Deno.test("webhook 502 (sem e-mail) nao conta como gestor avisado", () => {
+  const resposta = { data: { success: false, status: 502 }, error: null };
+  assertEquals(respostaDeEnvioConfirmou(resposta), false);
+  assertEquals(deveMarcarComoNotificada({ emails: 0, webhooks: 0 }), false);
+});
+
+Deno.test("webhook 200 com success=true conta como gestor avisado", () => {
+  const resposta = { data: { success: true, status: 200 }, error: null };
+  assertEquals(respostaDeEnvioConfirmou(resposta), true);
+  assertEquals(deveMarcarComoNotificada({ emails: 0, webhooks: 1 }), true);
+});
+
+Deno.test("erro de invocacao ou corpo sem success nao confirma entrega", () => {
+  assertEquals(respostaDeEnvioConfirmou({ data: null, error: { message: "timeout" } }), false);
+  assertEquals(respostaDeEnvioConfirmou({ data: {}, error: null }), false);
+  assertEquals(respostaDeEnvioConfirmou(null), false);
 });

@@ -461,7 +461,7 @@ export function GeoBlockingManager() {
               disabled={isRemoving}
             >
               {isRemoving && (
-                <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               )}
               Remover
             </AlertDialogAction>

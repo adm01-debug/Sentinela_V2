@@ -2562,3 +2562,23 @@ Duas linhas deste arquivo diziam o contrario e foram corrigidas acima:
 `docs/agentes/deploy-infra.md` tambem anunciava `500 Mapbox token not configured`
 e uma variavel `MAPBOX_SECRET_TOKEN` que a edge nao usa: o escopo `temporary` le
 `MAPBOX_TEMPORARY_TOKEN` (`tokenRules.ts:55`). Corrigido.
+
+## E022 - registros de WhatsApp e Slack que o sistema nao enviou
+
+Medido na copia do banco de 2026-12-26 (projeto `jgnmwvzephsozsqmcpzb`, leitura
+01:47-01:55 de 27/12), lida das tabelas despejadas em `banco/dados/`. So contagens:
+nenhum telefone, mensagem ou id de terceiro foi copiado.
+
+`whatsapp_message_logs`: 483 linhas; 306 com `whatsapp_message_id`; `created_at`
+entre 2026-08-09 17:31 e 2026-08-11 17:21 UTC. Status: 306 `delivered`, 108 `sent`,
+45 `failed`, 24 `pending`. `message_type`: 483 `alert`. Todas as 306 com id tem status
+`delivered` (mais 1 com id e status `sent`); nenhuma linha `sent`, `failed` ou
+`pending` tem id do provedor - sao registros da epoca anterior ao gravador.
+
+`slack_delivery_events`: 504 linhas; `created_at` entre 2026-08-04 18:11 e
+2026-08-11 17:25 UTC. 487 com `status_code` 200 e 17 com 503 (`webhook_timeout`).
+3 integracoes, 1 empresa. Evento unico: `violation_created`.
+
+Regra aplicada: WhatsApp so lista linha com id `wamid.` do provedor; Slack conta
+envio so com `status_code` 200 (`src/lib/registroDeEnvioReal.ts`). Nenhuma linha
+foi apagada ou alterada.

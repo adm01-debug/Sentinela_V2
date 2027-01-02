@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { EmptyState } from "@/components/EmptyStates";
 import { SEVERITY_BADGE_VARIANT, normalizeSeverity, severityLabel } from "@/lib/severity";
 import { generateRoute } from "@/constants/routes";
 
@@ -51,20 +51,16 @@ const AlertListBase = ({
       <Card>
         {filtered ? (
           <EmptyState
-            icon={<ShieldCheck className="h-10 w-10" />}
+            icon={ShieldCheck}
             title="Nenhum alerta com este filtro"
             description="Os filtros esconderam todos os alertas desta lista."
             action={
-              onClearFilters && (
-                <Button variant="outline" size="sm" onClick={onClearFilters}>
-                  Limpar filtros
-                </Button>
-              )
+              onClearFilters ? { label: "Limpar filtros", onClick: onClearFilters } : undefined
             }
           />
         ) : (
           <EmptyState
-            icon={<ShieldCheck className="h-10 w-10" />}
+            icon={ShieldCheck}
             title="Nenhum alerta"
             description="Nada pendente por aqui — o ambiente esta sem alertas de seguranca."
           />

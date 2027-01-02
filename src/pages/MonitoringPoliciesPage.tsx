@@ -9,21 +9,11 @@
  * então quem precisa ler a política (o funcionário monitorado) não consegue abrir.
  *
  * Por isso o conteúdo aqui é fixo e público: é a declaração de transparência, não
- * a configuração operacional. A configuração real (intervalo de captura, apps,
- * horário) continua em monitoring_settings, visível apenas para administradores.
+ * a configuração operacional. A configuração real (captura de tela e teclado) continua
+ * em monitoring_settings, visível apenas para administradores.
  */
 import { Link } from "react-router-dom";
-import {
-  ShieldCheck,
-  Monitor,
-  Camera,
-  MapPin,
-  Keyboard,
-  Clock,
-  Database,
-  Lock,
-  FileText,
-} from "lucide-react";
+import { ShieldCheck, Monitor, Camera, Keyboard, Database, Lock, FileText } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -38,7 +28,7 @@ const sections: Section[] = [
     icon: Monitor,
     title: "O que é coletado",
     paragraphs: [
-      "Durante a jornada de trabalho e em equipamento corporativo, o Sentinela registra indicadores de atividade do dispositivo: tempo de uso, aplicativos abertos e títulos de janela, endereços de site acessados e períodos de inatividade.",
+      "O agente instalado no aparelho corporativo registra somente dois dados: capturas de tela periódicas (quando ligadas) e se há digitação no teclado (quando ligada). Nada além disso é coletado.",
       "A coleta tem a finalidade exclusiva de segurança da informação, prevenção a vazamento de dados (DLP) e apuração de produtividade contratada.",
     ],
   },
@@ -50,24 +40,10 @@ const sections: Section[] = [
     ],
   },
   {
-    icon: MapPin,
-    title: "Localização",
-    paragraphs: [
-      "O registro de localização só ocorre quando a empresa habilita essa opção e o funcionário autoriza expressamente no momento do aceite. É usado para validar acessos remotos e pontos de trabalho, nunca para rastreamento fora do expediente.",
-    ],
-  },
-  {
     icon: Keyboard,
     title: "Teclado e conteúdo digitado",
     paragraphs: [
-      "Quando habilitado, o sistema registra apenas o volume de atividade (contagem de eventos) para medir produtividade. O conteúdo digitado em formulários, senhas e dados pessoais não é armazenado.",
-    ],
-  },
-  {
-    icon: Clock,
-    title: "Horário e limites",
-    paragraphs: [
-      "A coleta respeita a jornada de trabalho configurada. Fora do horário de expediente, o agente permanece inativo e não envia informações.",
+      "Quando habilitado, o agente informa apenas se há digitação ativa no período. Não guarda o conteúdo digitado, senhas ou dados pessoais.",
     ],
   },
   {
@@ -125,7 +101,7 @@ export default function MonitoringPoliciesPage() {
         <div className="mt-8 flex flex-col gap-3 border-t pt-6 sm:flex-row">
           <Button asChild>
             <Link to="/dashboard">
-              <FileText className="mr-2 h-4 w-4" />
+              <FileText className="h-4 w-4" />
               Voltar ao sistema
             </Link>
           </Button>

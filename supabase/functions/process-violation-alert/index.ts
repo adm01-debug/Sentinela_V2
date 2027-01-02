@@ -16,6 +16,7 @@ import {
   nomeDaPolitica,
   nomeExibicao,
   payloadIdentificaFuncionario,
+  respostaDeEnvioConfirmou,
   webhookCobreEmpresa,
 } from "./violationRules.ts";
 
@@ -445,7 +446,7 @@ serve(async (req) => {
     for (const wh of webhooks || []) {
       if (!webhookCobreEmpresa(wh.company_id, empresaResolvida)) continue;
       try {
-        await supabase.functions.invoke("send-webhook", {
+        const respostaWebhook = await supabase.functions.invoke("send-webhook", {
           body: {
             webhook_id: wh.id,
             event_type: "violation.created",
@@ -455,6 +456,13 @@ serve(async (req) => {
             },
           },
         });
+        if (!respostaDeEnvioConfirmou(respostaWebhook)) {
+          console.error(
+            "Webhook nao confirmou a entrega:",
+            respostaWebhook.error ?? respostaWebhook.data
+          );
+          continue;
+        }
         notificationsSent++;
         webhooksEntregues++;
       } catch (e) {

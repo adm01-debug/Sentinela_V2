@@ -260,9 +260,9 @@ export default function DisputeEscalationAuditPage() {
           <div className="flex flex-wrap gap-2">
             <Button size="sm" onClick={handleManualTrigger} disabled={invoking}>
               {invoking ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <PlayCircle className="mr-2 h-4 w-4" />
+                <PlayCircle className="h-4 w-4" />
               )}
               Executar agora
             </Button>

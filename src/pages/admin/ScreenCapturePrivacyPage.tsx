@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useScreenCapturePrivacy } from "@/hooks/useScreenCapturePrivacy";
-import { DataError } from "@/components/ui/DataState";
+import { DataError } from "@/components/EmptyStates";
 
 /**
  * Configuracao do modo privacy-first das capturas de tela.
@@ -169,7 +169,7 @@ export default function ScreenCapturePrivacyPage() {
               onClick={() => save({ enabled: true, blurSensitive, intervalMinutes })}
               disabled={isSaving}
             >
-              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               Salvar política
             </Button>
             {blurSensitive && (

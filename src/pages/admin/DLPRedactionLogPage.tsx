@@ -60,7 +60,7 @@ export default function DLPRedactionLogPage() {
         description="Registro append-only do que o agente fez com cada incidente de DLP: alertou, redigiu ou bloqueou. Alimentado pela edge dlp-incident-report; não pode ser editado pela tela."
         actions={
           <Button variant="outline" onClick={() => void refetch()} disabled={isLoading}>
-            <RefreshCw className="mr-2 h-4 w-4" />
+            <RefreshCw className="h-4 w-4" />
             Atualizar
           </Button>
         }

@@ -456,7 +456,7 @@ const AuthContent = React.memo(function AuthContent() {
               ) : (
                 <>
                   {getButtonText()}
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </>
               )}
             </Button>
