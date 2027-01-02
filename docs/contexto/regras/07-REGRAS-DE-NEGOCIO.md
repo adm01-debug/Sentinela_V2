@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `07ff9c415f` · branch `main` · 2027-01-02 10:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1cee261366` · branch `main` · 2027-01-02 10:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3351,7 +3351,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2834 testes em 253 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2836 testes em 253 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3402,6 +3402,7 @@ _nenhum item encontrado_
 | `src/test/escopo-service-role.test.ts` | 16 | ri[REDACTED] não cruza empresa · usa o resultado de requireUserOrServiceRole em vez de descartá-lo · resolve a empresa do chamador · as quatro leituras de telemetria passam pelo filtro de empresa … |
 | `src/lib/__tests__/pacotePericial.test.ts` | 15 | pacote pericial - hash · sha256Hex bate com o vetor conhecido  · serializarDigest ordena por nome, para o perito recalcular · digest do conjunto muda se qualquer arquivo mudar … |
 | `src/test/breadcrumbs.test.tsx` | 15 | Breadcrumbs Component · hides on dashboard route · hides on root route · shows home link on single-segment routes like /employees … |
+| `src/test/e661-ponto-dp.test.tsx` | 15 | E661 - ponto somente no Departamento Pessoal · aviso PontoNoDp · sem VITE_DP_PONTO_URL usa o endereco padrao do ponto do DP · com VITE_DP_PONTO_URL configurada usa a configurada … |
 | `src/test/forms.test.tsx` | 15 | Form Components · FormInput · renders with label and required indicator · shows error state … |
 | `src/test/lgpd-flow.test.ts` | 15 | LGPD — assinatura de contestação · gera hash SHA-256 determinístico para o mesmo payload · não colide entre categorias diferentes · preserva integridade com unicode (êã 中文) … |
 | `src/test/retention-policies.test.tsx` | 15 | resolveEffectiveRetention · usa o fallback do codigo quando nao existe politica nenhuma · nao inventa retencao para tipo sem job de expurgo · politica ativa da empresa vence a global … |
@@ -3415,7 +3416,6 @@ _nenhum item encontrado_
 | `desktop-agent/src/services/liveViewProtocol.test.ts` | 13 | liveViewProtocol.parseHandshake · aceita o contrato completo devolvido pela edge · recusa contrato sem canal, sem realtime ou sem agente · usa os limites padrao quando a edge nao informa … |
 | `e2e/login-real.spec.ts` | 13 | login real · 1. admin entra com senha e segundo fator e abre a tela de papeis · 2. usuario comum entra e chega ao painel das telas do papel · 3. admin chega a visualizacao ao vivo … |
 | `src/test/credenciais-falham-explicito.test.ts` | 13 | credencial ausente nao vira sucesso · nenhuma funcao grava o texto de erro do OCR como se fosse texto extraido · as funcoes que dependem da credencial consultam o helper · escalate-dispute-sla reporta a falta da chave em vez de recusar o ciclo … |
-| `src/test/e661-ponto-dp.test.tsx` | 13 | E661 - ponto somente no Departamento Pessoal · aviso PontoNoDp · sem VITE_DP_PONTO_URL usa o endereco padrao do ponto do DP · com VITE_DP_PONTO_URL configurada usa a configurada … |
 | `src/test/routes.test.ts` | 13 | Route Configuration · should have ${ALL_ROUTES.length} routes defined · route ${route} should start with / · route ${route} should not have trailing slash … |
 | `desktop-agent/src/services/onboarding.test.ts` | 12 | pendingPermissionSteps · nao pede nada fora do macOS · nao pede nada quando ja esta pronto · lista tela antes de acessibilidade … |
 | `src/test/osm-map.test.tsx` | 12 | OsmMap · valida coordenadas dentro do intervalo do Web Mercator · projeta o centro do mundo no meio da imagem de tiles · escolhe o zoom para caber todos os marcadores … |
