@@ -26,7 +26,12 @@ export function useEmpresaDoUsuario() {
   });
 }
 
-/** Grau de colaboracao de uma pessoa: quantos pares distintos ela tem. */
-export function grauDeColaboracao(p: { pares?: number | null }): number {
+import type { ColaboracaoPessoa } from "@/hooks/useIntegrationMining";
+
+/**
+ * Grau de colaboracao de uma pessoa: quantos pares distintos ela tem. Serve
+ * para achar quem esta isolado — sinal de risco ao lado do risco de saida.
+ */
+export function grauDeColaboracao(p: ColaboracaoPessoa): number {
   return Number(p.pares ?? 0);
 }

@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 export { useEmpresaDoUsuario } from "@/hooks/useEmpresaDoUsuario";
+export { grauDeColaboracao } from "@/hooks/useEmpresaDoUsuario";
 import { formatHours } from "@/lib/utils/number";
 
 export type CollaborationProvider = "slack" | "teams" | "jira" | "salesforce" | "o365";
@@ -232,10 +233,6 @@ export function useSaveConnector() {
   });
 }
 
-/**
- * Grau de colaboracao de uma pessoa: quantos pares distintos ela tem. Serve
- * para achar quem esta isolado — sinal de risco ao lado do risco de saida.
- */
 export function formatarMinutos(min: number | null): string {
   if (min === null || Number.isNaN(min)) return "—";
   const abs = Math.abs(min);
