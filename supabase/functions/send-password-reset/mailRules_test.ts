@@ -21,8 +21,14 @@ Deno.test("siteSeguro remove barra final duplicada", () => {
 });
 
 Deno.test("siteSeguro recusa esquema perigoso", () => {
-  assertEquals(siteSeguro("javascript:alert(1)"), "https://sentinela-v2-promo-brindes-2027.vercel.app");
-  assertEquals(siteSeguro("data:text/html,<script>"), "https://sentinela-v2-promo-brindes-2027.vercel.app");
+  assertEquals(
+    siteSeguro("javascript:alert(1)"),
+    "https://sentinela-v2-promo-brindes-2027.vercel.app"
+  );
+  assertEquals(
+    siteSeguro("data:text/html,<script>"),
+    "https://sentinela-v2-promo-brindes-2027.vercel.app"
+  );
 });
 
 Deno.test("siteSeguro recusa valor que nao e URL", () => {
