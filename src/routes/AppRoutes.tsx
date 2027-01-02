@@ -66,6 +66,7 @@ const AIAnalysisPage = lazy(() => import("@/pages/AIAnalysisPage"));
 const SmartRecommendationsPage = lazy(() => import("@/pages/SmartRecommendationsPage"));
 const TrendForecastPage = lazy(() => import("@/pages/TrendForecastPage"));
 const GamificationPage = lazy(() => import("@/pages/GamificationPage"));
+const InternetAccessPage = lazy(() => import("@/pages/InternetAccessPage"));
 const GeofenceViolationsPage = lazy(() => import("@/pages/GeofenceViolationsPage"));
 const TimeClockPage = lazy(() => import("@/pages/TimeClockPage"));
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
@@ -358,9 +359,9 @@ export const AppRoutes = () => (
           <Route path={ROUTES.AI_RECOMMENDATIONS} element={<SmartRecommendationsPage />} />
           <Route path={ROUTES.AI_TRENDS} element={<TrendForecastPage />} />
           <Route path="/gamification" element={<GamificationPage />} />
-          {/* D04 (E029): a tela saiu do menu e da paleta porque nenhum site e bloqueado hoje. A
-              rota continua respondendo por link antigo, redirecionando para as violacoes. */}
-          <Route path="/internet-access" element={<Navigate to="/violations" replace />} />
+          {/* D04 (E029): a tela saiu do menu e da paleta porque nenhum site e bloqueado hoje.
+              A rota segue acessivel por link/URL direta e a tela avisa que apenas registra regras. */}
+          <Route path="/internet-access" element={<InternetAccessPage />} />
           <Route path="/time-clock" element={<TimeClockPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/timesheets" element={<TimesheetsPage />} />

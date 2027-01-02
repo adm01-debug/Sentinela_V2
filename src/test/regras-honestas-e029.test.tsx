@@ -54,12 +54,11 @@ describe("E029 - regras de aplicativo e internet nao prometem bloqueio", () => {
     expect(pagina).toContain("so registra a decisao");
   });
 
-  it("D04: a tela saiu do menu e da paleta e a rota antiga redireciona", () => {
+  it("D04: a tela saiu do menu e da paleta, mas a rota direta segue abrindo a tela honesta", () => {
     expect(ler("components/AppSidebar.tsx")).not.toContain('"/internet-access"');
     expect(ler("components/CommandPalette.tsx")).not.toContain('"/internet-access"');
     expect(ler("routes/AppRoutes.tsx")).toContain(
-      '<Route path="/internet-access" element={<Navigate to="/violations" replace />} />'
+      '<Route path="/internet-access" element={<InternetAccessPage />} />'
     );
-    expect(ler("routes/AppRoutes.tsx")).not.toContain("element={<InternetAccessPage />}");
   });
 });
