@@ -17,18 +17,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 10:15:00 | succeeded | 0.17 | 1 row |
-| 2027-01-02 10:00:00 | succeeded | 0.03 | 1 row |
-| 2027-01-02 09:45:00 | succeeded | 0.12 | 1 row |
+| 2027-01-02 13:15:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 13:00:00 | succeeded | 0.04 | 1 row |
+| 2027-01-02 12:45:00 | succeeded | 0.04 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 09:20:00 | succeeded | 0.02 | 1 row |
-| 2027-01-02 08:20:00 | succeeded | 0.06 | 1 row |
-| 2027-01-02 07:20:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 12:20:00 | succeeded | 0.03 | 1 row |
+| 2027-01-02 11:20:00 | succeeded | 0.03 | 1 row |
+| 2027-01-02 10:20:00 | succeeded | 0.03 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -51,18 +51,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 10:17:00 | succeeded | 0.03 | 1 row |
-| 2027-01-02 10:12:00 | succeeded | 0.04 | 1 row |
-| 2027-01-02 10:07:00 | succeeded | 0.03 | 1 row |
+| 2027-01-02 13:17:00 | succeeded | 0.02 | 1 row |
+| 2027-01-02 13:12:00 | succeeded | 0.04 | 1 row |
+| 2027-01-02 13:07:00 | succeeded | 0.07 | 1 row |
 
 
 ## 46 · vigia-indicadores-360-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-02 10:09:00 | succeeded | 0.06 | 1 row |
-| 2027-01-02 09:09:00 | succeeded | 0.07 | 1 row |
-| 2027-01-02 08:09:00 | succeeded | 0.06 | 1 row |
+| 2027-01-02 13:09:00 | succeeded | 0.06 | 1 row |
+| 2027-01-02 12:09:00 | succeeded | 0.08 | 1 row |
+| 2027-01-02 11:09:00 | succeeded | 0.08 | 1 row |
 
 
 ## 47 · coaching-nudge-daily
