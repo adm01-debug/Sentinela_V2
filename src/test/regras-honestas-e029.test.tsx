@@ -35,7 +35,7 @@ describe("E029 - regras de aplicativo e internet nao prometem bloqueio", () => {
     render(
       <MemoryRouter>
         <InternetAccessPage />
-      </MemoryRouter>,
+      </MemoryRouter>
     );
     expect(screen.getByText(/sao apenas registro/i)).toBeTruthy();
     expect(screen.getByText(/Nenhum site e bloqueado/i)).toBeTruthy();
@@ -58,8 +58,8 @@ describe("E029 - regras de aplicativo e internet nao prometem bloqueio", () => {
     expect(ler("components/AppSidebar.tsx")).not.toContain('"/internet-access"');
     expect(ler("components/CommandPalette.tsx")).not.toContain('"/internet-access"');
     expect(ler("routes/AppRoutes.tsx")).toContain(
-      '<Route path="/internet-access" element={<Navigate to="/violations" replace />} />',
+      '<Route path="/internet-access" element={<Navigate to="/violations" replace />} />'
     );
-    expect(ler("routes/AppRoutes.tsx")).not.toContain('element={<InternetAccessPage />}');
+    expect(ler("routes/AppRoutes.tsx")).not.toContain("element={<InternetAccessPage />}");
   });
 });

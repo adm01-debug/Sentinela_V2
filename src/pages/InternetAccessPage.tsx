@@ -96,16 +96,14 @@ export default function InternetAccessPage() {
         <div>
           <p className="font-medium">Estas regras sao apenas registro</p>
           <p className="text-muted-foreground mt-1">
-            Nenhum site e bloqueado hoje: o agente desktop nao aplica bloqueio de internet. O que voce
-            cadastra aqui serve de referencia e base para quando o bloqueio existir.
+            Nenhum site e bloqueado hoje: o agente desktop nao aplica bloqueio de internet. O que
+            voce cadastra aqui serve de referencia e base para quando o bloqueio existir.
           </p>
         </div>
       </div>
 
-
       {/* Stats */}
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-      </div>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3"></div>
 
       {/* Filters */}
       <div className="flex flex-wrap gap-4">
