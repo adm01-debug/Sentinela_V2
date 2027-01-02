@@ -272,7 +272,7 @@ Deno.test("E112: consent_check responde o aceite vigente ou lista vazia", async 
 // O evento `colaborador.desligado` (formato do contrato do kit) chega pela
 // funcao `eventos_receber_desligamento`: acha a pessoa por employees.origem_id
 // (nunca por nome), desativa employees/agent_keys e a coleta passa a recusar.
-// A rpc do stub espelha a migration 20270102150000_e302_desligamento_e_alerta.
+// A rpc do stub espelha a migration 20270103130000_e302_desligamento_e_alerta.
 // ---------------------------------------------------------------------------
 const E302_EVENTO = "11111111-2222-4333-8444-555555555555";
 const E302_DP_ID = "aaaaaaaa-1111-4111-8111-111111111111";
