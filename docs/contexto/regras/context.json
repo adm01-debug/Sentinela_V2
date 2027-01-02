@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d5031d52faaab110ca91d680da6a1fe6eb823523",
+  "sha": "7ccaaadecfd6108dfe8f3cd47bd2542b13abd023",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2027-01-02 14:44 UTC",
-  "files_total": 2591,
-  "code_files": 1899,
-  "code_lines": 288953
+  "generated_at": "2027-01-02 15:06 UTC",
+  "files_total": 2592,
+  "code_files": 1900,
+  "code_lines": 289000
  },
  "version": "1.3.2",
- "facts_hash": "7f84e07a1ba86eb2",
+ "facts_hash": "818f38b9e5bf891e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 817,
-   ".tsx": 516,
+   ".tsx": 517,
    ".sql": 509,
    ".mjs": 43,
    ".py": 6,
@@ -37667,6 +37667,13 @@
     "file": "src/routes/AppRoutes.tsx"
    },
    {
+    "path": "/internet-access",
+    "component": "InternetAccessPage",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/regras-honestas-e029.test.tsx"
+   },
+   {
     "path": "/login",
     "component": "Login",
     "guard": "",
@@ -40290,7 +40297,7 @@
   {
    "module": "src/components",
    "files": 260,
-   "lines": 38078,
+   "lines": 38074,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40571,7 +40578,7 @@
   {
    "module": "src/hooks",
    "files": 192,
-   "lines": 33148,
+   "lines": 33146,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41064,7 +41071,7 @@
   {
    "module": "src/pages",
    "files": 144,
-   "lines": 42882,
+   "lines": 42866,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41302,7 +41309,7 @@
   {
    "module": "src/routes",
    "files": 1,
-   "lines": 819,
+   "lines": 821,
    "tables": [],
    "exports": [
     "AppRoutes.tsx: AppRoutes"
@@ -41391,8 +41398,8 @@
   },
   {
    "module": "src/test",
-   "files": 167,
-   "lines": 26226,
+   "files": 168,
+   "lines": 26293,
    "tables": [
     "application_rules",
     "badges",
@@ -66021,12 +66028,6 @@
    {
     "file": "src/hooks/useInternetAccessPage.ts",
     "field": "type",
-    "value": "block",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useInternetAccessPage.ts",
-    "field": "type",
     "value": "allow",
     "kind": "compara"
    },
@@ -79989,6 +79990,26 @@
     "name": "Slack so conta 200; 503 com webhook_timeout nao"
    },
    {
+    "file": "src/test/regras-honestas-e029.test.tsx",
+    "name": "E029 - regras de aplicativo e internet nao prometem bloqueio"
+   },
+   {
+    "file": "src/test/regras-honestas-e029.test.tsx",
+    "name": "a tela de internet diz que apenas registra e nao mostra cartoes de bloqueio"
+   },
+   {
+    "file": "src/test/regras-honestas-e029.test.tsx",
+    "name": "o rotulo do status proibido nao usa a palavra bloqueado"
+   },
+   {
+    "file": "src/test/regras-honestas-e029.test.tsx",
+    "name": "a aba de aplicativos avisa que a regra nao e aplicada na estacao"
+   },
+   {
+    "file": "src/test/regras-honestas-e029.test.tsx",
+    "name": "D04: a tela saiu do menu e da paleta, mas a rota direta segue abrindo a tela honesta"
+   },
+   {
     "file": "src/test/report-runs-panel.test.tsx",
     "name": "Painel de execucoes do gerador de relatorios"
    },
@@ -91572,7 +91593,6 @@
       "escreve:src/types/alert.ts"
      ],
      "block": [
-      "compara:src/hooks/useInternetAccessPage.ts",
       "compara:src/pages/InternetAccessPage.tsx",
       "escreve:src/hooks/useInternetAccessPage.ts"
      ],
@@ -106019,7 +106039,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 496,
+   "lines": 494,
    "exports": [
     "const AppSidebar"
    ],
@@ -106094,7 +106114,7 @@
   },
   "src/components/CommandPalette.tsx": {
    "path": "src/components/CommandPalette.tsx",
-   "lines": 198,
+   "lines": 196,
    "exports": [
     "function CommandPalette"
    ]
@@ -115017,7 +115037,7 @@
   },
   "src/hooks/useInternetAccessPage.ts": {
    "path": "src/hooks/useInternetAccessPage.ts",
-   "lines": 241,
+   "lines": 239,
    "exports": [
     "interface InternetAccessRule",
     "interface RuleFormData",
@@ -115062,11 +115082,6 @@
      "field": "type",
      "value": "block",
      "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "block",
-     "kind": "compara"
     },
     {
      "field": "type",
@@ -122141,7 +122156,7 @@
   },
   "src/pages/InternetAccessPage.tsx": {
    "path": "src/pages/InternetAccessPage.tsx",
-   "lines": 369,
+   "lines": 343,
    "exports": [
     "function InternetAccessPage"
    ],
@@ -122582,7 +122597,7 @@
   },
   "src/pages/Settings.tsx": {
    "path": "src/pages/Settings.tsx",
-   "lines": 290,
+   "lines": 300,
    "exports": [
     "function Settings"
    ],
@@ -124676,7 +124691,7 @@
   },
   "src/routes/AppRoutes.tsx": {
    "path": "src/routes/AppRoutes.tsx",
-   "lines": 819,
+   "lines": 821,
    "exports": [
     "const AppRoutes"
    ],
@@ -128604,6 +128619,26 @@
     "Slack so conta 200; 503 com webhook_timeout nao"
    ]
   },
+  "src/test/regras-honestas-e029.test.tsx": {
+   "path": "src/test/regras-honestas-e029.test.tsx",
+   "lines": 65,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/internet-access",
+     "component": "InternetAccessPage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "E029 - regras de aplicativo e internet nao prometem bloqueio",
+    "a tela de internet diz que apenas registra e nao mostra cartoes de bloqueio",
+    "o rotulo do status proibido nao usa a palavra bloqueado",
+    "a aba de aplicativos avisa que a regra nao e aplicada na estacao",
+    "D04: a tela saiu do menu e da paleta, mas a rota direta segue abrindo a tela honesta"
+   ]
+  },
   "src/test/report-runs-panel.test.tsx": {
    "path": "src/test/report-runs-panel.test.tsx",
    "lines": 125,
@@ -129162,7 +129197,7 @@
   },
   "src/test/sessao-ao-vivo-alcancavel.test.tsx": {
    "path": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
-   "lines": 298,
+   "lines": 300,
    "is_test": true,
    "params": [
     {
@@ -144301,10 +144336,27 @@
   }
  },
  "git": {
-  "sha": "d5031d52faaab110ca91d680da6a1fe6eb823523",
+  "sha": "7ccaaadecfd6108dfe8f3cd47bd2542b13abd023",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "7ccaaadec",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(e029): regras de aplicativo e internet deixam de prometer bloqueio (#1126)",
+    "files": [
+     "src/components/AppSidebar.tsx",
+     "src/components/CommandPalette.tsx",
+     "src/data/settingsData.ts",
+     "src/hooks/useInternetAccessPage.ts",
+     "src/pages/InternetAccessPage.tsx",
+     "src/pages/Settings.tsx",
+     "src/routes/AppRoutes.tsx",
+     "src/test/regras-honestas-e029.test.tsx",
+     "src/test/sessao-ao-vivo-alcancavel.test.tsx"
+    ]
+   },
    {
     "sha": "d5031d52f",
     "date": "2027-01-02",
@@ -144831,20 +144883,6 @@
      "src/components/EmptyStates.tsx",
      "src/pages/EmployeeCreatePage.tsx"
     ]
-   },
-   {
-    "sha": "06783b42f",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(sentimento): aba Evolucao diaria volta a abrir e textos sem corrupcao (#1080)",
-    "files": [
-     "src/components/AlertSettingsPanel.tsx",
-     "src/components/__tests__/AlertSettingsPanel.test.tsx",
-     "src/hooks/useCollaborationSentiment.ts",
-     "src/pages/admin/SentimentPage.tsx",
-     "src/test/sentiment-page-abas.test.tsx",
-     "supabase/functions/upload-recording-chunk/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -144859,6 +144897,14 @@
    [
     "src/pages/admin/MonitoringPoliciesPage.tsx",
     3
+   ],
+   [
+    "src/routes/AppRoutes.tsx",
+    2
+   ],
+   [
+    "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    2
    ],
    [
     "docs/plano-execucao-2026-12-25/decisoes.md",
@@ -144918,14 +144964,6 @@
    ],
    [
     "src/components/employees/ForensicTimelineTab.tsx",
-    2
-   ],
-   [
-    "src/components/versions/EntityVersionsPanel.tsx",
-    2
-   ],
-   [
-    "src/pages/AgentOnboardingPage.tsx",
     2
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5031d52fa` · branch `main` · 2027-01-02 14:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ccaaadecf` · branch `main` · 2027-01-02 15:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3352,7 +3352,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2855 testes em 257 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2860 testes em 258 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3527,6 +3527,7 @@ _nenhum item encontrado_
 | `src/test/notificacoes-leitura.test.ts` | 5 | sino de notificacoes: leitura persistente · seleciona a coluna read de security_violations · grava a leitura no banco em vez de guardar so em memoria · nao inventa read no mapa da resposta … |
 | `src/test/policy-acknowledgment-insert.test.ts` | 5 | insertAcknowledgment · grava um aceite por politica vigente, vinculado pela policy_id · regrava sem policy_id quando a coluna ainda nao existe no banco · propaga erro que nao seja de coluna ausente … |
 | `src/test/rate-limit-violations-contract.test.tsx` | 5 | rate_limit_violations - contrato com o banco · le a tabela rate_limit_violations com as colunas que existem · propaga erro do banco em vez de devolver lista vazia · useRateLimitStats - fonte dos bloqueios … |
+| `src/test/regras-honestas-e029.test.tsx` | 5 | E029 - regras de aplicativo e internet nao prometem bloqueio · a tela de internet diz que apenas registra e nao mostra cartoes de bloqueio · o rotulo do status proibido nao usa a palavra bloqueado · a aba de aplicativos avisa que a regra nao e aplicada na estacao … |
 | `src/test/reset-password-page.test.tsx` | 5 | ResetPasswordPage · mostra link invalido quando nao existe sessao de recovery · mostra erro quando o hash traz link expirado · troca a senha quando existe sessao de recovery … |
 | `src/test/rota-politicas-monitoramento.test.ts` | 5 | rota publica /monitoring-policies · registra a rota publica fora dos guards · a rota publica nao esta dentro do bloco protegido por AuthGuard · a pagina nao importa supabase: precisa abrir sem sessao … |
 | `src/test/sanitize-html.test.ts` | 5 | sanitizeHtml · remove o que executa codigo ou imita a tela · mantem a formatacao do relatorio · aceita texto puro (resumo sem HTML) … |
