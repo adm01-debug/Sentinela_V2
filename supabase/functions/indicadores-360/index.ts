@@ -1,9 +1,9 @@
 /**
  * Porta `indicadores-360` do Sentinela — contrato do Promo 360 (Q70, etapa E318).
  *
- * GET somente-leitura. A chave do consumidor vai em `X-Indicadores-Chave`
- * (mesma escolha do Finance: o gateway do Supabase ja usa `Authorization` e
- * `apikey`). Chave errada ou ausente: 401.
+ * GET somente-leitura. A chave do consumidor vai em `Authorization: Bearer`,
+ * como manda o contrato, ou em `X-Indicadores-Chave` (aceito antes disso; tem
+ * prioridade). Chave errada ou ausente: 401.
  *
  * A conta NAO e feita aqui: `indicadores_360_sentinela` (migrations
  * 20261230010000 e 20261230120000) ja calcula. Chave invalida ela DEVOLVE
@@ -80,12 +80,13 @@ export function createHandler(deps: Dependencias): (req: Request) => Promise<Res
       );
     }
 
-    const chave = (req.headers.get(CABECALHO_DA_CHAVE) ?? "").trim();
+    const bearer = /^Bearer\s+(.+)$/i.exec(req.headers.get("authorization") ?? "")?.[1];
+    const chave = (req.headers.get(CABECALHO_DA_CHAVE) || bearer || "").trim();
     if (!chave) {
       return json(
         {
           erro: "credencial_ausente",
-          mensagem: "Cabecalho X-Indicadores-Chave obrigatorio.",
+          mensagem: "Informe a chave em Authorization: Bearer.",
         },
         401
       );
