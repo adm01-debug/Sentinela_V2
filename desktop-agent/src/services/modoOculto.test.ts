@@ -32,6 +32,8 @@ describe("E031/D05 - modo oculto retirado do agente", () => {
 
   it("health check do agente nao expoe indicador de modo oculto", () => {
     const main = ler("src/main.ts");
-    expect(main).toContain('ipcMain.handle("get-status", () => ({\n    authenticated: isAuthenticated,');
+    expect(main).toContain(
+      'ipcMain.handle("get-status", () => ({\n    authenticated: isAuthenticated,'
+    );
   });
 });
